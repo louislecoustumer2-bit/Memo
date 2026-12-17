@@ -506,7 +506,7 @@ function vWelcome(){
   +'<div class="face paper"><span class="lbl mono">Recto</span><div class="face-body"><p>¿Cómo estás?</p></div></div>'
   +'<div class="face back paper"><span class="lbl mono">Verso</span><div class="face-body"><p>Comment vas-tu ?</p></div></div></div></div><p class="hint center" style="display:flex">Clique sur la carte pour la retourner.</p></div>'
   +'<div><p class="mono">Bienvenue dans Mémo</p><h1 style="margin-top:8px">Ton premier set t’attend</h1><p class="sub">Crée tes cartes une à une, importe un fichier CSV exporté d’Excel ou de Google Sheets, ou commence avec un set d’exemple en espagnol.</p>'
-  +'<div class="row-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button><button class="btn" type="button" data-act="import"'+dis()+'>Importer un CSV</button><button class="btn ghost" type="button" data-act="sample"'+dis()+'>Set d’exemple</button></div>'
+  +'<div class="row-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button><button class="btn" type="button" data-act="import"'+dis()+'>Importer un CSV</button><button class="btn" type="button" data-act="import-backup">Importer une sauvegarde</button><button class="btn ghost" type="button" data-act="sample"'+dis()+'>Set d’exemple</button></div>'
   +'<p class="hint">'+(mode==='db'?'Tes sets sont privés et suivent ton compte Claude d’un appareil à l’autre.':'Tes sets sont enregistrés dans ce navigateur.')+'</p></div></section>';
 }
 function vHome(){
@@ -518,7 +518,7 @@ function vHome(){
     +(d.desc?'<p class="set-desc">'+esc(d.desc)+'</p>':'')
     +'<div class="set-foot">'+(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>')+'</div></div></article>'}).join('');
   return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+' · '+pl(nf,'favori')+'</p></div>'
-   +'<div class="row-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button><button class="btn" type="button" data-act="import"'+dis()+'>Importer un CSV</button></div></section>'
+   +'<div class="row-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button><button class="btn" type="button" data-act="import"'+dis()+'>Importer un CSV</button><button class="btn" type="button" data-act="import-backup">Importer une sauvegarde</button><button class="btn ghost" type="button" data-act="export-all">Tout exporter</button></div></section>'
    +'<div class="grid">'+tiles+'</div>'
    +'<p class="foot-note">'+(mode==='db'?'Tes sets sont privés et suivent ton compte Claude d’un appareil à l’autre. Tu peux aussi glisser un fichier CSV n’importe où sur la page.':((()=>{try{return Sync.on()}catch(e){return false}})()?'Tes sets sont synchronisés avec ton compte Google sur tous tes appareils. Astuce : glisse un fichier CSV n’importe où sur la page pour l’importer.':'Tes sets sont enregistrés dans ce navigateur. Connecte-toi avec Google pour les retrouver sur tous tes appareils. Astuce : glisse un fichier CSV n’importe où sur la page pour l’importer.'))+'</p>';
 }
@@ -685,7 +685,15 @@ const titleFromName=n=>{const t=String(n||'').replace(/\.[^.]+$/,'').replace(/[-
 function openDlg(html,cleanup,label){if(dlg.open&&dlg._clean){try{dlg._clean()}catch(e){}}dlg._clean=cleanup||null;dlg.ondragover=dlg.ondragleave=dlg.ondrop=dlg.onpaste=dlg.onkeydown=null;dlg.innerHTML=html;if(label)dlg.setAttribute('aria-label',label);if(!dlg.open)dlg.showModal();return dlg}
 dlg.addEventListener('close',()=>{const f=dlg._clean;dlg._clean=null;dlgState=null;if(f)try{f()}catch(e){}dlg.innerHTML=''});
 function confirmBox(msg,label){return new Promise(res=>{const d=$('#dlg2');let out=false;d.innerHTML='<div class="dlg"><p>'+esc(msg)+'</p><div class="actions"><button class="btn" type="button" id="c-no">Annuler</button><button class="btn danger" type="button" id="c-yes">'+esc(label||'Supprimer')+'</button></div></div>';d.onclose=()=>{d.onclose=null;res(out)};$('#c-yes',d).onclick=()=>{out=true;d.close()};$('#c-no',d).onclick=()=>d.close();d.showModal();$('#c-no',d).focus()})}
-let toastT=0;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},3800)}
+let toastT=0;async function exportAll(btn){if(!M.decks.length)return;if(!sys.dl){toast('Le téléchargement n’est pas disponible ici.');return}
+  btn.disabled=true;const old=btn.textContent;btn.textContent='Préparation…';let lost=0;const cache=new Map();
+  const pic=async v=>{if(!v)return '';if(isData(v))return v;if(!isAsset(v))return '';if(cache.has(v))return cache.get(v);let out='';try{const r=await fetch(imgSrc(v));if(r.ok)out=await blobToData(await r.blob())}catch(e){}if(!out)lost++;cache.set(v,out);return out};
+  try{const decks=[];for(const d of M.decks){const cards=[];for(const c of (M.by.get(d.id)||[])){const x={id:c.id,f:Object.assign({},c.f),b:Object.assign({},c.b),fav:c.fav,c:c.c,o:c.o};x.f.img=await pic(c.f.img);x.b.img=await pic(c.b.img);cards.push(x)}decks.push({id:d.id,title:d.title,desc:d.desc,created:d.created,touched:d.touched,cards})}
+    const data=JSON.stringify({memo:1,exported:Date.now(),decks});
+    await sys.dl.save({filename:'memo-sauvegarde-'+today()+'.json',data});toast('Sauvegarde enregistrée : '+pl(decks.length,'set')+'.'+(lost?' '+pl(lost,'image')+' n’a pas pu être incluse.':''))}
+  catch(e){const c=e&&e.code;toast(c==='declined'?'Téléchargement annulé.':'Téléchargement impossible pour le moment.')}
+  finally{btn.disabled=false;btn.textContent=old}}
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},3800)}
 
 function deckDialog(d,draft){
   const t=draft?draft.title:d?d.title:'',ds=draft?draft.desc:d?d.desc:'';
@@ -887,6 +895,7 @@ document.addEventListener('click',async e=>{
     case 'import':if(sys.writable)importDialog(ui.view==='deck'?ui.deckId:null);break;
     case 'edit-deck':if(d)deckDialog(d);break;
     case 'export':if(d)exportDialog(d);break;
+    case 'export-all':exportAll(el);break;
     case 'del-deck':if(d&&await confirmBox('Supprimer « '+d.title+' » et ses '+pl((M.by.get(d.id)||[]).length,'carte')+' ? C’est définitif.')){const ok=await S.deleteDeck(d.id);go('home');if(ok)toast('Set supprimé.')}break;
     case 'scope':ui.scope=el.dataset.v;ui.notice='';render();break;
     case 'dir':prefs.dir=el.dataset.v;savePrefs();ui.notice='';render();break;
@@ -1054,6 +1063,22 @@ function acctDialog(){const s=Sync;if(!s.user){s.signIn();return}
   $('#ac-sync').onclick=()=>{s.run();dlg.close()};
   $('#ac-out').onclick=async()=>{dlg.close();if(await confirmBox('Te déconnecter de cet appareil ? Tes sets restent ici et dans ton compte ; ils ne se synchroniseront plus sur cet appareil jusqu’à ta prochaine connexion.','Se déconnecter')){await s.signOut();toast('Tu es déconnecté sur cet appareil.')}}}
 $('#acct').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();acctDialog()});
+/* ===== Import d'une sauvegarde Mémo (.json, depuis la version Claude) ===== */
+function importBackup(obj){
+  if(!isObj(obj)||obj.memo!==1||!Array.isArray(obj.decks))throw new Error('Ce fichier n’est pas une sauvegarde Mémo.');
+  let nd=0,nc=0;
+  for(const d of obj.decks){if(!isObj(d)||!okId(d.id))continue;let ld=L.d(d.id);
+    if(!ld){const created=Number(d.created)||Date.now();ld={id:d.id,title:String(d.title||'Sans titre').slice(0,120),desc:String(d.desc||'').slice(0,400),created,touched:Number(d.touched)||created,cards:[]};L.st.decks.push(ld);Sync.mark('d',d.id);nd++}
+    const have=new Set(ld.cards.map(c=>c.id));
+    (Array.isArray(d.cards)?d.cards:[]).forEach((c,i)=>{if(!isObj(c)||!okId(c.id)||have.has(c.id))return;const n=card(c,c.id,ld.id,null,i);ld.cards.push(Object.assign({id:n.id},body(n)));have.add(n.id);Sync.mark('c',n.id);nc++});
+    ld.cards.sort((a,b)=>a.o-b.o||a.c-b.c)}
+  L.save();L.model();return {nd,nc}}
+const bkIn=document.createElement('input');bkIn.type='file';bkIn.accept='.json,application/json';bkIn.hidden=true;document.body.appendChild(bkIn);
+bkIn.addEventListener('change',async()=>{const f=bkIn.files&&bkIn.files[0];bkIn.value='';if(!f)return;
+  try{if(f.size>200*1024*1024)throw new Error('Fichier trop lourd.');const r=importBackup(JSON.parse(await f.text()));
+    toast(r.nd||r.nc?'Importé : '+pl(r.nd,'set')+' et '+pl(r.nc,'carte')+'.'+(Sync.on()?' Synchronisation en cours…':''):'Tout était déjà là : rien de nouveau à importer.')}
+  catch(e){toast(e instanceof SyntaxError?'Ce fichier n’est pas une sauvegarde Mémo.':(e.message||'Import impossible.'))}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act="import-backup"]');if(!b)return;e.preventDefault();e.stopPropagation();bkIn.click()},true);
 
 /* ===== Démarrage ===== */
 async function waitClaude(ms){const t=Date.now();for(;;){const c=window.claude;if(c&&typeof c.use==='function')return c;if(Date.now()-t>ms)return null;await sleep(100)}}
