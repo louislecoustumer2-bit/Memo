@@ -960,6 +960,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
+const MEMO_V='2026-12-18c';
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const Sync={sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return !!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
@@ -977,11 +978,11 @@ const Sync={sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,aga
     this.sb.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user||null;const was=this.user&&this.user.id;this.user=u;
       if(u&&u.id!==was)setTimeout(()=>this.start(),0);else if(!u&&was){this.state='out';this.paint()}else this.paint()});
     this.state='out';this.paint();
-    let ses=null;try{const r=await withTimeout(this.sb.auth.getSession(),8000);ses=r&&r.data&&r.data.session}catch(e){}
+    let ses=null,why='';try{const r=await withTimeout(this.sb.auth.getSession(),8000);ses=r&&r.data&&r.data.session;if(r&&r.error)why=r.error.message||String(r.error)}catch(e){why=e&&e.message==='timeout'?'délai dépassé':(e&&e.message)||String(e)}
     if(q.has('code')||q.has('error')||h.has('access_token')||h.has('error'))try{history.replaceState(null,'',location.pathname)}catch(e){}
     if(oerr)toast('Connexion Google impossible : '+oerr);
     this.user=ses&&ses.user||null;
-    if(!this.user&&!oerr&&(q.has('code')||h.has('access_token')))toast('La connexion Google n’a pas abouti. Réessaie avec le bouton Se connecter.');
+    if(!this.user&&!oerr&&(q.has('code')||h.has('access_token')))toast('La connexion Google n’a pas abouti'+(why?' ('+why+')':'')+'. Réessaie avec le bouton Se connecter.');
     if(this.user)this.start();else{this.state='out';this.paint()}
     addEventListener('online',()=>this.soon(300));
     addEventListener('offline',()=>{if(this.on()){this.state='offline';this.paint()}});
@@ -1061,7 +1062,7 @@ function acctDialog(){const s=Sync;if(!s.user){s.signIn();return}
   const md=s.user.user_metadata||{},nm=md.full_name||md.name||'',em=s.user.email||'';
   const st=s.state==='ok'?'Synchronisé'+(s.last?' à '+new Date(s.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):''):s.state==='busy'?'Synchronisation en cours…':s.state==='offline'?'Hors ligne : tes changements partiront au retour de la connexion.':s.state==='error'?'Synchronisation en pause ('+s.err+'). Nouvel essai automatique.':'';
   openDlg('<div class="dlg"><h2>Mon compte</h2><p>'+(nm?'<strong>'+esc(nm)+'</strong><br>':'')+esc(em)+'</p><p class="muted" style="margin-top:.6rem">'+esc(st)+'</p><p class="muted" style="margin-top:.6rem">Tes sets se synchronisent entre tous les appareils où tu es connecté avec ce compte Google. Tu restes connecté tant que tu ne te déconnectes pas.</p>'
-    +'<div class="actions"><button class="btn" type="button" id="ac-out">Se déconnecter</button><button class="btn" type="button" id="ac-sync">Synchroniser</button><button class="btn primary" type="button" data-close>Fermer</button></div></div>',null,'Mon compte');
+    +'<p class="muted" style="margin-top:.6rem;font-size:.8rem">Version '+MEMO_V+'</p><div class="actions"><button class="btn" type="button" id="ac-out">Se déconnecter</button><button class="btn" type="button" id="ac-sync">Synchroniser</button><button class="btn primary" type="button" data-close>Fermer</button></div></div>',null,'Mon compte');
   $('#ac-sync').onclick=()=>{s.run();dlg.close()};
   $('#ac-out').onclick=async()=>{dlg.close();if(await confirmBox('Te déconnecter de cet appareil ? Tes sets restent ici et dans ton compte ; ils ne se synchroniseront plus sur cet appareil jusqu’à ta prochaine connexion.','Se déconnecter')){await s.signOut();toast('Tu es déconnecté sur cet appareil.')}}}
 $('#acct').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();acctDialog()});
