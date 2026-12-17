@@ -972,7 +972,7 @@ const Sync={sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,aga
   async init(){
     if(/__SB_/.test(SB_URL+SB_KEY)||!window.supabase||typeof window.supabase.createClient!=='function'){this.state='off';this.paint();return}
     await this.loadMeta();
-    try{this.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){this.sb=null;this.state='off';this.paint();return}
+    try{this.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){this.sb=null;this.state='off';this.paint();return}
     const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1)),oerr=q.get('error_description')||h.get('error_description');
     this.sb.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user||null;const was=this.user&&this.user.id;this.user=u;
       if(u&&u.id!==was)setTimeout(()=>this.start(),0);else if(!u&&was){this.state='out';this.paint()}else this.paint()});
@@ -980,6 +980,7 @@ const Sync={sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,aga
     if(q.has('code')||q.has('error')||h.has('access_token')||h.has('error'))try{history.replaceState(null,'',location.pathname)}catch(e){}
     if(oerr)toast('Connexion Google impossible : '+oerr);
     this.user=ses&&ses.user||null;
+    if(!this.user&&!oerr&&(q.has('code')||h.has('access_token')))toast('La connexion Google n’a pas abouti. Réessaie avec le bouton Se connecter.');
     if(this.user)this.start();else{this.state='out';this.paint()}
     addEventListener('online',()=>this.soon(300));
     addEventListener('offline',()=>{if(this.on()){this.state='offline';this.paint()}});
