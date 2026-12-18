@@ -353,10 +353,10 @@ body.feeding #toast{z-index:80}
 @keyframes vspin{to{transform:rotate(360deg)}}
 .vmsg{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);z-index:4;text-align:center;background:rgb(0 0 0/.7);padding:14px 16px;border-radius:12px;font-size:.98rem;line-height:1.4}
 .vmsg a{color:#9FE8C8;font-weight:700}
-.cap{position:absolute;left:16px;right:16px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:3;margin:0;text-align:center;font:700 1.05rem/1.35 var(--fb);color:#fff;text-shadow:0 1px 3px rgb(0 0 0/.85),0 0 14px rgb(0 0 0/.5);pointer-events:none;overflow-wrap:anywhere}
-.slide.is-yt .cap{bottom:calc(64px + env(safe-area-inset-bottom))}
-.vacts{position:absolute;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;gap:14px;align-items:center}
-.slide.is-yt .vacts{bottom:calc(110px + env(safe-area-inset-bottom))}
+.cap{position:absolute;left:16px;right:16px;bottom:calc(52px + env(safe-area-inset-bottom));z-index:3;margin:0;text-align:center;font:700 1.05rem/1.35 var(--fb);color:#fff;text-shadow:0 1px 3px rgb(0 0 0/.85),0 0 14px rgb(0 0 0/.5);pointer-events:none;overflow-wrap:anywhere}
+.slide.is-yt .cap{bottom:calc(84px + env(safe-area-inset-bottom))}
+.vacts{position:absolute;right:10px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;gap:14px;align-items:center}
+.slide.is-yt .vacts{bottom:calc(160px + env(safe-area-inset-bottom))}
 .vact{width:48px;height:48px;border-radius:50%;border:0;background:rgb(0 0 0/.34);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .vact svg{width:25px;height:25px}
 .vact.bulb{opacity:.72}
@@ -439,6 +439,9 @@ body.feeding #toast{z-index:80}
 .tile-edit{display:none;position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid #D9DFDB;background:#fff;color:#0A0A0A;place-items:center;cursor:pointer;box-shadow:0 2px 8px -2px rgb(0 0 0/.25)}
 .tile-edit svg{width:19px;height:19px}
 @media (max-width:700px),(display-mode:standalone){.tile-edit{display:grid}.set-face:not(.vtile) .mono{padding-right:44px}.vtile .tile-edit{top:18px;right:18px}}
+.cap .cap-b{display:none}
+.slide.reveal .cap .cap-b{display:inline}
+body.feeding #toast{top:calc(72px + env(safe-area-inset-top));bottom:auto!important}
 </style>
 <script src="supabase.js"></script>
 <script>
@@ -1144,7 +1147,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-18k';
+const MEMO_V='2026-12-18l';
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return !!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
@@ -1647,7 +1650,7 @@ function vFeed(){const s=VM.set.get(FV.setId),n=FV.ids.length;
     const ar=c.src.k==='file'&&c.src.w&&c.src.h?c.src.w+'/'+c.src.h:(c.src.k==='yt'?'16/9':'9/16');
     return '<section class="slide '+(c.src.k==='yt'?'is-yt':'is-file')+'" data-i="'+i+'" data-id="'+esc(c.id)+'"><div class="vbox" style="--ar:'+ar+'"><div class="media"><img class="poster" alt="" referrerpolicy="no-referrer"></div>'
       +(c.src.k==='file'?'<div class="tap" aria-hidden="true"></div>':'')+'<span class="playic" aria-hidden="true">'+ICV.play+'</span><p class="vmsg" hidden></p>'
-      +'<p class="cap"'+(c.title?'':' hidden')+'>'+esc(c.title)+'</p>'
+      +'<p class="cap"'+(c.title?'':' hidden')+'>'+capHTML(c)+'</p>'
       +'<div class="vacts"><button class="vact bulb'+(c.b.t?' has':'')+'" type="button" data-act="vbulb" aria-pressed="false" aria-label="Voir le dos (traduction)" title="Voir le dos (B)">'+ICV.bulb+'</button>'
       +'<button class="vact vstar" type="button" data-act="vfav" aria-pressed="'+(!!c.fav)+'" aria-label="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'" title="Favori (F)">'+STAR+'</button>'
       +'<button class="vact snd" type="button" data-act="vsound" aria-pressed="'+(!FV.muted)+'" aria-label="'+(FV.muted?'Activer le son':'Couper le son')+'" title="Son (M)">'+(FV.muted?ICV.sndOff:ICV.sndOn)+'</button></div>'
@@ -1684,7 +1687,7 @@ async function vSrcURL(c,tok){if(c.src.k!=='file')return null;let b=null;
   if(b)return {url:URL.createObjectURL(b),blob:true};
   if(c.src.path&&Sync.sb&&Sync.user&&navigator.onLine){try{const r=await Sync.sb.storage.from('videos').createSignedUrl(c.src.path,3600);if(!r.error&&r.data&&r.data.signedUrl){VC.ensure(c);return {url:r.data.signedUrl,blob:false}}}catch(e){}}
   return null}
-async function feedActivate(i){const n=FV.ids.length,tok=++FV.tok;FV.i=i;feedStop();closeSheet();const hint=$('.shint');if(hint)hint.hidden=true;
+async function feedActivate(i){const n=FV.ids.length,tok=++FV.tok;document.querySelectorAll('#fscroll .slide.reveal').forEach(x=>{x.classList.remove('reveal');const cp=x.querySelector('.cap'),cc=VM.clip.get(x.dataset.id);if(cp&&cc)cp.hidden=!cc.title});FV.i=i;feedStop();closeSheet();const hint=$('.shint');if(hint)hint.hidden=true;
   const pos=$('#fpos');if(pos)pos.textContent=i<n?(i+1)+' / '+n:'Fin';
   feedPosters(i);if(i>=n)return;
   const c=VM.clip.get(FV.ids[i]),sl=curSlide();if(!c||!sl)return;showMsg(sl,'');
@@ -1730,7 +1733,12 @@ function feedMove(e){const p=FV.pd;if(!p||e.pointerId!==p.id)return;if(Math.abs(
 function feedUp(e){const p=FV.pd;clearTimeout(FV.lp);FV.pd=null;if(!p||e.pointerId!==p.id||p.long)return;if(FV.sheet&&!FV.editing){closeSheet();return}if(!FV.editing)feedToggle()}
 function feedCancel(){clearTimeout(FV.lp);FV.pd=null}
 function feedEdit(c){feedPause();vClipDialog(c.set,c);dlg.addEventListener('close',()=>{if(ui.view==='feed')setTimeout(feedResume,60)},{once:true})}
-function paintBulb(){const b=curSlide()&&curSlide().querySelector('.vact.bulb');if(b)b.setAttribute('aria-pressed',String(FV.sheet))}
+function paintBulb(){const sl=curSlide(),b=sl&&sl.querySelector('.vact.bulb');if(b)b.setAttribute('aria-pressed',String(FV.sheet||sl.classList.contains('reveal')))}
+function capHTML(c){const t=esc(c.title),d=esc(String(c.b.t||'').replace(/\s*\n+\s*/g,' ').trim());return (t?'<span class="cap-t">'+t+'</span>':'')+(d?'<span class="cap-b">'+(t?' : ':'')+d+'</span>':'')}
+function feedBulb(){const c=curClip(),sl=curSlide();if(!c||!sl)return;
+  if(FV.sheet){closeSheet();return}
+  if(!c.b.t){openSheet(true);return}
+  const on=!sl.classList.contains('reveal');sl.classList.toggle('reveal',on);const cap=sl.querySelector('.cap');if(cap)cap.hidden=!c.title&&!on;paintBulb()}
 function openSheet(edit){const c=curClip(),el=$('#vsheet');if(!c||!el)return;if(FV.offRich){FV.offRich();FV.offRich=null}FV.sheet=true;FV.editing=!!edit;el.hidden=false;
   if(!edit){if(FV.wasPlaying)feedResume();
     el.innerHTML='<div class="vs-head"><span class="mono">💡 Dos</span><div class="vs-hb"><button class="btn sm" type="button" data-act="vs-edit">'+(c.b.t?'Modifier':'Écrire la traduction')+'</button><button class="vs-x" type="button" data-act="vs-close" aria-label="Fermer">'+ICV.x+'</button></div></div>'
@@ -1741,12 +1749,12 @@ function openSheet(edit){const c=curClip(),el=$('#vsheet');if(!c||!el)return;if(
     const r=$('#vs-rte');fillEditor(r,c.b);FV.offRich=bindRich(el,r);r.focus();try{const sel=getSelection(),rg=document.createRange();rg.selectNodeContents(r);rg.collapse(false);sel.removeAllRanges();sel.addRange(rg)}catch(x){}}
   paintBulb()}
 function closeSheet(){const el=$('#vsheet');if(FV.offRich){FV.offRich();FV.offRich=null}const was=FV.editing;FV.sheet=false;FV.editing=false;if(el){el.hidden=true;el.innerHTML=''}paintBulb();if(was)feedResume()}
-function sheetSave(){const c=curClip(),r=$('#vs-rte');if(!c||!r)return;const B=readEditor(r),b={t:B.t};if(B.r)b.r=B.r;VS.updateClip(c.id,{b});closeSheet();openSheet(false);toast(b.t?'Traduction enregistrée.':'Traduction effacée.')}
+function sheetSave(){const c=curClip(),r=$('#vs-rte');if(!c||!r)return;const B=readEditor(r),b={t:B.t};if(B.r)b.r=B.r;VS.updateClip(c.id,{b});closeSheet();const sl=curSlide();if(sl&&b.t){sl.classList.add('reveal');const cp=sl.querySelector('.cap');if(cp){cp.innerHTML=capHTML(VM.clip.get(c.id)||c);cp.hidden=false}paintBulb()}toast(b.t?'Traduction enregistrée.':'Traduction effacée.')}
 function feedRefresh(){if(!FV.on)return;const gone=FV.ids.filter(id=>!VM.clip.has(id));
   if(gone.length){const keep=FV.ids[FV.i];FV.ids=FV.ids.filter(id=>VM.clip.has(id));if(!FV.ids.length){feedQuit();return}let ni=FV.ids.indexOf(keep);if(ni<0)ni=Math.min(FV.i,FV.ids.length-1);FV.start=Math.max(0,ni);feedStop();closeSheet();render();return}
   FV.ids.forEach((id,i)=>{const c=VM.clip.get(id),sl=document.querySelector('#fscroll .slide[data-i="'+i+'"]');if(!c||!sl)return;
     const st=sl.querySelector('.vstar');if(st){st.setAttribute('aria-pressed',String(!!c.fav));st.setAttribute('aria-label',c.fav?'Retirer des favoris':'Ajouter aux favoris')}
-    const bl=sl.querySelector('.vact.bulb');if(bl)bl.classList.toggle('has',!!c.b.t);const cap=sl.querySelector('.cap');if(cap){cap.textContent=c.title;cap.hidden=!c.title}});
+    const bl=sl.querySelector('.vact.bulb');if(bl)bl.classList.toggle('has',!!c.b.t);const cap=sl.querySelector('.cap');if(cap){cap.innerHTML=capHTML(c);cap.hidden=!c.title&&!(sl.classList.contains('reveal')&&c.b.t)}});
   if(FV.sheet&&!FV.editing)openSheet(false)}
 function feedTeardown(){feedStop();closeSheet();FV.on=false;FV.i=-1;document.body.classList.remove('feeding')}
 function feedQuit(fromPop){const id=FV.setId;feedTeardown();ui.view=FV.from!=='vhome'&&VM.set.has(id)?'vset':'vhome';ui.vsetId=id;render({top:true});
@@ -1789,10 +1797,10 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'feed-prev':feedStep(-1);break;
     case 'feed-next':feedStep(1);break;
     case 'feed-again':if(FV.setId){FV.start=0;FV.ids=shuffle(FV.ids);feedStop();closeSheet();FV.i=-1;render()}break;
-    case 'vbulb':if(FV.sheet)closeSheet();else openSheet(false);break;
+    case 'vbulb':feedBulb();break;
     case 'vs-close':closeSheet();break;
     case 'vs-edit':openSheet(true);break;
-    case 'vs-cancel':closeSheet();openSheet(false);break;
+    case 'vs-cancel':closeSheet();break;
     case 'vs-save':sheetSave();break;
     case 'vfav':{const c=curClip();if(c){VS.updateClip(c.id,{fav:!c.fav});const n=VM.clip.get(c.id);toast(n&&n.fav?'Ajouté aux favoris.':'Retiré des favoris.')}}break;
     case 'vsound':feedSound(FV.muted);break;
@@ -1803,7 +1811,7 @@ document.addEventListener('keydown',e=>{if(ui.view!=='feed'||!FV.on||dlg.open||d
   if(k==='ArrowDown'||k==='j'||k==='PageDown'){e.preventDefault();feedStep(1)}
   else if(k==='ArrowUp'||k==='k'||k==='PageUp'){e.preventDefault();feedStep(-1)}
   else if(k===' '){if(tg&&tg.closest&&tg.closest('#vsheet,dialog'))return;e.preventDefault();feedToggle()}
-  else if(k==='b'||k==='B'){e.preventDefault();if(FV.sheet)closeSheet();else openSheet(false)}
+  else if(k==='b'||k==='B'){e.preventDefault();feedBulb()}
   else if(k==='f'||k==='F'){e.preventDefault();const c=curClip();if(c)VS.updateClip(c.id,{fav:!c.fav})}
   else if(k==='m'||k==='M'){e.preventDefault();feedSound(FV.muted)}
   else if(k==='Escape'){e.preventDefault();if(FV.sheet)closeSheet();else feedQuit(false)}});
