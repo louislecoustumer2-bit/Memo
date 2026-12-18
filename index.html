@@ -135,6 +135,7 @@ textarea{resize:vertical}
 .lbl{position:absolute;top:15px;left:18px}
 .face-body{margin:auto;padding:54px 28px 34px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:100%}
 .face-body img{display:block;max-width:100%;max-height:230px;border-radius:10px;object-fit:contain}
+.wpick{display:grid;gap:8px;margin-top:8px}.wpick[hidden],.imgbtns [hidden]{display:none}.wrow{display:flex;gap:8px}.wrow input{flex:1;min-width:0}.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;max-height:300px;overflow:auto}.wgrid button{border:1px solid var(--line,#ddd);border-radius:8px;padding:4px;background:#fff;display:flex;flex-direction:column;gap:4px;font:inherit;font-size:.72rem;line-height:1.2;text-align:left;cursor:pointer;color:inherit}.wgrid button:hover{border-color:var(--accent,#0B6B4F)}.wgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#f2f2f2}.wmsg{margin:0}
 .pvimg{display:inline-block;height:30px;max-width:64px;vertical-align:middle;border-radius:4px;margin-left:8px;object-fit:cover;font-size:1rem;line-height:30px}
 .face-body p{font:400 clamp(1.45rem,4.4vw,2.15rem)/1.3 var(--fb);white-space:pre-wrap;overflow-wrap:anywhere}
 .face-body strong,.item strong,.missed strong,.ansbox strong{font-weight:700}
@@ -895,7 +896,7 @@ function cardDialog(deckId,c,draft){
   if(draft){fs=side(draft.fs||{t:draft.ft||''});bs=side(draft.bs||{t:draft.bt||''});if(typeof draft.fimg==='string')ed.f.img=draft.fimg;if(typeof draft.bimg==='string')ed.b.img=draft.bimg}
   const imgOK=mode==='local'||(mode==='db'&&!!D.assets);
   const face=(k,lab,ph)=>'<fieldset class="facebox paper" data-face="'+k+'"><legend class="mono">'+lab+'</legend><div class="tb" role="toolbar" aria-label="Mise en forme du '+lab.toLowerCase()+'"><button class="tbb" type="button" data-fmt="bold" data-for="'+k+'" aria-pressed="false" aria-label="Gras" title="Gras (Ctrl + B)">G</button><button class="tbb" type="button" data-fmt="g" data-for="'+k+'" aria-pressed="false" aria-label="Vert" title="Vert"><i class="sw g"></i></button><button class="tbb" type="button" data-fmt="r" data-for="'+k+'" aria-pressed="false" aria-label="Rouge" title="Rouge"><i class="sw r"></i></button><button class="tbb" type="button" data-fmt="u" data-for="'+k+'" aria-pressed="false" aria-label="Bleu" title="Bleu"><i class="sw u"></i></button><button class="tbb clr" type="button" data-fmt="clear" data-for="'+k+'" aria-label="Effacer la mise en forme" title="Effacer la mise en forme">Effacer</button></div><div class="rte" id="ed-'+k+'" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte du '+lab.toLowerCase()+'" data-side="'+k+'" data-ph="'+ph+'"></div>'
-    +(imgOK?'<div class="imgz" data-side="'+k+'"><div class="pv"></div><div class="imgbtns"><button class="btn sm" type="button" data-pick="'+k+'">Ajouter une image</button><button class="btn ghost sm" type="button" data-clear="'+k+'" hidden>Retirer</button></div><input type="file" id="fi-'+k+'" accept="image/jpeg,image/png,image/webp,image/gif" hidden></div>':'')+'</fieldset>';
+    +(imgOK?'<div class="imgz" data-side="'+k+'"><div class="pv"></div><div class="imgbtns"><button class="btn sm" type="button" data-pick="'+k+'">Ajouter une image</button><button class="btn ghost sm" type="button" data-wiki="'+k+'" title="Chercher une image sur Wikipédia">Wikipédia</button><button class="btn ghost sm" type="button" data-clear="'+k+'" hidden>Retirer</button></div><input type="file" id="fi-'+k+'" accept="image/jpeg,image/png,image/webp,image/gif" hidden></div><div class="wpick" data-wp="'+k+'" hidden></div>':'')+'</fieldset>';
   let offSel=null;const clean=()=>{if(offSel)offSel();for(const k of ['f','b'])if(ed[k].url){URL.revokeObjectURL(ed[k].url);ed[k].url=''}};
   openDlg('<div class="dlg"><h2>'+(c?'Modifier la carte':'Nouvelle carte')+'</h2><div class="faces">'+face('f','Recto','Terme ou question')+face('b','Verso','Définition ou réponse')+'</div>'
    +'<p class="hint">Sélectionne un passage, puis G pour le mettre en gras ou une pastille pour le colorer.'+(imgOK?' Images JPG, PNG, WebP ou GIF : bouton, glisser-déposer ou coller dans une face.':' Les images ne sont pas disponibles ici.')+' Ctrl + Entrée pour enregistrer.</p>'
@@ -920,6 +921,15 @@ function cardDialog(deckId,c,draft){
   const setImg=async(k,file)=>{err.textContent='';try{const bl=await squeeze(file,mode==='db'?1400:900,mode==='db'?.86:.8);if(ed[k].url)URL.revokeObjectURL(ed[k].url);ed[k].blob=bl;ed[k].url=URL.createObjectURL(bl);ed[k].img='';paintZ(k)}catch(x){err.textContent=x.message||'Cette image est illisible.'}};
   for(const k of ['f','b']){const z=dlg.querySelector('.imgz[data-side="'+k+'"]');if(!z)continue;paintZ(k);
     z.querySelector('[data-pick]').onclick=()=>$('#fi-'+k).click();
+    const wb=z.querySelector('[data-wiki]'),wp=dlg.querySelector('.wpick[data-wp="'+k+'"]');
+    if(wb&&wp)wb.onclick=()=>{if(!wp.hidden){wp.hidden=true;return}const q=(readEditor(eds[k]).t||readEditor(eds[k==='f'?'b':'f']).t||'').replace(/\s+/g,' ').trim().slice(0,80);
+      wp.hidden=false;wp.innerHTML='<div class="wrow"><input type="search" class="wq" aria-label="Recherche Wikipédia" value="'+esc(q)+'" placeholder="Que chercher ?"><button class="btn sm" type="button" data-wgo>Chercher</button></div><div class="wgrid" role="list"></div><p class="hint wmsg"></p>';
+      const inp=wp.querySelector('.wq'),grid=wp.querySelector('.wgrid'),msg=wp.querySelector('.wmsg');
+      const run=async()=>{const qq=inp.value.trim();if(!qq)return;grid.innerHTML='';msg.textContent='Recherche…';const res=await wikiSearch(qq);
+        if(!wp.isConnected)return;msg.textContent=res.length?'Touche une image pour l’ajouter.':'Aucune image trouvée : essaie un autre mot.';
+        grid.innerHTML=res.map((x,i)=>'<button type="button" role="listitem" data-wi="'+i+'"><img src="'+esc(x.thumb)+'" alt="" loading="lazy" referrerpolicy="no-referrer"><span>'+esc(x.title)+'</span></button>').join('');
+        grid.querySelectorAll('[data-wi]').forEach(b=>b.onclick=async()=>{const x=res[+b.dataset.wi];msg.textContent='Ajout…';const u=(await wikiBig(x))||x.thumb;if(ed[k].url)URL.revokeObjectURL(ed[k].url);ed[k].blob=null;ed[k].url='';ed[k].img=u;paintZ(k);wp.hidden=true})};
+      wp.querySelector('[data-wgo]').onclick=run;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run()}};run()};
     z.querySelector('[data-clear]').onclick=()=>{if(ed[k].url)URL.revokeObjectURL(ed[k].url);ed[k].blob=null;ed[k].url='';ed[k].img='';paintZ(k)};
     $('#fi-'+k).onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)setImg(k,f)};
     const fs=z.closest('.facebox');fs.ondragover=e=>{if(e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files')){e.preventDefault();z.classList.add('over')}};fs.ondragleave=()=>z.classList.remove('over');fs.ondrop=e=>{z.classList.remove('over');const f=e.dataTransfer&&e.dataTransfer.files[0];if(!f)return;e.preventDefault();e.stopPropagation();setImg(k,f)}}
@@ -974,11 +984,26 @@ async function montage(urls){const ims=[];
     return cv.toDataURL('image/jpeg',.85)}
   catch(e){return ''}
   finally{for(const o of ims)URL.revokeObjectURL(o.u)}}
+async function wikiSearch(q){const out=[];
+  for(const lang of ['fr','en']){try{const r=await fetchT('https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=search&gsrnamespace=0&gsrlimit=12&prop=pageimages&piprop=thumbnail&pithumbsize=330&gsrsearch='+encodeURIComponent(q),{credentials:'omit'},12000);if(!r.ok)continue;const j=await r.json();
+      const ps=(((j&&j.query)||{}).pages||[]).filter(p=>p.thumbnail&&isUrl(p.thumbnail.source)).sort((a,b)=>(a.index||0)-(b.index||0));for(const p of ps)out.push({lang,title:p.title,thumb:p.thumbnail.source})}catch(e){}
+    if(out.length>=6)break}
+  return out.slice(0,18)}
+async function wikiBig(x){try{const r=await fetchT('https://'+x.lang+'.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=960&titles='+encodeURIComponent(x.title),{credentials:'omit'},12000);const j=await r.json();const p=(((j&&j.query)||{}).pages||[])[0];const u=p&&p.thumbnail&&p.thumbnail.source;return isUrl(u)?u:''}catch(e){return ''}}
+const imgOK=(u,ms=9000)=>new Promise(res=>{const im=new Image();let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(t);im.onload=im.onerror=null;res(v)};const t=setTimeout(()=>fin(false),ms);im.referrerPolicy='no-referrer';im.onload=()=>fin(im.naturalWidth>0);im.onerror=()=>fin(false);im.src=u});
+async function checkUrls(urls){const ok=new Map(),host=new Map(),list=[...new Set(urls)];let i=0;
+  const hostOf=u=>{try{return new URL(u).host}catch(e){return ''}};
+  const worker=async()=>{while(i<list.length){const u=list[i++],h=hostOf(u),st=host.get(h)||{ok:0,ko:0};host.set(h,st);
+      if(st.ko>=4&&!st.ok){ok.set(u,false);continue}
+      const v=await imgOK(u);ok.set(u,v);v?st.ok++:st.ko++}};
+  await Promise.all(Array.from({length:Math.min(6,list.length)},worker));return ok}
 async function resolveImgs(lists,prog){const refs=[],seen=new Set();
   for(const l of lists)for(const u of l){const w=wikiRef(u);if(w&&!seen.has(wkey(w))){seen.add(wkey(w));refs.push(w)}}
   const th=refs.length?await wikiThumbs(refs):new Map(),res=new Map(),memo=new Map(),N=lists.length;let i=0;
+  const direct=[];for(const l of lists){const d=l.filter(u=>!wikiRef(u)&&isUrl(u));if(d.length===1&&l.length===1)direct.push(d[0])}
+  const okDirect=direct.length?await checkUrls(direct):new Map();
   for(const l of lists){const urls=l.map(u=>{const w=wikiRef(u);return w?th.get(wkey(w))||'':u}).filter(isUrl);let v='';
-    if(urls.length===1)v=urls[0];else if(urls.length>1){const k=urls.join(' ');if(memo.has(k))v=memo.get(k);else{v=(await montage(urls))||urls[0];memo.set(k,v)}}
+    if(urls.length===1)v=okDirect.get(urls[0])===false?'':urls[0];else if(urls.length>1){const k=urls.join(' ');if(memo.has(k))v=memo.get(k);else{v=(await montage(urls))||urls[0];memo.set(k,v)}}
     res.set(l,v);i++;if(prog&&(i%20===0||i===N))prog(i,N)}
   return res}
 
@@ -1207,7 +1232,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-18n';
+const MEMO_V='2026-12-18p';
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return !!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
