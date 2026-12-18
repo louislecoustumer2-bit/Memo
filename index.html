@@ -636,7 +636,7 @@ function snapBack(){const sw=$('#sw');if(!sw)return;sw.style.transition='transfo
 function swipeTo(dir){const s=session;if(!s||s.mode!=='flip'||swiping)return;if(dir<0&&s.i<=0){snapBack();return}
   const sw=$('#sw'),done=()=>{swiping=false;s.i+=dir;s.cur=null;enterAnim=true;render({focus:true})};
   if(!sw||reduced()){done();return}
-  swiping=true;sw.style.transition='transform .22s ease-in, opacity .22s ease-in';sw.style.transform='translateX('+(dir*115)+'%) rotate('+(dir*12)+'deg)';sw.style.opacity='0';setTimeout(done,230)}
+  swiping=true;sw.style.transition='transform .22s ease-in, opacity .22s ease-in';sw.style.transform='translateX('+(-dir*115)+'%) rotate('+(-dir*12)+'deg)';sw.style.opacity='0';setTimeout(done,230)}
 function bindSwipe(){const sw=$('#sw'),fc=$('#fc');if(!sw||!fc)return;let st=null;
   fc.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||swiping||(e.pointerType==='mouse'&&e.button!==0))return;st={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,drag:false}});
   fc.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
@@ -645,7 +645,7 @@ function bindSwipe(){const sw=$('#sw'),fc=$('#fc');if(!sw||!fc)return;let st=nul
   const end=e=>{if(!st||e.pointerId!==st.id)return;const s0=st;st=null;
     if(!s0.drag){if(e.type==='pointerup'){noClickUntil=performance.now()+450;flip()}return}
     noClickUntil=performance.now()+450;const dx=e.clientX-s0.x,v=Math.abs(dx)/Math.max(1,performance.now()-s0.t),w=sw.offsetWidth||400;
-    if(e.type==='pointerup'&&(Math.abs(dx)>w*.22||(v>.55&&Math.abs(dx)>40)))swipeTo(dx>0?1:-1);else snapBack()};
+    if(e.type==='pointerup'&&(Math.abs(dx)>w*.22||(v>.55&&Math.abs(dx)>40)))swipeTo(dx<0?1:-1);else snapBack()};
   fc.addEventListener('pointerup',end);fc.addEventListener('pointercancel',end);
   fc.addEventListener('click',()=>{if(performance.now()<noClickUntil)return;flip()});
   let ts=null;
@@ -654,7 +654,7 @@ function bindSwipe(){const sw=$('#sw'),fc=$('#fc');if(!sw||!fc)return;let st=nul
     if(!ts.drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.1){ts.drag=true;sw.style.transition='none'}else{if(Math.abs(dy)>12)ts.dead=true;return}}
     if(e.cancelable)e.preventDefault();ts.dx=dx;sw.style.transform='translateX('+dx+'px) rotate('+(dx/24).toFixed(2)+'deg)';sw.style.opacity=String(Math.max(.4,1-Math.abs(dx)/800))},{passive:false});
   const tend=e=>{if(!ts)return;const s0=ts;ts=null;if(!s0.drag)return;noClickUntil=performance.now()+450;const dx=s0.dx||0,v=Math.abs(dx)/Math.max(1,performance.now()-s0.t),w=sw.offsetWidth||400;
-    if(e.type==='touchend'&&(Math.abs(dx)>w*.2||(v>.45&&Math.abs(dx)>35)))swipeTo(dx>0?1:-1);else snapBack()};
+    if(e.type==='touchend'&&(Math.abs(dx)>w*.2||(v>.45&&Math.abs(dx)>35)))swipeTo(dx<0?1:-1);else snapBack()};
   fc.addEventListener('touchend',tend);fc.addEventListener('touchcancel',tend)}
 function pick(n){const s=session,k=s&&s.cur;if(!k||k.pick!=null||!k.opts||!k.opts[n])return;k.pick=n;const it=s.queue[s.i],ok=k.opts[n].ok;firstTry(it,ok);render({focus:true})}
 function nextQ(){const s=session;if(!s)return;s.i++;s.cur=null;render({focus:true,top:true})}
