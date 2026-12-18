@@ -123,7 +123,7 @@ textarea{resize:vertical}
 .flip.still{transition:none}
 .scene{position:relative}
 .under{position:absolute;inset:0;border-radius:18px;background:#fff;border:1px solid #D9DFDB;transform:translate(8px,9px) rotate(1.4deg);box-shadow:0 22px 40px -30px rgb(0 0 0/.55)}
-.swipe,.swipe *{touch-action:pan-y}
+.swipe,.swipe *{touch-action:pan-y;-webkit-touch-callout:none}
 .swipe{position:relative;z-index:1;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .swipe.enter{animation:enter .2s ease-out}
 @keyframes enter{from{transform:scale(.95);opacity:.35}to{transform:none;opacity:1}}
@@ -637,23 +637,27 @@ function swipeTo(dir){const s=session;if(!s||s.mode!=='flip'||swiping)return;if(
   const sw=$('#sw'),done=()=>{swiping=false;s.i+=dir;s.cur=null;enterAnim=true;render({focus:true})};
   if(!sw||reduced()){done();return}
   swiping=true;sw.style.transition='transform .22s ease-in, opacity .22s ease-in';sw.style.transform='translateX('+(-dir*115)+'%) rotate('+(-dir*12)+'deg)';sw.style.opacity='0';setTimeout(done,230)}
-function bindSwipe(){const sw=$('#sw'),fc=$('#fc');if(!sw||!fc)return;let st=null;
-  fc.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||swiping||(e.pointerType==='mouse'&&e.button!==0))return;st={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,drag:false}});
+function editCurrent(){const s=session;if(!s||!sys.writable||s.i>=s.queue.length)return;const c=M.cards.get(s.queue[s.i].c);if(!c)return;
+  try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}
+  cardDialog(c.deck,c);dlg.addEventListener('close',()=>{if(ui.view==='study'&&session)render({})},{once:true})}
+function bindSwipe(){const sw=$('#sw'),fc=$('#fc');if(!sw||!fc)return;let st=null,lpT=0;
+  fc.addEventListener('contextmenu',e=>e.preventDefault());
+  fc.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||swiping||(e.pointerType==='mouse'&&e.button!==0))return;st={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,drag:false};const me=st;clearTimeout(lpT);lpT=setTimeout(()=>{if(st===me&&!me.drag){st=null;noClickUntil=performance.now()+700;snapBack();editCurrent()}},600)});
   fc.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
-    if(!st.drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2){st.drag=true;try{fc.setPointerCapture(e.pointerId)}catch(x){}sw.style.transition='none'}else{if(Math.abs(dy)>14)st=null;return}}
+    if(Math.abs(dx)>10||Math.abs(dy)>10)clearTimeout(lpT);if(!st.drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2){st.drag=true;try{fc.setPointerCapture(e.pointerId)}catch(x){}sw.style.transition='none'}else{if(Math.abs(dy)>14)st=null;return}}
     sw.style.transform='translateX('+dx+'px) rotate('+(dx/24).toFixed(2)+'deg)';sw.style.opacity=String(Math.max(.4,1-Math.abs(dx)/800))});
-  const end=e=>{if(!st||e.pointerId!==st.id)return;const s0=st;st=null;
+  const end=e=>{clearTimeout(lpT);if(!st||e.pointerId!==st.id)return;const s0=st;st=null;
     if(!s0.drag){if(e.type==='pointerup'){noClickUntil=performance.now()+450;flip()}return}
     noClickUntil=performance.now()+450;const dx=e.clientX-s0.x,v=Math.abs(dx)/Math.max(1,performance.now()-s0.t),w=sw.offsetWidth||400;
     if(e.type==='pointerup'&&(Math.abs(dx)>w*.22||(v>.55&&Math.abs(dx)>40)))swipeTo(dx<0?1:-1);else snapBack()};
   fc.addEventListener('pointerup',end);fc.addEventListener('pointercancel',end);
   fc.addEventListener('click',()=>{if(performance.now()<noClickUntil)return;flip()});
   let ts=null;
-  fc.addEventListener('touchstart',e=>{if(swiping||e.touches.length!==1){ts=null;return}const t=e.touches[0];ts={x:t.clientX,y:t.clientY,t:performance.now(),drag:false,dead:false}},{passive:true});
-  fc.addEventListener('touchmove',e=>{if(!ts||ts.dead)return;const t=e.touches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;
+  fc.addEventListener('touchstart',e=>{if(swiping||e.touches.length!==1){ts=null;return}const t=e.touches[0];ts={x:t.clientX,y:t.clientY,t:performance.now(),drag:false,dead:false};const me=ts;clearTimeout(lpT);lpT=setTimeout(()=>{if(ts===me&&!me.drag){ts=null;noClickUntil=performance.now()+700;snapBack();editCurrent()}},550)},{passive:true});
+  fc.addEventListener('touchmove',e=>{if(!ts||ts.dead)return;const t=e.touches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;if(Math.abs(dx)>10||Math.abs(dy)>10)clearTimeout(lpT);
     if(!ts.drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.1){ts.drag=true;sw.style.transition='none'}else{if(Math.abs(dy)>12)ts.dead=true;return}}
     if(e.cancelable)e.preventDefault();ts.dx=dx;sw.style.transform='translateX('+dx+'px) rotate('+(dx/24).toFixed(2)+'deg)';sw.style.opacity=String(Math.max(.4,1-Math.abs(dx)/800))},{passive:false});
-  const tend=e=>{if(!ts)return;const s0=ts;ts=null;if(!s0.drag)return;noClickUntil=performance.now()+450;const dx=s0.dx||0,v=Math.abs(dx)/Math.max(1,performance.now()-s0.t),w=sw.offsetWidth||400;
+  const tend=e=>{clearTimeout(lpT);if(!ts)return;const s0=ts;ts=null;if(!s0.drag)return;noClickUntil=performance.now()+450;const dx=s0.dx||0,v=Math.abs(dx)/Math.max(1,performance.now()-s0.t),w=sw.offsetWidth||400;
     if(e.type==='touchend'&&(Math.abs(dx)>w*.2||(v>.45&&Math.abs(dx)>35)))swipeTo(dx<0?1:-1);else snapBack()};
   fc.addEventListener('touchend',tend);fc.addEventListener('touchcancel',tend)}
 function pick(n){const s=session,k=s&&s.cur;if(!k||k.pick!=null||!k.opts||!k.opts[n])return;k.pick=n;const it=s.queue[s.i],ok=k.opts[n].ok;firstTry(it,ok);render({focus:true})}
@@ -969,7 +973,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-18c';
+const MEMO_V='2026-12-18d';
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const Sync={sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return !!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
