@@ -435,6 +435,10 @@ body.feeding #toast{z-index:80}
 .cback-ok{display:flex;justify-content:flex-end}
 .clip-thumb{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .clip-thumb img{-webkit-user-drag:none;pointer-events:none}
+/* Accès rapide (appli) : toucher un set le lance ; le crayon ouvre la liste */
+.tile-edit{display:none;position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid #D9DFDB;background:#fff;color:#0A0A0A;place-items:center;cursor:pointer;box-shadow:0 2px 8px -2px rgb(0 0 0/.25)}
+.tile-edit svg{width:19px;height:19px}
+@media (max-width:700px),(display-mode:standalone){.tile-edit{display:grid}.set-face:not(.vtile) .mono{padding-right:44px}.vtile .tile-edit{top:18px;right:18px}}
 </style>
 <script src="supabase.js"></script>
 <script>
@@ -677,10 +681,10 @@ function vHome(){
   if(!M.decks.length)return vWelcome();
   let nf=0;for(const c of M.cards.values())if(c.fav)nf++;
   const tiles=M.decks.map(d=>{const cs=M.by.get(d.id)||[],fv=favs(d.id).length;
-    return '<article class="set"><div class="set-face paper"><p class="mono">'+pl(cs.length,'carte')+'</p>'
+    return '<article class="set"><div class="set-face paper"><button class="tile-edit" type="button" data-act="open-list" data-id="'+esc(d.id)+'" aria-label="Modifier « '+esc(d.title)+' » (liste des cartes)" title="Liste des cartes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><p class="mono">'+pl(cs.length,'carte')+'</p>'
     +'<h2><button class="set-open" type="button" data-act="open" data-id="'+esc(d.id)+'">'+esc(d.title)+'</button></h2>'
     +(d.desc?'<p class="set-desc">'+esc(d.desc)+'</p>':'')
-    +'<div class="set-foot">'+(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>')+'</div></div></article>'}).join('');
+    +'<div class="set-foot">'+(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>')+'<button class="ibtn vtrash" type="button" data-act="del-deck-home" data-id="'+esc(d.id)+'" aria-label="Supprimer le set « '+esc(d.title)+' »" title="Supprimer le set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/></svg></button></div></div></article>'}).join('');
   return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+' · '+pl(nf,'favori')+'</p></div>'
    +'<div class="row-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button><button class="btn" type="button" data-act="import"'+dis()+'>Importer un CSV</button><button class="btn" type="button" data-act="import-backup">Importer une sauvegarde</button><button class="btn ghost" type="button" data-act="export-all">Tout exporter</button></div></section>'
    +'<div class="grid">'+tiles+'</div>'
@@ -826,7 +830,8 @@ function bindSwipe(){const sw=$('#sw'),fc=$('#fc');if(!sw||!fc)return;let st=nul
   fc.addEventListener('touchend',tend);fc.addEventListener('touchcancel',tend)}
 function pick(n){const s=session,k=s&&s.cur;if(!k||k.pick!=null||!k.opts||!k.opts[n])return;k.pick=n;const it=s.queue[s.i],ok=k.opts[n].ok;firstTry(it,ok);render({focus:true})}
 function nextQ(){const s=session;if(!s)return;s.i++;s.cur=null;render({focus:true,top:true})}
-function leave(){const s=session,id=s&&s.deckId;session=null;if(id&&M.deck.has(id))go('deck',id);else go('home')}
+function leave(){const s=session,id=s&&s.deckId;session=null;if(ui.studyFrom==='home'){ui.studyFrom='';go('home')}else if(id&&M.deck.has(id))go('deck',id);else go('home')}
+const appMode=()=>{try{return matchMedia('(max-width:700px), (display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 
 /* ===== CSV ===== */
 function decodeBytes(buf){const u=new Uint8Array(buf);
@@ -1066,7 +1071,9 @@ document.addEventListener('click',async e=>{
   const a=el.dataset.act,d=M.deck.get(ui.deckId);
   switch(a){
     case 'home':go('home');break;
-    case 'open':go('deck',el.dataset.id);break;
+    case 'open':{const id=el.dataset.id;if(appMode()&&(M.by.get(id)||[]).length){ui.deckId=id;ui.scope='all';ui.q='';ui.limit=200;ui.studyFrom='home';launch('flip');if(ui.view!=='study')go('deck',id)}else go('deck',id)}break;
+    case 'open-list':go('deck',el.dataset.id);break;
+    case 'del-deck-home':{const x=M.deck.get(el.dataset.id);if(x&&await confirmBox('Supprimer « '+x.title+' » et ses '+pl((M.by.get(x.id)||[]).length,'carte')+' ? C’est définitif.')){if(await S.deleteDeck(x.id))toast('Set supprimé.')}}break;
     case 'new-deck':if(sys.writable)deckDialog(null);break;
     case 'sample':if(sys.writable)makeSample();break;
     case 'import':if(sys.writable)importDialog(ui.view==='deck'?ui.deckId:null);break;
@@ -1076,7 +1083,7 @@ document.addEventListener('click',async e=>{
     case 'del-deck':if(d&&await confirmBox('Supprimer « '+d.title+' » et ses '+pl((M.by.get(d.id)||[]).length,'carte')+' ? C’est définitif.')){const ok=await S.deleteDeck(d.id);go('home');if(ok)toast('Set supprimé.')}break;
     case 'scope':ui.scope=el.dataset.v;ui.notice='';render();break;
     case 'dir':prefs.dir=el.dataset.v;savePrefs();ui.notice='';render();break;
-    case 'start':launch(el.dataset.mode);break;
+    case 'start':ui.studyFrom='deck';launch(el.dataset.mode);break;
     case 'add-card':if(d)cardDialog(d.id,null);break;
     case 'edit-card':{const c=M.cards.get(el.dataset.id);if(c)cardDialog(c.deck,c)}break;
     case 'del-card':{const c=M.cards.get(el.dataset.id);if(c&&await confirmBox('Supprimer cette carte ? C’est définitif.')){if(await S.deleteCard(c.id))toast('Carte supprimée.')}}break;
@@ -1137,7 +1144,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-18j';
+const MEMO_V='2026-12-18k';
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return !!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
@@ -1480,7 +1487,7 @@ function vVHome(){const sets=VM.sets;
     +'<div class="row-btns"><button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button></div></section>'+vFoot();
   let nc=0,nf=0;for(const c of VM.clip.values()){nc++;if(c.fav)nf++}
   const tiles=sets.map(s=>{const cs=VM.by.get(s.id)||[],fv=cs.filter(c=>c.fav).length,th=cs.map(vThumb).filter(Boolean).slice(0,3);
-    return '<article class="set"><div class="set-face paper vtile"><div class="vthumbs n'+th.length+'">'+(th.length?th.map(t=>'<img src="'+esc(t)+'" alt="" loading="lazy" referrerpolicy="no-referrer">').join(''):'<span class="vth-empty">'+ICV.film+'</span>')+'</div>'
+    return '<article class="set"><div class="set-face paper vtile"><button class="tile-edit" type="button" data-act="vlist" data-id="'+esc(s.id)+'" aria-label="Modifier « '+esc(s.title)+' » (liste des extraits)" title="Liste des extraits">'+ICV.edit+'</button><div class="vthumbs n'+th.length+'">'+(th.length?th.map(t=>'<img src="'+esc(t)+'" alt="" loading="lazy" referrerpolicy="no-referrer">').join(''):'<span class="vth-empty">'+ICV.film+'</span>')+'</div>'
       +'<p class="mono">'+pl(cs.length,'extrait')+'</p><h2><button class="set-open" type="button" data-act="vopen" data-id="'+esc(s.id)+'">'+esc(s.title)+'</button></h2>'
       +(s.desc?'<p class="set-desc">'+esc(s.desc)+'</p>':'')
       +'<div class="set-foot">'+(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>')
@@ -1625,12 +1632,12 @@ var FV={on:false,ids:[],setId:null,start:0,i:-1,el:null,url:'',urlBlob:false,yt:
 try{FV.muted=localStorage.getItem('memo-vmute')==='1'}catch(e){}
 function feedVideo(){if(!FV.el){const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.loop=true;v.preload='auto';v.className='fvid';v.disablePictureInPicture=true;v.setAttribute('disableremoteplayback','');
     v.addEventListener('play',()=>setPaused(curSlide(),false));v.addEventListener('pause',()=>{if(!v.ended)setPaused(curSlide(),true)});FV.el=v}return FV.el}
-function vStart(setId,fromId){const all=VM.by.get(setId)||[];let cs=vList(setId);
+function vStart(setId,fromId,from){const all=VM.by.get(setId)||[];let cs=vList(setId);
   if(fromId&&!cs.some(c=>c.id===fromId))cs=all.slice();
   if(!cs.length){toast(ui.vscope==='fav'?'Aucun extrait en favori.':(ui.vq?'Aucun extrait ne correspond à ta recherche.':'Ajoute d’abord des extraits.'));return}
   let ids=cs.map(c=>c.id),start=0;
   if(vprefs.order==='rand'){ids=shuffle(ids);if(fromId)ids=[fromId].concat(ids.filter(x=>x!==fromId))}else if(fromId)start=Math.max(0,ids.indexOf(fromId));
-  FV.ids=ids;FV.setId=setId;FV.start=start;FV.i=-1;
+  FV.ids=ids;FV.setId=setId;FV.start=start;FV.i=-1;FV.from=from||'vset';
   const v=feedVideo();v.muted=FV.muted;try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
   VS.touchSet(setId);ui.view='feed';ui.vsetId=setId;
   if(!FV.pushed){try{history.pushState({memo:'feed'},'');FV.pushed=true}catch(e){}}
@@ -1742,7 +1749,7 @@ function feedRefresh(){if(!FV.on)return;const gone=FV.ids.filter(id=>!VM.clip.ha
     const bl=sl.querySelector('.vact.bulb');if(bl)bl.classList.toggle('has',!!c.b.t);const cap=sl.querySelector('.cap');if(cap){cap.textContent=c.title;cap.hidden=!c.title}});
   if(FV.sheet&&!FV.editing)openSheet(false)}
 function feedTeardown(){feedStop();closeSheet();FV.on=false;FV.i=-1;document.body.classList.remove('feeding')}
-function feedQuit(fromPop){const id=FV.setId;feedTeardown();ui.view=VM.set.has(id)?'vset':'vhome';ui.vsetId=id;render({top:true});
+function feedQuit(fromPop){const id=FV.setId;feedTeardown();ui.view=FV.from!=='vhome'&&VM.set.has(id)?'vset':'vhome';ui.vsetId=id;render({top:true});
   if(!fromPop&&FV.pushed){FV.pushed=false;try{history.back()}catch(e){}}else FV.pushed=false}
 addEventListener('popstate',()=>{if(ui.view==='feed'){if(dlg.open)dlg.close();FV.pushed=false;feedQuit(true)}});
 document.addEventListener('visibilitychange',()=>{if(ui.view!=='feed'||!FV.on)return;if(document.visibilityState==='hidden')feedPause();else if(!dlg.open&&!FV.editing)feedResume()});
@@ -1758,7 +1765,8 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'sec':if(el.dataset.v==='videos'){if(ui.view!=='vhome')vgo('vhome')}else if(ui.view!=='home'){if(FV.on)feedTeardown();go('home')}break;
     case 'brand':if(ui.sec==='videos')vgo('vhome');else go('home');break;
     case 'vhome':vgo('vhome');break;
-    case 'vopen':vgo('vset',el.dataset.id);break;
+    case 'vopen':{const id=el.dataset.id;if(appMode()&&(VM.by.get(id)||[]).length){if(id!==ui.vsetId){ui.vscope='all';ui.vq='';ui.vsearch=false}ui.vsetId=id;vStart(id,null,'vhome');if(ui.view!=='feed')vgo('vset',id)}else vgo('vset',id)}break;
+    case 'vlist':vgo('vset',el.dataset.id);break;
     case 'vnew-set':vSetDialog(null);break;
     case 'vedit-set':if(s)vSetDialog(s);break;
     case 'vdel-set':{const s=VM.set.get(el.dataset.id);if(s&&await confirmBox('Supprimer « '+s.title+' » et ses '+pl((VM.by.get(s.id)||[]).length,'extrait')+' ? C’est définitif.')){VS.deleteSet(s.id);if(ui.view!=='vhome')vgo('vhome');toast('Set supprimé.')}}break;
