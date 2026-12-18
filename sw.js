@@ -1,5 +1,5 @@
 // Mémo : garde l'appli disponible hors connexion (les sets eux-mêmes sont dans le navigateur).
-const CACHE = 'memo-v4';
+const CACHE = 'memo-v5';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'supabase.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin && !fonts) return;
   // Réseau d'abord (pour recevoir les mises à jour), cache si hors ligne.
   e.respondWith(
-    fetch(url.origin === location.origin ? new Request(r, {cache: 'no-cache'}) : r).then(res => {
+    fetch(url.origin === location.origin ? r.url : r, url.origin === location.origin ? {cache: 'no-cache', credentials: 'same-origin'} : undefined).then(res => {
       if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); }
       return res;
     }).catch(() => caches.match(r).then(m => m || (r.mode === 'navigate' ? caches.match('index.html') : Response.error())))
