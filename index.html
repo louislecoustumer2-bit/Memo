@@ -981,11 +981,11 @@ async function wikiThumbs(refs){const out=new Map(),groups=new Map();
   for(const r of refs){const k=r.api+(r.file?'#f':'');if(!groups.has(k))groups.set(k,{api:r.api,file:r.file,ts:new Set()});groups.get(k).ts.add(r.t)}
   for(const g of groups.values()){const ts=Array.from(g.ts);
     for(let i=0;i<ts.length;i+=40){const part=ts.slice(i,i+40);
-      const q=g.file?'prop=imageinfo&iiprop=url&iiurlwidth=960':'prop=pageimages&piprop=thumbnail&pithumbsize=960&redirects=1';
+      const q=g.file?'prop=imageinfo&iiprop=url&iiurlwidth=960':'prop=pageimages%7Cpageprops&ppprop=disambiguation&piprop=thumbnail&pithumbsize=960&redirects=1';
       try{const r=await fetchT(g.api+'?action=query&format=json&formatversion=2&origin=*&'+q+'&titles='+encodeURIComponent(part.join('|')),{credentials:'omit'},20000);if(!r.ok)continue;
         const j=await r.json(),qq=(j&&j.query)||{},mp=new Map(part.map(t=>[t,t]));
         const step=a=>{for(const x of a||[])for(const [k,v] of mp)if(v===x.from)mp.set(k,x.to)};step(qq.normalized);step(qq.redirects);
-        const pg=new Map();for(const p of qq.pages||[]){let u='';if(g.file){const ii=p.imageinfo&&p.imageinfo[0];u=(ii&&(ii.thumburl||ii.url))||''}else u=(p.thumbnail&&p.thumbnail.source)||'';if(isUrl(u))pg.set(p.title,u)}
+        const pg=new Map();for(const p of qq.pages||[]){if(p.pageprops&&('disambiguation' in p.pageprops))continue;let u='';if(g.file){const ii=p.imageinfo&&p.imageinfo[0];u=(ii&&(ii.thumburl||ii.url))||''}else u=(p.thumbnail&&p.thumbnail.source)||'';if(isUrl(u))pg.set(p.title,u)}
         for(const [k,v] of mp){const u=pg.get(v);if(u)out.set(g.api+(g.file?'#f':'')+'|'+k,u)}}catch(e){}}}
   return out}
 async function montage(urls){const ims=[];
@@ -1012,6 +1012,11 @@ async function checkUrls(urls){const ok=new Map(),host=new Map(),list=[...new Se
       if(st.ko>=4&&!st.ok){ok.set(u,false);continue}
       const v=await canLoad(u);ok.set(u,v);v?st.ok++:st.ko++}};
   await Promise.all(Array.from({length:Math.min(6,list.length)},worker));return ok}
+const autoQ=t=>{const q=String(t||'').replace(/\s+/g,' ').replace(/[\s.?!:;,…]+$/,'').trim();return q.length>=2&&q.length<=80&&q.split(' ').length<=8&&!/[|#<>\[\]{}]/.test(q)?q:''};
+async function autoThumbs(qs){const out=new Map(),u=[...new Set(qs.filter(Boolean))];if(!u.length)return out;
+  for(const lang of ['fr','en']){const left=u.filter(q=>!out.has(q));if(!left.length)break;const api='https://'+lang+'.wikipedia.org/w/api.php';
+    const th=await wikiThumbs(left.map(t=>({api,t,file:false})));for(const q of left){const x=th.get(api+'|'+q);if(x)out.set(q,x)}}
+  return out}
 async function resolveImgs(lists,prog){const refs=[],seen=new Set();
   for(const l of lists)for(const u of l){const w=wikiRef(u);if(w&&!seen.has(wkey(w))){seen.add(wkey(w));refs.push(w)}}
   const th=refs.length?await wikiThumbs(refs):new Map(),res=new Map(),memo=new Map(),N=lists.length;let i=0;
@@ -1023,7 +1028,7 @@ async function resolveImgs(lists,prog){const refs=[],seen=new Set();
   return res}
 
 function importDialog(target,file){
-  const im={tab:'file',fileText:'',paste:'',name:'',enc:'',delim:'auto',det:',',hdr:null,hdrAuto:false,map:null,extra:null,extraAuto:true,dedupe:true,destMode:target&&M.deck.has(target)?'exist':'new',deck:target&&M.deck.has(target)?target:(M.decks[0]?M.decks[0].id:''),title:'',titleTouched:false,rows:[],cols:0,cards:[],stats:null,t:0};
+  const im={tab:'file',fileText:'',paste:'',name:'',enc:'',delim:'auto',det:',',hdr:null,hdrAuto:false,map:null,extra:null,extraAuto:true,dedupe:true,auto:(()=>{try{const v=localStorage.getItem('memo-autoimg');return v===null?'f':v}catch(e){return 'f'}})(),autoTouched:false,autoU:[],destMode:target&&M.deck.has(target)?'exist':'new',deck:target&&M.deck.has(target)?target:(M.decks[0]?M.decks[0].id:''),title:'',titleTouched:false,rows:[],cols:0,cards:[],stats:null,t:0};
   openDlg('<div class="dlg"><h2>Importer des cartes</h2>'
    +'<div class="seg" role="group" aria-label="Source des cartes"><button type="button" id="im-tf" aria-pressed="true">Fichier CSV</button><button type="button" id="im-tp" aria-pressed="false">Coller une liste</button></div>'
    +'<div id="im-src"></div><div id="im-opts" style="display:grid;gap:14px"></div><div id="im-prev" style="display:grid;gap:8px"></div><p class="err" id="im-e" role="alert"></p>'
@@ -1068,10 +1073,10 @@ function importDialog(target,file){
       if(h&&h===tf)out[i]='f';else if(h&&h===tb)out[i]='b';else if(FRONT.test(h))out[i]=sw?'b':'f';else if(BACK.test(h))out[i]=sw?'f':'b';else free.push(i)}
     for(const i of free)out[i]=Object.values(out).includes('f')?'b':'f';
     return out}
-  function build(){im.cards=[];im.upd=[];const st={ok:0,empty:0,dup:0,trunc:0,over:0,imgs:0,upd:0};im.stats=st;if(im.cols<2)return;
+  function build(){im.cards=[];im.upd=[];im.autoU=[];const st={ok:0,empty:0,dup:0,trunc:0,over:0,imgs:0,upd:0,auto:0};im.stats=st;if(im.cols<2)return;
     const H=hdrOn()?im.rows[0]:null,bodyRows=H?im.rows.slice(1):im.rows,d=curDelim(),joiner=d===','?', ':d===';'?' ; ':d==='\t'?' ':' | ',seen=new Set();
     const ex=im.destMode==='exist'&&im.dedupe?new Map((M.by.get(im.deck)||[]).map(c=>[simp(c.f.t,true)+'\u0001'+simp(c.b.t,true),c])):null;
-    const ic=imgSides(H,bodyRows);
+    const ic=imgSides(H,bodyRows);if(!im.autoTouched&&im.auto){const vs=new Set(Object.values(ic));if(vs.size===1)im.auto=[...vs][0]}const ak=im.auto,ao=ak==='f'?'b':'f';
     for(const r of bodyRows){let f=r[im.map.f]||'',b=r[im.map.b]||'';const pi={f:cellImgs(f),b:cellImgs(b)};f=noImgs(f);b=noImgs(b);
       for(const k in ic){const x=r[k];if(x)pi[ic[k]].push(...cellImgs(x))}
       if(im.extra){const rest=r.filter((x,i)=>i>im.map.b&&i!==im.map.f&&!(i in ic)&&x&&!IMGT.test(x));if(rest.length)b=[b].concat(rest).filter(Boolean).join(joiner)}
@@ -1079,9 +1084,10 @@ function importDialog(target,file){
       if(f.length>MAX_TXT||b.length>MAX_TXT){st.trunc++;f=f.slice(0,MAX_TXT);b=b.slice(0,MAX_TXT)}
       const key=simp(f,true)+'\u0001'+simp(b,true);if(im.dedupe&&seen.has(key)){st.dup++;continue}seen.add(key);
       const old=ex&&ex.get(key);
-      if(old){const need={},same=(l,o)=>l.length===1&&l[0]===o;if(pi.f.length&&!old.f.img&&!same(pi.f,old.b.img))need.f=pi.f.slice(0,9);if(pi.b.length&&!old.b.img&&!same(pi.b,old.f.img))need.b=pi.b.slice(0,9);if(need.f||need.b){im.upd.push({id:old.id,need});st.upd++}else st.dup++;continue}
+      if(old){const need={},same=(l,o)=>l.length===1&&l[0]===o;if(pi.f.length&&!old.f.img&&!same(pi.f,old.b.img))need.f=pi.f.slice(0,9);if(pi.b.length&&!old.b.img&&!same(pi.b,old.f.img))need.b=pi.b.slice(0,9);if(need.f||need.b){im.upd.push({id:old.id,need});st.upd++}else{const q=ak&&!old.f.img&&!old.b.img?autoQ(old[ak].t):'';if(q){im.autoU.push({id:old.id,k:ak,q});st.auto++}else st.dup++}continue}
       if(im.cards.length>=MAX_ROWS){st.over++;continue}
       const c={f:{t:f,img:''},b:{t:b,img:''}};if(pi.f.length||pi.b.length){c._i={f:pi.f.slice(0,9),b:pi.b.slice(0,9)};st.imgs++}
+      else if(ak){const q=autoQ(c[ak].t);if(q){c._a={k:ak,q};st.auto++}}
       im.cards.push(c)}
     st.ok=im.cards.length}
   function paintOpts(){
@@ -1094,7 +1100,8 @@ function importDialog(target,file){
      +'<div class="row-btns col"><div class="sep-row"><label class="f" for="im-sep">Séparateur</label><select id="im-sep"><option value="auto"'+(im.delim==='auto'?' selected':'')+'>Automatique ('+DN[im.det]+')</option>'+[',',';','\t','|'].map(x=>'<option value="'+(x==='\t'?'tab':x)+'"'+(im.delim===x?' selected':'')+'>'+cap(DN[x])+'</option>').join('')+'</select></div>'
      +'<label class="check" for="im-hdr"><input type="checkbox" id="im-hdr"'+(hdrOn()?' checked':'')+'> La première ligne contient les titres des colonnes</label>'
      +(im.cols>2?'<label class="check" for="im-extra"><input type="checkbox" id="im-extra"'+(im.extra?' checked':'')+'> Ajouter les colonnes suivantes au verso</label>':'')
-     +'<label class="check" for="im-dup"><input type="checkbox" id="im-dup"'+(im.dedupe?' checked':'')+'> Ignorer les doublons</label></div>'
+     +'<label class="check" for="im-dup"><input type="checkbox" id="im-dup"'+(im.dedupe?' checked':'')+'> Ignorer les doublons</label>'
+     +'<div class="sep-row"><label class="f" for="im-auto">Image automatique (Wikipédia)</label><select id="im-auto"><option value=""'+(im.auto?'':' selected')+'>Non</option><option value="f"'+(im.auto==='f'?' selected':'')+'>Au recto</option><option value="b"'+(im.auto==='b'?' selected':'')+'>Au verso</option></select></div></div>'
      +'<fieldset class="dest"><legend class="f">Destination</legend><div class="dest-row"><label class="check" for="im-dn"><input type="radio" name="im-dest" id="im-dn" value="new"'+(im.destMode==='new'?' checked':'')+'> Nouveau set</label><input type="text" id="im-title" maxlength="120" placeholder="Titre du set" aria-label="Titre du nouveau set" value="'+esc(im.title)+'"'+(im.destMode==='new'?'':' disabled')+'></div>'
      +(M.decks.length?'<div class="dest-row"><label class="check" for="im-de"><input type="radio" name="im-dest" id="im-de" value="exist"'+(im.destMode==='exist'?' checked':'')+'> Ajouter au set</label><select id="im-deck" aria-label="Set de destination"'+(im.destMode==='exist'?'':' disabled')+'>'+M.decks.map(d=>'<option value="'+esc(d.id)+'"'+(d.id===im.deck?' selected':'')+'>'+esc(d.title)+'</option>').join('')+'</select></div>':'')+'</fieldset>';
     $('#im-sep').onchange=e=>{const v=e.target.value;im.delim=v==='tab'?'\t':v;im.map=null;im.hdr=null;im.extraAuto=true;reparse()};
@@ -1104,6 +1111,7 @@ function importDialog(target,file){
     $('#im-hdr').onchange=e=>{im.hdr=e.target.checked;im.map=null;reparse()};
     const xx=$('#im-extra');if(xx)xx.onchange=e=>{im.extra=e.target.checked;im.extraAuto=false;build();paintPrev()};
     $('#im-dup').onchange=e=>{im.dedupe=e.target.checked;build();paintPrev()};
+    $('#im-auto').onchange=e=>{im.auto=e.target.value;im.autoTouched=true;try{localStorage.setItem('memo-autoimg',im.auto)}catch(x){}build();paintPrev()};
     $('#im-dn').onchange=()=>{im.destMode='new';build();paintOpts();paintPrev();$('#im-title').focus()};
     const de=$('#im-de');if(de)de.onchange=()=>{im.destMode='exist';build();paintOpts();paintPrev()};
     $('#im-title').oninput=e=>{im.title=e.target.value;im.titleTouched=true};
@@ -1117,17 +1125,18 @@ function importDialog(target,file){
     if(s.dup)parts.push(pl(s.dup,'doublon ignoré','doublons ignorés'));
     if(s.trunc)parts.push(pl(s.trunc,'carte raccourcie','cartes raccourcies')+' à '+MAX_TXT+' caractères');
     if(s.imgs)parts.push(pl(s.imgs,'carte illustrée','cartes illustrées'));
+    if(s.auto)parts.push((s.auto>1?s.auto+'\u00a0cartes sans image':'1\u00a0carte sans image')+' : recherche automatique sur Wikipédia');
     if(s.upd)parts.push(s.upd>1?s.upd+'\u00a0cartes déjà dans le set recevront leur image':'1\u00a0carte déjà dans le set recevra son image');
     if(s.over)parts.push(pl(s.over,'ligne','lignes')+' au-delà de '+MAX_ROWS+' non importée'+(s.over>1?'s':''));
     const pv=l=>{if(!l||!l.length)return '';const u=l.find(x=>!wikiRef(x));return u?'<img class="pvimg" src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-img>':'<span class="pvimg" title="Image de Wikipédia">🖼</span>'};
-    prevBox.innerHTML='<p class="status"><b>'+(s.ok?pl(s.ok,'carte prête','cartes prêtes'):s.upd?'Aucune nouvelle carte':'Aucune carte à importer')+'</b>'+(parts.length?' · '+parts.join(' · '):'')+'</p>'
+    prevBox.innerHTML='<p class="status"><b>'+(s.ok?pl(s.ok,'carte prête','cartes prêtes'):s.upd||im.autoU.length?'Aucune nouvelle carte':'Aucune carte à importer')+'</b>'+(parts.length?' · '+parts.join(' · '):'')+'</p>'
      +(s.ok?'<div class="tablewrap paper"><table class="prev"><thead><tr><th>Recto</th><th>Verso</th></tr></thead><tbody>'+im.cards.slice(0,6).map(c=>'<tr><td>'+esc(c.f.t)+(c._i?pv(c._i.f):'')+'</td><td>'+esc(c.b.t)+(c._i?pv(c._i.b):'')+'</td></tr>').join('')+'</tbody></table></div>'+(s.ok>6?'<p class="hint">et '+(s.ok-6)+' autre'+(s.ok-6>1?'s':'')+'…</p>':''):'');
     updGo()}
-  function updGo(){if(im.busy)return;const n=im.cards.length,u=(im.upd||[]).length;goBtn.disabled=(!n&&!u)||!sys.writable;goBtn.textContent=n?'Importer '+pl(n,'carte'):u?'Ajouter '+pl(u,'image'):'Importer'}
+  function updGo(){if(im.busy)return;const n=im.cards.length,u=(im.upd||[]).length,a=(im.autoU||[]).length;goBtn.disabled=(!n&&!u&&!a)||!sys.writable;goBtn.textContent=n?'Importer '+pl(n,'carte'):u?'Ajouter '+pl(u,'image'):a?'Chercher '+pl(a,'image'):'Importer'}
   $('#im-tf').onclick=()=>{if(im.tab!=='file')setTab('file')};$('#im-tp').onclick=()=>{if(im.tab!=='paste')setTab('paste')};
   dlg.ondragover=e=>{if(e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files'))e.preventDefault()};
   dlg.ondrop=e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];const dz=$('#im-drop');if(dz)dz.classList.remove('over');if(!f)return;e.preventDefault();loadFile(f)};
-  goBtn.onclick=async()=>{if(im.busy)return;const cards=im.cards,upd=im.upd||[],n=cards.length,u=upd.length;if((!n&&!u)||!sys.writable)return;let id=im.deck;
+  goBtn.onclick=async()=>{if(im.busy)return;const cards=im.cards,upd=im.upd||[],autoU=im.autoU||[],n=cards.length,u=upd.length;if((!n&&!u&&!autoU.length)||!sys.writable)return;let id=im.deck;
     if(n&&im.destMode==='new'){if(!im.title.trim()){err.textContent='Donne un titre au nouveau set.';const ti=$('#im-title');if(ti)ti.focus();return}}
     else if(!M.deck.has(id)){err.textContent='Choisis le set de destination.';return}
     const lists=[];for(const c of cards)if(c._i)for(const k of ['f','b'])if(c._i[k].length)lists.push(c._i[k]);for(const x of upd)for(const k of ['f','b'])if(x.need[k])lists.push(x.need[k]);
@@ -1135,12 +1144,18 @@ function importDialog(target,file){
     if(lists.length){im.busy=true;goBtn.disabled=true;goBtn.textContent='Images…';let alive=true;dlg._clean=()=>{alive=false};
       try{got=await resolveImgs(lists,(i,N)=>{if(alive)goBtn.textContent='Images… '+Math.round(100*i/N)+'\u00a0%'})}catch(e){}
       im.busy=false;if(!alive||!dlg.open)return;dlg._clean=null}
+    let amap=new Map(),aFound=0;const aq=cards.filter(c=>c._a).map(c=>c._a.q).concat(autoU.map(x=>x.q));
+    if(aq.length){im.busy=true;goBtn.disabled=true;goBtn.textContent='Recherche d’images…';let alive=true;dlg._clean=()=>{alive=false};
+      try{amap=await autoThumbs(aq)}catch(e){}
+      im.busy=false;if(!alive||!dlg.open)return;dlg._clean=null}
+    for(const c of cards){if(c._a){const v=amap.get(c._a.q);if(v&&!c[c._a.k].img){c[c._a.k].img=v;aFound++}delete c._a}}
     for(const c of cards){if(!c._i)continue;for(const k of ['f','b']){const l=c._i[k];if(!l.length)continue;const v=got.get(l)||'';if(v)c[k].img=v;else lost++}delete c._i}
     if(n&&im.destMode==='new')id=S.createDeck(im.title.trim(),'');
     if(n)S.addCards(id,cards).catch(()=>{});
-    let done=0;for(const x of upd){const p={};for(const k of ['f','b']){const l=x.need[k];if(!l)continue;const v=got.get(l)||'';if(v)p[k]={img:v};else lost++}if(p.f||p.b){S.updateCard(x.id,p).catch(()=>{});done++}}
+    let done=0;for(const x of autoU){const v=amap.get(x.q);if(v){S.updateCard(x.id,{[x.k]:{img:v}}).catch(()=>{});aFound++}}
+    for(const x of upd){const p={};for(const k of ['f','b']){const l=x.need[k];if(!l)continue;const v=got.get(l)||'';if(v)p[k]={img:v};else lost++}if(p.f||p.b){S.updateCard(x.id,p).catch(()=>{});done++}}
     dlg.close();go('deck',id);
-    toast([n?pl(n,'carte importée','cartes importées'):'',done?(done>1?done+'\u00a0cartes complétées par une image':'1\u00a0carte complétée par une image'):'',lost?pl(lost,'image introuvable','images introuvables'):''].filter(Boolean).join(' · ')+'.')};
+    toast([n?pl(n,'carte importée','cartes importées'):'',done?(done>1?done+'\u00a0cartes complétées par une image':'1\u00a0carte complétée par une image'):'',lost?pl(lost,'image introuvable','images introuvables'):'',aFound?(aFound>1?aFound+'\u00a0images trouvées automatiquement':'1\u00a0image trouvée automatiquement'):'',aq.length&&!aFound?'aucune image trouvée automatiquement':''].filter(Boolean).join(' · ')+'.')};
   paintSrc();if(file)loadFile(file);else reparse();
 }
 
@@ -1247,7 +1262,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-18t';
+const MEMO_V='2026-12-18u';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
