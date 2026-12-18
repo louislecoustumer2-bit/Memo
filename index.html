@@ -393,6 +393,27 @@ body.feeding #toast{z-index:80}
 .vs-text strong{font-weight:700}
 .vs-empty{color:#5D6862}
 .vsheet .rte{min-height:96px;max-height:40vh}
+/* ===== Page d'un set vidéo (v2) ===== */
+.vset-head{display:grid;gap:8px;margin-bottom:18px}
+.vbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tbtn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.tbtn svg{width:20px;height:20px}
+.tbtn:hover:not(.on){border-color:var(--accent)}
+.tbtn.on{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.tbtn[data-act="vfav-filter"] svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.tbtn[data-act="vfav-filter"].on svg{fill:currentColor}
+.vadd{margin-left:auto;gap:6px}
+.vadd svg{width:18px;height:18px}
+.vsearch{margin-top:6px;max-width:520px}
+.vsearch input{width:100%}
+#vclips .clips{margin-top:4px}
+.empty-note .row-btns{margin-top:12px}
+.vtrash{position:relative;z-index:2;width:34px;height:34px;margin:-4px -6px -4px 0}
+.vtrash svg{width:19px;height:19px}
+.vtrash:hover{color:var(--bad)}
+.vadd-choices{display:grid;gap:10px}
+.vadd-choices .mode svg{color:var(--accent)}
+@media (max-width:360px){.vadd span{display:none}.vadd{padding:.3rem .55rem}}
 </style>
 <script src="supabase.js"></script>
 <script>
@@ -1095,7 +1116,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-18e';
+const MEMO_V='2026-12-18f';
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return !!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
@@ -1254,6 +1275,11 @@ var ICV={
   film:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M10.5 9v6l4.5-3z" fill="currentColor"/></svg>',
   edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/></svg>',
+  shuffle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c2.5 0 3.7 1.3 5 3.5l1 1.7c1.3 2.3 2.5 3.8 5 3.8H21"/><path d="M3 17h3.5c1.6 0 2.7-.6 3.6-1.6"/><path d="M14 8.6c.9-1 2-1.6 3.5-1.6H21"/><path d="M18.5 4.5L21 7l-2.5 2.5"/><path d="M18.5 14.5L21 17l-2.5 2.5"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>',
+  yt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>',
   watch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 9v6l4.5-3z" fill="currentColor"/></svg>'
 };
 var VM={sets:[],set:new Map(),clip:new Map(),by:new Map()};
@@ -1426,7 +1452,7 @@ function bindRich(box,el){let last=null;const inside=n=>!!n&&el.contains(n);
   return ()=>document.removeEventListener('selectionchange',onSel)}
 
 /* ===== Vues : liste des sets vidéo et page d'un set ===== */
-function vgo(v,id){if(v!=='feed'&&FV.on)feedTeardown();ui.view=v;ui.notice='';session=null;if(id){if(id!==ui.vsetId)ui.vscope='all';ui.vsetId=id}render({top:true})}
+function vgo(v,id){if(v!=='feed'&&FV.on)feedTeardown();ui.view=v;ui.notice='';session=null;if(id){if(id!==ui.vsetId){ui.vscope='all';ui.vq='';ui.vsearch=false}ui.vsetId=id}render({top:true})}
 function vVHome(){const sets=VM.sets;
   if(!sets.length)return '<section class="hero vhero"><div><p class="mono">Extraits vidéos</p><h1>Apprends avec de vraies scènes</h1><p class="sub">Crée un set (par exemple « Anglais »), ajoute des vidéos depuis ton téléphone ou des liens YouTube, puis fais-les défiler comme sur TikTok. Sur chaque vidéo, l’ampoule 💡 cache la traduction que tu as écrite.</p></div>'
     +'<div class="row-btns"><button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button></div></section>'+vFoot();
@@ -1435,7 +1461,8 @@ function vVHome(){const sets=VM.sets;
     return '<article class="set"><div class="set-face paper vtile"><div class="vthumbs n'+th.length+'">'+(th.length?th.map(t=>'<img src="'+esc(t)+'" alt="" loading="lazy" referrerpolicy="no-referrer">').join(''):'<span class="vth-empty">'+ICV.film+'</span>')+'</div>'
       +'<p class="mono">'+pl(cs.length,'extrait')+'</p><h2><button class="set-open" type="button" data-act="vopen" data-id="'+esc(s.id)+'">'+esc(s.title)+'</button></h2>'
       +(s.desc?'<p class="set-desc">'+esc(s.desc)+'</p>':'')
-      +'<div class="set-foot">'+(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>')+'</div></div></article>'}).join('');
+      +'<div class="set-foot">'+(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>')
+      +'<button class="ibtn vtrash" type="button" data-act="vdel-set" data-id="'+esc(s.id)+'" aria-label="Supprimer le set « '+esc(s.title)+' »" title="Supprimer le set">'+ICV.trash+'</button></div></div></article>'}).join('');
   return '<section class="hero"><div><h1>Extraits vidéos</h1><p class="sub">'+pl(sets.length,'set')+' · '+pl(nc,'extrait')+' · '+pl(nf,'favori')+'</p></div>'
     +'<div class="row-btns"><button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button></div></section><div class="grid">'+tiles+'</div>'+vFoot()}
 function vFoot(){let used=0,n=0;for(const c of VM.clip.values())if(c.src.k==='file'){used+=c.src.size||0;n++}
@@ -1457,20 +1484,30 @@ function clipCard(c){const th=vThumb(c),st=vStatus(c);
     +'<div class="clip-body paper"><p class="clip-title">'+(c.title?esc(c.title):'<span class="muted">Sans titre</span>')+'</p>'
     +'<p class="clip-back">'+(c.b.t?richHTML(c.b):'<span class="muted">Pas encore de traduction</span>')+'</p>'
     +'<div class="clip-acts">'+vStar(c)+'<button class="ibtn" type="button" data-act="vclip-edit" data-id="'+esc(c.id)+'" aria-label="Modifier l’extrait" title="Modifier">'+ICV.edit+'</button><button class="ibtn" type="button" data-act="vclip-del" data-id="'+esc(c.id)+'" aria-label="Supprimer l’extrait" title="Supprimer">'+ICV.trash+'</button></div></div></article>'}
+function vList(setId){const all=VM.by.get(setId)||[];let cs=ui.vscope==='fav'?all.filter(c=>c.fav):all.slice();const q=simp(ui.vq||'',false);
+  if(q)cs=cs.filter(c=>simp(c.title,false).includes(q)||simp(c.b.t,false).includes(q));return cs}
+function vClipsHTML(s){const all=VM.by.get(s.id)||[],list=vList(s.id),q=(ui.vq||'').trim();
+  if(list.length)return '<div class="clips">'+list.map(clipCard).join('')+'</div>';
+  if(!all.length)return '<div class="empty-note"><p>Ajoute ton premier extrait : importe des vidéos depuis ton téléphone ou ton ordinateur (50 Mo max chacune), ou colle un lien YouTube.</p><div class="row-btns"><button class="btn primary sm" type="button" data-act="vimport">Importer des vidéos</button><button class="btn sm" type="button" data-act="vyt">Ajouter un lien YouTube</button></div></div>';
+  return '<p class="empty-note">'+(q?'Aucun extrait '+(ui.vscope==='fav'?'en favori ':'')+'ne correspond à « '+esc(q)+' ».':'Aucun extrait en favori : touche l’étoile d’un extrait pour l’ajouter.')+'</p>'}
+function vInfo(s){const all=VM.by.get(s.id)||[],list=vList(s.id),q=(ui.vq||'').trim();let t='Set vidéo · '+pl(all.length,'extrait');
+  if(ui.vscope==='fav'||q)t+=' · '+(list.length>1?list.length+' affichés':list.length+' affiché');return t}
+function vRenderClips(){const s=VM.set.get(ui.vsetId),box=$('#vclips'),info=$('#vinfo');if(!s||!box)return;box.innerHTML=vClipsHTML(s);if(info)info.textContent=vInfo(s)}
 function vVSet(){const s=VM.set.get(ui.vsetId);if(!s){ui.view='vhome';return vVHome()}
-  const cs=VM.by.get(s.id)||[],n=cs.length,fv=cs.filter(c=>c.fav).length,list=ui.vscope==='fav'?cs.filter(c=>c.fav):cs;
-  const seg=(act,v,cur,label)=>'<button type="button" data-act="'+act+'" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+label+'</button>';
-  const scope='<div class="seg" role="group" aria-label="Extraits">'+seg('vscope','all',ui.vscope,'Tous ('+n+')')+seg('vscope','fav',ui.vscope,'Favoris ('+fv+')')+'</div>';
+  const fav=ui.vscope==='fav',rnd=vprefs.order==='rand',srch=!!ui.vsearch;
+  const tb=(act,on,ic,lab)=>'<button class="tbtn'+(on?' on':'')+'" type="button" data-act="'+act+'" aria-pressed="'+on+'" aria-label="'+lab+'" title="'+lab+'">'+ic+'</button>';
   return '<p class="crumb"><button class="btn ghost sm" type="button" data-act="vhome">← Extraits vidéos</button></p>'
-   +'<section class="deck-head"><div><p class="mono">Set vidéo · '+pl(n,'extrait')+'</p><h1>'+esc(s.title)+'</h1>'+(s.desc?'<p class="sub">'+esc(s.desc)+'</p>':'')+'</div>'
-   +'<div class="row-btns"><button class="btn sm" type="button" data-act="vedit-set">Modifier</button><button class="btn sm" type="button" data-act="vdel-set">Supprimer</button></div></section>'
-   +'<section class="panel" aria-labelledby="vw-h"><div class="panel-head"><h2 id="vw-h">Regarder</h2><span class="chip'+(fv?' fav':'')+'">'+(fv?STAR:'')+pl(fv,'favori')+'</span></div>'
-   +'<div class="modes"><button class="mode" type="button" data-act="vplay"'+(list.length?'':' disabled')+'>'+ICV.watch+'<b>Faire défiler</b><span>'+(list.length?'Glisse vers le haut pour passer à l’extrait suivant. L’ampoule montre la traduction.':(ui.vscope==='fav'?'Aucun extrait en favori.':'Ajoute d’abord des extraits.'))+'</span></button></div>'
-   +'<div class="opts"><div class="opt"><span class="mono">Extraits</span>'+scope+'</div><div class="opt"><span class="mono">Ordre</span><div class="seg" role="group" aria-label="Ordre">'+seg('vorder','rand',vprefs.order,'Aléatoire')+seg('vorder','seq',vprefs.order,'Dans l’ordre')+'</div></div></div></section>'
-   +'<section aria-labelledby="vc-h"><div class="cards-head"><h2 id="vc-h">'+(ui.vscope==='fav'?'Favoris':'Extraits')+'<span class="count-n">'+list.length+'</span></h2><div class="row-btns">'
-   +'<button class="btn primary sm" type="button" data-act="vimport">Importer des vidéos</button><button class="btn sm" type="button" data-act="vyt">Ajouter un lien YouTube</button></div></div>'
-   +(list.length?'<div class="clips">'+list.map(clipCard).join('')+'</div>':'<p class="empty-note">'+(n?'Aucun extrait en favori : touche l’étoile d’un extrait pour l’ajouter.':'Ajoute ton premier extrait : importe des vidéos depuis ton téléphone ou ton ordinateur (50 Mo max chacune), ou colle un lien YouTube.')+'</p>')
-   +'</section>'}
+   +'<section class="vset-head"><p class="mono" id="vinfo">'+esc(vInfo(s))+'</p><h1>'+esc(s.title)+'</h1>'+(s.desc?'<p class="sub">'+esc(s.desc)+'</p>':'')
+   +'<div class="vbar"><button class="btn sm" type="button" data-act="vedit-set">Modifier</button>'
+   +tb('vfav-filter',fav,STAR,fav?'Afficher tous les extraits':'Afficher seulement les favoris')
+   +tb('vrandom',rnd,ICV.shuffle,rnd?'Ordre aléatoire (activé)':'Ordre aléatoire (désactivé)')
+   +tb('vsearch',srch,ICV.search,'Rechercher un titre')
+   +'<button class="btn primary sm vadd" type="button" data-act="vadd" aria-label="Ajouter des extraits">'+ICV.plus+'<span>Ajouter</span></button></div>'
+   +(srch?'<div class="vsearch"><label class="sr" for="vq">Rechercher un titre</label><input id="vq" data-fk="vq" type="search" placeholder="Rechercher un titre…" value="'+esc(ui.vq||'')+'" autocomplete="off"></div>':'')
+   +'</section><div id="vclips">'+vClipsHTML(s)+'</div>'}
+function vAddDialog(s){openDlg('<div class="dlg"><h2>Ajouter des extraits</h2><div class="vadd-choices"><button class="mode" type="button" id="va-file">'+ICV.upload+'<b>Importer des vidéos</b><span>Depuis ton téléphone ou ton ordinateur, plusieurs à la fois (50 Mo max chacune).</span></button>'
+  +'<button class="mode" type="button" id="va-yt">'+ICV.yt+'<b>Ajouter un lien YouTube</b><span>Une vidéo ou un Short, avec un début et une fin.</span></button></div><div class="actions"><button class="btn" type="button" data-close>Annuler</button></div></div>',null,'Ajouter des extraits');
+  $('#va-file').onclick=()=>{dlg.close();vPick.click()};$('#va-yt').onclick=()=>{dlg.close();vClipDialog(s.id,null,'yt')}}
 
 /* Import de fichiers vidéo */
 const vPick=document.createElement('input');vPick.type='file';vPick.accept='video/*,.mov,.mp4,.m4v,.webm';vPick.multiple=true;vPick.hidden=true;document.body.appendChild(vPick);
@@ -1532,9 +1569,9 @@ var FV={on:false,ids:[],setId:null,start:0,i:-1,el:null,url:'',urlBlob:false,yt:
 try{FV.muted=localStorage.getItem('memo-vmute')==='1'}catch(e){}
 function feedVideo(){if(!FV.el){const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.loop=true;v.preload='auto';v.className='fvid';v.disablePictureInPicture=true;v.setAttribute('disableremoteplayback','');
     v.addEventListener('play',()=>setPaused(curSlide(),false));v.addEventListener('pause',()=>{if(!v.ended)setPaused(curSlide(),true)});FV.el=v}return FV.el}
-function vStart(setId,fromId){const all=VM.by.get(setId)||[];let cs=ui.vscope==='fav'?all.filter(c=>c.fav):all.slice();
+function vStart(setId,fromId){const all=VM.by.get(setId)||[];let cs=vList(setId);
   if(fromId&&!cs.some(c=>c.id===fromId))cs=all.slice();
-  if(!cs.length){toast(ui.vscope==='fav'?'Aucun extrait en favori.':'Ajoute d’abord des extraits.');return}
+  if(!cs.length){toast(ui.vscope==='fav'?'Aucun extrait en favori.':(ui.vq?'Aucun extrait ne correspond à ta recherche.':'Ajoute d’abord des extraits.'));return}
   let ids=cs.map(c=>c.id),start=0;
   if(vprefs.order==='rand'){ids=shuffle(ids);if(fromId)ids=[fromId].concat(ids.filter(x=>x!==fromId))}else if(fromId)start=Math.max(0,ids.indexOf(fromId));
   FV.ids=ids;FV.setId=setId;FV.start=start;FV.i=-1;
@@ -1668,9 +1705,11 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'vopen':vgo('vset',el.dataset.id);break;
     case 'vnew-set':vSetDialog(null);break;
     case 'vedit-set':if(s)vSetDialog(s);break;
-    case 'vdel-set':if(s&&await confirmBox('Supprimer « '+s.title+' » et ses '+pl((VM.by.get(s.id)||[]).length,'extrait')+' ? C’est définitif.')){VS.deleteSet(s.id);vgo('vhome');toast('Set supprimé.')}break;
-    case 'vscope':ui.vscope=el.dataset.v;render();break;
-    case 'vorder':vprefs.order=el.dataset.v;saveVprefs();render();break;
+    case 'vdel-set':{const s=VM.set.get(el.dataset.id);if(s&&await confirmBox('Supprimer « '+s.title+' » et ses '+pl((VM.by.get(s.id)||[]).length,'extrait')+' ? C’est définitif.')){VS.deleteSet(s.id);if(ui.view!=='vhome')vgo('vhome');toast('Set supprimé.')}}break;
+    case 'vfav-filter':ui.vscope=ui.vscope==='fav'?'all':'fav';render();toast(ui.vscope==='fav'?'Favoris seulement.':'Tous les extraits.');break;
+    case 'vrandom':vprefs.order=vprefs.order==='rand'?'seq':'rand';saveVprefs();render();toast(vprefs.order==='rand'?'Ordre aléatoire activé.':'Dans l’ordre d’ajout.');break;
+    case 'vsearch':ui.vsearch=!ui.vsearch;if(!ui.vsearch)ui.vq='';render();if(ui.vsearch){const q=$('#vq');if(q)q.focus()}break;
+    case 'vadd':if(s)vAddDialog(s);break;
     case 'vimport':if(s)vPick.click();break;
     case 'vyt':if(s)vClipDialog(s.id,null,'yt');break;
     case 'vclip-edit':{const c=VM.clip.get(el.dataset.id);if(c)vClipDialog(c.set,c)}break;
@@ -1703,6 +1742,8 @@ document.addEventListener('keydown',e=>{if(ui.view!=='feed'||!FV.on||dlg.open||d
 document.addEventListener('dragover',e=>{if(ui.view==='vset'&&e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files'))e.preventDefault()},true);
 document.addEventListener('drop',e=>{if(ui.view!=='vset'||!ui.vsetId||document.querySelector('dialog[open]'))return;const fs=Array.from((e.dataTransfer&&e.dataTransfer.files)||[]);if(!fs.length)return;e.preventDefault();e.stopImmediatePropagation();vImportFiles(ui.vsetId,fs)},true);
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.clip-thumb,.vthumbs,.vc-pv,.feed'))t.style.visibility='hidden'},true);
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='vq'&&ui.view==='vset'){ui.vq=e.target.value;vRenderClips()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target&&e.target.id==='vq'){e.preventDefault();ui.vsearch=false;ui.vq='';render()}});
 
 /* ===== Démarrage ===== */
 async function waitClaude(ms){const t=Date.now();for(;;){const c=window.claude;if(c&&typeof c.use==='function')return c;if(Date.now()-t>ms)return null;await sleep(100)}}
