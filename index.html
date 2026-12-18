@@ -135,6 +135,7 @@ textarea{resize:vertical}
 .lbl{position:absolute;top:15px;left:18px}
 .face-body{margin:auto;padding:54px 28px 34px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:100%}
 .face-body img{display:block;max-width:100%;max-height:230px;border-radius:10px;object-fit:contain}
+.pvimg{display:inline-block;height:30px;max-width:64px;vertical-align:middle;border-radius:4px;margin-left:8px;object-fit:cover;font-size:1rem;line-height:30px}
 .face-body p{font:400 clamp(1.45rem,4.4vw,2.15rem)/1.3 var(--fb);white-space:pre-wrap;overflow-wrap:anywhere}
 .face-body strong,.item strong,.missed strong,.ansbox strong{font-weight:700}
 .tc-g{color:#15803D}.tc-r{color:#DC2626}.tc-u{color:#1D4ED8}
@@ -480,10 +481,11 @@ let mode='boot';
 const sys={ready:false,writable:false,stale:false,dead:false,persist:true,dl:null};
 const isAsset=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{8,64}$/.test(v);
 const isData=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v);
+const isUrl=v=>typeof v==='string'&&v.length<=2048&&/^https:\/\/[^\s"'<>\\`]+$/.test(v);
 const PAL={g:'#15803d',r:'#dc2626',u:'#1d4ed8'};
 function colorCode(v){v=String(v||'').trim().toLowerCase();const m=/^rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(v);if(m)v='#'+[m[1],m[2],m[3]].map(n=>Number(n).toString(16).padStart(2,'0')).join('');for(const k in PAL)if(PAL[k]===v)return k;return ''}
 const okRuns=(r,t)=>Array.isArray(r)&&r.length>0&&r.length<=800&&r.every(x=>Array.isArray(x)&&x.length===2&&typeof x[0]==='string'&&typeof x[1]==='string'&&/^b?[gru]?$/.test(x[1]))&&r.map(x=>x[0]).join('')===t&&r.some(x=>x[1]);
-const side=x=>{x=isObj(x)?x:{};const t=typeof x.t==='string'?x.t.slice(0,MAX_TXT):'',o={t,img:(isAsset(x.img)||isData(x.img))?x.img:''};if(okRuns(x.r,t))o.r=x.r.map(y=>[y[0],y[1]]);return o};
+const side=x=>{x=isObj(x)?x:{};const t=typeof x.t==='string'?x.t.slice(0,MAX_TXT):'',o={t,img:(isAsset(x.img)||isData(x.img)||isUrl(x.img))?x.img:''};if(okRuns(x.r,t))o.r=x.r.map(y=>[y[0],y[1]]);return o};
 function richHTML(s){if(!s.r)return esc(s.t);return s.r.map(x=>{let h=esc(x[0]);const st=x[1];if(!st)return h;const c=st.replace('b','');if(c)h='<span class="tc-'+c+'">'+h+'</span>';if(st.charAt(0)==='b')h='<strong>'+h+'</strong>';return h}).join('')}
 function readEditor(el){const runs=[];let text='';
   const push=(x,st)=>{if(!x)return;text+=x;const L=runs[runs.length-1];if(L&&L[1]===st)L[0]+=x;else runs.push([x,st])};
@@ -602,7 +604,7 @@ const S={
 };
 function imgsOf(cs){const out=[];for(const c of cs)for(const s of [c.f,c.b])if(isAsset(s.img))out.push(s.img);return out}
 function dropImgs(ids){if(mode!=='db'||!D.assets||!ids.length)return;(async()=>{for(const id of ids){try{await D.assets.delete(id)}catch(e){}}})()}
-const imgSrc=v=>isData(v)?v:isAsset(v)?'/_blob/'+v:'';
+const imgSrc=v=>isData(v)?v:isAsset(v)?'/_blob/'+v:isUrl(v)?v:'';
 async function putImage(blob){if(mode==='db'){if(!D.assets)throw new Error('Les images ne sont pas disponibles ici.');const r=await D.assets.upload(blob,{type:'image/jpeg'});if(!r||!isAsset(r.id))throw new Error('Envoi de l’image impossible.');return r.id}return await blobToData(blob)}
 const blobToData=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('Image illisible.'));r.readAsDataURL(b)});
 function dataToBlob(d){const m=/^data:([^;]+);base64,(.*)$/.exec(d);if(!m)return null;const bin=atob(m[2]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:m[1]})}
@@ -668,7 +670,7 @@ function paintBanner(){let h='';
   else if(mode==='local'&&!sys.persist)h='<p class="banner warn" role="alert">Ce navigateur n’autorise pas l’enregistrement : tes sets disparaîtront à la fermeture de la page. Exporte-les en CSV avant de partir.</p>';
     $('#banner').innerHTML=h}
 const dis=()=>sys.writable?'':' disabled';
-const thumb=s=>s.img?'<img src="'+esc(imgSrc(s.img))+'" alt="" loading="lazy" data-img>':'';
+const thumb=s=>s.img?'<img src="'+esc(imgSrc(s.img))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-img>':'';
 const txt=s=>s.t?richHTML(s):'<span class="muted">(image)</span>';
 
 function vLoading(){return '<div aria-busy="true"><p class="mono" style="margin-bottom:22px">'+(sys.stale?'Toujours en attente de ta sauvegarde…':'Chargement de tes sets…')+'</p><div class="grid">'+'<div class="set"><div class="set-face paper skel"></div></div>'.repeat(3)+'</div></div>'}
@@ -729,7 +731,7 @@ function listHTML(d){
     +(rows.length>shown.length?'<div class="more"><button class="btn sm" type="button" data-act="more">Afficher les '+Math.min(200,rows.length-shown.length)+' suivantes</button></div>':'');
 }
 function renderList(){const d=M.deck.get(ui.deckId),box=$('#list');if(!d||!box){render();return}box.innerHTML=listHTML(d)}
-function faceHTML(sd,label){const im=sd.img?'<img src="'+esc(imgSrc(sd.img))+'" alt="" data-img>':'';const t=sd.t?'<p'+(sd.t.length>120?' class="long"':'')+'>'+richHTML(sd)+'</p>':'';return '<span class="lbl mono">'+label+'</span><div class="face-body">'+((im+t)||'<p>—</p>')+'</div>'}
+function faceHTML(sd,label){const im=sd.img?'<img src="'+esc(imgSrc(sd.img))+'" alt="" referrerpolicy="no-referrer" data-img>':'';const t=sd.t?'<p'+(sd.t.length>120?' class="long"':'')+'>'+richHTML(sd)+'</p>':'';return '<span class="lbl mono">'+label+'</span><div class="face-body">'+((t+im)||'<p>—</p>')+'</div>'}
 function cur(){const s=session;if(!s.cur||s.cur.i!==s.i)s.cur={i:s.i,on:false,rev:false,opts:null,pick:null,typed:'',res:null,over:false};return s.cur}
 function vStudy(){
   const s=session;while(s.i<s.queue.length&&!M.cards.get(s.queue[s.i].c))s.i++;
@@ -868,7 +870,7 @@ dlg.addEventListener('close',()=>{const f=dlg._clean;dlg._clean=null;dlgState=nu
 function confirmBox(msg,label){return new Promise(res=>{const d=$('#dlg2');let out=false;d.innerHTML='<div class="dlg"><p>'+esc(msg)+'</p><div class="actions"><button class="btn" type="button" id="c-no">Annuler</button><button class="btn danger" type="button" id="c-yes">'+esc(label||'Supprimer')+'</button></div></div>';d.onclose=()=>{d.onclose=null;res(out)};$('#c-yes',d).onclick=()=>{out=true;d.close()};$('#c-no',d).onclick=()=>d.close();d.showModal();$('#c-no',d).focus()})}
 let toastT=0;async function exportAll(btn){if(!M.decks.length)return;if(!sys.dl){toast('Le téléchargement n’est pas disponible ici.');return}
   btn.disabled=true;const old=btn.textContent;btn.textContent='Préparation…';let lost=0;const cache=new Map();
-  const pic=async v=>{if(!v)return '';if(isData(v))return v;if(!isAsset(v))return '';if(cache.has(v))return cache.get(v);let out='';try{const r=await fetch(imgSrc(v));if(r.ok)out=await blobToData(await r.blob())}catch(e){}if(!out)lost++;cache.set(v,out);return out};
+  const pic=async v=>{if(!v)return '';if(isData(v)||isUrl(v))return v;if(!isAsset(v))return '';if(cache.has(v))return cache.get(v);let out='';try{const r=await fetch(imgSrc(v));if(r.ok)out=await blobToData(await r.blob())}catch(e){}if(!out)lost++;cache.set(v,out);return out};
   try{const decks=[];for(const d of M.decks){const cards=[];for(const c of (M.by.get(d.id)||[])){const x={id:c.id,f:Object.assign({},c.f),b:Object.assign({},c.b),fav:c.fav,c:c.c,o:c.o};x.f.img=await pic(c.f.img);x.b.img=await pic(c.b.img);cards.push(x)}decks.push({id:d.id,title:d.title,desc:d.desc,created:d.created,touched:d.touched,cards})}
     const data=JSON.stringify({memo:1,exported:Date.now(),decks});
     await sys.dl.save({filename:'memo-sauvegarde-'+today()+'.json',data});toast('Sauvegarde enregistrée : '+pl(decks.length,'set')+'.'+(lost?' '+pl(lost,'image')+' n’a pas pu être incluse.':''))}
@@ -914,7 +916,7 @@ function cardDialog(deckId,c,draft){
     el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();if(!document.execCommand('insertLineBreak'))document.execCommand('insertText',false,'\n')}else if((e.ctrlKey||e.metaKey)&&/^[iu]$/i.test(e.key))e.preventDefault()});
     el.addEventListener('input',()=>{if(!el.textContent&&el.innerHTML)el.innerHTML=''});
     el.addEventListener('drop',e=>{if(!filesIn(e))e.preventDefault()})}
-  const paintZ=k=>{const z=dlg.querySelector('.imgz[data-side="'+k+'"]');if(!z)return;const src=ed[k].url||imgSrc(ed[k].img);z.querySelector('.pv').innerHTML=src?'<img src="'+esc(src)+'" alt="Aperçu de l’image">':'<span>Aucune image</span>';z.querySelector('[data-pick]').textContent=src?'Remplacer l’image':'Ajouter une image';z.querySelector('[data-clear]').hidden=!src};
+  const paintZ=k=>{const z=dlg.querySelector('.imgz[data-side="'+k+'"]');if(!z)return;const src=ed[k].url||imgSrc(ed[k].img);z.querySelector('.pv').innerHTML=src?'<img src="'+esc(src)+'" alt="Aperçu de l’image" referrerpolicy="no-referrer">':'<span>Aucune image</span>';z.querySelector('[data-pick]').textContent=src?'Remplacer l’image':'Ajouter une image';z.querySelector('[data-clear]').hidden=!src};
   const setImg=async(k,file)=>{err.textContent='';try{const bl=await squeeze(file,mode==='db'?1400:900,mode==='db'?.86:.8);if(ed[k].url)URL.revokeObjectURL(ed[k].url);ed[k].blob=bl;ed[k].url=URL.createObjectURL(bl);ed[k].img='';paintZ(k)}catch(x){err.textContent=x.message||'Cette image est illisible.'}};
   for(const k of ['f','b']){const z=dlg.querySelector('.imgz[data-side="'+k+'"]');if(!z)continue;paintZ(k);
     z.querySelector('[data-pick]').onclick=()=>$('#fi-'+k).click();
@@ -939,6 +941,46 @@ function cardDialog(deckId,c,draft){
   dlg.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();commit(!c&&!!more&&e.shiftKey)}};
   $('#ed-f').focus();
 }
+
+/* ===== Images des imports : liens directs, Wikipédia, montages ===== */
+const IMGT=/\[image:[^\]]*\]/i,IMGG=/\[image:\s*([^\]\s]+)\s*\]/gi;
+function cellImgs(x){const o=[];String(x||'').replace(IMGG,(m,u)=>{if(isUrl(u))o.push(u);return ''});return o}
+function noImgs(x){return String(x||'').replace(IMGG,'').replace(/[ \t]{2,}/g,' ').replace(/^[ \t]+|[ \t]+$/gm,'').trim()}
+function fetchT(u,o,ms){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||15000);return fetch(u,Object.assign({signal:ac.signal},o||{})).finally(()=>clearTimeout(t))}
+const wdec=x=>{try{x=decodeURIComponent(x)}catch(e){}return x.replace(/_/g,' ').trim()};
+function wikiRef(u){let m=/^https:\/\/([a-z][a-z-]{1,15})\.(?:m\.)?wikipedia\.org\/wiki\/([^?#]+)/i.exec(u);if(m)return {api:'https://'+m[1].toLowerCase()+'.wikipedia.org/w/api.php',t:wdec(m[2]),file:false};
+  m=/^https:\/\/commons\.(?:m\.)?wikimedia\.org\/wiki\/([^?#]+)/i.exec(u);if(m){const t=wdec(m[1]);if(/^(file|fichier|image):/i.test(t))return {api:'https://commons.wikimedia.org/w/api.php',t:'File:'+t.replace(/^[^:]+:\s*/,''),file:true}}
+  return null}
+const wkey=w=>w.api+(w.file?'#f':'')+'|'+w.t;
+async function wikiThumbs(refs){const out=new Map(),groups=new Map();
+  for(const r of refs){const k=r.api+(r.file?'#f':'');if(!groups.has(k))groups.set(k,{api:r.api,file:r.file,ts:new Set()});groups.get(k).ts.add(r.t)}
+  for(const g of groups.values()){const ts=Array.from(g.ts);
+    for(let i=0;i<ts.length;i+=40){const part=ts.slice(i,i+40);
+      const q=g.file?'prop=imageinfo&iiprop=url&iiurlwidth=960':'prop=pageimages&piprop=thumbnail&pithumbsize=960&redirects=1';
+      try{const r=await fetchT(g.api+'?action=query&format=json&formatversion=2&origin=*&'+q+'&titles='+encodeURIComponent(part.join('|')),{credentials:'omit'},20000);if(!r.ok)continue;
+        const j=await r.json(),qq=(j&&j.query)||{},mp=new Map(part.map(t=>[t,t]));
+        const step=a=>{for(const x of a||[])for(const [k,v] of mp)if(v===x.from)mp.set(k,x.to)};step(qq.normalized);step(qq.redirects);
+        const pg=new Map();for(const p of qq.pages||[]){let u='';if(g.file){const ii=p.imageinfo&&p.imageinfo[0];u=(ii&&(ii.thumburl||ii.url))||''}else u=(p.thumbnail&&p.thumbnail.source)||'';if(isUrl(u))pg.set(p.title,u)}
+        for(const [k,v] of mp){const u=pg.get(v);if(u)out.set(g.api+(g.file?'#f':'')+'|'+k,u)}}catch(e){}}}
+  return out}
+async function montage(urls){const ims=[];
+  try{for(const u of urls.slice(0,9)){try{const r=await fetchT(u,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'},20000);if(!r.ok)continue;const b=await r.blob();if(!/^image\//.test(b.type))continue;const o=await loadImg(b);o.fit=/\.svg|\.png(\?|$)/i.test(u);ims.push(o)}catch(e){}}
+    const n=ims.length;if(n<2)return '';
+    const cols=n<=3?n:n===4?2:n<=6?3:4,rows=Math.ceil(n/cols),W=1000,g=8,cw=Math.floor((W-g*(cols-1))/cols),ch=Math.round(cw*(n<=3?.8:.75)),HH=rows*ch+g*(rows-1);
+    const cv=document.createElement('canvas');cv.width=W;cv.height=HH;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,HH);
+    ims.forEach((o,k)=>{const r=Math.floor(k/cols),inRow=r===rows-1?n-cols*(rows-1):cols,off=Math.round((W-(inRow*cw+(inRow-1)*g))/2),X=off+(k-r*cols)*(cw+g),Y=r*(ch+g),iw=o.im.naturalWidth,ih=o.im.naturalHeight;if(!iw||!ih)return;
+      if(o.fit){const sc=Math.min((cw-8)/iw,(ch-8)/ih),w=Math.round(iw*sc),h=Math.round(ih*sc),X0=Math.round(X+(cw-w)/2),Y0=Math.round(Y+(ch-h)/2);x.drawImage(o.im,X0,Y0,w,h);x.strokeStyle='#d9d9d9';x.lineWidth=1;x.strokeRect(X0+.5,Y0+.5,w-1,h-1)}
+      else{const sc=Math.max(cw/iw,ch/ih),sw=cw/sc,sh=ch/sc;x.drawImage(o.im,(iw-sw)/2,(ih-sh)/2,sw,sh,X,Y,cw,ch)}});
+    return cv.toDataURL('image/jpeg',.85)}
+  catch(e){return ''}
+  finally{for(const o of ims)URL.revokeObjectURL(o.u)}}
+async function resolveImgs(lists,prog){const refs=[],seen=new Set();
+  for(const l of lists)for(const u of l){const w=wikiRef(u);if(w&&!seen.has(wkey(w))){seen.add(wkey(w));refs.push(w)}}
+  const th=refs.length?await wikiThumbs(refs):new Map(),res=new Map(),memo=new Map(),N=lists.length;let i=0;
+  for(const l of lists){const urls=l.map(u=>{const w=wikiRef(u);return w?th.get(wkey(w))||'':u}).filter(isUrl);let v='';
+    if(urls.length===1)v=urls[0];else if(urls.length>1){const k=urls.join(' ');if(memo.has(k))v=memo.get(k);else{v=(await montage(urls))||urls[0];memo.set(k,v)}}
+    res.set(l,v);i++;if(prog&&(i%20===0||i===N))prog(i,N)}
+  return res}
 
 function importDialog(target,file){
   const im={tab:'file',fileText:'',paste:'',name:'',enc:'',delim:'auto',det:',',hdr:null,hdrAuto:false,map:null,extra:null,extraAuto:true,dedupe:true,destMode:target&&M.deck.has(target)?'exist':'new',deck:target&&M.deck.has(target)?target:(M.decks[0]?M.decks[0].id:''),title:'',titleTouched:false,rows:[],cols:0,cards:[],stats:null,t:0};
@@ -979,18 +1021,28 @@ function importDialog(target,file){
     if(!im.map||im.map.cols!==im.cols){const g=guessMap(hdrOn()?rows[0]:null,im.cols);im.map={cols:im.cols,f:g.f,b:g.b}}
     if(im.extraAuto){const body=hdrOn()?rows.slice(1):rows,freq={};body.forEach(r=>{freq[r.length]=(freq[r.length]||0)+1});const top=body.length?Math.max(...Object.values(freq)):0;im.extra=im.cols>2&&d===','&&top<body.length*.8}
     build();paintOpts();paintPrev()}
-  function build(){im.cards=[];const st={ok:0,empty:0,dup:0,trunc:0,over:0,imgs:0};im.stats=st;if(im.cols<2)return;
-    const bodyRows=hdrOn()?im.rows.slice(1):im.rows,d=curDelim(),joiner=d===','?', ':d===';'?' ; ':d==='\t'?' ':' | ',seen=new Set();
-    const ex=im.destMode==='exist'&&im.dedupe?new Set((M.by.get(im.deck)||[]).map(c=>simp(c.f.t,true)+'\u0001'+simp(c.b.t,true))):null;
-    const IMG=/\[image:\s*https?:\/\//i;
-    for(const r of bodyRows){let f=r[im.map.f]||'',b=r[im.map.b]||'';
-      r.forEach((x,i)=>{if(i!==im.map.f&&i!==im.map.b&&IMG.test(x))st.imgs++});
-      if(im.extra){const rest=r.filter((x,i)=>i>im.map.b&&i!==im.map.f&&x&&!IMG.test(x));if(rest.length)b=[b].concat(rest).filter(Boolean).join(joiner)}
-      f=f.trim();b=b.trim();if(!f||!b){st.empty++;continue}
+  function imgSides(H,rows){const out={},free=[],sw=im.map.f>im.map.b;
+    for(let i=0;i<im.cols;i++){if(i===im.map.f||i===im.map.b||!rows.some(r=>IMGT.test(r[i]||'')))continue;
+      const h=H&&H[i]?simp(H[i],false).replace(/\b(files?|fichiers?|images?|img|medias?|photos?|pictures?|illustrations?)\b/g,'').trim():'';
+      const tf=H&&H[im.map.f]?simp(H[im.map.f],false):'',tb=H&&H[im.map.b]?simp(H[im.map.b],false):'';
+      if(h&&h===tf)out[i]='f';else if(h&&h===tb)out[i]='b';else if(FRONT.test(h))out[i]=sw?'b':'f';else if(BACK.test(h))out[i]=sw?'f':'b';else free.push(i)}
+    for(const i of free)out[i]=Object.values(out).includes('f')?'b':'f';
+    return out}
+  function build(){im.cards=[];im.upd=[];const st={ok:0,empty:0,dup:0,trunc:0,over:0,imgs:0,upd:0};im.stats=st;if(im.cols<2)return;
+    const H=hdrOn()?im.rows[0]:null,bodyRows=H?im.rows.slice(1):im.rows,d=curDelim(),joiner=d===','?', ':d===';'?' ; ':d==='\t'?' ':' | ',seen=new Set();
+    const ex=im.destMode==='exist'&&im.dedupe?new Map((M.by.get(im.deck)||[]).map(c=>[simp(c.f.t,true)+'\u0001'+simp(c.b.t,true),c])):null;
+    const ic=imgSides(H,bodyRows);
+    for(const r of bodyRows){let f=r[im.map.f]||'',b=r[im.map.b]||'';const pi={f:cellImgs(f),b:cellImgs(b)};f=noImgs(f);b=noImgs(b);
+      for(const k in ic){const x=r[k];if(x)pi[ic[k]].push(...cellImgs(x))}
+      if(im.extra){const rest=r.filter((x,i)=>i>im.map.b&&i!==im.map.f&&!(i in ic)&&x&&!IMGT.test(x));if(rest.length)b=[b].concat(rest).filter(Boolean).join(joiner)}
+      f=f.trim();b=b.trim();if((!f&&!pi.f.length)||(!b&&!pi.b.length)){st.empty++;continue}
       if(f.length>MAX_TXT||b.length>MAX_TXT){st.trunc++;f=f.slice(0,MAX_TXT);b=b.slice(0,MAX_TXT)}
-      const key=simp(f,true)+'\u0001'+simp(b,true);if(im.dedupe&&(seen.has(key)||(ex&&ex.has(key)))){st.dup++;continue}seen.add(key);
+      const key=simp(f,true)+'\u0001'+simp(b,true);if(im.dedupe&&seen.has(key)){st.dup++;continue}seen.add(key);
+      const old=ex&&ex.get(key);
+      if(old){const need={},same=(l,o)=>l.length===1&&l[0]===o;if(pi.f.length&&!old.f.img&&!same(pi.f,old.b.img))need.f=pi.f.slice(0,9);if(pi.b.length&&!old.b.img&&!same(pi.b,old.f.img))need.b=pi.b.slice(0,9);if(need.f||need.b){im.upd.push({id:old.id,need});st.upd++}else st.dup++;continue}
       if(im.cards.length>=MAX_ROWS){st.over++;continue}
-      im.cards.push({f:{t:f,img:''},b:{t:b,img:''}})}
+      const c={f:{t:f,img:''},b:{t:b,img:''}};if(pi.f.length||pi.b.length){c._i={f:pi.f.slice(0,9),b:pi.b.slice(0,9)};st.imgs++}
+      im.cards.push(c)}
     st.ok=im.cards.length}
   function paintOpts(){
     if(!im.rows.length){optBox.innerHTML='';return}
@@ -1024,19 +1076,31 @@ function importDialog(target,file){
     if(s.empty)parts.push(pl(s.empty,'ligne ignorée','lignes ignorées')+' (recto ou verso vide)');
     if(s.dup)parts.push(pl(s.dup,'doublon ignoré','doublons ignorés'));
     if(s.trunc)parts.push(pl(s.trunc,'carte raccourcie','cartes raccourcies')+' à '+MAX_TXT+' caractères');
-    if(s.imgs)parts.push(pl(s.imgs,'image','images')+' hébergée'+(s.imgs>1?'s':'')+' sur un autre site, non reprise'+(s.imgs>1?'s':'')+' : ajoute-'+(s.imgs>1?'les':'la')+' à la main dans la carte');
+    if(s.imgs)parts.push(pl(s.imgs,'carte illustrée','cartes illustrées'));
+    if(s.upd)parts.push(s.upd>1?s.upd+'\u00a0cartes déjà dans le set recevront leur image':'1\u00a0carte déjà dans le set recevra son image');
     if(s.over)parts.push(pl(s.over,'ligne','lignes')+' au-delà de '+MAX_ROWS+' non importée'+(s.over>1?'s':''));
-    prevBox.innerHTML='<p class="status"><b>'+(s.ok?pl(s.ok,'carte prête','cartes prêtes'):'Aucune carte à importer')+'</b>'+(parts.length?' · '+parts.join(' · '):'')+'</p>'
-     +(s.ok?'<div class="tablewrap paper"><table class="prev"><thead><tr><th>Recto</th><th>Verso</th></tr></thead><tbody>'+im.cards.slice(0,6).map(c=>'<tr><td>'+esc(c.f.t)+'</td><td>'+esc(c.b.t)+'</td></tr>').join('')+'</tbody></table></div>'+(s.ok>6?'<p class="hint">et '+(s.ok-6)+' autre'+(s.ok-6>1?'s':'')+'…</p>':''):'');
+    const pv=l=>{if(!l||!l.length)return '';const u=l.find(x=>!wikiRef(x));return u?'<img class="pvimg" src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-img>':'<span class="pvimg" title="Image de Wikipédia">🖼</span>'};
+    prevBox.innerHTML='<p class="status"><b>'+(s.ok?pl(s.ok,'carte prête','cartes prêtes'):s.upd?'Aucune nouvelle carte':'Aucune carte à importer')+'</b>'+(parts.length?' · '+parts.join(' · '):'')+'</p>'
+     +(s.ok?'<div class="tablewrap paper"><table class="prev"><thead><tr><th>Recto</th><th>Verso</th></tr></thead><tbody>'+im.cards.slice(0,6).map(c=>'<tr><td>'+esc(c.f.t)+(c._i?pv(c._i.f):'')+'</td><td>'+esc(c.b.t)+(c._i?pv(c._i.b):'')+'</td></tr>').join('')+'</tbody></table></div>'+(s.ok>6?'<p class="hint">et '+(s.ok-6)+' autre'+(s.ok-6>1?'s':'')+'…</p>':''):'');
     updGo()}
-  function updGo(){const n=im.cards.length;goBtn.disabled=!n||!sys.writable;goBtn.textContent=n?'Importer '+pl(n,'carte'):'Importer'}
+  function updGo(){if(im.busy)return;const n=im.cards.length,u=(im.upd||[]).length;goBtn.disabled=(!n&&!u)||!sys.writable;goBtn.textContent=n?'Importer '+pl(n,'carte'):u?'Ajouter '+pl(u,'image'):'Importer'}
   $('#im-tf').onclick=()=>{if(im.tab!=='file')setTab('file')};$('#im-tp').onclick=()=>{if(im.tab!=='paste')setTab('paste')};
   dlg.ondragover=e=>{if(e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files'))e.preventDefault()};
   dlg.ondrop=e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];const dz=$('#im-drop');if(dz)dz.classList.remove('over');if(!f)return;e.preventDefault();loadFile(f)};
-  goBtn.onclick=()=>{if(!im.cards.length||!sys.writable)return;let id;
-    if(im.destMode==='new'){const t=im.title.trim();if(!t){err.textContent='Donne un titre au nouveau set.';const ti=$('#im-title');if(ti)ti.focus();return}id=S.createDeck(t,'')}
-    else{id=im.deck;if(!M.deck.has(id)){err.textContent='Choisis le set de destination.';return}}
-    const n=im.cards.length;S.addCards(id,im.cards).catch(()=>{});dlg.close();go('deck',id);toast(pl(n,'carte importée','cartes importées')+'.')};
+  goBtn.onclick=async()=>{if(im.busy)return;const cards=im.cards,upd=im.upd||[],n=cards.length,u=upd.length;if((!n&&!u)||!sys.writable)return;let id=im.deck;
+    if(n&&im.destMode==='new'){if(!im.title.trim()){err.textContent='Donne un titre au nouveau set.';const ti=$('#im-title');if(ti)ti.focus();return}}
+    else if(!M.deck.has(id)){err.textContent='Choisis le set de destination.';return}
+    const lists=[];for(const c of cards)if(c._i)for(const k of ['f','b'])if(c._i[k].length)lists.push(c._i[k]);for(const x of upd)for(const k of ['f','b'])if(x.need[k])lists.push(x.need[k]);
+    let got=new Map(),lost=0;
+    if(lists.length){im.busy=true;goBtn.disabled=true;goBtn.textContent='Images…';let alive=true;dlg._clean=()=>{alive=false};
+      try{got=await resolveImgs(lists,(i,N)=>{if(alive)goBtn.textContent='Images… '+Math.round(100*i/N)+'\u00a0%'})}catch(e){}
+      im.busy=false;if(!alive||!dlg.open)return;dlg._clean=null}
+    for(const c of cards){if(!c._i)continue;for(const k of ['f','b']){const l=c._i[k];if(!l.length)continue;const v=got.get(l)||'';if(v)c[k].img=v;else lost++}delete c._i}
+    if(n&&im.destMode==='new')id=S.createDeck(im.title.trim(),'');
+    if(n)S.addCards(id,cards).catch(()=>{});
+    let done=0;for(const x of upd){const p={};for(const k of ['f','b']){const l=x.need[k];if(!l)continue;const v=got.get(l)||'';if(v)p[k]={img:v};else lost++}if(p.f||p.b){S.updateCard(x.id,p).catch(()=>{});done++}}
+    dlg.close();go('deck',id);
+    toast([n?pl(n,'carte importée','cartes importées'):'',done?(done>1?done+'\u00a0cartes complétées par une image':'1\u00a0carte complétée par une image'):'',lost?pl(lost,'image introuvable','images introuvables'):''].filter(Boolean).join(' · ')+'.')};
   paintSrc();if(file)loadFile(file);else reparse();
 }
 
@@ -1143,7 +1207,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-18m';
+const MEMO_V='2026-12-18n';
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return !!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
@@ -1195,7 +1259,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     for(let i=0;i<dr.length;i+=200){const r=await this.sb.from('decks').upsert(dr.slice(i,i+200),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in snapD)if(m.dD[id]===snapD[id])delete m.dD[id];for(const id in snapTD)if(m.tD[id]===snapTD[id])delete m.tD[id];
     const cr=[];for(const id in snapC){const w=W.get(id);if(!w){delete m.dC[id];continue}const c=w.c,data={f:Object.assign({},c.f),b:Object.assign({},c.b),fav:c.fav===true,c:c.c,o:c.o};
-      for(const k of ['f','b']){const s=data[k];if(isData(s.img)){const p=await this.upImg(s.img);m.ip[id+'.'+k]=p;s.img=p?'sb:'+p:''}else{s.img='';delete m.ip[id+'.'+k]}}
+      for(const k of ['f','b']){const s=data[k];if(isData(s.img)){const p=await this.upImg(s.img);m.ip[id+'.'+k]=p;s.img=p?'sb:'+p:''}else{if(!isUrl(s.img))s.img='';delete m.ip[id+'.'+k]}}
       cr.push({user_id:uid,id,deck:w.d.id,data,deleted:false})}
     for(const id in snapTC)cr.push({user_id:uid,id,deck:'',data:null,deleted:true});
     for(let i=0;i<cr.length;i+=100){const r=await this.sb.from('cards').upsert(cr.slice(i,i+100),{onConflict:'user_id,id'});if(r.error)throw r.error}
@@ -1217,7 +1281,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
       if(r.deleted||!isObj(r.data)){if(w){w.d.cards=w.d.cards.filter(x=>x.id!==r.id);W.delete(r.id);ch=true}continue}
       const d=L.d(r.deck);if(!d)continue;const data=clone(r.data);
       for(const k of ['f','b']){const s=isObj(data[k])?data[k]:(data[k]={});const p=typeof s.img==='string'&&s.img.startsWith('sb:')?s.img.slice(3):'';const key=r.id+'.'+k;
-        if(!p){s.img='';delete m.ip[key];continue}
+        if(!p){if(!isUrl(s.img))s.img='';delete m.ip[key];continue}
         const old=w&&w.c[k]&&isData(w.c[k].img)?w.c[k].img:'';
         if(old&&m.ip[key]===p)s.img=old;else{s.img=await this.downImg(p);m.ip[key]=p}}
       const n=card(data,r.id,r.deck,null,0),nc=Object.assign({id:r.id},body(n));
