@@ -226,7 +226,7 @@ dialog::backdrop{background:rgb(5 10 8/.62)}
 .field{display:grid;gap:6px;min-width:0}
 .f{font-weight:700;font-size:.93rem}
 .actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.faces{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.faces{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 @media (max-width:620px){.faces{grid-template-columns:1fr}}
 .facebox{margin:0;border:1px solid #D9DFDB;border-radius:14px;padding:10px 12px 12px;display:grid;gap:10px;min-width:0}
 .facebox legend{padding:0 6px}
@@ -928,7 +928,9 @@ function cardDialog(deckId,c,draft){
       const run=async()=>{const qq=inp.value.trim();if(!qq)return;grid.innerHTML='';msg.textContent='Recherche…';const res=await wikiSearch(qq);
         if(!wp.isConnected)return;msg.textContent=res.length?'Touche une image pour l’ajouter.':'Aucune image trouvée : essaie un autre mot.';
         grid.innerHTML=res.map((x,i)=>'<button type="button" role="listitem" data-wi="'+i+'"><img src="'+esc(x.thumb)+'" alt="" loading="lazy" referrerpolicy="no-referrer"><span>'+esc(x.title)+'</span></button>').join('');
-        grid.querySelectorAll('[data-wi]').forEach(b=>b.onclick=async()=>{const x=res[+b.dataset.wi];msg.textContent='Ajout…';const u=(await wikiBig(x))||x.thumb;if(ed[k].url)URL.revokeObjectURL(ed[k].url);ed[k].blob=null;ed[k].url='';ed[k].img=u;paintZ(k);wp.hidden=true})};
+        const none=()=>{if(!grid.querySelector('[data-wi]'))msg.textContent='Aucune image trouvée : essaie un autre mot.'};
+        grid.querySelectorAll('img').forEach(im=>{im.onerror=()=>{const t=im.closest('[data-wi]');if(t)t.remove();none()}});
+        grid.querySelectorAll('[data-wi]').forEach(b=>b.onclick=async()=>{const x=res[+b.dataset.wi];msg.textContent='Ajout…';let u=await wikiBig(x);if(!u||!(await canLoad(u,8000)))u=x.thumb;if(!wp.isConnected)return;if(ed[k].url)URL.revokeObjectURL(ed[k].url);ed[k].blob=null;ed[k].url='';ed[k].img=u;paintZ(k);wp.hidden=true})};
       wp.querySelector('[data-wgo]').onclick=run;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run()}};run()};
     z.querySelector('[data-clear]').onclick=()=>{if(ed[k].url)URL.revokeObjectURL(ed[k].url);ed[k].blob=null;ed[k].url='';ed[k].img='';paintZ(k)};
     $('#fi-'+k).onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)setImg(k,f)};
@@ -990,12 +992,12 @@ async function wikiSearch(q){const out=[];
     if(out.length>=6)break}
   return out.slice(0,18)}
 async function wikiBig(x){try{const r=await fetchT('https://'+x.lang+'.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=960&titles='+encodeURIComponent(x.title),{credentials:'omit'},12000);const j=await r.json();const p=(((j&&j.query)||{}).pages||[])[0];const u=p&&p.thumbnail&&p.thumbnail.source;return isUrl(u)?u:''}catch(e){return ''}}
-const imgOK=(u,ms=9000)=>new Promise(res=>{const im=new Image();let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(t);im.onload=im.onerror=null;res(v)};const t=setTimeout(()=>fin(false),ms);im.referrerPolicy='no-referrer';im.onload=()=>fin(im.naturalWidth>0);im.onerror=()=>fin(false);im.src=u});
+const canLoad=(u,ms=9000)=>new Promise(res=>{const im=new Image();let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(t);im.onload=im.onerror=null;res(v)};const t=setTimeout(()=>fin(false),ms);im.referrerPolicy='no-referrer';im.onload=()=>fin(im.naturalWidth>0);im.onerror=()=>fin(false);im.src=u});
 async function checkUrls(urls){const ok=new Map(),host=new Map(),list=[...new Set(urls)];let i=0;
   const hostOf=u=>{try{return new URL(u).host}catch(e){return ''}};
   const worker=async()=>{while(i<list.length){const u=list[i++],h=hostOf(u),st=host.get(h)||{ok:0,ko:0};host.set(h,st);
       if(st.ko>=4&&!st.ok){ok.set(u,false);continue}
-      const v=await imgOK(u);ok.set(u,v);v?st.ok++:st.ko++}};
+      const v=await canLoad(u);ok.set(u,v);v?st.ok++:st.ko++}};
   await Promise.all(Array.from({length:Math.min(6,list.length)},worker));return ok}
 async function resolveImgs(lists,prog){const refs=[],seen=new Set();
   for(const l of lists)for(const u of l){const w=wikiRef(u);if(w&&!seen.has(wkey(w))){seen.add(wkey(w));refs.push(w)}}
@@ -1232,7 +1234,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-18p';
+const MEMO_V='2026-12-18q';
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return !!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
