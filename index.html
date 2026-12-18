@@ -414,6 +414,14 @@ body.feeding #toast{z-index:80}
 .vadd-choices{display:grid;gap:10px}
 .vadd-choices .mode svg{color:var(--accent)}
 @media (max-width:360px){.vadd span{display:none}.vadd{padding:.3rem .55rem}}
+/* Nom et description modifiables d'un toucher */
+.vedit{all:unset;cursor:text;border-radius:8px;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.vedit:hover{background:var(--soft);box-shadow:0 0 0 6px var(--soft)}
+.vedit:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.vedit.ph{color:var(--muted);font-style:italic;opacity:.8}
+.vinl{width:100%;max-width:720px;background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:10px;padding:.35rem .6rem;outline:none;box-shadow:0 0 0 1px var(--accent)}
+.vinl-t{font:800 clamp(1.8rem,6vw,2.8rem)/1.1 var(--fd);letter-spacing:-.015em}
+.vinl-d{font-size:1rem;min-height:42px}
 </style>
 <script src="supabase.js"></script>
 <script>
@@ -1116,7 +1124,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-18f';
+const MEMO_V='2026-12-18g';
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return !!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
@@ -1452,7 +1460,7 @@ function bindRich(box,el){let last=null;const inside=n=>!!n&&el.contains(n);
   return ()=>document.removeEventListener('selectionchange',onSel)}
 
 /* ===== Vues : liste des sets vidéo et page d'un set ===== */
-function vgo(v,id){if(v!=='feed'&&FV.on)feedTeardown();ui.view=v;ui.notice='';session=null;if(id){if(id!==ui.vsetId){ui.vscope='all';ui.vq='';ui.vsearch=false}ui.vsetId=id}render({top:true})}
+function vgo(v,id){if(v!=='feed'&&FV.on)feedTeardown();ui.vedit=null;ui.vdraft=null;ui.view=v;ui.notice='';session=null;if(id){if(id!==ui.vsetId){ui.vscope='all';ui.vq='';ui.vsearch=false}ui.vsetId=id}render({top:true})}
 function vVHome(){const sets=VM.sets;
   if(!sets.length)return '<section class="hero vhero"><div><p class="mono">Extraits vidéos</p><h1>Apprends avec de vraies scènes</h1><p class="sub">Crée un set (par exemple « Anglais »), ajoute des vidéos depuis ton téléphone ou des liens YouTube, puis fais-les défiler comme sur TikTok. Sur chaque vidéo, l’ampoule 💡 cache la traduction que tu as écrite.</p></div>'
     +'<div class="row-btns"><button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button></div></section>'+vFoot();
@@ -1497,8 +1505,12 @@ function vVSet(){const s=VM.set.get(ui.vsetId);if(!s){ui.view='vhome';return vVH
   const fav=ui.vscope==='fav',rnd=vprefs.order==='rand',srch=!!ui.vsearch;
   const tb=(act,on,ic,lab)=>'<button class="tbtn'+(on?' on':'')+'" type="button" data-act="'+act+'" aria-pressed="'+on+'" aria-label="'+lab+'" title="'+lab+'">'+ic+'</button>';
   return '<p class="crumb"><button class="btn ghost sm" type="button" data-act="vhome">← Extraits vidéos</button></p>'
-   +'<section class="vset-head"><p class="mono" id="vinfo">'+esc(vInfo(s))+'</p><h1>'+esc(s.title)+'</h1>'+(s.desc?'<p class="sub">'+esc(s.desc)+'</p>':'')
-   +'<div class="vbar"><button class="btn sm" type="button" data-act="vedit-set">Modifier</button>'
+   +'<section class="vset-head"><p class="mono" id="vinfo">'+esc(vInfo(s))+'</p>'
+   +(ui.vedit==='title'?'<label class="sr" for="vset-ti">Nom du set</label><input class="vinl vinl-t" id="vset-ti" data-fk="vset-ti" type="text" maxlength="120" value="'+esc(ui.vdraft!=null?ui.vdraft:s.title)+'" enterkeyhint="done">'
+     :'<h1><button class="vedit vedit-t" type="button" data-act="vedit-title" title="Touche pour modifier le nom">'+esc(s.title)+'</button></h1>')
+   +(ui.vedit==='desc'?'<label class="sr" for="vset-de">Description du set</label><input class="vinl vinl-d" id="vset-de" data-fk="vset-de" type="text" maxlength="400" placeholder="Description (facultatif)" value="'+esc(ui.vdraft!=null?ui.vdraft:(s.desc||''))+'" enterkeyhint="done">'
+     :'<p class="sub"><button class="vedit vedit-d'+(s.desc?'':' ph')+'" type="button" data-act="vedit-desc" title="Touche pour modifier la description">'+(s.desc?esc(s.desc):'Ajouter une description')+'</button></p>')
+   +'<div class="vbar">'
    +tb('vfav-filter',fav,STAR,fav?'Afficher tous les extraits':'Afficher seulement les favoris')
    +tb('vrandom',rnd,ICV.shuffle,rnd?'Ordre aléatoire (activé)':'Ordre aléatoire (désactivé)')
    +tb('vsearch',srch,ICV.search,'Rechercher un titre')
@@ -1710,6 +1722,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'vrandom':vprefs.order=vprefs.order==='rand'?'seq':'rand';saveVprefs();render();toast(vprefs.order==='rand'?'Ordre aléatoire activé.':'Dans l’ordre d’ajout.');break;
     case 'vsearch':ui.vsearch=!ui.vsearch;if(!ui.vsearch)ui.vq='';render();if(ui.vsearch){const q=$('#vq');if(q)q.focus()}break;
     case 'vadd':if(s)vAddDialog(s);break;
+    case 'vedit-title':case 'vedit-desc':if(s){if(ui.vedit)vInlineSave();ui.vedit=a==='vedit-title'?'title':'desc';ui.vdraft=null;render();const f=$(ui.vedit==='title'?'#vset-ti':'#vset-de');if(f){f.focus();try{const n=f.value.length;f.setSelectionRange(n,n)}catch(x){}}}break;
     case 'vimport':if(s)vPick.click();break;
     case 'vyt':if(s)vClipDialog(s.id,null,'yt');break;
     case 'vclip-edit':{const c=VM.clip.get(el.dataset.id);if(c)vClipDialog(c.set,c)}break;
@@ -1744,6 +1757,12 @@ document.addEventListener('drop',e=>{if(ui.view!=='vset'||!ui.vsetId||document.q
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.clip-thumb,.vthumbs,.vc-pv,.feed'))t.style.visibility='hidden'},true);
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='vq'&&ui.view==='vset'){ui.vq=e.target.value;vRenderClips()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target&&e.target.id==='vq'){e.preventDefault();ui.vsearch=false;ui.vq='';render()}});
+function vInlineSave(){const f=$('#vset-ti')||$('#vset-de'),s=VM.set.get(ui.vsetId),what=ui.vedit,raw=f?f.value:ui.vdraft;ui.vedit=null;ui.vdraft=null;
+  if(!what||!s||raw==null)return;const v=String(raw).trim();if(what==='title'){if(v&&v!==s.title)VS.updateSet(s.id,{title:v.slice(0,120)})}else if(v!==(s.desc||''))VS.updateSet(s.id,{desc:v.slice(0,400)})}
+function vInlineDone(save){if(!ui.vedit)return;if(save)vInlineSave();else{ui.vedit=null;ui.vdraft=null}render()}
+document.addEventListener('keydown',e=>{const t=e.target;if(!t||(t.id!=='vset-ti'&&t.id!=='vset-de'))return;if(e.key==='Enter'){e.preventDefault();vInlineDone(true)}else if(e.key==='Escape'){e.preventDefault();vInlineDone(false)}});
+document.addEventListener('focusout',e=>{const t=e.target;if(t&&(t.id==='vset-ti'||t.id==='vset-de')&&ui.vedit)setTimeout(()=>{const a=document.activeElement;if(ui.vedit&&!(a&&(a.id==='vset-ti'||a.id==='vset-de')))vInlineDone(true)},0)});
+document.addEventListener('input',e=>{const t=e.target;if(t&&(t.id==='vset-ti'||t.id==='vset-de'))ui.vdraft=t.value});
 
 /* ===== Démarrage ===== */
 async function waitClaude(ms){const t=Date.now();for(;;){const c=window.claude;if(c&&typeof c.use==='function')return c;if(Date.now()-t>ms)return null;await sleep(100)}}
