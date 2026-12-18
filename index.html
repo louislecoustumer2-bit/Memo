@@ -123,6 +123,7 @@ textarea{resize:vertical}
 .flip.still{transition:none}
 .scene{position:relative}
 .under{position:absolute;inset:0;border-radius:18px;background:#fff;border:1px solid #D9DFDB;transform:translate(8px,9px) rotate(1.4deg);box-shadow:0 22px 40px -30px rgb(0 0 0/.55)}
+.swipe,.swipe *{touch-action:pan-y}
 .swipe{position:relative;z-index:1;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .swipe.enter{animation:enter .2s ease-out}
 @keyframes enter{from{transform:scale(.95);opacity:.35}to{transform:none;opacity:1}}
@@ -572,12 +573,12 @@ function vStudy(){
     const ent=enterAnim;enterAnim=false;
     h+='<div class="scene">'+(s.i<s.total-1?'<div class="under" aria-hidden="true"></div>':'')+'<div class="swipe'+(ent?' enter':'')+'" id="sw"><div class="flip'+(k.on?' on still':'')+'" id="fc" role="button" tabindex="0" data-autofocus aria-label="'+(k.on?'Revoir la question':'Retourner la carte')+'">'
      +'<div class="face paper" aria-hidden="'+k.on+'">'+faceHTML(P,PL)+'</div><div class="face back paper" aria-hidden="'+(!k.on)+'">'+faceHTML(A,AN)+'</div></div></div></div>'
-     +'<p class="hint center kbd" style="display:flex">Clic ou Espace : retourner · glisse vers la droite ou → : carte suivante · ← : précédente · F : favori</p>';
+     ;
   }else if(s.mode==='quiz'){
     if(!k.opts)k.opts=quizOpts(c,it.r);
     h+='<div class="qcard paper">'+faceHTML(P,'Question')+'</div><div class="choices">'+k.opts.map((o,j)=>{let cl='';if(k.pick!=null){if(o.ok)cl=' right';else if(j===k.pick)cl=' wrong'}
       return '<button class="choice paper'+cl+'" type="button" data-act="pick" data-n="'+j+'"'+(k.pick!=null?' disabled':'')+(j===0&&k.pick==null?' data-autofocus':'')+'><span class="key">'+(j+1)+'</span><span>'+optHTML(o,it.r)+'</span></button>'}).join('')+'</div>';
-    h+=k.pick!=null?'<div class="answer-row"><button class="btn primary" type="button" data-act="next" data-autofocus>Continuer</button></div>':'<p class="hint center kbd" style="display:flex">Touches 1 à 4 pour répondre</p>';
+    h+=k.pick!=null?'<div class="answer-row"><button class="btn primary" type="button" data-act="next" data-autofocus>Continuer</button></div>':'';
   }
   return h+'</div>';
 }
@@ -637,7 +638,7 @@ function swipeTo(dir){const s=session;if(!s||s.mode!=='flip'||swiping)return;if(
   if(!sw||reduced()){done();return}
   swiping=true;sw.style.transition='transform .22s ease-in, opacity .22s ease-in';sw.style.transform='translateX('+(dir*115)+'%) rotate('+(dir*12)+'deg)';sw.style.opacity='0';setTimeout(done,230)}
 function bindSwipe(){const sw=$('#sw'),fc=$('#fc');if(!sw||!fc)return;let st=null;
-  fc.addEventListener('pointerdown',e=>{if(swiping||(e.pointerType==='mouse'&&e.button!==0))return;st={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,drag:false}});
+  fc.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||swiping||(e.pointerType==='mouse'&&e.button!==0))return;st={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,drag:false}});
   fc.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
     if(!st.drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2){st.drag=true;try{fc.setPointerCapture(e.pointerId)}catch(x){}sw.style.transition='none'}else{if(Math.abs(dy)>14)st=null;return}}
     sw.style.transform='translateX('+dx+'px) rotate('+(dx/24).toFixed(2)+'deg)';sw.style.opacity=String(Math.max(.4,1-Math.abs(dx)/800))});
@@ -646,7 +647,15 @@ function bindSwipe(){const sw=$('#sw'),fc=$('#fc');if(!sw||!fc)return;let st=nul
     noClickUntil=performance.now()+450;const dx=e.clientX-s0.x,v=Math.abs(dx)/Math.max(1,performance.now()-s0.t),w=sw.offsetWidth||400;
     if(e.type==='pointerup'&&(Math.abs(dx)>w*.22||(v>.55&&Math.abs(dx)>40)))swipeTo(dx>0?1:-1);else snapBack()};
   fc.addEventListener('pointerup',end);fc.addEventListener('pointercancel',end);
-  fc.addEventListener('click',()=>{if(performance.now()<noClickUntil)return;flip()})}
+  fc.addEventListener('click',()=>{if(performance.now()<noClickUntil)return;flip()});
+  let ts=null;
+  fc.addEventListener('touchstart',e=>{if(swiping||e.touches.length!==1){ts=null;return}const t=e.touches[0];ts={x:t.clientX,y:t.clientY,t:performance.now(),drag:false,dead:false}},{passive:true});
+  fc.addEventListener('touchmove',e=>{if(!ts||ts.dead)return;const t=e.touches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;
+    if(!ts.drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.1){ts.drag=true;sw.style.transition='none'}else{if(Math.abs(dy)>12)ts.dead=true;return}}
+    if(e.cancelable)e.preventDefault();ts.dx=dx;sw.style.transform='translateX('+dx+'px) rotate('+(dx/24).toFixed(2)+'deg)';sw.style.opacity=String(Math.max(.4,1-Math.abs(dx)/800))},{passive:false});
+  const tend=e=>{if(!ts)return;const s0=ts;ts=null;if(!s0.drag)return;noClickUntil=performance.now()+450;const dx=s0.dx||0,v=Math.abs(dx)/Math.max(1,performance.now()-s0.t),w=sw.offsetWidth||400;
+    if(e.type==='touchend'&&(Math.abs(dx)>w*.2||(v>.45&&Math.abs(dx)>35)))swipeTo(dx>0?1:-1);else snapBack()};
+  fc.addEventListener('touchend',tend);fc.addEventListener('touchcancel',tend)}
 function pick(n){const s=session,k=s&&s.cur;if(!k||k.pick!=null||!k.opts||!k.opts[n])return;k.pick=n;const it=s.queue[s.i],ok=k.opts[n].ok;firstTry(it,ok);render({focus:true})}
 function nextQ(){const s=session;if(!s)return;s.i++;s.cur=null;render({focus:true,top:true})}
 function leave(){const s=session,id=s&&s.deckId;session=null;if(id&&M.deck.has(id))go('deck',id);else go('home')}
