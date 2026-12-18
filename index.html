@@ -1058,7 +1058,29 @@ function paintAcct(){const b=$('#acct');if(!b)return;const s=Sync;
   const md=s.user.user_metadata||{},nm=md.full_name||md.name||s.user.email||'',pic=typeof md.avatar_url==='string'&&/^https:\/\//.test(md.avatar_url)?md.avatar_url:'';
   b.className='acct in';b.innerHTML=pic?'<img alt="" src="'+esc(pic)+'" referrerpolicy="no-referrer">':'<span class="ini">'+esc((nm.trim()[0]||'?').toUpperCase())+'</span>';
   b.setAttribute('aria-label','Mon compte : '+nm);b.title=nm}
-function acctDialog(){const s=Sync;if(!s.user){s.signIn();return}
+function signInDialog(){const s=Sync,app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+  openDlg('<div class="dlg"><h2>Se connecter</h2><p class="muted">Pour retrouver tes sets sur tous tes appareils.</p>'
+   +'<div class="actions" style="justify-content:flex-start"><button class="btn'+(app?'':' primary')+'" type="button" id="si-g">'+GICON+' Continuer avec Google</button></div>'
+   +'<hr style="border:0;border-top:1px solid var(--line);margin:1rem 0">'
+   +'<p'+(app?'':' class="muted"')+'>'+(app?'Dans l’appli de l’écran d’accueil, le plus simple est de recevoir un code par e-mail :':'Ou recevoir un code par e-mail :')+'</p>'
+   +'<div class="field"><label class="f" for="si-e">Adresse e-mail de ton compte</label><input id="si-e" type="email" autocomplete="email" inputmode="email" placeholder="toi@gmail.com"></div>'
+   +'<div class="field" id="si-cw" hidden><label class="f" for="si-c">Code reçu par e-mail</label><input id="si-c" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></div>'
+   +'<p class="err" id="si-x" role="alert"></p>'
+   +'<div class="actions"><button class="btn" type="button" data-close>Annuler</button><button class="btn'+(app?' primary':'')+'" type="button" id="si-go">Recevoir un code</button></div></div>',null,'Se connecter');
+  let sent=false,busy=false;const em=$('#si-e'),cd=$('#si-c'),go=$('#si-go'),x=$('#si-x');
+  try{em.value=localStorage.getItem('memo-email')||''}catch(e){}
+  $('#si-g').onclick=()=>{dlg.close();s.signIn()};
+  go.onclick=async()=>{if(busy||!s.sb)return;x.textContent='';const e=em.value.trim().toLowerCase();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){x.textContent='Adresse e-mail invalide.';return}
+    busy=true;go.disabled=true;
+    try{if(!sent){const r=await s.sb.auth.signInWithOtp({email:e,options:{shouldCreateUser:false}});if(r.error)throw r.error;sent=true;try{localStorage.setItem('memo-email',e)}catch(z){}
+        $('#si-cw').hidden=false;go.textContent='Valider le code';cd.focus();toast('Code envoyé à '+e+'.')}
+      else{const t=cd.value.replace(/\D/g,'');if(t.length<6){x.textContent='Le code fait au moins 6 chiffres.';return}
+        const r=await s.sb.auth.verifyOtp({email:e,token:t,type:'email'});if(r.error)throw r.error;dlg.close();toast('Tu es connecté.')}}
+    catch(err){const m=err&&err.message||'';x.textContent=/rate|seconds|limit/i.test(m)?'Trop de demandes : attends un peu avant de redemander un code.':/expired|invalid/i.test(m)?'Code incorrect ou expiré.':/not allowed|signups/i.test(m)?'Aucun compte avec cette adresse : connecte-toi d’abord avec Google sur un autre appareil.':'Impossible pour le moment ('+m+').'}
+    finally{busy=false;go.disabled=false}};
+  em.addEventListener('keydown',e=>{if(e.key==='Enter')go.click()});cd.addEventListener('keydown',e=>{if(e.key==='Enter')go.click()})}
+function acctDialog(){const s=Sync;if(!s.user){signInDialog();return}
   const md=s.user.user_metadata||{},nm=md.full_name||md.name||'',em=s.user.email||'';
   const st=s.state==='ok'?'Synchronisé'+(s.last?' à '+new Date(s.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):''):s.state==='busy'?'Synchronisation en cours…':s.state==='offline'?'Hors ligne : tes changements partiront au retour de la connexion.':s.state==='error'?'Synchronisation en pause ('+s.err+'). Nouvel essai automatique.':'';
   openDlg('<div class="dlg"><h2>Mon compte</h2><p>'+(nm?'<strong>'+esc(nm)+'</strong><br>':'')+esc(em)+'</p><p class="muted" style="margin-top:.6rem">'+esc(st)+'</p><p class="muted" style="margin-top:.6rem">Tes sets se synchronisent entre tous les appareils où tu es connecté avec ce compte Google. Tu restes connecté tant que tu ne te déconnectes pas.</p>'
