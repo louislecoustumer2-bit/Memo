@@ -1137,7 +1137,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-18i';
+const MEMO_V='2026-12-18j';
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return !!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
@@ -1570,8 +1570,9 @@ vPick.addEventListener('change',()=>{const fs=Array.from(vPick.files||[]);vPick.
 let vImporting=false;
 async function vImportFiles(setId,files){if(vImporting){toast('Un import est déjà en cours.');return}
   const list=files.filter(isVideoFile);if(!list.length){toast('Choisis des fichiers vidéo (MP4, MOV ou WebM).');return}
-  vImporting=true;let ok=0;const big=[],bad=[],added=[];
+  vImporting=true;let ok=0;const big=[],bad=[],added=[],have=new Set((VM.by.get(setId)||[]).map(c=>simp(c.title,false)).filter(Boolean));
   try{for(let i=0;i<list.length;i++){const f=list[i];if(list.length>1)toast('Import '+(i+1)+' sur '+list.length+'…');
+      const k=simp(vNameTitle(f.name),false);if(k&&have.has(k))continue;if(k)have.add(k);
       if(f.size>VMAX){big.push(f.name||'vidéo');continue}
       const meta=await vProbe(f),id=rid();
       try{await vBlobPut('vblob:'+id,f)}catch(e){bad.push(f.name||'vidéo');continue}
