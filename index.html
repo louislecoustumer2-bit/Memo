@@ -1247,7 +1247,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-18s';
+const MEMO_V='2026-12-18t';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -1697,15 +1697,22 @@ vPick.addEventListener('change',()=>{const fs=Array.from(vPick.files||[]);vPick.
 let vImporting=false;
 async function vImportFiles(setId,files){if(vImporting){toast('Un import est déjà en cours.');return}
   const list=files.filter(isVideoFile);if(!list.length){toast('Choisis des fichiers vidéo (MP4, MOV ou WebM).');return}
-  vImporting=true;let ok=0;const big=[],bad=[],added=[],have=new Set((VM.by.get(setId)||[]).map(c=>simp(c.title,false)).filter(Boolean));
+  vImporting=true;let ok=0,rep=0;const big=[],bad=[],added=[],have=new Set(),old=new Map();
+  for(const c of (VM.by.get(setId)||[])){const k=simp(c.title,false);if(k&&!old.has(k))old.set(k,c)}
   try{for(let i=0;i<list.length;i++){const f=list[i];if(list.length>1)toast('Import '+(i+1)+' sur '+list.length+'…');
       const k=simp(vNameTitle(f.name),false);if(k&&have.has(k))continue;if(k)have.add(k);
       if(f.size>VMAX){big.push(f.name||'vidéo');continue}
+      const prev=k?old.get(k):null;if(prev&&prev.src.k!=='file')continue;
       const meta=await vProbe(f),id=rid();
+      if(prev){/* même titre : on garde le doublon de côté, sauf si la vidéo a un autre format (ex. carrée remplacée par l'horizontale) */
+        if(!meta.ok||!meta.w||!meta.h||(meta.w===prev.src.w&&meta.h===prev.src.h))continue;
+        try{await vBlobPut('vblob:'+prev.id,f)}catch(e){bad.push(f.name||'vidéo');continue}
+        VS.updateClip(prev.id,{src:{k:'file',mime:vMime(f),size:f.size,dur:meta.dur,w:meta.w,h:meta.h},poster:meta.poster||prev.poster||''});rep++;continue}
       try{await vBlobPut('vblob:'+id,f)}catch(e){bad.push(f.name||'vidéo');continue}
       if(VS.addClip(setId,{id,src:{k:'file',mime:vMime(f),size:f.size,dur:meta.dur,w:meta.w,h:meta.h},title:vNameTitle(f.name),b:{t:''},poster:meta.poster})){ok++;added.push(id)}}}
   finally{vImporting=false}
   let msg=ok?(ok>1?ok+' extraits ajoutés.':'Extrait ajouté.')+(added.length&&navigator.onLine?' Traduction des titres en cours…':''):'';
+  if(rep)msg+=(msg?' ':'')+(rep>1?rep+' vidéos remplacées par leur nouvelle version (titres et traductions gardés).':'1 vidéo remplacée par sa nouvelle version (titre et traduction gardés).');
   if(big.length)msg+=(msg?' ':'')+(big.length>1?big.length+' vidéos dépassent':'« '+big[0]+' » dépasse')+' 50 Mo : raccourcis l’extrait puis réessaie.';
   if(bad.length)msg+=(msg?' ':'')+'Le navigateur n’a pas pu enregistrer '+(bad.length>1?bad.length+' vidéos':'« '+bad[0]+' »')+'.';
   if(msg)toast(msg);if(added.length)vAutoTranslate(setId,added)}
