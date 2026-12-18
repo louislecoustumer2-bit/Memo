@@ -135,6 +135,7 @@ textarea{resize:vertical}
 .lbl{position:absolute;top:15px;left:18px}
 .face-body{margin:auto;padding:54px 28px 34px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:100%}
 .face-body img{display:block;max-width:100%;max-height:230px;border-radius:10px;object-fit:contain}
+#updbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:12px;background:#fff;border:1px solid #D9DFDB;box-shadow:0 12px 30px -12px rgba(0,0,0,.35);font-size:.9rem;max-width:calc(100% - 24px)}
 .wpick{display:grid;gap:8px;margin-top:8px}.wpick[hidden],.imgbtns [hidden]{display:none}.wrow{display:flex;gap:8px}.wrow input{flex:1;min-width:0}.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;max-height:300px;overflow:auto}.wgrid button{border:1px solid var(--line,#ddd);border-radius:8px;padding:4px;background:#fff;display:flex;flex-direction:column;gap:4px;font:inherit;font-size:.72rem;line-height:1.2;text-align:left;cursor:pointer;color:inherit}.wgrid button:hover{border-color:var(--accent,#0B6B4F)}.wgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#f2f2f2}.wmsg{margin:0}
 .pvimg{display:inline-block;height:30px;max-width:64px;vertical-align:middle;border-radius:4px;margin-left:8px;object-fit:cover;font-size:1rem;line-height:30px}
 .face-body p{font:400 clamp(1.45rem,4.4vw,2.15rem)/1.3 var(--fb);white-space:pre-wrap;overflow-wrap:anywhere}
@@ -1234,7 +1235,22 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-18q';
+const MEMO_V='2026-12-18r';
+/* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
+const Upd={nv:'',last:0,
+  async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
+    try{const r=await fetch('./index.html?_='+now,{cache:'no-store',credentials:'same-origin'});if(!r.ok)return;const m=/const MEMO_V='([^']+)'/.exec(await r.text());
+      if(m&&m[1]!==MEMO_V){this.nv=m[1];this.apply()}}catch(e){}},
+  apply(){if(!this.nv)return;let tried='';try{tried=sessionStorage.getItem('memo-upd')||''}catch(e){}
+    const busy=document.querySelector('dialog[open]')||ui.view==='study';
+    if(busy||tried===this.nv){this.banner();return}
+    try{sessionStorage.setItem('memo-upd',this.nv)}catch(e){}
+    Promise.resolve(mode==='local'?L.flush():null).catch(()=>{}).then(()=>location.reload())},
+  banner(){if(document.getElementById('updbar'))return;const d=document.createElement('div');d.id='updbar';d.setAttribute('role','status');
+    d.innerHTML='<span>Une nouvelle version de Mémo est prête.</span><button class="btn sm primary" type="button">Mettre à jour</button>';
+    d.querySelector('button').onclick=()=>{Promise.resolve(mode==='local'?L.flush():null).catch(()=>{}).then(()=>location.reload())};document.body.appendChild(d)}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Upd.check()});
+addEventListener('focus',()=>Upd.check());setInterval(()=>{if(document.visibilityState==='visible')Upd.check(true)},20*60000);setTimeout(()=>Upd.check(true),8000);
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return !!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
