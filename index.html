@@ -800,7 +800,7 @@ const txt=s=>s.t?richHTML(s):'<span class="muted">(image)</span>';
 
 /* Bouton « Importer » unique : petit menu CSV ou sauvegarde. */
 const impMenu=()=>'<div class="mwrap"><button class="btn" type="button" data-act="imp-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="imp-menu">Importer<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
-  +'<div class="pop" id="imp-menu" role="menu" aria-label="Importer" hidden><button type="button" role="menuitem" data-act="import"'+dis()+'><b>Fichier CSV</b><span>Cartes de Cram, Quizlet ou d’un tableur</span></button>'
+  +'<div class="pop" id="imp-menu" role="menu" aria-label="Importer" hidden><button type="button" role="menuitem" data-act="import"'+dis()+'><b>Fichier CSV ou ZIP</b><span>CSV de Cram, Quizlet ou d’un tableur, ou ZIP avec images</span></button>'
   +'<button type="button" role="menuitem" data-act="import-backup"><b>Sauvegarde Mémo</b><span>Fichier .json créé avec « Exporter »</span></button></div></div>';
 function popClose(focus){const p=document.getElementById('imp-menu');if(!p||p.hidden)return;p.hidden=true;const b=document.querySelector('[data-act=imp-menu]');if(b){b.setAttribute('aria-expanded','false');if(focus)b.focus()}}
 function popToggle(b){const p=document.getElementById('imp-menu');if(!p)return;if(!p.hidden){popClose();return}p.hidden=false;b.setAttribute('aria-expanded','true');p.style.left='0px';
@@ -867,11 +867,11 @@ function exportPick(){if(!M.decks.length)return;const tot=M.cards.size;
   openDlg('<div class="dlg"><h2>Exporter</h2><p>Quel set veux-tu exporter ?</p><div class="xlist" role="radiogroup" aria-label="Set à exporter">'
    +opt('*','Tous les sets en même temps',pl(M.decks.length,'set')+' · '+pl(tot,'carte'),true)
    +M.decks.map(d=>opt(d.id,esc(d.title),pl((M.by.get(d.id)||[]).length,'carte'),false)).join('')+'</div>'
-   +'<div class="field"><span class="f" id="xf-l">Format</span><div class="seg" role="group" aria-labelledby="xf-l"><button type="button" data-xf="json" aria-pressed="true">Sauvegarde Mémo</button><button type="button" data-xf="csv" aria-pressed="false">CSV (tableur)</button></div><p class="hint" id="xf-h"></p></div>'
+   +'<div class="field"><span class="f" id="xf-l">Format</span><div class="seg" role="group" aria-labelledby="xf-l"><button type="button" data-xf="json" aria-pressed="true">Sauvegarde Mémo</button><button type="button" data-xf="csv" aria-pressed="false">CSV + images</button></div><p class="hint" id="xf-h"></p></div>'
    +'<p class="err" id="xp-e" role="alert"></p><div class="actions"><button class="btn" type="button" data-close>Fermer</button><button class="btn primary" type="button" id="xp-go">Exporter</button></div></div>',null,'Exporter');
   let fmt='json';const pick=()=>{const r=dlg.querySelector('input[name=xs]:checked');return r?r.value:'*'};
   const paint=()=>{const all=pick()==='*';if(all&&fmt==='csv')fmt='json';dlg.querySelectorAll('[data-xf]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.xf===fmt));if(b.dataset.xf==='csv')b.disabled=all});
-    $('#xf-h').textContent=fmt==='csv'?'Recto et verso en texte, pour un tableur, Cram ou Anki. Sans images ni mise en forme.':all?'Un seul fichier avec tous tes sets, images comprises. Réimporte-le avec Importer → Sauvegarde Mémo. (Le CSV se fait un set à la fois.)':'Un fichier avec ce set, images comprises. Réimporte-le avec Importer → Sauvegarde Mémo.'};
+    $('#xf-h').textContent=fmt==='csv'?'Un ZIP avec le CSV et toutes les images en fichiers, lisible par d’autres applis (ou CSV seul, au choix à l’étape suivante).':all?'Un seul fichier avec tous tes sets, images comprises. Réimporte-le avec Importer → Sauvegarde Mémo. (Le CSV se fait un set à la fois.)':'Un fichier avec ce set, images comprises. Réimporte-le avec Importer → Sauvegarde Mémo.'};
   dlg.querySelectorAll('input[name=xs]').forEach(r=>r.onchange=paint);dlg.querySelectorAll('[data-xf]').forEach(b=>b.onclick=()=>{if(b.disabled)return;fmt=b.dataset.xf;paint()});paint();
   $('#xp-go').onclick=async()=>{const v=pick(),d=v==='*'?null:M.deck.get(v);if(v!=='*'&&!d)return;
     if(fmt==='csv'&&d){exportDialog(d);return}
@@ -1220,7 +1220,31 @@ function cardDialog(deckId,c,draft){
 
 /* ===== Images des imports : liens directs, Wikipédia, montages ===== */
 const IMGT=/\[image:[^\]]*\]/i,IMGG=/\[image:\s*([^\]\s]+)\s*\]/gi;
-function cellImgs(x){const o=[];String(x||'').replace(IMGG,(m,u)=>{if(isUrl(u))o.push(u);return ''});return o}
+/* Images d'un ZIP en cours d'import (nom de fichier -> image). */
+let ZIPIMG=null;
+const zkey=x=>{x=String(x||'').replace(/\\/g,'/');try{x=decodeURIComponent(x)}catch(e){}return x.replace(/^\.\//,'').toLowerCase()};
+function zipImg(u){if(!ZIPIMG)return '';const k=zkey(u);return ZIPIMG.get(k)||ZIPIMG.get(k.split('/').pop())||''}
+function cellImgs(x){const o=[];String(x||'').replace(IMGG,(m,u)=>{if(isUrl(u))o.push(u);else{const z=zipImg(u);if(z)o.push(z)}return ''});return o}
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipBlob(files){const enc=new TextEncoder(),parts=[],cd=[],d=new Date();let off=0;
+  const tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  for(const f of files){const nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length,h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    parts.push(h.buffer,nm,f.data);cd.push(c.buffer,nm);off+=30+nm.length+sz}
+  const cds=cd.reduce((a,x)=>a+x.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cds,true);e.setUint32(16,off,true);
+  return new Blob(parts.concat(cd,[e.buffer]),{type:'application/zip'})}
+function unzipList(u8){const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('Ce fichier ZIP est illisible.');
+  const n=dv.getUint16(e+10,true),out=[],dec=new TextDecoder();let q=dv.getUint32(e+16,true);
+  for(let k=0;k<n&&q+46<=u8.length;k++){if(dv.getUint32(q,true)!==0x02014b50)break;const meth=dv.getUint16(q+10,true),csz=dv.getUint32(q+20,true),nl=dv.getUint16(q+28,true),xl=dv.getUint16(q+30,true),cl=dv.getUint16(q+32,true),lo=dv.getUint32(q+42,true);
+    const name=dec.decode(u8.subarray(q+46,q+46+nl));q+=46+nl+xl+cl;if(name.endsWith('/')||/(^|\/)(__MACOSX|\.)/.test(name))continue;
+    const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);out.push({name,meth,raw:u8.subarray(ds,ds+csz)})}
+  return out}
+async function unzipData(x){if(x.meth===0)return x.raw;if(x.meth===8&&typeof DecompressionStream!=='undefined'){const st=new Blob([x.raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(st).arrayBuffer())}throw new Error('Compression non prise en charge.')}
+const IMGEXT={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif'};
 function noImgs(x){return String(x||'').replace(IMGG,'').replace(/[ \t]{2,}/g,' ').replace(/^[ \t]+|[ \t]+$/gm,'').trim()}
 function fetchT(u,o,ms){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||15000);return fetch(u,Object.assign({signal:ac.signal},o||{})).finally(()=>clearTimeout(t))}
 const wdec=x=>{try{x=decodeURIComponent(x)}catch(e){}return x.replace(/_/g,' ').trim()};
@@ -1277,13 +1301,13 @@ async function resolveImgs(lists,prog){const refs=[],seen=new Set();
   const th=refs.length?await wikiThumbs(refs):new Map(),res=new Map(),memo=new Map(),N=lists.length;let i=0;res.p=new Map();
   const direct=[];for(const l of lists){const d=l.filter(u=>!wikiRef(u)&&isUrl(u));if(d.length===1&&l.length===1)direct.push(d[0])}
   const okDirect=direct.length?await checkUrls(direct):new Map();
-  for(const l of lists){const urls=l.map(u=>{const w=wikiRef(u);return w?th.get(wkey(w))||'':u}).filter(isUrl);let v='';
+  for(const l of lists){const urls=l.map(u=>{const w=wikiRef(u);return w?th.get(wkey(w))||'':u}).filter(u=>isUrl(u)||isData(u));let v='';
     if(urls.length===1)v=okDirect.get(urls[0])===false?'':urls[0];else if(urls.length>1){const k=urls.join(' ');let mo=memo.get(k);if(mo===undefined){mo=await montage(urls);memo.set(k,mo)}
       if(mo&&mo.data){v=mo.data;if(mo.parts.length>1)res.p.set(l,mo.parts)}else v=urls[0]}
     res.set(l,v);i++;if(prog&&(i%20===0||i===N))prog(i,N)}
   return res}
 
-function importDialog(target,file){
+function importDialog(target,file){ZIPIMG=null;
   const im={tab:'file',fileText:'',paste:'',name:'',enc:'',delim:'auto',det:',',hdr:null,hdrAuto:false,map:null,extra:null,extraAuto:true,dedupe:true,auto:(()=>{try{const v=localStorage.getItem('memo-autoimg');return v===null?'f':v}catch(e){return 'f'}})(),autoTouched:false,autoU:[],destMode:target&&M.deck.has(target)?'exist':'new',deck:target&&M.deck.has(target)?target:(M.decks[0]?M.decks[0].id:''),title:'',titleTouched:false,rows:[],cols:0,cards:[],stats:null,t:0};
   openDlg('<div class="dlg"><h2>Importer des cartes</h2>'
    +'<div class="seg" role="group" aria-label="Source des cartes"><button type="button" id="im-tf" aria-pressed="true">Fichier CSV</button><button type="button" id="im-tp" aria-pressed="false">Coller une liste</button></div>'
@@ -1294,22 +1318,32 @@ function importDialog(target,file){
   const hdrOn=()=>im.hdr===null?im.hdrAuto:im.hdr;
   const curDelim=()=>im.delim==='auto'?im.det:im.delim;
   const DN={',':'virgule',';':'point-virgule','\t':'tabulation','|':'barre verticale'};
-  const ACC='.csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values';
+  const ACC='.csv,.tsv,.txt,.zip,text/csv,text/plain,text/tab-separated-values,application/zip';
   function setTab(t){im.tab=t;$('#im-tf').setAttribute('aria-pressed',String(t==='file'));$('#im-tp').setAttribute('aria-pressed',String(t==='paste'));im.hdr=null;im.map=null;im.extra=null;im.extraAuto=true;im.delim='auto';err.textContent='';paintSrc();reparse()}
   function paintSrc(){
     if(im.tab==='paste'){srcBox.innerHTML='<div class="field"><label class="f" for="im-t">Une carte par ligne : le terme, puis la définition</label><textarea id="im-t" rows="7" placeholder="hola, bonjour&#10;gracias; merci&#10;la mesa&#9;la table">'+esc(im.paste)+'</textarea><p class="hint">Sépare le recto du verso par une virgule, un point-virgule ou une tabulation (copier-coller depuis un tableur).</p></div>';
       const ta=$('#im-t');ta.focus();ta.oninput=()=>{im.paste=ta.value;clearTimeout(im.t);im.t=setTimeout(reparse,150)};return}
     srcBox.innerHTML=im.fileText?'<div class="filebar"><span><b>'+esc(im.name)+'</b> <span class="hint">· '+esc(im.enc)+'</span></span><button class="btn sm" type="button" id="im-pick">Changer de fichier</button><input type="file" id="im-file" accept="'+ACC+'" hidden></div>'
-      :'<div class="drop" id="im-drop">'+ICON.file+'<p><b>Glisse ton fichier CSV ici</b></p><button class="btn" type="button" id="im-pick">Choisir un fichier</button><input type="file" id="im-file" accept="'+ACC+'" hidden><p class="hint">Une carte par ligne, le recto dans une colonne et le verso dans une autre. Les exports d’Excel, Google Sheets, Numbers ou Anki conviennent.</p></div>';
+      :'<div class="drop" id="im-drop">'+ICON.file+'<p><b>Glisse ton fichier CSV ou ZIP ici</b></p><button class="btn" type="button" id="im-pick">Choisir un fichier</button><input type="file" id="im-file" accept="'+ACC+'" hidden><p class="hint">Une carte par ligne, le recto dans une colonne et le verso dans une autre. Les exports d’Excel, Google Sheets, Numbers ou Anki conviennent.</p></div>';
     $('#im-pick').onclick=()=>$('#im-file').click();
     $('#im-file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadFile(f)};
     const dz=$('#im-drop');if(dz){dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over')}
   }
-  async function loadFile(f){err.textContent='';
-    if(f.size>8*1024*1024){err.textContent='Fichier trop lourd (8 Mo maximum).';return}
+  async function loadFile(f){err.textContent='';const isZip=/\.zip$/i.test(f.name)||/zip/.test(f.type||'');
+    if(f.size>(isZip?400:8)*1024*1024){err.textContent=isZip?'Fichier trop lourd (400 Mo maximum).':'Fichier trop lourd (8 Mo maximum).';return}
     let buf;try{buf=await f.arrayBuffer()}catch(e){err.textContent='Impossible de lire ce fichier.';return}
-    const u=new Uint8Array(buf);
-    if((u[0]===0x50&&u[1]===0x4B)||(u[0]===0xD0&&u[1]===0xCF)){err.textContent='Ce fichier est un classeur (Excel, Numbers…), pas un CSV. Dans ton tableur, enregistre ou exporte la feuille au format CSV, puis importe ce fichier.';return}
+    let u=new Uint8Array(buf);ZIPIMG=null;
+    if(u[0]===0x50&&u[1]===0x4B){let ents;try{ents=unzipList(u)}catch(e){err.textContent=e.message;return}
+      const csvs=ents.filter(x=>/\.(csv|tsv|txt)$/i.test(x.name)).sort((a,b)=>a.name.split('/').length-b.name.split('/').length);
+      if(!csvs.length){err.textContent=ents.some(x=>/^(xl|word|ppt)\//.test(x.name)||x.name==='[Content_Types].xml')?'Ce fichier est un classeur (Excel, Numbers…), pas un CSV. Dans ton tableur, enregistre ou exporte la feuille au format CSV, puis importe ce fichier.':'Ce ZIP ne contient pas de fichier CSV.';return}
+      try{const imgs=ents.filter(x=>IMGEXT[(x.name.split('.').pop()||'').toLowerCase()]),map=new Map();let i=0;
+        for(const x of imgs){i++;if(i%10===1)err.textContent='Lecture des images : '+i+' sur '+imgs.length+'…';
+          try{const ty=IMGEXT[x.name.split('.').pop().toLowerCase()],bl=new Blob([await unzipData(x)],{type:ty});
+            const v=bl.size>600*1024?await blobToData(await squeeze(bl,1600,.86)):await blobToData(bl);const k=zkey(x.name);map.set(k,v);const b=k.split('/').pop();if(!map.has(b))map.set(b,v)}catch(e){}}
+        err.textContent='';ZIPIMG=map;u=await unzipData(csvs[0]);buf=u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength)}catch(e){err.textContent='Impossible de lire ce ZIP.';return}
+      im.zipN=ZIPIMG?new Set(ZIPIMG.values()).size:0}
+    else if(u[0]===0xD0&&u[1]===0xCF){err.textContent='Ce fichier est un classeur (Excel, Numbers…), pas un CSV. Dans ton tableur, enregistre ou exporte la feuille au format CSV, puis importe ce fichier.';return}
+    else im.zipN=0;
     if(!u.length){err.textContent='Ce fichier est vide.';return}
     const r=decodeBytes(buf);im.fileText=r.text;im.enc=r.enc;im.name=f.name;if(!im.titleTouched)im.title=titleFromName(f.name);
     if(im.tab!=='file')setTab('file');else{im.hdr=null;im.map=null;im.extra=null;im.extraAuto=true;im.delim='auto';paintSrc();reparse()}}
@@ -1423,19 +1457,50 @@ function importDialog(target,file){
   paintSrc();if(file)loadFile(file);else reparse();
 }
 
+/* Toutes les images d'une face, une par une (les images d'un montage séparément). */
+const sideImgs=sd=>sd.p&&sd.p.length>1?sd.p.slice():(sd.img?[sd.img]:[]);
+async function imgBlob(v){const src=imgSrc(v);if(!src)return null;try{const r=await fetchT(src,isData(src)?{}:{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'},25000);if(!r.ok)return null;const b=await r.blob();return /^image\//.test(b.type)?b:null}catch(e){return null}}
+async function buildZip(d,sep,prog){const cs=M.by.get(d.id)||[],files=[],seen=new Map(),jobs=[],rows=[['Recto','Verso','Images recto','Images verso']];let links=0,lost=0,n=0;
+  const plan=cs.map((c,i)=>{const o={};for(const k of ['f','b']){const l=sideImgs(c[k]);o[k]=l.map((v,j)=>{if(seen.has(v))return seen.get(v);const slot={v,name:String(i+1).padStart(4,'0')+'-'+(k==='f'?'recto':'verso')+(l.length>1?'-'+(j+1):''),ref:''};seen.set(v,slot);jobs.push(slot);return slot})}return o});
+  let next=0;const work=async()=>{while(next<jobs.length){const s=jobs[next++],bl=await imgBlob(s.v);
+      if(bl){const ext=bl.type==='image/png'?'png':bl.type==='image/webp'?'webp':bl.type==='image/gif'?'gif':'jpg';s.ref='images/'+s.name+'.'+ext;s.data=new Uint8Array(await bl.arrayBuffer());n++}
+      else if(isUrl(s.v)){s.ref=s.v;links++}else lost++;
+      prog&&prog(n+links+lost,jobs.length)}};
+  await Promise.all(Array.from({length:Math.min(6,jobs.length)},work));
+  for(const s of jobs)if(s.data)files.push({name:s.ref,data:s.data});
+  cs.forEach((c,i)=>{const cell=k=>plan[i][k].filter(s=>s.ref).map(s=>'[Image: '+s.ref+']').join(' ');rows.push([c.f.t,c.b.t,cell('f'),cell('b')])});
+  const base=csvName(d),csv='\uFEFF'+toCSV(rows,sep);files.unshift({name:base+'.csv',data:new TextEncoder().encode(csv)});
+  files.push({name:'LISEZMOI.txt',data:new TextEncoder().encode('Export Mémo : '+d.title+'\n\n'+base+'.csv : une carte par ligne (recto, verso, images du recto, images du verso).\nLes images sont dans le dossier images/ ; dans le CSV, chaque image est notée [Image: images/nom-du-fichier].\nPour retrouver ce set dans Mémo : Importer → Fichier CSV ou ZIP, puis choisis ce fichier ZIP.\n')});
+  return {blob:zipBlob(files),n,links,lost,total:jobs.length}}
+const csvName=d=>d.title.replace(/[\\/:*?"<>|#%&{}$!'@+`=]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'set';
 function exportDialog(d){
   const cs=M.by.get(d.id)||[];let sep=';';
-  const make=()=>'\uFEFF'+toCSV([['Recto','Verso']].concat(cs.map(c=>[c.f.t,c.b.t])),sep);
-  const fname=(d.title.replace(/[\\/:*?"<>|#%&{}$!'@+`=]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'set')+'.csv';
-  const imgs=cs.some(c=>c.f.img||c.b.img),fmtd=cs.some(c=>c.f.r||c.b.r);
-  openDlg('<div class="dlg"><h2>Exporter « '+esc(d.title)+' »</h2><p>'+pl(cs.length,'carte')+' au format CSV : une carte par ligne, le recto puis le verso.'+(imgs&&fmtd?' Les images et la mise en forme ne sont pas incluses.':imgs?' Les images ne sont pas incluses.':fmtd?' La mise en forme (gras, couleurs) n’est pas incluse.':'')+'</p>'
+  const nImg=cs.reduce((a,c)=>a+sideImgs(c.f).length+sideImgs(c.b).length,0),nLocal=cs.reduce((a,c)=>a+sideImgs(c.f).concat(sideImgs(c.b)).filter(v=>!isUrl(v)).length,0),fmtd=cs.some(c=>c.f.r||c.b.r);
+  let fmt=nImg?'zip':'csv',ready=null;
+  const make=()=>'\uFEFF'+toCSV([['Recto','Verso','Images recto','Images verso']].concat(cs.map(c=>[c.f.t,c.b.t,sideImgs(c.f).filter(isUrl).map(u=>'[Image: '+u+']').join(' '),sideImgs(c.b).filter(isUrl).map(u=>'[Image: '+u+']').join(' ')])),sep);
+  const fname=csvName(d);
+  openDlg('<div class="dlg"><h2>Exporter « '+esc(d.title)+' »</h2>'
+   +'<div class="field"><span class="f" id="ex-fl">Format</span><div class="seg" role="group" aria-labelledby="ex-fl"><button type="button" data-ef="zip" aria-pressed="false">CSV + images (.zip)</button><button type="button" data-ef="csv" aria-pressed="false">CSV seul</button></div><p class="hint" id="ex-h"></p></div>'
    +'<div class="field"><label class="f" for="ex-sep">Séparateur</label><select id="ex-sep"><option value=";">Point-virgule (Excel en français)</option><option value=",">Virgule (Google Sheets, Anki, Excel en anglais)</option><option value="tab">Tabulation</option></select></div>'
-   +'<textarea id="ex-out" rows="6" readonly aria-label="Contenu du fichier CSV"></textarea>'
-   +'<p class="err" id="ex-e" role="alert"></p><div class="actions"><button class="btn" type="button" data-close>Fermer</button><button class="btn" type="button" id="ex-copy">Copier</button>'+(sys.dl?'<button class="btn primary" type="button" id="ex-dl">Télécharger le CSV</button>':'')+'</div></div>',null,'Exporter en CSV');
-  const out=$('#ex-out'),upd=()=>{out.value=make().slice(1)};upd();
-  $('#ex-sep').onchange=e=>{sep=e.target.value==='tab'?'\t':e.target.value;upd()};
+   +'<textarea id="ex-out" rows="5" readonly aria-label="Contenu du fichier CSV"></textarea><p class="hint" id="ex-p" role="status"></p>'
+   +'<p class="err" id="ex-e" role="alert"></p><div class="actions"><button class="btn" type="button" data-close>Fermer</button><button class="btn" type="button" id="ex-copy">Copier</button>'+(sys.dl?'<button class="btn primary" type="button" id="ex-dl">Télécharger</button>':'')+'</div></div>',null,'Exporter');
+  const out=$('#ex-out'),dl=$('#ex-dl'),hp=$('#ex-h'),pr=$('#ex-p');
+  const paint=()=>{dlg.querySelectorAll('[data-ef]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ef===fmt)));out.value=make().slice(1);
+    hp.textContent=(fmt==='zip'?'Un fichier ZIP avec le CSV et chaque image en vrai fichier (dossier images/). Rien ne dépend d’un site web : tu peux le réimporter dans Mémo ou l’ouvrir ailleurs.'+(nImg?' '+pl(nImg,'image')+' à inclure.':' Ce set n’a pas d’image.')
+      :'Le texte seul.'+(nImg?' Les images venant du web restent sous forme de liens'+(nLocal?' ; '+pl(nLocal,'image')+' de ton appareil ou de montages ne peuvent pas aller dans un CSV seul : choisis CSV + images.':'.'):''))+(fmtd?' Le gras et les couleurs ne passent pas en CSV (la Sauvegarde Mémo les garde).':'');
+    $('#ex-copy').style.display=out.style.display=fmt==='zip'?'none':'';if(dl){dl.textContent=fmt==='zip'?(ready?'Enregistrer le ZIP ('+mb(ready.blob.size)+')':'Préparer le ZIP'):'Télécharger le CSV'}};
+  const mb=x=>x<1048576?Math.max(1,Math.round(x/1024))+' Ko':(x/1048576).toFixed(1).replace('.',',')+' Mo';
+  dlg.querySelectorAll('[data-ef]').forEach(b=>b.onclick=()=>{fmt=b.dataset.ef;pr.textContent='';paint()});paint();
+  $('#ex-sep').onchange=e=>{sep=e.target.value==='tab'?'\t':e.target.value;ready=null;pr.textContent='';paint()};
   $('#ex-copy').onclick=async()=>{try{await navigator.clipboard.writeText(out.value);toast('CSV copié.')}catch(e){out.focus();out.select();$('#ex-e').textContent='Copie automatique impossible : le texte est sélectionné, copie-le avec Ctrl + C (ou Cmd + C).'}};
-  const dl=$('#ex-dl');if(dl)dl.onclick=async()=>{dl.disabled=true;$('#ex-e').textContent='';try{await sys.dl.save({filename:fname,data:make()});toast('Fichier CSV enregistré.')}catch(e){const c=e&&e.code;$('#ex-e').textContent=c==='declined'?'Téléchargement annulé.':c==='host_unavailable'?'Cette application ne peut pas enregistrer de fichier : ouvre Mémo dans un navigateur, ou utilise Copier.':c==='rate_limited'?'Une autre demande est en cours : réessaie dans un instant.':'Téléchargement impossible ici : utilise Copier.'}finally{dl.disabled=false}};
+  const saveErr=e=>{const c=e&&e.code;$('#ex-e').textContent=c==='declined'?'Enregistrement annulé.':c==='host_unavailable'?'Cette application ne peut pas enregistrer de fichier : ouvre Mémo dans un navigateur.':c==='rate_limited'?'Une autre demande est en cours : réessaie dans un instant.':'Enregistrement impossible ici.'};
+  if(dl)dl.onclick=async()=>{$('#ex-e').textContent='';
+    if(fmt==='csv'){dl.disabled=true;try{await sys.dl.save({filename:fname+'.csv',data:make()});toast('Fichier CSV enregistré.')}catch(e){saveErr(e)}finally{dl.disabled=false}return}
+    if(!ready){dl.disabled=true;pr.textContent='Préparation…';let alive=true;dlg._clean=()=>{alive=false};
+      try{const r=await buildZip(d,sep,(i,n)=>{if(alive)pr.textContent='Images : '+i+' sur '+n+'…'});if(!alive)return;ready=r;
+        pr.textContent='Prêt : '+pl(r.n,'image')+' dans le ZIP'+(r.links?', '+pl(r.links,'image')+' laissée en lien (site qui refuse la copie)':'')+(r.lost?', '+pl(r.lost,'image')+' introuvable':'')+'.'}
+      catch(e){if(alive)$('#ex-e').textContent='Préparation impossible.'}finally{if(alive){dlg._clean=null;dl.disabled=false;paint()}}return}
+    dl.disabled=true;try{await sys.dl.save({filename:fname+'.zip',data:ready.blob});toast('ZIP enregistré : '+pl(ready.n,'image')+' incluse'+(ready.n>1?'s':'')+'.')}catch(e){saveErr(e)}finally{dl.disabled=false}};
 }
 function makeSample(){const id=S.createDeck('Espagnol · Premiers mots','Set d’exemple : essaie les deux modes, le sens verso → recto et les favoris, puis supprime-le quand tu veux.');S.addCards(id,SAMPLE.map(p=>({f:{t:p[0],img:''},b:{t:p[1],img:''}}))).catch(()=>{});go('deck',id)}
 function restoreDraft(){const d=pendingDraft;pendingDraft=null;if(!d||dlg.open)return;
@@ -1505,7 +1570,7 @@ document.addEventListener('keydown',e=>{
 });
 const filesIn=e=>e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files');
 document.addEventListener('dragover',e=>{if(filesIn(e))e.preventDefault()});
-document.addEventListener('drop',e=>{if(!filesIn(e))return;e.preventDefault();if(document.querySelector('dialog[open]')||!sys.writable||ui.view==='study')return;const f=e.dataTransfer.files[0];if(!f)return;if(/\.(csv|tsv|txt)$/i.test(f.name)||/^text\//.test(f.type))importDialog(ui.view==='deck'?ui.deckId:null,f);else toast('Dépose un fichier CSV pour l’importer.')});
+document.addEventListener('drop',e=>{if(!filesIn(e))return;e.preventDefault();if(document.querySelector('dialog[open]')||!sys.writable||ui.view==='study')return;const f=e.dataTransfer.files[0];if(!f)return;if(/\.(csv|tsv|txt|zip)$/i.test(f.name)||/^text\//.test(f.type))importDialog(ui.view==='deck'?ui.deckId:null,f);else toast('Dépose un fichier CSV pour l’importer.')});
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.hasAttribute('data-img')&&!t.dataset.broken){t.dataset.broken='1';t.removeAttribute('src');t.alt='Image introuvable';t.classList.add('broken')}},true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&mode==='local')L.flush()});
 addEventListener('pagehide',()=>{if(mode==='local')L.flush()});
@@ -1537,7 +1602,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-19m';
+const MEMO_V='2026-12-19n';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -2367,7 +2432,10 @@ function qAfter(k,c,r){const s=session;if(!s)return;const ans=qAns(r?c.f:c.b),en
 async function waitClaude(ms){const t=Date.now();for(;;){const c=window.claude;if(c&&typeof c.use==='function')return c;if(Date.now()-t>ms)return null;await sleep(100)}}
 function goLocal(){mode='local';sys.ready=true;sys.writable=true;L.model();paintBanner();paintSync();renderSoon()}
 function goDb(C,db,uid){mode='db';sys.ready=false;sys.writable=false;D.assetsP=C.use('assets').then(a=>{D.assets=a||null;return D.assets}).catch(()=>null);D.connect(db,uid);paintBanner();paintSync();renderSoon()}
-const webDL={save:async({filename,data})=>{const b=new Blob([data],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const webDL={save:async({filename,data,type})=>{const b=data instanceof Blob?data:new Blob([data],{type:type||(/\.json$/i.test(filename)?'application/json':'text/csv;charset=utf-8')});
+  if(isIOS&&navigator.canShare&&typeof File!=='undefined'){try{const f=new File([b],filename,{type:b.type||'application/octet-stream'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError'){const x=new Error('declined');x.code='declined';throw x}}}
+  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
 async function connect(){
   await L.load();
   sys.dl=webDL;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
