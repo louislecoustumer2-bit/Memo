@@ -262,6 +262,16 @@ dialog::backdrop{background:rgb(5 10 8/.62)}
 .imgz.over{outline:2px dashed var(--accent);outline-offset:4px}
 .pv{width:64px;height:64px;border-radius:9px;background:var(--bg);display:grid;place-items:center;overflow:hidden;font-size:.7rem;line-height:1.2;color:var(--muted);text-align:center;flex:none;border:1px solid var(--line)}
 .pv img{width:100%;height:100%;object-fit:cover}
+.pvs{display:flex;flex-wrap:wrap;gap:8px}
+.pvs .pv{position:relative;overflow:visible}
+.pvs .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px}
+.pvx{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:2px solid var(--surface);background:var(--ink);color:var(--surface);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 2px 6px rgb(0 0 0/.25)}
+.pvx svg{width:12px;height:12px}
+.pvx:hover{background:var(--bad)}
+.pvx:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.imgbtns .btn:disabled{opacity:.5;cursor:not-allowed}
+.wgrid button.added{outline:3px solid var(--accent);outline-offset:-3px;position:relative}
+.wgrid button.added::after{content:"✓";position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 .75rem/20px var(--fb);text-align:center}
 .imgbtns{display:flex;gap:6px;flex-wrap:wrap}
 .drop{border:2px dashed var(--line);border-radius:14px;padding:22px 16px;text-align:center;display:grid;gap:10px;justify-items:center}
 .drop.over{border-color:var(--accent);background:var(--soft)}
@@ -561,7 +571,7 @@ const isUrl=v=>typeof v==='string'&&v.length<=2048&&/^https:\/\/[^\s"'<>\\`]+$/.
 const PAL={g:'#15803d',r:'#dc2626',u:'#1d4ed8'};
 function colorCode(v){v=String(v||'').trim().toLowerCase();const m=/^rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(v);if(m)v='#'+[m[1],m[2],m[3]].map(n=>Number(n).toString(16).padStart(2,'0')).join('');for(const k in PAL)if(PAL[k]===v)return k;return ''}
 const okRuns=(r,t)=>Array.isArray(r)&&r.length>0&&r.length<=800&&r.every(x=>Array.isArray(x)&&x.length===2&&typeof x[0]==='string'&&typeof x[1]==='string'&&/^b?[gru]?$/.test(x[1]))&&r.map(x=>x[0]).join('')===t&&r.some(x=>x[1]);
-const side=x=>{x=isObj(x)?x:{};const t=typeof x.t==='string'?x.t.slice(0,MAX_TXT):'',o={t,img:(isAsset(x.img)||isData(x.img)||isUrl(x.img))?x.img:''};if(okRuns(x.r,t))o.r=x.r.map(y=>[y[0],y[1]]);if(o.img&&Array.isArray(x.p)){const pp=x.p.filter(isUrl).slice(0,9);if(pp.length>1)o.p=pp}return o};
+const side=x=>{x=isObj(x)?x:{};const t=typeof x.t==='string'?x.t.slice(0,MAX_TXT):'',o={t,img:(isAsset(x.img)||isData(x.img)||isUrl(x.img))?x.img:''};if(okRuns(x.r,t))o.r=x.r.map(y=>[y[0],y[1]]);if(o.img&&Array.isArray(x.p)){const pp=x.p.filter(v=>isUrl(v)||isData(v)||isAsset(v)).slice(0,9);if(pp.length>1)o.p=pp}return o};
 function richHTML(s){if(!s.r)return esc(s.t);return s.r.map(x=>{let h=esc(x[0]);const st=x[1];if(!st)return h;const c=st.replace('b','');if(c)h='<span class="tc-'+c+'">'+h+'</span>';if(st.charAt(0)==='b')h='<strong>'+h+'</strong>';return h}).join('')}
 function readEditor(el){const runs=[];let text='';
   const push=(x,st)=>{if(!x)return;text+=x;const L=runs[runs.length-1];if(L&&L[1]===st)L[0]+=x;else runs.push([x,st])};
@@ -747,7 +757,7 @@ function paintBanner(){let h='';
   else if(mode==='local'&&!sys.persist)h='<p class="banner warn" role="alert">Ce navigateur n’autorise pas l’enregistrement : tes sets disparaîtront à la fermeture de la page. Exporte-les en CSV avant de partir.</p>';
     $('#banner').innerHTML=h}
 const dis=()=>sys.writable?'':' disabled';
-const thumb=s=>s.img?'<img src="'+esc(imgSrc(s.img))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-img'+(s.p&&s.p.length>1?' data-parts="'+esc(s.p.join(' '))+'"':'')+'>':'';
+const thumb=(s,pk)=>s.img?'<img src="'+esc(imgSrc(s.img))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-img'+(pk&&s.p&&s.p.length>1?' data-pk="'+esc(pk)+'"':'')+'>':'';
 const txt=s=>s.t?richHTML(s):'<span class="muted">(image)</span>';
 
 function vLoading(){return '<div aria-busy="true"><p class="mono" style="margin-bottom:22px">'+(sys.stale?'Toujours en attente de ta sauvegarde…':'Chargement de tes sets…')+'</p><div class="grid">'+'<div class="set"><div class="set-face paper skel"></div></div>'.repeat(3)+'</div></div>'}
@@ -800,13 +810,13 @@ function listHTML(d){
   const q=all.length>8?simp(ui.q,false):'';const rows=q?cs.filter(c=>simp(c.f.t+' '+c.b.t,false).includes(q)):cs;
   if(!rows.length)return '<div class="empty">Aucune carte ne contient « '+esc(ui.q)+' ».</div>';
   const shown=rows.slice(0,ui.limit);
-  return '<ol class="list">'+shown.map(c=>'<li class="item paper"><div class="side">'+thumb(c.f)+'<p data-card="'+esc(c.id)+'" data-fs="f">'+txt(c.f)+'</p></div><div class="side">'+thumb(c.b)+'<p data-card="'+esc(c.id)+'" data-fs="b">'+txt(c.b)+'</p></div>'
+  return '<ol class="list">'+shown.map(c=>'<li class="item paper"><div class="side">'+thumb(c.f,c.id+'.f')+'<p data-card="'+esc(c.id)+'" data-fs="f">'+txt(c.f)+'</p></div><div class="side">'+thumb(c.b,c.id+'.b')+'<p data-card="'+esc(c.id)+'" data-fs="b">'+txt(c.b)+'</p></div>'
     +'<div class="meta">'+starBtn(c)
     +'<span class="acts"><button class="btn ghost sm" type="button" data-act="edit-card" data-id="'+esc(c.id)+'"'+dis()+'>Modifier</button><button class="btn ghost sm" type="button" data-act="del-card" data-id="'+esc(c.id)+'"'+dis()+'>Supprimer</button></span></div></li>').join('')+'</ol>'
     +(rows.length>shown.length?'<div class="more"><button class="btn sm" type="button" data-act="more">Afficher les '+Math.min(200,rows.length-shown.length)+' suivantes</button></div>':'');
 }
 function renderList(){const d=M.deck.get(ui.deckId),box=$('#list');if(!d||!box){render();return}box.innerHTML=listHTML(d)}
-function faceHTML(sd,label){const im=sd.img?'<span class="fimg"><img src="'+esc(imgSrc(sd.img))+'" alt="" referrerpolicy="no-referrer" data-img'+(sd.p&&sd.p.length>1?' data-parts="'+esc(sd.p.join(' '))+'"':'')+'><span class="zb" aria-hidden="true">'+ZICON+'</span></span>':'';const t=sd.t?'<p'+(sd.t.length>120?' class="long"':'')+'>'+richHTML(sd)+'</p>':'';return '<span class="lbl mono">'+label+'</span><div class="face-body">'+((t+im)||'<p>—</p>')+'</div>'}
+function faceHTML(sd,label,pk){const im=sd.img?'<span class="fimg"><img src="'+esc(imgSrc(sd.img))+'" alt="" referrerpolicy="no-referrer" data-img'+(pk&&sd.p&&sd.p.length>1?' data-pk="'+esc(pk)+'"':'')+'><span class="zb" aria-hidden="true">'+ZICON+'</span></span>':'';const t=sd.t?'<p'+(sd.t.length>120?' class="long"':'')+'>'+richHTML(sd)+'</p>':'';return '<span class="lbl mono">'+label+'</span><div class="face-body">'+((t+im)||'<p>—</p>')+'</div>'}
 function swapDir(){const s=session;if(!s||s.mode!=='flip'||s.i>=s.queue.length)return;for(let j=s.i;j<s.queue.length;j++)s.queue[j].r=s.queue[j].r?0:1;
   if(prefs.dir!=='mix'){prefs.dir=prefs.dir==='bf'?'fb':'bf';savePrefs()}s.cur=null;render();toast(s.queue[s.i].r?'Le verso s’affiche en premier.':'Le recto s’affiche en premier.')}
 function cur(){const s=session;if(!s.cur||s.cur.i!==s.i)s.cur={i:s.i,on:false,rev:false,opts:null,pick:null,typed:'',res:null,over:false};return s.cur}
@@ -821,11 +831,11 @@ function vStudy(){
   if(s.mode==='flip'){
     const ent=enterAnim;enterAnim=false;
     h+='<div class="scene">'+(s.i<s.total-1?'<div class="under" aria-hidden="true"></div>':'')+'<div class="swipe'+(ent?' enter':'')+'" id="sw"><div class="flip'+(k.on?' on still':'')+'" id="fc" role="button" tabindex="0" data-autofocus aria-label="'+(k.on?'Revoir la question':'Retourner la carte')+'">'
-     +'<div class="face paper" aria-hidden="'+k.on+'">'+faceHTML(P,PL)+'</div><div class="face back paper" aria-hidden="'+(!k.on)+'">'+faceHTML(A,AN)+'</div></div></div></div>'
+     +'<div class="face paper" aria-hidden="'+k.on+'">'+faceHTML(P,PL,c.id+(it.r?'.b':'.f'))+'</div><div class="face back paper" aria-hidden="'+(!k.on)+'">'+faceHTML(A,AN,c.id+(it.r?'.f':'.b'))+'</div></div></div></div>'
      ;
   }else if(s.mode==='quiz'){
     if(!k.opts){k.opts=quizOpts(c,it.r);k.t0=performance.now();setTimeout(()=>qAfter(k,c,it.r),0)}
-    h+='<div class="qcard paper">'+faceHTML(P,'Question')+'</div><div class="choices">'+k.opts.map((o,j)=>{let cl='';if(k.pick!=null){if(o.ok)cl=' right';else if(j===k.pick)cl=' wrong'}
+    h+='<div class="qcard paper">'+faceHTML(P,'Question',c.id+(it.r?'.b':'.f'))+'</div><div class="choices">'+k.opts.map((o,j)=>{let cl='';if(k.pick!=null){if(o.ok)cl=' right';else if(j===k.pick)cl=' wrong'}
       return '<button class="choice paper'+cl+'" type="button" data-act="pick" data-n="'+j+'"'+(k.pick!=null?' disabled':'')+(j===0&&k.pick==null?' data-autofocus':'')+'><span class="key">'+(j+1)+'</span><span>'+optHTML(o,it.r)+'</span></button>'}).join('')+'</div>';
     h+=k.pick!=null?'<div class="answer-row"><button class="btn primary" type="button" data-act="next" data-autofocus>Continuer</button></div>':'';
   }
@@ -934,7 +944,8 @@ function mCrop(im,t,s){try{const w=Math.round(t.w*s),h=Math.round(t.h*s),cv=docu
 const Zoom={pushed:false,last:null,items:[],i:0,tok:0,sw:null,noClick:0};
 const zoomIsOpen=()=>{const z=document.getElementById('zoom');return !!(z&&!z.hidden)};
 function zoomFrom(im,e){if(!im||im.classList.contains('broken')||!im.getAttribute('src'))return;const src=im.currentSrc||im.src;
-  const parts=(im.dataset.parts||'').split(' ').filter(isUrl),G=mDetect(im,parts.length>1?parts.length:0);
+  const pk=im.dataset.pk||'',dot=pk.lastIndexOf('.'),pc=dot>0?M.cards.get(pk.slice(0,dot)):null,ps=pc&&pc[pk.slice(dot+1)],
+    parts=ps&&Array.isArray(ps.p)?ps.p.map(v=>imgSrc(v)).filter(Boolean):[],G=mDetect(im,parts.length>1?parts.length:0);
   if(!G){if(parts.length>1){zoomOpen(parts.map(u=>({src:u})),0);return}zoomOpen([{src,w:im.naturalWidth,h:im.naturalHeight}],0);return}
   let idx=0;if(e&&(e.clientX||e.clientY)&&im.closest('.fimg')){const r=im.getBoundingClientRect();if(r.width&&r.height)idx=mHit(G,(e.clientX-r.left)/r.width*im.naturalWidth,(e.clientY-r.top)/r.height*im.naturalHeight)}
   zoomOpen(G.R.map((t,k)=>{const crop=mCrop(im,t,G.s);return parts.length===G.n?{src:parts[k],ph:crop}:{src:crop||src}}),idx)}
@@ -1046,16 +1057,21 @@ function deckDialog(d,draft){
     if(d){S.updateDeck(d.id,{title:tt,desc:dd});dlg.close();toast('Set modifié.')}else{const id=S.createDeck(tt,dd);dlg.close();go('deck',id)}};
 }
 
+async function finishSide(S){if(!S.dirty)return {img:S.orig.img,p:S.orig.p};const vals=[];
+  for(const it of S.items){if(!it.val&&it.blob)it.val=await putImage(it.blob);if(it.val)vals.push(it.val)}
+  if(!vals.length)return {img:''};if(vals.length===1)return {img:vals[0]};
+  const urls=vals.map(v=>imgSrc(v)),mo=await montage(urls);return {img:mo&&mo.data?mo.data:vals[0],p:vals.slice(0,9)}}
 function cardDialog(deckId,c,draft){
-  const ed={id:c?c.id:null,deckId,f:{img:c?c.f.img:'',orig:c?c.f.img:'',blob:null,url:''},b:{img:c?c.b.img:'',orig:c?c.b.img:'',blob:null,url:''}};
+  const mkS=sd=>{const img=sd&&sd.img||'',p=sd&&Array.isArray(sd.p)&&sd.p.length>1?sd.p.slice():null;return {items:img?(p?p.map(v=>({val:v})):[{val:img}]):[],orig:{img,p},dirty:false}};
+  const ed={id:c?c.id:null,deckId,f:mkS(c&&c.f),b:mkS(c&&c.b)};
   let fs=c?c.f:{t:''},bs=c?c.b:{t:''};
-  if(draft){fs=side(draft.fs||{t:draft.ft||''});bs=side(draft.bs||{t:draft.bt||''});if(typeof draft.fimg==='string')ed.f.img=draft.fimg;if(typeof draft.bimg==='string')ed.b.img=draft.bimg}
+  if(draft){fs=side(draft.fs||{t:draft.ft||''});bs=side(draft.bs||{t:draft.bt||''});for(const k of ['f','b']){const l=draft[k+'imgs'];if(Array.isArray(l)&&draft[k+'dirty']){ed[k].items=l.filter(v=>typeof v==='string'&&(isUrl(v)||isData(v)||isAsset(v))).slice(0,9).map(v=>({val:v}));ed[k].dirty=true}else if(typeof draft[k+'img']==='string'&&draft[k+'img']!==ed[k].orig.img){ed[k].items=draft[k+'img']?[{val:draft[k+'img']}]:[];ed[k].dirty=true}}}
   const imgOK=mode==='local'||(mode==='db'&&!!D.assets);
   const face=(k,lab,ph)=>'<fieldset class="facebox paper" data-face="'+k+'"><legend class="mono">'+lab+'</legend><div class="tb" role="toolbar" aria-label="Mise en forme du '+lab.toLowerCase()+'"><button class="tbb" type="button" data-fmt="bold" data-for="'+k+'" aria-pressed="false" aria-label="Gras" title="Gras (Ctrl + B)">G</button><button class="tbb" type="button" data-fmt="g" data-for="'+k+'" aria-pressed="false" aria-label="Vert" title="Vert"><i class="sw g"></i></button><button class="tbb" type="button" data-fmt="r" data-for="'+k+'" aria-pressed="false" aria-label="Rouge" title="Rouge"><i class="sw r"></i></button><button class="tbb" type="button" data-fmt="u" data-for="'+k+'" aria-pressed="false" aria-label="Bleu" title="Bleu"><i class="sw u"></i></button><button class="tbb clr" type="button" data-fmt="clear" data-for="'+k+'" aria-label="Effacer la mise en forme" title="Effacer la mise en forme">Effacer</button></div><div class="rte" id="ed-'+k+'" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte du '+lab.toLowerCase()+'" data-side="'+k+'" data-ph="'+ph+'"></div>'
-    +(imgOK?'<div class="imgz" data-side="'+k+'"><div class="pv"></div><div class="imgbtns"><button class="btn sm" type="button" data-pick="'+k+'">Ajouter une image</button><button class="btn ghost sm" type="button" data-wiki="'+k+'" title="Chercher une image sur Wikipédia">Wikipédia</button><button class="btn ghost sm" type="button" data-clear="'+k+'" hidden>Retirer</button></div><input type="file" id="fi-'+k+'" accept="image/jpeg,image/png,image/webp,image/gif" hidden></div><div class="wpick" data-wp="'+k+'" hidden></div>':'')+'</fieldset>';
-  let offSel=null;const clean=()=>{if(offSel)offSel();for(const k of ['f','b'])if(ed[k].url){URL.revokeObjectURL(ed[k].url);ed[k].url=''}};
+    +(imgOK?'<div class="imgz" data-side="'+k+'"><div class="pvs" role="list" aria-label="Images du '+lab.toLowerCase()+'"></div><div class="imgbtns"><button class="btn sm" type="button" data-pick="'+k+'">Ajouter une image</button><button class="btn ghost sm" type="button" data-wiki="'+k+'" title="Chercher une image sur Wikipédia">Wikipédia</button></div><input type="file" id="fi-'+k+'" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden></div><div class="wpick" data-wp="'+k+'" hidden></div>':'')+'</fieldset>';
+  let offSel=null;const clean=()=>{if(offSel)offSel();for(const k of ['f','b'])for(const it of ed[k].items)if(it.url){URL.revokeObjectURL(it.url);it.url=''}};
   openDlg('<div class="dlg"><h2>'+(c?'Modifier la carte':'Nouvelle carte')+'</h2><div class="faces">'+face('f','Recto','Terme ou question')+face('b','Verso','Définition ou réponse')+'</div>'
-   +'<p class="hint">Sélectionne un passage, puis G pour le mettre en gras ou une pastille pour le colorer.'+(imgOK?' Images JPG, PNG, WebP ou GIF : bouton, glisser-déposer ou coller dans une face.':' Les images ne sont pas disponibles ici.')+' Ctrl + Entrée pour enregistrer.</p>'
+   +'<p class="hint">Sélectionne un passage, puis G pour le mettre en gras ou une pastille pour le colorer.'+(imgOK?' Jusqu’à 9 images par face (JPG, PNG, WebP ou GIF) : bouton, Wikipédia, glisser-déposer ou coller. La croix retire une image.':' Les images ne sont pas disponibles ici.')+' Ctrl + Entrée pour enregistrer.</p>'
    +'<p class="err" id="ed-e" role="alert"></p><div class="actions"><button class="btn" type="button" data-close>Fermer</button>'+(c?'':'<button class="btn" type="button" id="ed-more">Enregistrer et ajouter une autre</button>')+'<button class="btn primary" type="button" id="ed-save">Enregistrer</button></div></div>',clean,c?'Modifier la carte':'Nouvelle carte');
   dlgState={type:'card',ed};
   const err=$('#ed-e');let busy=false;
@@ -1073,8 +1089,16 @@ function cardDialog(deckId,c,draft){
     el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();if(!document.execCommand('insertLineBreak'))document.execCommand('insertText',false,'\n')}else if((e.ctrlKey||e.metaKey)&&/^[iu]$/i.test(e.key))e.preventDefault()});
     el.addEventListener('input',()=>{if(!el.textContent&&el.innerHTML)el.innerHTML=''});
     el.addEventListener('drop',e=>{if(!filesIn(e))e.preventDefault()})}
-  const paintZ=k=>{const z=dlg.querySelector('.imgz[data-side="'+k+'"]');if(!z)return;const src=ed[k].url||imgSrc(ed[k].img);z.querySelector('.pv').innerHTML=src?'<img src="'+esc(src)+'" alt="Aperçu de l’image" referrerpolicy="no-referrer">':'<span>Aucune image</span>';z.querySelector('[data-pick]').textContent=src?'Remplacer l’image':'Ajouter une image';z.querySelector('[data-clear]').hidden=!src};
-  const setImg=async(k,file)=>{err.textContent='';try{const bl=await squeeze(file,mode==='db'?1400:900,mode==='db'?.86:.8);if(ed[k].url)URL.revokeObjectURL(ed[k].url);ed[k].blob=bl;ed[k].url=URL.createObjectURL(bl);ed[k].img='';paintZ(k)}catch(x){err.textContent=x.message||'Cette image est illisible.'}};
+  const MAXI=9;
+  const paintZ=k=>{const z=dlg.querySelector('.imgz[data-side="'+k+'"]');if(!z)return;const S=ed[k],n=S.items.length,box=z.querySelector('.pvs');
+    box.innerHTML=n?S.items.map((it,i)=>'<span class="pv" role="listitem"><img src="'+esc(it.url||imgSrc(it.val))+'" alt="Image '+(i+1)+'" referrerpolicy="no-referrer"><button type="button" class="pvx" data-rm="'+i+'" aria-label="Retirer l’image '+(i+1)+'" title="Retirer cette image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>').join(''):'<span class="pv empty"><span>Aucune image</span></span>';
+    box.querySelectorAll('[data-rm]').forEach(bt=>bt.onclick=()=>{const i=+bt.dataset.rm,it=S.items[i];if(!it)return;if(it.url)URL.revokeObjectURL(it.url);S.items.splice(i,1);S.dirty=true;paintZ(k);const nb=box.querySelector('[data-rm="'+Math.min(i,S.items.length-1)+'"]')||z.querySelector('[data-pick]');if(nb)nb.focus()});
+    const pk=z.querySelector('[data-pick]'),wk=z.querySelector('[data-wiki]');pk.textContent=n?'Ajouter une autre image':'Ajouter une image';pk.disabled=wk.disabled=n>=MAXI;pk.title=n>=MAXI?MAXI+' images au maximum':''};
+  const addImg=(k,it)=>{const S=ed[k];if(S.items.length>=MAXI){err.textContent=MAXI+' images au maximum par face.';return false}S.items.push(it);S.dirty=true;err.textContent='';paintZ(k);return true};
+  const setImg=async(k,file)=>{try{const bl=await squeeze(file,mode==='db'?1400:900,mode==='db'?.86:.8);return mode==='db'?addImg(k,{blob:bl,url:URL.createObjectURL(bl)}):addImg(k,{val:await blobToData(bl)})}catch(x){err.textContent=x.message||'Cette image est illisible.';return false}};
+  const addFiles=async(k,list)=>{for(const f of list){if(!/^image\//.test(f.type))continue;if(!(await setImg(k,f)))break}};
+  /* Ancien montage sans la liste de ses images : on le découpe pour pouvoir retirer ou garder chaque image. */
+  for(const k of ['f','b']){const S=ed[k];if(S.items.length===1&&!S.orig.p&&isData(S.items[0].val)&&!S.dirty){const im0=new Image();im0.onload=()=>{if(S.dirty||!dlg.open||S.items.length!==1)return;const G=mDetect(im0,0);if(!G)return;const cr=G.R.map(t=>mCrop(im0,t,G.s)).filter(Boolean);if(cr.length>1){S.items=cr.map(v=>({val:v}));paintZ(k)}};im0.src=S.items[0].val}}
   for(const k of ['f','b']){const z=dlg.querySelector('.imgz[data-side="'+k+'"]');if(!z)continue;paintZ(k);
     z.querySelector('[data-pick]').onclick=()=>$('#fi-'+k).click();
     const wb=z.querySelector('[data-wiki]'),wp=dlg.querySelector('.wpick[data-wp="'+k+'"]');
@@ -1082,27 +1106,26 @@ function cardDialog(deckId,c,draft){
       wp.hidden=false;wp.innerHTML='<div class="wrow"><input type="search" class="wq" aria-label="Recherche Wikipédia" value="'+esc(q)+'" placeholder="Que chercher ?"><button class="btn sm" type="button" data-wgo>Chercher</button></div><div class="wgrid" role="list"></div><p class="hint wmsg"></p>';
       const inp=wp.querySelector('.wq'),grid=wp.querySelector('.wgrid'),msg=wp.querySelector('.wmsg');
       const run=async()=>{const qq=inp.value.trim();if(!qq)return;grid.innerHTML='';msg.textContent='Recherche…';const res=await wikiSearch(qq);
-        if(!wp.isConnected)return;msg.textContent=res.length?'Touche une image pour l’ajouter.':'Aucune image trouvée : essaie un autre mot.';
+        if(!wp.isConnected)return;msg.textContent=res.length?'Touche une ou plusieurs images pour les ajouter.':'Aucune image trouvée : essaie un autre mot.';
         grid.innerHTML=res.map((x,i)=>'<button type="button" role="listitem" data-wi="'+i+'"><img src="'+esc(x.thumb)+'" alt="" loading="lazy" referrerpolicy="no-referrer"><span>'+esc(x.title)+'</span></button>').join('');
         const none=()=>{if(!grid.querySelector('[data-wi]'))msg.textContent='Aucune image trouvée : essaie un autre mot.'};
         grid.querySelectorAll('img').forEach(im=>{im.onerror=()=>{const t=im.closest('[data-wi]');if(t)t.remove();none()}});
-        grid.querySelectorAll('[data-wi]').forEach(b=>b.onclick=async()=>{const x=res[+b.dataset.wi];msg.textContent='Ajout…';let u=await wikiBig(x);if(!u||!(await canLoad(u,8000)))u=x.thumb;if(!wp.isConnected)return;if(ed[k].url)URL.revokeObjectURL(ed[k].url);ed[k].blob=null;ed[k].url='';ed[k].img=u;paintZ(k);wp.hidden=true})};
+        grid.querySelectorAll('[data-wi]').forEach(b=>b.onclick=async()=>{const x=res[+b.dataset.wi];if(b.classList.contains('added'))return;msg.textContent='Ajout…';let u=await wikiBig(x);if(!u||!(await canLoad(u,8000)))u=x.thumb;if(!wp.isConnected)return;if(addImg(k,{val:u})){b.classList.add('added');b.setAttribute('aria-pressed','true');msg.textContent=ed[k].items.length>=MAXI?MAXI+' images au maximum : retire-en une pour en ajouter d’autres.':'Image ajoutée. Touche une autre image pour l’ajouter aussi.'}else msg.textContent=MAXI+' images au maximum par face.'})};
       wp.querySelector('[data-wgo]').onclick=run;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run()}};run()};
-    z.querySelector('[data-clear]').onclick=()=>{if(ed[k].url)URL.revokeObjectURL(ed[k].url);ed[k].blob=null;ed[k].url='';ed[k].img='';paintZ(k)};
-    $('#fi-'+k).onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)setImg(k,f)};
-    const fs=z.closest('.facebox');fs.ondragover=e=>{if(e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files')){e.preventDefault();z.classList.add('over')}};fs.ondragleave=()=>z.classList.remove('over');fs.ondrop=e=>{z.classList.remove('over');const f=e.dataTransfer&&e.dataTransfer.files[0];if(!f)return;e.preventDefault();e.stopPropagation();setImg(k,f)}}
+    $('#fi-'+k).onchange=e=>{const fl=Array.from(e.target.files||[]);e.target.value='';if(fl.length)addFiles(k,fl)};
+    const fs=z.closest('.facebox');fs.ondragover=e=>{if(e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files')){e.preventDefault();z.classList.add('over')}};fs.ondragleave=()=>z.classList.remove('over');fs.ondrop=e=>{z.classList.remove('over');const fl=Array.from((e.dataTransfer&&e.dataTransfer.files)||[]);if(!fl.length)return;e.preventDefault();e.stopPropagation();addFiles(k,fl)}}
   dlg.onpaste=e=>{const cd=e.clipboardData,a=document.activeElement,sd=a&&a.closest&&a.closest('[data-side]'),f=imgOK?Array.from((cd&&cd.files)||[]).find(x=>/^image\//.test(x.type)):null;
-    if(f){e.preventDefault();setImg(sd?sd.dataset.side:'f',f);return}
+    if(f){e.preventDefault();addFiles(sd?sd.dataset.side:'f',[f]);return}
     if(a&&a.classList&&a.classList.contains('rte')&&cd){e.preventDefault();const t=cd.getData('text/plain');if(t)document.execCommand('insertText',false,t.replace(/\r\n?/g,'\n'))}};
   const setBusy=b=>{for(const id of ['ed-save','ed-more']){const el=$('#'+id);if(el){el.disabled=b}}const sv=$('#ed-save');if(sv)sv.textContent=b?'Enregistrement…':'Enregistrer'};
   const commit=async again=>{if(busy)return;const FR=readEditor(eds.f),BR=readEditor(eds.b),fT=FR.t,bT=BR.t;
-    const has=k=>(k==='f'?fT:bT)||ed[k].blob||ed[k].img;
+    const has=k=>(k==='f'?fT:bT)||ed[k].items.length;
     if(!has('f')||!has('b')){err.textContent='Le recto et le verso doivent contenir un texte ou une image.';return}
     busy=true;setBusy(true);
-    try{const ref={};for(const k of ['f','b'])ref[k]=ed[k].blob?await putImage(ed[k].blob):ed[k].img;
-      const f={t:fT,img:ref.f,r:FR.r,p:(c&&ref.f===c.f.img&&c.f.p)||undefined},b={t:bT,img:ref.b,r:BR.r,p:(c&&ref.b===c.b.img&&c.b.p)||undefined};
+    try{const ref={};for(const k of ['f','b'])ref[k]=await finishSide(ed[k]);
+      const f={t:fT,img:ref.f.img,r:FR.r,p:ref.f.p||undefined},b={t:bT,img:ref.b.img,r:BR.r,p:ref.b.p||undefined};
       if(c)S.updateCard(c.id,{f,b}).catch(()=>{});else S.addCards(deckId,[{f,b}]).catch(()=>{});
-      const old=[];for(const k of ['f','b'])if(ed[k].orig&&ed[k].orig!==ref[k])old.push(ed[k].orig);dropImgs(old);
+      const old=[];for(const k of ['f','b']){const keep=new Set([ref[k].img].concat(ref[k].p||[]));for(const v of [ed[k].orig.img].concat(ed[k].orig.p||[]))if(v&&isAsset(v)&&!keep.has(v))old.push(v)}dropImgs(old);
       if(again){toast('Carte ajoutée.');cardDialog(deckId,null)}else{dlg.close();toast(c?'Carte modifiée.':'Carte ajoutée.')}
     }catch(x){err.textContent=imgErr(x)||'Enregistrement impossible. Réessaie dans un instant.';busy=false;setBusy(false)}};
   $('#ed-save').onclick=()=>commit(false);const more=$('#ed-more');if(more)more.onclick=()=>commit(true);
@@ -1335,7 +1358,7 @@ function restoreDraft(){const d=pendingDraft;pendingDraft=null;if(!d||dlg.open)r
   else if(d.type==='card'){if(!M.deck.has(d.deckId))return;const c=d.id?M.cards.get(d.id):null;if(d.id&&!c)return;cardDialog(d.deckId,c,d)}}
 function hotState(){let draft=null;
   if(dlg.open&&dlgState){if(dlgState.type==='deck'){const t=$('#dk-t'),ds=$('#dk-d');draft={type:'deck',id:dlgState.id,title:t?t.value:'',desc:ds?ds.value:''}}
-    else if(dlgState.type==='card'){const ed=dlgState.ed,a=$('#ed-f'),b=$('#ed-b');draft={type:'card',deckId:ed.deckId,id:ed.id,fs:a?readEditor(a):{t:''},bs:b?readEditor(b):{t:''},fimg:ed.f.blob?ed.f.orig:ed.f.img,bimg:ed.b.blob?ed.b.orig:ed.b.img}}}
+    else if(dlgState.type==='card'){const ed=dlgState.ed,a=$('#ed-f'),b=$('#ed-b');draft={type:'card',deckId:ed.deckId,id:ed.id,fs:a?readEditor(a):{t:''},bs:b?readEditor(b):{t:''},fimgs:ed.f.items.filter(x=>x.val).map(x=>x.val),fdirty:ed.f.dirty,bimgs:ed.b.items.filter(x=>x.val).map(x=>x.val),bdirty:ed.b.dirty}}}
   return clone({ui:only(ui,['view','deckId','scope','q','limit']),session,draft})}
 
 /* ===== Événements ===== */
@@ -1422,7 +1445,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-19i';
+const MEMO_V='2026-12-19j';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -1489,7 +1512,8 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     for(let i=0;i<dr.length;i+=200){const r=await this.sb.from('decks').upsert(dr.slice(i,i+200),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in snapD)if(m.dD[id]===snapD[id])delete m.dD[id];for(const id in snapTD)if(m.tD[id]===snapTD[id])delete m.tD[id];
     const cr=[];for(const id in snapC){const w=W.get(id);if(!w){delete m.dC[id];continue}const c=w.c,data={f:Object.assign({},c.f),b:Object.assign({},c.b),fav:c.fav===true,c:c.c,o:c.o};
-      for(const k of ['f','b']){const s=data[k];if(isData(s.img)){const p=await this.upImg(s.img);m.ip[id+'.'+k]=p;s.img=p?'sb:'+p:''}else{if(!isUrl(s.img))s.img='';delete m.ip[id+'.'+k]}}
+      for(const k of ['f','b']){const s=data[k];if(isData(s.img)){const p=await this.upImg(s.img);m.ip[id+'.'+k]=p;s.img=p?'sb:'+p:''}else{if(!isUrl(s.img))s.img='';delete m.ip[id+'.'+k]}
+        if(Array.isArray(s.p)){const out=[];for(let i=0;i<s.p.length;i++){const u=s.p[i],key=id+'.'+k+'.p'+i;if(isData(u)){const pp=await this.upImg(u);if(pp){m.ip[key]=pp;out.push('sb:'+pp)}}else{delete m.ip[key];if(isUrl(u))out.push(u)}}if(out.length>1)s.p=out;else delete s.p}}
       cr.push({user_id:uid,id,deck:w.d.id,data,deleted:false})}
     for(const id in snapTC)cr.push({user_id:uid,id,deck:'',data:null,deleted:true});
     for(let i=0;i<cr.length;i+=100){const r=await this.sb.from('cards').upsert(cr.slice(i,i+100),{onConflict:'user_id,id'});if(r.error)throw r.error}
@@ -1514,6 +1538,9 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
         if(!p){if(!isUrl(s.img))s.img='';delete m.ip[key];continue}
         const old=w&&w.c[k]&&isData(w.c[k].img)?w.c[k].img:'';
         if(old&&m.ip[key]===p)s.img=old;else{s.img=await this.downImg(p);m.ip[key]=p}}
+      for(const k of ['f','b']){const s=data[k];if(!isObj(s)||!Array.isArray(s.p))continue;const oldP=w&&w.c[k]&&Array.isArray(w.c[k].p)?w.c[k].p:[],out=[];
+        for(let i=0;i<s.p.length&&i<9;i++){const u=s.p[i],key=r.id+'.'+k+'.p'+i;if(typeof u==='string'&&u.startsWith('sb:')){const pp=u.slice(3);if(m.ip[key]===pp&&isData(oldP[i]))out.push(oldP[i]);else{try{out.push(await this.downImg(pp));m.ip[key]=pp}catch(e){}}}else if(isUrl(u))out.push(u)}
+        if(out.length>1)s.p=out;else delete s.p}
       const n=card(data,r.id,r.deck,null,0),nc=Object.assign({id:r.id},body(n));
       if(w&&w.d.id===r.deck){if(JSON.stringify(w.c)!==JSON.stringify(nc)){Object.assign(w.c,nc);ch=true}}
       else{if(w)w.d.cards=w.d.cards.filter(x=>x.id!==r.id);d.cards.push(nc);W.set(r.id,{d,c:nc});ch=true}}
