@@ -150,6 +150,19 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:20px;margin:26px 0 38px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.modes.solo{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:26px 0 38px}
+.modes.solo .mode{grid-template-columns:auto 1fr auto;column-gap:16px;row-gap:3px;padding:20px 22px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,32,24,.04),0 10px 26px -18px rgba(16,32,24,.35);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.modes.solo .mode .ic{grid-column:1;grid-row:1/3;display:grid;place-items:center;width:54px;height:54px;border-radius:15px;background:var(--soft);color:var(--accent)}
+.modes.solo .mode .ic svg{width:28px;height:28px;grid-row:auto}
+.modes.solo .mode b{grid-column:2;grid-row:1;font-size:1.25rem}
+.modes.solo .mode .ds{grid-column:2;grid-row:2}
+.modes.solo .mode .go{grid-column:3;grid-row:1/3;font-size:1.35rem;color:var(--muted);transition:transform .15s ease,color .15s ease}
+.modes.solo .mode:hover:not(:disabled){transform:translateY(-2px);border-color:var(--accent);box-shadow:0 1px 2px rgba(16,32,24,.05),0 16px 30px -18px rgba(11,107,79,.45)}
+.modes.solo .mode:hover:not(:disabled) .go{transform:translateX(3px);color:var(--accent)}
+.modes.solo .mode:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.modes.solo .mode:disabled .go{visibility:hidden}
+.cards-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-4px 0 16px}
+.cards-tools .tools-l{display:flex;gap:10px;flex-wrap:wrap}
 .mode{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:center;text-align:left;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;color:var(--ink)}
 .mode svg{grid-row:span 2;width:34px;height:34px;color:var(--accent)}
 .mode b{font:800 1.15rem/1.2 var(--fd)}
@@ -660,7 +673,7 @@ async function migrate(){
 
 /* ===== État de l’interface ===== */
 let ui={view:'home',deckId:null,scope:'due',q:'',limit:200,notice:''};
-let prefs=(()=>{try{const p=JSON.parse(localStorage.getItem('memo-prefs')||'{}');return {dir:['fb','bf','mix'].includes(p.dir)?p.dir:'fb',random:!!p.random}}catch(e){return {dir:'fb',random:false}}})();
+let prefs=(()=>{try{const p=JSON.parse(localStorage.getItem('memo-prefs')||'{}');return {dir:['fb','bf'].includes(p.dir)?p.dir:'fb',random:!!p.random}}catch(e){return {dir:'fb',random:false}}})();
 const savePrefs=()=>{try{localStorage.setItem('memo-prefs',JSON.stringify(prefs))}catch(e){}};
 let session=null,pendingDraft=null,dlgState=null,rq=0;
 const dlg=$('#dlg');
@@ -719,19 +732,17 @@ function vDeck(){
   const cs=M.by.get(d.id)||[],n=cs.length,fv=favs(d.id).length,av=avail(d.id);
   const seg=(act,v,cur,label)=>'<button type="button" data-act="'+act+'" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+label+'</button>';
   const scopeSeg=lab=>'<div class="seg" role="group" aria-label="'+lab+'">'+seg('scope','all',ui.scope,'Toutes ('+n+')')+seg('scope','fav',ui.scope,'Favoris ('+fv+')')+'</div>';
-  const md=(m,t,ds,ok,why)=>'<button class="mode" type="button" data-act="start" data-mode="'+m+'"'+(ok?'':' disabled')+'>'+ICON[m]+'<b>'+t+'</b><span>'+(ok?ds:why)+'</span></button>';
+  const md=(m,t,ds,ok,why)=>'<button class="mode" type="button" data-act="start" data-mode="'+m+'"'+(ok?'':' disabled')+'><span class="ic">'+ICON[m]+'</span><b>'+t+'</b><span class="ds">'+(ok?ds:why)+'</span><span class="go" aria-hidden="true">→</span></button>';
   return '<p class="crumb"><button class="btn ghost sm" type="button" data-act="home">← Mes sets</button></p>'
   +'<section class="deck-head"><div><p class="mono">Set · '+pl(n,'carte')+'</p><h1>'+esc(d.title)+'</h1>'+(d.desc?'<p class="sub">'+esc(d.desc)+'</p>':'')+'</div>'
   +'<div class="row-btns"><button class="btn sm" type="button" data-act="edit-deck"'+dis()+'>Modifier</button><button class="btn sm" type="button" data-act="export"'+(n?'':' disabled')+'>Exporter en CSV</button><button class="btn sm" type="button" data-act="del-deck"'+dis()+'>Supprimer</button></div></section>'
-  +'<section class="panel" aria-labelledby="st-h"><div class="panel-head"><h2 id="st-h">Étudier</h2><span class="chip'+(fv?' fav':'')+'">'+(fv?STAR:'')+pl(fv,'favori')+'</span></div>'
   +(ui.notice?'<p class="note" role="alert">'+esc(ui.notice)+'</p>':'')
-  +'<div class="modes">'+md('flip','Cartes','Touche pour retourner, glisse vers la gauche pour passer à la suivante.',av.flip,'Ajoute d’abord des cartes.')+md('quiz','Quiz','Deux réponses, une seule est juste : la partie en gras.',av.quiz,'Il faut au moins 2 réponses différentes écrites en texte.')+'</div>'
-  +'<div class="opts"><div class="opt"><span class="mono">Cartes</span>'+scopeSeg('Cartes à étudier')+'</div>'
-  +'<div class="opt"><span class="mono">Sens</span><div class="seg" role="group" aria-label="Sens de révision">'+seg('dir','fb',prefs.dir,'Recto → verso')+seg('dir','bf',prefs.dir,'Verso → recto')+seg('dir','mix',prefs.dir,'Mélangé')+'</div></div>'
-  +'<span class="hint">Les cartes passent toujours dans un ordre aléatoire.</span></div></section>'
-  +'<section aria-labelledby="cd-h"><div class="cards-head"><h2 id="cd-h">'+(ui.scope==='fav'?'Favoris':'Cartes')+'<span class="count-n">'+(ui.scope==='fav'?fv:n)+'</span></h2><div class="row-btns">'+scopeSeg('Cartes affichées')
-  +(n>8?'<label class="sr" for="q">Rechercher une carte</label><input id="q" data-fk="search" type="search" placeholder="Rechercher" value="'+esc(ui.q)+'">':'')
+  +'<div class="modes solo" role="group" aria-label="Étudier">'+md('flip','Cartes','Touche pour retourner, glisse pour passer à la suivante.',av.flip,'Ajoute d’abord des cartes.')+md('quiz','Quiz','Deux réponses, une seule est juste : la partie en gras.',av.quiz,'Il faut au moins 2 réponses différentes écrites en texte.')+'</div>'
+  +'<section aria-labelledby="cd-h"><div class="cards-head"><h2 id="cd-h">'+(ui.scope==='fav'?'Favoris':'Cartes')+'<span class="count-n">'+(ui.scope==='fav'?fv:n)+'</span></h2><div class="row-btns">'
   +'<button class="btn primary sm" type="button" data-act="add-card"'+dis()+'>Ajouter une carte</button><button class="btn sm" type="button" data-act="import"'+dis()+'>Importer</button></div></div>'
+  +'<div class="cards-tools"><div class="tools-l">'+scopeSeg('Cartes affichées et étudiées')
+  +'<div class="seg" role="group" aria-label="Sens de révision">'+seg('dir','fb',prefs.dir,'Recto → verso')+seg('dir','bf',prefs.dir,'Verso → recto')+'</div></div>'
+  +(n>8?'<label class="sr" for="q">Rechercher une carte</label><input id="q" data-fk="search" type="search" placeholder="Rechercher" value="'+esc(ui.q)+'">':'')+'</div>'
   +'<div id="list">'+listHTML(d)+'</div></section>';
 }
 function starBtn(c,extra){return '<button class="star" type="button" data-act="'+(extra||'fav')+'" data-id="'+esc(c.id)+'" aria-pressed="'+(!!c.fav)+'" aria-label="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'" title="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'"'+dis()+'>'+STAR+'</button>'}
@@ -1205,7 +1216,7 @@ document.addEventListener('click',async e=>{
     case 'export-all':exportAll(el);break;
     case 'del-deck':if(d&&await confirmBox('Supprimer « '+d.title+' » et ses '+pl((M.by.get(d.id)||[]).length,'carte')+' ? C’est définitif.')){const ok=await S.deleteDeck(d.id);go('home');if(ok)toast('Set supprimé.')}break;
     case 'scope':ui.scope=el.dataset.v;ui.notice='';render();break;
-    case 'dir':prefs.dir=el.dataset.v;savePrefs();ui.notice='';render();break;
+    case 'dir':prefs.dir=el.dataset.v==='bf'?'bf':'fb';savePrefs();ui.notice='';render();break;
     case 'start':ui.studyFrom='deck';launch(el.dataset.mode);break;
     case 'add-card':if(d)cardDialog(d.id,null);break;
     case 'edit-card':{const c=M.cards.get(el.dataset.id);if(c)cardDialog(c.deck,c)}break;
@@ -1269,7 +1280,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-19e';
+const MEMO_V='2026-12-19f';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
