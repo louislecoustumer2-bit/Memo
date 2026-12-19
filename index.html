@@ -80,6 +80,33 @@ h2{font-size:1.4rem;font-weight:800}
 .center{text-align:center;justify-content:center}
 .row-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row-btns.col{flex-direction:column;align-items:flex-start}
+.tile-edit.always{display:grid}.set-face:not(.vtile):has(.tile-edit.always) .mono{padding-right:44px}
+.qtoggle .qbox{width:19px;height:19px;margin-left:-2px;color:var(--muted)}
+.qtoggle .qcheck{opacity:0;transition:opacity .12s}
+.qtoggle[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.qtoggle[aria-pressed=true] .qbox{color:var(--accent)}.qtoggle[aria-pressed=true] .qbox rect{fill:var(--accent);stroke:var(--accent)}.qtoggle[aria-pressed=true] .qcheck{opacity:1;stroke:var(--on-accent)}
+@media (max-width:480px){.home-btns{flex-wrap:nowrap;gap:6px;width:100%}.home-btns>*{flex:1 1 auto;min-width:0}.home-btns .mwrap>.btn{width:100%}.home-btns .btn{padding-left:.5rem;padding-right:.5rem;font-size:.88rem;gap:.3rem}.home-btns .qbox{width:17px;height:17px}.home-btns .caret{width:13px;height:13px}}
+@media (max-width:350px){.home-btns{flex-wrap:wrap}}
+.ttl,.dsc{all:unset;cursor:text;border-radius:8px;overflow-wrap:anywhere}
+.ttl{display:inline}.ttl .pen{display:inline-grid;vertical-align:middle;margin-left:10px;width:30px;height:30px;place-items:center;border-radius:50%;color:var(--muted);opacity:.55;transition:opacity .15s}
+.ttl .pen svg{width:18px;height:18px}.ttl:hover .pen,.ttl:focus-visible .pen{opacity:1}
+.ttl:focus-visible,.dsc:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.dsc.ph{color:var(--muted);font-style:italic;opacity:.75}
+.ttl-in{font:inherit;letter-spacing:inherit;color:inherit;width:100%;padding:2px 8px;margin-left:-9px;border:1px solid var(--accent);border-radius:10px;background:var(--surface);min-height:0}
+.dsc-in{font:inherit;color:var(--ink);width:100%;max-width:640px;padding:6px 8px;margin-left:-9px;border:1px solid var(--accent);border-radius:10px;background:var(--surface);resize:vertical}
+.dh-t{flex:1;min-width:0}
+.add-row{display:flex;gap:10px;margin:22px 0 26px;align-items:stretch}
+.add-big{flex:1;min-height:58px;font-size:1.08rem;border-radius:14px;gap:.6rem}
+.add-big svg{width:22px;height:22px}
+.add-row>.btn:not(.add-big){min-height:58px;border-radius:14px;padding-left:1.2rem;padding-right:1.2rem}
+.cards-h{margin:0}
+#q.q-big{width:100%;min-height:46px;margin:0 0 16px;padding:.55rem .9rem;border-radius:12px;font-size:1rem}
+.xlist{display:grid;gap:6px;max-height:min(46vh,360px);overflow:auto;margin:10px 0 16px;padding:2px}
+.xopt{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
+.xopt:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.xopt input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin:0}
+.xopt span{display:grid;gap:1px;min-width:0}.xopt b{overflow-wrap:anywhere}.xopt small{color:var(--muted);font-size:.82rem}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
 .mwrap{position:relative;display:inline-flex}
 .mwrap .caret{width:15px;height:15px;margin-right:-3px;transition:transform .15s ease}
 .mwrap [aria-expanded=true] .caret{transform:rotate(180deg)}
@@ -91,7 +118,6 @@ h2{font-size:1.4rem;font-weight:800}
 .pop [role=menuitem] span{font-size:.82rem;color:var(--muted);line-height:1.3}
 .pop [role=menuitem]:hover,.pop [role=menuitem]:focus-visible{background:var(--soft);outline:none}
 .pop [role=menuitem]:disabled{opacity:.5;cursor:not-allowed}
-@media (max-width:420px){.home-btns{flex-wrap:nowrap;gap:6px}.home-btns .btn{padding-left:.75rem;padding-right:.75rem}}
 input[type=text],input[type=search],textarea,select{width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;min-height:42px}
 input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 textarea{resize:vertical}
@@ -741,7 +767,7 @@ async function migrate(){
 
 /* ===== État de l’interface ===== */
 let ui={view:'home',deckId:null,scope:'due',q:'',limit:200,notice:''};
-let prefs=(()=>{try{const p=JSON.parse(localStorage.getItem('memo-prefs')||'{}');return {dir:['fb','bf'].includes(p.dir)?p.dir:'fb',random:!!p.random}}catch(e){return {dir:'fb',random:false}}})();
+let prefs=(()=>{try{const p=JSON.parse(localStorage.getItem('memo-prefs')||'{}');return {dir:['fb','bf'].includes(p.dir)?p.dir:'fb',random:!!p.random,quiz:p.quiz===true}}catch(e){return {dir:'fb',random:false,quiz:false}}})();
 const savePrefs=()=>{try{localStorage.setItem('memo-prefs',JSON.stringify(prefs))}catch(e){}};
 let session=null,pendingDraft=null,dlgState=null,rq=0;
 const dlg=$('#dlg');
@@ -796,12 +822,14 @@ function vHome(){
   if(!M.decks.length)return vWelcome();
   let nf=0;for(const c of M.cards.values())if(c.fav)nf++;
   const tiles=M.decks.map(d=>{const cs=M.by.get(d.id)||[],fv=favs(d.id).length;
-    return '<article class="set"><div class="set-face paper"><button class="tile-edit" type="button" data-act="open-list" data-id="'+esc(d.id)+'" aria-label="Modifier « '+esc(d.title)+' » (liste des cartes)" title="Liste des cartes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><p class="mono">'+pl(cs.length,'carte')+'</p>'
+    return '<article class="set"><div class="set-face paper"><button class="tile-edit always" type="button" data-act="open-list" data-id="'+esc(d.id)+'" aria-label="Modifier les cartes de « '+esc(d.title)+' »" title="Modifier les cartes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><p class="mono">'+pl(cs.length,'carte')+'</p>'
     +'<h2><button class="set-open" type="button" data-act="open" data-id="'+esc(d.id)+'">'+esc(d.title)+'</button></h2>'
     +(d.desc?'<p class="set-desc">'+esc(d.desc)+'</p>':'')
     +'<div class="set-foot">'+(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>')+'<button class="ibtn vtrash" type="button" data-act="del-deck-home" data-id="'+esc(d.id)+'" aria-label="Supprimer le set « '+esc(d.title)+' »" title="Supprimer le set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/></svg></button></div></div></article>'}).join('');
   return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+' · '+pl(nf,'favori')+'</p></div>'
-   +'<div class="row-btns home-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button>'+impMenu()+'<button class="btn" type="button" data-act="export-all" title="Enregistrer tous tes sets dans un fichier de sauvegarde">Exporter</button></div></section>'
+   +'<div class="row-btns home-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button>'
+   +'<button class="btn qtoggle" type="button" data-act="quiz-toggle" aria-pressed="'+prefs.quiz+'" title="Coché : toucher un set lance le Quiz. Décoché : les cartes."><svg class="qbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path class="qcheck" d="M8 12.5l3 3 5.5-6"/></svg>Quiz</button>'
+   +impMenu()+'<button class="btn" type="button" data-act="export-pick">Exporter</button></div></section>'
    +'<div class="grid">'+tiles+'</div>'
    +'<p class="foot-note">'+(mode==='db'?'Tes sets sont privés et suivent ton compte Claude d’un appareil à l’autre. Tu peux aussi glisser un fichier CSV n’importe où sur la page.':((()=>{try{return Sync.on()}catch(e){return false}})()?'Tes sets sont synchronisés avec ton compte Google sur tous tes appareils. Astuce : glisse un fichier CSV n’importe où sur la page pour l’importer.':'Tes sets sont enregistrés dans ce navigateur. Connecte-toi avec Google pour les retrouver sur tous tes appareils. Astuce : glisse un fichier CSV n’importe où sur la page pour l’importer.'))+'</p>';
 }
@@ -809,21 +837,45 @@ function avail(id){const cs=M.by.get(id)||[];const dist=k=>new Set(cs.map(c=>qAn
   return {flip:cs.length>0,quiz:ans.some(k=>dist(k)>=2)}}
 function vDeck(){
   const d=M.deck.get(ui.deckId);if(!d){ui.view='home';return vHome()}
-  const cs=M.by.get(d.id)||[],n=cs.length,fv=favs(d.id).length,av=avail(d.id);
+  const cs=M.by.get(d.id)||[],n=cs.length,fv=favs(d.id).length,w=sys.writable;
   const seg=(act,v,cur,label)=>'<button type="button" data-act="'+act+'" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+label+'</button>';
-  const scopeSeg=lab=>'<div class="seg" role="group" aria-label="'+lab+'">'+seg('scope','all',ui.scope,'Toutes ('+n+')')+seg('scope','fav',ui.scope,'Favoris ('+fv+')')+'</div>';
-  const md=(m,t,ds,ok,why)=>'<button class="mode" type="button" data-act="start" data-mode="'+m+'"'+(ok?'':' disabled')+'><span class="ic">'+ICON[m]+'</span><b>'+t+'</b><span class="ds">'+(ok?ds:why)+'</span><span class="go" aria-hidden="true">→</span></button>';
+  const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
   return '<p class="crumb"><button class="btn ghost sm" type="button" data-act="home">← Mes sets</button></p>'
-  +'<section class="deck-head"><div><p class="mono">Set · '+pl(n,'carte')+'</p><h1>'+esc(d.title)+'</h1>'+(d.desc?'<p class="sub">'+esc(d.desc)+'</p>':'')+'</div>'
-  +'<div class="row-btns"><button class="btn sm" type="button" data-act="edit-deck"'+dis()+'>Modifier</button><button class="btn sm" type="button" data-act="export"'+(n?'':' disabled')+'>Exporter en CSV</button><button class="btn sm" type="button" data-act="del-deck"'+dis()+'>Supprimer</button></div></section>'
+  +'<section class="deck-head"><div class="dh-t"><p class="mono">Set · '+pl(n,'carte')+'</p>'
+  +'<h1>'+(w?'<button class="ttl" type="button" data-act="ttl-edit" title="Toucher pour renommer le set" aria-label="Renommer le set « '+esc(d.title)+' »">'+esc(d.title)+'<span class="pen" aria-hidden="true">'+PEN+'</span></button>':esc(d.title))+'</h1>'
+  +(w?'<p class="sub"><button class="dsc'+(d.desc?'':' ph')+'" type="button" data-act="desc-edit" title="Toucher pour modifier la description">'+(d.desc?esc(d.desc):'Ajouter une description')+'</button></p>':(d.desc?'<p class="sub">'+esc(d.desc)+'</p>':''))+'</div></section>'
   +(ui.notice?'<p class="note" role="alert">'+esc(ui.notice)+'</p>':'')
-  +'<div class="modes solo" role="group" aria-label="Étudier">'+md('flip','Cartes','Touche pour retourner, glisse pour passer à la suivante.',av.flip,'Ajoute d’abord des cartes.')+md('quiz','Quiz','Deux réponses, une seule est juste : la partie en gras.',av.quiz,'Il faut au moins 2 réponses différentes écrites en texte.')+'</div>'
-  +'<section aria-labelledby="cd-h"><div class="cards-head"><h2 id="cd-h">'+(ui.scope==='fav'?'Favoris':'Cartes')+'<span class="count-n">'+(ui.scope==='fav'?fv:n)+'</span></h2><div class="row-btns">'
-  +'<button class="btn primary sm" type="button" data-act="add-card"'+dis()+'>Ajouter une carte</button><button class="btn sm" type="button" data-act="import"'+dis()+'>Importer</button></div></div>'
-  +'<div class="cards-tools"><div class="tools-l">'+scopeSeg('Cartes affichées et étudiées')
-  +'<div class="seg" role="group" aria-label="Sens de révision">'+seg('dir','fb',prefs.dir,'Recto → verso')+seg('dir','bf',prefs.dir,'Verso → recto')+'</div></div>'
-  +(n>8?'<label class="sr" for="q">Rechercher une carte</label><input id="q" data-fk="search" type="search" placeholder="Rechercher" value="'+esc(ui.q)+'">':'')+'</div>'
+  +'<div class="add-row"><button class="btn primary add-big" type="button" data-act="add-card"'+dis()+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter une carte</button><button class="btn" type="button" data-act="import"'+dis()+'>Importer</button></div>'
+  +'<section aria-labelledby="cd-h"><div class="cards-tools"><h2 id="cd-h" class="cards-h">'+(ui.scope==='fav'?'Favoris':'Cartes')+'<span class="count-n">'+(ui.scope==='fav'?fv:n)+'</span></h2>'
+  +(fv?'<div class="seg" role="group" aria-label="Cartes affichées">'+seg('scope','all',ui.scope,'Toutes')+seg('scope','fav',ui.scope,'Favoris ('+fv+')')+'</div>':'')+'</div>'
+  +(n?'<label class="sr" for="q">Rechercher une carte</label><input id="q" class="q-big" data-fk="search" type="search" placeholder="Rechercher une carte" value="'+esc(ui.q)+'">':'')
   +'<div id="list">'+listHTML(d)+'</div></section>';
+}
+/* Renommer le set (ou changer sa description) en touchant le texte. */
+function inlineEdit(el,field){const d=M.deck.get(ui.deckId);if(!d||!sys.writable||el.dataset.editing)return;el.dataset.editing='1';
+  const big=field==='title',cur=big?d.title:(d.desc||''),inp=document.createElement(big?'input':'textarea');
+  inp.className=big?'ttl-in':'dsc-in';inp.value=cur;inp.maxLength=big?120:400;inp.setAttribute('aria-label',big?'Titre du set':'Description du set');if(!big){inp.rows=2;inp.placeholder='Description (facultatif)'}
+  el.replaceWith(inp);inp.focus();if(big)inp.select();else inp.setSelectionRange(inp.value.length,inp.value.length);
+  let done=false;const fin=save=>{if(done)return;done=true;const v=inp.value.trim();
+    if(save&&big&&!v){toast('Le titre ne peut pas être vide.');render();return}
+    if(save&&v!==cur){S.updateDeck(d.id,big?{title:v}:{desc:v});toast(big?'Set renommé.':'Description modifiée.')}render()};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&(big||!e.shiftKey)){e.preventDefault();fin(true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(false)}});
+  inp.addEventListener('blur',()=>fin(true))}
+/* Exporter : choisir un set, ou tous en même temps. */
+function exportPick(){if(!M.decks.length)return;const tot=M.cards.size;
+  const opt=(v,t,sub,ck)=>'<label class="xopt"><input type="radio" name="xs" value="'+esc(v)+'"'+(ck?' checked':'')+'><span><b>'+t+'</b><small>'+sub+'</small></span></label>';
+  openDlg('<div class="dlg"><h2>Exporter</h2><p>Quel set veux-tu exporter ?</p><div class="xlist" role="radiogroup" aria-label="Set à exporter">'
+   +opt('*','Tous les sets en même temps',pl(M.decks.length,'set')+' · '+pl(tot,'carte'),true)
+   +M.decks.map(d=>opt(d.id,esc(d.title),pl((M.by.get(d.id)||[]).length,'carte'),false)).join('')+'</div>'
+   +'<div class="field"><span class="f" id="xf-l">Format</span><div class="seg" role="group" aria-labelledby="xf-l"><button type="button" data-xf="json" aria-pressed="true">Sauvegarde Mémo</button><button type="button" data-xf="csv" aria-pressed="false">CSV (tableur)</button></div><p class="hint" id="xf-h"></p></div>'
+   +'<p class="err" id="xp-e" role="alert"></p><div class="actions"><button class="btn" type="button" data-close>Fermer</button><button class="btn primary" type="button" id="xp-go">Exporter</button></div></div>',null,'Exporter');
+  let fmt='json';const pick=()=>{const r=dlg.querySelector('input[name=xs]:checked');return r?r.value:'*'};
+  const paint=()=>{const all=pick()==='*';if(all&&fmt==='csv')fmt='json';dlg.querySelectorAll('[data-xf]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.xf===fmt));if(b.dataset.xf==='csv')b.disabled=all});
+    $('#xf-h').textContent=fmt==='csv'?'Recto et verso en texte, pour un tableur, Cram ou Anki. Sans images ni mise en forme.':all?'Un seul fichier avec tous tes sets, images comprises. Réimporte-le avec Importer → Sauvegarde Mémo. (Le CSV se fait un set à la fois.)':'Un fichier avec ce set, images comprises. Réimporte-le avec Importer → Sauvegarde Mémo.'};
+  dlg.querySelectorAll('input[name=xs]').forEach(r=>r.onchange=paint);dlg.querySelectorAll('[data-xf]').forEach(b=>b.onclick=()=>{if(b.disabled)return;fmt=b.dataset.xf;paint()});paint();
+  $('#xp-go').onclick=async()=>{const v=pick(),d=v==='*'?null:M.deck.get(v);if(v!=='*'&&!d)return;
+    if(fmt==='csv'&&d){exportDialog(d);return}
+    const ok=await exportAll($('#xp-go'),d?[d.id]:null);if(ok&&dlg.open)dlg.close()};
 }
 function starBtn(c,extra){return '<button class="star" type="button" data-act="'+(extra||'fav')+'" data-id="'+esc(c.id)+'" aria-pressed="'+(!!c.fav)+'" aria-label="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'" title="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'"'+dis()+'>'+STAR+'</button>'}
 function listHTML(d){
@@ -1068,14 +1120,15 @@ const titleFromName=n=>{const t=String(n||'').replace(/\.[^.]+$/,'').replace(/[-
 function openDlg(html,cleanup,label){if(dlg.open&&dlg._clean){try{dlg._clean()}catch(e){}}dlg._clean=cleanup||null;dlg.ondragover=dlg.ondragleave=dlg.ondrop=dlg.onpaste=dlg.onkeydown=null;dlg.innerHTML=html;if(label)dlg.setAttribute('aria-label',label);if(!dlg.open)dlg.showModal();return dlg}
 dlg.addEventListener('close',()=>{const f=dlg._clean;dlg._clean=null;dlgState=null;if(f)try{f()}catch(e){}dlg.innerHTML=''});
 function confirmBox(msg,label){return new Promise(res=>{const d=$('#dlg2');let out=false;d.innerHTML='<div class="dlg"><p>'+esc(msg)+'</p><div class="actions"><button class="btn" type="button" id="c-no">Annuler</button><button class="btn danger" type="button" id="c-yes">'+esc(label||'Supprimer')+'</button></div></div>';d.onclose=()=>{d.onclose=null;res(out)};$('#c-yes',d).onclick=()=>{out=true;d.close()};$('#c-no',d).onclick=()=>d.close();d.showModal();$('#c-no',d).focus()})}
-let toastT=0;async function exportAll(btn){if(!M.decks.length)return;if(!sys.dl){toast('Le téléchargement n’est pas disponible ici.');return}
+let toastT=0;async function exportAll(btn,ids){if(!M.decks.length)return false;if(!sys.dl){toast('Le téléchargement n’est pas disponible ici.');return false}let ok=false;
   btn.disabled=true;const old=btn.textContent;btn.textContent='Préparation…';let lost=0;const cache=new Map();
   const pic=async v=>{if(!v)return '';if(isData(v)||isUrl(v))return v;if(!isAsset(v))return '';if(cache.has(v))return cache.get(v);let out='';try{const r=await fetch(imgSrc(v));if(r.ok)out=await blobToData(await r.blob())}catch(e){}if(!out)lost++;cache.set(v,out);return out};
-  try{const decks=[];for(const d of M.decks){const cards=[];for(const c of (M.by.get(d.id)||[])){const x={id:c.id,f:Object.assign({},c.f),b:Object.assign({},c.b),fav:c.fav,c:c.c,o:c.o};x.f.img=await pic(c.f.img);x.b.img=await pic(c.b.img);cards.push(x)}decks.push({id:d.id,title:d.title,desc:d.desc,created:d.created,touched:d.touched,cards})}
+  try{const decks=[];for(const d of M.decks){if(ids&&!ids.includes(d.id))continue;const cards=[];for(const c of (M.by.get(d.id)||[])){const x={id:c.id,f:Object.assign({},c.f),b:Object.assign({},c.b),fav:c.fav,c:c.c,o:c.o};x.f.img=await pic(c.f.img);x.b.img=await pic(c.b.img);cards.push(x)}decks.push({id:d.id,title:d.title,desc:d.desc,created:d.created,touched:d.touched,cards})}
     const data=JSON.stringify({memo:1,exported:Date.now(),decks});
-    await sys.dl.save({filename:'memo-sauvegarde-'+today()+'.json',data});toast('Sauvegarde enregistrée : '+pl(decks.length,'set')+'.'+(lost?' '+pl(lost,'image')+' n’a pas pu être incluse.':''))}
+    const nm=ids&&decks.length===1?'memo-'+(decks[0].title.replace(/[\\/:*?"<>|#%&{}$!'@+`=]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60)||'set')+'-'+today()+'.json':'memo-sauvegarde-'+today()+'.json';
+    await sys.dl.save({filename:nm,data});ok=true;toast((ids&&decks.length===1?'Set « '+decks[0].title+' » exporté.':'Sauvegarde enregistrée : '+pl(decks.length,'set')+'.')+(lost?' '+pl(lost,'image')+' n’a pas pu être incluse.':''))}
   catch(e){const c=e&&e.code;toast(c==='declined'?'Téléchargement annulé.':'Téléchargement impossible pour le moment.')}
-  finally{btn.disabled=false;btn.textContent=old}}
+  finally{btn.disabled=false;btn.textContent=old}return ok}
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},3800)}
 
 function deckDialog(d,draft){
@@ -1400,7 +1453,13 @@ document.addEventListener('click',async e=>{
   const a=el.dataset.act,d=M.deck.get(ui.deckId);
   switch(a){
     case 'home':go('home');break;
-    case 'open':{const id=el.dataset.id;if(appMode()&&(M.by.get(id)||[]).length){ui.deckId=id;ui.scope='all';ui.q='';ui.limit=200;ui.studyFrom='home';launch('flip');if(ui.view!=='study')go('deck',id)}else go('deck',id)}break;
+    case 'open':{const id=el.dataset.id,dk=M.deck.get(id);if(!(M.by.get(id)||[]).length){go('deck',id);break}
+      const qm=prefs.quiz;if(qm&&!avail(id).quiz){toast('Quiz impossible pour « '+(dk?dk.title:'ce set')+' » : il faut au moins 2 réponses différentes écrites en texte.');break}
+      ui.deckId=id;ui.scope='all';ui.q='';ui.limit=200;ui.studyFrom='home';launch(qm?'quiz':'flip');if(ui.view!=='study'){ui.notice='';go('home')}}break;
+    case 'quiz-toggle':prefs.quiz=!prefs.quiz;savePrefs();el.setAttribute('aria-pressed',String(prefs.quiz));toast(prefs.quiz?'Mode Quiz : touche un set pour lancer le quiz.':'Mode Cartes : touche un set pour réviser ses cartes.');break;
+    case 'export-pick':exportPick();break;
+    case 'ttl-edit':inlineEdit(el,'title');break;
+    case 'desc-edit':inlineEdit(el,'desc');break;
     case 'open-list':go('deck',el.dataset.id);break;
     case 'del-deck-home':{const x=M.deck.get(el.dataset.id);if(x&&await confirmBox('Supprimer « '+x.title+' » et ses '+pl((M.by.get(x.id)||[]).length,'carte')+' ? C’est définitif.')){if(await S.deleteDeck(x.id))toast('Set supprimé.')}}break;
     case 'new-deck':if(sys.writable)deckDialog(null);break;
@@ -1478,7 +1537,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-19l';
+const MEMO_V='2026-12-19m';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
