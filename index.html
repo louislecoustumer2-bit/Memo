@@ -80,6 +80,18 @@ h2{font-size:1.4rem;font-weight:800}
 .center{text-align:center;justify-content:center}
 .row-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row-btns.col{flex-direction:column;align-items:flex-start}
+.mwrap{position:relative;display:inline-flex}
+.mwrap .caret{width:15px;height:15px;margin-right:-3px;transition:transform .15s ease}
+.mwrap [aria-expanded=true] .caret{transform:rotate(180deg)}
+.pop{position:absolute;top:calc(100% + 6px);left:0;z-index:40;width:max-content;min-width:250px;max-width:calc(100vw - 24px);padding:6px;display:grid;gap:2px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 40px -14px rgb(0 0 0/.4);animation:popIn .14s ease-out}
+.pop[hidden]{display:none}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pop [role=menuitem]{display:grid;gap:2px;text-align:left;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.pop [role=menuitem] b{font-weight:800;font-size:.95rem}
+.pop [role=menuitem] span{font-size:.82rem;color:var(--muted);line-height:1.3}
+.pop [role=menuitem]:hover,.pop [role=menuitem]:focus-visible{background:var(--soft);outline:none}
+.pop [role=menuitem]:disabled{opacity:.5;cursor:not-allowed}
+@media (max-width:420px){.home-btns{flex-wrap:nowrap;gap:6px}.home-btns .btn{padding-left:.75rem;padding-right:.75rem}}
 input[type=text],input[type=search],textarea,select{width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;min-height:42px}
 input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 textarea{resize:vertical}
@@ -760,13 +772,24 @@ const dis=()=>sys.writable?'':' disabled';
 const thumb=(s,pk)=>s.img?'<img src="'+esc(imgSrc(s.img))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-img'+(pk&&s.p&&s.p.length>1?' data-pk="'+esc(pk)+'"':'')+'>':'';
 const txt=s=>s.t?richHTML(s):'<span class="muted">(image)</span>';
 
+/* Bouton « Importer » unique : petit menu CSV ou sauvegarde. */
+const impMenu=()=>'<div class="mwrap"><button class="btn" type="button" data-act="imp-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="imp-menu">Importer<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+  +'<div class="pop" id="imp-menu" role="menu" aria-label="Importer" hidden><button type="button" role="menuitem" data-act="import"'+dis()+'><b>Fichier CSV</b><span>Cartes de Cram, Quizlet ou d’un tableur</span></button>'
+  +'<button type="button" role="menuitem" data-act="import-backup"><b>Sauvegarde Mémo</b><span>Fichier .json créé avec « Exporter »</span></button></div></div>';
+function popClose(focus){const p=document.getElementById('imp-menu');if(!p||p.hidden)return;p.hidden=true;const b=document.querySelector('[data-act=imp-menu]');if(b){b.setAttribute('aria-expanded','false');if(focus)b.focus()}}
+function popToggle(b){const p=document.getElementById('imp-menu');if(!p)return;if(!p.hidden){popClose();return}p.hidden=false;b.setAttribute('aria-expanded','true');p.style.left='0px';
+  const r=p.getBoundingClientRect(),vw=document.documentElement.clientWidth;if(r.right>vw-12)p.style.left=Math.round(vw-12-r.right)+'px';
+  const f=p.querySelector('[role=menuitem]:not(:disabled)');if(f)f.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const p=document.getElementById('imp-menu');if(p&&!p.hidden&&!(e.target.closest&&e.target.closest('[data-act=imp-menu]')))popClose()},true);
+document.addEventListener('keydown',e=>{const p=document.getElementById('imp-menu');if(!p||p.hidden)return;const it=[...p.querySelectorAll('[role=menuitem]:not(:disabled)')],i=it.indexOf(document.activeElement);
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();popClose(true)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=it.length;if(n)it[(i+(e.key==='ArrowDown'?1:-1)+n)%n].focus()}else if(e.key==='Tab')popClose()},true);
 function vLoading(){return '<div aria-busy="true"><p class="mono" style="margin-bottom:22px">'+(sys.stale?'Toujours en attente de ta sauvegarde…':'Chargement de tes sets…')+'</p><div class="grid">'+'<div class="set"><div class="set-face paper skel"></div></div>'.repeat(3)+'</div></div>'}
 function vWelcome(){
   return '<section class="welcome"><div class="demo"><div class="scene"><div class="flip" id="demo" role="button" tabindex="0" data-act="demo" aria-label="Carte d’exemple, cliquer pour la retourner">'
   +'<div class="face paper"><span class="lbl mono">Recto</span><div class="face-body"><p>¿Cómo estás?</p></div></div>'
   +'<div class="face back paper"><span class="lbl mono">Verso</span><div class="face-body"><p>Comment vas-tu ?</p></div></div></div></div><p class="hint center" style="display:flex">Clique sur la carte pour la retourner.</p></div>'
   +'<div><p class="mono">Bienvenue dans Mémo</p><h1 style="margin-top:8px">Ton premier set t’attend</h1><p class="sub">Crée tes cartes une à une, importe un fichier CSV exporté d’Excel ou de Google Sheets, ou commence avec un set d’exemple en espagnol.</p>'
-  +'<div class="row-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button><button class="btn" type="button" data-act="import"'+dis()+'>Importer un CSV</button><button class="btn" type="button" data-act="import-backup">Importer une sauvegarde</button><button class="btn ghost" type="button" data-act="sample"'+dis()+'>Set d’exemple</button></div>'
+  +'<div class="row-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button>'+impMenu()+'<button class="btn ghost" type="button" data-act="sample"'+dis()+'>Set d’exemple</button></div>'
   +'<p class="hint">'+(mode==='db'?'Tes sets sont privés et suivent ton compte Claude d’un appareil à l’autre.':'Tes sets sont enregistrés dans ce navigateur.')+'</p></div></section>';
 }
 function vHome(){
@@ -778,7 +801,7 @@ function vHome(){
     +(d.desc?'<p class="set-desc">'+esc(d.desc)+'</p>':'')
     +'<div class="set-foot">'+(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>')+'<button class="ibtn vtrash" type="button" data-act="del-deck-home" data-id="'+esc(d.id)+'" aria-label="Supprimer le set « '+esc(d.title)+' »" title="Supprimer le set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/></svg></button></div></div></article>'}).join('');
   return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+' · '+pl(nf,'favori')+'</p></div>'
-   +'<div class="row-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button><button class="btn" type="button" data-act="import"'+dis()+'>Importer un CSV</button><button class="btn" type="button" data-act="import-backup">Importer une sauvegarde</button><button class="btn ghost" type="button" data-act="export-all">Tout exporter</button></div></section>'
+   +'<div class="row-btns home-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button>'+impMenu()+'<button class="btn" type="button" data-act="export-all" title="Enregistrer tous tes sets dans un fichier de sauvegarde">Exporter</button></div></section>'
    +'<div class="grid">'+tiles+'</div>'
    +'<p class="foot-note">'+(mode==='db'?'Tes sets sont privés et suivent ton compte Claude d’un appareil à l’autre. Tu peux aussi glisser un fichier CSV n’importe où sur la page.':((()=>{try{return Sync.on()}catch(e){return false}})()?'Tes sets sont synchronisés avec ton compte Google sur tous tes appareils. Astuce : glisse un fichier CSV n’importe où sur la page pour l’importer.':'Tes sets sont enregistrés dans ce navigateur. Connecte-toi avec Google pour les retrouver sur tous tes appareils. Astuce : glisse un fichier CSV n’importe où sur la page pour l’importer.'))+'</p>';
 }
@@ -1386,6 +1409,7 @@ document.addEventListener('click',async e=>{
     case 'edit-deck':if(d)deckDialog(d);break;
     case 'export':if(d)exportDialog(d);break;
     case 'export-all':exportAll(el);break;
+    case 'imp-menu':popToggle(el);break;
     case 'del-deck':if(d&&await confirmBox('Supprimer « '+d.title+' » et ses '+pl((M.by.get(d.id)||[]).length,'carte')+' ? C’est définitif.')){const ok=await S.deleteDeck(d.id);go('home');if(ok)toast('Set supprimé.')}break;
     case 'scope':ui.scope=el.dataset.v;ui.notice='';render();break;
     case 'dir':prefs.dir=el.dataset.v==='bf'?'bf':'fb';savePrefs();ui.notice='';render();break;
@@ -1454,7 +1478,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-19k';
+const MEMO_V='2026-12-19l';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
