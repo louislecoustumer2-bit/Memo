@@ -201,7 +201,9 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
 .more{display:flex;justify-content:center;margin-top:14px}
 .stage{max-width:760px;margin:0 auto}
 .study-top{display:flex;align-items:center;gap:14px;padding:0 0 20px}
-.track{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.track{flex:1;min-width:48px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.plab{white-space:nowrap}.plab .pl-s{display:none}
+@media (max-width:560px){.study-top{gap:6px}.study-top>.btn{padding-left:.4rem;padding-right:.4rem}.plab .pl-l{display:none}.plab .pl-s{display:inline}.study-top .star{width:36px}}
 .fill{height:100%;width:var(--w);background:var(--accent);border-radius:99px;transition:width .3s}
 .answer-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .answer-row .btn{flex:1;min-width:150px;min-height:52px;font-size:1rem}
@@ -814,8 +816,8 @@ function vStudy(){
   const it=s.queue[s.i],c=M.cards.get(it.c),k=cur();
   const P=it.r?c.b:c.f,A=it.r?c.f:c.b,PL=it.r?'Verso':'Recto',AN=it.r?'Recto':'Verso';
   const pct=Math.round(100*(s.mode==='flip'?s.i+1:s.i)/Math.max(1,s.total));
-  const lab=(s.mode==='flip'?'Carte ':'Question ')+(s.i+1)+' sur '+s.total;
-  let h='<div class="stage"><div class="study-top"><button class="btn ghost sm" type="button" data-act="quit">✕ Quitter</button><div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="fill" style="--w:'+pct+'%"></div></div><span class="mono">'+lab+'</span>'+(s.mode==='flip'?'<button class="star swapbtn" type="button" data-act="swap-dir" aria-label="Inverser recto et verso" title="Inverser recto et verso (I)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></button>':'')+starBtn(c,'fav-cur')+'</div>';
+  const lab=(s.mode==='flip'?'Carte ':'Question ')+(s.i+1)+' sur '+s.total,labS=(s.i+1)+'\u202f/\u202f'+s.total;
+  let h='<div class="stage"><div class="study-top"><button class="btn ghost sm" type="button" data-act="quit">✕ Quitter</button><div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="fill" style="--w:'+pct+'%"></div></div><span class="mono plab" aria-label="'+lab+'"><span class="pl-l" aria-hidden="true">'+lab+'</span><span class="pl-s" aria-hidden="true">'+labS+'</span></span>'+(s.mode==='flip'?'<button class="star swapbtn" type="button" data-act="swap-dir" aria-label="Inverser recto et verso" title="Inverser recto et verso (I)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></button>':'')+'<button class="star editbtn" type="button" data-act="edit-cur" aria-label="Modifier cette carte" title="Modifier cette carte (E)"'+(sys.writable?'':' disabled')+'><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>'+starBtn(c,'fav-cur')+'</div>';
   if(s.mode==='flip'){
     const ent=enterAnim;enterAnim=false;
     h+='<div class="scene">'+(s.i<s.total-1?'<div class="under" aria-hidden="true"></div>':'')+'<div class="swipe'+(ent?' enter':'')+'" id="sw"><div class="flip'+(k.on?' on still':'')+'" id="fc" role="button" tabindex="0" data-autofocus aria-label="'+(k.on?'Revoir la question':'Retourner la carte')+'">'
@@ -881,12 +883,16 @@ function swipeTo(dir){const s=session;if(!s||s.mode!=='flip'||swiping)return;if(
   const sw=$('#sw'),done=()=>{swiping=false;s.i+=dir;s.cur=null;enterAnim=true;render({focus:true})};
   if(!sw||reduced()){done();return}
   swiping=true;sw.style.transition='transform .22s ease-in, opacity .22s ease-in';sw.style.transform='translateX('+(-dir*115)+'%) rotate('+(-dir*12)+'deg)';sw.style.opacity='0';setTimeout(done,230)}
-function editCurrent(){const s=session;if(!s||!sys.writable||s.i>=s.queue.length)return;const c=M.cards.get(s.queue[s.i].c);if(!c)return;
-  try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}
-  cardDialog(c.deck,c);dlg.addEventListener('close',()=>{if(ui.view==='study'&&session)render({})},{once:true})}
+function editCurrent(press){const s=session;if(!s||!sys.writable||s.i>=s.queue.length||dlg.open)return;const c=M.cards.get(s.queue[s.i].c);if(!c)return;
+  if(press){try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}}
+  const i0=s.i;cardDialog(c.deck,c);
+  dlg.addEventListener('close',()=>{if(ui.view!=='study'||session!==s)return;
+    /* Quiz pas encore répondu : on recalcule les choix avec le texte modifié. */
+    if(s.mode==='quiz'&&s.cur&&s.cur.i===i0&&s.cur.pick==null)s.cur=null;
+    render({})},{once:true})}
 function bindSwipe(){const sw=$('#sw'),fc=$('#fc');if(!sw||!fc)return;let st=null,lpT=0;
   fc.addEventListener('contextmenu',e=>e.preventDefault());
-  fc.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||swiping||(e.pointerType==='mouse'&&e.button!==0))return;st={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,drag:false};const me=st;clearTimeout(lpT);lpT=setTimeout(()=>{if(st===me&&!me.drag){st=null;noClickUntil=performance.now()+700;snapBack();editCurrent()}},600)});
+  fc.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||swiping||(e.pointerType==='mouse'&&e.button!==0))return;st={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,drag:false};const me=st;clearTimeout(lpT);lpT=setTimeout(()=>{if(st===me&&!me.drag){st=null;noClickUntil=performance.now()+700;snapBack();editCurrent(true)}},600)});
   fc.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
     if(Math.abs(dx)>10||Math.abs(dy)>10)clearTimeout(lpT);if(!st.drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2){st.drag=true;try{fc.setPointerCapture(e.pointerId)}catch(x){}sw.style.transition='none'}else{if(Math.abs(dy)>14)st=null;return}}
     sw.style.transform='translateX('+dx+'px) rotate('+(dx/24).toFixed(2)+'deg)';sw.style.opacity=String(Math.max(.4,1-Math.abs(dx)/800))});
@@ -897,7 +903,7 @@ function bindSwipe(){const sw=$('#sw'),fc=$('#fc');if(!sw||!fc)return;let st=nul
   fc.addEventListener('pointerup',end);fc.addEventListener('pointercancel',end);
   fc.addEventListener('click',e=>{if(performance.now()<noClickUntil)return;const im=hitImg(e);if(im){zoomFrom(im,e);return}flip()});
   let ts=null;
-  fc.addEventListener('touchstart',e=>{if(swiping||e.touches.length!==1){ts=null;return}const t=e.touches[0];ts={x:t.clientX,y:t.clientY,t:performance.now(),drag:false,dead:false};const me=ts;clearTimeout(lpT);lpT=setTimeout(()=>{if(ts===me&&!me.drag){ts=null;noClickUntil=performance.now()+700;snapBack();editCurrent()}},550)},{passive:true});
+  fc.addEventListener('touchstart',e=>{if(swiping||e.touches.length!==1){ts=null;return}const t=e.touches[0];ts={x:t.clientX,y:t.clientY,t:performance.now(),drag:false,dead:false};const me=ts;clearTimeout(lpT);lpT=setTimeout(()=>{if(ts===me&&!me.drag){ts=null;noClickUntil=performance.now()+700;snapBack();editCurrent(true)}},550)},{passive:true});
   fc.addEventListener('touchmove',e=>{if(!ts||ts.dead)return;const t=e.touches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;if(Math.abs(dx)>10||Math.abs(dy)>10)clearTimeout(lpT);
     if(!ts.drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.1){ts.drag=true;sw.style.transition='none'}else{if(Math.abs(dy)>12)ts.dead=true;return}}
     if(e.cancelable)e.preventDefault();ts.dx=dx;sw.style.transform='translateX('+dx+'px) rotate('+(dx/24).toFixed(2)+'deg)';sw.style.opacity=String(Math.max(.4,1-Math.abs(dx)/800))},{passive:false});
@@ -1358,6 +1364,7 @@ document.addEventListener('click',async e=>{
     case 'more':ui.limit+=200;renderList();break;
     case 'fav':toggleFav(el.dataset.id,false);break;
     case 'fav-cur':toggleFav(el.dataset.id,true);break;
+    case 'edit-cur':editCurrent();break;
     case 'swap-dir':swapDir();break;
     case 'demo':el.classList.toggle('on');break;
     case 'again':if(session)startSession(session.mode,shuffle(session.queue.slice(0,session.total)),session.deckId);break;
@@ -1377,6 +1384,7 @@ document.addEventListener('keydown',e=>{
   if(k==='Escape'){e.preventDefault();leave();return}
   if((k==='f'||k==='F')&&s.queue[s.i]){e.preventDefault();toggleFav(s.queue[s.i].c,true);return}
   if(s.mode==='flip'&&(k==='i'||k==='I')){e.preventDefault();swapDir();return}
+  if(k==='e'||k==='E'){e.preventDefault();editCurrent();return}
   if(s.mode==='flip'){if(k===' '||k==='Enter'||k==='ArrowUp'||k==='ArrowDown'){if(onBtn)return;e.preventDefault();flip()}else if(k==='ArrowRight'){e.preventDefault();swipeTo(1)}else if(k==='ArrowLeft'){e.preventDefault();swipeTo(-1)}}
   else if(s.mode==='quiz'){const c=cur();if(c.pick==null&&/^[1-4]$/.test(k)){e.preventDefault();pick(+k-1)}else if(c.pick!=null&&(((k==='Enter'||k===' ')&&!onBtn)||k==='ArrowRight')){e.preventDefault();nextQ()}}
 });
@@ -1414,7 +1422,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-19h';
+const MEMO_V='2026-12-19i';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
