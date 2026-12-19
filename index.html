@@ -1164,7 +1164,7 @@ function cardDialog(deckId,c,draft){
     +(imgOK?'<div class="imgz" data-side="'+k+'"><div class="pvs" role="list" aria-label="Images du '+lab.toLowerCase()+'"></div><div class="imgbtns"><button class="btn sm" type="button" data-pick="'+k+'">Ajouter une image</button><button class="btn ghost sm" type="button" data-wiki="'+k+'" title="Chercher une image (Wikipédia, Commons, photos libres, nature, art)">Chercher une image</button></div><input type="file" id="fi-'+k+'" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden></div><div class="wpick" data-wp="'+k+'" hidden></div>':'')+'</fieldset>';
   let offSel=null;const clean=()=>{if(offSel)offSel();for(const k of ['f','b'])for(const it of ed[k].items)if(it.url){URL.revokeObjectURL(it.url);it.url=''}};
   openDlg('<div class="dlg"><h2>'+(c?'Modifier la carte':'Nouvelle carte')+'</h2><div class="faces">'+face('f','Recto','Terme ou question')+face('b','Verso','Définition ou réponse')+'</div>'
-   +'<p class="hint">Sélectionne un passage, puis G pour le mettre en gras ou une pastille pour le colorer.'+(imgOK?' Jusqu’à 9 images par face (JPG, PNG, WebP ou GIF) : bouton, Wikipédia, glisser-déposer ou coller. La croix retire une image.':' Les images ne sont pas disponibles ici.')+' Ctrl + Entrée pour enregistrer.</p>'
+   +'<p class="hint">Sélectionne un passage, puis G pour le mettre en gras ou une pastille pour le colorer.'+(imgOK?' Jusqu’à 9 images par face (JPG, PNG, WebP ou GIF) : depuis ton appareil, « Chercher une image », glisser-déposer ou coller. La croix retire une image.':' Les images ne sont pas disponibles ici.')+' Ctrl + Entrée pour enregistrer.</p>'
    +'<p class="err" id="ed-e" role="alert"></p><div class="actions"><button class="btn" type="button" data-close>Fermer</button>'+(c?'':'<button class="btn" type="button" id="ed-more">Enregistrer et ajouter une autre</button>')+'<button class="btn primary" type="button" id="ed-save">Enregistrer</button></div></div>',clean,c?'Modifier la carte':'Nouvelle carte');
   dlgState={type:'card',ed};
   const err=$('#ed-e');let busy=false;
@@ -1639,7 +1639,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-19p';
+const MEMO_V='2026-12-19q';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
