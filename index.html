@@ -1262,7 +1262,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-19b';
+const MEMO_V='2026-12-19c';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -1736,9 +1736,9 @@ async function vImportFiles(setId,files){if(vImporting){toast('Un import est dé
       if(f.size>VMAX){big.push(f.name||'vidéo');continue}
       const prev=k?old.get(k):null;if(prev&&prev.src.k!=='file')continue;
       let meta=await vProbe(f),f0=f;const id=rid();
+      if(prev&&(!meta.ok||!meta.w||!meta.h||(meta.w===prev.src.w&&meta.h===prev.src.h)))continue;
       if(SHRINK_MIME&&meta.ok&&Math.min(meta.w||0,meta.h||0)>720){const lab='Réduction en 720p'+(list.length>1?' : vidéo '+(i+1)+' sur '+list.length:'');toast(lab+'…');let lp=-1;const r=await vShrink(f,meta,p=>{const q=Math.floor(p*10)*10;if(q!==lp&&q<100){lp=q;toast(lab+'… '+q+'\u00a0%')}});if(r){f=r.blob;meta=Object.assign({},meta,r.meta);shr++}}
       if(prev){/* même titre : on garde le doublon de côté, sauf si la vidéo a un autre format (ex. carrée remplacée par l'horizontale) */
-        if(!meta.ok||!meta.w||!meta.h||(meta.w===prev.src.w&&meta.h===prev.src.h))continue;
         try{await vBlobPut('vblob:'+prev.id,f)}catch(e){bad.push(f.name||'vidéo');continue}
         VS.updateClip(prev.id,{src:{k:'file',mime:f===f0?vMime(f0):'video/mp4',size:f.size,dur:meta.dur,w:meta.w,h:meta.h},poster:meta.poster||prev.poster||''});rep++;continue}
       try{await vBlobPut('vblob:'+id,f)}catch(e){bad.push(f0.name||'vidéo');continue}
