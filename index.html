@@ -1727,7 +1727,7 @@ document.addEventListener('keydown',e=>{
 const filesIn=e=>e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files');
 document.addEventListener('dragover',e=>{if(filesIn(e))e.preventDefault()});
 document.addEventListener('drop',e=>{if(!filesIn(e)||e.defaultPrevented)return;e.preventDefault();if(document.querySelector('dialog[open]')||!sys.writable||ui.view==='study'||ui.view==='aedit')return;const f=e.dataTransfer.files[0];if(!f)return;
-  if(ui.sec==='articles'){toast(isImgFile(f)?'Pour ajouter une image, ouvre l’article avec le crayon, puis dépose-la dans le texte.':'Ici, tu peux déposer des images dans un article ouvert avec le crayon.');return}
+  if(ui.sec==='articles'){const fl=Array.from(e.dataTransfer.files).filter(x=>!isImgFile(x));if(fl.length)aImportFiles(fl);else toast('Pour ajouter une image, ouvre l’article avec le crayon, puis dépose-la dans le texte.');return}
   if(ui.sec==='videos'){toast('Ouvre un set de vidéos pour y déposer tes extraits.');return}
   if(/\.(csv|tsv|txt|zip)$/i.test(f.name)||/^text\//.test(f.type))importDialog(ui.view==='deck'?ui.deckId:null,f);else toast(isImgFile(f)?'Pour ajouter une image à une carte, ouvre la carte avec le crayon, puis dépose l’image dans la fenêtre.':'Dépose un fichier CSV ou ZIP pour l’importer.')});
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.hasAttribute('data-img')&&!t.dataset.broken){t.dataset.broken='1';t.removeAttribute('src');t.alt='Image introuvable';t.classList.add('broken')}},true);
@@ -1761,7 +1761,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-19s';
+const MEMO_V='2026-12-20a';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -2640,6 +2640,147 @@ var AS={
 };
 function aImport(list){let n=0;for(const x of list){if(!isObj(x)||!okId(x.id)||A.art(x.id))continue;const a=aArt(x,x.id);if(a){A.st.arts.push(a);ASync.mark('a',a.id);n++}}if(n){A.save();A.model()}return n}
 
+/* ===== Import d'articles =====
+   Accepte : l'export d'un article Mémo (ZIP ou article.json), la sauvegarde Mémo, le Markdown (.md), le HTML,
+   et des fichiers JSON écrits autrement (par exemple par une IA) : title/titre, blocks/sections/contenu, paragraphes,
+   images en lien, en base64 ou en fichier du ZIP. Ce qui n'est pas reconnu est gardé comme texte plutôt que perdu. */
+const AIMP_SKIP=/^(id|uuid|v|version|memo|type|kind|format|schema|created|updated|created_at|updated_at|date|dates?_?\w*|auteur|author|tags?|categories?|lang|langue|language|slug|meta|metadata|deleted|user_id|words?|mots|duree|reading_?time)$/i;
+const aKey=(o,ks)=>{for(const k of ks)if(o[k]!=null&&o[k]!=='')return o[k];return null};
+const aStr=v=>typeof v==='string'?v:typeof v==='number'?String(v):'';
+/* Gras **…** ou __…__ dans une ligne ; italique, code et liens Markdown réduits à leur texte. */
+function aInline(t){t=String(t||'').replace(/\r/g,'').replace(/`([^`\n]+)`/g,'$1').replace(/!\[[^\]]*\]\([^)]*\)/g,'')
+    .replace(/\[([^\]\n]+)\]\((https?:[^)\s]+)\)/g,(m,a,u)=>a.trim()===u?u:a+' ('+u+')');
+  const out=[];let st='',buf='';const push=()=>{if(buf){const L=out[out.length-1];if(L&&L[1]===st)L[0]+=buf;else out.push([buf,st]);buf=''}};
+  for(let i=0;i<t.length;i++){const two=t.substr(i,2);
+    if((two==='**'||two==='__')&&(st?true:t.indexOf(two,i+2)>i+2)){push();st=st?'':'b';i++;continue}
+    if(t[i]==='\\'&&/[\\*_`#\[\]()>!-]/.test(t[i+1]||'')){buf+=t[i+1];i++;continue}
+    buf+=t[i]}
+  push();let x=out.map(r=>r[0]).join('');
+  /* italique *…* ou _…_ : on garde le texte */
+  const strip=s=>s.replace(/(^|[\s(«"'])[*_](?=\S)([^*_\n]*?\S)[*_](?=$|[\s).,;:!?»"'])/g,'$1$2');
+  const R=out.map(([a,b])=>[strip(a),b]);x=R.map(r=>r[0]).join('');
+  return {x,r:R.some(r=>r[1])&&aRunsOK(R,x)?R:null}}
+function aTrimP(p){const L=p.x.length,x=p.x.replace(/^\s+/,''),a=L-x.length,y=x.replace(/\s+$/,''),b=a+y.length;if(!p.r)return {t:'p',x:y,r:null};const c=rCut(p.x,p.r,a,b);return {t:'p',x:c.x,r:c.r}}
+/* Markdown → blocs (et titre si un « # » ouvre le texte). */
+function aFromMd(md,ctx){const L=String(md||'').replace(/\r\n?/g,'\n').split('\n'),B=[];let title='',para=[];
+  const flush=()=>{if(!para.length)return;const t=para.join('\n').replace(/\n{2,}/g,'\n');para=[];const p=aTrimP(Object.assign({t:'p'},aInline(t)));if(p.x)B.push(p)};
+  for(let k=0;k<L.length;k++){let ln=L[k];const tr=ln.trim();
+    if(!tr){flush();continue}
+    if(/^(-{3,}|\*{3,}|_{3,})$/.test(tr)){flush();continue}
+    let m=/^(#{1,6})\s+(.*?)\s*#*$/.exec(tr);
+    if(m){flush();const tx=aInline(m[2]).x.trim();if(m[1].length===1&&!title&&!B.length)title=tx;else if(tx)B.push({t:'h',x:tx.slice(0,AMAX_H)});continue}
+    /* ligne d'images : ![légende](src) ou <img src=… width="60%"> */
+    const imgs=[];const reI=/!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)|<img\b[^>]*>/gi;let mm,rest=tr;
+    while((mm=reI.exec(tr))){if(mm[2])imgs.push({src:mm[2],cap:mm[1]});else{const tag=mm[0],g=a=>{const q=new RegExp('\\b'+a+'\\s*=\\s*("([^"]*)"|\'([^\']*)\'|([^\\s>]+))','i').exec(tag);return q?(q[2]??q[3]??q[4]??''):''};imgs.push({src:g('src'),cap:g('alt'),w:parseFloat(g('width'))||0,wp:/%/.test(g('width'))})}}
+    if(imgs.length){rest=tr.replace(reI,'').trim();if(!rest||/^[\s,|·]*$/.test(rest)){flush();
+        /* légende en italique juste dessous */
+        let caps=null;const nx=(L[k+1]||'').trim(),cm=/^[*_]([^*_].*?)[*_]$/.exec(nx);if(cm){caps=cm[1].split(/\s+·\s+/);k++}
+        const n=imgs.length;imgs.forEach((im,j)=>{const b={t:'img',v:im.src,cap:(caps?(n>1?caps[j]:caps.join(' · ')):im.cap)||''};if(im.wp&&im.w)b.w=n>1?Math.min(100,im.w*n+n-1):im.w;if(n>1&&j<n-1)b.nx=true;B.push(b)});continue}}
+    if(/^>\s?/.test(tr))ln=tr.replace(/^>\s?/,'');
+    const li=/^\s*([-*+])\s+(.*)$/.exec(ln);if(li)ln='• '+li[2];
+    para.push(ln.replace(/\s+$/,''))}
+  flush();if(ctx&&!title&&ctx.name)title=ctx.name;return {title,blocks:B}}
+/* HTML → blocs, avec le gras et les couleurs. */
+function aFromHtml(html){const doc=new DOMParser().parseFromString(String(html||''),'text/html');let title='';const B=[];
+  doc.querySelectorAll('script,style,noscript,template').forEach(n=>n.remove());
+  const h1=doc.querySelector('h1');if(h1){title=h1.textContent.replace(/\s+/g,' ').trim();h1.remove()}else{const t=doc.querySelector('title');if(t)title=t.textContent.trim()}
+  const para=el=>{const tmp=document.createElement('div');tmp.innerHTML=el.innerHTML;tmp.querySelectorAll('img').forEach(i=>i.remove());tmp.querySelectorAll('strong').forEach(s=>{const b=document.createElement('b');b.innerHTML=s.innerHTML;s.replaceWith(b)});
+    tmp.querySelectorAll('a[href]').forEach(a=>{const u=a.getAttribute('href');if(/^https?:/i.test(u)&&a.textContent.trim()!==u)a.append(' ('+u+')')});const rd=readEditor(tmp,AMAX_TXT);if(rd.t)B.push({t:'p',x:rd.t,r:rd.r})};
+  const img=(im,cap,w)=>{const v=im.getAttribute('src')||'';if(v)B.push(Object.assign({t:'img',v,cap:cap||im.getAttribute('alt')||''},w?{w}:{}))};
+  const walk=root=>{for(const el of root.children){const tg=el.tagName;
+    if(/^H[1-6]$/.test(tg)){const x=el.textContent.replace(/\s+/g,' ').trim();if(x)B.push({t:'h',x:x.slice(0,AMAX_H)})}
+    else if(tg==='IMG'){const wd=el.getAttribute('width')||'';img(el,'',/%/.test(wd)?parseFloat(wd):0)}
+    else if(tg==='FIGURE'){const ims=[...el.querySelectorAll('img')],fc=el.querySelector('figcaption');ims.forEach((im,j)=>{img(im,ims.length===1&&fc?fc.textContent.trim():'');if(ims.length>1&&j<ims.length-1)B[B.length-1].nx=true});if(ims.length>1&&fc)B[B.length-1].cap=fc.textContent.trim()}
+    else if(tg==='UL'||tg==='OL'){const t=[...el.children].map((li,j)=>(tg==='OL'?(j+1)+'. ':'• ')+li.textContent.replace(/\s+/g,' ').trim()).join('\n');if(t.trim())B.push({t:'p',x:t,r:null})}
+    else if(tg==='P'||tg==='BLOCKQUOTE'||tg==='PRE'){const ims=el.querySelectorAll('img');ims.forEach((im,j)=>{img(im,'');if(ims.length>1&&j<ims.length-1)B[B.length-1].nx=true});para(el)}
+    else if(el.children.length&&[...el.children].some(c=>/^(P|H[1-6]|DIV|SECTION|ARTICLE|FIGURE|IMG|UL|OL|MAIN|HEADER|FOOTER)$/.test(c.tagName)))walk(el);
+    else if(el.textContent.trim())para(el)}};
+  walk(doc.body);return {title,blocks:B}}
+const aLooksHtml=t=>/<(p|h[1-6]|div|img|strong|b|br|ul|figure)\b[^>]*>/i.test(t);
+/* Un bloc venu d'ailleurs → nos blocs. */
+function aBlocksOf(x,out){if(x==null)return;
+  if(typeof x==='string'){const t=x.trim();if(!t)return;const r=aLooksHtml(t)?aFromHtml(t):aFromMd(t);if(r.title)out.push({t:'h',x:r.title.slice(0,AMAX_H)});out.push(...r.blocks);return}
+  if(Array.isArray(x)){x.forEach(y=>aBlocksOf(y,out));return}
+  if(!isObj(x))return;
+  const ty=String(x.t||x.type||x.kind||x.tag||x.block||'').toLowerCase().replace(/[\s_]/g,'-');
+  const txt=aStr(aKey(x,['x','text','texte','content','contenu','value','valeur','markdown','md','html','body','corps']));
+  const img=aKey(x,['v','src','url','image','img','data','base64','photo','href','file','fichier']);
+  if(/^(h[1-6]?|heading|header|titre|title|subtitle|sous-titre|soustitre|subheading|section-title|intertitre)$/.test(ty)){const t=aInline(txt||aStr(aKey(x,['titre','title']))).x.replace(/\s+/g,' ').trim();if(t)out.push({t:'h',x:t.slice(0,AMAX_H)});return}
+  if(/^(img|image|photo|picture|figure|illustration)$/.test(ty)||(!ty&&typeof img==='string'&&!txt&&(/^(https?:|data:image|images?\/)/i.test(img)||IMG_EXT.test(img)))){
+    if(typeof img!=='string'||!img)return;const cap=aStr(aKey(x,['cap','caption','legende','légende','alt','description','titre','title']));const w=parseFloat(aStr(aKey(x,['w','width','largeur'])))||0;
+    out.push(Object.assign({t:'img',v:img,cap:cap.trim()},w>0&&w<=100?{w}:{},x.nx===true||x.side===true?{nx:true}:{}));return}
+  if(/^(ul|ol|list|liste|bullets?)$/.test(ty)){const items=aKey(x,['items','elements','éléments','list','liste','values'])||[];if(Array.isArray(items)){const t=items.map((it,j)=>(ty==='ol'?(j+1)+'. ':'• ')+aInline(aStr(isObj(it)?aKey(it,['text','texte','content']):it)).x).join('\n');if(t.trim())out.push({t:'p',x:t,r:null})}return}
+  if(/^(link|lien|video|vidéo|youtube|source|url)$/.test(ty)){const u=aStr(aKey(x,['url','href','link','lien','src','v']))||txt,lb=aStr(aKey(x,['label','titre','title','texte','text']));if(u)out.push({t:'p',x:(lb&&lb!==u?lb+' : ':'')+u,r:null});return}
+  if(Array.isArray(x.r)&&typeof x.x==='string'&&aRunsOK(x.r,x.x)){out.push({t:'p',x:x.x,r:x.r});return}
+  if(txt){if(aLooksHtml(txt)||/^#{1,6}\s|\n\s*\n|!\[/.test(txt)){aBlocksOf(txt,out);return}const p=aTrimP(Object.assign({t:'p'},aInline(txt)));if(p.x)out.push(p);return}
+  aObjBody(x,out)}
+/* Corps d'un objet sans type connu : sections, paragraphes, images, puis les autres champs de texte en sous-titre + texte. */
+function aObjBody(o,out,skipTitle){const used=new Set(['title','titre','name','nom','titulo']);
+  const take=k=>{used.add(k);return o[k]};
+  for(const k of ['blocks','blocs','sections','parties','parts','chapitres','chapters','content','contenu','body','corps','texte','text','markdown','md','html','paragraphs','paragraphes','paragraphe']){if(o[k]==null)continue;const v=take(k);
+    if(Array.isArray(v))v.forEach(it=>{if(isObj(it)&&!it.t&&!it.type&&(it.titre||it.title||it.heading)&&(it.contenu!=null||it.content!=null||it.texte!=null||it.text!=null||it.paragraphes||it.paragraphs||it.blocks)){const h=aStr(aKey(it,['titre','title','heading']));if(h)out.push({t:'h',x:aInline(h).x.trim().slice(0,AMAX_H)});aObjBody(it,out,true)}else aBlocksOf(it,out)});
+    else aBlocksOf(v,out)}
+  for(const k of ['images','photos','illustrations']){if(!Array.isArray(o[k]))continue;take(k);o[k].forEach(it=>aBlocksOf(typeof it==='string'?{type:'image',src:it}:Object.assign({type:'image'},it),out))}
+  for(const k of Object.keys(o)){if(used.has(k)||AIMP_SKIP.test(k))continue;const v=o[k];
+    if(typeof v==='string'&&/^https?:\/\/\S+$/.test(v.trim())){out.push({t:'p',x:aLabel(k)+' : '+v.trim(),r:null});continue}
+    if(typeof v==='string'&&v.trim()){out.push({t:'h',x:aLabel(k)});aBlocksOf(v,out);continue}
+    if(Array.isArray(v)&&v.length&&v.every(y=>typeof y==='string')){out.push({t:'h',x:aLabel(k)});out.push({t:'p',x:v.map(y=>'• '+aInline(y).x).join('\n'),r:null});continue}
+    if(isObj(v)||Array.isArray(v)){const sub=[];aBlocksOf(v,sub);if(sub.length){out.push({t:'h',x:aLabel(k)});out.push(...sub)}}}}
+const ALABEL={tache:'Tâche',taches:'Tâches',resultat:'Résultat',resultats:'Résultats',lecon:'Leçon',lecons:'Leçons',lessons:'Leçons',video:'Vidéo',lien_video:'Vidéo',url_video:'Vidéo',youtube:'Vidéo',lien:'Lien',source:'Source',sources:'Sources',contexte:'Contexte',personnages:'Personnages',personnages_cles:'Personnages clés',dates_cles:'Dates clés',a_retenir:'À retenir',conclusion:'Conclusion',introduction:'Introduction',resume:'Résumé',summary:'Résumé'};
+const aLabel=k=>{const kk=String(k).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s-]+/g,'_');if(ALABEL[kk])return ALABEL[kk];const t=String(k).replace(/[_-]+/g,' ').replace(/([a-zà-ÿ])([A-Z])/g,'$1 $2').trim();return (t.charAt(0).toUpperCase()+t.slice(1)).slice(0,AMAX_H)};
+/* Objet JSON → liste d'articles bruts {title, blocks, id?, created?, updated?}. */
+function aFromJSON(o,depth){depth=depth||0;if(depth>4||o==null)return [];
+  if(Array.isArray(o)){if(o.length&&o.every(x=>isObj(x)&&(x.t||x.type)&&!(x.title||x.titre)))return [{title:'',blocks:(()=>{const b=[];aBlocksOf(o,b);return b})()}];return o.flatMap(x=>aFromJSON(x,depth+1))}
+  if(typeof o==='string'){const r=aLooksHtml(o)?aFromHtml(o):aFromMd(o);return r.blocks.length||r.title?[r]:[]}
+  if(!isObj(o))return [];
+  if(isObj(o.article))return aFromJSON(o.article,depth+1);
+  if(Array.isArray(o.articles))return o.articles.flatMap(x=>aFromJSON(x,depth+1));
+  if(isObj(o.data)&&(o.data.blocks||o.data.title))return aFromJSON(Object.assign({id:o.id},o.data),depth+1);
+  const title=aInline(aStr(aKey(o,['title','titre','name','nom','titulo','heading'])||'')).x.replace(/\s+/g,' ').trim();
+  const out=[];aObjBody(o,out);if(!title&&!out.length)return [];
+  return [{title,blocks:out,id:okId(o.id)?o.id:null,created:Number(o.created)||null,updated:Number(o.updated)||null,memo:Array.isArray(o.blocks)&&o.blocks.every(b=>isObj(b)&&typeof b.t==='string')}]}
+/* Images : liens https, images de l'appli, fichiers du ZIP, base64 ; tout ce qui n'est pas JPG/PNG/WebP/GIF est converti. */
+async function aFixImg(v,imgs){v=String(v||'').trim();if(!v)return '';
+  if(isData(v)){if(v.length>900000){try{return await blobToData(await squeeze(dataToBlob(v),1600,.85))}catch(e){return v}}return v}
+  if(/^data:image\//i.test(v)){const b=dataToBlob(v);if(!b)return '';try{return await blobToData(await squeeze(b,1600,.85))}catch(e){return ''}}
+  if(/^[A-Za-z0-9+/=\s]{200,}$/.test(v)){try{const b=dataToBlob('data:image/jpeg;base64,'+v.replace(/\s+/g,''));return await blobToData(await squeeze(b,1600,.85))}catch(e){return ''}}
+  if(isUrl(v)||isAsset(v)||/^sb:/.test(v))return v;
+  if(/^http:\/\//i.test(v))return 'https://'+v.slice(7);
+  if(imgs){let k=v.replace(/^\.?\//,'');try{k=decodeURI(k)}catch(e){}const f=imgs.get(k)||imgs.get(k.toLowerCase())||imgs.get(k.split('/').pop().toLowerCase());
+    if(f){try{return await blobToData(await squeeze(f,1600,.85))}catch(e){return ''}}}
+  return ''}
+async function aParseFile(f){const name=(f.name||'').replace(/\.[^.]+$/,''),ext=((f.name||'').match(/\.([^.]+)$/)||[])[1]||'';
+  const u8=new Uint8Array(await f.arrayBuffer());
+  if(u8[0]===0x50&&u8[1]===0x4B){const ents=unzipList(u8),imgs=new Map(),docs=[];
+    for(const e of ents){const n=e.name,base=n.split('/').pop();
+      if(IMG_EXT.test(base)){const d=await unzipData(e);const ty=/\.png$/i.test(base)?'image/png':/\.webp$/i.test(base)?'image/webp':/\.gif$/i.test(base)?'image/gif':/\.svg$/i.test(base)?'image/svg+xml':/\.avif$/i.test(base)?'image/avif':/\.bmp$/i.test(base)?'image/bmp':'image/jpeg';const fl=new File([d],base,{type:ty});imgs.set(n,fl);imgs.set(n.toLowerCase(),fl);if(!imgs.has(base.toLowerCase()))imgs.set(base.toLowerCase(),fl)}
+      else if(/\.(json|md|markdown|txt|html?)$/i.test(base))docs.push(e)}
+    const pick=docs.filter(e=>/(^|\/)article\.json$/i.test(e.name));const use=pick.length?pick:docs.filter(e=>/\.json$/i.test(e.name)).length?docs.filter(e=>/\.json$/i.test(e.name)):docs;
+    const arts=[];for(const e of use){const t=new TextDecoder().decode(await unzipData(e));arts.push(...aParseText(t,e.name).map(a=>Object.assign(a,{imgs})))}
+    if(!arts.length&&imgs.size)throw new Error('ce ZIP ne contient que des images');return arts}
+  const t=new TextDecoder().decode(u8).replace(/^\uFEFF/,'');return aParseText(t,f.name||'',name,ext)}
+function aParseText(t,fname,name,ext){name=name||String(fname).split('/').pop().replace(/\.[^.]+$/,'');ext=(ext||(String(fname).match(/\.([^.]+)$/)||[])[1]||'').toLowerCase();const tr=t.trim();
+  if(ext==='json'||/^[\[{]/.test(tr)){let o;try{o=JSON.parse(tr)}catch(e){
+      /* JSON suivi ou précédé de texte (copié depuis une discussion) : on cherche le bloc JSON */
+      const m=/```(?:json)?\s*([\s\S]*?)```/.exec(tr),a=tr.indexOf('{'),b=tr.lastIndexOf('}');try{o=JSON.parse(m?m[1]:tr.slice(a,b+1))}catch(e2){if(ext==='json')throw new Error('JSON illisible');o=null}}
+    if(o!=null)return aFromJSON(o)}
+  /* Texte copié d'une discussion avec un bloc ```json … ``` */
+  const fj=/```json\s*([\s\S]*?)```/i.exec(tr);if(fj){try{const got=aFromJSON(JSON.parse(fj[1]));if(got.length)return got}catch(e){}}
+  if(/^html?$/.test(ext)||/^<!doctype html|^<html|^<(article|body|div|h1|p)\b/i.test(tr)){const r=aFromHtml(tr);return [{title:r.title||name,blocks:r.blocks}]}
+  const r=aFromMd(tr,{name});return r.blocks.length||r.title?[r]:[]}
+async function aImportFiles(list){if(!A.ready){toast('Patiente un instant : les articles se chargent.');return}
+  toast('Import en cours…');const raws=[],bad=[];for(const f of list){try{const got=await aParseFile(f);if(got.length)raws.push(...got);else bad.push(f.name)}catch(e){bad.push(f.name+(e&&e.message?' ('+e.message+')':''))}}
+  if(!raws.length){toast(bad.length?'Aucun article reconnu dans '+bad.join(', ')+'.':'Aucun article à importer.');return 0}
+  let n=0,same=0,miss=0,last=null;const sig=a=>simp(aTitle(a)+'|'+aText(a,true),false);const have=new Set(AM.list.map(sig));
+  for(const r of raws.slice(0,200)){const blocks=[];
+    for(const b of (r.blocks||[]).slice(0,AMAX_BLK)){if(b.t!=='img'){blocks.push(b);continue}const v=await aFixImg(b.v,r.imgs);if(v)blocks.push(Object.assign({},b,{v}));else{miss++;if(b.cap)blocks.push({t:'p',x:'[Image manquante : '+b.cap+']',r:null})}}
+    const now=Date.now(),a=aArt({title:r.title,blocks,created:r.created||now,updated:r.updated||now},'tmp');if(!a||(!a.title&&!a.blocks.length))continue;
+    if(have.has(sig(a))){same++;continue}
+    const ex=r.memo&&r.id?A.art(r.id):null,id=r.memo&&r.id&&(!ex||(r.updated||0)>(ex.updated||0))?r.id:rid();
+    const sid=AS.save({id,title:a.title,blocks:a.blocks,created:a.created,updated:ex&&id===r.id?Math.max(now,a.updated):a.updated});if(sid){n++;last=sid;have.add(sig(a))}}
+  const msg=(n?pl(n,'article importé','articles importés'):'Aucun nouvel article')+(same?' · '+pl(same,'déjà présent','déjà présents'):'')+(miss?' · '+pl(miss,'image introuvable','images introuvables'):'')+(bad.length?' · non lu : '+bad.join(', '):'');
+  toast(msg+'.');if(n===1&&raws.length===1)ago('article',last);else render();return n}
+
 var ASync={meta:null,gen:0,off:false,
   blank(){return {uid:null,cA:null,dA:{},tA:{},ip:{}}},
   async loadMeta(){let m=null;try{if(IDB.db)m=await IDB.get('async')}catch(e){}this.meta=Object.assign(this.blank(),isObj(m)?m:{});for(const k of ['dA','tA','ip'])if(!isObj(this.meta[k]))this.meta[k]={}},
@@ -2684,6 +2825,7 @@ const AIC={
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>',
   down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>',
+  imp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>',
   minus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>',
   left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>',
   right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>',
@@ -2693,7 +2835,7 @@ const AIC={
 };
 function ago(v,id){if(typeof FV!=='undefined'&&FV.on)feedTeardown();ui.view=v;ui.notice='';session=null;if(id)ui.artId=id;render({top:true,force:true})}
 function aGridHTML(rows,total){
-  if(!total)return '<div class="aempty"><p><b>Aucun article pour l’instant.</b></p><p>Un titre, du texte, des images : écris ton premier article.</p><button class="btn primary" type="button" data-act="anew">'+AIC.plus+'Nouvel article</button></div>';
+  if(!total)return '<div class="aempty"><p><b>Aucun article pour l’instant.</b></p><p>Un titre, du texte, des images : écris ton premier article, ou importe un fichier (export Mémo, Markdown, HTML ou JSON).</p><span class="row-btns" style="justify-content:center"><button class="btn primary" type="button" data-act="anew">'+AIC.plus+'Nouvel article</button><button class="btn" type="button" data-act="aimport">'+AIC.imp+'Importer</button></span></div>';
   if(!rows.length)return '<div class="empty">Aucun article ne contient « '+esc(ui.aq||'')+' ».</div>';
   return '<div class="agrid">'+rows.map(a=>{const cv=aCover(a),ex=aText(a).replace(/\s+/g,' ').trim().slice(0,180);
     return '<article class="atile paper"><button class="tile-edit always" type="button" data-act="aedit" data-id="'+esc(a.id)+'" aria-label="Modifier « '+esc(aTitle(a))+' »" title="Modifier">'+AIC.pen+'</button>'
@@ -2702,7 +2844,7 @@ function aGridHTML(rows,total){
       +'<div class="afoot"><span class="mono">'+esc(aDate(a.updated))+'</span><button class="ibtn vtrash" type="button" data-act="adel" data-id="'+esc(a.id)+'" aria-label="Supprimer l’article « '+esc(aTitle(a))+' »" title="Supprimer">'+AIC.trash+'</button></div></article>'}).join('')+'</div>'}
 function aRows(){const q=simp(ui.aq||'',false);return q?AM.list.filter(a=>simp(aTitle(a)+' '+aText(a,true),false).includes(q)):AM.list}
 function vAHome(){const n=AM.list.length;
-  return '<section class="hero"><div><h1>Mes articles</h1><p class="sub">'+(A.ready?pl(n,'article'):'Chargement…')+'</p></div><div class="row-btns"><button class="btn primary" type="button" data-act="anew">'+AIC.plus+'Nouvel article</button></div></section>'
+  return '<section class="hero"><div><h1>Mes articles</h1><p class="sub">'+(A.ready?pl(n,'article'):'Chargement…')+'</p></div><div class="row-btns"><button class="btn primary" type="button" data-act="anew">'+AIC.plus+'Nouvel article</button><button class="btn" type="button" data-act="aimport" title="Importer des articles : export Mémo (ZIP ou JSON), Markdown, HTML ou JSON">'+AIC.imp+'Importer</button></div><input type="file" id="a-imp" accept=".json,.md,.markdown,.txt,.html,.htm,.zip,application/json,text/markdown,text/html,application/zip" multiple hidden></section>'
    +(A.draft&&!AE.on?'<div class="adraft" role="status"><span>Tu as un brouillon non enregistré'+(A.draft.title?' : « '+esc(A.draft.title)+' »':'')+'.</span><span class="row-btns"><button class="btn sm primary" type="button" data-act="adraft-go">Reprendre</button><button class="btn sm ghost" type="button" data-act="adraft-del">Supprimer</button></span></div>':'')
    +(n?'<label class="sr" for="aq">Rechercher un article</label><input id="aq" class="q-big aq" data-fk="aq" type="search" placeholder="Rechercher un article" value="'+esc(ui.aq||'')+'">':'')
    +'<div id="agrid">'+(A.ready?aGridHTML(aRows(),n):'')+'</div>'
@@ -2933,6 +3075,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'adraft-go':{const d=A.draft;if(d)aeOpen(d.id&&A.art(d.id)?A.art(d.id):null,d)}break;
     case 'adraft-del':if(await confirmBox('Supprimer ce brouillon ?','Supprimer')){A.draft=null;try{if(IDB.db)IDB.set('adraft',null)}catch(err){}render({force:true})}break;
     case 'anew':{const d=A.draft&&!A.draft.id?A.draft:null;aeOpen(null,d)}break;
+    case 'aimport':{const fi=$('#a-imp');if(!fi)break;fi.onchange=e=>{const fl=Array.from(e.target.files||[]);e.target.value='';if(fl.length)aImportFiles(fl)};fi.click()}break;
     case 'aopen':ago('article',el.dataset.id);break;
     case 'aedit':{const x=A.art(el.dataset.id);if(!x)break;const d=A.draft&&A.draft.id===x.id?A.draft:null;aeOpen(x,d)}break;
     case 'adel':{const x=A.art(el.dataset.id);if(x&&await confirmBox('Supprimer l’article « '+aTitle(x)+' » ? C’est définitif.')){AS.del(x.id);toast('Article supprimé.');if(ui.view==='article')ago('ahome')}}break;
