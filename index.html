@@ -593,12 +593,19 @@ body.vland .feed-top,body.vland .feed-nav,body.vland .shint{visibility:hidden}
 .afoot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}
 .afoot .mono{font-size:.7rem;color:#5B6660}
 .afoot .ibtn{width:34px;height:34px}
+.afoot-r{display:inline-flex;align-items:center;gap:2px}
+.afoot .star{width:34px;height:34px}
+.afoot .star svg{width:21px;height:21px}
+.atools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.atools .aq{flex:1 1 240px;margin:0}
+.aseg button{padding:.5rem .8rem}
+.ar-fav{position:absolute;top:22px;right:66px}
 .aempty{border:1px dashed var(--line);border-radius:16px;padding:28px 20px;text-align:center;display:grid;gap:8px;justify-items:center;color:var(--muted)}
 .aempty b{color:var(--ink)}
 /* Lecture */
 .aread{max-width:720px;margin:0 auto 40px;background:#fff;color:#0A0A0A;border:1px solid #D9DFDB;border-radius:18px;padding:26px 24px 18px;position:relative}
 @media (max-width:560px){.aread{padding:20px 16px 14px;border-radius:14px}}
-.ar-head{padding-right:46px;margin-bottom:18px}
+.ar-head{padding-right:96px;margin-bottom:18px}
 .ar-head .mono{color:#5B6660;font-size:.75rem}
 .ar-head h1{font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.1;margin-top:6px;overflow-wrap:anywhere;color:#0A0A0A}
 .ar-edit{top:22px;right:20px}
@@ -1761,7 +1768,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-20a';
+const MEMO_V='2026-12-20b';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -2593,7 +2600,7 @@ function qAfter(k,c,r){const s=session;if(!s)return;const ans=qAns(r?c.f:c.b),en
       {t:'p', x:'texte', r:[[morceau,'b'|'g'|'bg'…]]?}                 paragraphe
     | {t:'h', x:'sous-titre'}                                          sous-titre (gras, plus grand)
     | {t:'img', v:lien|image, cap:'légende'?, w:30..99?, nx:true?}     image ; w = largeur en % (absente = pleine largeur),
-   ], created, updated}                                                nx = placée à côté de l'image suivante (3 au plus par rangée)
+   ], created, updated, fav:true?}                                     nx = placée à côté de l'image suivante (3 au plus par rangée)
    Le texte reste du texte brut (x) ; r ne fait que décrire le gras et les couleurs. Les images sont des liens web ou des images
    gardées dans l'appli (envoyées dans ton espace Supabase, comme celles des cartes). */
 var AMAX_TXT=20000,AMAX_BLK=300,AMAX_H=200,AROW=3,ASZ=[30,45,60,80,100];
@@ -2616,7 +2623,7 @@ function aNorm(B){let run=1;for(let k=0;k<B.length;k++){const b=B[k];if(b.t!=='i
 /* Découpe en morceaux à afficher : paragraphes, sous-titres et rangées d'images (une image seule = rangée de 1). */
 function aGroups(B){const out=[];for(let i=0;i<B.length;i++){const b=B[i];if(b.t!=='img'){out.push(b);continue}let j=i;while(B[j].nx&&B[j+1]&&B[j+1].t==='img'&&j-i<AROW-1)j++;out.push({t:'row',s:i,imgs:B.slice(i,j+1),w:aW(b.w)});i=j}return out}
 function aArt(a,id){if(!isObj(a)||!okId(id))return null;const created=Number(a.created)||Date.now();
-  return {id,v:1,title:String(a.title||'').replace(/\s+/g,' ').trim().slice(0,160),blocks:aNorm((Array.isArray(a.blocks)?a.blocks:[]).map(aBlock).filter(Boolean).slice(0,AMAX_BLK)),created,updated:Number(a.updated)||created}}
+  return {id,v:1,title:String(a.title||'').replace(/\s+/g,' ').trim().slice(0,160),blocks:aNorm((Array.isArray(a.blocks)?a.blocks:[]).map(aBlock).filter(Boolean).slice(0,AMAX_BLK)),created,updated:Number(a.updated)||created,...(a.fav===true?{fav:true}:{})}}
 const aText=(a,all)=>a.blocks.filter(b=>b.t==='p'||(all&&(b.t==='h'||(b.t==='img'&&b.cap)))).map(b=>b.t==='img'?b.cap:b.x).join('\n\n');
 const aCover=a=>{const b=a.blocks.find(b=>b.t==='img');return b?b.v:''};
 const aTitle=a=>a.title||'Sans titre';
@@ -2636,7 +2643,9 @@ var A={st:{v:1,arts:[]},ready:false,draft:null,
 function aChanged(){if(ui.view==='ahome'||ui.view==='article')renderSoon()}
 var AS={
   save(a){const n=aArt(a,a.id||rid());if(!n)return null;const i=A.st.arts.findIndex(x=>x.id===n.id);if(i>=0)A.st.arts[i]=n;else A.st.arts.push(n);A.save();A.model();ASync.mark('a',n.id);return n.id},
-  del(id){A.st.arts=A.st.arts.filter(a=>a.id!==id);A.save();A.model();ASync.mark('ta',id)}
+  del(id){A.st.arts=A.st.arts.filter(a=>a.id!==id);A.save();A.model();ASync.mark('ta',id)},
+  /* Favori : ne change pas la date de l'article, pour qu'il garde sa place dans la liste. */
+  fav(id){const a=A.art(id);if(!a)return null;if(a.fav)delete a.fav;else a.fav=true;A.save();A.model();ASync.mark('a',id);return !!a.fav}
 };
 function aImport(list){let n=0;for(const x of list){if(!isObj(x)||!okId(x.id)||A.art(x.id))continue;const a=aArt(x,x.id);if(a){A.st.arts.push(a);ASync.mark('a',a.id);n++}}if(n){A.save();A.model()}return n}
 
@@ -2644,7 +2653,7 @@ function aImport(list){let n=0;for(const x of list){if(!isObj(x)||!okId(x.id)||A
    Accepte : l'export d'un article Mémo (ZIP ou article.json), la sauvegarde Mémo, le Markdown (.md), le HTML,
    et des fichiers JSON écrits autrement (par exemple par une IA) : title/titre, blocks/sections/contenu, paragraphes,
    images en lien, en base64 ou en fichier du ZIP. Ce qui n'est pas reconnu est gardé comme texte plutôt que perdu. */
-const AIMP_SKIP=/^(id|uuid|v|version|memo|type|kind|format|schema|created|updated|created_at|updated_at|date|dates?_?\w*|auteur|author|tags?|categories?|lang|langue|language|slug|meta|metadata|deleted|user_id|words?|mots|duree|reading_?time)$/i;
+const AIMP_SKIP=/^(fav|favori|favorite|id|uuid|v|version|memo|type|kind|format|schema|created|updated|created_at|updated_at|date|dates?_?\w*|auteur|author|tags?|categories?|lang|langue|language|slug|meta|metadata|deleted|user_id|words?|mots|duree|reading_?time)$/i;
 const aKey=(o,ks)=>{for(const k of ks)if(o[k]!=null&&o[k]!=='')return o[k];return null};
 const aStr=v=>typeof v==='string'?v:typeof v==='number'?String(v):'';
 /* Gras **…** ou __…__ dans une ligne ; italique, code et liens Markdown réduits à leur texte. */
@@ -2738,7 +2747,7 @@ function aFromJSON(o,depth){depth=depth||0;if(depth>4||o==null)return [];
   if(isObj(o.data)&&(o.data.blocks||o.data.title))return aFromJSON(Object.assign({id:o.id},o.data),depth+1);
   const title=aInline(aStr(aKey(o,['title','titre','name','nom','titulo','heading'])||'')).x.replace(/\s+/g,' ').trim();
   const out=[];aObjBody(o,out);if(!title&&!out.length)return [];
-  return [{title,blocks:out,id:okId(o.id)?o.id:null,created:Number(o.created)||null,updated:Number(o.updated)||null,memo:Array.isArray(o.blocks)&&o.blocks.every(b=>isObj(b)&&typeof b.t==='string')}]}
+  return [{title,blocks:out,id:okId(o.id)?o.id:null,created:Number(o.created)||null,updated:Number(o.updated)||null,memo:Array.isArray(o.blocks)&&o.blocks.every(b=>isObj(b)&&typeof b.t==='string'),fav:o.fav===true||o.favori===true||o.favorite===true}]}
 /* Images : liens https, images de l'appli, fichiers du ZIP, base64 ; tout ce qui n'est pas JPG/PNG/WebP/GIF est converti. */
 async function aFixImg(v,imgs){v=String(v||'').trim();if(!v)return '';
   if(isData(v)){if(v.length>900000){try{return await blobToData(await squeeze(dataToBlob(v),1600,.85))}catch(e){return v}}return v}
@@ -2774,10 +2783,10 @@ async function aImportFiles(list){if(!A.ready){toast('Patiente un instant : les 
   let n=0,same=0,miss=0,last=null;const sig=a=>simp(aTitle(a)+'|'+aText(a,true),false);const have=new Set(AM.list.map(sig));
   for(const r of raws.slice(0,200)){const blocks=[];
     for(const b of (r.blocks||[]).slice(0,AMAX_BLK)){if(b.t!=='img'){blocks.push(b);continue}const v=await aFixImg(b.v,r.imgs);if(v)blocks.push(Object.assign({},b,{v}));else{miss++;if(b.cap)blocks.push({t:'p',x:'[Image manquante : '+b.cap+']',r:null})}}
-    const now=Date.now(),a=aArt({title:r.title,blocks,created:r.created||now,updated:r.updated||now},'tmp');if(!a||(!a.title&&!a.blocks.length))continue;
+    const now=Date.now(),a=aArt({title:r.title,blocks,created:r.created||now,updated:r.updated||now,fav:r.fav===true},'tmp');if(!a||(!a.title&&!a.blocks.length))continue;
     if(have.has(sig(a))){same++;continue}
     const ex=r.memo&&r.id?A.art(r.id):null,id=r.memo&&r.id&&(!ex||(r.updated||0)>(ex.updated||0))?r.id:rid();
-    const sid=AS.save({id,title:a.title,blocks:a.blocks,created:a.created,updated:ex&&id===r.id?Math.max(now,a.updated):a.updated});if(sid){n++;last=sid;have.add(sig(a))}}
+    const sid=AS.save({id,title:a.title,blocks:a.blocks,fav:a.fav===true,created:a.created,updated:ex&&id===r.id?Math.max(now,a.updated):a.updated});if(sid){n++;last=sid;have.add(sig(a))}}
   const msg=(n?pl(n,'article importé','articles importés'):'Aucun nouvel article')+(same?' · '+pl(same,'déjà présent','déjà présents'):'')+(miss?' · '+pl(miss,'image introuvable','images introuvables'):'')+(bad.length?' · non lu : '+bad.join(', '):'');
   toast(msg+'.');if(n===1&&raws.length===1)ago('article',last);else render();return n}
 
@@ -2809,7 +2818,7 @@ var ASync={meta:null,gen:0,off:false,
       for(let i=0;i<blocks.length;i++){const b=blocks[i];if(!isObj(b)||b.t!=='img'||typeof b.v!=='string'||!b.v.startsWith('sb:'))continue;const p=b.v.slice(3),key=r.id+'.'+i,old=cur&&cur.blocks[i];
         if(old&&old.t==='img'&&isData(old.v)&&m.ip[key]===p)b.v=old.v;else{try{b.v=await Sync.downImg(p);m.ip[key]=p}catch(e){b.v=''}}}
       const n=aArt(Object.assign(data,{blocks}),r.id);if(!n)continue;
-      if(!cur){A.st.arts.push(n);ch=true}else if(JSON.stringify(cur)!==JSON.stringify(n)){Object.assign(cur,n);ch=true}}
+      if(!cur){A.st.arts.push(n);ch=true}else if(JSON.stringify(cur)!==JSON.stringify(n)){const i=A.st.arts.indexOf(cur);if(i>=0)A.st.arts[i]=n;else A.st.arts.push(n);ch=true}}
     m.cA=cA;if(link)for(const a of A.st.arts)if(!seen.has(a.id))m.dA[a.id]=++this.gen;
     if(ch){A.save();A.model()}}
 };
@@ -2836,24 +2845,28 @@ const AIC={
 function ago(v,id){if(typeof FV!=='undefined'&&FV.on)feedTeardown();ui.view=v;ui.notice='';session=null;if(id)ui.artId=id;render({top:true,force:true})}
 function aGridHTML(rows,total){
   if(!total)return '<div class="aempty"><p><b>Aucun article pour l’instant.</b></p><p>Un titre, du texte, des images : écris ton premier article, ou importe un fichier (export Mémo, Markdown, HTML ou JSON).</p><span class="row-btns" style="justify-content:center"><button class="btn primary" type="button" data-act="anew">'+AIC.plus+'Nouvel article</button><button class="btn" type="button" data-act="aimport">'+AIC.imp+'Importer</button></span></div>';
-  if(!rows.length)return '<div class="empty">Aucun article ne contient « '+esc(ui.aq||'')+' ».</div>';
+  if(!rows.length)return '<div class="empty">'+(ui.aq?'Aucun article'+(ui.ascope==='fav'&&aFavN()?' favori':'')+' ne contient « '+esc(ui.aq||'')+' ».':'Aucun article favori.')+'</div>';
   return '<div class="agrid">'+rows.map(a=>{const cv=aCover(a),ex=aText(a).replace(/\s+/g,' ').trim().slice(0,180);
     return '<article class="atile paper"><button class="tile-edit always" type="button" data-act="aedit" data-id="'+esc(a.id)+'" aria-label="Modifier « '+esc(aTitle(a))+' »" title="Modifier">'+AIC.pen+'</button>'
       +'<button class="aopen" type="button" data-act="aopen" data-id="'+esc(a.id)+'">'+(cv?'<span class="acov"><img src="'+esc(imgSrc(cv))+'" alt="" loading="lazy" referrerpolicy="no-referrer"></span>':'')
       +'<b class="at">'+esc(aTitle(a))+'</b>'+(ex?'<span class="aex">'+esc(ex)+'</span>':'')+'</button>'
-      +'<div class="afoot"><span class="mono">'+esc(aDate(a.updated))+'</span><button class="ibtn vtrash" type="button" data-act="adel" data-id="'+esc(a.id)+'" aria-label="Supprimer l’article « '+esc(aTitle(a))+' »" title="Supprimer">'+AIC.trash+'</button></div></article>'}).join('')+'</div>'}
-function aRows(){const q=simp(ui.aq||'',false);return q?AM.list.filter(a=>simp(aTitle(a)+' '+aText(a,true),false).includes(q)):AM.list}
+      +'<div class="afoot"><span class="mono">'+esc(aDate(a.updated))+'</span><span class="afoot-r">'+aStar(a)+'<button class="ibtn vtrash" type="button" data-act="adel" data-id="'+esc(a.id)+'" aria-label="Supprimer l’article « '+esc(aTitle(a))+' »" title="Supprimer">'+AIC.trash+'</button></span></div></article>'}).join('')+'</div>'}
+const aFavN=()=>AM.list.reduce((n,a)=>n+(a.fav?1:0),0);
+function aStar(a,cls){const t=a.fav?'Retirer « '+aTitle(a)+' » des favoris':'Ajouter « '+aTitle(a)+' » aux favoris';return '<button class="star'+(cls?' '+cls:'')+'" type="button" data-act="afav" data-id="'+esc(a.id)+'" aria-pressed="'+(!!a.fav)+'" aria-label="'+esc(t)+'" title="'+(a.fav?'Retirer des favoris':'Ajouter aux favoris')+'">'+STAR+'</button>'}
+function aFilterHTML(){const fv=aFavN();if(!fv)return '';const cur=ui.ascope==='fav'?'fav':'all',b=(v,l)=>'<button type="button" data-act="ascope" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+l+'</button>';
+  return '<div class="seg aseg" role="group" aria-label="Articles affichés">'+b('all','Tous')+b('fav','Favoris ('+fv+')')+'</div>'}
+function aRows(){const q=simp(ui.aq||'',false),fav=ui.ascope==='fav'&&aFavN()>0;return AM.list.filter(a=>(!fav||a.fav)&&(!q||simp(aTitle(a)+' '+aText(a,true),false).includes(q)))}
 function vAHome(){const n=AM.list.length;
-  return '<section class="hero"><div><h1>Mes articles</h1><p class="sub">'+(A.ready?pl(n,'article'):'Chargement…')+'</p></div><div class="row-btns"><button class="btn primary" type="button" data-act="anew">'+AIC.plus+'Nouvel article</button><button class="btn" type="button" data-act="aimport" title="Importer des articles : export Mémo (ZIP ou JSON), Markdown, HTML ou JSON">'+AIC.imp+'Importer</button></div><input type="file" id="a-imp" accept=".json,.md,.markdown,.txt,.html,.htm,.zip,application/json,text/markdown,text/html,application/zip" multiple hidden></section>'
+  return '<section class="hero"><div><h1>Mes articles</h1><p class="sub">'+(A.ready?pl(n,'article')+(n?' · '+pl(aFavN(),'favori'):''):'Chargement…')+'</p></div><div class="row-btns"><button class="btn primary" type="button" data-act="anew">'+AIC.plus+'Nouvel article</button><button class="btn" type="button" data-act="aimport" title="Importer des articles : export Mémo (ZIP ou JSON), Markdown, HTML ou JSON">'+AIC.imp+'Importer</button></div><input type="file" id="a-imp" accept=".json,.md,.markdown,.txt,.html,.htm,.zip,application/json,text/markdown,text/html,application/zip" multiple hidden></section>'
    +(A.draft&&!AE.on?'<div class="adraft" role="status"><span>Tu as un brouillon non enregistré'+(A.draft.title?' : « '+esc(A.draft.title)+' »':'')+'.</span><span class="row-btns"><button class="btn sm primary" type="button" data-act="adraft-go">Reprendre</button><button class="btn sm ghost" type="button" data-act="adraft-del">Supprimer</button></span></div>':'')
-   +(n?'<label class="sr" for="aq">Rechercher un article</label><input id="aq" class="q-big aq" data-fk="aq" type="search" placeholder="Rechercher un article" value="'+esc(ui.aq||'')+'">':'')
+   +(n?'<div class="atools"><label class="sr" for="aq">Rechercher un article</label><input id="aq" class="q-big aq" data-fk="aq" type="search" placeholder="Rechercher un article" value="'+esc(ui.aq||'')+'">'+aFilterHTML()+'</div>':'')
    +'<div id="agrid">'+(A.ready?aGridHTML(aRows(),n):'')+'</div>'
    +(ASync.off?'<p class="foot-note">La synchronisation des articles entre tes appareils n’est pas encore activée : tes articles restent sur cet appareil pour l’instant.</p>':'')}
 document.addEventListener('input',e=>{if(e.target.id==='aq'){ui.aq=e.target.value;const g=$('#agrid');if(g)g.innerHTML=aGridHTML(aRows(),AM.list.length)}});
 function vArticle(){const a=AM.byId.get(ui.artId);if(!a)return vAHome();const words=aText(a,true).split(/\s+/).filter(Boolean).length,min=Math.max(1,Math.round(words/200));let k=0;
   return '<p class="crumb"><button class="btn ghost sm" type="button" data-act="ahome">← Articles</button></p>'
    +'<article class="aread"><header class="ar-head"><p class="mono">'+esc(aDate(a.updated))+' · '+min+' min de lecture</p><h1>'+esc(aTitle(a))+'</h1>'
-   +'<button class="tile-edit always ar-edit" type="button" data-act="aedit" data-id="'+esc(a.id)+'" aria-label="Modifier l’article" title="Modifier">'+AIC.pen+'</button></header>'
+   +aStar(a,'ar-fav')+'<button class="tile-edit always ar-edit" type="button" data-act="aedit" data-id="'+esc(a.id)+'" aria-label="Modifier l’article" title="Modifier">'+AIC.pen+'</button></header>'
    +(a.blocks.length?aGroups(a.blocks).map(g=>{if(g.t==='p')return '<p class="ap">'+richHTML({t:g.x,r:g.r})+'</p>';if(g.t==='h')return '<h2 class="ah">'+esc(g.x)+'</h2>';
       const fig=(b,st)=>'<figure class="afig"'+(st||'')+'><button type="button" class="afig-b" data-act="azoom" data-k="'+(k++)+'" aria-label="Agrandir l’image'+(b.cap?' : '+esc(b.cap):'')+'"><img src="'+esc(imgSrc(b.v))+'" alt="'+esc(b.cap||'')+'" loading="lazy" referrerpolicy="no-referrer"></button>'+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>';
       const st=g.w<100?' style="width:'+g.w+'%"':'';return g.imgs.length===1?fig(g.imgs[0],st):'<div class="arow"'+st+'>'+g.imgs.map(b=>fig(b)).join('')+'</div>'}).join(''):'<p class="muted">Cet article est vide. Touche le crayon pour l’écrire.</p>')
@@ -3075,6 +3088,9 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'adraft-go':{const d=A.draft;if(d)aeOpen(d.id&&A.art(d.id)?A.art(d.id):null,d)}break;
     case 'adraft-del':if(await confirmBox('Supprimer ce brouillon ?','Supprimer')){A.draft=null;try{if(IDB.db)IDB.set('adraft',null)}catch(err){}render({force:true})}break;
     case 'anew':{const d=A.draft&&!A.draft.id?A.draft:null;aeOpen(null,d)}break;
+    case 'afav':{const id=el.dataset.id,on=AS.fav(id);if(on===null)break;if(!on&&!aFavN())ui.ascope='all';toast(on?'Ajouté aux favoris.':'Retiré des favoris.');
+      requestAnimationFrame(()=>{const b=document.querySelector('[data-act="afav"][data-id="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');if(b)b.focus({preventScroll:true})})}break;
+    case 'ascope':ui.ascope=el.dataset.v==='fav'?'fav':'all';{const g=$('#agrid');if(g)g.innerHTML=aGridHTML(aRows(),AM.list.length);document.querySelectorAll('[data-act=ascope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===ui.ascope)))}break;
     case 'aimport':{const fi=$('#a-imp');if(!fi)break;fi.onchange=e=>{const fl=Array.from(e.target.files||[]);e.target.value='';if(fl.length)aImportFiles(fl)};fi.click()}break;
     case 'aopen':ago('article',el.dataset.id);break;
     case 'aedit':{const x=A.art(el.dataset.id);if(!x)break;const d=A.draft&&A.draft.id===x.id?A.draft:null;aeOpen(x,d)}break;
@@ -3132,7 +3148,7 @@ async function connect(){
   if(r===undefined)attempt().then(async x=>{if(x&&mode==='local'){await L.flush();goDb(C,x.db,x.uid)}}).catch(()=>{});
 }
 function start(h){h=h||{};
-  try{if(isObj(h.ui))ui=Object.assign(ui,only(h.ui,['view','deckId','scope','q','limit','artId','aq']));if(isObj(h.session)&&Array.isArray(h.session.queue))session=h.session;if(isObj(h.draft))pendingDraft=h.draft}catch(e){}
+  try{if(isObj(h.ui))ui=Object.assign(ui,only(h.ui,['view','deckId','scope','q','limit','artId','aq','ascope']));if(isObj(h.session)&&Array.isArray(h.session.queue))session=h.session;if(isObj(h.draft))pendingDraft=h.draft}catch(e){}
   if(session&&!['flip','quiz'].includes(session.mode))session=null;
   if(!['all','fav'].includes(ui.scope))ui.scope='all';
   if(ui.view==='study'&&!session)ui.view='home';
