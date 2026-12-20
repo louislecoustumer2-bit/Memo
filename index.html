@@ -676,6 +676,27 @@ body.vland .feed-top,body.vland .feed-nav,body.vland .shint{visibility:hidden}
 .aed-hint{margin-top:10px}
 @media (max-width:560px){.aed-add .btn{flex:1 1 auto}.aed-bar .mono{display:none}}
 .adraft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:0 0 14px;border:1px solid var(--accent);background:var(--soft);border-radius:12px;font-size:.92rem}
+.arnd svg{width:18px;height:18px}
+.arnd{gap:6px}
+/* Lecture aléatoire */
+.arbar{max-width:720px;margin:-8px auto 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.arbar-c{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;color:var(--accent);font-weight:700;margin-right:auto}
+.arbar-c svg{width:16px;height:16px}
+.arbar .row-btns{gap:6px}
+.arbar .btn.sm svg{width:16px;height:16px}
+.arbar [data-act=arnext]{gap:4px}
+.arbar-h{flex-basis:100%;margin:0;font-size:.78rem;color:var(--muted);display:none}
+@media (max-width:480px){.arbar{gap:6px}.arbar-w{display:none}.arbar>.btn.ghost{padding-left:.3rem;padding-right:.4rem}}
+@media (pointer:coarse){.arbar-h{display:block}}
+.aread.arand{touch-action:pan-y pinch-zoom;will-change:transform}
+.ar-in-r{animation:arInR .26s ease-out}
+.ar-in-l{animation:arInL .26s ease-out}
+@keyframes arInR{from{transform:translateX(42px);opacity:0}to{transform:none;opacity:1}}
+@keyframes arInL{from{transform:translateX(-42px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ar-in-r,.ar-in-l{animation:none}}
+.arnext-b{max-width:720px;margin:-24px auto 40px;text-align:center}
+.arnext-b .btn{gap:8px}
+.arnext-b svg{width:18px;height:18px}
 </style>
 <script src="supabase.js"></script>
 <script>
@@ -1768,7 +1789,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-20b';
+const MEMO_V='2026-12-20c';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -2840,6 +2861,7 @@ const AIC={
   right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>',
   pair:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="8.5" height="12" rx="1.8"/><rect x="13" y="6" width="8.5" height="12" rx="1.8"/></svg>',
   head:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5v14M14 5v14M5 12h9"/><path d="M18 13.5l2-1.5v7" stroke-width="1.8"/></svg>',
+  shuffle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.8l2.4 4.4c1.1 1.8 2.3 2.8 4.3 2.8H21"/><path d="M3 17h3.5c1.5 0 2.5-.6 3.4-1.7M14.1 8.7c.9-1.1 1.9-1.7 3.4-1.7H21"/><path d="M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
 };
 function ago(v,id){if(typeof FV!=='undefined'&&FV.on)feedTeardown();ui.view=v;ui.notice='';session=null;if(id)ui.artId=id;render({top:true,force:true})}
@@ -2859,18 +2881,53 @@ function aRows(){const q=simp(ui.aq||'',false),fav=ui.ascope==='fav'&&aFavN()>0;
 function vAHome(){const n=AM.list.length;
   return '<section class="hero"><div><h1>Mes articles</h1><p class="sub">'+(A.ready?pl(n,'article')+(n?' · '+pl(aFavN(),'favori'):''):'Chargement…')+'</p></div><div class="row-btns"><button class="btn primary" type="button" data-act="anew">'+AIC.plus+'Nouvel article</button><button class="btn" type="button" data-act="aimport" title="Importer des articles : export Mémo (ZIP ou JSON), Markdown, HTML ou JSON">'+AIC.imp+'Importer</button></div><input type="file" id="a-imp" accept=".json,.md,.markdown,.txt,.html,.htm,.zip,application/json,text/markdown,text/html,application/zip" multiple hidden></section>'
    +(A.draft&&!AE.on?'<div class="adraft" role="status"><span>Tu as un brouillon non enregistré'+(A.draft.title?' : « '+esc(A.draft.title)+' »':'')+'.</span><span class="row-btns"><button class="btn sm primary" type="button" data-act="adraft-go">Reprendre</button><button class="btn sm ghost" type="button" data-act="adraft-del">Supprimer</button></span></div>':'')
-   +(n?'<div class="atools"><label class="sr" for="aq">Rechercher un article</label><input id="aq" class="q-big aq" data-fk="aq" type="search" placeholder="Rechercher un article" value="'+esc(ui.aq||'')+'">'+aFilterHTML()+'</div>':'')
+   +(n?'<div class="atools"><label class="sr" for="aq">Rechercher un article</label><input id="aq" class="q-big aq" data-fk="aq" type="search" placeholder="Rechercher un article" value="'+esc(ui.aq||'')+'">'+aFilterHTML()+'<button class="btn arnd" type="button" data-act="arand" title="Ouvrir un article au hasard parmi ceux affichés">'+AIC.shuffle+'Aléatoire</button></div>':'')
    +'<div id="agrid">'+(A.ready?aGridHTML(aRows(),n):'')+'</div>'
    +(ASync.off?'<p class="foot-note">La synchronisation des articles entre tes appareils n’est pas encore activée : tes articles restent sur cet appareil pour l’instant.</p>':'')}
 document.addEventListener('input',e=>{if(e.target.id==='aq'){ui.aq=e.target.value;const g=$('#agrid');if(g)g.innerHTML=aGridHTML(aRows(),AM.list.length)}});
 function vArticle(){const a=AM.byId.get(ui.artId);if(!a)return vAHome();const words=aText(a,true).split(/\s+/).filter(Boolean).length,min=Math.max(1,Math.round(words/200));let k=0;
-  return '<p class="crumb"><button class="btn ghost sm" type="button" data-act="ahome">← Articles</button></p>'
-   +'<article class="aread"><header class="ar-head"><p class="mono">'+esc(aDate(a.updated))+' · '+min+' min de lecture</p><h1>'+esc(aTitle(a))+'</h1>'
+  const rnd=AR.on&&AR.hist[AR.hi]===a.id,anim=rnd&&AR.anim?(AR.anim<0?' ar-in-r':' ar-in-l'):'';AR.anim=0;
+  return (rnd?'<div class="arbar"><button class="btn ghost sm" type="button" data-act="ahome">← Articles</button><span class="arbar-c mono">'+AIC.shuffle+'<span class="arbar-w">Aléatoire · </span>'+((AR.hi%Math.max(1,AR.pool.length))+1)+'<span class="arbar-n"> / '+AR.pool.length+'</span></span>'
+      +'<span class="row-btns"><button class="btn sm" type="button" data-act="arprev" aria-label="Article précédent" title="Article précédent (←)"'+(AR.hi<=0?' disabled':'')+'>'+AIC.left+'</button><button class="btn sm primary" type="button" data-act="arnext" title="Autre article au hasard (→)">Autre'+AIC.right+'</button></span>'
+      +(AR.hint?'<p class="arbar-h">Glisse l’article vers la gauche ou la droite pour en lire un autre au hasard.</p>':'')+'</div>'
+     :'<p class="crumb"><button class="btn ghost sm" type="button" data-act="ahome">← Articles</button></p>')
+   +'<article class="aread'+(rnd?' arand':'')+anim+'"><header class="ar-head"><p class="mono">'+esc(aDate(a.updated))+' · '+min+' min de lecture</p><h1>'+esc(aTitle(a))+'</h1>'
    +aStar(a,'ar-fav')+'<button class="tile-edit always ar-edit" type="button" data-act="aedit" data-id="'+esc(a.id)+'" aria-label="Modifier l’article" title="Modifier">'+AIC.pen+'</button></header>'
    +(a.blocks.length?aGroups(a.blocks).map(g=>{if(g.t==='p')return '<p class="ap">'+richHTML({t:g.x,r:g.r})+'</p>';if(g.t==='h')return '<h2 class="ah">'+esc(g.x)+'</h2>';
       const fig=(b,st)=>'<figure class="afig"'+(st||'')+'><button type="button" class="afig-b" data-act="azoom" data-k="'+(k++)+'" aria-label="Agrandir l’image'+(b.cap?' : '+esc(b.cap):'')+'"><img src="'+esc(imgSrc(b.v))+'" alt="'+esc(b.cap||'')+'" loading="lazy" referrerpolicy="no-referrer"></button>'+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>';
       const st=g.w<100?' style="width:'+g.w+'%"':'';return g.imgs.length===1?fig(g.imgs[0],st):'<div class="arow"'+st+'>'+g.imgs.map(b=>fig(b)).join('')+'</div>'}).join(''):'<p class="muted">Cet article est vide. Touche le crayon pour l’écrire.</p>')
-   +'<footer class="ar-foot"><button class="btn sm" type="button" data-act="aexport" data-id="'+esc(a.id)+'">Exporter (Markdown + images)</button><button class="ibtn vtrash" type="button" data-act="adel" data-id="'+esc(a.id)+'" aria-label="Supprimer l’article" title="Supprimer">'+AIC.trash+'</button></footer></article>'}
+   +'<footer class="ar-foot"><button class="btn sm" type="button" data-act="aexport" data-id="'+esc(a.id)+'">Exporter (Markdown + images)</button><button class="ibtn vtrash" type="button" data-act="adel" data-id="'+esc(a.id)+'" aria-label="Supprimer l’article" title="Supprimer">'+AIC.trash+'</button></footer></article>'
+   +(rnd?'<p class="arnext-b"><button class="btn primary" type="button" data-act="arnext">'+AIC.shuffle+'Lire un autre article au hasard</button></p>':'')}
+/* ===== Lecture aléatoire =====
+   Tous les articles affichés (filtre et recherche compris) passent une fois, dans un ordre tiré au sort, avant qu'un nouveau tour commence.
+   Glisser l'article (dans un sens ou dans l'autre) en ouvre un autre ; « ‹ » revient au précédent. */
+var AR={on:false,pool:[],queue:[],hist:[],hi:-1,anim:0,noClick:0,hint:false};
+function arStart(){const rows=aRows(),pool=(rows.length?rows:AM.list).map(a=>a.id);if(!pool.length){toast('Aucun article à lire.');return}
+  let seen=0;try{seen=+localStorage.getItem('memo-arhint')||0;localStorage.setItem('memo-arhint',String(seen+1))}catch(e){}
+  Object.assign(AR,{on:true,pool,queue:[],hist:[],hi:-1,anim:0,hint:seen<3});const id=arPick(null);if(!id)return;AR.hist.push(id);AR.hi=0;arShow(id,0)}
+function arShuffle(){const q=AR.pool.filter(id=>AM.byId.has(id));for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=q[i];q[i]=q[j];q[j]=t}return q}
+function arPick(cur){for(let n=0;n<4;n++){if(!AR.queue.length){AR.queue=arShuffle();if(AR.queue.length>1&&AR.queue[0]===cur)AR.queue.push(AR.queue.shift())}while(AR.queue.length){const id=AR.queue.shift();if(AM.byId.has(id)&&id!==cur)return id}}return null}
+function arNext(dir){if(!AR.on)return;if(AR.hi<AR.hist.length-1){AR.hi++;arShow(AR.hist[AR.hi],dir||-1);return}
+  AR.pool=AR.pool.filter(id=>AM.byId.has(id));if(AR.pool.length<2){toast(AR.pool.length?'Il n’y a qu’un article dans cette sélection.':'Aucun article à lire.');arBack();return}
+  const id=arPick(ui.artId);if(!id){arBack();return}AR.hist.push(id);if(AR.hist.length>300){AR.hist.shift()}AR.hi=AR.hist.length-1;arShow(id,dir||-1)}
+function arPrev(){if(!AR.on)return;if(AR.hi<=0){toast('C’est le premier article de cette lecture.');arBack();return}AR.hi--;arShow(AR.hist[AR.hi],1)}
+function arShow(id,dir){AR.anim=dir;ago('article',id)}
+function arBack(){const el=document.querySelector('.aread.arand');if(el){el.style.transition='transform .2s ease, opacity .2s ease';el.style.transform='';el.style.opacity=''}}
+let arSw=null;
+document.addEventListener('pointerdown',e=>{arSw=null;if(ui.view!=='article'||!AR.on||e.pointerType==='mouse')return;const el=e.target.closest&&e.target.closest('.aread.arand');if(!el||document.querySelector('.zoom:not([hidden]), dialog[open]'))return;
+  if(e.target.closest('input,textarea,[contenteditable],.ar-foot'))return;arSw={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),el,dx:0,on:false}},true);
+document.addEventListener('pointermove',e=>{const s=arSw;if(!s||e.pointerId!==s.id)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;
+  if(!s.on){if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.5){s.on=true;s.el.style.transition='none';s.x=e.clientX-Math.sign(dx)*14}else if(Math.abs(dy)>16){arSw=null;return}else return}
+  s.dx=e.clientX-s.x;s.el.style.transform='translateX('+s.dx+'px) rotate('+(s.dx/80).toFixed(2)+'deg)';s.el.style.opacity=String(Math.max(.3,1-Math.abs(s.dx)/520))},true);
+function arEnd(e,cancel){const s=arSw;arSw=null;if(!s||e.pointerId!==s.id||!s.on)return;AR.noClick=Date.now();const dx=s.dx,fast=Math.abs(dx)>45&&Date.now()-s.t<320;
+  s.el.style.transition='transform .22s ease, opacity .22s ease';
+  if(!cancel&&(Math.abs(dx)>Math.min(110,innerWidth*.25)||fast)){s.el.style.transform='translateX('+(dx<0?-1:1)*innerWidth+'px) rotate('+(dx<0?-8:8)+'deg)';s.el.style.opacity='0';setTimeout(()=>arNext(dx<0?-1:1),190)}
+  else{s.el.style.transform='';s.el.style.opacity=''}}
+document.addEventListener('pointerup',e=>arEnd(e,false),true);
+document.addEventListener('pointercancel',e=>arEnd(e,true),true);
+document.addEventListener('click',e=>{if(AR.noClick&&Date.now()-AR.noClick<450){AR.noClick=0;e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener('keydown',e=>{if(ui.view!=='article'||!AR.on||AR.hist[AR.hi]!==ui.artId||e.altKey||e.ctrlKey||e.metaKey)return;if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(document.querySelector('.zoom:not([hidden]), dialog[open]'))return;
+  if(e.key==='ArrowRight'){e.preventDefault();arNext(-1)}else if(e.key==='ArrowLeft'){e.preventDefault();arPrev()}});
 
 /* ===== Export d'un article : un ZIP lisible partout (Markdown + JSON + images) ===== */
 const escMd=x=>x.replace(/([\\*_`#[\]])/g,'\\$1');
@@ -3027,7 +3084,7 @@ function aeDraftNow(){clearTimeout(AE.t);if(ui.view!=='aedit'||!AE.on)return;if(
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')aeDraftNow()});
 function aeClear(){AE.on=false;AE.anchor=null;clearTimeout(AE.t);A.draft=null;try{if(IDB.db)IDB.set('adraft',null)}catch(e){}}
 function aeSave(){const c=aeCurrent();if(!c.title&&!c.blocks.length){toast('L’article est vide : écris un titre ou un peu de texte.');const t=$('#aed-title');if(t)t.focus();return}
-  const now=Date.now(),id=AS.save({id:AE.id||rid(),title:c.title,blocks:c.blocks,created:AE.created||now,updated:now});if(!id){toast('Enregistrement impossible.');return}
+  const now=Date.now(),ex=AE.id?A.art(AE.id):null,id=AS.save({id:AE.id||rid(),title:c.title,blocks:c.blocks,created:AE.created||now,updated:now,fav:!!(ex&&ex.fav)});if(!id){toast('Enregistrement impossible.');return}
   aeClear();toast('Article enregistré.');ago('article',id)}
 async function aeLeave(then){if(AE.on&&aeDirty()&&!(await confirmBox('Abandonner les modifications de cet article ?','Abandonner')))return false;aeClear();then();return true}
 addEventListener('beforeunload',e=>{if(ui.view==='aedit'&&AE.on&&aeDirty()){e.preventDefault();e.returnValue=''}});
@@ -3084,7 +3141,10 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
   if(a==='sec'&&el.dataset.v==='articles'){e.stopImmediatePropagation();if(ui.view!=='ahome')ago('ahome');return}
   if(a==='brand'&&ui.sec==='articles'){e.stopImmediatePropagation();ago('ahome');return}
   switch(a){
-    case 'ahome':ago('ahome');break;
+    case 'ahome':AR.on=false;ago('ahome');break;
+    case 'arand':arStart();break;
+    case 'arnext':arNext(-1);break;
+    case 'arprev':arPrev();break;
     case 'adraft-go':{const d=A.draft;if(d)aeOpen(d.id&&A.art(d.id)?A.art(d.id):null,d)}break;
     case 'adraft-del':if(await confirmBox('Supprimer ce brouillon ?','Supprimer')){A.draft=null;try{if(IDB.db)IDB.set('adraft',null)}catch(err){}render({force:true})}break;
     case 'anew':{const d=A.draft&&!A.draft.id?A.draft:null;aeOpen(null,d)}break;
@@ -3092,7 +3152,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
       requestAnimationFrame(()=>{const b=document.querySelector('[data-act="afav"][data-id="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');if(b)b.focus({preventScroll:true})})}break;
     case 'ascope':ui.ascope=el.dataset.v==='fav'?'fav':'all';{const g=$('#agrid');if(g)g.innerHTML=aGridHTML(aRows(),AM.list.length);document.querySelectorAll('[data-act=ascope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===ui.ascope)))}break;
     case 'aimport':{const fi=$('#a-imp');if(!fi)break;fi.onchange=e=>{const fl=Array.from(e.target.files||[]);e.target.value='';if(fl.length)aImportFiles(fl)};fi.click()}break;
-    case 'aopen':ago('article',el.dataset.id);break;
+    case 'aopen':AR.on=false;ago('article',el.dataset.id);break;
     case 'aedit':{const x=A.art(el.dataset.id);if(!x)break;const d=A.draft&&A.draft.id===x.id?A.draft:null;aeOpen(x,d)}break;
     case 'adel':{const x=A.art(el.dataset.id);if(x&&await confirmBox('Supprimer l’article « '+aTitle(x)+' » ? C’est définitif.')){AS.del(x.id);toast('Article supprimé.');if(ui.view==='article')ago('ahome')}}break;
     case 'azoom':{const x=AM.byId.get(ui.artId);if(!x)break;const imgs=x.blocks.filter(b=>b.t==='img').map(b=>({src:imgSrc(b.v)}));zoomOpen(imgs,+el.dataset.k||0)}break;
