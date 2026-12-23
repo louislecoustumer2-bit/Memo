@@ -1,0 +1,4207 @@
+{
+ "info": {
+  "10534": {
+   "prep": 25,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "saladier",
+    "couteau",
+    "cuillère en bois",
+    "couvercle",
+    "fouet",
+    "planche à découper",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [],
+    [
+     "pomme"
+    ],
+    [
+     "cannelle",
+     "citron",
+     "sucre vanillé"
+    ],
+    [
+     "beurre doux",
+     "cassonade",
+     "farine de blé"
+    ],
+    [
+     "pomme"
+    ],
+    [],
+    []
+   ]
+  },
+  "10832": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 40,
+   "kit": [
+    "four",
+    "saladier",
+    "moule à tarte",
+    "fourchette",
+    "cuillère en bois",
+    "couteau",
+    "pinceau",
+    "balance de cuisine",
+    "plaque de cuisson"
+   ],
+   "steps": [
+    [],
+    [
+     "pâte feuilletée"
+    ],
+    [
+     "beurre",
+     "oeuf",
+     "extrait d'amande amère",
+     "amandes en poudre",
+     "sucre semoule"
+    ],
+    [
+     "fèves"
+    ],
+    [
+     "pâte feuilletée"
+    ],
+    [
+     "oeuf"
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  "11087": {
+   "prep": 30,
+   "rest": 0,
+   "cook": 60,
+   "kit": [
+    "four",
+    "micro-ondes",
+    "casserole",
+    "saladier",
+    "moule à cake",
+    "aluminium",
+    "balance de cuisine",
+    "cuillère en bois"
+   ],
+   "steps": [
+    [
+     "miel"
+    ],
+    [
+     "farine",
+     "levure chimique",
+     "quatre-épices",
+     "sucre en poudre",
+     "sucre vanillé"
+    ],
+    [
+     "miel"
+    ],
+    [
+     "lait",
+     "oeuf"
+    ],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "11210": {
+   "prep": 20,
+   "rest": 0,
+   "cook": 10,
+   "kit": [
+    "réfrigérateur",
+    "casserole",
+    "saladier",
+    "zesteur",
+    "presse-agrumes",
+    "cuillère en bois",
+    "fouet",
+    "verrines",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "citron"
+    ],
+    [],
+    [
+     "sucre",
+     "maïzena"
+    ],
+    [],
+    [
+     "oeuf"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "11439": {
+   "prep": 15,
+   "rest": 60,
+   "cook": 75,
+   "kit": [
+    "four",
+    "réfrigérateur",
+    "saladier",
+    "moule à cannelés",
+    "cuillère en bois",
+    "poêle à crêpes",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "beurre",
+     "lait",
+     "vanille"
+    ],
+    [
+     "farine",
+     "sucre"
+    ],
+    [
+     "oeuf"
+    ],
+    [],
+    [],
+    [
+     "rhum"
+    ],
+    [],
+    [
+     "beurre"
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  "11457": {
+   "prep": 25,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "saladier",
+    "moule à tarte",
+    "fourchette",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "pomme"
+    ],
+    [
+     "oeuf",
+     "sucre en poudre",
+     "sucre vanillé"
+    ],
+    [
+     "crème fraîche"
+    ],
+    [
+     "pomme"
+    ],
+    [
+     "pomme"
+    ],
+    [],
+    []
+   ]
+  },
+  "11807": {
+   "prep": 20,
+   "rest": 0,
+   "cook": 20,
+   "kit": [
+    "four",
+    "casserole",
+    "saladier",
+    "cuillère en bois",
+    "couteau",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "beurre",
+     "chocolat"
+    ],
+    [
+     "sucre en poudre"
+    ],
+    [
+     "oeuf"
+    ],
+    [
+     "farine"
+    ],
+    [
+     "cerneau de noix"
+    ],
+    [
+     "beurre"
+    ],
+    [],
+    [],
+    [
+     "sucre en poudre",
+     "cerneau de noix"
+    ]
+   ]
+  },
+  "11921": {
+   "prep": 20,
+   "rest": 0,
+   "cook": 15,
+   "kit": [
+    "four",
+    "couteau",
+    "couvercle",
+    "pinceau",
+    "verre"
+   ],
+   "steps": [
+    [
+     "chèvre"
+    ],
+    [
+     "pâte feuilletée"
+    ],
+    [],
+    [
+     "basilic"
+    ],
+    [],
+    [],
+    [
+     "oeuf"
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  "12023": {
+   "prep": 15,
+   "rest": 240,
+   "cook": 0,
+   "kit": [
+    "réfrigérateur",
+    "saladier",
+    "cuillère en bois",
+    "fouet",
+    "spatule",
+    "plat à gratin",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "oeuf"
+    ],
+    [
+     "sucre roux"
+    ],
+    [
+     "mascarpone"
+    ],
+    [],
+    [
+     "biscuits à la cuillère",
+     "café"
+    ],
+    [
+     "biscuits à la cuillère",
+     "mascarpone"
+    ],
+    [
+     "cacao amer"
+    ],
+    []
+   ],
+   "minimum": true
+  },
+  "12042": {
+   "prep": 30,
+   "rest": 0,
+   "cook": 60,
+   "kit": [
+    "four",
+    "mixeur",
+    "grille à pâtisserie",
+    "cuillère en bois",
+    "fouet",
+    "moule à cake",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "farine",
+     "levure chimique",
+     "sel",
+     "sucre",
+     "bicarbonate"
+    ],
+    [
+     "banane",
+     "beurre",
+     "lait"
+    ],
+    [],
+    [
+     "farine",
+     "oeuf"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "12145": {
+   "prep": 30,
+   "rest": 0,
+   "cook": 60,
+   "kit": [
+    "cocotte",
+    "fourchette",
+    "pinceau",
+    "couvercle",
+    "couteau",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "ail",
+     "rôti de porc"
+    ],
+    [
+     "poivre"
+    ],
+    [
+     "moutarde de dijon",
+     "échalote"
+    ],
+    [],
+    [
+     "crème fraîche allégée",
+     "poivre",
+     "rôti de porc",
+     "sel",
+     "échalote"
+    ],
+    [
+     "rôti de porc",
+     "échalote"
+    ]
+   ]
+  },
+  "12173": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 25,
+   "kit": [
+    "four",
+    "saladier",
+    "couteau",
+    "cuillère en bois",
+    "plat à gratin",
+    "planche à découper",
+    "économe",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "pomme"
+    ],
+    [],
+    [
+     "farine",
+     "sucre"
+    ],
+    [
+     "beurre"
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  "12645": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 5,
+   "kit": [
+    "poêle",
+    "cuillère en bois"
+   ],
+   "steps": [
+    [
+     "crevette rose",
+     "curry",
+     "huile d'olive"
+    ],
+    [
+     "crème"
+    ],
+    []
+   ]
+  },
+  "12719": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "casserole",
+    "saladier",
+    "grille à pâtisserie",
+    "moule à manqué",
+    "cuillère en bois",
+    "couteau",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "levure chimique"
+    ],
+    [
+     "yaourt"
+    ],
+    [
+     "huile de colza"
+    ],
+    [
+     "sucre"
+    ],
+    [
+     "farine"
+    ],
+    [
+     "citron",
+     "oeuf"
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  "12734": {
+   "prep": 30,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "mixeur",
+    "cocotte",
+    "couvercle",
+    "sauteuse",
+    "pinceau",
+    "bol",
+    "cuillère en bois",
+    "couteau",
+    "plat"
+   ],
+   "steps": [
+    [
+     "oignon"
+    ],
+    [
+     "oignon"
+    ],
+    [
+     "filet mignon"
+    ],
+    [
+     "vin blanc"
+    ],
+    [
+     "crème fraîche"
+    ],
+    [
+     "filet mignon",
+     "crème fraîche"
+    ],
+    [],
+    []
+   ]
+  },
+  "12744": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "saladier",
+    "cuillère en bois",
+    "moule à tarte",
+    "fourchette",
+    "plat"
+   ],
+   "steps": [
+    [],
+    []
+   ]
+  },
+  "12850": {
+   "prep": 25,
+   "rest": 0,
+   "cook": 25,
+   "kit": [
+    "four",
+    "poêle",
+    "saladier",
+    "moule à tarte",
+    "couteau",
+    "pinceau",
+    "râpe",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [],
+    [
+     "beurre",
+     "farine",
+     "eau"
+    ],
+    [
+     "beurre",
+     "poireau"
+    ],
+    [
+     "lardons"
+    ],
+    [
+     "poireau"
+    ],
+    [
+     "oeuf",
+     "poivre",
+     "sel",
+     "crème fraîche"
+    ],
+    [
+     "lardons",
+     "poireau"
+    ],
+    [],
+    []
+   ]
+  },
+  "12890": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 20,
+   "kit": [
+    "four",
+    "casserole",
+    "cuillère en bois",
+    "rouleau à pâtisserie",
+    "couteau",
+    "spatule",
+    "planche à découper",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "farine",
+     "oeuf",
+     "sucre"
+    ],
+    [
+     "beurre",
+     "chocolat pâtissier"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "13026": {
+   "prep": 5,
+   "rest": 0,
+   "cook": 15,
+   "kit": [
+    "poêle",
+    "couteau",
+    "cuillère en bois",
+    "planche à découper",
+    "plat"
+   ],
+   "steps": [
+    [
+     "oignon jaune",
+     "curry",
+     "cumin"
+    ],
+    [
+     "blanc de poulet"
+    ],
+    [
+     "crème fraîche allégée"
+    ]
+   ]
+  },
+  "13296": {
+   "prep": 20,
+   "rest": 0,
+   "cook": 60,
+   "kit": [
+    "cocotte",
+    "poêle",
+    "couteau",
+    "cuillère en bois",
+    "mijoteuse électrique"
+   ],
+   "steps": [
+    [
+     "matière grasse"
+    ],
+    [
+     "lard",
+     "oignon"
+    ],
+    [
+     "bouillon de boeuf"
+    ],
+    [
+     "ail",
+     "bouillon de boeuf",
+     "carotte",
+     "concentré de tomates"
+    ],
+    [
+     "poivre",
+     "sel"
+    ]
+   ]
+  },
+  "13493": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 40,
+   "kit": [
+    "four",
+    "saladier",
+    "grille à pâtisserie",
+    "moule à manqué",
+    "couteau",
+    "cuillère en bois",
+    "spatule"
+   ],
+   "steps": [
+    [],
+    [
+     "pomme"
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  "13585": {
+   "prep": 10,
+   "rest": 120,
+   "cook": 5,
+   "kit": [
+    "batteur électrique",
+    "réfrigérateur",
+    "casserole",
+    "saladier",
+    "fouet",
+    "spatule",
+    "râpe",
+    "verrines",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "chocolat noir"
+    ],
+    [
+     "oeuf",
+     "sucre vanillé"
+    ],
+    [
+     "blanc d'oeuf"
+    ]
+   ],
+   "minimum": true
+  },
+  "13608": {
+   "prep": 20,
+   "rest": 0,
+   "cook": 25,
+   "kit": [
+    "four",
+    "saladier",
+    "fouet",
+    "cuillère en bois",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "oeuf",
+     "sucre en poudre"
+    ],
+    [
+     "lait"
+    ],
+    [
+     "beurre"
+    ],
+    [
+     "farine",
+     "levure chimique"
+    ],
+    [
+     "oeuf"
+    ],
+    [],
+    [],
+    [
+     "sucre de canne",
+     "eau",
+     "rhum"
+    ],
+    [],
+    [],
+    []
+   ],
+   "unit": "gâteau"
+  },
+  "13809": {
+   "prep": 25,
+   "rest": 0,
+   "cook": 60,
+   "kit": [
+    "four",
+    "casserole",
+    "plat à gratin",
+    "couteau",
+    "économe",
+    "presse-ail",
+    "planche à découper",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "pomme de terre"
+    ],
+    [
+     "ail"
+    ],
+    [
+     "ail",
+     "lait",
+     "muscade",
+     "poivre",
+     "pomme de terre",
+     "sel"
+    ],
+    [
+     "beurre"
+    ],
+    [
+     "beurre",
+     "crème",
+     "pomme de terre"
+    ],
+    [
+     "lait",
+     "pomme de terre"
+    ]
+   ]
+  },
+  "14023": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "micro-ondes",
+    "casserole",
+    "moule à tarte",
+    "cuillère en bois",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [],
+    [
+     "chocolat noir",
+     "lait"
+    ],
+    [
+     "pâte sablée",
+     "crème fraîche"
+    ],
+    [
+     "poire"
+    ],
+    [
+     "oeuf",
+     "sucre",
+     "crème fraîche"
+    ],
+    []
+   ]
+  },
+  "14139": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 25,
+   "kit": [
+    "four",
+    "moule à tarte",
+    "fourchette",
+    "rouleau à pâtisserie",
+    "bol",
+    "cuillère en bois",
+    "râpe",
+    "couvercle"
+   ],
+   "steps": [
+    [],
+    [
+     "pâte brisée"
+    ],
+    [
+     "pâte brisée",
+     "thon"
+    ],
+    [
+     "oeuf",
+     "sel",
+     "thon",
+     "crème épaisse",
+     "concentré de tomates"
+    ],
+    [
+     "herbes de provence",
+     "fromage râpé"
+    ]
+   ]
+  },
+  "14309": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "moule à tatin",
+    "râpe",
+    "couteau",
+    "bol",
+    "fouet",
+    "fourchette",
+    "blender chauffant"
+   ],
+   "steps": [
+    [
+     "pomme de terre"
+    ],
+    [
+     "lard"
+    ],
+    [
+     "lard"
+    ],
+    [
+     "pomme de terre",
+     "fromage de chèvre"
+    ],
+    [
+     "oeuf",
+     "poivre",
+     "sel",
+     "crème fraîche"
+    ],
+    [
+     "pâte feuilletée"
+    ],
+    []
+   ]
+  },
+  "14369": {
+   "prep": 5,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "cocotte",
+    "couteau"
+   ],
+   "steps": [
+    [
+     "ail",
+     "oignon"
+    ],
+    [
+     "huile d'olive"
+    ],
+    [
+     "viande hachée"
+    ],
+    [
+     "poudre à chili"
+    ],
+    [
+     "haricots rouges"
+    ],
+    [
+     "tomates pelées"
+    ],
+    [
+     "poivre",
+     "sel"
+    ],
+    []
+   ]
+  },
+  "14407": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 45,
+   "kit": [
+    "four",
+    "poêle",
+    "couteau",
+    "sauteuse",
+    "pinceau",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "oignon jaune"
+    ],
+    [],
+    [
+     "filet mignon"
+    ],
+    [],
+    [
+     "oignon jaune"
+    ],
+    [
+     "pâte feuilletée"
+    ],
+    [
+     "pâte feuilletée",
+     "jambon blanc",
+     "gruyère râpé"
+    ],
+    [
+     "pâte feuilletée",
+     "filet mignon",
+     "oignon jaune"
+    ],
+    [
+     "pâte feuilletée",
+     "jaune d'oeuf"
+    ],
+    []
+   ]
+  },
+  "14745": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 20,
+   "kit": [
+    "grille à pâtisserie",
+    "moule à muffins",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "banane",
+     "beurre",
+     "farine",
+     "levure",
+     "oeuf",
+     "sucre",
+     "bicarbonate"
+    ],
+    [],
+    []
+   ]
+  },
+  "14764": {
+   "prep": 5,
+   "rest": 0,
+   "cook": 2,
+   "kit": [
+    "micro-ondes",
+    "saladier",
+    "fouet",
+    "récipient",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "beurre",
+     "farine"
+    ],
+    [
+     "lait"
+    ],
+    [
+     "beurre",
+     "farine",
+     "lait"
+    ],
+    [],
+    []
+   ]
+  },
+  "15299": {
+   "prep": 10,
+   "rest": 60,
+   "cook": 4,
+   "kit": [
+    "micro-ondes",
+    "réfrigérateur",
+    "poêle",
+    "casserole",
+    "saladier",
+    "bol",
+    "cuillère en bois",
+    "fouet",
+    "poêle à crêpes",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "beurre doux"
+    ],
+    [
+     "farine",
+     "levure",
+     "sucre semoule"
+    ],
+    [
+     "oeuf"
+    ],
+    [
+     "beurre doux",
+     "lait"
+    ],
+    [],
+    []
+   ],
+   "minimum": true
+  },
+  "15415": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 25,
+   "kit": [
+    "four",
+    "cocotte",
+    "cuillère en bois",
+    "couvercle",
+    "couteau",
+    "planche à découper",
+    "balance de cuisine",
+    "mijoteuse électrique"
+   ],
+   "steps": [
+    [],
+    [
+     "ail",
+     "oignon"
+    ],
+    [
+     "ail",
+     "beurre",
+     "oignon"
+    ],
+    [
+     "boeuf haché"
+    ],
+    [
+     "bouillon de boeuf",
+     "chili",
+     "haricots rouges",
+     "poivre",
+     "sel",
+     "concentré de tomates",
+     "cumin en poudre",
+     "boeuf haché"
+    ],
+    []
+   ]
+  },
+  "15765": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "micro-ondes",
+    "casserole",
+    "saladier",
+    "moule à tarte",
+    "cuillère en bois",
+    "couteau",
+    "économe",
+    "fourchette",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [],
+    [
+     "beurre",
+     "oeuf",
+     "sucre en poudre",
+     "amandes en poudre"
+    ],
+    [
+     "poire"
+    ],
+    [
+     "chocolat"
+    ],
+    []
+   ]
+  },
+  "15816": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 12,
+   "kit": [
+    "four",
+    "ramequins",
+    "casserole",
+    "saladier",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "beurre doux",
+     "chocolat noir"
+    ],
+    [
+     "farine",
+     "oeuf",
+     "sucre semoule"
+    ],
+    [],
+    [],
+    [
+     "chocolat noir"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "15915": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 35,
+   "kit": [
+    "saladier",
+    "fouet",
+    "moule à cake",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "lait",
+     "miel"
+    ],
+    [
+     "beurre"
+    ],
+    [
+     "farine"
+    ],
+    [
+     "cassonade",
+     "levure",
+     "oeuf",
+     "sel"
+    ],
+    [
+     "cannelle",
+     "gingembre",
+     "noix",
+     "clou de girofle"
+    ],
+    [
+     "amandes",
+     "noisettes",
+     "noix",
+     "noix de coco"
+    ],
+    [],
+    []
+   ]
+  },
+  "15983": {
+   "prep": 0,
+   "rest": 0,
+   "cook": 60,
+   "kit": [
+    "poêle",
+    "casserole",
+    "saladier",
+    "pinceau",
+    "bol",
+    "cuillère à soupe",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "huile d'olive",
+     "lapin",
+     "moutarde de dijon"
+    ],
+    [
+     "ail",
+     "carotte",
+     "sucre",
+     "thym",
+     "feuille de laurier",
+     "vin blanc sec"
+    ],
+    [
+     "huile d'olive",
+     "lapin",
+     "poivre",
+     "sel",
+     "échalote",
+     "vin blanc sec"
+    ],
+    [
+     "moutarde de dijon",
+     "persil",
+     "crème fraîche",
+     "vin blanc sec"
+    ],
+    [
+     "lapin",
+     "persil"
+    ],
+    []
+   ],
+   "unit": "lapin"
+  },
+  "16870": {
+   "prep": 20,
+   "rest": 0,
+   "cook": 60,
+   "kit": [
+    "four",
+    "saladier",
+    "grille à pâtisserie",
+    "moule à manqué",
+    "cuillère en bois",
+    "fouet",
+    "balance de cuisine",
+    "verre"
+   ],
+   "steps": [
+    [
+     "oeuf",
+     "sucre"
+    ],
+    [],
+    [
+     "farine",
+     "huile",
+     "lait",
+     "levure chimique"
+    ],
+    [],
+    [
+     "farine"
+    ],
+    [],
+    [
+     "sucre"
+    ]
+   ]
+  },
+  "16969": {
+   "prep": 20,
+   "rest": 0,
+   "cook": 60,
+   "kit": [
+    "cocotte",
+    "couteau",
+    "sauteuse",
+    "cuillère en bois",
+    "planche à découper"
+   ],
+   "steps": [
+    [
+     "ail",
+     "oignon",
+     "poivron",
+     "tomate"
+    ],
+    [
+     "ail",
+     "huile d'olive",
+     "oignon",
+     "poivron"
+    ],
+    [
+     "poivre",
+     "tomate"
+    ],
+    [
+     "huile d'olive",
+     "poulet"
+    ],
+    [
+     "vin blanc",
+     "bouquet garni"
+    ]
+   ]
+  },
+  "17027": {
+   "prep": 20,
+   "rest": 0,
+   "cook": 60,
+   "kit": [
+    "poêle",
+    "passoire",
+    "couteau",
+    "couvercle",
+    "mijoteuse électrique",
+    "planche à découper",
+    "plat"
+   ],
+   "steps": [
+    [
+     "ail",
+     "chorizo",
+     "oignon"
+    ],
+    [],
+    [
+     "huile",
+     "oignon"
+    ],
+    [
+     "basilic",
+     "chorizo",
+     "pulpe de tomate",
+     "olives vertes"
+    ],
+    [],
+    []
+   ]
+  },
+  "17047": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 10,
+   "kit": [
+    "four",
+    "poêle",
+    "moule à tatin",
+    "couteau",
+    "économe",
+    "plaque de cuisson",
+    "couvercle",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "beurre",
+     "pomme"
+    ],
+    [
+     "magret de canard fumé",
+     "pomme",
+     "calvados"
+    ],
+    [],
+    [
+     "foie gras",
+     "pain de mie"
+    ]
+   ]
+  },
+  "17048": {
+   "prep": 20,
+   "rest": 0,
+   "cook": 25,
+   "kit": [
+    "four",
+    "mixeur",
+    "poêle",
+    "saladier",
+    "couteau",
+    "sauteuse",
+    "plaque de cuisson",
+    "fourchette",
+    "plat"
+   ],
+   "steps": [
+    [
+     "pomme de terre"
+    ],
+    [
+     "cuisse de canard"
+    ],
+    [],
+    [
+     "cuisse de canard"
+    ],
+    [
+     "oignon",
+     "échalote"
+    ],
+    [
+     "oignon",
+     "échalote"
+    ],
+    [],
+    [
+     "lait",
+     "pomme de terre",
+     "eau"
+    ],
+    [
+     "muscade",
+     "poivre",
+     "sel",
+     "crème fraîche"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "17071": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 15,
+   "kit": [
+    "four",
+    "casserole",
+    "plat à gratin",
+    "couteau",
+    "râpe",
+    "cuillère en bois",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "oignon"
+    ],
+    [
+     "beurre"
+    ],
+    [
+     "courgette"
+    ],
+    [
+     "oignon"
+    ],
+    [],
+    [
+     "oeuf",
+     "poivre",
+     "gruyère râpé",
+     "crème fraîche"
+    ],
+    [
+     "courgette"
+    ]
+   ]
+  },
+  "17226": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 40,
+   "kit": [
+    "four",
+    "saladier",
+    "moule à tarte",
+    "fourchette",
+    "rouleau à pâtisserie",
+    "couteau",
+    "fouet",
+    "planche à découper"
+   ],
+   "steps": [
+    [
+     "moutarde",
+     "pâte feuilletée"
+    ],
+    [
+     "pâte feuilletée",
+     "thon"
+    ],
+    [
+     "thon",
+     "tomate"
+    ],
+    [
+     "lait",
+     "oeuf",
+     "crème fraîche"
+    ],
+    [
+     "poivre"
+    ],
+    [
+     "pâte feuilletée",
+     "thon",
+     "tomate"
+    ],
+    []
+   ]
+  },
+  "17391": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "micro-ondes",
+    "casserole",
+    "saladier",
+    "grille à pâtisserie",
+    "cuillère en bois",
+    "fouet",
+    "moule à cake",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "chocolat pâtissier"
+    ],
+    [
+     "beurre",
+     "chocolat pâtissier",
+     "farine",
+     "levure",
+     "oeuf",
+     "sucre en poudre",
+     "amandes en poudre"
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  "17526": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 20,
+   "kit": [
+    "fouet",
+    "cuillère en bois",
+    "moule à financiers",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "farine",
+     "sucre",
+     "amandes en poudre",
+     "blanc d'oeuf"
+    ],
+    [
+     "beurre"
+    ],
+    []
+   ]
+  },
+  "17634": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 60,
+   "kit": [
+    "four",
+    "poêle",
+    "couteau",
+    "économe",
+    "plat à gratin",
+    "planche à découper",
+    "plat"
+   ],
+   "steps": [
+    [
+     "pomme de terre"
+    ],
+    [
+     "huile",
+     "oignon"
+    ],
+    [
+     "oignon",
+     "pomme de terre"
+    ],
+    [
+     "lardons fumés"
+    ],
+    [
+     "reblochon"
+    ],
+    [
+     "ail"
+    ],
+    [
+     "lardons fumés",
+     "pomme de terre",
+     "reblochon"
+    ],
+    []
+   ]
+  },
+  "17639": {
+   "prep": 25,
+   "rest": 0,
+   "cook": 20,
+   "kit": [
+    "four",
+    "mixeur",
+    "poêle",
+    "cuillère en bois",
+    "couteau",
+    "plat à gratin",
+    "râpe",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "ail",
+     "beurre",
+     "oignon"
+    ],
+    [
+     "farine",
+     "herbes de provence",
+     "poivre",
+     "sel",
+     "viande hachée",
+     "tomate"
+    ],
+    [
+     "jaune d'oeuf"
+    ],
+    [
+     "viande hachée",
+     "fromage râpé",
+     "purée"
+    ]
+   ]
+  },
+  "17751": {
+   "prep": 30,
+   "rest": 0,
+   "cook": 35,
+   "kit": [
+    "cocotte-minute",
+    "poêle",
+    "couteau",
+    "cuillère en bois",
+    "blender chauffant"
+   ],
+   "steps": [
+    [
+     "carotte",
+     "navet",
+     "tomate",
+     "cube de bouillon"
+    ],
+    [
+     "carotte",
+     "harissa",
+     "huile d'olive",
+     "navet",
+     "pilon de poulet",
+     "tomate",
+     "concentré de tomates",
+     "épices à couscous",
+     "cube de bouillon"
+    ],
+    [],
+    [
+     "courgette",
+     "pois chiches",
+     "cube de bouillon"
+    ],
+    [
+     "courgette",
+     "pois chiches"
+    ],
+    [],
+    [
+     "merguez"
+    ],
+    []
+   ]
+  },
+  "17991": {
+   "prep": 10,
+   "rest": "Quelques heures",
+   "cook": 10,
+   "kit": [
+    "réfrigérateur",
+    "casserole",
+    "saladier",
+    "cuillère en bois",
+    "verrines",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "gélatine",
+     "sucre",
+     "vanille",
+     "crème fraîche liquide"
+    ],
+    [
+     "gélatine"
+    ],
+    [],
+    []
+   ]
+  },
+  "18215": {
+   "prep": 30,
+   "rest": 0,
+   "cook": 95,
+   "kit": [
+    "four",
+    "mixeur",
+    "casserole",
+    "saladier",
+    "bol",
+    "plat à gratin",
+    "couteau",
+    "fouet",
+    "cuillère en bois",
+    "râpe",
+    "sauteuse",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "ail",
+     "huile d'olive",
+     "oignon jaune"
+    ],
+    [
+     "carotte",
+     "céleri",
+     "viande"
+    ],
+    [
+     "vin rouge"
+    ],
+    [
+     "basilic",
+     "poivre",
+     "sel",
+     "thym",
+     "tomate",
+     "eau",
+     "feuille de laurier"
+    ],
+    [
+     "beurre doux"
+    ],
+    [
+     "farine"
+    ],
+    [],
+    [
+     "lait"
+    ],
+    [],
+    [
+     "muscade",
+     "poivre",
+     "sel"
+    ],
+    [
+     "parmesan"
+    ],
+    [
+     "beurre",
+     "fromage râpé"
+    ],
+    [],
+    []
+   ]
+  },
+  "18588": {
+   "prep": 25,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "casserole",
+    "moule à tarte",
+    "couteau",
+    "économe",
+    "cuillère en bois",
+    "fourchette",
+    "rouleau à pâtisserie",
+    "planche à découper",
+    "balance de cuisine",
+    "verre"
+   ],
+   "steps": [
+    [
+     "pomme"
+    ],
+    [
+     "pomme",
+     "sucre vanillé"
+    ],
+    [],
+    [
+     "pomme"
+    ],
+    [],
+    [
+     "pâte brisée"
+    ],
+    [
+     "beurre",
+     "pomme"
+    ],
+    [
+     "sucre vanillé"
+    ]
+   ]
+  },
+  "18876": {
+   "prep": 20,
+   "rest": 0,
+   "cook": 45,
+   "kit": [
+    "four",
+    "grille à pâtisserie",
+    "couteau",
+    "cuillère en bois",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [],
+    [
+     "olives vertes"
+    ],
+    [
+     "farine",
+     "oeuf"
+    ],
+    [
+     "huile",
+     "lait"
+    ],
+    [
+     "gruyère râpé",
+     "olives vertes"
+    ],
+    [
+     "levure chimique"
+    ],
+    []
+   ]
+  },
+  "19218": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 60,
+   "kit": [
+    "mixeur",
+    "cocotte",
+    "pinceau",
+    "cuillère en bois",
+    "mijoteuse électrique",
+    "couteau",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "ail",
+     "oignon"
+    ],
+    [
+     "beurre",
+     "lardons"
+    ],
+    [
+     "farine",
+     "oignon",
+     "champignons de paris"
+    ],
+    [
+     "vin rouge"
+    ],
+    [
+     "poivre"
+    ],
+    [
+     "ail",
+     "bouquet garni"
+    ],
+    [],
+    []
+   ]
+  },
+  "19219": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 120,
+   "kit": [
+    "cocotte",
+    "cuillère en bois",
+    "couteau",
+    "bol",
+    "planche à découper",
+    "louche",
+    "balance de cuisine",
+    "mijoteuse électrique"
+   ],
+   "steps": [
+    [],
+    [
+     "farine"
+    ],
+    [
+     "bouillon de poule",
+     "vin blanc",
+     "cube de bouillon"
+    ],
+    [
+     "carotte",
+     "champignon",
+     "oignon jaune"
+    ],
+    [],
+    [],
+    [
+     "citron",
+     "crème fraîche",
+     "jaune d'oeuf"
+    ]
+   ]
+  },
+  "19374": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "poêle",
+    "couteau"
+   ],
+   "steps": [
+    [
+     "huile d'olive",
+     "échalote"
+    ],
+    [
+     "champignons de paris"
+    ],
+    [
+     "cube de bouillon"
+    ],
+    [
+     "blanc de poulet"
+    ],
+    [],
+    [
+     "crème fraîche allégée",
+     "estragon",
+     "moutarde"
+    ],
+    [
+     "blanc de poulet",
+     "champignons de paris"
+    ]
+   ]
+  },
+  "19726": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 8,
+   "kit": [
+    "four",
+    "emporte-pièces",
+    "grille à pâtisserie",
+    "cuillère en bois",
+    "fourchette",
+    "couteau",
+    "rouleau à pâtisserie",
+    "papier sulfurisé",
+    "planche à découper",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "amandes",
+     "farine",
+     "levure",
+     "sucre"
+    ],
+    [
+     "beurre tendre",
+     "oeuf"
+    ],
+    [
+     "cannelle",
+     "citron"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+     "cannelle",
+     "oeuf",
+     "jaune d'oeuf"
+    ],
+    []
+   ]
+  },
+  "19756": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 5,
+   "kit": [
+    "four",
+    "saladier",
+    "moule à madeleines",
+    "fouet",
+    "cuillère en bois",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [],
+    [
+     "miel",
+     "sucre en poudre"
+    ],
+    [
+     "beurre",
+     "citron",
+     "farine",
+     "levure",
+     "sel"
+    ],
+    [],
+    []
+   ],
+   "unit": "madeleines"
+  },
+  "19848": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "casserole",
+    "râpe",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "endive"
+    ],
+    [
+     "ail",
+     "beurre",
+     "gruyère râpé",
+     "crème fraîche liquide"
+    ],
+    [
+     "endive",
+     "jambon",
+     "gruyère râpé"
+    ],
+    []
+   ]
+  },
+  "20095": {
+   "prep": 20,
+   "rest": 0,
+   "cook": 25,
+   "kit": [
+    "four",
+    "casserole",
+    "saladier",
+    "râpe",
+    "pinceau",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [],
+    [
+     "beurre",
+     "sel",
+     "eau"
+    ],
+    [
+     "farine"
+    ],
+    [],
+    [
+     "oeuf"
+    ],
+    [
+     "noix",
+     "poivre",
+     "sel",
+     "gruyère râpé"
+    ],
+    [],
+    [
+     "oeuf"
+    ],
+    [],
+    []
+   ]
+  },
+  "20147": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 20,
+   "kit": [
+    "four",
+    "saladier",
+    "moule à tarte",
+    "fourchette",
+    "cuillère en bois",
+    "pinceau",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "pâte feuilletée"
+    ],
+    [
+     "beurre tendre",
+     "oeuf",
+     "amandes en poudre",
+     "sucre fin"
+    ],
+    [
+     "fèves"
+    ],
+    [
+     "pâte feuilletée"
+    ],
+    [
+     "jaune d'oeuf"
+    ],
+    []
+   ]
+  },
+  "20348": {
+   "prep": 30,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "casserole",
+    "saladier",
+    "couvercle",
+    "couteau",
+    "planche à découper",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "poireau"
+    ],
+    [
+     "beurre",
+     "poireau"
+    ],
+    [
+     "moutarde de dijon",
+     "poireau",
+     "poivre",
+     "jus de citron",
+     "crème fraîche"
+    ],
+    []
+   ]
+  },
+  "20380": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 60,
+   "kit": [
+    "ramequins",
+    "casserole",
+    "couteau",
+    "cuillère en bois",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "citron",
+     "lait",
+     "sucre",
+     "sucre vanillé"
+    ],
+    [
+     "riz blanc"
+    ],
+    [],
+    []
+   ]
+  },
+  "20483": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 25,
+   "kit": [
+    "four",
+    "couteau"
+   ],
+   "steps": [
+    [
+     "pâte feuilletée"
+    ],
+    [
+     "saumon fumé"
+    ],
+    [],
+    [
+     "lait"
+    ]
+   ],
+   "unit": "petits fours"
+  },
+  "20654": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 25,
+   "kit": [
+    "four",
+    "micro-ondes",
+    "saladier",
+    "grille à pâtisserie",
+    "moule à manqué",
+    "fouet",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [],
+    [
+     "chocolat noir"
+    ],
+    [
+     "beurre doux"
+    ],
+    [
+     "farine",
+     "levure chimique",
+     "oeuf",
+     "sucre en poudre"
+    ],
+    [],
+    [],
+    []
+   ],
+   "unit": "enfants"
+  },
+  "21494": {
+   "prep": 25,
+   "rest": 0,
+   "cook": 25,
+   "kit": [
+    "four",
+    "couteau",
+    "ciseaux de cuisine",
+    "papier sulfurisé"
+   ],
+   "steps": [
+    [
+     "ail",
+     "aneth"
+    ],
+    [
+     "champignons de paris"
+    ],
+    [
+     "tomates cerise"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+     "citron"
+    ],
+    [
+     "huile d'olive",
+     "poivre",
+     "sel"
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  "21864": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 3,
+   "kit": [
+    "micro-ondes",
+    "mixeur",
+    "ramequins",
+    "poêle",
+    "saladier",
+    "couteau",
+    "ciseaux de cuisine",
+    "râpe",
+    "fouet",
+    "cuillère en bois"
+   ],
+   "steps": [
+    [
+     "ail",
+     "aneth",
+     "menthe"
+    ],
+    [
+     "courgette"
+    ],
+    [
+     "huile d'olive"
+    ],
+    [
+     "poivre",
+     "sel"
+    ],
+    [
+     "oeuf"
+    ],
+    [],
+    [
+     "saumon fumé"
+    ],
+    [],
+    [],
+    []
+   ],
+   "note": "Le mixeur est facultatif pour une texture plus mousseuse."
+  },
+  "22082": {
+   "prep": 30,
+   "rest": 0,
+   "cook": 25,
+   "kit": [
+    "four",
+    "robot pâtissier",
+    "batteur électrique",
+    "casserole",
+    "saladier",
+    "moule à tarte",
+    "fouet",
+    "cuillère en bois",
+    "couteau",
+    "papier sulfurisé",
+    "couvercle",
+    "râpe",
+    "zesteur",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "oeuf"
+    ],
+    [
+     "eau",
+     "sucre semoule"
+    ],
+    [
+     "beurre doux",
+     "farine"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     "citron"
+    ],
+    [
+     "maïzena",
+     "sucre semoule"
+    ],
+    [],
+    [
+     "oeuf"
+    ],
+    [],
+    [],
+    [],
+    [
+     "oeuf"
+    ],
+    [
+     "levure chimique",
+     "sucre glace"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "22261": {
+   "prep": 5,
+   "rest": 60,
+   "cook": 20,
+   "kit": [
+    "réfrigérateur",
+    "poêle",
+    "cuillère en bois",
+    "poêle à crêpes"
+   ],
+   "steps": [
+    [
+     "farine",
+     "levure chimique",
+     "oeuf",
+     "sel",
+     "yaourt"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "22307": {
+   "prep": 30,
+   "rest": 0,
+   "cook": 60,
+   "kit": [
+    "four",
+    "plat à gratin",
+    "presse-agrumes",
+    "couteau",
+    "économe",
+    "plat"
+   ],
+   "steps": [
+    [],
+    [
+     "pomme de terre"
+    ],
+    [
+     "crème liquide"
+    ],
+    [
+     "poivre",
+     "sel"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "23223": {
+   "prep": 25,
+   "rest": 0,
+   "cook": 55,
+   "kit": [
+    "poêle",
+    "saladier",
+    "planche à découper",
+    "couteau",
+    "sauteuse"
+   ],
+   "steps": [
+    [
+     "tomate"
+    ],
+    [
+     "aubergine",
+     "courgette"
+    ],
+    [
+     "poivron"
+    ],
+    [
+     "oignon"
+    ],
+    [
+     "huile d'olive"
+    ],
+    [],
+    [
+     "ail",
+     "laurier",
+     "thym"
+    ],
+    [
+     "poivre",
+     "sel"
+    ],
+    [
+     "huile d'olive"
+    ],
+    [],
+    []
+   ]
+  },
+  "23880": {
+   "prep": 0,
+   "rest": 0,
+   "cook": 15,
+   "kit": [
+    "casserole",
+    "cuillère en bois",
+    "râpe",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "beurre"
+    ],
+    [
+     "farine"
+    ],
+    [
+     "lait"
+    ],
+    [
+     "muscade",
+     "poivre",
+     "sel"
+    ]
+   ]
+  },
+  "23918": {
+   "prep": 25,
+   "rest": 0,
+   "cook": 40,
+   "kit": [
+    "four",
+    "poêle",
+    "moule à tarte",
+    "moule à tatin",
+    "sauteuse",
+    "spatule",
+    "cuillère à soupe",
+    "moule à manqué",
+    "balance de cuisine",
+    "assiette"
+   ],
+   "steps": [
+    [
+     "endive"
+    ],
+    [
+     "beurre"
+    ],
+    [
+     "beurre",
+     "sucre"
+    ],
+    [],
+    [],
+    [
+     "crottin de chavignol",
+     "herbes de provence",
+     "poivre",
+     "sel"
+    ],
+    [
+     "pâte feuilletée"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "23974": {
+   "prep": 5,
+   "rest": 120,
+   "cook": 0,
+   "kit": [
+    "congélateur",
+    "cuillère en bois",
+    "fouet",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "mascarpone",
+     "sucre",
+     "jus de citron"
+    ],
+    [
+     "crème fraîche"
+    ],
+    []
+   ]
+  },
+  "24112": {
+   "prep": 30,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "poêle",
+    "moule à tatin",
+    "couteau",
+    "papier sulfurisé",
+    "fourchette",
+    "moule à tarte",
+    "plat"
+   ],
+   "steps": [
+    [],
+    [
+     "herbes de provence",
+     "huile d'olive"
+    ],
+    [],
+    [
+     "pâte brisée"
+    ],
+    []
+   ]
+  },
+  "24727": {
+   "prep": 5,
+   "rest": 0,
+   "cook": 20,
+   "kit": [
+    "four",
+    "saladier",
+    "grille à pâtisserie",
+    "moule à muffins",
+    "cuillère en bois",
+    "fouet",
+    "fourchette",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [],
+    [
+     "beurre",
+     "miel liquide",
+     "oeuf",
+     "sucre"
+    ],
+    [
+     "poire"
+    ],
+    [
+     "farine"
+    ],
+    [
+     "amandes",
+     "amandes effilées"
+    ],
+    []
+   ],
+   "unit": "muffins"
+  },
+  "26217": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 45,
+   "kit": [
+    "grille à pâtisserie",
+    "moule à manqué",
+    "bol",
+    "fouet",
+    "spatule",
+    "tamis",
+    "moule à cake",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "oeuf",
+     "sucre"
+    ],
+    [
+     "huile de tournesol",
+     "yaourt nature"
+    ],
+    [
+     "farine",
+     "levure chimique"
+    ],
+    []
+   ]
+  },
+  "26749": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 40,
+   "kit": [
+    "mixeur plongeant",
+    "casserole",
+    "louche",
+    "couvercle",
+    "cuillère en bois",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "beurre"
+    ],
+    [
+     "oignon",
+     "champignons de paris"
+    ],
+    [
+     "persil",
+     "poivre"
+    ],
+    [
+     "beurre",
+     "champignons de paris"
+    ],
+    [
+     "bouillon",
+     "farine",
+     "lait"
+    ],
+    [],
+    [],
+    [
+     "citron",
+     "crème fraîche"
+    ]
+   ]
+  },
+  "28919": {
+   "prep": 25,
+   "rest": 1440,
+   "cook": 0,
+   "kit": [
+    "four",
+    "réfrigérateur",
+    "saladier",
+    "fourchette",
+    "fouet",
+    "cuillère en bois",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "biscuits à la cuillère",
+     "lait"
+    ],
+    [
+     "framboises",
+     "sucre roux"
+    ],
+    [
+     "oeuf"
+    ],
+    [
+     "mascarpone",
+     "oeuf",
+     "sucre roux",
+     "sucre vanillé"
+    ],
+    [
+     "oeuf"
+    ],
+    [
+     "framboises"
+    ],
+    []
+   ],
+   "minimum": true
+  },
+  "29544": {
+   "prep": 60,
+   "rest": 70,
+   "cook": 10,
+   "kit": [
+    "four",
+    "saladier",
+    "cuillère en bois",
+    "pinceau",
+    "rouleau à pâtisserie",
+    "plaque de cuisson",
+    "balance de cuisine",
+    "verre"
+   ],
+   "steps": [
+    [
+     "farine"
+    ],
+    [
+     "levure",
+     "sucre",
+     "eau"
+    ],
+    [],
+    [],
+    []
+   ],
+   "minimum": true,
+   "unit": "pâtes fines",
+   "note": "Prévoir 10 min pour la levure puis au moins 1 h de levée."
+  },
+  "29711": {
+   "prep": 30,
+   "rest": 0,
+   "cook": 190,
+   "kit": [
+    "cocotte",
+    "couteau",
+    "cuillère en bois",
+    "planche à découper",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "boeuf",
+     "oignon",
+     "lard fumé"
+    ],
+    [
+     "beurre"
+    ],
+    [],
+    [],
+    [],
+    [
+     "cassonade"
+    ],
+    [
+     "sel",
+     "bouquet garni",
+     "bière brune"
+    ],
+    [
+     "moutarde",
+     "pain d'épices"
+    ],
+    [],
+    []
+   ]
+  },
+  "29896": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "casserole",
+    "saladier",
+    "cuillère en bois",
+    "moule à tarte",
+    "bol",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "beurre",
+     "cerises",
+     "farine",
+     "lait",
+     "oeuf",
+     "sel",
+     "sucre en poudre",
+     "sucre vanillé"
+    ],
+    [
+     "beurre",
+     "cerises"
+    ],
+    [
+     "sucre glace"
+    ]
+   ]
+  },
+  "30283": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 45,
+   "kit": [
+    "four",
+    "poêle",
+    "saladier",
+    "fourchette",
+    "rouleau à pâtisserie",
+    "fouet",
+    "plat à tourte",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "pâte brisée"
+    ],
+    [
+     "beurre"
+    ],
+    [
+     "lardons"
+    ],
+    [
+     "crème",
+     "lait",
+     "oeuf"
+    ],
+    [],
+    [
+     "muscade",
+     "poivre",
+     "sel"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "30622": {
+   "prep": 20,
+   "rest": 0,
+   "cook": 15,
+   "kit": [
+    "four",
+    "batteur électrique",
+    "casserole",
+    "saladier",
+    "spatule",
+    "cuillère en bois",
+    "fouet",
+    "papier sulfurisé",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "beurre doux",
+     "eau"
+    ],
+    [
+     "farine",
+     "levure chimique",
+     "sel"
+    ],
+    [],
+    [],
+    [
+     "oeuf",
+     "sucre semoule"
+    ],
+    [],
+    [],
+    [
+     "sucre semoule"
+    ],
+    []
+   ],
+   "unit": "chouquettes"
+  },
+  "31190": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "saladier",
+    "grille à pâtisserie",
+    "moule à manqué",
+    "cuillère en bois",
+    "couteau",
+    "moule à cake",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "oeuf",
+     "sucre"
+    ],
+    [
+     "beurre",
+     "farine",
+     "levure"
+    ],
+    [
+     "banane"
+    ],
+    [
+     "vanille",
+     "rhum"
+    ],
+    [],
+    []
+   ]
+  },
+  "31639": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "saladier",
+    "cuillère en bois",
+    "papier sulfurisé",
+    "rouleau à pâtisserie",
+    "moule à tarte",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "farine",
+     "sel",
+     "sucre"
+    ],
+    [
+     "beurre",
+     "farine"
+    ],
+    [
+     "sel",
+     "eau"
+    ],
+    []
+   ],
+   "unit": "pâte"
+  },
+  "35195": {
+   "prep": 5,
+   "rest": 0,
+   "cook": 15,
+   "kit": [
+    "casserole",
+    "saladier",
+    "fouet",
+    "cuillère en bois",
+    "balance de cuisine",
+    "verre"
+   ],
+   "steps": [
+    [
+     "sucre",
+     "jaune d'oeuf"
+    ],
+    [
+     "farine",
+     "lait",
+     "sucre"
+    ],
+    [
+     "farine",
+     "lait",
+     "sucre",
+     "vanille"
+    ],
+    [],
+    []
+   ]
+  },
+  "36310": {
+   "prep": 18,
+   "rest": 0,
+   "cook": 47,
+   "kit": [
+    "cocotte",
+    "couteau",
+    "planche à découper",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "beurre",
+     "huile"
+    ],
+    [
+     "filet mignon"
+    ],
+    [],
+    [
+     "crème",
+     "vin blanc",
+     "cube de bouillon"
+    ],
+    [
+     "moutarde"
+    ],
+    [],
+    [
+     "crème",
+     "poivre",
+     "sel"
+    ],
+    []
+   ]
+  },
+  "36386": {
+   "prep": 25,
+   "rest": "Quelques heures",
+   "cook": 0,
+   "kit": [
+    "robot pâtissier",
+    "réfrigérateur",
+    "saladier",
+    "fouet",
+    "plat à gratin",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "oeuf",
+     "sucre roux",
+     "sucre vanillé"
+    ],
+    [
+     "mascarpone"
+    ],
+    [
+     "oeuf"
+    ],
+    [
+     "café",
+     "amaretto"
+    ],
+    [
+     "spéculoos"
+    ],
+    [],
+    []
+   ]
+  },
+  "36392": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 10,
+   "kit": [
+    "couteau",
+    "économe",
+    "sauteuse",
+    "cuillère en bois",
+    "couvercle"
+   ],
+   "steps": [
+    [
+     "pomme de terre"
+    ],
+    [
+     "huile",
+     "pomme de terre"
+    ],
+    [
+     "curry",
+     "poivre",
+     "sel"
+    ],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "36610": {
+   "prep": 5,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "robot pâtissier",
+    "batteur électrique",
+    "réfrigérateur",
+    "cuillère en bois",
+    "fouet",
+    "papier sulfurisé",
+    "plaque de cuisson",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [],
+    [],
+    [],
+    [],
+    [
+     "blanc d'oeuf"
+    ],
+    [
+     "sucre semoule"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "cookText": "30 à 60 min",
+   "unit": "pièces"
+  },
+  "39907": {
+   "prep": 5,
+   "rest": 0,
+   "cook": 10,
+   "kit": [
+    "four",
+    "saladier",
+    "grille à pâtisserie",
+    "plaque de cuisson",
+    "balance de cuisine",
+    "cuillère à glace"
+   ],
+   "steps": [
+    [
+     "farine",
+     "levure",
+     "sel",
+     "sucre roux",
+     "sucre vanillé"
+    ],
+    [
+     "beurre"
+    ],
+    [
+     "miel",
+     "oeuf"
+    ],
+    [],
+    [
+     "pépites de chocolat"
+    ],
+    [],
+    [],
+    [],
+    []
+   ],
+   "unit": "pièces"
+  },
+  "49665": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 2,
+   "kit": [
+    "saladier",
+    "louche",
+    "cuillère en bois",
+    "poêle à crêpes",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "farine",
+     "sel",
+     "sucre en poudre"
+    ],
+    [],
+    [
+     "farine",
+     "oeuf"
+    ],
+    [
+     "lait"
+    ],
+    []
+   ]
+  },
+  "49844": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 20,
+   "kit": [
+    "four",
+    "robot pâtissier",
+    "saladier",
+    "couvercle",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [],
+    [],
+    [],
+    [
+     "farine",
+     "levure chimique"
+    ],
+    [
+     "oeuf"
+    ],
+    [
+     "sucre"
+    ],
+    [
+     "farine",
+     "levure chimique"
+    ],
+    [],
+    []
+   ]
+  },
+  "55396": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 20,
+   "kit": [
+    "four",
+    "casserole",
+    "cuillère en bois",
+    "papier sulfurisé",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [],
+    [
+     "beurre",
+     "chocolat pâtissier"
+    ],
+    [],
+    [
+     "sucre"
+    ],
+    [
+     "oeuf",
+     "maïzena"
+    ],
+    [],
+    [],
+    [
+     "chocolat pâtissier"
+    ]
+   ]
+  },
+  "57330": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 10,
+   "kit": [
+    "four",
+    "saladier",
+    "grille à pâtisserie",
+    "tamis",
+    "papier sulfurisé",
+    "plaque de cuisson",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "beurre",
+     "sucre semoule",
+     "sucre brun"
+    ],
+    [
+     "oeuf"
+    ],
+    [
+     "farine",
+     "levure",
+     "sel"
+    ],
+    [],
+    [
+     "chocolat"
+    ],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "unit": "cookies"
+  },
+  "63868": {
+   "prep": 120,
+   "rest": 270,
+   "cook": 15,
+   "kit": [
+    "four",
+    "congélateur",
+    "réfrigérateur",
+    "casserole",
+    "saladier",
+    "papier sulfurisé",
+    "rouleau à pâtisserie",
+    "bol",
+    "cuillère en bois",
+    "spatule",
+    "fourchette",
+    "passoire",
+    "poêle à crêpes",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [],
+    [],
+    [],
+    [],
+    [
+     "beurre",
+     "farine",
+     "levure chimique",
+     "oeuf",
+     "sucre en poudre",
+     "poudre de noisette"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     "pralin",
+     "pralinoise",
+     "crêpe dentelle"
+    ],
+    [],
+    [],
+    [],
+    [
+     "chocolat noir",
+     "crème"
+    ],
+    [
+     "alcool"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "minimum": true,
+   "note": "Prévoir 30 min au froid pour le croustillant puis au moins 4 h pour le gâteau."
+  },
+  "69412": {
+   "prep": 5,
+   "rest": 0,
+   "cook": 36,
+   "kit": [
+    "poêle",
+    "saladier",
+    "grille à pâtisserie",
+    "cuillère en bois",
+    "fouet",
+    "louche",
+    "poêle à crêpes",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "farine",
+     "levure chimique",
+     "sel",
+     "sucre"
+    ],
+    [
+     "lait"
+    ],
+    [],
+    [
+     "beurre"
+    ],
+    [
+     "sel"
+    ],
+    [],
+    []
+   ],
+   "unit": "pancakes"
+  },
+  "72591": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 0,
+   "kit": [
+    "blender",
+    "mixeur",
+    "presse-agrumes"
+   ],
+   "steps": [
+    [
+     "banane",
+     "kiwi"
+    ],
+    [
+     "orange",
+     "lait de soja"
+    ]
+   ],
+   "note": "Un blender ou un mixeur suffit."
+  },
+  "72593": {
+   "prep": 20,
+   "rest": 0,
+   "cook": 155,
+   "kit": [
+    "four",
+    "cocotte",
+    "poêle",
+    "casserole",
+    "couteau",
+    "passoire",
+    "économe",
+    "plat à gratin",
+    "plaque de cuisson",
+    "cuillère en bois",
+    "râpe",
+    "planche à découper",
+    "balance de cuisine",
+    "plat"
+   ],
+   "steps": [
+    [
+     "oignon"
+    ],
+    [
+     "cannelle",
+     "huile d'olive",
+     "miel",
+     "poivre",
+     "sel",
+     "tomate"
+    ],
+    [
+     "aubergine",
+     "sel"
+    ],
+    [
+     "pomme de terre"
+    ],
+    [],
+    [],
+    [],
+    [
+     "boeuf haché"
+    ],
+    [],
+    [],
+    [
+     "beurre",
+     "farine"
+    ],
+    [
+     "lait"
+    ],
+    [
+     "muscade",
+     "poivre",
+     "sel"
+    ],
+    [],
+    []
+   ]
+  },
+  "81273": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 35,
+   "kit": [
+    "four",
+    "fourchette",
+    "cuillère en bois",
+    "pinceau",
+    "plat"
+   ],
+   "steps": [
+    [
+     "pâte brisée"
+    ],
+    [
+     "lardons",
+     "oeuf",
+     "crème",
+     "curry",
+     "muscade",
+     "piment d'espelette"
+    ],
+    [
+     "fromage râpé"
+    ]
+   ]
+  },
+  "81518": {
+   "prep": 5,
+   "rest": 0,
+   "cook": 10,
+   "kit": [
+    "poêle",
+    "saladier",
+    "fouet",
+    "cuillère en bois",
+    "louche",
+    "poêle à crêpes",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "oeuf",
+     "sucre"
+    ],
+    [
+     "huile"
+    ],
+    [
+     "farine",
+     "levure"
+    ],
+    [
+     "farine",
+     "lait"
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  "82641": {
+   "prep": 15,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "sauteuse",
+    "cuillère en bois",
+    "couvercle",
+    "couteau",
+    "planche à découper"
+   ],
+   "steps": [
+    [
+     "ail",
+     "huile d'olive"
+    ],
+    [
+     "paupiette de veau"
+    ],
+    [
+     "fond de veau",
+     "vin blanc",
+     "eau"
+    ],
+    [
+     "moutarde de dijon",
+     "vinaigre balsamique"
+    ],
+    [],
+    []
+   ]
+  },
+  "94891": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 0,
+   "kit": [
+    "saladier",
+    "bol",
+    "balance de cuisine",
+    "presse-agrumes",
+    "carafe"
+   ],
+   "steps": [
+    [
+     "citron",
+     "sucre en poudre"
+    ],
+    [
+     "eau gazeuse"
+    ]
+   ]
+  },
+  "166352": {
+   "prep": 10,
+   "rest": 0,
+   "cook": 30,
+   "kit": [
+    "four",
+    "casserole",
+    "saladier",
+    "grille à pâtisserie",
+    "moule à manqué",
+    "maryse",
+    "fouet",
+    "balance de cuisine"
+   ],
+   "steps": [
+    [
+     "beurre",
+     "chocolat pâtissier"
+    ],
+    [
+     "farine",
+     "oeuf",
+     "sucre en poudre"
+    ],
+    [
+     "beurre",
+     "chocolat pâtissier"
+    ],
+    [
+     "beurre",
+     "farine"
+    ],
+    [],
+    []
+   ]
+  }
+ },
+ "aliases": {
+  "filet de poulet": "blanc de poulet",
+  "œuf": "oeuf",
+  "carottes": "carotte",
+  "petite boîte de champignon (coupés)": "champignon",
+  "petit pot de crème fraîche": "crème fraîche",
+  "bouillon de légumes": "cube de bouillon",
+  "chocolat noir + 8 carrés (5 g)": "chocolat noir",
+  "oeufs": "oeuf",
+  "café noir non sucré": "café",
+  "paquet de lasagnes": "lasagnes",
+  "oignons jaunes": "oignon jaune",
+  "gousses d'ail": "ail",
+  "branche de céleri": "céleri",
+  "purée de tomate": "pulpe de tomate",
+  "feuilles de laurier": "feuille de laurier",
+  "muscade râpée": "muscade",
+  "pommes (des canada par exemple)": "pomme",
+  "beurre doux (le sortir 1/2 heure avant de commencer la recette)": "beurre doux",
+  "petite cuillère de cannelle en poudre": "cannelle",
+  "blancs d'oeuf": "blanc d'oeuf",
+  "aubergines": "aubergine",
+  "pommes de terre": "pomme de terre",
+  "tomates (+/- une demie brique de coulis de tomate)": "tomate",
+  "huile d'olive (je la prends au basilic)": "huile d'olive",
+  "petite cuillère de cannelle": "cannelle",
+  "filets mignons de porc": "filet mignon",
+  "pâtes feuilletées": "pâte feuilletée",
+  "tranches de jambon blanc": "jambon blanc",
+  "jaunes d'oeuf": "jaune d'oeuf",
+  "sucre de canne roux (ou cassonade)": "sucre de canne",
+  "levure traditionnelle": "levure",
+  "tranches de saumon fumé": "saumon fumé",
+  "courgettes": "courgette",
+  "crème fraîche épaisse": "crème fraîche",
+  "petite gousse d'ail": "ail",
+  "sucre blanc": "sucre",
+  "huile ou de beurre fondu": "huile",
+  "bonne cuillère à café de levure": "levure",
+  "pomme de terre belle de fontenay": "pomme de terre",
+  "pommes (selon la grosseur)": "pomme",
+  "citrons de taille moyenne": "citron",
+  "cannelle en poudre": "cannelle",
+  "gingembre en poudre": "gingembre",
+  "d'extrait d'amande amère": "extrait d'amande amère",
+  "jaune d'oeuf pour dorer": "jaune d'oeuf",
+  "boîtes de pulpes de tomate": "pulpe de tomate",
+  "chorizo (doux ou extra fort selon votre goût)": "chorizo",
+  "pot d'olives vertes dénoyautées": "olives vertes",
+  "oignons": "oignon",
+  "bouquet de basilic": "basilic",
+  "gousse d'ail": "ail",
+  "paquet de sucre vanillé": "sucre vanillé",
+  "paquet de levure chimique": "levure chimique",
+  "verre d'huile de colza": "huile de colza",
+  "pommes": "pomme",
+  "olives vertes dénoyautées": "olives vertes",
+  "boeuf pour bourguignon": "boeuf",
+  "beurre ou 3 cuillères à soupe d'huile": "beurre",
+  "champignons de paris (en boîte)": "champignons de paris",
+  "beurre + une noix pour le moule": "beurre",
+  "yaourt bulgare": "yaourt",
+  "pot de yaourt de farine": "farine",
+  "noix de beurre": "beurre",
+  "grosses cuillères à soupe de farine": "farine",
+  "dés de jambon ou 4 tranches de jambon ou lardons": "dés de jambon",
+  "riz blanc rond": "riz blanc",
+  "zeste de citron": "citron",
+  "orange ou de clémentine": "orange",
+  "tomates fraîches ou pelées": "tomate",
+  "cuillères de lait": "lait",
+  "pâtes brisées": "pâte brisée",
+  "pot de yaourt nature": "yaourt nature",
+  "pot d'huile de colza": "huile de colza",
+  "pots de sucre semoule": "sucre semoule",
+  "pots de farine": "farine",
+  "zeste de citron jaune": "citron",
+  "beurre en dés et en pommade": "beurre",
+  "sucre (si pâte sucrée)": "sucre",
+  "eau ou de lait tiède": "eau",
+  "gousse de vanille": "vanille",
+  "champignons de paris surgelés": "champignons de paris",
+  "persil haché": "persil",
+  "gousses d'ail écrasées": "ail",
+  "chili en poudre": "chili",
+  "grosse boîte de haricots rouges égouttés": "haricots rouges",
+  "persil pour décorer": "persil",
+  "oeufs entiers": "oeuf",
+  "beurre doux (+ 50 g pour beurrer les moules)": "beurre doux",
+  "feuilles de gélatine": "gélatine",
+  "gousse de vanille ou extrait de vanille": "vanille",
+  "pommes (ou 3 poires)": "pomme",
+  "farine tamisée": "farine",
+  "beurre fondu": "beurre",
+  "grand-marnier ou de rhum": "grand-marnier",
+  "pavés de saumon frais": "saumon frais",
+  "champignons de paris frais": "champignons de paris",
+  "brins d'aneth": "aneth",
+  "citron jaune": "citron",
+  "poivre du moulin": "poivre",
+  "blancs de poulet sans la peau": "blanc de poulet",
+  "champignons de paris émincés": "champignons de paris",
+  "cube de bouillon de volaille dissout dans 1/2 verre d'eau": "cube de bouillon",
+  "échalotes émincée": "échalote",
+  "rase de sucre semoule": "sucre semoule",
+  "tasses de café noir assez fort": "café",
+  "cacao en poudre non sucré": "cacao",
+  "boeuf maigre à braiser (paleron, gîte, hampe, etc ...)": "boeuf",
+  "bière brune (pelforth brune pour un goût délicat, ou leffe brune pour un goût plus sucré)": "bière brune",
+  "lard fumé entier (pas des lardons sous vide)": "lard fumé",
+  "tranches de pains d'épices (si possible maison)": "pain d'épices",
+  "sel de guérande": "sel",
+  "boîtes de thon (moyennes)": "thon",
+  "tomates rondes": "tomate",
+  "moutarde (fine et forte !)": "moutarde",
+  "crème fraîche semi-liquide ou épaisse": "crème fraîche",
+  "poivre + 5 baies": "poivre",
+  "rouleau de pâte feuilletée": "pâte feuilletée",
+  "endives": "endive",
+  "crottins de chavignol": "crottin de chavignol",
+  "cerises fraîches ou surgelées": "cerises",
+  "beurre semi-sel + 20 g pour le moule": "beurre",
+  "pilons de poulet (fermier de préférence)": "pilon de poulet",
+  "boîtes de concentré de tomates": "concentré de tomates",
+  "cubes de bouillon de boeuf": "bouillon de boeuf",
+  "tomates": "tomate",
+  "navets": "navet",
+  "grosse boîte de poire": "poire",
+  "oeufs + 1 jaune (pas obligé)": "oeuf",
+  "beurre + 15 g pour la plaque": "beurre",
+  "poulet coupé en 6 morceaux": "poulet",
+  "poivrons (verts et rouges)": "poivron",
+  "oignons émincés": "oignon",
+  "poivrons de couleurs différentes": "poivron",
+  "herbes de provence (facultatif)": "herbes de provence",
+  "parmesan environ": "parmesan",
+  "levure en poudre": "levure",
+  "miel (d'un goût assez fort, bruyère par exemple)": "miel",
+  "lait chaud": "lait",
+  "muscade ...": "muscade",
+  "écorce d'orange": "orange",
+  "cuisses de canard confites": "cuisse de canard",
+  "échalotes": "échalote",
+  "pommes de terre (bintje)": "pomme de terre",
+  "poires conférences bien mûres": "poire",
+  "chocolat spécial dessert": "chocolat",
+  "bouteille de vin blanc sec": "vin blanc sec",
+  "huile d'olive (ou beurre)": "huile d'olive",
+  "échalotes (ou à défaut, oignons)": "échalote",
+  "branche de thym": "thym",
+  "morceau de sucre (facultatif)": "sucre",
+  "carotte (facultatif mais... le lapin aime bien la carotte!)": "carotte",
+  "haricots rouges en boîte": "haricots rouges",
+  "tomates pelées en boîte": "tomates pelées",
+  "poireaux": "poireau",
+  "morceau de paleron ou de bourguignon lkg": "paleron",
+  "tranche de lard coupée en dés": "lard",
+  "petite boîte de concentré de tomates": "concentré de tomates",
+  "tablette de bouillon de boeuf": "bouillon de boeuf",
+  "tranches de jambon": "jambon",
+  "crème fraîche liquide épaisse (1 pot)": "crème fraîche liquide",
+  "ail 2 à 3 gousses (selon la grosseur)": "ail",
+  "gruyère râpé (1 sachet)": "gruyère râpé",
+  "noisette de beurre": "beurre",
+  "rase de miel": "miel",
+  "citron non traité": "citron",
+  "paquet de levure": "levure",
+  "bananes ou 2 grandes": "banane",
+  "poivrons de couleur rouge et vert": "poivron",
+  "tomates bien mûres": "tomate",
+  "brin de thym": "thym",
+  "filet mignon de porc de 600 à 700 g environ": "filet mignon",
+  "champignons en boîte": "champignon",
+  "pommes de terre à chair ferme": "pomme de terre",
+  "tour de moulin de poivre": "poivre",
+  "oeufs (4 si petits)": "oeuf",
+  "sucre roux (à doser en fonction du sucre des framboises)": "sucre roux",
+  "framboises (fraîches ou surgelées)": "framboises",
+  "thon en boîte": "thon",
+  "oeufs (blancs en neige)": "oeuf",
+  "verre de lait": "lait",
+  "verre d'huile": "huile",
+  "girofle ...": "girofle",
+  "de citron (orange ou mandarine)": "citron",
+  "jaune d'oeuf (mélangé à un peu d'eau)": "jaune d'oeuf",
+  "fines tranches de lard": "lard",
+  "bonne pincée de sel": "sel",
+  "bananes moyennes mûres (plus elles sont mûres, mieux c'est)": "banane",
+  "bananes": "banane",
+  "bûche de fromage de chèvre": "fromage de chèvre",
+  "poudre de noisette (ou, à la limite, de la poudre d'amandes)": "poudre de noisette",
+  "farine rases": "farine",
+  "pralinoise (voir la photo...poulain 1848)": "pralinoise",
+  "de crêpe dentelle (” gavottes ”, voir photo) soit 9 petits papiers dorés (il y en a 12 au total et le paquet complet fait 125 g)": "crêpe dentelle",
+  "pralin (marque vahiné, c'est de la nougatine concassée finement, ce produit n'est pas indispensable)": "pralin",
+  "crème entière (liquide ou pas, celle que vous savez monter en chantilly)": "crème",
+  "chocolat noir (52% cacao)": "chocolat noir",
+  "liqueur de menthe (ricqlès, ou à défaut get 27 voire sirop de menthe, 1 cuillère à soupe)": "liqueur de menthe",
+  "pomme reinette du vigan ou pomme verte": "pomme",
+  "tranches de magrets de canard fumé": "magret de canard fumé",
+  "rondelle de pain de mie grillé": "pain de mie",
+  "tranche de foie gras (prêt à consommer)": "foie gras",
+  "calvados ou alcool de pomme": "calvados",
+  "crevettes roses": "crevette rose",
+  "levure de boulangerie express": "levure",
+  "eau tiède": "eau",
+  "dl de crème fraîche": "crème fraîche",
+  "paupiettes de veau": "paupiette de veau",
+  "pommes golden": "pomme",
+  "reblochon bien fait (lorsqu'on appuie sur le côté du reblochon, le doigt doit s'enfoncer un peu)": "reblochon",
+  "rôti de porc de 600 grammes environ": "rôti de porc",
+  "moutarde de dijon forte (quantité selon votre goût)": "moutarde de dijon",
+  "grosse poignée de cerneau de noix": "cerneau de noix",
+  "oeufs frais": "oeuf",
+  "levure chimique + 1 cuillère à café de bicarbonate (facultatif)": "levure chimique",
+  "bonne pincée de sel fin": "sel",
+  "beurre très mou (ou fondu et refroidi)": "beurre",
+  "extrait de vanille ou sucre vanillé (1 cuillère à café)": "sucre vanillé",
+  "miel liquide (facultatif)": "miel liquide",
+  "demis de poires au sirop": "poire"
+ },
+ "images": {
+  "blanc de poulet": "20180315/77988_w115h115cx2550cy2550cxt0cyt0cxb5100cyb5100.webp",
+  "crème fraîche allégée": "20170621/68926_w115h115cxt0cyt0cxb700cyb700.webp",
+  "oignon jaune": "20170621/68940_w40h40c1cxt0cyt0cxb300cyb300.webp",
+  "cumin": "20170607/67483_w40h40c1cx350cy350.webp",
+  "curry": "20170607/67368_w40h40c1cx350cy350.webp",
+  "pâte brisée": "20170607/67610_w115h115c1cx350cy350.webp",
+  "oeuf": "20220126/128066_w115h115c1cx1140cy1140cxt0cyt0cxb2280cyb2280.webp",
+  "crème": "20170607/67440_w115h115c1cx350cy350.webp",
+  "lardons": "20170607/67383_w40h40c1cx350cy350.webp",
+  "muscade": "20170607/67662_w40h40c1cx350cy350.webp",
+  "piment d'espelette": "20170621/69123_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "poivre": "20170607/67563_w40h40c1cx350cy350.webp",
+  "fromage râpé": "20170607/67732_w40h40c1cx1484cy1346.webp",
+  "sucre vanillé": "20170607/67644_w115h115cx350cy350.webp",
+  "chocolat noir": "20170607/67423_w40h40c1cx350cy350.webp",
+  "yaourt nature": "20170607/67499_w115h115c1cx350cy350.webp",
+  "sucre": "20170607/67691_w40h40c1cx350cy350.webp",
+  "huile de tournesol": "20170621/69067_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "farine": "20170607/67682_w40h40c1cx350cy350.webp",
+  "levure chimique": "20170607/67355_w40h40c1cx350cy350.webp",
+  "citron": "20170607/67457_w115h115cx350cy350.webp",
+  "sucre en poudre": "20170607/67377_w115h115cx350cy350.webp",
+  "eau gazeuse": "20170607/67417_w115h115cx350cy350.webp",
+  "lait de soja": "20170621/69083_w115h115cxt0cyt0cxb700cyb700.webp",
+  "kiwi": "20170607/67631_w115h115cx350cy350.webp",
+  "banane": "20170607/67637_w40h40c1cx350cy350.webp",
+  "orange": "20170607/67729_w40h40c1cx350cy350.webp",
+  "blanquette de veau": "20171201/75710_w115h115cx2500cy1572cxt0cyt0cxb5000cyb3144.webp",
+  "bouillon de poule": "20170621/68969_w115h115cxt0cyt0cxb700cyb700.webp",
+  "champignon": "20170607/67739_w115h115cx350cy350.webp",
+  "jaune d'oeuf": "20171128/75634_w115h115cx1250cy1250cxt0cyt0cxb2500cyb2500.webp",
+  "vin blanc": "20170607/67771_w115h115cx350cy350.webp",
+  "cube de bouillon": "20170607/67643_w40h40c1cx350cy350.webp",
+  "carotte": "20170607/67370_w40h40c1cx350cy350.webp",
+  "crème fraîche": "20170607/67763_w40h40c1cx350cy350.webp",
+  "beurre doux": "20201201/116000_w40h40c1cx912cy821cxt0cyt0cxb1824cyb1643.webp",
+  "sucre semoule": "20170621/68916_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "mascarpone": "20170607/67742_w115h115cx350cy350.webp",
+  "café": "20170607/67609_w115h115cx350cy350.webp",
+  "sucre roux": "20170607/67530_w40h40c1cx350cy350.webp",
+  "biscuits à la cuillère": "20170621/68934_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "cacao amer": "20170607/67774_w40h40c1cx350cy350.webp",
+  "ail": "20170607/67514_w115h115cx350cy350.webp",
+  "céleri": "20170607/67731_w115h115cx350cy350.webp",
+  "boeuf haché": "20170607/67692_w115h115cx350cy350.webp",
+  "eau": "20190308/88958_w115h115cx150cy150cxt0cyt0cxb300cyb300.webp",
+  "basilic": "20170607/67553_w115h115cx350cy350.webp",
+  "parmesan": "20170607/67344_w115h115cx350cy350.webp",
+  "lait": "20170607/67388_w115h115cx350cy350.webp",
+  "huile d'olive": "20220114/127365_w40h40c1cx411cy411cxt0cyt0cxb822cyb822.png",
+  "viande": "20170607/67442_w40h40c1cx350cy350.webp",
+  "vin rouge": "20170607/67416_w40h40c1cx350cy350.webp",
+  "sel": "20170607/67687_w40h40c1cx350cy350.webp",
+  "thym": "20170607/67735_w40h40c1cx350cy350.webp",
+  "tomate": "20170607/67459_w40h40c1cx350cy350.webp",
+  "feuille de laurier": "20170621/68932_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "beurre": "20201201/115998_w40h40c1cx912cy821cxt0cyt0cxb1824cyb1643.webp",
+  "pomme": "20170607/67365_w115h115cx350cy350.webp",
+  "cassonade": "20170607/67379_w115h115cx350cy350.webp",
+  "cannelle": "20170607/67747_w115h115cx350cy350.webp",
+  "farine de blé": "20170621/69041_w40h40c1cxt0cyt0cxb300cyb300.webp",
+  "blanc d'oeuf": "20171128/75633_w115h115cx1744cy1466cxt0cyt0cxb3488cyb2932.webp",
+  "pomme de terre": "20170607/67419_w115h115cx350cy350.webp",
+  "oignon": "20170607/67621_w40h40c1cx350cy350.webp",
+  "miel": "20170607/67597_w40h40c1cx350cy350.webp",
+  "aubergine": "20170607/67479_w40h40c1cx350cy350.webp",
+  "filet mignon": "20170607/67706_w115h115cx350cy350.webp",
+  "pâte feuilletée": "20170607/67348_w115h115cx258cy258.webp",
+  "jambon blanc": "20170607/67392_w40h40c1cx350cy350.webp",
+  "gruyère râpé": "20170607/67500_w40h40c1cx350cy350.webp",
+  "levure": "20170607/67565_w40h40c1cx350cy350.webp",
+  "pépites de chocolat": "20170622/69203_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "saumon fumé": "20170607/67460_w115h115cx350cy350.webp",
+  "menthe": "20170607/67345_w115h115cx2478cy1620.webp",
+  "aneth": "20170607/67431_w40h40c1cx350cy350.webp",
+  "courgette": "20170607/67437_w40h40c1cx350cy262.webp",
+  "huile": "20220117/127496_w40h40c1cx411cy411cxt0cyt0cxb822cyb822.png",
+  "crème liquide": "20170607/67338_w115h115cx350cy350.webp",
+  "sucre glace": "20170607/67532_w115h115cx350cy350.webp",
+  "maïzena": "20170607/67578_w40h40c1cx350cy350.webp",
+  "quatre-épices": "20170607/67508_w40h40c1cx350cy350.webp",
+  "amandes en poudre": "20170607/67694_w115h115cx2056cy1512.webp",
+  "extrait d'amande amère": "20170621/68946_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "fèves": "20170607/67507_w40h40c1cx350cy350.webp",
+  "sauté de veau": "20210114/117257_w115h115cx866cy866cxt0cyt0cxb1732cyb1732.webp",
+  "pulpe de tomate": "20170607/67376_w115h115cx350cy350.webp",
+  "chorizo": "20170607/67539_w115h115cx350cy350.webp",
+  "olives vertes": "20170607/67566_w115h115cx350cy350.webp",
+  "bouquet garni": "20170607/67407_w115h115cx350cy350.webp",
+  "huile de colza": "20170621/68933_w115h115cxt0cyt0cxb700cyb700.webp",
+  "dés de jambon": "20170607/67738_w115h115cx350cy350.webp",
+  "boeuf": "20170607/67515_w115h115cx350cy350.webp",
+  "champignons de paris": "20170621/68980_w115h115cxt0cyt0cxb700cyb700.webp",
+  "chocolat pâtissier": "20170621/68985_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "yaourt": "20170607/67473_w40h40c1cx350cy350.webp",
+  "riz blanc": "20170621/68967_w115h115cxt0cyt0cxb700cyb700.webp",
+  "viande hachée": "20170607/67611_w115h115cx350cy350.webp",
+  "herbes de provence": "20170607/67728_w115h115cx2144cy1424.webp",
+  "purée": "20170621/69141_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "vanille": "20170607/67724_w40h40c1cx350cy350.webp",
+  "persil": "20170607/67650_w40h40c1cx350cy350.webp",
+  "bouillon": "20170607/67659_w40h40c1cx350cy350.webp",
+  "concentré de tomates": "20170607/67606_w115h115cx350cy350.webp",
+  "bouillon de boeuf": "20170621/68971_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "chili": "20170607/67646_w40h40c1cx350cy350.webp",
+  "haricots rouges": "20170607/67674_w40h40c1cx350cy350.webp",
+  "cumin en poudre": "20170621/69021_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "rhum": "20170607/67743_w40h40c1cx350cy350.webp",
+  "crème fraîche liquide": "20170621/68925_w115h115cxt0cyt0cxb700cyb700.webp",
+  "gélatine": "20170607/67647_w40h40c1cx350cy350.webp",
+  "grand-marnier": "20241112/155787_w115h115cx83cy83cxt0cyt0cxb166cyb166.webp",
+  "saumon frais": "20170607/67773_w115h115cx350cy350.webp",
+  "tomates cerise": "20170607/67652_w40h40c1cx350cy350.webp",
+  "estragon": "20170607/67546_w115h115cx350cy350.webp",
+  "échalote": "20170607/67402_w115h115cx3008cy2000.webp",
+  "moutarde": "20171121/75409_w40h40c1cx350cy350cxt0cyt0cxb700cyb700.webp",
+  "maroilles": "20170607/67531_w115h115cx350cy350.webp",
+  "sucre en grain": "20100101/ingredient_default_w115h115.webp",
+  "cacao": "20170607/67369_w115h115cx350cy350.webp",
+  "amaretto": "20170621/68951_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "spéculoos": "20170607/67424_w40h40c1cx350cy350.webp",
+  "beurre tendre": "20170621/68920_w40h40c1cxt0cyt0cxb300cyb300.webp",
+  "sucre fin": "20170621/68915_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "bière brune": "20170607/67552_w115h115cx350cy350.webp",
+  "lard fumé": "20170607/67756_w40h40c1cx350cy350.webp",
+  "pain d'épices": "20170607/67712_w40h40c1cx350cy350.webp",
+  "thon": "20170607/67518_w115h115cx350cy350.webp",
+  "endive": "20170607/67408_w115h115cx350cy350.webp",
+  "crottin de chavignol": "20170623/69238_w115h115cxt0cyt0cxb2768cyb2408.webp",
+  "cerises": "20170607/67491_w115h115cx350cy350.webp",
+  "pilon de poulet": "20170621/69122_w115h115cxt0cyt0cxb700cyb700.webp",
+  "épices à couscous": "20210118/117379_w115h115cx866cy866cxt0cyt0cxb1732cyb1732.webp",
+  "navet": "20170607/67703_w115h115cx350cy350.webp",
+  "harissa": "20170607/67510_w40h40c1cx350cy350.webp",
+  "pois chiches": "20170621/69132_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "merguez": "20170607/67395_w40h40c1cx350cy350.webp",
+  "pâte sablée": "20170607/67493_w115h115cx350cy350.webp",
+  "poire": "20170607/67498_w115h115cx350cy350.webp",
+  "noix": "20170607/67764_w40h40c1cx350cy350.webp",
+  "poulet": "20170607/67769_w115h115cx350cy350.webp",
+  "poivron": "20170607/67464_w40h40c1cx350cy350.webp",
+  "sucre brun": "20240806/153189_w115h115cx72cy102cxt0cyt0cxb145cyb204.webp",
+  "chocolat": "20170607/67456_w40h40c1cx350cy350.webp",
+  "noisettes": "20170607/67496_w115h115cx350cy350.webp",
+  "amandes": "20170607/67684_w115h115cx350cy350.webp",
+  "noix de coco": "20170607/67656_w115h115cx350cy350.webp",
+  "gingembre": "20170607/67668_w40h40c1cx350cy350.webp",
+  "clou de girofle": "20170607/67585_w40h40c1cx1335cy864.webp",
+  "cuisse de canard": "20170621/69017_w115h115cxt0cyt0cxb700cyb700.webp",
+  "lapin": "20170607/67616_w115h115cx350cy350.webp",
+  "vin blanc sec": "20170607/67422_w115h115cx350cy350.webp",
+  "moutarde de dijon": "20170621/69095_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "tomates pelées": "20170607/67551_w115h115c1cx350cy350.webp",
+  "poudre à chili": "20181018/83300_w40h40c1cx2400cy2400cxt0cyt0cxb4800cyb4800.png",
+  "jus de citron": "20231211/147331_w115h115cx540cy540cxt0cyt0cxb1080cyb1080.webp",
+  "poireau": "20170607/67489_w40h40c1cx350cy350.webp",
+  "paleron": "20210225/118183_w115h115cx537cy536cxt0cyt0cxb1074cyb1072.png",
+  "lard": "20170607/67645_w115h115cx350cy350.webp",
+  "matière grasse": "20100101/ingredient_default_w115h115.webp",
+  "laurier": "20170607/67707_w115h115cx350cy350.webp",
+  "sauge": "20170607/67354_w115h115cx350cy350.webp",
+  "jambon": "20170607/67343_w40h40c1cx350cy350.webp",
+  "framboises": "20170607/67401_w115h115cx350cy350.webp",
+  "sirop de sucre de canne": "20100101/ingredient_default_w115h115.webp",
+  "sucre de canne": "20170621/68913_w40h40c1cxt0cyt0cxb700cyb700.webp",
+  "crème épaisse": "20170619/68884_w115h115cxt0cyt0cxb700cyb700.webp",
+  "girofle": "20170607/67529_w115h115cx350cy350.webp",
+  "fromage de chèvre": "20170607/67447_w115h115cx350cy350.webp",
+  "bicarbonate": "20170607/67615_w40h40c1cx350cy350.webp",
+  "chèvre": "20170607/67397_w40h40c1cx350cy350.webp",
+  "liqueur de menthe": "20100101/ingredient_default_w115h115.webp",
+  "poudre de noisette": "20170607/67519_w115h115cx350cy350.webp",
+  "pralinoise": "20231214/147400_w115h115cx749cy693cxt0cyt0cxb1498cyb1386.jpeg",
+  "crêpe dentelle": "20221206/138227_w115h115cx621cy650cxt0cyt0cxb1242cyb1300.png",
+  "pralin": "20230102/139034_w40h40c1cx411cy411cxt0cyt0cxb822cyb822.png",
+  "alcool": "20210224/118146_w40h40c1cx1787cy2130cxt0cyt0cxb3574cyb4261.png",
+  "magret de canard fumé": "20180116/76803_w115h115cx2750cy2750cxt0cyt0cxb5500cyb5500.webp",
+  "pain de mie": "20170607/67589_w115h115cx350cy350.webp",
+  "foie gras": "20170607/67410_w115h115cx350cy350.webp",
+  "calvados": "20170607/67542_w40h40c1cx350cy525.webp",
+  "crevette rose": "20170607/67494_w115h115cx350cy350.webp",
+  "paupiette de veau": "20190304/88730_w115h115cx150cy150cxt0cyt0cxb300cyb300.webp",
+  "fond de veau": "20170607/67741_w40h40c1cx350cy350.webp",
+  "vinaigre balsamique": "20170607/67527_w40h40c1cx350cy350.webp",
+  "lardons fumés": "20170607/67477_w40h40c1cx350cy350.webp",
+  "reblochon": "20170607/67516_w40h40c1cx350cy350.webp",
+  "rôti de porc": "20180213/77543_w115h115cx2350cy2350cxt0cyt0cxb4700cyb4700.webp",
+  "cerneau de noix": "20170621/69102_w115h115cxt0cyt0cxb700cyb700.webp",
+  "amandes effilées": "20181018/83298_w115h115cx1900cy1900cxt0cyt0cxb3800cyb3800.webp",
+  "miel liquide": "20170607/67414_w40h40c1cx350cy350.webp",
+  "lasagnes": "20170607/67588_w40h40c1cx350cy350.webp",
+  "piment": "20170607/67581_w40h40c1cx261cy261.webp",
+  "anis vert": "20170607/67406_w40h40c1cx1402cy918.webp"
+ }
+}
