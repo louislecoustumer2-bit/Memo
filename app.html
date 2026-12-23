@@ -1929,7 +1929,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-23b';
+const MEMO_V='2026-12-23c';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -2577,10 +2577,9 @@ function lrAdd(newSet=false){
       $('.lr-sets').innerHTML=lrStories();
     }
     if(youtube){vClipDialog(id,null,'yt');return}
-    const input=document.createElement('input');
-    input.type='file';input.multiple=true;input.accept=vPick.accept;
-    input.onchange=()=>{if(input.files.length)vImportFiles(id,Array.from(input.files))};
-    dlg.close();input.click();
+    ui.vsetId=id;
+    dlg.close();
+    vPick.click();
   }
   $('#lr-file').onclick=()=>add(false);
   $('#lr-yt').onclick=()=>add(true);
