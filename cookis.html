@@ -1,3 +1,454 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a74730"><link rel="manifest" href="cookis.webmanifest"><title>Cookis</title><style>
-*{box-sizing:border-box}body{margin:0;background:#faf5ed;color:#35271f;font:16px system-ui}header,main{max-width:1000px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:38px;letter-spacing:-2px;margin:0;color:#a74730}a{color:#a74730}h2{font-size:28px}button{font:inherit;border:0;border-radius:12px;padding:10px 15px;background:#a74730;color:white;cursor:pointer}button:disabled{opacity:.35}nav{position:fixed;bottom:0;left:0;right:0;background:#fffaf4;display:flex;justify-content:center;gap:6px;padding:10px 5px max(12px,env(safe-area-inset-bottom));box-shadow:0 -4px 20px #0001}nav button{background:transparent;color:#59453a;flex:1;max-width:180px;padding:10px 4px}nav button.active{background:#a74730;color:white}main{padding-bottom:110px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.card{background:white;border-radius:22px;overflow:hidden;box-shadow:0 4px 20px #59341a12}.hero{height:170px;background:#f1ddc6;display:grid;place-items:center;font-size:70px;overflow:hidden}.hero img{width:100%;height:100%;object-fit:cover}.body{padding:18px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}input[type=number]{width:70px;padding:8px;border:1px solid #d5c6b7;border-radius:8px;font:inherit}li{margin:10px 0;line-height:1.5}.item{display:flex;gap:12px;align-items:center;background:white;border-radius:12px;padding:14px;margin:8px 0}.item input{width:20px;height:20px;accent-color:#a74730}.done{text-decoration:line-through;opacity:.5}small{color:#776557}details{margin-top:15px}summary{cursor:pointer;color:#a74730;font-weight:600}.muted{color:#776557}</style></head><body><header><h1>Cookis</h1><a href="./">← Mémo</a></header><main id="main"></main><nav id="nav"></nav><script>
-const recipes=[["Plats","Poulet curry et oignons",4,20,"poulet-curry-et-oignons-facile_13026","🍛",[["Filet de poulet",4,""],["Oignon",2,""],["Crème fraîche",50,"cl"],["Curry",null,""],["Cumin",null,""],["Piment",null,""],["Sel",null,""],["Poivre",null,""]],["Faire revenir les oignons émincés avec les épices.","Ajouter le poulet en dés et le faire dorer.","Incorporer la crème et poursuivre à feu doux jusqu’à cuisson complète."]],["Plats","Quiche lorraine au curry",6,45,"quiche-lorraine-au-curry_81273","🥧",[["Lardons",150,"g"],["Pâte brisée",1,""],["Œuf",3,""],["Crème fraîche",20,"cl"],["Fromage râpé",null,""],["Curry",null,""],["Sel",null,""],["Poivre",null,""],["Muscade",null,""],["Piment",null,""]],["Chauffer le four à 200 °C et garnir un moule de pâte.","Dorer les lardons puis les mélanger aux œufs, à la crème et aux épices.","Verser sur la pâte, couvrir de fromage et cuire environ 30 minutes."]],["Desserts","Mousse au chocolat",4,15,"mousse-au-chocolat-facile_13585","🍫",[["Chocolat noir",100,"g"],["Œuf",3,""],["Sucre vanillé",1,"sachet"]],["Faire fondre le chocolat au bain-marie.","Mélanger avec les jaunes et le sucre vanillé.","Incorporer les blancs montés en neige et réfrigérer au moins deux heures."]],["Desserts","Gâteau au yaourt",6,55,"gateau-au-yaourt-simple_26217","🍰",[["Sucre",150,"g"],["Huile de tournesol",10,"cl"],["Levure chimique",1,"sachet"],["Farine",200,"g"],["Œuf",3,""],["Yaourt nature",1,""]],["Fouetter les œufs et le sucre jusqu’à obtenir une mousse claire.","Ajouter progressivement l’huile et le yaourt.","Incorporer délicatement la farine tamisée avec la levure.","Verser dans un moule graissé et cuire à 180 °C pendant 40 à 45 minutes."]],["Boissons","Citronnade maison",4,10,"super-citronnade-maison_94891","🍋",[["Citron",4,""],["Sucre",50,"g"],["Eau gazeuse",100,"cl"]],["Presser les citrons et dissoudre le sucre dans leur jus.","Mélanger avec l’eau gazeuse dans une carafe et servir frais."]],["Boissons","Smoothie vitaminé",4,10,"smoothie-vitamine-du-petit-dejeuner_72591","🥝",[["Banane",2,""],["Orange",2,""],["Kiwi",4,""],["Lait de soja",25,"cl"]],["Peler les bananes et les kiwis puis les couper.","Presser les oranges et mixer leur jus avec les fruits et le lait de soja."]]];const photos=["https://assets.afcdn.com/recipe/20160405/6932_w150h150c1cx2125cy1414.webp","https://assets.afcdn.com/recipe/20211215/125894_w640cx1750cy1312cxt0cyt0cxb3500cyb2625.webp","https://assets.afcdn.com/recipe/20210311/118508_w150h150c1cx300cy168cxt0cyt0cxb600cyb337.webp","https://assets.afcdn.com/recipe/20130910/24225_w150h150c1cx1296cy968.webp","https://assets.afcdn.com/recipe/20130823/10336_w1024h768c1cx1367cy2128.jpg",""];const ratings=[[4.7,531],[4.9,11],[4.6,1342],[4.7,328],[4.6,24],[4.6,27]];const tabs=['Courses','Entrées','Plats','Desserts','Boissons'];let tab='Plats';let state={};try{state=JSON.parse(localStorage.getItem('cookis-v1'))||{}}catch{};state.portions??={};state.cart??={};state.checked??={};const save=()=>localStorage.setItem('cookis-v1',JSON.stringify(state));const qty=n=>Number(n.toFixed(2)).toLocaleString('fr-FR');const portion=i=>state.portions[i]||recipes[i][2];const source=r=>'https://www.marmiton.org/recettes/recette_'+r[4]+'.aspx';function add(i){(state.cart[i]??=[]).push(portion(i));state.checked={};save();render()}function remove(i){state.cart[i]?.pop();state.checked={};save();render()}function setPortion(i,v){state.portions[i]=Math.max(1,Math.min(100,Math.floor(Number(v)||1)));save();render()}function render(){document.getElementById('nav').innerHTML=tabs.map(t=>'<button class="'+(t===tab?'active':'')+'" onclick="tab=\''+t+'\';render()">'+t+(t==='Courses'?' ('+Object.values(state.cart).flat().length+')':'')+'</button>').join('');const m=document.getElementById('main');if(tab==='Courses'){const totals=new Map();let selected='';recipes.forEach((r,i)=>{const a=state.cart[i]||[];if(!a.length)return;selected+='<div class="item"><span style="flex:1">'+r[1]+' · '+a.length+' recette(s) · '+a.reduce((x,y)=>x+y,0)+' portions</span><button onclick="remove('+i+')">−1</button></div>';r[6].forEach(([name,n,u])=>{const key=name+'|'+u;const old=totals.get(key);totals.set(key,[name,n===null?null:(old?.[1]||0)+n*a.reduce((x,y)=>x+y,0)/r[2],u])})});m.innerHTML='<h2>Mes courses</h2>'+(!totals.size?'<p>Ajoute une recette avec +1 pour commencer.</p>':'<div class="row"><small>'+totals.size+' ingrédients</small><button onclick="if(confirm(\'Vider les courses ?\')){state.cart={};state.checked={};save();render()}">Vider</button></div>'+Array.from(totals.entries()).sort((a,b)=>a[1][0].localeCompare(b[1][0],'fr')).map(([k,[name,n,u]])=>'<label class="item '+(state.checked[k]?'done':'')+'"><input type="checkbox" '+(state.checked[k]?'checked':'')+' onchange="state.checked['+JSON.stringify(k).replace(/"/g,'&quot;')+']=this.checked;save();this.parentElement.classList.toggle(\'done\',this.checked)"><span>'+name+'</span><strong style="margin-left:auto">'+(n===null?'Au goût':qty(n)+' '+u)+'</strong></label>').join('')+'<h2>Recettes sélectionnées</h2>'+selected);return}m.innerHTML='<h2>'+tab+'</h2><p class="muted">Ton carnet de recettes · sélection Marmiton</p><div class="grid">'+recipes.map((r,i)=>r[0]!==tab?'':'<article class="card"><div class="hero">'+(photos[i]?'<img src="'+photos[i]+'" alt="'+r[1]+'" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))">':r[5])+'</div><div class="body"><small>'+r[3]+' min · Marmiton</small><h3>'+r[1]+'</h3><p style="color:#a74730;margin:8px 0"><span style="color:#d79518">★★★★★</span> <strong>'+ratings[i][0].toLocaleString('fr-FR')+'/5</strong> <a href="'+source(r)+'" target="_blank" rel="noopener">('+ratings[i][1].toLocaleString('fr-FR')+' avis)</a></p><div class="row"><label>Personnes <input type="number" min="1" max="100" value="'+portion(i)+'" onchange="setPortion('+i+',this.value)"></label><div><button onclick="remove('+i+')" '+(!(state.cart[i]||[]).length?'disabled':'')+'>−1</button> <strong>'+((state.cart[i]||[]).length)+'</strong> <button onclick="add('+i+')">+1</button></div></div><details open><summary>Ingrédients</summary><ul>'+r[6].map(([name,n,u])=>'<li>'+name+' — '+(n===null?'au goût':qty(n*portion(i)/r[2])+' '+u)+'</li>').join('')+'</ul></details><details><summary>Préparation</summary><ol>'+r[7].map(s=>'<li>'+s+'</li>').join('')+'</ol></details><p><a href="'+source(r)+'" target="_blank" rel="noopener">Recette originale et photos ↗</a></p><small>Portions de référence estimées lorsque non précisées.</small></div></article>').join('')+'</div>'}render();fetch('./cookis-top.json').then(r=>{if(!r.ok)throw Error('catalogue indisponible');return r.json()}).then(rows=>{for(const x of rows){if(recipes.some(r=>r[4]===x.recipe[4]))continue;recipes.push(x.recipe);photos.push(x.photo);ratings.push(x.rating)}render()}).catch(()=>{});</script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcfaf6">
+<link rel="manifest" href="cookis.webmanifest">
+<link rel="icon" href="cookis.svg">
+<title>Cookis · Carnet de recettes</title>
+<style>
+:root{--accent:#a53d25;--hot:#c74e30;--pale:#fce9df;--ink:#32271f;--sub:#71635b;--stroke:#e9dfd6;--bg:#fcfaf6;--shadow:0 3px 14px #502d1510;--safe:env(safe-area-inset-bottom,0px);font:16px/1.45 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,fieldset{margin:0}
+button,a,input,select{font:inherit;color:inherit;accent-color:var(--hot);-webkit-tap-highlight-color:transparent}
+button,a,select,input[type=range],label:has(input[type=checkbox]){cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;padding:0}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid #b34428;outline-offset:3px}
+[hidden]{display:none!important}
+a{color:var(--accent);text-underline-offset:3px}
+svg{width:21px;height:21px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1120px,92%);margin:auto}
+header{border-bottom:1px solid var(--stroke)}
+.row,header .wrap,.tools,.search,.pill,.brand,.rating,.summary,.tag,.bar,.step-head,.line,.times,.kit,.titleline{display:flex;align-items:center;gap:8px}
+header .wrap,.row,.step-head,.line,.bar{justify-content:space-between}
+header .wrap{height:74px}
+.brand{font-size:30px;font-weight:840;letter-spacing:-1.6px;color:var(--accent)}
+.brand img{width:40px;height:40px;border-radius:12px}
+.back{font-size:14px;text-decoration:none;display:flex;align-items:center;gap:5px;font-weight:650}
+main{padding:30px 0 calc(120px + var(--safe))}
+h1,h2{font-family:Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.03em}
+h1{font-size:clamp(34px,4vw,48px)}
+h2{font-size:clamp(25px,3vw,32px)}
+.titleline{gap:14px;margin-bottom:20px}
+.count{background:var(--pale);color:var(--accent);font-weight:680;font-size:13px;border-radius:20px;padding:4px 11px}
+.tools{position:relative;gap:12px;margin-bottom:24px}
+.search,.pill{min-height:48px;border-radius:15px;background:white;border:1px solid var(--stroke);padding:0 15px}
+.search{flex:1;min-width:0;color:var(--sub)}
+.search:focus-within{border-color:var(--accent)}
+.search input{background:none;border:0;outline:none;width:100%;height:44px;color:var(--ink);min-width:0}
+.pill{font-weight:650;font-size:14px;justify-content:center;white-space:nowrap}
+.pill[aria-expanded=true],.pill.chosen,.primary{background:var(--accent);color:white;border-color:var(--accent)}
+#settings{position:absolute;z-index:5;right:0;top:calc(100% + 7px);padding:10px;width:min(300px,100%);background:white;box-shadow:0 8px 38px #4c291e26;border:1px solid var(--stroke);border-radius:18px}
+#settings button{padding:12px;display:flex;justify-content:space-between;align-items:center;width:100%;font-size:14px;border-radius:10px}
+#settings button[aria-pressed=true]{background:var(--pale);color:var(--accent);font-weight:670}
+#settings strong{display:block;font-size:13px;color:var(--sub);padding:6px 12px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(182px,1fr));gap:22px 18px}
+.card{min-width:0;background:white;box-shadow:var(--shadow);border:1px solid #4021090d;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-align:left;transition:box-shadow .16s,translate .16s}
+@media(hover:hover){.card:hover{translate:0 -3px;box-shadow:0 7px 20px #53210f1a}#settings button:hover{background:#fff5ee}}
+.photo{position:relative;display:grid;place-items:center;overflow:hidden;background:#efdfce;width:100%;aspect-ratio:1.45}
+.photo img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.photo>svg{width:44px;height:44px;color:#a77459}
+.covered{display:flex;align-items:center;gap:4px;position:absolute;top:8px;right:8px;border-radius:30px;background:var(--accent);color:white;font-size:12px;padding:5px 9px;font-weight:700}
+.covered svg,.summary svg{width:15px;height:15px}
+.cap{display:flex;flex-direction:column;align-items:flex-start;gap:7px;flex:1;width:100%;padding:12px 13px 14px}
+.cap strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.28;letter-spacing:-.025em;font-size:16px;overflow-wrap:anywhere}
+.rating{gap:5px;text-decoration:none;font-size:13px;font-weight:680}
+.cap .rating{margin-top:auto}
+.star{color:#d87803;font-size:16px;line-height:1}
+small,.muted,.rating span:last-child{font-size:13px;color:var(--sub);font-weight:450}
+.summary{gap:5px;color:var(--accent);font-size:12px;font-weight:620;flex-wrap:wrap}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(16px);border-top:1px solid var(--stroke);display:flex;justify-content:center;z-index:8;padding:8px 3px calc(8px + var(--safe))}
+nav button{display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column;padding:7px 0;color:var(--sub);font-size:clamp(10px,2.95vw,13px);font-weight:650;flex:1;max-width:145px;border-radius:16px}
+nav button[aria-current]{background:var(--pale);color:var(--accent)}
+nav button span{position:relative}
+nav b{position:absolute;top:-5px;left:16px;min-width:17px;font-size:10px;border-radius:12px;padding:2px 4px;line-height:1.25;color:white;background:var(--accent)}
+dialog{background:white;color:var(--ink);padding:0;border:0;border-radius:24px;max-width:none;max-height:none;width:min(820px,94%);height:min(92dvh,1060px);box-shadow:0 8px 75px #31100030}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#21171385;backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+.bar{padding:10px 24px;border-bottom:1px solid var(--stroke);flex:none}
+.bar button,.close{color:var(--accent);display:flex;align-items:center;gap:5px;min-height:39px;font-size:14px;font-weight:650}
+.close{justify-content:center;background:var(--bg);width:40px;border-radius:50%}
+#sheet{overflow:auto;overscroll-behavior:contain;min-height:0;padding:24px 32px 32px;flex:1;scroll-padding-top:18px}
+.lead{display:grid;grid-template-columns:32% 1fr;gap:22px;align-items:center}
+.lead .photo{border-radius:18px;aspect-ratio:1.22}
+.lead h2{margin-bottom:10px}
+.lead .rating{display:inline-flex;flex-wrap:wrap}.lead .source{display:flex;flex-wrap:wrap;gap:4px}
+.lead .rating span:last-child{text-decoration:underline;text-underline-offset:3px}
+.times{margin:22px 0 15px;background:#fff4ec;border-radius:16px;padding:14px 0;gap:0;align-items:stretch}
+.times div{display:grid;align-content:start;text-align:center;gap:4px;flex:1;font-size:13px;color:var(--sub);padding:0 5px}
+.times div+div{border-left:1px solid #ecd7ca}
+.times b{font-size:16px;color:var(--accent)}
+.times svg{margin:0 auto 2px;color:var(--accent)}
+.kit{flex-wrap:wrap;gap:6px}
+.kit b{font-size:14px;margin-right:3px}
+.tag{padding:5px 10px;font-size:13px;border-radius:10px;background:#f6f4f0;gap:5px}
+.tag svg{width:17px;height:17px}
+.tag.key{background:#fce9dd;color:#8f3821;font-weight:620}
+summary{cursor:pointer}
+.extra{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.note{margin-top:8px;font-size:13px;color:var(--sub)}
+h3{font-size:23px;letter-spacing:-.65px;margin:26px 0 14px}
+.heading{margin:26px 0 14px;flex-wrap:wrap}
+.heading h3{margin:0}
+.servings{display:flex;align-items:center;gap:7px;font-size:14px}
+.servings input{color:var(--accent);background:white;border:1px solid var(--stroke);border-radius:10px;padding:7px 4px;text-align:center;font-weight:700;width:72px;font-size:16px}
+.ingredients{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 20px;text-align:center}
+.ingredient{min-width:0;font-size:15px;overflow-wrap:anywhere}
+.tile{position:relative;display:grid;place-items:center;background:white;border-radius:16px;margin:0 auto 10px;box-shadow:0 3px 12px #3828191a;aspect-ratio:1.1;width:100%;overflow:hidden}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;min-height:0;padding:7px}
+.tile svg{color:#baa894;width:36px;height:36px}
+.ingredient b{display:block;font-weight:650}
+.step{padding:15px 0 18px;border-top:1px solid #eee9e4}
+.step-head{margin-bottom:6px;min-height:32px}
+.step h4{font-size:15px;text-transform:uppercase;letter-spacing:.045em;font-weight:700;margin:0}
+.step p{white-space:pre-line;font-size:17px;line-height:1.62;overflow-wrap:anywhere}
+.mini{display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:68%}
+.mini img{width:36px;height:36px;object-fit:contain}
+footer{padding:14px 28px calc(14px + var(--safe));border-top:1px solid var(--stroke);background:var(--bg)}
+.range{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px}
+.range label{font-weight:680;font-size:15px;display:flex;align-items:center;gap:7px}
+.range output{font-size:14px;font-weight:650;color:var(--accent);text-align:right}
+.track{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--sub)}
+input[type=range]{width:100%;height:32px;margin:0;cursor:grab;min-width:0;touch-action:pan-y}
+footer .row{gap:18px}
+footer .range{flex:1}
+.empty{display:grid;justify-items:center;gap:14px;grid-column:1/-1;padding:52px 10px;text-align:center}
+.empty svg{width:44px;height:44px;color:var(--accent)}
+#shopping{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:start}
+.panel{padding:18px;background:white;box-shadow:var(--shadow);border-radius:18px;min-width:0}
+.panel h3{font-size:19px;margin:0}
+.line{padding:13px 0;border-bottom:1px solid #efe9e2;gap:12px;font-size:15px}
+.line span{flex:1;overflow-wrap:anywhere}
+.line b{text-align:right;font-size:14px}
+.line input{width:21px;height:21px;flex:none;margin:0}
+.line:has(:checked){opacity:.58;text-decoration:line-through}
+.line img,.smallPhoto{object-fit:contain;width:38px;height:38px}
+.selection{padding:14px 0;border-bottom:1px solid var(--stroke)}
+.selection button{display:flex;align-items:center;gap:12px;text-align:left;font-size:15px;font-weight:640;margin-bottom:9px;width:100%}
+.selection .photo{width:56px;border-radius:10px;aspect-ratio:1;flex:none}
+.selection button span:last-child{flex:1}
+.selection .range label{font-size:13px}
+.reset{color:var(--accent);font-weight:600;font-size:14px;padding:7px}
+#notice{color:var(--accent);font-size:14px;margin-bottom:12px}
+@media(max-width:760px){
+header .wrap{height:62px}.brand{font-size:26px}.brand img{width:35px;height:35px}
+main{padding-top:22px}.tools{gap:8px;margin-bottom:16px}.pill,.search{padding:0 12px;min-height:45px}
+#grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px 11px}.cap{padding:10px;gap:6px}.cap strong{font-size:15px}.rating,.rating span:last-child{font-size:12px}
+#shopping{grid-template-columns:1fr;gap:16px}.panel{padding:14px}
+dialog{width:100%;height:100dvh;border-radius:0}
+.bar{padding:calc(5px + env(safe-area-inset-top,0px)) 15px 5px}
+#sheet{padding:16px 18px 30px}.lead{gap:14px}.lead .photo{aspect-ratio:.96}.lead h2{font-size:23px}
+.times{margin-top:16px}.times b{font-size:14px}.times div{font-size:12px}
+.ingredients{gap:17px 12px}.ingredient{font-size:14px}.tile{border-radius:13px;aspect-ratio:1}.tile img{padding:3px}
+footer{padding:10px 16px calc(10px + var(--safe))}footer .row{gap:10px;flex-wrap:wrap}footer .range{min-width:100%}footer .pill{min-height:38px;width:100%}
+.step p{font-size:16px}.mini img{width:30px;height:30px}.step h4{font-size:14px}
+}
+@media(max-width:510px){.ingredients{grid-template-columns:repeat(3,minmax(0,1fr))}.heading h3{font-size:20px}.tag{font-size:12px}}
+@media(max-width:360px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cap{padding:8px}.rating{flex-wrap:wrap}.search{padding:0 8px}.range label,.range output{font-size:12px}}
+@media(max-height:500px){footer .range{min-width:0}footer .pill{width:auto}.bar{padding-block:3px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><img src="cookis.svg" alt="">Cookis</div><a class="back" href="./">‹ Retour à Mémo</a></div></header>
+<main class="wrap">
+<div class="titleline"><h1 id="title">Plats</h1><span class="count" id="count" aria-live="polite"></span></div>
+<div class="tools">
+<label class="search"><span id="glass"></span><input id="query" type="search" autocomplete="off" placeholder="Rechercher une recette"></label>
+<button id="sort" class="pill" aria-expanded="false" aria-controls="settings"></button>
+<div id="settings" hidden></div></div>
+<div id="notice" role="status"></div>
+<div id="grid"></div><div id="shopping" hidden></div>
+</main>
+<nav aria-label="Sections"></nav>
+<dialog id="detail" aria-labelledby="name">
+<div class="bar"><button id="return"></button><button class="close" aria-label="Fermer la recette" autofocus></button></div>
+<div id="sheet"></div>
+<footer><div class="row"><div id="slider" class="range"></div><button id="go" class="pill primary">Voir les courses</button></div></footer>
+</dialog>
+<script>
+const recipes=[["Plats","Poulet curry et oignons",4,20,"poulet-curry-et-oignons-facile_13026","🍛",[["Filet de poulet",4,""],["Oignon",2,""],["Crème fraîche",50,"cl"],["Curry",null,""],["Cumin",null,""],["Piment",null,""],["Sel",null,""],["Poivre",null,""]],["Faire revenir les oignons émincés avec les épices.","Ajouter le poulet en dés et le faire dorer.","Incorporer la crème et poursuivre à feu doux jusqu’à cuisson complète."]],["Plats","Quiche lorraine au curry",6,45,"quiche-lorraine-au-curry_81273","🥧",[["Lardons",150,"g"],["Pâte brisée",1,"rouleau"],["Œuf",3,""],["Crème fraîche",20,"cl"],["Fromage râpé",null,""],["Curry",null,""],["Sel",null,""],["Poivre",null,""],["Muscade",null,""],["Piment d'Espelette",null,""]],["Chauffer le four à 200 °C et garnir un moule de pâte.","Dorer les lardons puis les mélanger aux œufs, à la crème et aux épices.","Verser sur la pâte, couvrir de fromage et cuire environ 30 minutes."]],["Desserts","Mousse au chocolat",4,15,"mousse-au-chocolat-facile_13585","🍫",[["Chocolat noir",100,"g"],["Œuf",3,""],["Sucre vanillé",1,"sachet"]],["Faire fondre le chocolat au bain-marie.","Mélanger avec les jaunes et le sucre vanillé.","Incorporer les blancs montés en neige et réfrigérer au moins deux heures."]],["Desserts","Gâteau au yaourt",6,55,"gateau-au-yaourt-simple_26217","🍰",[["Sucre",150,"g"],["Huile de tournesol",10,"cl"],["Levure chimique",1,"sachet"],["Farine",200,"g"],["Œuf",3,""],["Yaourt nature",1,""]],["Fouetter les œufs et le sucre jusqu’à obtenir une mousse claire.","Ajouter progressivement l’huile et le yaourt.","Incorporer délicatement la farine tamisée avec la levure.","Verser dans un moule graissé et cuire à 180 °C pendant 40 à 45 minutes."]],["Boissons","Citronnade maison",4,10,"super-citronnade-maison_94891","🍋",[["Citron",4,""],["Sucre",50,"g"],["Eau gazeuse",100,"cl"]],["Presser les citrons et dissoudre le sucre dans leur jus.","Mélanger avec l’eau gazeuse dans une carafe et servir frais."]],["Boissons","Smoothie vitaminé",4,10,"smoothie-vitamine-du-petit-dejeuner_72591","🥝",[["Banane",2,""],["Orange",2,""],["Kiwi",4,""],["Lait de soja",25,"cl"]],["Peler les bananes et les kiwis puis les couper.","Presser les oranges et mixer leur jus avec les fruits et le lait de soja."]]];const photos=["https://assets.afcdn.com/recipe/20160405/6932_w150h150c1cx2125cy1414.webp","https://assets.afcdn.com/recipe/20211215/125894_w640cx1750cy1312cxt0cyt0cxb3500cyb2625.webp","https://assets.afcdn.com/recipe/20210311/118508_w150h150c1cx300cy168cxt0cyt0cxb600cyb337.webp","https://assets.afcdn.com/recipe/20130910/24225_w150h150c1cx1296cy968.webp","https://assets.afcdn.com/recipe/20130823/10336_w640cx1367cy2128.webp","https://assets.afcdn.com/recipe/20150204/46028_w150h150c1cx1250cy1672.webp"];const ratings=[[4.7,531],[4.9,11],[4.6,1342],[4.7,328],[4.6,24],[4.6,27]];
+const $=s=>document.querySelector(s)
+const paths={
+ Courses:'M2 3h3l3 13h12l2-9H6 M9 20a1 1 0 1 0 2 0 1 1 0 1 0-2 0 M17 20a1 1 0 1 0 2 0 1 1 0 1 0-2 0',
+ Entrées:'M2 12h20c-1 6-5 9-10 9s-9-3-10-9ZM5 12C3 9 5 5 9 7c0-5 7-6 8-2 5-1 6 5 2 7M10 12l5-5m-2 2V6',
+ Plats:'M4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 13h2m16 0h2M3 7l17-3M10 5V3h3v2',
+ Desserts:'M3 11l13-7q5 2 5 7v9H3zM3 11h18M3 15q3-2 6 0t6 0t6 0M11 6q-3-4 1-4t1 4',
+ Boissons:'M3 4h18l-9 10L3 4ZM12 14v7m-5 0h10M7 8h10',
+ search:'M18 10A8 8 0 1 1 2 10a8 8 0 1 1 16 0m-2 6 6 6',
+ sort:'M3 6h4m4 0h10M3 18h10m4 0h4M7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ prep:'M21 13a9 9 0 1 1-18 0 9 9 0 0 1 18 0M10 1h4m-2 0v3m6 2 2-2m-8 9 3-4',
+ clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+ rest:'M6 3h12M6 21h12M7 3v4l10 10v4M17 3v4L7 17v4M9 8h6M9 19h6',
+ cook:'M12 22c-8 0-11-8-5-14 0 4 3 4 3 4s-1-6 4-10c0 5 6 7 6 13 0 4-3 7-8 7Z',
+ oven:'M3 3h18v18H3zM3 8h18M7 5.5h.2m3 0h.2M7 12h10M7 17h10',
+ robot:'M6 11h15c0 6-3 9-8 9s-7-3-7-9ZM3 21V6q0-3 3-3h10q3 0 3 4H4m10 0v4M3 21h18',
+ close:'M6 6l12 12M6 18 18 6',back:'M20 12H4m7-7-7 7 7 7',check:'M4 12l5 5L20 6',next:'M9 5l7 7-7 7'
+}
+const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[n]||paths.Plats}"/></svg>`
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const norm=s=>String(s).toLowerCase().replaceAll('œ','oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+const matches=(s,q)=>norm(q).split(' ').every(t=>s.includes(t))
+const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2})
+const minutes=m=>m==null?'Non précisé':typeof m==='string'?m:m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'')
+const tabs=['Courses','Entrées','Plats','Desserts','Boissons']
+const sorts={'top':'Ordre du catalogue','prep':'Préparation ↑','-prep':'Préparation ↓','cook':'Cuisson ↑','-cook':'Cuisson ↓','alpha':'Nom de A à Z'}
+const sortText=['Ordre du catalogue','Préparation · plus courte','Préparation · plus longue','Cuisson · plus courte','Cuisson · plus longue','Nom de A à Z']
+const queries={},dialog=$('#detail'),list=$('#grid'),cartView=$('#shopping'),query=$('#query'),settings=$('#settings'),sort=$('#sort')
+let tab='Plats',selected=null,items=[],meta={},state={}
+try{state=JSON.parse(localStorage.getItem('cookis-v1'))||{}}catch{}
+state.portions??={};state.cart??={};state.checked??={};state.orders??={}
+function save(){
+ try{localStorage.setItem('cookis-v1',JSON.stringify(state))}
+ catch{$('#notice').textContent='Sauvegarde locale indisponible. Garde cette page ouverte pour conserver ta liste.'}
+}
+const portion=r=>state.portions[r.i]||r.base
+const batches=r=>state.cart[r.i]||[]
+const total=r=>batches(r).reduce((a,b)=>a+Number(b),0)
+const count=r=>batches(r).length
+const units=r=>r.unit||'personnes'
+const amount=(q,u)=>q==null?'':fmt(q)+(u?' '+esc(u.replace(/^(cuillère|pincée|sachet|rouleau)s?\b/,'$1'+(q>=2?'s':''))):'')
+const photoKey=n=>meta.aliases?.[n.toLowerCase()]||n.toLowerCase()
+function ingredientImage(key,small=false){
+ const path=meta.images?.[key]
+ if(!path)return small?'':icon('Entrées')
+ const src='https://assets.afcdn.com/recipe/'+path
+ const full=small?src:src.replace('_w40h40c1','_w115h115c1')
+ return `<img loading="lazy" decoding="async" src="${esc(full)}" ${full!==src?'data-original="'+esc(src)+'"':''} alt="" title="${esc(key)}">`
+}
+document.addEventListener('error',e=>{
+ const img=e.target
+ if(img.tagName!=='IMG')return
+ if(img.dataset.original){const src=img.dataset.original;delete img.dataset.original;img.src=src}
+ else if(img.closest('.tile'))img.outerHTML=icon('Entrées')
+ else img.hidden=true
+},true)
+function photo(r){
+ return `<span class="photo">${icon(r.cat)}${r.photo?'<img loading="lazy" decoding="async" alt="" src="'+esc(r.photo)+'">':''}${count(r)?'<span class="covered">'+icon('Courses')+' × '+count(r)+'</span>':''}</span>`
+}
+function rating(r){
+ return `<span class="rating"><span class="star" aria-hidden="true">★</span> ${fmt(r.score)}/5 <span>· ${fmt(r.reviews)} avis</span></span>`
+}
+function recipeObject(row,i){
+ const [cat,title,base,duration,slug,,ingredients,steps]=row.recipe
+ const id=slug.split('_').at(-1)
+ const d=meta.info?.[id]||{}
+ const name=title.replace(/\s*:\s*la meilleure recette\s*$/i,'').trim()
+ const kit=d.kit||[]
+ const search=norm([name,...ingredients.map(x=>x[0]),...kit].join(' '))
+ const source='https://www.marmiton.org/recettes/recette_'+(slug==='69412'?'pancakes-la-vraie-recette_69412':slug)+'.aspx'
+ return {...d,i,cat,name,base,duration,source,ingredients,kit,search,instructions:steps,photo:row.photo,score:row.rating[0],reviews:row.rating[1]}
+}
+function order(){return Object.hasOwn(sorts,state.orders[tab])?state.orders[tab]:'top'}
+function sorted(rows){
+ const key=order(),field=key.replace('-','')
+ if(key==='alpha')rows.sort((a,b)=>a.name.localeCompare(b.name,'fr'))
+ if(['prep','cook'].includes(field))rows.sort((a,b)=>{
+   if(a[field]==null||b[field]==null)return Number(a[field]==null)-Number(b[field]==null)
+   return (key.startsWith('-')?-1:1)*(a[field]-b[field])
+ })
+ return rows
+}
+function showMenu(open){
+ settings.hidden=!open
+ sort.setAttribute('aria-expanded',open)
+ if(open)settings.innerHTML='<strong>Trier les recettes</strong>'+Object.keys(sorts).map((k,i)=>`<button data-order="${k}" aria-pressed="${order()===k}">${sortText[i]}${order()===k?icon('check'):''}</button>`).join('')
+}
+function renderNav(){
+ const n=items.reduce((sum,r)=>sum+count(r),0)
+ $('nav').innerHTML=tabs.map(t=>`<button data-tab="${t}" ${tab===t?'aria-current="page"':''}><span>${icon(t)}${t==='Courses'&&n?'<b>'+n+'</b>':''}</span>${t}</button>`).join('')
+}
+function changeTab(next){
+ list.replaceChildren?.();cartView.replaceChildren?.()
+ tab=next;showMenu(false);renderNav()
+ $('#title').textContent=tab==='Courses'?'Mes courses':tab
+ query.value=queries[tab]||''
+ query.placeholder=tab==='Courses'?'Ingrédient ou recette':'Recette, ingrédient, ustensile…'
+ query.setAttribute('aria-label','Rechercher dans '+tab)
+ renderList();window.scrollTo(0,0)
+}
+function card(r){
+ const field=order().replace('-','')
+ let label='Prépa. '+minutes(r.prep),other='Cuisson '+minutes(r.cook)
+ if(field==='cook')[label,other]=[other,label]
+ const time=r.prep==null?minutes(r.duration):label+' · '+other
+ return `<button class="card" data-open="${r.i}">${photo(r)}<span class="cap"><strong>${esc(r.name)}</strong>${rating(r)}<span class="summary">${icon('clock')}${esc(time)}</span></span></button>`
+}
+function renderList(){
+ const shopping=tab==='Courses'
+ list.hidden=shopping;cartView.hidden=!shopping
+ sort.classList.toggle('chosen',order()!=='top')
+ sort.innerHTML=icon('sort')+(order()==='top'?'Trier':sorts[order()].replace('Préparation','Prépa.'))
+ sort.setAttribute('aria-label','Trier les recettes · '+sorts[order()])
+ if(shopping){renderCart();return}
+ const results=sorted(items.filter(r=>r.cat===tab&&matches(r.search,query.value)))
+ $('#count').textContent=results.length+' recette'+(results.length>1?'s':'')
+ list.innerHTML=results.map(card).join('')||`<div class="empty">${icon('search')}<b>Aucune recette trouvée</b><button class="pill" data-clear>Effacer la recherche</button></div>`
+}
+function slider(r,prefix="detail"){
+ const max=Math.max(10,count(r))
+ return `<label for="${prefix}-range-${r.i}">${icon('Courses')}Ajouter aux courses</label><output for="${prefix}-range-${r.i}">${sliderText(r)}</output><div class="track">0<input type="range" min="0" max="${max}" step="1" value="${count(r)}" id="${prefix}-range-${r.i}" data-range="${r.i}" aria-label="Nombre de recettes · ${esc(r.name)}" aria-valuetext="${sliderText(r)}">${max}</div>`
+}
+function sliderText(r){return count(r)?'× '+count(r)+' · '+total(r)+' '+(r.unit?'unités':'pers.'):'Aucun ajout'}
+function updateCount(r,value){
+ const prev=batches(r)
+ state.cart[r.i]=value<=prev.length?prev.slice(0,value):prev.concat(Array(value-prev.length).fill(portion(r)))
+ invalidate(r);save()
+}
+function keyFor(n,u){return norm(n).replace(/\boeufs\b/g,'oeuf')+'|'+u.replace(/cuillères/,'cuillère').replace(/^pincées$/,'pincée')}
+function invalidate(r){
+ for(const [name,,u] of r.ingredients){delete state.checked[keyFor(name,u)];delete state.checked[name+'|'+u]}
+}
+function totals(rows){
+ const map=new Map()
+ for(const r of rows)for(const [name,n,u] of r.ingredients){
+   const key=keyFor(name,u)
+   let item=map.get(key)
+   if(!item){item={key,name,u,value:null,checked:state.checked[key]??state.checked[name+'|'+u],sources:[]};map.set(key,item)}
+   if(n!=null)item.value=(item.value||0)+n*total(r)/r.base
+   item.sources.push(norm(r.name))
+ }
+ return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'fr'))
+}
+function renderCart(){
+ const selectedRows=items.filter(count),q=query.value
+ const rows=sorted(selectedRows.filter(r=>matches(r.search,q)))
+ const all=totals(selectedRows)
+ const filtered=all.filter(x=>matches(norm(x.name),q)||x.sources.some(s=>matches(s,q)))
+ $('#count').textContent=filtered.length+' article'+(filtered.length>1?'s':'')
+ if(!all.length){cartView.innerHTML=`<div class="empty">${icon('Courses')}<b>Ta liste est vide</b><p>Ouvre une recette et déplace le curseur pour ajouter ses ingrédients.</p><button class="primary pill" data-tab="Plats">Voir les plats</button></div>`;return}
+ if(!filtered.length&&!rows.length){cartView.innerHTML='<div class="empty">Aucun résultat<button class="pill" data-clear>Effacer la recherche</button></div>';return}
+ const listItems=filtered.map(x=>`<label class="line"><input type="checkbox" data-key="${esc(x.key)}" ${x.checked?'checked':''}>${ingredientImage(photoKey(x.name),true)}<span>${esc(x.name)}</span><b>${amount(x.value,x.u)||'Au goût'}</b></label>`).join('')
+ cartView.innerHTML=`<section class="panel"><div class="row"><h3>Ingrédients</h3><button class="reset" id="reset">Tout vider</button></div><small id="progress">${all.filter(x=>x.checked).length} sur ${all.length} cochés</small>${listItems||'<p>Aucun ingrédient trouvé</p>'}</section>
+ <section class="panel"><h3>Recettes sélectionnées</h3>${rows.map(r=>`<div class="selection"><button data-open="${r.i}">${photo(r)}<span>${esc(r.name)}<br><small>Prépa. ${minutes(r.prep)} · Cuisson ${minutes(r.cook)}</small></span>${icon('next')}</button><div class="range">${slider(r,"cart")}</div></div>`).join('')}</section>`
+}
+function equipment(r){
+ const keys=/^(four|robot|mixeur|blender|micro-ondes|batteur|réfrigérateur|congélateur|cocotte-minute)/
+ const tags=r.kit.map(t=>`<span class="tag ${keys.test(t)?'key':''}">${keys.test(t)?icon(/four|ondes|réfrigérateur|congélateur/.test(t)?'oven':'robot'):''}${esc(t.charAt(0).toUpperCase()+t.slice(1))}</span>`)
+ const n=Math.max(3,r.kit.filter(t=>keys.test(t)).length)
+ return `<div class="kit"><b>Matériel</b>${tags.slice(0,n).join('')||'Non renseigné'}</div>${tags.length>n?'<details class="note"><summary>Autres ustensiles ('+(tags.length-n)+')</summary><div class="extra">'+tags.slice(n).join('')+'</div></details>':''}${r.note?'<p class="note">'+esc(r.note)+'</p>':''}`
+}
+function timing(r){
+ const times=[['prep','Préparation',minutes(r.prep)],['rest','Repos',r.rest===0?'—':minutes(r.rest)+(r.minimum?' ou plus':'')],['cook','Cuisson',r.cookText||(r.cook===0?'—':minutes(r.cook))]]
+ return '<div class="times">'+times.map(([img,n,value])=>`<div>${icon(img)}${n}<b>${esc(value)}</b></div>`).join('')+'</div>'
+}
+function ingredients(r){
+ return r.ingredients.map(([name,q,u])=>`<div class="ingredient"><span class="tile">${ingredientImage(photoKey(name))}</span><b>${q==null?'':amount(q*portion(r)/r.base,u)}</b>${esc(name)}</div>`).join('')
+}
+function showRecipe(r){
+ selected=r
+ $('#return').innerHTML=icon('back')+tab
+ $('#sheet').innerHTML=`<div class="lead">${photo(r)}<div><h2 id="name">${esc(r.name)}</h2><a class="rating source" href="${esc(r.source)}" target="_blank" rel="noopener">${rating(r)} · Marmiton ↗</a></div></div>
+ ${timing(r)}${equipment(r)}
+ <div class="row heading"><h3>Ingrédients</h3><label class="servings"><input type="number" inputmode="numeric" min="1" max="100" step="1" id="portions" value="${portion(r)}" aria-label="Nombre de ${esc(units(r))}">${esc(units(r))}</label></div>
+ <div class="ingredients">${ingredients(r)}</div>
+ <h3>Préparation</h3>
+ ${r.instructions.map((s,i)=>`<section class="step"><div class="step-head"><h4>Étape ${i+1}</h4><div class="mini">${(r.steps?.[i]||[]).map(k=>ingredientImage(k,true)).join('')}</div></div><p>${esc(s)}</p></section>`).join('')}
+ <a href="${esc(r.source)}" target="_blank" rel="noopener">Voir la fiche sur Marmiton ↗</a>`
+ $('#slider').innerHTML=slider(r)
+ dialog.showModal();$('#sheet').scrollTop=0
+}
+function closeRecipe(next){
+ if(!dialog.open)return
+ dialog.close();const previous=selected;selected=null
+ if(history.state?.cookis)history.back()
+ if(next){queries[next]='';changeTab(next)}
+ else{
+   renderNav();renderList()
+   document.querySelector('[data-open="'+previous.i+'"]')?.focus({preventScroll:true})
+ }
+}
+function setPortions(n){
+ const r=selected
+ if(!r||!Number.isInteger(n)||n<1||n>100||n===portion(r))return
+ state.portions[r.i]=n
+ if(count(r)){
+   state.cart[r.i]=batches(r).map(()=>n)
+   invalidate(r)
+ }
+ save()
+ $('.ingredients').innerHTML=ingredients(r)
+ $('#slider').innerHTML=slider(r)
+}
+document.addEventListener('input',e=>{
+ const el=e.target
+ if(el===query){queries[tab]=el.value;renderList()}
+ if(el.id==='portions')setPortions(el.valueAsNumber)
+ if(el.matches('[data-range]')){
+   const r=items[Number(el.dataset.range)]
+   updateCount(r,el.valueAsNumber)
+   const output=el.closest('.range').querySelector('output')
+   output.textContent=sliderText(r);el.setAttribute('aria-valuetext',output.textContent)
+   if(dialog.open){
+     const cover=$('.lead .photo')
+     cover.querySelector('.covered')?.remove()
+     if(count(r))cover.insertAdjacentHTML('beforeend',`<span class="covered">${icon('Courses')} × ${count(r)}</span>`)
+   }
+   else renderNav()
+ }
+})
+document.addEventListener('change',e=>{
+ const el=e.target
+ if(el.id==='portions'&&selected){
+   setPortions(Math.max(1,Math.min(100,Math.round(Number(el.value)||portion(selected)))))
+   el.value=portion(selected)
+ }
+ if(el.matches('[data-range]')&&!dialog.open){
+   renderCart()
+   document.getElementById(el.id)?.focus({preventScroll:true})
+ }
+ if(el.matches('[data-key]')){
+   state.checked[el.dataset.key]=el.checked;save()
+   const all=totals(items.filter(count))
+   $('#progress').textContent=all.filter(x=>x.checked).length+' sur '+all.length+' cochés'
+ }
+})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!settings.contains(e.target)&&b!==sort)showMenu(false)
+ if(e.target===dialog){
+   const rect=dialog.getBoundingClientRect()
+   if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)closeRecipe()
+ }
+ if(!b)return
+ if(b===sort)showMenu(settings.hidden)
+ if(b.dataset.order){state.orders[tab]=b.dataset.order;save();showMenu(false);renderList();sort.focus()}
+ if(b.dataset.tab)changeTab(b.dataset.tab)
+ if(b.hasAttribute('data-clear')){query.value=queries[tab]='';renderList();query.focus()}
+ if(b.hasAttribute('data-open')){
+   history.pushState({cookis:true},'',location.href);showRecipe(items[Number(b.dataset.open)])
+ }
+ if(b.id==='return'||b.matches('.close'))closeRecipe()
+ if(b.id==='go')closeRecipe('Courses')
+ if(b.id==='reset'&&confirm('Vider toute la liste de courses ?')){
+   state.checked={};state.cart={};save();queries.Courses='';changeTab('Courses')
+ }
+})
+window.addEventListener('popstate',()=>{if(dialog.open)closeRecipe()})
+dialog.addEventListener('cancel',e=>{e.preventDefault();closeRecipe()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!settings.hidden){showMenu(false);sort.focus()}})
+async function loadJSON(file){
+ const res=await fetch(file)
+ if(!res.ok)throw Error(file)
+ return res.json()
+}
+async function init(){
+ $('#glass').innerHTML=icon('search')
+ $('.close').innerHTML=icon('close')
+ $('#count').textContent='Chargement…'
+ const [catalog,details]=await Promise.allSettled([loadJSON('./cookis-top.json'),loadJSON('./cookis-details.json')])
+ meta=details.value||{}
+ const rows=recipes.map((recipe,i)=>({recipe,rating:ratings[i],photo:photos[i]}))
+ for(const row of catalog.value||[]){
+   if(!rows.some(x=>x.recipe[4]===row.recipe[4]))rows.push(row)
+ }
+ items=rows.map(recipeObject)
+ if(!catalog.value)$('#notice').textContent='Catalogue incomplet. Recharge la page pour retrouver toutes les recettes.'
+ else if(!details.value)$('#notice').textContent='Temps détaillés et matériel indisponibles. Recharge la page.'
+ changeTab(tab)
+}
+init()
+</script>
+</body></html>
