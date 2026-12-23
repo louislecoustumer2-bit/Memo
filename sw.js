@@ -1,15 +1,18 @@
 // Mémo : garde l'appli disponible hors connexion (les sets eux-mêmes sont dans le navigateur).
-const CACHE = 'memo-v7';
+const CACHE = 'memo-v8';
 // Images des cartes hébergées ailleurs (Cram, Wikimédia) : gardées pour l'usage hors connexion quand le site le permet.
 const IMG_CACHE = 'memo-img-v1';
 const IMG_HOST = /^(assets\.cram\.com|thumb\.wikimedia\.org|upload\.wikimedia\.org)$/;
 const noCors = new Set();
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'supabase.js'];
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'supabase.js', 'app.html'];
+for (const app of ['memoris', 'languis', 'artis']) {
+  FILES.push(app+'.svg', app+'.webmanifest', app+'-192.png', app+'-512.png');
+}
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== IMG_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^memo-v\d+$/.test(k) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request;
@@ -18,14 +21,26 @@ self.addEventListener('fetch', e => {
   if (r.destination === 'image' && IMG_HOST.test(url.hostname)) { e.respondWith(cardImage(r, url.hostname)); return; }
   const fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (url.origin !== location.origin && !fonts) return;
-  // Réseau d'abord (pour recevoir les mises à jour), cache si hors ligne.
-  e.respondWith(
-    fetch(url.origin === location.origin ? r.url : r, url.origin === location.origin ? {cache: 'no-cache', credentials: 'same-origin'} : undefined).then(res => {
-      if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); }
-      return res;
-    }).catch(() => caches.match(r).then(m => m || (r.mode === 'navigate' ? caches.match('index.html') : Response.error())))
-  );
+  // Un seul document pour les trois applications, même sans réseau.
+  // Les paramètres de connexion et les sondes de version ne sont jamais mis en cache.
+  if (!fonts && url.origin === location.origin && !url.href.startsWith(self.registration.scope)) return;
+  if (!fonts && url.search && r.mode !== 'navigate') return;
+  const key = r.mode === 'navigate' ? url.origin + url.pathname : r;
+  e.respondWith(networkFirst(r, key));
 });
+async function networkFirst(request, key) {
+  const cache = await caches.open(CACHE).catch(() => null);
+  let response;
+  try {
+    response = await fetch(request, {cache: 'no-cache'});
+  } catch (error) {
+    return (cache && await cache.match(key)) || Response.error();
+  }
+  if (cache && (response.ok || response.type === 'opaque') && !response.redirected) {
+    await cache.put(key, response.clone()).catch(() => {});
+  }
+  return response;
+}
 
 async function cardImage(r, host) {
   let c = null;

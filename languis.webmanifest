@@ -1,0 +1,24 @@
+{
+  "name": "Languis",
+  "short_name": "Languis",
+  "description": "Flashcards, extraits vidéos et articles",
+  "lang": "fr",
+  "start_url": "./app.html?app=languis",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF8EB",
+  "theme_color": "#FF9900",
+  "icons": [
+    {
+      "src": "languis-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "languis-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "./app.html?app=languis"
+}
