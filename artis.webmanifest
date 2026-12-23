@@ -1,7 +1,7 @@
 {
   "name": "Artis",
   "short_name": "Artis",
-  "description": "Flashcards, extraits vidéos et articles",
+  "description": "Vidéos, classements et avis sur les films, livres et tableaux",
   "lang": "fr",
   "start_url": "./app.html?app=artis",
   "scope": "./",

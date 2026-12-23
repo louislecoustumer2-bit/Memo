@@ -12,6 +12,8 @@
 const requestedApp = new URLSearchParams(location.search).get('app');
 const appId = ['languis','artis'].includes(requestedApp) ? requestedApp : 'memoris';
 const appName = appId[0].toUpperCase()+appId.slice(1);
+const isArtis = appId === 'artis';
+const hasReels = appId !== 'memoris';
 const isMemoris = appId === 'memoris';
 // Memoris conserve la base et les préférences historiques, sans migration.
 const appKey = key => isMemoris ? key : appId+'-'+key;
@@ -846,6 +848,79 @@ body:has(.lr-feed) .top{display:none}
 #si-cw[hidden]{display:none}
 @media(max-width:590px){.lr-head .lc-btn span,.lr-head .lr-filter span{display:none}.lr-head .lc-btn,.lr-head .lr-filter{padding:0}}
 @media(max-width:340px){.lr-head .lr-action{min-width:36px;height:36px}.lr-head h1{font-size:1.25rem}}
+/* Artis — barre commune au fil et aux trois classements */
+:root[data-app=artis]{--bar-height:calc(72px + env(safe-area-inset-bottom))}
+[data-app=artis] .lr-feed:not(.expanded){padding-bottom:calc(var(--bar-height) + 10px)}
+[data-app=artis] .vland .lr-feed{padding:0}
+[data-app=artis] .lr-empty svg [fill="#ff9900"]{fill:var(--accent)}
+[data-app=artis] .lr-empty svg [fill="#723b09"],[data-app=artis] .lr-empty svg [fill="#512b08"]{fill:#004564}
+[data-app=artis] .lr-empty svg [stroke="#ff9900"]{stroke:var(--accent)}
+.artnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;inset:auto 0 0;z-index:45;background:#092332;border-top:1px solid #194256;height:var(--bar-height);padding:6px max(6px,calc((100vw - 660px)/2)) calc(6px + env(safe-area-inset-bottom))}
+.artnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:13px;font:800 clamp(.68rem,3.2vw,.86rem)/1.1 var(--fd);cursor:pointer;color:#9bbfd2;background:transparent;padding:0}
+.artnav svg{width:26px;height:26px}
+.artnav button:hover{color:white}
+.artnav [aria-current=page]{background:#003e55;color:#00d7fa}
+body.feeding .artnav{display:none}
+body.feeding:has(.lr-feed:not(.expanded)):not(.vland) .artnav{display:grid;z-index:61}
+body:has(.ar-view) .top{display:none}
+[data-app=artis] main.wrap{padding-bottom:calc(var(--bar-height) + 20px)}
+[data-app=artis] #app:has(.ar-view){padding-top:env(safe-area-inset-top)}
+[data-app=artis] body:not(.feeding) #toast{bottom:calc(var(--bar-height) + 12px)}
+.ar-view{max-width:760px;margin:auto}
+.ar-view .lr-head{width:100%;padding:12px 0}
+.ar-view button{cursor:pointer}
+.ar-view .lc-btn{border:0}
+.ar-title,.art-lib,.art-choice,.art-place{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ar-title{margin:18px 0 20px}
+.ar-title p{color:var(--accent-text);font-size:.86rem;font-weight:700}
+.ar-title h2{font-size:clamp(1.7rem,7.8vw,2.7rem);letter-spacing:-.04em}
+.ar-title .btn{border-radius:24px;padding-inline:14px}
+.ar-title svg{height:20px;width:20px}
+.art-intro{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:18px;padding:20px;color:var(--ink);font-weight:bold}
+.art-intro svg{width:42px;height:42px;color:var(--accent-text);flex:none}
+.art-lib{margin:28px 0 12px}
+.art-lib h3{font-size:1.32rem}
+.art-manual{border:0;background:none;color:var(--accent-text);font-weight:bold;padding:10px 0;font-size:.94rem}
+.art-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.art-pick,.art-item{display:flex;align-items:center;text-align:left;border:0;gap:12px;min-width:0;background:none;color:var(--ink);font:inherit;padding:0;line-height:1.23;overflow-wrap:anywhere}
+.art-pick{background:var(--surface);padding:12px;border:1px solid var(--line);border-radius:15px}
+.art-pick:hover,.art-move button:enabled:hover{border-color:var(--accent);background:var(--soft)}
+.art-pick i{font:500 1.4rem/1 var(--fb);font-style:normal;color:var(--accent-text);margin-left:auto}
+.art-cover{width:46px;flex:none;border-radius:5px}
+.ar-view small{display:block;color:var(--muted);font:400 .9rem/1.26 var(--fb);margin-top:4px}
+.art-more{grid-column:1/-1}
+.ar-rank{margin:0;padding:0;list-style:none;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.ar-rank li{display:flex;align-items:center;gap:12px;padding:12px}
+.ar-rank li+li{border-top:1px solid var(--line)}
+.art-num{min-width:2ch;text-align:center;font:800 1.35rem var(--fd);color:var(--muted);font-variant-numeric:tabular-nums}
+.ar-rank li:first-child .art-num{color:var(--accent-text)}
+.art-item{flex:1}
+.art-item:hover b{text-decoration:underline}
+.art-note{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.96rem;white-space:pre-line;margin-top:6px}
+.art-move{display:grid;gap:4px}
+.art-move button{display:grid;place-items:center;width:40px;height:36px;border-radius:10px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.art-move button:disabled{opacity:.27;cursor:default}
+.art-move svg{width:20px;height:20px}
+.ar-edit .art-lib{margin:0}
+.ar-edit .field{font-weight:bold}
+.ar-edit input,.ar-edit textarea{font-weight:400}
+.art-place,.art-choice{justify-content:flex-start}
+.art-place input{border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px;width:6em;text-align:center}
+.ar-edit .err:empty{display:none}
+@media(max-width:620px){
+  .art-grid{grid-template-columns:1fr}
+  .ar-rank li{gap:7px;padding:10px 8px}
+  .art-num{font-size:1.1rem}
+  .art-item{gap:9px}
+  .ar-edit{padding:16px}
+}
+@media(max-width:359px){.art-item .art-cover{display:none}.ar-title .btn{padding-inline:10px}.art-manual{font-size:.84rem}}
+@media(max-height:475px){
+  :root[data-app=artis]{--bar-height:calc(48px + env(safe-area-inset-bottom))}
+  .artnav button{flex-direction:row;gap:6px}
+  .artnav svg{width:21px;height:21px}
+}
+.art-online{display:grid;grid-column:1/-1;gap:8px;margin-top:8px}.art-online .btn{white-space:normal}.art-online .art-pick{width:100%}
 </style>
 <script src="supabase.js"></script>
 <script>
@@ -1072,7 +1147,7 @@ function paintSync(){const s=$('#sync');let t='',c='',tip='';
   if(mode==='db'){if(sys.dead){t='Hors ligne';c='local';tip='La sauvegarde de ton compte ne répond plus.'}else if(D.q.size){t='Enregistrement…';c='busy'}else if(sys.writable){t='Synchronisé';tip='Tes sets sont enregistrés dans ton compte Claude.'}else{t='Connexion…';c='busy'}}
   else if(mode==='local'){let z='off',er='';try{z=Sync.state;er=Sync.err}catch(e){}
     if(z==='ok'){t='Synchronisé';tip='Tes sets sont synchronisés avec ton compte Google.'}else if(z==='busy'){t='Synchronisation…';c='busy'}else if(z==='offline'){t='Hors ligne';c='local';tip='Tes changements partiront au retour de la connexion.'}else if(z==='error'){t='Synchro en pause';c='busy';tip=er}else{t='Cet appareil';c='local';tip='Tes sets sont enregistrés dans ce navigateur.'+(isMemoris?' Connecte-toi avec Google pour les retrouver partout.':'')}}
-  if(isLanguis){lcPaint();t=Sync.user?lcLabel():'Cet appareil';tip='Synchronisation des vidéos Languis'}
+  if(hasReels){lcPaint();t=Sync.user?lcLabel():'Cet appareil';tip='Synchronisation de '+appName}
   s.textContent=t;s.className='sync mono '+c;s.title=tip}
 function paintBanner(){let h='';
   if(mode==='db'&&sys.dead)h='<p class="banner warn" role="alert">La sauvegarde de ton compte ne répond plus : tes prochaines modifications ne seront pas enregistrées. Exporte en CSV ce que tu veux garder.</p>';
@@ -1097,8 +1172,8 @@ document.addEventListener('keydown',e=>{const p=document.getElementById('imp-men
 function vLoading(){return '<div aria-busy="true"><p class="mono" style="margin-bottom:22px">'+(sys.stale?'Toujours en attente de ta sauvegarde…':'Chargement de tes sets…')+'</p><div class="grid">'+'<div class="set"><div class="set-face paper skel"></div></div>'.repeat(3)+'</div></div>'}
 function vWelcome(){
   return '<section class="welcome"><div class="demo"><div class="scene"><div class="flip" id="demo" role="button" tabindex="0" data-act="demo" aria-label="Carte d’exemple, cliquer pour la retourner">'
-  +'<div class="face paper"><span class="lbl mono">Recto</span><div class="face-body"><p>¿Cómo estás?</p></div></div>'
-  +'<div class="face back paper"><span class="lbl mono">Verso</span><div class="face-body"><p>Comment vas-tu ?</p></div></div></div></div><p class="hint center" style="display:flex">Clique sur la carte pour la retourner.</p></div>'
+  +'<div class="face paper"><div class="face-body"><p>¿Cómo estás?</p></div></div>'
+  +'<div class="face back paper"><div class="face-body"><p>Comment vas-tu ?</p></div></div></div></div><p class="hint center" style="display:flex">Clique sur la carte pour la retourner.</p></div>'
   +'<div><p class="mono">Bienvenue dans ' + appName + '</p><h1 style="margin-top:8px">Ton premier set t’attend</h1><p class="sub">Crée tes cartes une à une, importe un fichier CSV exporté d’Excel ou de Google Sheets, ou commence avec un set d’exemple en espagnol.</p>'
   +'<div class="row-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button>'+impMenu()+'<button class="btn ghost" type="button" data-act="sample"'+dis()+'>Set d’exemple</button></div>'
   +'<p class="hint">'+(mode==='db'?'Tes sets sont privés et suivent ton compte Claude d’un appareil à l’autre.':'Tes sets sont enregistrés dans ce navigateur.')+'</p></div></section>';
@@ -1176,7 +1251,7 @@ function listHTML(d){
     +(rows.length>shown.length?'<div class="more"><button class="btn sm" type="button" data-act="more">Afficher les '+Math.min(200,rows.length-shown.length)+' suivantes</button></div>':'');
 }
 function renderList(){const d=M.deck.get(ui.deckId),box=$('#list');if(!d||!box){render();return}box.innerHTML=listHTML(d)}
-function faceHTML(sd,label,pk){const im=sd.img?'<span class="fimg"><img src="'+esc(imgSrc(sd.img))+'" alt="" referrerpolicy="no-referrer" data-img'+(pk&&sd.p&&sd.p.length>1?' data-pk="'+esc(pk)+'"':'')+'><span class="zb" aria-hidden="true">'+ZICON+'</span></span>':'';const t=sd.t?'<p'+(sd.t.length>120?' class="long"':'')+'>'+richHTML(sd)+'</p>':'';return '<span class="lbl mono">'+label+'</span><div class="face-body">'+((t+im)||'<p>—</p>')+'</div>'}
+function faceHTML(sd,label,pk){const im=sd.img?'<span class="fimg"><img src="'+esc(imgSrc(sd.img))+'" alt="" referrerpolicy="no-referrer" data-img'+(pk&&sd.p&&sd.p.length>1?' data-pk="'+esc(pk)+'"':'')+'><span class="zb" aria-hidden="true">'+ZICON+'</span></span>':'';const t=sd.t?'<p'+(sd.t.length>120?' class="long"':'')+'>'+richHTML(sd)+'</p>':'';return (label==='Question'?'<span class="lbl mono">Question</span>':'')+'<div class="face-body">'+((t+im)||'<p>—</p>')+'</div>'}
 function swapDir(){const s=session;if(!s||s.mode!=='flip'||s.i>=s.queue.length)return;for(let j=s.i;j<s.queue.length;j++)s.queue[j].r=s.queue[j].r?0:1;
   if(prefs.dir!=='mix'){prefs.dir=prefs.dir==='bf'?'fb':'bf';savePrefs()}s.cur=null;render();toast(s.queue[s.i].r?'Le verso s’affiche en premier.':'Le recto s’affiche en premier.')}
 function cur(){const s=session;if(!s.cur||s.cur.i!==s.i)s.cur={i:s.i,on:false,rev:false,opts:null,pick:null,typed:'',res:null,over:false};return s.cur}
@@ -1184,14 +1259,14 @@ function vStudy(){
   const s=session;while(s.i<s.queue.length&&!M.cards.get(s.queue[s.i].c))s.i++;
   if(s.i>=s.queue.length)return vSummary();
   const it=s.queue[s.i],c=M.cards.get(it.c),k=cur();
-  const P=it.r?c.b:c.f,A=it.r?c.f:c.b,PL=it.r?'Verso':'Recto',AN=it.r?'Recto':'Verso';
+  const P=it.r?c.b:c.f,A=it.r?c.f:c.b;
   const pct=Math.round(100*(s.mode==='flip'?s.i+1:s.i)/Math.max(1,s.total));
   const lab=(s.mode==='flip'?'Carte ':'Question ')+(s.i+1)+' sur '+s.total,labS=(s.i+1)+'\u202f/\u202f'+s.total;
   let h='<div class="stage"><div class="study-top"><button class="btn ghost sm" type="button" data-act="quit">✕ Quitter</button><div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="fill" style="--w:'+pct+'%"></div></div><span class="mono plab" aria-label="'+lab+'"><span class="pl-l" aria-hidden="true">'+lab+'</span><span class="pl-s" aria-hidden="true">'+labS+'</span></span>'+(s.mode==='flip'?'<button class="star swapbtn" type="button" data-act="swap-dir" aria-label="Inverser recto et verso" title="Inverser recto et verso (I)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></button>':'')+'<button class="star editbtn" type="button" data-act="edit-cur" aria-label="Modifier cette carte" title="Modifier cette carte (E)"'+(sys.writable?'':' disabled')+'><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>'+starBtn(c,'fav-cur')+'</div>';
   if(s.mode==='flip'){
     const ent=enterAnim;enterAnim=false;
     h+='<div class="scene">'+(s.i<s.total-1?'<div class="under" aria-hidden="true"></div>':'')+'<div class="swipe'+(ent?' enter':'')+'" id="sw"><div class="flip'+(k.on?' on still':'')+'" id="fc" role="button" tabindex="0" data-autofocus aria-label="'+(k.on?'Revoir la question':'Retourner la carte')+'">'
-     +'<div class="face paper" aria-hidden="'+k.on+'">'+faceHTML(P,PL,c.id+(it.r?'.b':'.f'))+'</div><div class="face back paper" aria-hidden="'+(!k.on)+'">'+faceHTML(A,AN,c.id+(it.r?'.f':'.b'))+'</div></div></div></div>'
+     +'<div class="face paper" aria-hidden="'+k.on+'">'+faceHTML(P,'',c.id+(it.r?'.b':'.f'))+'</div><div class="face back paper" aria-hidden="'+(!k.on)+'">'+faceHTML(A,'',c.id+(it.r?'.f':'.b'))+'</div></div></div></div>'
      ;
   }else if(s.mode==='quiz'){
     if(!k.opts){k.opts=quizOpts(c,it.r);k.t0=performance.now();setTimeout(()=>qAfter(k,c,it.r),0)}
@@ -1219,7 +1294,7 @@ function render(o){o=o||{};clearTimeout(rq);rq=0;
   paintTop();
   if(ui.view==='aedit'&&!o.force&&document.getElementById('aedit')){paintNav();return}
   if(ui.view!=='feed'&&FV.on)feedTeardown();
-  let h;if(!sys.ready)h=vLoading();else if(ui.view==='study'&&session)h=vStudy();else if(ui.view==='deck')h=vDeck();else if(ui.view==='vhome')h=vVHome();else if(ui.view==='vset')h=vVSet();else if(ui.view==='feed'&&(FV.ids.length||reels()))h=vFeed();else if(ui.view==='ahome')h=vAHome();else if(ui.view==='article'&&AM.byId.has(ui.artId))h=vArticle();else if(ui.view==='aedit'&&AE.on)h=vAEdit();else if(ui.view==='article'||ui.view==='aedit'){ui.view='ahome';h=vAHome()}else{ui.view='home';h=vHome()}
+  let h;if(!sys.ready)h=vLoading();else if(isArtis&&ui.view==='art')h=artPage();else if(ui.view==='study'&&session)h=vStudy();else if(ui.view==='deck')h=vDeck();else if(ui.view==='vhome')h=vVHome();else if(ui.view==='vset')h=vVSet();else if(ui.view==='feed'&&(FV.ids.length||reels()))h=vFeed();else if(ui.view==='ahome')h=vAHome();else if(ui.view==='article'&&AM.byId.has(ui.artId))h=vArticle();else if(ui.view==='aedit'&&AE.on)h=vAEdit();else if(ui.view==='article'||ui.view==='aedit'){ui.view='ahome';h=vAHome()}else{ui.view='home';h=vHome()}
   app.innerHTML=h;document.body.classList.toggle('studying',ui.view==='study'&&!!session);document.body.classList.toggle('feeding',ui.view==='feed');paintNav();if(ui.view==='feed')bindFeed();else if(ui.view==='vset')vAfterRender();else if(ui.view==='aedit')aeAfterRender();
   if(ui.view==='study'&&session&&session.mode==='flip')bindSwipe();
   if(o.top)window.scrollTo(0,0);
@@ -1939,7 +2014,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-23d';
+const MEMO_V='2026-12-23e';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -1965,34 +2040,34 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
   soon(ms){clearTimeout(this.t);this.t=setTimeout(()=>this.run(),ms||0)},
   paint(){paintSync();paintAcct()},
   async init(){
-    if((!isMemoris&&!isLanguis)||/__SB_/.test(SB_URL+SB_KEY)||!window.supabase||typeof window.supabase.createClient!=='function'){this.state='off';this.paint();return}
+    if(/__SB_/.test(SB_URL+SB_KEY)||!window.supabase||typeof window.supabase.createClient!=='function'){this.state='off';this.paint();return}
     await this.loadMeta();
-    try{this.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{...(isLanguis?{storageKey:'languis-sb-auth-v1'}:{}),flowType:'implicit',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:async(n,t,fn)=>await fn()}})}catch(e){this.sb=null;this.state='off';this.paint();return}
+    try{this.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{...(hasReels?{storageKey:appId+'-sb-auth-v1'}:{}),flowType:'implicit',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:async(n,t,fn)=>await fn()}})}catch(e){this.sb=null;this.state='off';this.paint();return}
     const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1)),oerr=q.get('error_description')||h.get('error_description');
     this.sb.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user||null;const was=this.user&&this.user.id;this.user=u;
-      if(isLanguis&&u?.id!==was){this.lcApproved=false;this.lcAsked=false}
+      if(hasReels&&u?.id!==was){this.lcApproved=false;this.lcAsked=false}
       if(u&&u.id!==was)setTimeout(()=>this.start(),0);else if(!u&&was){this.state='out';this.paint()}else this.paint()});
     this.state='out';this.paint();
     let ses=null,why='';try{const r=await withTimeout(this.sb.auth.getSession(),8000);ses=r&&r.data&&r.data.session;if(r&&r.error)why=r.error.message||String(r.error)}catch(e){why=e&&e.message==='timeout'?'délai dépassé':(e&&e.message)||String(e)}
-    if(q.has('code')||q.has('error')||h.has('access_token')||h.has('error'))try{history.replaceState(null,'',location.pathname+(isLanguis?'?app=languis':''))}catch(e){}
+    if(q.has('code')||q.has('error')||h.has('access_token')||h.has('error'))try{history.replaceState(null,'',location.pathname+(hasReels?'?app='+appId:''))}catch(e){}
     if(oerr)toast('Connexion Google impossible : '+oerr);
     this.user=ses&&ses.user||null;
     if(!this.user&&!oerr&&(q.has('code')||h.has('access_token')))toast('La connexion Google n’a pas abouti'+(why?' ('+why+')':'')+'. Réessaie avec le bouton Se connecter.');
     if(this.user)this.start();else{this.state='out';this.paint()}
     addEventListener('online',()=>this.soon(300));
-    addEventListener('offline',()=>{if(this.on()||(isLanguis&&this.user)){this.state='offline';this.paint()}});
+    addEventListener('offline',()=>{if(this.on()||(hasReels&&this.user)){this.state='offline';this.paint()}});
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')this.soon(300)});
-    setInterval(()=>{if(document.visibilityState==='visible')this.run()},isLanguis?30000:60000)},
+    setInterval(()=>{if(document.visibilityState==='visible')this.run()},hasReels?30000:60000)},
   start(){if(!this.user)return;const m=this.meta;if(m.uid!==this.user.id){Object.assign(m,this.blank(),{uid:this.user.id});this.linking=true;this.saveMeta()}this.run()},
   signIn(){if(!this.sb)return;
-    try{if(isLanguis)sessionStorage.setItem('lr-oauth',String(Date.now()));else sessionStorage.removeItem('lr-oauth')}
-    catch(e){if(isLanguis){toast('Utilise le code par e-mail pour te connecter.');return}}
+    try{if(hasReels)sessionStorage.setItem('lr-oauth',appId+'|'+Date.now());else sessionStorage.removeItem('lr-oauth')}
+    catch(e){if(hasReels){toast('Utilise le code par e-mail pour te connecter.');return}}
     this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('./',location.href).href,queryParams:{prompt:'select_account'}}}).then(r=>{if(r&&r.error)toast('Connexion Google impossible : '+r.error.message)}).catch(()=>toast('Connexion Google impossible pour le moment.'))},
-  async signOut(){if(!this.sb)return;try{await this.sb.auth.signOut({scope:'local'})}catch(e){}this.user=null;this.lcApproved=false;this.lcAsked=false;Object.assign(this.meta,this.blank());this.saveMeta();if(!isLanguis)for(const h of this.hooks)try{h.reset()}catch(e){}this.state='out';this.paint()},
+  async signOut(){if(!this.sb)return;try{await this.sb.auth.signOut({scope:'local'})}catch(e){}this.user=null;this.lcApproved=false;this.lcAsked=false;Object.assign(this.meta,this.blank());this.saveMeta();if(!hasReels)for(const h of this.hooks)try{h.reset()}catch(e){}this.state='out';this.paint()},
   async run(){
     if(!this.user||!this.sb||!this.meta)return;if(this.busy){this.again=true;return}
     if(!navigator.onLine){this.state='offline';this.paint();return}
-    if(isLanguis&&VSync.meta&&!VSync.meta.uid&&V.st.sets.length&&!this.lcApproved){
+    if(hasReels&&VSync.meta&&!VSync.meta.uid&&(V.st.sets.length||artHasData())&&!this.lcApproved){
       this.state='approval';this.paint();
       if(!this.lcAsked){
         this.lcAsked=true;
@@ -2002,7 +2077,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
       return;
     }
     this.busy=true;this.state='busy';this.paint();
-    try{if(isLanguis){await lcSync();this.state='ok';this.err='';this.last=Date.now();return}await L.flush();if(this.linking){await this.pull(true);this.linking=false}await this.push();await this.pull(false);for(const h of this.hooks)await h.run();this.state='ok';this.err='';this.last=Date.now()}
+    try{if(hasReels){await lcSync();this.state='ok';this.err='';this.last=Date.now();return}await L.flush();if(this.linking){await this.pull(true);this.linking=false}await this.push();await this.pull(false);for(const h of this.hooks)await h.run();this.state='ok';this.err='';this.last=Date.now()}
     catch(e){this.state=navigator.onLine?'error':'offline';this.err=e&&(e.message||e.error_description)||String(e);
       if(e&&(e.status===401||/JWT|refresh token/i.test(this.err))){try{const r=await this.sb.auth.getSession();if(!r||!r.data||!r.data.session){this.user=null;this.state='out'}}catch(x){}}}
     finally{this.busy=false;this.saveMeta();this.paint();if(this.again){this.again=false;this.soon(200)}else if(this.state==='error')this.soon(30000)}},
@@ -2026,7 +2101,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     for(let i=0;i<cr.length;i+=100){const r=await this.sb.from('cards').upsert(cr.slice(i,i+100),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in snapC)if(m.dC[id]===snapC[id])delete m.dC[id];for(const id in snapTC)if(m.tC[id]===snapTC[id])delete m.tC[id]},
   async fetchAll(table,cols,cur){const out=[];const since=cur?new Date(Date.parse(cur)-5000).toISOString():null;let from=0;
-    for(;;){let q=this.sb.from(table).select(cols).order('updated_at',{ascending:true}).order('id',{ascending:true}).range(from,from+499);if(table==='clips')q=q.neq('vset','languis-v1');if(since)q=q.gt('updated_at',since);
+    for(;;){let q=this.sb.from(table).select(cols).order('updated_at',{ascending:true}).order('id',{ascending:true}).range(from,from+499);if(table==='clips')q=q.neq('vset','languis-v1').neq('vset','artis-v1');if(since)q=q.gt('updated_at',since);
       const r=await q;if(r.error)throw r.error;out.push(...r.data);if(r.data.length<500)break;from+=500}
     return out},
   async pull(link){const m=this.meta;let ch=false;const seenD=new Set(),seenC=new Set();
@@ -2065,12 +2140,12 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
 const GICON='<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
 function paintAcct(){const b=$('#acct');if(!b)return;const s=Sync;
   if(!s.sb){b.hidden=true;return}b.hidden=false;
-  if(!s.user){b.className='acct out';b.innerHTML=GICON+'<span>Se connecter</span>';b.setAttribute('aria-label',isLanguis?'Synchroniser les vidéos Languis':'Se connecter avec Google');b.title=isLanguis?'Synchroniser les vidéos Languis':'Se connecter avec Google pour synchroniser tes sets';return}
+  if(!s.user){b.className='acct out';b.innerHTML=GICON+'<span>Se connecter</span>';b.setAttribute('aria-label',hasReels?'Synchroniser '+appName:'Se connecter avec Google');b.title=hasReels?'Synchroniser '+appName:'Se connecter avec Google pour synchroniser tes sets';return}
   const md=s.user.user_metadata||{},nm=md.full_name||md.name||s.user.email||'',pic=typeof md.avatar_url==='string'&&/^https:\/\//.test(md.avatar_url)?md.avatar_url:'';
   b.className='acct in';b.innerHTML=pic?'<img alt="" src="'+esc(pic)+'" referrerpolicy="no-referrer">':'<span class="ini">'+esc((nm.trim()[0]||'?').toUpperCase())+'</span>';
   b.setAttribute('aria-label','Mon compte : '+nm);b.title=nm}
 function signInDialog(){const s=Sync,app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-  openDlg('<div class="dlg"><h2>Se connecter</h2><p class="muted">'+(isLanguis?'Connecte-toi avec le même compte sur le site et dans l’application. Sur le site, confirme l’envoi de tes vidéos Languis vers ton compte. Sur le téléphone, tu peux utiliser le code par e-mail.':'Pour retrouver tes sets sur tous tes appareils.')+'</p>'
+  openDlg('<div class="dlg"><h2>Se connecter</h2><p class="muted">'+(hasReels?'Connecte-toi avec le même compte sur le site et dans l’application. Sur le site, confirme l’envoi de tes données '+appName+' vers ton compte. Sur le téléphone, tu peux utiliser le code par e-mail.':'Pour retrouver tes sets sur tous tes appareils.')+'</p>'
    +'<div class="actions" style="justify-content:flex-start"><button class="btn'+(app?'':' primary')+'" type="button" id="si-g">'+GICON+' Continuer avec Google</button></div>'
    +'<hr style="border:0;border-top:1px solid var(--line);margin:1rem 0">'
    +'<p'+(app?'':' class="muted"')+'>'+(app?'Dans l’appli de l’écran d’accueil, le plus simple est de recevoir un code par e-mail :':'Ou recevoir un code par e-mail :')+'</p>'
@@ -2091,7 +2166,7 @@ function signInDialog(){const s=Sync,app=navigator.standalone===true||matchMedia
     catch(err){const m=err&&err.message||'';x.textContent=/rate|seconds|limit/i.test(m)?'Trop de demandes : attends un peu avant de redemander un code.':/expired|invalid/i.test(m)?'Code incorrect ou expiré.':/not allowed|signups/i.test(m)?'Aucun compte avec cette adresse : connecte-toi d’abord avec Google sur un autre appareil.':'Impossible pour le moment ('+m+').'}
     finally{busy=false;go.disabled=false}};
   em.addEventListener('keydown',e=>{if(e.key==='Enter')go.click()});cd.addEventListener('keydown',e=>{if(e.key==='Enter')go.click()})}
-function acctDialog(){if(isLanguis){lcAccount();return}const s=Sync;if(!s.user){signInDialog();return}
+function acctDialog(){if(hasReels){lcAccount();return}const s=Sync;if(!s.user){signInDialog();return}
   const md=s.user.user_metadata||{},nm=md.full_name||md.name||'',em=s.user.email||'';
   const st=s.state==='ok'?'Synchronisé'+(s.last?' à '+new Date(s.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):''):s.state==='busy'?'Synchronisation en cours…':s.state==='offline'?'Hors ligne : tes changements partiront au retour de la connexion.':s.state==='error'?'Synchronisation en pause ('+s.err+'). Nouvel essai automatique.':'';
   openDlg('<div class="dlg"><h2>Mon compte</h2><p>'+(nm?'<strong>'+esc(nm)+'</strong><br>':'')+esc(em)+'</p><p class="muted" style="margin-top:.6rem">'+esc(st)+'</p><p class="muted" style="margin-top:.6rem">Tes sets se synchronisent entre tous les appareils où tu es connecté avec ce compte Google. Tu restes connecté tant que tu ne te déconnectes pas.</p>'
@@ -2213,9 +2288,9 @@ var VSync={meta:null,gen:0,up:null,
   async loadMeta(){let m=null;try{if(IDB.db)m=await IDB.get('vsync')}catch(e){}this.meta=Object.assign(this.blank(),isObj(m)?m:{});if(!Array.isArray(this.meta.rm))this.meta.rm=[]},
   saveMeta(){clearTimeout(this.mt);this.mt=setTimeout(()=>{try{if(IDB.db)IDB.set('vsync',this.meta)}catch(e){}},0)},
   on(){return !!(Sync.sb&&Sync.user&&this.meta&&this.meta.uid===Sync.user.id)},
-  mark(k,id){if(!this.on()&&!(isLanguis&&this.meta?.uid))return;const m=this.meta,g=++this.gen;
+  mark(k,id){if(!this.on()&&!(hasReels&&this.meta?.uid))return;const m=this.meta,g=++this.gen;
     if(k==='s'){m.dS[id]=g;delete m.tS[id]}else if(k==='c'){m.dC[id]=g;delete m.tC[id]}else if(k==='ts'){m.tS[id]=g;delete m.dS[id]}else{m.tC[id]=g;delete m.dC[id]}
-    this.saveMeta();if(isLanguis)lcPaint();Sync.soon(1200)},
+    this.saveMeta();if(hasReels)lcPaint();Sync.soon(1200)},
   reset(){if(!this.meta)return;Object.assign(this.meta,this.blank());this.saveMeta()},
   async run(){if(!Sync.user||!Sync.sb||!this.meta||!V.ready)return;let link=false;
     if(this.meta.uid!==Sync.user.id){Object.assign(this.meta,this.blank(),{uid:Sync.user.id});link=true}
@@ -2330,7 +2405,7 @@ function bindRich(box,el){let last=null;const inside=n=>!!n&&el.contains(n);
 /* ===== Vues : liste des sets vidéo et page d'un set ===== */
 function vgo(v,id){if(v!=='feed'&&FV.on)feedTeardown();if(ui.cedit)cSave();ui.vedit=null;ui.vdraft=null;ui.view=v;ui.notice='';session=null;if(id){if(id!==ui.vsetId){ui.vscope='all';ui.vq='';ui.vsearch=false}ui.vsetId=id}render({top:true})}
 function vVHome(){
-  const back=isLanguis?'<button class="btn primary lr-start" data-act="lr-home" type="button">'+ICV.film+'Retour au fil</button>':'';
+  const back=hasReels?'<button class="btn primary lr-start" data-act="lr-home" type="button">'+ICV.film+'Retour au fil</button>':'';
   return back+vSetLibrary();
 }
 function vSetLibrary(){const sets=VM.sets;
@@ -2490,9 +2565,9 @@ function vClipDialog(setId,c,kind){const isYt=c?c.src.k==='yt':kind==='yt';const
 /* ===== Fil vertical façon TikTok ===== */
 var FV={land:false,landDir:0,sw:null,fs:false,on:false,ids:[],setId:null,start:0,i:-1,el:null,url:'',urlBlob:false,yt:null,ytTimer:0,muted:false,sheet:false,editing:false,offRich:null,pushed:false,tok:0,lp:0,pd:null,wasPlaying:false};
 try{FV.muted=localStorage.getItem(appKey('memo-vmute'))==='1'}catch(e){}
-/* Languis: la sélection vide représente tous les sets, y compris les prochains. */
-const isLanguis=appId==='languis';
-const reels=()=>isLanguis && FV.from==='languis' && ui.view==='feed';
+/* Fils vidéo : la sélection vide représente tous les sets, y compris les prochains. */
+
+const reels=()=>hasReels && FV.from===appId && ui.view==='feed';
 const lrKey=appKey('video-sets');
 let lrSelected=[],lrExpanded=false,lrTouch=null,lrOffset=0;
 try{const ids=JSON.parse(localStorage.getItem(lrKey));if(Array.isArray(ids))lrSelected=ids.filter(okId)}catch(e){}
@@ -2515,7 +2590,7 @@ function lrOpen(first){
   lrSelect(lrSelected);
   const ids=lrOrder();
   if(first&&ids.includes(first)){ids.splice(ids.indexOf(first),1);ids.unshift(first)}
-  Object.assign(FV,{from:'languis',ids,start:0,i:-1,setId:null});
+  Object.assign(FV,{from:appId,ids,start:0,i:-1,setId:null});
   ui.view='feed';render({top:true});
 }
 const lrIcon=paths=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
@@ -2531,6 +2606,7 @@ const lrIcons={
 };
 function lrStories(){
   let html='<button type="button" class="lr-story" data-act="lr-all" aria-pressed="'+(!lrSelected.length)+'"><i>'+ICV.shuffle+'</i><span>Tous</span></button>';
+  if(isArtis)html+='<button type="button" class="lr-story" data-act="lr-manage" aria-label="Gérer les sets vidéo"><i>'+lrIcons.sets+'</i><span>Mes sets</span></button>';
   for(const s of VM.sets){
     const c=(VM.by.get(s.id)||[])[0],thumb=c&&vThumb(c);
     const art=thumb?'<img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(thumb)+'">':esc(Array.from(s.title).slice(0,2).join('').toUpperCase());
@@ -2544,16 +2620,16 @@ function lrEmpty(){
     '<circle cx="120" cy="89" r="82" fill="var(--soft)"/><g transform="rotate(-13 110 82)"><rect x="47" y="33" width="136" height="98" rx="22" fill="#723b09"/><rect x="47" y="27" width="136" height="98" rx="22" fill="#ff9900"/><path d="M100 54q0-6 6-3l36 22q5 3 0 6l-36 22q-6 3-6-3z" fill="white"/></g>'+
     '<g transform="rotate(10 166 122)"><path d="M146 99h44q14 0 14 14v20q0 12-14 12l1 14-20-14h-25q-14 0-14-14v-18q0-14 14-14" fill="#512b08"/><path d="M150 117h35m-35 11h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>'+
     '<path d="M34 33v18m-9-9h18m162 3 9-10m-3 23 14-2M56 145l-8 9" stroke="#ff9900" stroke-linecap="round" stroke-width="5"/></svg>'+
-    '<h2>'+(filtered?'Aucune vidéo dans ce filtre':'Ta première vidéo')+'</h2><p>'+(filtered?'Choisis un autre set ou ajoute une vidéo à ta sélection.':'Importe une vidéo ou colle un lien YouTube pour commencer à réviser.')+'</p>'+
+    '<h2>'+(filtered?'Aucune vidéo dans ce filtre':'Ta première vidéo')+'</h2><p>'+(filtered?'Choisis un autre set ou ajoute une vidéo à ta sélection.':'Importe une vidéo ou colle un lien YouTube pour commencer.')+'</p>'+
     '<button type="button" class="btn primary" data-act="lr-add">'+ICV.plus+'Ajouter une vidéo</button><button type="button" class="btn ghost" style="margin-top:10px" data-act="lr-cloud">Retrouver mes vidéos</button></div>';
 }
-/* Le fil de Languis possède son propre espace de synchronisation.
+/* Chaque fil possède son propre espace de synchronisation.
    Les lignes sont regroupées dans clips avec un identifiant réservé qui
    ne correspond à aucun set Memoris, y compris pour les anciens clients. */
-const LC_GROUP='languis-v1';
-const lcPath=(uid,path)=>VPATH.test(path)&&path.startsWith(uid+'/lg1-');
+const LC_GROUP=appId+'-v1',lcPrefix=isArtis?'ar1-':'lg1-';
+const lcPath=(uid,path)=>VPATH.test(path)&&path.startsWith(uid+'/'+lcPrefix);
 function lcPending(m=VSync.meta){
-  return m?['dS','dC','tS','tC'].reduce((n,k)=>n+Object.keys(m[k]).length,0):0;
+  return m?artDirty().length+['dS','dC','tS','tC'].reduce((n,k)=>n+Object.keys(m[k]).length,0):0;
 }
 function lcLabel(){
   if(!Sync.user)return 'Synchroniser';
@@ -2567,7 +2643,7 @@ function lcLabel(){
 function lcPaint(){
   const text=lcLabel();
   for(const b of document.querySelectorAll('.lc-btn')){
-    b.title=text;b.setAttribute('aria-label',text+' · vidéos Languis');
+    b.title=text;b.setAttribute('aria-label',text+' · '+appName);
     b.dataset.state=Sync.state;
     const label=b.querySelector('span');if(label)label.textContent=text;
   }
@@ -2583,20 +2659,20 @@ function lcAccount(){
   if(!Sync.user){signInDialog();return}
   if(Sync.state==='approval'){
     const uid=Sync.user.id;
-    openDlg('<div class="dlg"><h2>Synchroniser mes vidéos</h2><p>Envoyer les sets et les '+V.st.clips.length+' extraits de cet appareil vers le compte <b>'+esc(Sync.user.email||'')+'</b> ?</p><p class="muted">Les vidéos restent sur cet appareil. Sur les autres appareils, connecte-toi au même compte pour les retrouver. Les suppressions seront aussi synchronisées.</p><div class="actions"><button type="button" class="btn" id="lc-other">Changer de compte</button><button type="button" class="btn" data-close>Plus tard</button><button type="button" class="btn primary" id="lc-activate">Activer</button></div></div>',null,'Synchroniser mes vidéos');
+    openDlg('<div class="dlg"><h2>Synchroniser '+appName+'</h2><p>Envoyer '+(isArtis?'tes classements, tes avis, ':'')+'les sets et les '+V.st.clips.length+' extraits de cet appareil vers le compte <b>'+esc(Sync.user.email||'')+'</b> ?</p><p class="muted">Les vidéos restent sur cet appareil. Sur les autres appareils, connecte-toi au même compte pour les retrouver. Les suppressions seront aussi synchronisées.</p><div class="actions"><button type="button" class="btn" id="lc-other">Changer de compte</button><button type="button" class="btn" data-close>Plus tard</button><button type="button" class="btn primary" id="lc-activate">Activer</button></div></div>',null,'Synchroniser '+appName);
     $('#lc-activate').onclick=()=>{if(uid!==Sync.user?.id)return;Sync.lcApproved=true;dlg.close();Sync.run()};
     $('#lc-other').onclick=async()=>{dlg.close();await Sync.signOut()};
     return;
   }
-  openDlg('<div class="dlg"><h2>Vidéos Languis</h2><p>'+esc(Sync.user.email||'')+'</p>'+
+  openDlg('<div class="dlg"><h2>Synchronisation · '+appName+'</h2><p>'+esc(Sync.user.email||'')+'</p>'+
     '<p role="status" id="lc-status" style="overflow-wrap:anywhere"></p>'+
-    '<p class="muted">Les sets vidéo, extraits, favoris et traductions sont partagés entre les appareils connectés à ce compte. Les flashcards et les articles restent sur cet appareil.</p>'+
-    '<div class="actions"><button type="button" class="btn" id="lc-out">Se déconnecter</button><button type="button" class="btn primary" id="lc-sync">Synchroniser maintenant</button><button type="button" class="btn" data-close>Fermer</button></div></div>',null,'Vidéos Languis');
+    '<p class="muted">Les sets vidéo, extraits, favoris et traductions sont partagés entre les appareils connectés à ce compte. '+(isArtis?'Tes classements et avis sont aussi synchronisés.':'Les flashcards et les articles restent sur cet appareil.')+'</p>'+
+    '<div class="actions"><button type="button" class="btn" id="lc-out">Se déconnecter</button><button type="button" class="btn primary" id="lc-sync">Synchroniser maintenant</button><button type="button" class="btn" data-close>Fermer</button></div></div>',null,'Synchronisation de '+appName);
   lcPaint();
   $('#lc-sync').onclick=()=>Sync.run();
   $('#lc-out').onclick=async()=>{
     if(Sync.busy){toast('Attends la fin de la synchronisation.');return}
-    if(await confirmBox('Se déconnecter de Languis ? Les vidéos de cet appareil restent en place.','Se déconnecter')){
+    if(await confirmBox('Se déconnecter de '+appName+' ? Les données de cet appareil restent en place.','Se déconnecter')){
       dlg.close();await Sync.signOut();lcPaint();
     }
   };
@@ -2615,8 +2691,8 @@ function lcRefresh(){
 async function lcSync(){
   const m=VSync.meta,uid=Sync.user.id,sb=Sync.sb;
   if(!m||!V.ready||!IDB.db)throw Error('Stockage local indisponible. Recharge la page.');
-  if(m.uid&&m.uid!==uid&&!V.st.sets.length&&!V.st.clips.length&&!lcPending(m)&&!m.rm.length)Object.assign(m,VSync.blank(),{linked:false});
-  if(m.uid&&m.uid!==uid)throw Error('Ces vidéos sont liées à un autre compte. Reconnecte-toi au compte utilisé sur cet appareil.');
+  if(m.uid&&m.uid!==uid&&!V.st.sets.length&&!V.st.clips.length&&!artHasData()&&!lcPending(m)&&!m.rm.length)Object.assign(m,VSync.blank(),{linked:false});
+  if(m.uid&&m.uid!==uid)throw Error('Ces données sont liées à un autre compte. Reconnecte-toi au compte utilisé sur cet appareil.');
   const check=()=>{if(Sync.user?.id!==uid)throw Error('Connexion interrompue.')};
   const save=async()=>{
     check();clearTimeout(V.t);clearTimeout(VSync.mt);
@@ -2633,9 +2709,10 @@ async function lcSync(){
     check();if(r.error)throw r.error;
     rows.push(...r.data);if(r.data.length<100)break;
   }
+  if(isArtis)artReceive(rows);
   const seen=new Set(),removed=new Set();let changed=false;
   for(const kind of ['s','c'])for(const row of rows){
-    if(!row.id.startsWith('lg1-'+kind+'-'))continue;
+    if(!row.id.startsWith(lcPrefix+kind+'-'))continue;
     const id=row.id.slice(6),d=row.data;
     if(!okId(id))continue;
     seen.add(row.id);
@@ -2665,14 +2742,15 @@ async function lcSync(){
     }
   }
   if(link){
-    for(const s of V.st.sets)if(!seen.has('lg1-s-'+s.id))m.dS[s.id]=++VSync.gen;
-    for(const c of V.st.clips)if(!seen.has('lg1-c-'+c.id))m.dC[c.id]=++VSync.gen;
+    for(const s of V.st.sets)if(!seen.has(lcPrefix+'s-'+s.id))m.dS[s.id]=++VSync.gen;
+    for(const c of V.st.clips)if(!seen.has(lcPrefix+'c-'+c.id))m.dC[c.id]=++VSync.gen;
   }
   if(rows.length)m.cC=rows[rows.length-1].updated_at;
   m.linked=true;
   if(changed){V.model();lcRefresh()}
   if(!link&&!changed&&!lcPending(m)&&!m.rm.length){lcRefresh();return}
   await save();lcPaint();
+  if(isArtis)await artSend(sb,uid,check);
   let failed=0,reason='';
   for(const k of ['dS','dC','tC','tS']){
     const set=k.endsWith('S'),deleted=k.startsWith('t');
@@ -2688,7 +2766,7 @@ async function lcSync(){
           const src=item.src,blob=await vBlobGet('vblob:'+id);check();
           if(!blob){failed++;reason='Fichier local absent.';continue}
           const ext=({'video/quicktime':'mov','video/webm':'webm','video/x-m4v':'m4v','video/3gpp':'3gp','video/ogg':'ogv'})[src.mime]||'mp4';
-          const path=uid+'/lg1-'+id+'-'+(src.rev||rid(6))+'.'+ext;
+          const path=uid+'/'+lcPrefix+id+'-'+(src.rev||rid(6))+'.'+ext;
           VSync.up=id;let r;
           try{r=await sb.storage.from('videos').upload(path,blob,{contentType:src.mime||'video/mp4',upsert:true,cacheControl:'31536000'})}finally{VSync.up=null}
           check();
@@ -2701,7 +2779,7 @@ async function lcSync(){
         data={...vData(item),set:item.set};
       }
       check();
-      const entry={user_id:uid,id:'lg1-'+(set?'s':'c')+'-'+id,vset:LC_GROUP,data,deleted};
+      const entry={user_id:uid,id:lcPrefix+(set?'s':'c')+'-'+id,vset:LC_GROUP,data,deleted};
       const r=await sb.from('clips').upsert([entry],{onConflict:'user_id,id'});
       check();if(r.error)throw r.error;
       if(m[k][id]===g)delete m[k][id];
@@ -2721,15 +2799,15 @@ function lcButton(){
   return '<button class="lr-action lc-btn" type="button" data-act="lr-cloud" aria-label="Synchroniser les vidéos" title="Synchroniser les vidéos">'+lrIcon('<path d="M6 18H5a4 4 0 0 1-1-8 7 7 0 0 1 13-2 5 5 0 0 1 1 10h-1M12 21V10m-4 4 4-4 4 4"/>')+'<span>'+esc(lcLabel())+'</span></button>';
 }
 function lrFrame(player){
-  return '<div class="feed lr-feed" id="feed" role="region" aria-label="Fil vidéo Languis">'+
-    '<div class="lr-head"><a href="./" class="lr-action" aria-label="Retour au choix des applications">'+lrIcons.apps+'</a><h1>Languis<span aria-hidden="true">.</span></h1>'+lcButton()+
+  return '<div class="feed lr-feed" id="feed" role="region" aria-label="Fil vidéo '+appName+'">'+
+    '<div class="lr-head"><a href="./" class="lr-action" aria-label="Retour au choix des applications">'+lrIcons.apps+'</a><h1>'+appName+'<span aria-hidden="true">.</span></h1>'+lcButton()+
     '<button type="button" class="lr-action lr-filter" aria-label="Filtrer les sets" data-act="lr-filter">'+lrIcons.filter+'<span>Filtrer'+(lrSelected.length?' · '+lrSelected.length:'')+'</span></button>'+
     '<button type="button" class="lr-action hot" data-act="lr-add" aria-label="Ajouter des vidéos">'+ICV.plus+'</button></div>'+
     '<nav class="lr-sets" aria-label="Sets vidéo">'+lrStories()+'</nav>'+
     (FV.ids.length?'<div class="lr-main">'+player+'</div>':lrEmpty())+
-    '<nav class="lr-bottom" aria-label="Raccourcis"><button class="lr-action" type="button" data-act="lr-manage" title="Gérer les sets vidéo" aria-label="Gérer les sets vidéo">'+lrIcons.sets+'</button>'+
+    (isArtis?'':'<nav class="lr-bottom" aria-label="Raccourcis"><button class="lr-action" type="button" data-act="lr-manage" title="Gérer les sets vidéo" aria-label="Gérer les sets vidéo">'+lrIcons.sets+'</button>'+
     '<button class="lr-action lr-cards" type="button" data-act="sec" data-v="cards">'+ICV.cards+'Flashcards'+lrIcons.arrow+'</button>'+
-    '<button class="lr-action" type="button" data-act="sec" data-v="articles" aria-label="Articles" title="Articles">'+lrIcons.article+'</button></nav></div>';
+    '<button class="lr-action" type="button" data-act="sec" data-v="articles" aria-label="Articles" title="Articles">'+lrIcons.article+'</button></nav>')+'</div>';
 }
 function lrTop(){
   return '<div class="feed-top"><button class="fbtn lr-shrink" type="button" data-act="lr-less" aria-label="Quitter le plein écran">'+ICV.exitfs+'</button>'+
@@ -2758,7 +2836,7 @@ function lrAdd(newSet=false){
   lrDialog('<div class="field"><label for="lr-target">Set de destination</label><select id="lr-target">'+
     VM.sets.map(s=>'<option value="'+esc(s.id)+'" '+(s.id===selected?'selected':'')+'>'+esc(s.title)+'</option>').join('')+
     '<option value="" '+(!selected?'selected':'')+'>Créer un set</option></select></div>'+
-    '<div class="field" id="lr-title"><label for="lr-new-name">Nom du set</label><input type="text" maxlength="120" placeholder="Anglais, Espagnol…" id="lr-new-name"></div>'+
+    '<div class="field" id="lr-title"><label for="lr-new-name">Nom du set</label><input type="text" maxlength="120" placeholder="'+(isArtis?'Cinéma, Musées…':'Anglais, Espagnol…')+'" id="lr-new-name"></div>'+
     '<div class="vadd-choices"><button type="button" class="mode" id="lr-file">'+ICV.upload+'<b>Importer des vidéos</b><span>Depuis cet appareil · 50 Mo par vidéo</span></button>'+
     '<button type="button" class="mode" id="lr-yt">'+ICV.yt+'<b>Lien YouTube</b><span>Vidéo, Short ou extrait</span></button></div>'+
     '<div class="actions"><button type="button" class="btn" data-close>Annuler</button></div>','Ajouter des vidéos');
@@ -2938,10 +3016,10 @@ function feedStop(){const v=FV.el;if(v){try{v.pause()}catch(e){}v.onerror=null;i
   document.querySelectorAll('#fscroll .slide.playing,#fscroll .slide.paused,#fscroll .slide.loading').forEach(s=>s.classList.remove('playing','paused','loading'));
   document.querySelectorAll('#fscroll .ythost,#fscroll iframe').forEach(x=>x.remove())}
 async function vSrcURL(c,tok){if(c.src.k!=='file')return null;let b=null;
-  if(isLanguis)b=await vBlobGet('vblob:'+c.id);
+  if(hasReels)b=await vBlobGet('vblob:'+c.id);
   if(!b&&c.src.path){b=await vBlobGet('vcache:'+c.src.path);if(b)VC.touch(c.src.path);
     else if((c.src.size||0)<=12*1024*1024&&Sync.sb&&Sync.user&&navigator.onLine){await VC.ensure(c);if(tok!==FV.tok)return null;b=await vBlobGet('vcache:'+c.src.path)}}
-  if(!b&&!isLanguis)b=await vBlobGet('vblob:'+c.id);
+  if(!b&&!hasReels)b=await vBlobGet('vblob:'+c.id);
   if(b)return {url:URL.createObjectURL(b),blob:true};
   if(c.src.path&&Sync.sb&&Sync.user&&navigator.onLine){try{const r=await Sync.sb.storage.from('videos').createSignedUrl(c.src.path,3600);if(!r.error&&r.data&&r.data.signedUrl){VC.ensure(c);return {url:r.data.signedUrl,blob:false}}}catch(e){}}
   return null}
@@ -3027,7 +3105,13 @@ document.addEventListener('visibilitychange',()=>{if(ui.view!=='feed'||!FV.on)re
 addEventListener('resize',()=>{if(ui.view!=='feed')return;const sc=$('#fscroll');if(sc&&FV.i>=0)sc.scrollTop=FV.i*(sc.clientHeight||innerHeight)});
 
 /* ===== Navigation : Flashcards / Extraits vidéos ===== */
-function paintNav(){const sec=['vhome','vset','feed'].includes(ui.view)?'videos':['ahome','article','aedit'].includes(ui.view)?'articles':'cards';ui.sec=sec;try{localStorage.setItem(appKey('memo-sec'),sec)}catch(e){}
+function paintNav(){
+  if(isArtis){
+    ui.sec=ui.view==='art'?artTab:'videos';
+    for(const b of $$('[data-art-nav]'))b.setAttribute('aria-current',b.dataset.artNav===ui.sec?'page':'false');
+    return;
+  }
+  const sec=['vhome','vset','feed'].includes(ui.view)?'videos':['ahome','article','aedit'].includes(ui.view)?'articles':'cards';ui.sec=sec;try{localStorage.setItem(appKey('memo-sec'),sec)}catch(e){}
   document.querySelectorAll('[data-act="sec"]').forEach(b=>{const on=b.dataset.v===sec;b.setAttribute('aria-current',on?'page':'false')})}
 
 /* ===== Clics et clavier propres aux vidéos ===== */
@@ -3044,8 +3128,8 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'lr-toggle':feedToggle();break;
     case 'lr-more':lrExpand(true);break;
     case 'lr-less':lrExit();break;
-    case 'sec':if(el.dataset.v==='videos'){if(isLanguis)lrOpen();else if(ui.view!=='vhome')vgo('vhome')}else if(ui.view!=='home'){if(FV.on)feedTeardown();go('home')}break;
-    case 'brand':if(isLanguis)lrOpen();else if(ui.sec==='videos')vgo('vhome');else go('home');break;
+    case 'sec':if(el.dataset.v==='videos'){if(hasReels)lrOpen();else if(ui.view!=='vhome')vgo('vhome')}else if(ui.view!=='home'){if(FV.on)feedTeardown();go('home')}break;
+    case 'brand':if(hasReels)lrOpen();else if(ui.sec==='videos')vgo('vhome');else go('home');break;
     case 'vhome':vgo('vhome');break;
     case 'vopen':{const id=el.dataset.id;if(appMode()&&(VM.by.get(id)||[]).length){if(id!==ui.vsetId){ui.vscope='all';ui.vq='';ui.vsearch=false}ui.vsetId=id;vStart(id,null,'vhome');if(ui.view!=='feed')vgo('vset',id)}else vgo('vset',id)}break;
     case 'vlist':vgo('vset',el.dataset.id);break;
@@ -3688,7 +3772,7 @@ document.addEventListener('drop',e=>{if(ui.view!=='aedit'||!AE.on||aeDragIn||!e.
 /* ===== Clics ===== */
 document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return;const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const a=el.dataset.act;
   if(ui.view==='aedit'&&(a==='sec'||a==='brand')){e.preventDefault();e.stopImmediatePropagation();const v=a==='brand'?'articles':el.dataset.v;
-    aeLeave(()=>{if(v==='articles')ago('ahome');else if(v==='videos'){if(isLanguis)lrOpen();else vgo('vhome')}else go('home')});return}
+    aeLeave(()=>{if(v==='articles')ago('ahome');else if(v==='videos'){if(hasReels)lrOpen();else vgo('vhome')}else go('home')});return}
   if(a==='sec'&&el.dataset.v==='articles'){e.stopImmediatePropagation();if(ui.view!=='ahome')ago('ahome');return}
   if(a==='brand'&&ui.sec==='articles'){e.stopImmediatePropagation();ago('ahome');return}
   switch(a){
@@ -3735,6 +3819,377 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
       aeMergeEmpty();aeEnsureTail();AE.insAt=null;aNorm(AE.blocks);aeDraw()}break;
   }},true);
 
+const artSeed={
+cinema: [
+  ["c1", "Fight Club", "David Fincher"],
+  ["c2", "Interstellar", "Christopher Nolan"],
+  ["c3", "Le Fabuleux Destin d’Amélie Poulain", "Jean-Pierre Jeunet"],
+  ["c4", "Parasite", "Bong Joon-ho"],
+  ["c5", "Le Parrain", "Francis Ford Coppola"],
+  ["c6", "Pulp Fiction", "Quentin Tarantino"],
+  ["c7", "Inception", "Christopher Nolan"],
+  ["c8", "La La Land", "Damien Chazelle"],
+  ["c9", "Blade Runner", "Ridley Scott"],
+  ["c10", "Blade Runner 2049", "Denis Villeneuve"],
+  ["c11", "Seven", "David Fincher"],
+  ["c12", "Millénium : Les Hommes qui n’aimaient pas les femmes", "David Fincher"],
+  ["c13", "A Star Is Born", "Bradley Cooper"],
+  ["c14", "Everything Everywhere All at Once", "Daniel Kwan et Daniel Scheinert"],
+  ["c15", "Le Voyage de Chihiro", "Hayao Miyazaki"],
+  ["c16", "Gladiator", "Ridley Scott"],
+  ["c17", "Le Seigneur des anneaux : La Communauté de l’anneau", "Peter Jackson"],
+  ["c18", "Le Seigneur des anneaux : Les Deux Tours", "Peter Jackson"],
+  ["c19", "Le Seigneur des anneaux : Le Retour du roi", "Peter Jackson"],
+  ["c20", "The Dark Knight", "Christopher Nolan"],
+  ["c21", "Taxi Driver", "Martin Scorsese"],
+  ["c22", "Les Affranchis", "Martin Scorsese"],
+  ["c23", "Shutter Island", "Martin Scorsese"],
+  ["c24", "Le Loup de Wall Street", "Martin Scorsese"],
+  ["c25", "Titanic", "James Cameron"],
+  ["c26", "Avatar", "James Cameron"],
+  ["c27", "2001, l’Odyssée de l’espace", "Stanley Kubrick"],
+  ["c28", "Shining", "Stanley Kubrick"],
+  ["c29", "Fenêtre sur cour", "Alfred Hitchcock"],
+  ["c30", "Psychose", "Alfred Hitchcock"],
+  ["c31", "Whiplash", "Damien Chazelle"],
+  ["c32", "Premier Contact", "Denis Villeneuve"],
+  ["c33", "Dune", "Denis Villeneuve"],
+  ["c34", "Dune, deuxième partie", "Denis Villeneuve"],
+  ["c35", "Oppenheimer", "Christopher Nolan"],
+  ["c36", "Forrest Gump", "Robert Zemeckis"],
+  ["c37", "Les Évadés", "Frank Darabont"],
+  ["c38", "La Ligne verte", "Frank Darabont"],
+  ["c39", "La Liste de Schindler", "Steven Spielberg"],
+  ["c40", "Jurassic Park", "Steven Spielberg"],
+  ["c41", "Retour vers le futur", "Robert Zemeckis"],
+  ["c42", "Matrix", "Lana et Lilly Wachowski"],
+  ["c43", "La Haine", "Mathieu Kassovitz"],
+  ["c44", "Intouchables", "Éric Toledano et Olivier Nakache"],
+  ["c45", "Anatomie d’une chute", "Justine Triet"],
+  ["c46", "Portrait de la jeune fille en feu", "Céline Sciamma"],
+  ["c47", "Le Bon, la Brute et le Truand", "Sergio Leone"],
+  ["c48", "Django Unchained", "Quentin Tarantino"],
+  ["c49", "In the Mood for Love", "Wong Kar-wai"],
+  ["c50", "Perfect Days", "Wim Wenders"]
+],
+livres: [
+  ["l1", "Les Grandes Espérances", "Charles Dickens"],
+  ["l2", "Cent ans de solitude", "Gabriel García Márquez"],
+  ["l3", "Frankenstein", "Mary Shelley"],
+  ["l4", "Les Piliers de la Terre", "Ken Follett"],
+  ["l5", "L’Écume des jours", "Boris Vian"],
+  ["l6", "Chronique d’une mort annoncée", "Gabriel García Márquez"],
+  ["l7", "Le Dernier Moghol", "William Dalrymple"],
+  ["l8", "Ulysse", "James Joyce"],
+  ["l9", "L’Éducation sentimentale", "Gustave Flaubert"],
+  ["l10", "Les Aventures de Tom Sawyer", "Mark Twain"],
+  ["l11", "Le Misanthrope", "Molière"],
+  ["l12", "L’Alchimiste", "Paulo Coelho"],
+  ["l13", "L’Étranger", "Albert Camus"],
+  ["l14", "La Peste", "Albert Camus"],
+  ["l15", "Les Misérables", "Victor Hugo"],
+  ["l16", "Notre-Dame de Paris", "Victor Hugo"],
+  ["l17", "Madame Bovary", "Gustave Flaubert"],
+  ["l18", "Le Comte de Monte-Cristo", "Alexandre Dumas"],
+  ["l19", "Les Trois Mousquetaires", "Alexandre Dumas"],
+  ["l20", "Le Rouge et le Noir", "Stendhal"],
+  ["l21", "Bel-Ami", "Guy de Maupassant"],
+  ["l22", "Germinal", "Émile Zola"],
+  ["l23", "Au bonheur des dames", "Émile Zola"],
+  ["l24", "Du côté de chez Swann", "Marcel Proust"],
+  ["l25", "Le Petit Prince", "Antoine de Saint-Exupéry"],
+  ["l26", "Voyage au bout de la nuit", "Louis-Ferdinand Céline"],
+  ["l27", "1984", "George Orwell"],
+  ["l28", "La Ferme des animaux", "George Orwell"],
+  ["l29", "Le Meilleur des mondes", "Aldous Huxley"],
+  ["l30", "Gatsby le Magnifique", "F. Scott Fitzgerald"],
+  ["l31", "Orgueil et Préjugés", "Jane Austen"],
+  ["l32", "Jane Eyre", "Charlotte Brontë"],
+  ["l33", "Les Hauts de Hurlevent", "Emily Brontë"],
+  ["l34", "Le Portrait de Dorian Gray", "Oscar Wilde"],
+  ["l35", "Dracula", "Bram Stoker"],
+  ["l36", "Le Vieil Homme et la Mer", "Ernest Hemingway"],
+  ["l37", "Moby Dick", "Herman Melville"],
+  ["l38", "La Route", "Cormac McCarthy"],
+  ["l39", "Dune", "Frank Herbert"],
+  ["l40", "Le Hobbit", "J. R. R. Tolkien"],
+  ["l41", "Le Seigneur des anneaux", "J. R. R. Tolkien"],
+  ["l42", "Don Quichotte", "Miguel de Cervantes"],
+  ["l43", "L’Ombre du vent", "Carlos Ruiz Zafón"],
+  ["l44", "L’Amour aux temps du choléra", "Gabriel García Márquez"],
+  ["l45", "Crime et Châtiment", "Fiodor Dostoïevski"],
+  ["l46", "Guerre et Paix", "Léon Tolstoï"],
+  ["l47", "Anna Karénine", "Léon Tolstoï"],
+  ["l48", "La Métamorphose", "Franz Kafka"],
+  ["l49", "L’Odyssée", "Homère"],
+  ["l50", "L’Iliade", "Homère"]
+],
+peinture: [
+  ["p1", "La Nuit étoilée", "Vincent van Gogh"],
+  ["p2", "La Jeune Fille à la perle", "Johannes Vermeer"],
+  ["p3", "Impression, soleil levant", "Claude Monet"],
+  ["p4", "Les Ménines", "Diego Vélasquez"],
+  ["p5", "La Joconde", "Léonard de Vinci"],
+  ["p6", "Guernica", "Pablo Picasso"],
+  ["p7", "Les Demoiselles d’Avignon", "Pablo Picasso"],
+  ["p8", "La Cène", "Léonard de Vinci"],
+  ["p9", "La Dame à l’hermine", "Léonard de Vinci"],
+  ["p10", "La Naissance de Vénus", "Sandro Botticelli"],
+  ["p11", "Le Printemps", "Sandro Botticelli"],
+  ["p12", "La Création d’Adam", "Michel-Ange"],
+  ["p13", "L’École d’Athènes", "Raphaël"],
+  ["p14", "Le Jardin des délices", "Jérôme Bosch"],
+  ["p15", "Les Époux Arnolfini", "Jan van Eyck"],
+  ["p16", "La Tour de Babel", "Pieter Brueghel l’Ancien"],
+  ["p17", "La Laitière", "Johannes Vermeer"],
+  ["p18", "La Ronde de nuit", "Rembrandt"],
+  ["p19", "La Leçon d’anatomie du docteur Tulp", "Rembrandt"],
+  ["p20", "La Vocation de saint Matthieu", "Le Caravage"],
+  ["p21", "Judith décapitant Holopherne", "Artemisia Gentileschi"],
+  ["p22", "Le Tres de Mayo", "Francisco de Goya"],
+  ["p23", "Saturne dévorant un de ses fils", "Francisco de Goya"],
+  ["p24", "La Liberté guidant le peuple", "Eugène Delacroix"],
+  ["p25", "Le Radeau de la Méduse", "Théodore Géricault"],
+  ["p26", "Le Sacre de Napoléon", "Jacques-Louis David"],
+  ["p27", "La Mort de Marat", "Jacques-Louis David"],
+  ["p28", "La Grande Odalisque", "Jean-Auguste-Dominique Ingres"],
+  ["p29", "Le Voyageur contemplant une mer de nuages", "Caspar David Friedrich"],
+  ["p30", "Le Déjeuner sur l’herbe", "Édouard Manet"],
+  ["p31", "Olympia", "Édouard Manet"],
+  ["p32", "Un bar aux Folies Bergère", "Édouard Manet"],
+  ["p33", "Bal du moulin de la Galette", "Auguste Renoir"],
+  ["p34", "Le Déjeuner des canotiers", "Auguste Renoir"],
+  ["p35", "La Classe de danse", "Edgar Degas"],
+  ["p36", "Les Coquelicots", "Claude Monet"],
+  ["p37", "Le Bassin aux nymphéas", "Claude Monet"],
+  ["p38", "Un dimanche après-midi à l’île de la Grande Jatte", "Georges Seurat"],
+  ["p39", "Les Joueurs de cartes", "Paul Cézanne"],
+  ["p40", "La Chambre à Arles", "Vincent van Gogh"],
+  ["p41", "Terrasse du café le soir", "Vincent van Gogh"],
+  ["p42", "Le Cri", "Edvard Munch"],
+  ["p43", "Le Baiser", "Gustav Klimt"],
+  ["p44", "La Persistance de la mémoire", "Salvador Dalí"],
+  ["p45", "La Trahison des images", "René Magritte"],
+  ["p46", "Le Fils de l’homme", "René Magritte"],
+  ["p47", "Les Deux Fridas", "Frida Kahlo"],
+  ["p48", "Nighthawks", "Edward Hopper"],
+  ["p49", "American Gothic", "Grant Wood"],
+  ["p50", "Campbell’s Soup Cans", "Andy Warhol"]
+]
+};
+/* Artis — un identifiant stable par œuvre. Le rang affiché est dérivé de l’ordre. */
+const artTypes={
+  cinema:{name:'Cinéma',unit:'film',verb:'vu',who:'Réalisation',icon:'<path d="M3 10h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10 2 6l18-4 1 4zM7 5l3 3m3-4 3 3M8 10l-2 4m9-4-2 4"/>'},
+  livres:{name:'Littérature',unit:'livre',verb:'lu',who:'Auteur ou autrice',icon:'<path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/>'},
+  peinture:{name:'Peinture',unit:'tableau',verb:'vu',who:'Artiste',icon:'<rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 3 3 5-6 6 7"/>'}
+};
+const artVideo='<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 9v6l5-3z" fill="currentColor"/>';
+const artNav=()=>'<nav class="artnav" aria-label="Sections">'+Object.entries({videos:{name:'Vidéos',icon:artVideo},...artTypes}).map(([k,t])=>
+  '<button type="button" data-art-nav="'+k+'">'+lrIcon(t.icon)+'<span>'+t.name+'</span></button>').join('')+'</nav>';
+const artBase=new Map(),artWorks=new Map(),artStorage=appKey('reviews-v1-');
+let artTab='cinema',artQuery='',artAll=false;
+const artNormalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^\p{L}\p{N}]/gu,'');
+function artParse(id,d){
+  if(!okId(id)||!isObj(d)||!Object.hasOwn(artTypes,d.cat)||typeof d.title!=='string'||!d.title.trim())return null;
+  const base=artBase.get(id);
+  if(!base&&!/^u[a-z0-9]{12}$/.test(id))return null;
+  return {id,cat:d.cat,title:d.title.trim().slice(0,200),maker:String(d.maker||'').slice(0,150),...base,
+    review:String(d.review||'').slice(0,6000),order:Number.isFinite(d.order)?d.order:null};
+}
+function artLoad(){
+  for(const [cat,books] of Object.entries(artSeed))for(const [id,title,maker] of books)artBase.set(id,{cat,title,maker});
+  for(const [id,work] of artBase)artWorks.set(id,artParse(id,work));
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const key=localStorage.key(i);if(!key?.startsWith(artStorage))continue;
+      try{const item=JSON.parse(localStorage.getItem(key)),work=artParse(key.slice(artStorage.length),item);
+        if(work)artWorks.set(work.id,{...work,dirty:!!item.dirty})}catch{}
+    }
+  }catch{}
+}
+function artStore(work,dirty){
+  const value={...work,dirty};
+  localStorage.setItem(artStorage+work.id,JSON.stringify(value));
+  artWorks.set(work.id,value);
+}
+const artDirty=()=>isArtis?[...artWorks.values()].filter(w=>w.dirty):[];
+const artHasData=()=>isArtis&&[...artWorks.values()].some(w=>w.order!==null||w.dirty||!artBase.has(w.id));
+function artReceive(rows){
+  let change=false;
+  for(const row of rows){
+    if(!row.id.startsWith('ar1-r-')||row.deleted)continue;
+    const id=row.id.slice(6),old=artWorks.get(id),work=artParse(id,row.data);
+    if(!work||old?.dirty)continue;
+    if(!old||Object.keys(work).some(k=>work[k]!==old[k])){artStore(work,false);change=true}
+  }
+  if(change&&ui.view==='art')render();
+}
+async function artSend(sb,uid,check){
+  for(const work of artDirty()){
+    check();
+    const {id,dirty,...data}=work;
+    const result=await sb.from('clips').upsert([{user_id:uid,id:'ar1-r-'+id,vset:LC_GROUP,data,deleted:false}],{onConflict:'user_id,id'});
+    check();if(result.error)throw result.error;
+    if(artWorks.get(id)===work)artStore(work,false);
+    lcPaint();
+  }
+}
+function artRank(cat){
+  return [...artWorks.values()].filter(w=>w.cat===cat&&w.order!==null).sort((a,b)=>a.order-b.order||a.id.localeCompare(b.id));
+}
+function artWrite(work,rank){
+  const others=artRank(work.cat).filter(w=>w.id!==work.id);
+  let order=null;
+  if(rank!==null){
+    const i=Math.max(0,Math.min(rank-1,others.length)),lo=others[i-1]?.order,hi=others[i]?.order;
+    order=lo==null?(hi??1024)-1024:hi==null?lo+1024:(lo+hi)/2;
+    if(order===lo||order===hi){
+      others.forEach((v,j)=>artStore({...v,order:(j+1)*1024},true));
+      order=(i+.5)*1024;
+    }
+  }
+  artStore({...work,order},true);lcPaint();Sync.soon(350);
+}
+function artCover(w){
+  const palettes=[['#271541','#eb4d7a','#ffc7a6'],['#10254a','#3e90ae','#ffe7a7'],['#073e3b','#1ca48e','#ffda7c'],['#391823','#df593d','#ffe7b0'],['#1b2c68','#757af0','#ecc3fa'],['#112e3a','#1595ad','#a4f5ea']];
+  const seed=Array.from(w.id).reduce((a,c)=>a+c.charCodeAt(0),0),[a,b,c]=palettes[seed%6];
+  const art=[
+    '<path fill="'+b+'" d="M0 0h80L0 110z"/><circle cx="40" cy="55" r="29" fill="'+a+'"/><path d="M0 73 80 37M0 83l80-36" stroke="'+c+'" stroke-width="4"/>',
+    '<circle cx="46" cy="38" r="24" fill="'+c+'"/><path fill="'+b+'" d="M0 33 40 77 80 50v60H0Z"/><path d="M0 84 80 64v46H0Z"/>',
+    '<path d="M0 0h80L35 110z" fill="'+b+'"/><path d="m18 0 36 110h12L32 0z" fill="'+c+'"/><circle cx="31" cy="68" r="20"/>',
+    '<circle cx="39" cy="53" r="35" fill="'+b+'"/><circle cx="39" cy="53" r="22" fill="'+c+'"/><path d="m0 32 80 42v36H0Z"/><path fill="'+b+'" d="m0 49 80 44v17H0Z"/>',
+    '<circle cx="38" cy="48" r="32" fill="'+b+'"/><ellipse cx="38" cy="48" rx="44" ry="12" transform="rotate(-32 38 48)" fill="none" stroke="'+c+'" stroke-width="3"/><circle cx="62" cy="14" r="4" fill="'+c+'"/>',
+    '<path fill="'+b+'" d="M0 110V45a40 40 0 0 1 80 0v65Z"/><path d="M17 110V49a23 23 0 0 1 46 0v61Z"/><circle cx="40" cy="58" r="13" fill="'+c+'"/>'
+  ][seed%6];
+  return '<svg class="art-cover" viewBox="0 0 80 110" aria-hidden="true" fill="'+a+'"><rect width="80" height="110"/>'+art+(w.cat==='livres'?'<path d="M8 0v110" stroke="white" opacity=".3" stroke-width="2"/>':'')+'</svg>';
+}
+const artWikidata=async params=>{
+  const result=await getJSON('https://www.wikidata.org/w/api.php?'+new URLSearchParams({origin:'*',format:'json',uselang:'fr',...params}),8500);
+  if(result.error)throw new Error('Wikidata');
+  return result;
+};
+async function artSearchOnline(button){
+  const q=artQuery.trim(),cat=artTab,target=button.parentElement;
+  const type={cinema:/\b(film|long métrage|court métrage|documentaire|movie)\b/i,livres:/roman|livre|book|novel|recueil|essai|récit|pièce de théâtre|poème|bande dessinée|ouvrage|nouvelle|autobiographie/i,peinture:/tableau|peinture|painting|huile sur|fresque|toile|aquarelle/i}[cat];
+  button.disabled=true;button.textContent='Recherche sur Wikidata…';
+  try{
+    const {search}=await artWikidata({action:'wbsearchentities',search:q,language:'fr',type:'item',limit:30});
+    if(!target.isConnected)return;
+    const matches=search.filter(x=>/^Q\d+$/.test(x.id)&&x.label&&type.test(x.description||'')).slice(0,10);
+    if(!matches.length){button.textContent='Aucun résultat sur Wikidata';return}
+    target.innerHTML='<p class="muted">Résultats de Wikidata</p>'+matches.map(x=>
+      '<button class="art-pick" type="button" data-wiki="'+x.id+'"><span><b>'+esc(x.label)+'</b><small>'+esc(x.description)+'</small></span><i>+</i></button>').join('');
+    for(const pick of target.querySelectorAll('button')){
+      pick.onclick=()=>{
+        const x=matches.find(item=>item.id===pick.dataset.wiki);
+        artEdit(undefined,x);
+      };
+    }
+  }catch{button.disabled=false;button.textContent='Wikidata indisponible · Réessayer'}
+}
+async function artMaker(qid,cat,input){
+  const prop={cinema:'P57',livres:'P50',peinture:'P170'}[cat];
+  try{
+    const data=await artWikidata({action:'wbgetclaims',entity:qid,property:prop});
+    const ids=(data.claims?.[prop]||[]).map(x=>x.mainsnak?.datavalue?.value?.id).filter(x=>/^Q\d+$/.test(x)).slice(0,6);
+    if(!ids.length||!input.isConnected)return;
+    const {entities}=await artWikidata({action:'wbgetentities',ids:ids.join('|'),props:'labels',languages:'fr|en'});
+    if(input.isConnected&&!input.value){
+      input.value=ids.map(id=>entities[id]?.labels?.fr?.value||entities[id]?.labels?.en?.value).filter(Boolean).join(', ').slice(0,150);
+    }
+  }catch{}finally{input.placeholder=''}
+}
+
+function artLibrary(){
+  const q=artNormalize(artQuery),all=[...artWorks.values()].filter(w=>w.cat===artTab&&(w.order===null||q)&&(!q||artNormalize(w.title+' '+w.maker).includes(q)));
+  const items=artAll||q?all:all.slice(0,6);
+  return items.map(w=>'<button class="art-pick" type="button" data-art-edit="'+w.id+'">'+artCover(w)+'<span><b>'+esc(w.title)+'</b><small>'+esc(w.maker)+'</small></span><i aria-hidden="true">'+(w.order===null?'+':'✓')+'</i></button>').join('')+
+    (!all.length?'<p class="muted">Aucune autre œuvre trouvée.</p>':'')+
+    (q?'<div class="art-online" aria-live="polite"><button class="btn" type="button" data-art-search>Rechercher sur Wikidata</button></div>':'')+
+    (items.length<all.length?'<button type="button" class="btn art-more" data-art-all>Tout afficher ('+all.length+')</button>':'');
+}
+function artPage(){
+  const t=artTypes[artTab],rank=artRank(artTab);
+  const items=rank.map((w,i)=>'<li><span class="art-num">'+(i+1)+'</span><button type="button" class="art-item" data-art-edit="'+w.id+'">'+artCover(w)+
+    '<span><b>'+esc(w.title)+'</b><small>'+esc(w.maker)+'</small><span class="art-note">'+esc(w.review||'Ajouter un avis')+'</span></span></button>'+
+    '<div class="art-move">'+[-1,1].map(n=>'<button type="button" data-art-move="'+w.id+'" data-step="'+n+'" aria-label="'+(n<0?'Monter':'Descendre')+' '+esc(w.title)+'" '+(!rank[i+n]?'disabled':'')+'>'+lrIcon(n<0?'<path d="m6 15 6-6 6 6"/>':'<path d="m6 9 6 6 6-6"/>')+'</button>').join('')+'</div></li>').join('');
+  return '<section class="ar-view"><header class="lr-head"><a href="./" class="lr-action" aria-label="Retour au choix des applications">'+lrIcons.apps+'</a><h1>Artis<span>.</span></h1>'+lcButton()+'</header>'+
+    '<div class="ar-title"><div><p>Mon classement</p><h2>'+t.name+'</h2></div><button class="btn primary" type="button" data-art-add>'+ICV.plus+'Ajouter</button></div>'+
+    (items?'<ol class="ar-rank" aria-label="Mon classement">'+items+'</ol>':'<div class="art-intro">'+lrIcon(t.icon)+'<p>Quel '+t.unit+' prend la première place ?<small>Choisis un '+t.unit+' que tu as '+t.verb+' pour écrire ton premier avis.</small></p></div>')+
+    '<div class="art-lib"><h3>Bibliothèque</h3><button type="button" class="art-manual" data-art-new>+ Nouveau '+t.unit+'</button></div>'+
+    '<input type="search" id="art-q" aria-label="Rechercher dans la bibliothèque" value="'+esc(artQuery)+'" placeholder="Rechercher un titre ou un nom…">'+
+    '<div class="art-grid" id="art-results">'+artLibrary()+'</div></section>';
+}
+function artEdit(id,wiki){
+  const t=artTypes[artTab],w=artWorks.get(id)||{id:'u'+rid(),cat:artTab,title:(wiki?.label||artQuery.trim()).slice(0,200),maker:'',review:'',order:null};
+  const fixed=artBase.has(id),rank=artRank(w.cat),placed=w.order!==null;
+  const max=rank.length+(placed?0:1),pos=placed?rank.indexOf(w)+1:max;
+  const name=placed?'Modifier mon avis':'Classer ce '+t.unit;
+  openDlg('<form class="dlg ar-edit"><div class="art-lib"><h2>'+name+'</h2><button class="btn ghost" type="button" data-close aria-label="Fermer">✕</button></div>'+
+    (fixed?'<div class="art-choice">'+artCover(w)+'<div><h3>'+esc(w.title)+'</h3><span class="muted">'+esc(w.maker)+'</span></div></div>':
+    '<label class="field">Titre<input name="title" type="text" required maxlength="200" value="'+esc(w.title)+'"></label><label class="field">'+t.who+'<input name="maker" type="text" maxlength="150" value="'+esc(w.maker)+'"></label>')+
+    '<label class="field">Mon avis<textarea name="review" placeholder="Ce que j’en retiens…" maxlength="6000" rows="5">'+esc(w.review)+'</textarea></label>'+
+    '<label class="field">Place dans mon classement <span class="art-place"><input type="number" inputmode="numeric" name="position" min="1" max="'+max+'" required value="'+pos+'"> sur '+max+'</span></label>'+
+    '<p class="err" role="alert"></p><div class="actions">'+(placed?'<button type="button" class="btn danger" id="art-remove">Retirer du classement</button>':'')+
+    '<button class="btn primary" type="submit">Enregistrer</button></div></form>',null,name);
+  const form=$('.ar-edit'),inputs=form.elements,err=$('.err',form);
+  if(wiki){
+    inputs.maker.placeholder='Recherche du nom…';
+    artMaker(wiki.id,artTab,inputs.maker);
+  }
+  function commit(value,n){
+    try{artWrite(value,n)}
+    catch(e){err.textContent='Enregistrement impossible. Vérifie l’espace disponible sur cet appareil.';return}
+    dlg.close();artQuery='';artAll=false;render();
+    const item=$('[data-art-edit="'+value.id+'"]');
+    if(n===null)toast('Œuvre retirée. Elle reste dans la bibliothèque.');
+    else if(item){item.scrollIntoView({block:'center'});item.focus({preventScroll:true})}
+  }
+  form.onsubmit=e=>{
+    e.preventDefault();
+    let value={...w,review:inputs.review.value.trim()};
+    if(!fixed){
+      value.title=inputs.namedItem('title').value.trim();value.maker=inputs.maker.value.trim();
+      if(!value.title){err.textContent='Indique un titre.';return}
+      const existing=[...artWorks.values()].find(x=>x.cat===w.cat&&x.id!==w.id&&artNormalize(x.title)===artNormalize(value.title)&&(!value.maker||artNormalize(x.maker)===artNormalize(value.maker)));
+      if(existing){err.textContent='Ce titre existe déjà. Sélectionne sa fiche ou précise un autre nom.';return}
+    }
+    commit(value,inputs.position.valueAsNumber);
+  };
+  if(placed)$('#art-remove').onclick=async()=>{
+    if(await confirmBox('Retirer cette œuvre du classement ? Elle restera dans ta bibliothèque avec ton avis.','Retirer'))commit(w,null);
+  };
+}
+function artInit(){
+  artLoad();
+  $('.tabs').remove();$('.bnav').outerHTML=artNav();
+  document.addEventListener('input',e=>{
+    if(e.target.id!=='art-q')return;
+    artQuery=e.target.value;$('#art-results').innerHTML=artLibrary();
+  });
+  document.addEventListener('click',e=>{
+    const button=e.target.closest('button');
+    if(!button||button.disabled||button.closest('dialog'))return;
+    const d=button.dataset;
+    if(d.artNav){
+      if(d.artNav==='videos'){if(!reels())lrOpen();return}
+      if(!Object.hasOwn(artTypes,d.artNav))return;
+      artQuery='';artAll=false;artTab=d.artNav;vgo('art');
+    }else if(d.artAdd!=null){const input=$('#art-q');input.scrollIntoView({block:'center'});input.focus()}
+    else if(d.artAll!=null){artAll=true;$('#art-results').innerHTML=artLibrary()}
+    else if(d.artSearch!=null)artSearchOnline(button);
+    else if(d.artNew!=null||d.artEdit)artEdit(d.artEdit);
+    else if(d.artMove){
+      const work=artWorks.get(d.artMove),rank=artRank(work.cat),pos=rank.indexOf(work)+1+Number(d.step);
+      try{artWrite(work,pos)}catch{toast('Impossible d’enregistrer le classement.');return}
+      render();const next=$('[data-art-move="'+work.id+'"][data-step="'+d.step+'"]');
+      const target=next.disabled?$('[data-art-edit="'+work.id+'"]'):next;
+      target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});
+      toast(work.title+' · '+pos+' / '+rank.length);
+    }
+  });
+}
+
 /* ===== Démarrage ===== */
 async function waitClaude(ms){const t=Date.now();for(;;){const c=window.claude;if(c&&typeof c.use==='function')return c;if(Date.now()-t>ms)return null;await sleep(100)}}
 function goLocal(){mode='local';sys.ready=true;sys.writable=true;L.model();paintBanner();paintSync();renderSoon()}
@@ -3748,7 +4203,7 @@ async function connect(){
   sys.dl=webDL;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   try{await V.load()}catch(e){V.ready=true}
   try{await A.load()}catch(e){A.ready=true}
-  goLocal();if(isLanguis)lrOpen();Sync.init();return;
+  goLocal();if(hasReels)lrOpen();Sync.init();return;
   const C=await waitClaude(1500);if(!C){goLocal();return}
   C.use('downloads').then(x=>{sys.dl=x||null}).catch(()=>{});
   const pDb=C.use('db').catch(()=>null),pUser=C.use('user').catch(()=>null);
@@ -3773,6 +4228,7 @@ document.querySelector('.launcher').addEventListener('click',e=>{
   const leave=async()=>{if(L.t)await L.flush();location.assign('./')};
   if(ui.view==='aedit')aeLeave(leave);else leave();
 });
+if(isArtis)artInit();
 const H=isMemoris&&window.claude&&window.claude.hot;
 if(H&&typeof H.snapshot==='function')H.snapshot(()=>hotState());
 if(H&&typeof H.ready==='function')H.ready(start);else start((H&&H.data)||{});
