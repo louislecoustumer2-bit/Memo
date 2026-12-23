@@ -58,7 +58,9 @@ h2{font-size:clamp(25px,3vw,32px)}
 .cap .rating{margin-top:auto}
 .star{color:#d87803;font-size:16px;line-height:1}
 small,.muted,.rating span:last-child{font-size:13px;color:var(--sub);font-weight:450}
-.summary{gap:5px;color:var(--accent);font-size:12px;font-weight:620;flex-wrap:wrap}
+.summary{display:grid;gap:3px;color:var(--accent);font-size:12px;font-weight:620}
+.summary span{display:flex;align-items:center;gap:5px}
+.summary svg{width:14px;height:14px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(16px);border-top:1px solid var(--stroke);display:flex;justify-content:center;z-index:8;padding:8px 3px calc(8px + var(--safe))}
 nav button{display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column;padding:7px 0;color:var(--sub);font-size:clamp(10px,2.95vw,13px);font-weight:650;flex:1;max-width:145px;border-radius:16px}
 nav button[aria-current]{background:var(--pale);color:var(--accent)}
@@ -147,6 +149,7 @@ footer{padding:10px 16px calc(10px + var(--safe))}footer .row{gap:10px;flex-wrap
 .step p{font-size:16px}.mini img{width:30px;height:30px}.step h4{font-size:14px}
 }
 @media(max-width:510px){.ingredients{grid-template-columns:repeat(3,minmax(0,1fr))}.heading h3{font-size:20px}.tag{font-size:12px}}
+@media(max-width:420px){.pill.chosen{font-size:13px;padding:0 10px}.pill.chosen svg{display:none}.titleline{gap:8px}.count{padding:4px 8px}}
 @media(max-width:360px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cap{padding:8px}.rating{flex-wrap:wrap}.search{padding:0 8px}.range label,.range output{font-size:12px}}
 @media(max-height:500px){footer .range{min-width:0}footer .pill{width:auto}.bar{padding-block:3px}}
 </style>
@@ -213,7 +216,7 @@ const units=r=>r.unit||'personnes'
 const amount=(q,u)=>q==null?'':fmt(q)+(u?' '+esc(u.replace(/^(cuillère|pincée|sachet|rouleau|carré)s?\b/,'$1'+(q>=2?'s':''))):'')
 function photoKey(n){
  const name=n.toLowerCase().split(' (5 g par carré)')[0].replace(/ pour (le moule|la plaque)$/,'')
- return meta.aliases?.[name]||meta.images?.[name]&&name||(name.startsWith('beurre')?'beurre':name)
+ return meta.aliases?.[name] || (meta.images?.[name] ? name : name.startsWith('beurre') ? 'beurre' : name)
 }
 function ingredientImage(key,small=false){
  const path=meta.images?.[key]
@@ -238,9 +241,9 @@ function rating(r){
 // Keep the original order of the catalogue so existing cookis-v1 lists retain their recipe indices.
 function recipeObject(row,i){
  const [cat,title,base,duration,slug,,ingredients,steps]=row.recipe
- // Separate extra quantities from the ingredient name so the serving selector also scales them.
  const id=slug.split('_').at(-1)
  const d=meta.info?.[id]||{}
+ // Keep extras such as chocolate squares proportional to the chosen servings.
  for(const [name,q,u] of ingredients.slice()){
    const parts=name.match(/^(.+?) \+ (\d+) (g pour (?:le moule|la plaque)|carrés \(5 g\))$/)
    if(!parts)continue
@@ -278,16 +281,17 @@ function changeTab(next){
  tab=next;showMenu(false);renderNav()
  $('#title').textContent=tab==='Courses'?'Mes courses':tab
  query.value=queries[tab]||''
- query.placeholder=tab==='Courses'?'Ingrédient ou recette':'Recette, ingrédient, ustensile…'
+ query.placeholder=window.innerWidth<520?'Rechercher…':tab==='Courses'?'Ingrédient ou recette':'Recette, ingrédient, ustensile…'
  query.setAttribute('aria-label','Rechercher dans '+tab)
  renderList();window.scrollTo(0,0)
 }
 function card(r){
  const field=order().replace('-','')
- let label='Prépa. '+minutes(r.prep),other='Cuisson '+(r.cookText||minutes(r.cook))
+ let label='<span>'+icon('prep')+'Prépa. '+minutes(r.prep)+'</span>'
+ let other='<span>'+icon('cook')+'Cuisson '+(r.cook===0?'—':r.cookText||minutes(r.cook))+'</span>'
  if(field==='cook')[label,other]=[other,label]
- const time=r.prep==null?minutes(r.duration):label+' · '+other
- return `<button class="card" data-open="${r.i}">${photo(r)}<span class="cap"><strong>${esc(r.name)}</strong>${rating(r)}<span class="summary">${icon('clock')}${esc(time)}</span></span></button>`
+ const time=r.prep==null?minutes(r.duration):label+other
+ return `<button class="card" data-open="${r.i}">${photo(r)}<span class="cap"><strong>${esc(r.name)}</strong>${rating(r)}<span class="summary">${time}</span></span></button>`
 }
 function renderList(){
  const shopping=tab==='Courses'
