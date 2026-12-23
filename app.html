@@ -881,14 +881,14 @@ body:has(.ar-view) .top{display:none}
 .art-lib{margin:28px 0 12px}
 .art-lib h3{font-size:1.32rem}
 .art-manual{border:0;background:none;color:var(--accent-text);font-weight:bold;padding:10px 0;font-size:.94rem}
-.art-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+
 .art-pick,.art-item{display:flex;align-items:center;text-align:left;border:0;gap:12px;min-width:0;background:none;color:var(--ink);font:inherit;padding:0;line-height:1.23;overflow-wrap:anywhere}
 .art-pick{background:var(--surface);padding:12px;border:1px solid var(--line);border-radius:15px}
 .art-pick:hover,.art-move button:enabled:hover{border-color:var(--accent);background:var(--soft)}
 .art-pick i{font:500 1.4rem/1 var(--fb);font-style:normal;color:var(--accent-text);margin-left:auto}
 .art-cover{width:46px;flex:none;border-radius:5px}
 .ar-view small{display:block;color:var(--muted);font:400 .9rem/1.26 var(--fb);margin-top:4px}
-.art-more{grid-column:1/-1}
+
 .ar-rank{margin:0;padding:0;list-style:none;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
 .ar-rank li{display:flex;align-items:center;gap:12px;padding:12px}
 .ar-rank li+li{border-top:1px solid var(--line)}
@@ -908,7 +908,7 @@ body:has(.ar-view) .top{display:none}
 .art-place input{border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px;width:6em;text-align:center}
 .ar-edit .err:empty{display:none}
 @media(max-width:620px){
-  .art-grid{grid-template-columns:1fr}
+
   .ar-rank li{gap:7px;padding:10px 8px}
   .art-num{font-size:1.1rem}
   .art-item{gap:9px}
@@ -921,6 +921,81 @@ body:has(.ar-view) .top{display:none}
   .artnav svg{width:21px;height:21px}
 }
 .art-online{display:grid;grid-column:1/-1;gap:8px;margin-top:8px}.art-online .btn{white-space:normal}.art-online .art-pick{width:100%}
+.ar-view{max-width:980px}
+.ar-view .ar-rank,.ar-view .art-intro{margin-bottom:26px}
+.ar-view .art-lib{gap:6px;flex-wrap:wrap}
+.ar-view .art-lib h3{font-size:1.28rem}
+.ar-view .art-lib .art-manual{padding:9px 0}
+.ar-view .art-intro{margin-bottom:18px}
+.ar-view .art-intro small{font-size:.96rem}
+.ar-view .ar-title{margin:14px 0 18px}
+.ar-view .ar-title .btn{font-size:.96rem;padding:10px 15px}
+.art-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 18px;margin:18px 0}
+.art-grid.frames{grid-template-columns:repeat(4,minmax(0,1fr))}
+.art-grid>p,.art-grid>.art-online{grid-column:1/-1}
+.art-tile{padding:0;min-width:0;border:0;text-align:left;color:inherit;background:transparent;align-self:start;line-height:1.22;border-radius:12px}
+.art-tile b,.art-tile small{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.art-tile b{font:800 1rem/1.18 var(--fd);margin-top:11px;letter-spacing:-.02em}
+.art-tile small{font-size:.86rem}
+.art-frame{display:block;position:relative;isolation:isolate;border-radius:12px;box-shadow:0 6px 13px -6px #00172965;background:var(--soft);aspect-ratio:2/3;overflow:hidden;transition:transform .18s ease,box-shadow .18s}
+.frames .art-frame{aspect-ratio:1.22}
+.art-tile:hover .art-frame{transform:translateY(-3px);box-shadow:0 8px 18px -5px #00172977}
+.art-frame .art-cover{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:0}
+.art-frame em{position:absolute;top:7px;left:7px;color:#fff;background:#071e32e8;font:700 .8rem/1 var(--fb);border-radius:8px;padding:6px 8px;box-shadow:0 1px 5px #0003}
+.art-cover{aspect-ratio:2/3;object-fit:cover;background:var(--soft);display:block}
+.art-item>span,.art-choice>div{min-width:0;overflow-wrap:anywhere}
+.art-tools{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.art-tools input[type=search]{border-radius:14px;min-width:0}
+.art-tools select{width:auto;border-radius:14px;max-width:42%;padding-right:8px}
+.art-status{margin:0;color:var(--muted);font-size:.93rem}
+.art-details{padding:0;overflow-wrap:anywhere;line-height:1.52}
+.art-details header{position:sticky;top:0;background:var(--surface);padding:10px 14px 10px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);z-index:1}
+.art-details header strong{font:800 1.1rem var(--fd)}
+.art-body{padding:22px;display:grid;gap:20px}
+.art-hero{display:flex;align-items:center;gap:20px}
+.art-hero>div{min-width:0}
+.art-hero .art-cover{width:36%;max-width:206px;max-height:340px;aspect-ratio:auto;object-fit:contain;box-shadow:0 6px 20px -8px #00172970;border-radius:9px}
+.art-hero.painting{display:grid;gap:18px}
+.painting .art-cover{width:100%;max-width:none;max-height:54vh;box-shadow:none;background:var(--bg);object-fit:contain}
+.art-hero h2{font-size:clamp(1.45rem,4.7vw,2.1rem);letter-spacing:-.035em;margin:4px 0 8px;text-wrap:pretty}
+.art-year{color:var(--accent-text);font-weight:bold;font-size:.96rem}
+.art-hero .btn{margin-top:15px;border-radius:22px}
+.art-body h3{margin-bottom:8px;font-size:1.16rem}
+.art-body a{color:var(--accent-text);text-underline-offset:3px}
+.art-body blockquote{margin:10px 0 0;border-left:3px solid var(--accent);padding:5px 0 5px 14px;font:italic 1.1rem/1.45 Georgia,serif}
+.art-body .art-source{font-size:.86rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+.art-body .art-personal{border-radius:16px;background:var(--soft);padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.art-personal h3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.art-personal .art-manual{padding:5px 0}
+.art-stars{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:#142533;color:white!important;font:700 .95rem/1.25 var(--fb);text-decoration:none}
+.art-stars i{width:10px;height:10px;border-radius:50%;background:#03e054;box-shadow:-8px 0 #ff8000,8px 0 #40bcf4;margin:0 9px}
+.art-stars:hover{text-decoration:underline}
+.art-body .art-awards{display:grid;gap:10px;justify-items:start}
+.ar-edit details summary{cursor:pointer;color:var(--accent-text);font-weight:bold}
+.ar-edit details .field{margin-top:10px}
+.art-body .art-desc{white-space:pre-line}
+@media(max-width:850px){.art-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.art-grid.frames{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ .art-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 11px}
+ .art-grid.frames{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .art-tile b{font-size:.93rem;margin-top:8px}
+ .art-tile small{font-size:.8rem}
+ .art-frame{border-radius:9px}
+ .art-tools{gap:7px}
+ .art-tools select{max-width:38%;padding-left:8px}
+ .art-body{padding:16px;gap:18px}
+ .art-hero{gap:14px}
+ .art-hero .btn{font-size:.88rem;padding:9px 12px}
+ .art-details header{padding:6px 8px 6px 16px}
+ .ar-view .ar-title .btn{font-size:.89rem;padding:9px 12px}
+}
+@media(max-width:365px){
+ .art-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ar-view .ar-title{gap:6px}
+ .ar-view .ar-title h2{font-size:1.5rem}
+ .ar-view .ar-title .btn{padding-inline:9px}
+}
+
 </style>
 <script src="supabase.js"></script>
 <script>
@@ -2014,7 +2089,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-23e';
+const MEMO_V='2026-12-23f';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -3987,13 +4062,13 @@ const artVideo='<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 9v
 const artNav=()=>'<nav class="artnav" aria-label="Sections">'+Object.entries({videos:{name:'Vidéos',icon:artVideo},...artTypes}).map(([k,t])=>
   '<button type="button" data-art-nav="'+k+'">'+lrIcon(t.icon)+'<span>'+t.name+'</span></button>').join('')+'</nav>';
 const artBase=new Map(),artWorks=new Map(),artStorage=appKey('reviews-v1-');
-let artTab='cinema',artQuery='',artAll=false;
+let artTab='cinema',artQuery='',artBrowse=false,artFilter='all';
 const artNormalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^\p{L}\p{N}]/gu,'');
 function artParse(id,d){
   if(!okId(id)||!isObj(d)||!Object.hasOwn(artTypes,d.cat)||typeof d.title!=='string'||!d.title.trim())return null;
   const base=artBase.get(id);
   if(!base&&!/^u[a-z0-9]{12}$/.test(id))return null;
-  return {id,cat:d.cat,title:d.title.trim().slice(0,200),maker:String(d.maker||'').slice(0,150),...base,
+  return {id,cat:d.cat,title:d.title.trim().slice(0,200),maker:String(d.maker||'').slice(0,150),...base,...(base?{}:artExtras(d)),
     review:String(d.review||'').slice(0,6000),order:Number.isFinite(d.order)?d.order:null};
 }
 function artLoad(){
@@ -4020,7 +4095,7 @@ function artReceive(rows){
     if(!row.id.startsWith('ar1-r-')||row.deleted)continue;
     const id=row.id.slice(6),old=artWorks.get(id),work=artParse(id,row.data);
     if(!work||old?.dirty)continue;
-    if(!old||Object.keys(work).some(k=>work[k]!==old[k])){artStore(work,false);change=true}
+    if(!old||Object.keys({...old,...work}).some(k=>k!=='dirty'&&work[k]!==old[k])){artStore(work,false);change=true}
   }
   if(change&&ui.view==='art')render();
 }
@@ -4050,7 +4125,12 @@ function artWrite(work,rank){
   }
   artStore({...work,order},true);lcPaint();Sync.soon(350);
 }
-function artCover(w){
+function artCover(w,large=false){
+  const src=artBase.has(w.id)?'artis/images/'+w.id+'.webp':w.image;
+  if(src)return '<img class="art-cover" data-art-image="'+esc(w.id)+'" loading="'+(large?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(src)+'" alt="'+(large?esc(w.title):'')+'">';
+  return artFallback(w);
+}
+function artFallback(w){
   const palettes=[['#271541','#eb4d7a','#ffc7a6'],['#10254a','#3e90ae','#ffe7a7'],['#073e3b','#1ca48e','#ffda7c'],['#391823','#df593d','#ffe7b0'],['#1b2c68','#757af0','#ecc3fa'],['#112e3a','#1595ad','#a4f5ea']];
   const seed=Array.from(w.id).reduce((a,c)=>a+c.charCodeAt(0),0),[a,b,c]=palettes[seed%6];
   const art=[
@@ -4087,61 +4167,158 @@ async function artSearchOnline(button){
     }
   }catch{button.disabled=false;button.textContent='Wikidata indisponible · Réessayer'}
 }
-async function artMaker(qid,cat,input){
-  const prop={cinema:'P57',livres:'P50',peinture:'P170'}[cat];
-  try{
-    const data=await artWikidata({action:'wbgetclaims',entity:qid,property:prop});
-    const ids=(data.claims?.[prop]||[]).map(x=>x.mainsnak?.datavalue?.value?.id).filter(x=>/^Q\d+$/.test(x)).slice(0,6);
-    if(!ids.length||!input.isConnected)return;
-    const {entities}=await artWikidata({action:'wbgetentities',ids:ids.join('|'),props:'labels',languages:'fr|en'});
-    if(input.isConnected&&!input.value){
-      input.value=ids.map(id=>entities[id]?.labels?.fr?.value||entities[id]?.labels?.en?.value).filter(Boolean).join(', ').slice(0,150);
-    }
-  }catch{}finally{input.placeholder=''}
+// Seules les œuvres créées par l’utilisateur ont des champs éditables synchronisés.
+const artFields={
+  year:['Année',60],image:['Adresse HTTPS du visuel',1800],story:['Résumé',4000],
+  cast:['Acteurs principaux',500],oscars:['Oscars remportés',400],rating:['Note Letterboxd sur 5',5],extracts:['Citations · une par ligne',2500]
+};
+function artExtras(d){
+  const out={};
+  if(/^Q\d+$/.test(d.wikiId))out.wikiId=d.wikiId;
+  for(const [key,[,limit]] of Object.entries(artFields)){
+    const value=String(d[key]||'').trim().slice(0,limit);
+    if(!value)continue;
+    if(key==='image'&&!/^https:\/\/[^\s]+$/i.test(value))continue;
+    if(key==='rating'&&!/^(?:[0-4](?:[.,]\d{1,2})?|5(?:[.,]0{1,2})?)$/.test(value))continue;
+    out[key]=value;
+  }
+  return out;
 }
-
+function artInfoFields(w){
+  const fields=['year','image','story',...({cinema:['cast','oscars','rating'],livres:['extracts'],peinture:[]}[w.cat])];
+  return '<details><summary>Informations de l’œuvre</summary>'+fields.map(key=>{
+    let [label,max]=artFields[key];
+    if(key==='story')label={cinema:'Synopsis',livres:'Résumé',peinture:'Ce que représente le tableau'}[w.cat];
+    const attr=' name="'+key+'" maxlength="'+max+'"',val=esc(w[key]||'');
+    return '<label class="field">'+label+(['story','extracts'].includes(key)?'<textarea rows="4"'+attr+'>'+val+'</textarea>':'<input type="text"'+attr+' value="'+val+'">')+'</label>';
+  }).join('')+'</details>';
+}
+async function artFillWiki(qid,cat,inputs){
+  const fill=(key,value)=>{
+    const el=inputs.namedItem(key);
+    if(el?.isConnected&&!el.value&&value)el.value=String(value).slice(0,el.maxLength);
+  };
+  try{
+    const data=await artWikidata({action:'wbgetentities',ids:qid,props:'claims|sitelinks',sitefilter:'frwiki|enwiki'});
+    const entity=data.entities[qid];
+    const values=p=>(entity.claims?.[p]||[]).map(x=>x.mainsnak?.datavalue?.value).filter(Boolean);
+    const date=values(cat==='peinture'?'P571':'P577')[0]?.time;
+    if(date)fill('year',date.split('-')[0].replace(/^\+/,''));
+    const photo=values('P18')[0];
+    if(photo)fill('image','https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(photo)+'?width=750');
+    const ids=p=>values(p).map(v=>v.id).filter(id=>/^Q\d+$/.test(id)).slice(0,5);
+    const makers=ids({cinema:'P57',livres:'P50',peinture:'P170'}[cat]),cast=cat==='cinema'?ids('P161'):[];
+    const people=[...makers,...cast];
+    if(people.length)artWikidata({action:'wbgetentities',ids:people.join('|'),props:'labels',languages:'fr|en'}).then(({entities})=>{
+      const names=list=>list.map(id=>entities[id]?.labels?.fr?.value||entities[id]?.labels?.en?.value).filter(Boolean).join(', ');
+      fill('maker',names(makers));fill('cast',names(cast));
+    }).catch(()=>{});
+    const title=entity.sitelinks?.enwiki?.title;
+    if(!photo&&title){
+      const params=new URLSearchParams({action:'query',titles:title,prop:'pageimages',pithumbsize:750,pilicense:'any',format:'json',formatversion:2,origin:'*'});
+      const res=await getJSON('https://en.wikipedia.org/w/api.php?'+params,8000);
+      fill('image',res.query?.pages?.[0]?.thumbnail?.source);
+    }
+  }catch{}finally{inputs.maker.placeholder=''}
+}
 function artLibrary(){
-  const q=artNormalize(artQuery),all=[...artWorks.values()].filter(w=>w.cat===artTab&&(w.order===null||q)&&(!q||artNormalize(w.title+' '+w.maker).includes(q)));
-  const items=artAll||q?all:all.slice(0,6);
-  return items.map(w=>'<button class="art-pick" type="button" data-art-edit="'+w.id+'">'+artCover(w)+'<span><b>'+esc(w.title)+'</b><small>'+esc(w.maker)+'</small></span><i aria-hidden="true">'+(w.order===null?'+':'✓')+'</i></button>').join('')+
-    (!all.length?'<p class="muted">Aucune autre œuvre trouvée.</p>':'')+
-    (q?'<div class="art-online" aria-live="polite"><button class="btn" type="button" data-art-search>Rechercher sur Wikidata</button></div>':'')+
-    (items.length<all.length?'<button type="button" class="btn art-more" data-art-all>Tout afficher ('+all.length+')</button>':'');
+  const q=artNormalize(artQuery),rank=artRank(artTab),positions=new Map(rank.map((w,i)=>[w.id,i+1]));
+  const matches=[...artWorks.values()].filter(w=>w.cat===artTab&&
+    (!q||artNormalize([w.title,w.maker,artData(w).cast,artData(w).year].join(' ')).includes(q))&&
+    (!artBrowse||artFilter==='all'||(artFilter==='ranked'?positions.has(w.id):!positions.has(w.id))));
+  const items=artBrowse?matches:matches.filter(w=>!positions.has(w.id)).slice(0,artTab==='peinture'?4:6);
+  const cards=items.map(w=>{
+    const pos=positions.get(w.id),year=artData(w).year;
+    return '<button class="art-tile" type="button" data-art-show="'+w.id+'"><span class="art-frame">'+artCover(w)+
+      (pos?'<em aria-label="Rang '+pos+'">Nº '+pos+'</em>':'')+'</span><b>'+esc(w.title)+'</b><small>'+esc([w.maker,year].filter(Boolean).join(' · '))+'</small></button>';
+  }).join('');
+  if(!artBrowse&&!cards)return '';
+  return (artBrowse?'<p class="art-status" role="status">'+(items.length?pl(items.length,artTypes[artTab].unit,artTab==='peinture'?'tableaux':undefined):'Aucun résultat dans cette sélection.')+'</p>':'')+
+    '<div class="art-grid'+(artTab==='peinture'?' frames':'')+'">'+cards+
+    (artBrowse&&q?'<div class="art-online" aria-live="polite"><button class="btn" type="button" data-art-search>Rechercher sur Wikidata</button></div>':'')+'</div>';
 }
 function artPage(){
   const t=artTypes[artTab],rank=artRank(artTab);
-  const items=rank.map((w,i)=>'<li><span class="art-num">'+(i+1)+'</span><button type="button" class="art-item" data-art-edit="'+w.id+'">'+artCover(w)+
+  const header='<section class="ar-view"><header class="lr-head"><a href="./" class="lr-action" aria-label="Retour au choix des applications">'+lrIcons.apps+'</a><h1>Artis<span>.</span></h1>'+lcButton()+'</header>'+
+    '<div class="ar-title"><div><p>'+(artBrowse?'Bibliothèque':'Mon classement')+'</p><h2>'+t.name+'</h2></div>'+
+    (artBrowse?'<button type="button" class="btn" data-art-back>'+lrIcon('<path d="M20 12H4m7-7-7 7 7 7"/>')+'Classement</button>':
+    '<button class="btn primary" type="button" data-art-add>'+lrIcon('<path d="M4 4v16M9 4v16m5-15 6 14"/>')+'Bibliothèque</button>')+'</div>';
+  if(artBrowse)return header+
+    '<div class="art-tools"><input type="search" id="art-q" aria-label="Rechercher dans la bibliothèque" value="'+esc(artQuery)+'" placeholder="Titre, nom, année…">'+
+    '<select aria-label="Filtrer les œuvres" id="art-filter">'+[['all','Toutes'],['ranked','Classées'],['unranked','À classer']].map(([key,label])=>'<option value="'+key+'" '+(artFilter===key?'selected':'')+'>'+label+'</option>').join('')+'</select></div>'+
+    '<div class="art-lib" style="margin-top:0"><button type="button" class="art-manual" data-art-new>+ Nouveau '+t.unit+'</button></div><div id="art-results">'+artLibrary()+'</div></section>';
+  const items=rank.map((w,i)=>'<li><span class="art-num">'+(i+1)+'</span><button type="button" class="art-item" data-art-show="'+w.id+'">'+artCover(w)+
     '<span><b>'+esc(w.title)+'</b><small>'+esc(w.maker)+'</small><span class="art-note">'+esc(w.review||'Ajouter un avis')+'</span></span></button>'+
     '<div class="art-move">'+[-1,1].map(n=>'<button type="button" data-art-move="'+w.id+'" data-step="'+n+'" aria-label="'+(n<0?'Monter':'Descendre')+' '+esc(w.title)+'" '+(!rank[i+n]?'disabled':'')+'>'+lrIcon(n<0?'<path d="m6 15 6-6 6 6"/>':'<path d="m6 9 6 6 6-6"/>')+'</button>').join('')+'</div></li>').join('');
-  return '<section class="ar-view"><header class="lr-head"><a href="./" class="lr-action" aria-label="Retour au choix des applications">'+lrIcons.apps+'</a><h1>Artis<span>.</span></h1>'+lcButton()+'</header>'+
-    '<div class="ar-title"><div><p>Mon classement</p><h2>'+t.name+'</h2></div><button class="btn primary" type="button" data-art-add>'+ICV.plus+'Ajouter</button></div>'+
-    (items?'<ol class="ar-rank" aria-label="Mon classement">'+items+'</ol>':'<div class="art-intro">'+lrIcon(t.icon)+'<p>Quel '+t.unit+' prend la première place ?<small>Choisis un '+t.unit+' que tu as '+t.verb+' pour écrire ton premier avis.</small></p></div>')+
-    '<div class="art-lib"><h3>Bibliothèque</h3><button type="button" class="art-manual" data-art-new>+ Nouveau '+t.unit+'</button></div>'+
-    '<input type="search" id="art-q" aria-label="Rechercher dans la bibliothèque" value="'+esc(artQuery)+'" placeholder="Rechercher un titre ou un nom…">'+
-    '<div class="art-grid" id="art-results">'+artLibrary()+'</div></section>';
+  const preview=artLibrary();
+  return header+(items?'<ol class="ar-rank" aria-label="Mon classement">'+items+'</ol>':
+    '<div class="art-intro">'+lrIcon(t.icon)+'<p>Quel '+t.unit+' prend la première place ?<small>Ouvre une fiche pour choisir son rang et écrire ton avis.</small></p></div>')+
+    (preview?'<div class="art-lib"><h3>À découvrir</h3><button class="art-manual" type="button" data-art-add>Tout voir →</button></div>'+preview:'')+'</section>';
+}
+function artData(w){return window.artCatalogue?.[w.id]||w}
+function artLink(url,label,cls=''){
+  return '<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
+}
+function artDetails(id){
+  const w=artWorks.get(id);if(!w)return;
+  const d=artData(w),t=artTypes[w.cat],rank=artRank(w.cat).indexOf(w)+1;
+  const editLabel=rank?'Modifier mon avis':'Classer ce '+t.unit;
+  const edit='<button type="button" class="btn primary" data-art-review>'+editLabel+'</button>';
+  const block=(title,body)=>body?'<section><h3>'+title+'</h3><p class="art-desc">'+esc(body)+'</p></section>':'';
+  const storyLabel={cinema:'Synopsis',livres:'Résumé',peinture:'Ce que représente le tableau'}[w.cat];
+  let info=block(storyLabel,d.story),sources=[];
+  if(w.cat==='cinema'){
+    info+=block('Acteurs principaux',d.cast);
+    if(d.oscars!=null&&artBase.has(id)){
+      const count=d.oscars?d.oscars.split(', ').length:0;
+      info+=block('Palmarès',count?pl(count,'Oscar')+' · '+d.oscars:'Aucun Oscar remporté');
+      if(count)sources.push(artLink('https://www.oscars.org/oscars/ceremonies/'+(Number(d.year)+1),'Academy Awards ↗'));
+    }else info+=block('Oscars',d.oscars);
+    if(d.rating){
+      const url=d.slug?'https://letterboxd.com/film/'+d.slug+'/':'https://letterboxd.com/search/films/'+encodeURIComponent(w.title)+'/';
+      info+='<div class="art-awards">'+artLink(url,'<i aria-hidden="true"></i>Letterboxd · '+esc(String(d.rating).replace('.',','))+' / 5 ↗','art-stars')+'</div>';
+      if(d.ratingSource)sources.push(artLink(d.ratingSource,'Source de la note · relevé de 2026 ↗'));
+    }
+  }
+  const quotes=d.quotes||d.extracts?.split('\n').filter(Boolean);
+  if(w.cat==='livres'&&quotes?.length){
+    info+='<section><h3>Citations</h3>'+quotes.map(q=>'<blockquote>« '+esc(q)+' »</blockquote>').join('')+
+      (d.translated?'<p class="art-source" style="margin-top:10px">Traduction libre en français</p>':'')+'</section>';
+  }
+  if(d.credit)sources.push(artLink(d.credit,'Source du visuel ↗'));
+  if(w.wikiId)sources.push(artLink('https://www.wikidata.org/wiki/'+w.wikiId,'Wikidata ↗'));
+  if(!info)info='<p class="muted">'+(artBase.has(id)?'Fiche indisponible. Réessaie après avoir rechargé Artis.':'Tu peux compléter cette fiche en modifiant les informations de l’œuvre.')+'</p>';
+  openDlg('<article class="art-details"><header><strong>'+t.name+(rank?' · Nº '+rank:'')+'</strong><button class="btn ghost" type="button" data-close aria-label="Fermer">✕</button></header>'+
+    '<div class="art-body"><div class="art-hero'+(w.cat==='peinture'?' painting':'')+'">'+artCover(w,true)+'<div><div class="art-year">'+esc(d.year||'')+'</div>'+
+    '<h2>'+esc(w.title)+'</h2><p>'+esc(w.maker)+'</p>'+edit+'</div></div>'+info+
+    (sources.length?'<div class="art-source">'+sources.join('')+'</div>':'')+
+    '<section class="art-personal"><h3>Mon avis<button class="art-manual" type="button" data-art-review>'+(rank?'Modifier':'Classer')+'</button></h3><p>'+esc(w.review||(rank?'Aucun avis pour le moment.':'Ajoute cette œuvre à ton classement pour écrire ton avis.'))+'</p></section></div></article>',null,w.title);
+  dlg.scrollTop=0;
+  for(const b of $$('[data-art-review]',dlg))b.onclick=()=>artEdit(id);
 }
 function artEdit(id,wiki){
-  const t=artTypes[artTab],w=artWorks.get(id)||{id:'u'+rid(),cat:artTab,title:(wiki?.label||artQuery.trim()).slice(0,200),maker:'',review:'',order:null};
+  const t=artTypes[artTab],w=artWorks.get(id)||{id:'u'+rid(),cat:artTab,title:(wiki?.label||artQuery.trim()).slice(0,200),maker:'',review:'',order:null,wikiId:wiki?.id};
   const fixed=artBase.has(id),rank=artRank(w.cat),placed=w.order!==null;
   const max=rank.length+(placed?0:1),pos=placed?rank.indexOf(w)+1:max;
   const name=placed?'Modifier mon avis':'Classer ce '+t.unit;
   openDlg('<form class="dlg ar-edit"><div class="art-lib"><h2>'+name+'</h2><button class="btn ghost" type="button" data-close aria-label="Fermer">✕</button></div>'+
     (fixed?'<div class="art-choice">'+artCover(w)+'<div><h3>'+esc(w.title)+'</h3><span class="muted">'+esc(w.maker)+'</span></div></div>':
-    '<label class="field">Titre<input name="title" type="text" required maxlength="200" value="'+esc(w.title)+'"></label><label class="field">'+t.who+'<input name="maker" type="text" maxlength="150" value="'+esc(w.maker)+'"></label>')+
+    '<label class="field">Titre<input name="title" type="text" required maxlength="200" value="'+esc(w.title)+'"></label><label class="field">'+t.who+'<input name="maker" type="text" maxlength="150" value="'+esc(w.maker)+'"></label>'+artInfoFields(w))+
     '<label class="field">Mon avis<textarea name="review" placeholder="Ce que j’en retiens…" maxlength="6000" rows="5">'+esc(w.review)+'</textarea></label>'+
     '<label class="field">Place dans mon classement <span class="art-place"><input type="number" inputmode="numeric" name="position" min="1" max="'+max+'" required value="'+pos+'"> sur '+max+'</span></label>'+
     '<p class="err" role="alert"></p><div class="actions">'+(placed?'<button type="button" class="btn danger" id="art-remove">Retirer du classement</button>':'')+
     '<button class="btn primary" type="submit">Enregistrer</button></div></form>',null,name);
+  dlg.scrollTop=0;
   const form=$('.ar-edit'),inputs=form.elements,err=$('.err',form);
   if(wiki){
     inputs.maker.placeholder='Recherche du nom…';
-    artMaker(wiki.id,artTab,inputs.maker);
+    artFillWiki(wiki.id,artTab,inputs);
   }
   function commit(value,n){
     try{artWrite(value,n)}
     catch(e){err.textContent='Enregistrement impossible. Vérifie l’espace disponible sur cet appareil.';return}
-    dlg.close();artQuery='';artAll=false;render();
-    const item=$('[data-art-edit="'+value.id+'"]');
+    dlg.close();artQuery='';artFilter='all';artBrowse=n===null;render();
+    const item=$('[data-art-show="'+value.id+'"]');
     if(n===null)toast('Œuvre retirée. Elle reste dans la bibliothèque.');
     else if(item){item.scrollIntoView({block:'center'});item.focus({preventScroll:true})}
   }
@@ -4149,6 +4326,10 @@ function artEdit(id,wiki){
     e.preventDefault();
     let value={...w,review:inputs.review.value.trim()};
     if(!fixed){
+      const raw=Object.fromEntries(new FormData(form)),extras=artExtras({...raw,wikiId:w.wikiId});
+      if(raw.image.trim()&&!extras.image){err.textContent='Utilise une adresse HTTPS pour le visuel.';return}
+      if(raw.rating?.trim()&&!extras.rating){err.textContent='La note Letterboxd doit être comprise entre 0 et 5.';return}
+      value={id:w.id,cat:w.cat,review:value.review,...extras};
       value.title=inputs.namedItem('title').value.trim();value.maker=inputs.maker.value.trim();
       if(!value.title){err.textContent='Indique un titre.';return}
       const existing=[...artWorks.values()].find(x=>x.cat===w.cat&&x.id!==w.id&&artNormalize(x.title)===artNormalize(value.title)&&(!value.maker||artNormalize(x.maker)===artNormalize(value.maker)));
@@ -4162,6 +4343,22 @@ function artEdit(id,wiki){
 }
 function artInit(){
   artLoad();
+  const catalog=document.createElement('script');
+  catalog.src='artis/catalogue.js';
+  catalog.onload=()=>{
+    if(ui.view==='art')render();
+    const id=$('.art-details [data-art-image]')?.dataset.artImage;
+    if(id&&dlg.open)artDetails(id);
+  };
+  document.head.append(catalog);
+  document.addEventListener('error',e=>{
+    const w=artWorks.get(e.target.dataset?.artImage);
+    if(w&&e.target.matches('img.art-cover'))e.target.outerHTML=artFallback(w);
+  },true);
+  document.addEventListener('change',e=>{
+    if(e.target.id!=='art-filter')return;
+    artFilter=e.target.value;$('#art-results').innerHTML=artLibrary();
+  });
   $('.tabs').remove();$('.bnav').outerHTML=artNav();
   document.addEventListener('input',e=>{
     if(e.target.id!=='art-q')return;
@@ -4174,16 +4371,18 @@ function artInit(){
     if(d.artNav){
       if(d.artNav==='videos'){if(!reels())lrOpen();return}
       if(!Object.hasOwn(artTypes,d.artNav))return;
-      artQuery='';artAll=false;artTab=d.artNav;vgo('art');
-    }else if(d.artAdd!=null){const input=$('#art-q');input.scrollIntoView({block:'center'});input.focus()}
-    else if(d.artAll!=null){artAll=true;$('#art-results').innerHTML=artLibrary()}
+      artQuery='';artFilter='all';artBrowse=ui.view==='art'&&artBrowse&&artTab!==d.artNav;artTab=d.artNav;vgo('art');
+    }else if(d.artAdd!=null||d.artBack!=null){
+      artBrowse=d.artAdd!=null;artQuery='';artFilter='all';render({top:true});
+    }
     else if(d.artSearch!=null)artSearchOnline(button);
-    else if(d.artNew!=null||d.artEdit)artEdit(d.artEdit);
+    else if(d.artShow)artDetails(d.artShow);
+    else if(d.artNew!=null)artEdit();
     else if(d.artMove){
       const work=artWorks.get(d.artMove),rank=artRank(work.cat),pos=rank.indexOf(work)+1+Number(d.step);
       try{artWrite(work,pos)}catch{toast('Impossible d’enregistrer le classement.');return}
       render();const next=$('[data-art-move="'+work.id+'"][data-step="'+d.step+'"]');
-      const target=next.disabled?$('[data-art-edit="'+work.id+'"]'):next;
+      const target=next.disabled?$('[data-art-show="'+work.id+'"]'):next;
       target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});
       toast(work.title+' · '+pos+' / '+rank.length);
     }

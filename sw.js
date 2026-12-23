@@ -1,10 +1,10 @@
 // Mémo : garde l'appli disponible hors connexion (les sets eux-mêmes sont dans le navigateur).
-const CACHE = 'memo-v12';
+const CACHE = 'memo-v13';
 // Images des cartes hébergées ailleurs (Cram, Wikimédia) : gardées pour l'usage hors connexion quand le site le permet.
 const IMG_CACHE = 'memo-img-v1';
 const IMG_HOST = /^(assets\.cram\.com|thumb\.wikimedia\.org|upload\.wikimedia\.org)$/;
 const noCors = new Set();
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'supabase.js', 'app.html'];
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'supabase.js', 'app.html', 'artis/catalogue.js'];
 for (const app of ['memoris', 'languis', 'artis']) {
   FILES.push(app+'.svg', app+'.webmanifest', app+'-192.png', app+'-512.png');
 }
@@ -19,6 +19,11 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const url = new URL(r.url);
   if (r.destination === 'image' && IMG_HOST.test(url.hostname)) { e.respondWith(cardImage(r, url.hostname)); return; }
+  // Les visuels locaux sont conservés à la première consultation.
+  if(url.origin===location.origin && r.destination==='image' && url.pathname.includes('/artis/images/')){
+    e.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(r))||networkFirst(r,r)).catch(()=>fetch(r)));
+    return;
+  }
   const fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (url.origin !== location.origin && !fonts) return;
   // Un seul document pour les trois applications, même sans réseau.
