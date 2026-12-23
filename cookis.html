@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 body,h1,h2,h3,p,figure,fieldset{margin:0}
 button,a,input,select{font:inherit;color:inherit;accent-color:var(--hot);-webkit-tap-highlight-color:transparent}
-button,a,select,input[type=range],label:has(input[type=checkbox]){cursor:pointer;touch-action:manipulation}
+button,a,select,label:has(input[type=checkbox]){cursor:pointer;touch-action:manipulation}
 button{border:none;background:none;padding:0}
 button:active{transform:scale(.98)}
 :focus-visible{outline:3px solid #b34428;outline-offset:3px}
@@ -110,13 +110,7 @@ h3{font-size:23px;letter-spacing:-.65px;margin:26px 0 14px}
 .mini{display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:68%}
 .mini img{width:36px;height:36px;object-fit:contain}
 footer{padding:14px 28px calc(14px + var(--safe));border-top:1px solid var(--stroke);background:var(--bg)}
-.range{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px}
-.range label{font-weight:680;font-size:15px;display:flex;align-items:center;gap:7px}
-.range output{font-size:14px;font-weight:650;color:var(--accent);text-align:right}
-.track{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--sub)}
-input[type=range]{width:100%;height:36px;margin:0;cursor:grab;min-width:0;touch-action:pan-y}
-footer .row{gap:18px}
-footer .range{flex:1}
+footer .pill{width:100%;font-size:16px}
 .empty{display:grid;justify-items:center;gap:14px;grid-column:1/-1;padding:52px 10px;text-align:center}
 .empty svg{width:44px;height:44px;color:var(--accent)}
 #shopping{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:start}
@@ -128,11 +122,11 @@ footer .range{flex:1}
 .line input{width:21px;height:21px;flex:none;margin:0}
 .line:has(:checked){opacity:.58;text-decoration:line-through}
 .line img{object-fit:contain;width:38px;height:38px}
-.selection{padding:14px 0;border-bottom:1px solid var(--stroke)}
-.selection button{display:flex;align-items:center;gap:12px;text-align:left;font-size:15px;font-weight:640;margin-bottom:9px;width:100%}
+.selection{display:flex;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--stroke)}
+.selection [data-open]{display:flex;align-items:center;gap:12px;text-align:left;font-size:15px;font-weight:640;min-width:0;flex:1;overflow-wrap:anywhere}
 .selection .photo{width:56px;border-radius:10px;aspect-ratio:1;flex:none}
-.selection button span:last-child{flex:1}
-.selection .range label{font-size:13px}
+.selection .covered{display:none}
+.selection [data-remove]{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;background:var(--pale);color:var(--accent)}
 .reset{color:var(--accent);font-weight:600;font-size:14px;padding:7px}
 #notice{color:var(--accent);font-size:14px;margin-bottom:12px}
 @media(max-width:760px){
@@ -145,13 +139,13 @@ dialog{width:100%;height:100dvh;border-radius:0}
 #sheet{padding:16px 18px 30px}.lead{gap:14px}.lead .photo{aspect-ratio:.96}.lead h2{font-size:23px}
 .times{margin-top:16px}.times b{font-size:14px}.times div{font-size:12px}
 .ingredients{gap:17px 12px}.ingredient{font-size:14px}.tile{border-radius:13px;aspect-ratio:1}.tile img{padding:3px}
-footer{padding:10px 16px calc(10px + var(--safe))}footer .row{gap:10px;flex-wrap:wrap}footer .range{min-width:100%}footer .pill{min-height:38px;width:100%}
+footer{padding:10px 16px calc(10px + var(--safe))}
 .step p{font-size:16px}.mini img{width:30px;height:30px}.step h4{font-size:14px}
 }
 @media(max-width:510px){.ingredients{grid-template-columns:repeat(3,minmax(0,1fr))}.heading h3{font-size:20px}.tag{font-size:12px}}
 @media(max-width:420px){.pill.chosen{font-size:13px;padding:0 10px}.pill.chosen svg{display:none}.titleline{gap:8px}.count{padding:4px 8px}}
-@media(max-width:360px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cap{padding:8px}.rating{flex-wrap:wrap}.search{padding:0 8px}.range label,.range output{font-size:12px}}
-@media(max-height:500px){footer .range{min-width:0}footer .pill{width:auto}.bar{padding-block:3px}}
+@media(max-width:360px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cap{padding:8px}.rating{flex-wrap:wrap}.search{padding:0 8px}}
+@media(max-height:500px){footer{padding-block:5px}.bar{padding-block:3px}}
 </style>
 </head>
 <body>
@@ -169,7 +163,7 @@ footer{padding:10px 16px calc(10px + var(--safe))}footer .row{gap:10px;flex-wrap
 <dialog id="detail" aria-labelledby="name">
 <div class="bar"><button id="return"></button><button class="close" aria-label="Fermer la recette" autofocus></button></div>
 <div id="sheet"></div>
-<footer><div class="row"><div id="slider" class="range"></div><button id="go" class="pill primary">Voir les courses</button></div></footer>
+<footer><button id="go" class="pill primary">Ajouter aux Courses</button></footer>
 </dialog>
 <script>
 const recipes=[["Plats","Poulet curry et oignons",4,20,"poulet-curry-et-oignons-facile_13026","🍛",[["Filet de poulet",4,""],["Oignon",2,""],["Crème fraîche",50,"cl"],["Curry",null,""],["Cumin",null,""],["Piment",null,""],["Sel",null,""],["Poivre",null,""]],["Faire revenir les oignons émincés avec les épices.","Ajouter le poulet en dés et le faire dorer.","Incorporer la crème et poursuivre à feu doux jusqu’à cuisson complète."]],["Plats","Quiche lorraine au curry",6,45,"quiche-lorraine-au-curry_81273","🥧",[["Lardons",150,"g"],["Pâte brisée",1,"rouleau"],["Œuf",3,""],["Crème fraîche",20,"cl"],["Fromage râpé",null,""],["Curry",null,""],["Sel",null,""],["Poivre",null,""],["Muscade",null,""],["Piment d'Espelette",null,""]],["Chauffer le four à 200 °C et garnir un moule de pâte.","Dorer les lardons puis les mélanger aux œufs, à la crème et aux épices.","Verser sur la pâte, couvrir de fromage et cuire environ 30 minutes."]],["Desserts","Mousse au chocolat",4,15,"mousse-au-chocolat-facile_13585","🍫",[["Chocolat noir",100,"g"],["Œuf",3,""],["Sucre vanillé",1,"sachet"]],["Faire fondre le chocolat au bain-marie.","Mélanger avec les jaunes et le sucre vanillé.","Incorporer les blancs montés en neige et réfrigérer au moins deux heures."]],["Desserts","Gâteau au yaourt",6,55,"gateau-au-yaourt-simple_26217","🍰",[["Sucre",150,"g"],["Huile de tournesol",10,"cl"],["Levure chimique",1,"sachet"],["Farine",200,"g"],["Œuf",3,""],["Yaourt nature",1,""]],["Fouetter les œufs et le sucre jusqu’à obtenir une mousse claire.","Ajouter progressivement l’huile et le yaourt.","Incorporer délicatement la farine tamisée avec la levure.","Verser dans un moule graissé et cuire à 180 °C pendant 40 à 45 minutes."]],["Boissons","Citronnade maison",4,10,"super-citronnade-maison_94891","🍋",[["Citron",4,""],["Sucre",50,"g"],["Eau gazeuse",100,"cl"]],["Presser les citrons et dissoudre le sucre dans leur jus.","Mélanger avec l’eau gazeuse dans une carafe et servir frais."]],["Boissons","Smoothie vitaminé",4,10,"smoothie-vitamine-du-petit-dejeuner_72591","🥝",[["Banane",2,""],["Orange",2,""],["Kiwi",4,""],["Lait de soja",25,"cl"]],["Peler les bananes et les kiwis puis les couper.","Presser les oranges et mixer leur jus avec les fruits et le lait de soja."]]];const photos=["https://assets.afcdn.com/recipe/20160405/6932_w150h150c1cx2125cy1414.webp","https://assets.afcdn.com/recipe/20211215/125894_w640cx1750cy1312cxt0cyt0cxb3500cyb2625.webp","https://assets.afcdn.com/recipe/20210311/118508_w150h150c1cx300cy168cxt0cyt0cxb600cyb337.webp","https://assets.afcdn.com/recipe/20130910/24225_w150h150c1cx1296cy968.webp","https://assets.afcdn.com/recipe/20130823/10336_w640cx1367cy2128.webp","https://assets.afcdn.com/recipe/20150204/46028_w150h150c1cx1250cy1672.webp"];const ratings=[[4.7,531],[4.9,11],[4.6,1342],[4.7,328],[4.6,24],[4.6,27]];
@@ -209,9 +203,9 @@ function save(){
  catch{$('#notice').textContent='Sauvegarde locale indisponible. Garde cette page ouverte pour conserver ta liste.'}
 }
 const portion=r=>state.portions[r.i]||r.base
-const batches=r=>state.cart[r.i]||[]
-const total=r=>batches(r).reduce((a,b)=>a+Number(b),0)
-const count=r=>batches(r).length
+// Existing lists may contain several batches of the same recipe.
+const total=r=>(state.cart[r.i]||[]).reduce((a,b)=>a+Number(b),0)
+const inCart=r=>total(r)>0
 const units=r=>r.unit||'personnes'
 const amount=(q,u)=>q==null?'':fmt(q)+(u?' '+esc(u.replace(/^(cuillère|pincée|sachet|rouleau|carré)s?\b/,'$1'+(q>=2?'s':''))):'')
 function photoKey(n){
@@ -233,7 +227,7 @@ document.addEventListener('error',e=>{
  else img.hidden=true
 },true)
 function photo(r){
- return `<span class="photo">${icon(r.cat)}${r.photo?'<img loading="lazy" decoding="async" alt="" src="'+esc(r.photo)+'">':''}${count(r)?'<span class="covered">'+icon('Courses')+' × '+count(r)+'</span>':''}</span>`
+ return `<span class="photo">${icon(r.cat)}${r.photo?'<img loading="lazy" decoding="async" alt="" src="'+esc(r.photo)+'">':''}${inCart(r)?'<span class="covered" aria-label="Dans les courses">'+icon('Courses')+icon('check')+'</span>':''}</span>`
 }
 function rating(r){
  return `<span class="rating"><span class="star" aria-hidden="true">★</span> ${fmt(r.score)}/5 <span>· ${fmt(r.reviews)} avis</span></span>`
@@ -273,7 +267,7 @@ function showMenu(open){
  if(open)settings.innerHTML='<strong>Trier les recettes</strong>'+Object.keys(sorts).map((k,i)=>`<button data-order="${k}" aria-pressed="${order()===k}">${sortText[i]}${order()===k?icon('check'):''}</button>`).join('')
 }
 function renderNav(){
- const n=items.reduce((sum,r)=>sum+count(r),0)
+ const n=items.filter(inCart).length
  $('nav').innerHTML=tabs.map(t=>`<button data-tab="${t}" ${tab===t?'aria-current="page"':''}><span>${icon(t)}${t==='Courses'&&n?'<b>'+n+'</b>':''}</span>${t}</button>`).join('')
 }
 function changeTab(next){
@@ -304,15 +298,17 @@ function renderList(){
  $('#count').textContent=results.length+' recette'+(results.length>1?'s':'')
  list.innerHTML=results.map(card).join('')||`<div class="empty">${icon('search')}<b>Aucune recette trouvée</b><button class="pill" data-clear>Effacer la recherche</button></div>`
 }
-function slider(r,prefix="detail"){
- const max=Math.max(10,count(r))
- return `<label for="${prefix}-range-${r.i}">${icon('Courses')}Ajouter aux courses</label><output for="${prefix}-range-${r.i}">${sliderText(r)}</output><div class="track">0<input type="range" min="0" max="${max}" step="1" value="${count(r)}" id="${prefix}-range-${r.i}" data-range="${r.i}" aria-label="Nombre de recettes · ${esc(r.name)}" aria-valuetext="${sliderText(r)}">${max}</div>`
+function addRecipe(r){
+ const n=portion(r)
+ if(total(r)!==n)invalidate(r)
+ state.cart[r.i]=[n]
+ save()
 }
-function sliderText(r){return count(r)?'× '+count(r)+' · '+total(r)+' '+(r.unit?'unités':'pers.'):'Aucun ajout'}
-function updateCount(r,value){
- const prev=batches(r)
- state.cart[r.i]=value<=prev.length?prev.slice(0,value):prev.concat(Array(value-prev.length).fill(portion(r)))
- invalidate(r);save()
+function removeRecipe(r){
+ delete state.cart[r.i]
+ invalidate(r)
+ save()
+ renderNav();renderCart()
 }
 function keyFor(n,u){return norm(n).replace(/\boeufs\b/g,'oeuf')+'|'+u.replace(/cuillères/,'cuillère').replace(/^pincées$/,'pincée')}
 function invalidate(r){
@@ -330,16 +326,16 @@ function totals(rows){
  return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'fr'))
 }
 function renderCart(){
- const selectedRows=items.filter(count),q=query.value
+ const selectedRows=items.filter(inCart),q=query.value
  const rows=sorted(selectedRows.filter(r=>matches(r.search,q)))
  const all=totals(selectedRows)
  const filtered=all.filter(x=>matches(norm(x.name),q)||x.sources.some(s=>matches(s,q)))
  $('#count').textContent=filtered.length+' article'+(filtered.length>1?'s':'')
- if(!all.length){cartView.innerHTML=`<div class="empty">${icon('Courses')}<b>Ta liste est vide</b><p>Ouvre une recette et déplace le curseur pour ajouter ses ingrédients.</p><button class="primary pill" data-tab="Plats">Voir les plats</button></div>`;return}
+ if(!all.length){cartView.innerHTML=`<div class="empty">${icon('Courses')}<b>Ta liste est vide</b><p>Choisis le nombre de personnes sur une fiche puis appuie sur « Ajouter aux Courses ».</p><button class="primary pill" data-tab="Plats">Voir les plats</button></div>`;return}
  if(!filtered.length&&!rows.length){cartView.innerHTML='<div class="empty">Aucun résultat<button class="pill" data-clear>Effacer la recherche</button></div>';return}
  const listItems=filtered.map(x=>`<label class="line"><input type="checkbox" data-key="${esc(x.key)}" ${x.checked?'checked':''}>${ingredientImage(photoKey(x.name),true)}<span>${esc(x.name)}</span><b>${amount(x.value,x.u)||'Au goût'}</b></label>`).join('')
  cartView.innerHTML=`<section class="panel"><div class="row"><h3>Ingrédients</h3><button class="reset" id="reset">Tout vider</button></div><small id="progress">${all.filter(x=>x.checked).length} sur ${all.length} cochés</small>${listItems||'<p>Aucun ingrédient trouvé</p>'}</section>
- <section class="panel"><h3>Recettes sélectionnées</h3>${rows.map(r=>`<div class="selection"><button data-open="${r.i}">${photo(r)}<span>${esc(r.name)}<br><small>Prépa. ${minutes(r.prep)} · Cuisson ${minutes(r.cook)}</small></span>${icon('next')}</button><div class="range">${slider(r,"cart")}</div></div>`).join('')}</section>`
+ <section class="panel"><h3>Recettes sélectionnées</h3>${rows.map(r=>`<div class="selection"><button data-open="${r.i}">${photo(r)}<span>${esc(r.name)}<br><small>${total(r)} ${r.unit?esc(r.unit):'pers.'} · Prépa. ${minutes(r.prep)} · Cuisson ${minutes(r.cook)}</small></span></button><button data-remove="${r.i}" aria-label="Retirer ${esc(r.name)} des courses" title="Retirer des courses">${icon('close')}</button></div>`).join('')}</section>`
 }
 function equipment(r){
  const keys=/^(four$|robot|mixeur|blender|micro-ondes|batteur|réfrigérateur|congélateur|cocotte-minute)/
@@ -356,15 +352,16 @@ function ingredients(r){
 }
 function showRecipe(r){
  selected=r
+ // Start with the actual shopping quantity when reopening an existing selection.
+ if(inCart(r))state.portions[r.i]=total(r)
  $('#return').innerHTML=icon('back')+tab
  $('#sheet').innerHTML=`<div class="lead">${photo(r)}<div><h2 id="name">${esc(r.name)}</h2><a class="rating source" href="${esc(r.source)}" target="_blank" rel="noopener">${rating(r)} · Marmiton ↗</a></div></div>
  ${timing(r)}${equipment(r)}
- <div class="row heading"><h3>Ingrédients</h3><label class="servings"><input type="number" inputmode="numeric" min="1" max="100" step="1" id="portions" value="${portion(r)}" aria-label="Nombre de ${esc(units(r))}">${esc(units(r))}</label></div>
+ <div class="row heading"><h3>Ingrédients</h3><label class="servings"><input type="number" inputmode="numeric" min="1" max="${Math.max(100,total(r),portion(r))}" step="1" id="portions" value="${portion(r)}" aria-label="Nombre de ${esc(units(r))}">${esc(units(r))}</label></div>
  <div class="ingredients">${ingredients(r)}</div>
  <h3>Préparation</h3>
  ${r.instructions.map((s,i)=>`<section class="step"><div class="step-head"><h4>Étape ${i+1}</h4><div class="mini">${(r.steps?.[i]||[]).map(k=>ingredientImage(k,true)).join('')}</div></div><p>${esc(s)}</p></section>`).join('')}
  <a href="${esc(r.source)}" target="_blank" rel="noopener">Voir la fiche sur Marmiton ↗</a>`
- $('#slider').innerHTML=slider(r)
  dialog.showModal();$('#sheet').scrollTop=0
 }
 function closeRecipe(next){
@@ -379,46 +376,25 @@ function closeRecipe(next){
 }
 function setPortions(n){
  const r=selected
- if(!r||!Number.isInteger(n)||n<1||n>100||n===portion(r))return
+ if(!r||!Number.isInteger(n)||n<1||n>Math.max(100,total(r),portion(r))||n===portion(r))return
  state.portions[r.i]=n
- if(count(r)){
-   state.cart[r.i]=batches(r).map(()=>n)
-   invalidate(r)
- }
  save()
  $('.ingredients').innerHTML=ingredients(r)
- $('#slider').innerHTML=slider(r)
 }
 document.addEventListener('input',e=>{
  const el=e.target
  if(el===query){queries[tab]=el.value;renderList()}
  if(el.id==='portions')setPortions(el.valueAsNumber)
- if(el.matches('[data-range]')){
-   const r=items[Number(el.dataset.range)]
-   updateCount(r,el.valueAsNumber)
-   const output=el.closest('.range').querySelector('output')
-   output.textContent=sliderText(r);el.setAttribute('aria-valuetext',output.textContent)
-   if(dialog.open){
-     const cover=$('.lead .photo')
-     cover.querySelector('.covered')?.remove()
-     if(count(r))cover.insertAdjacentHTML('beforeend',`<span class="covered">${icon('Courses')} × ${count(r)}</span>`)
-   }
-   else renderNav()
- }
 })
 document.addEventListener('change',e=>{
  const el=e.target
  if(el.id==='portions'&&selected){
-   setPortions(Math.max(1,Math.min(100,Math.round(Number(el.value)||portion(selected)))))
+   setPortions(Math.max(1,Math.min(Number(el.max),Math.round(Number(el.value)||portion(selected)))))
    el.value=portion(selected)
- }
- if(el.matches('[data-range]')&&!dialog.open){
-   renderCart()
-   document.getElementById(el.id)?.focus({preventScroll:true})
  }
  if(el.matches('[data-key]')){
    state.checked[el.dataset.key]=el.checked;save()
-   const all=totals(items.filter(count))
+   const all=totals(items.filter(inCart))
    $('#progress').textContent=all.filter(x=>x.checked).length+' sur '+all.length+' cochés'
  }
 })
@@ -438,8 +414,12 @@ document.addEventListener('click',e=>{
    history.pushState({cookis:true},'',location.href);showRecipe(items[Number(b.dataset.open)])
  }
  if(b.id==='return'||b.matches('.close'))closeRecipe()
- if(b.id==='go')closeRecipe('Courses')
- if(b.id==='reset'&&confirm('Vider toute la liste de courses ?')){
+ if(b.id==='go'&&selected){
+   addRecipe(selected)
+   closeRecipe('Courses')
+ }
+ if(b.hasAttribute('data-remove'))removeRecipe(items[Number(b.dataset.remove)])
+ if(b.id==='reset'){
    state.checked={};state.cart={};save();queries.Courses='';changeTab('Courses')
  }
 })
@@ -454,6 +434,7 @@ async function loadJSON(file){
 async function init(){
  if('scrollRestoration' in history)history.scrollRestoration='manual'
  $('#glass').innerHTML=icon('search')
+ $('#go').insertAdjacentHTML('afterbegin',icon('Courses'))
  $('.close').innerHTML=icon('close')
  $('#count').textContent='Chargement…'
  const [catalog,details]=await Promise.allSettled([loadJSON('./cookis-top.json'),loadJSON('./cookis-details.json')])
