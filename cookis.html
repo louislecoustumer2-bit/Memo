@@ -22,11 +22,16 @@ svg{width:21px;height:21px;flex:none;vertical-align:middle;fill:none;stroke:curr
 .wrap{width:min(1120px,92%);margin:auto}
 header{border-bottom:1px solid var(--stroke)}
 .row,header .wrap,.tools,.search,.pill,.brand,.rating,.summary,.tag,.bar,.step-head,.line,.times,.kit,.titleline{display:flex;align-items:center;gap:8px}
-header .wrap,.row,.step-head,.line,.bar{justify-content:space-between}
-header .wrap{height:74px}
+.row,.step-head,.line,.bar{justify-content:space-between}
+header .wrap{height:74px;gap:12px}
 .brand{font-size:30px;font-weight:840;letter-spacing:-1.6px;color:var(--accent)}
 .brand img{width:40px;height:40px;border-radius:12px}
-.back{font-size:14px;text-decoration:none;display:flex;align-items:center;gap:5px;font-weight:650}
+.launcher{box-sizing:border-box;display:inline-grid;place-items:center;flex:none;width:46px;height:46px;padding:0;border:1px solid #d5dad6;border-radius:50%;background:#fff;color:#1c211e;box-shadow:0 1px 3px #1622190a;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.launcher svg{width:24px;height:24px;stroke-width:1.85}
+.launcher:hover{background:#f5f7f5;border-color:#acb6ae}
+.launcher:active{transform:scale(.95)}
+.launcher:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:370px),(max-height:490px){.launcher{width:42px;height:42px}.launcher svg{width:22px;height:22px}}
 main{padding:30px 0 calc(120px + var(--safe))}
 h1,h2{font-family:Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.03em}
 h1{font-size:clamp(34px,4vw,48px)}
@@ -149,7 +154,7 @@ footer{padding:10px 16px calc(10px + var(--safe))}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><img src="cookis.svg" alt="">Cookis</div><a class="back" href="./">‹ Retour à Mémo</a></div></header>
+<header><div class="wrap"><a class="launcher" href="./" title="Accueil Mémo" aria-label="Retour à l’accueil de Mémo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.1 12 2.5l9 7.6v10.1a1 1 0 0 1-1 1h-5.3v-7.5H9.3v7.5H4a1 1 0 0 1-1-1Z"/></svg></a><div class="brand"><img src="cookis.svg" alt="">Cookis</div></div></header>
 <main class="wrap">
 <div class="titleline"><h1 id="title">Plats</h1><span class="count" id="count" aria-live="polite"></span></div>
 <div class="tools">
