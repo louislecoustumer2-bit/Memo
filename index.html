@@ -12,10 +12,17 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>
 // Les anciens liens de connexion Google reviennent à la racine du site.
-const MEMO_V='2026-12-23a';
+const MEMO_V='2026-12-23d';
 const query=new URLSearchParams(location.search), fragment=new URLSearchParams(location.hash.slice(1));
 if (query.has('code') || query.has('error') || fragment.has('access_token') || fragment.has('error')) {
-  location.replace('./app.html'+location.search+location.hash);
+  let languis=false;
+  try{
+    const started=Number(sessionStorage.getItem('lr-oauth'));
+    sessionStorage.removeItem('lr-oauth');
+    languis=Date.now()-started<15*60*1000 && started<=Date.now();
+  }catch(e){}
+  if(languis)query.set('app','languis');
+  location.replace('./app.html'+(languis?'?'+query.toString():location.search)+location.hash);
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>

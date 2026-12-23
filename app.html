@@ -837,6 +837,15 @@ body:has(.lr-feed) .top{display:none}
  .lr-empty>svg{display:none}.lr-empty p{margin:4px 0 10px}
  .lr-bottom .lr-action{height:39px}
 }
+.lr-head .lc-btn{position:relative;font-size:.86rem;border-radius:22px;padding:0 12px}
+.lr-head .lc-btn::after{content:"";position:absolute;top:1px;right:1px;width:9px;height:9px;background:var(--accent);border-radius:100%;border:1px solid var(--surface)}
+.lr-head .lc-btn[data-state=ok]::after{background:#128253}
+.lr-head .lc-btn[data-state=error]::after{background:var(--bad)}
+.lr-head .lc-btn[data-state=busy]::after{animation:lcBlink 1s ease-in-out infinite alternate}
+@keyframes lcBlink{to{opacity:.2}}
+#si-cw[hidden]{display:none}
+@media(max-width:590px){.lr-head .lc-btn span,.lr-head .lr-filter span{display:none}.lr-head .lc-btn,.lr-head .lr-filter{padding:0}}
+@media(max-width:340px){.lr-head .lr-action{min-width:36px;height:36px}.lr-head h1{font-size:1.25rem}}
 </style>
 <script src="supabase.js"></script>
 <script>
@@ -1063,6 +1072,7 @@ function paintSync(){const s=$('#sync');let t='',c='',tip='';
   if(mode==='db'){if(sys.dead){t='Hors ligne';c='local';tip='La sauvegarde de ton compte ne répond plus.'}else if(D.q.size){t='Enregistrement…';c='busy'}else if(sys.writable){t='Synchronisé';tip='Tes sets sont enregistrés dans ton compte Claude.'}else{t='Connexion…';c='busy'}}
   else if(mode==='local'){let z='off',er='';try{z=Sync.state;er=Sync.err}catch(e){}
     if(z==='ok'){t='Synchronisé';tip='Tes sets sont synchronisés avec ton compte Google.'}else if(z==='busy'){t='Synchronisation…';c='busy'}else if(z==='offline'){t='Hors ligne';c='local';tip='Tes changements partiront au retour de la connexion.'}else if(z==='error'){t='Synchro en pause';c='busy';tip=er}else{t='Cet appareil';c='local';tip='Tes sets sont enregistrés dans ce navigateur.'+(isMemoris?' Connecte-toi avec Google pour les retrouver partout.':'')}}
+  if(isLanguis){lcPaint();t=Sync.user?lcLabel():'Cet appareil';tip='Synchronisation des vidéos Languis'}
   s.textContent=t;s.className='sync mono '+c;s.title=tip}
 function paintBanner(){let h='';
   if(mode==='db'&&sys.dead)h='<p class="banner warn" role="alert">La sauvegarde de ton compte ne répond plus : tes prochaines modifications ne seront pas enregistrées. Exporte en CSV ce que tu veux garder.</p>';
@@ -1929,7 +1939,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-23c';
+const MEMO_V='2026-12-23d';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -1947,7 +1957,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 addEventListener('focus',()=>Upd.check());setInterval(()=>{if(document.visibilityState==='visible')Upd.check(true)},20*60000);setTimeout(()=>Upd.check(true),8000);
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
-  on(){return !!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
+  on(){return isMemoris&&!!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
   blank(){return {uid:null,cD:null,cC:null,dD:{},dC:{},tD:{},tC:{},ip:{},hp:{}}},
   async loadMeta(){let m=null;try{if(IDB.db)m=await IDB.get('sync')}catch(e){}this.meta=Object.assign(this.blank(),isObj(m)?m:{})},
   saveMeta(){clearTimeout(this.mt);this.mt=setTimeout(()=>{try{if(IDB.db)IDB.set('sync',this.meta)}catch(e){}},0)},
@@ -1955,31 +1965,44 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
   soon(ms){clearTimeout(this.t);this.t=setTimeout(()=>this.run(),ms||0)},
   paint(){paintSync();paintAcct()},
   async init(){
-    if(!isMemoris||/__SB_/.test(SB_URL+SB_KEY)||!window.supabase||typeof window.supabase.createClient!=='function'){this.state='off';this.paint();return}
+    if((!isMemoris&&!isLanguis)||/__SB_/.test(SB_URL+SB_KEY)||!window.supabase||typeof window.supabase.createClient!=='function'){this.state='off';this.paint();return}
     await this.loadMeta();
-    try{this.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:async(n,t,fn)=>await fn()}})}catch(e){this.sb=null;this.state='off';this.paint();return}
+    try{this.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{...(isLanguis?{storageKey:'languis-sb-auth-v1'}:{}),flowType:'implicit',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:async(n,t,fn)=>await fn()}})}catch(e){this.sb=null;this.state='off';this.paint();return}
     const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1)),oerr=q.get('error_description')||h.get('error_description');
     this.sb.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user||null;const was=this.user&&this.user.id;this.user=u;
+      if(isLanguis&&u?.id!==was){this.lcApproved=false;this.lcAsked=false}
       if(u&&u.id!==was)setTimeout(()=>this.start(),0);else if(!u&&was){this.state='out';this.paint()}else this.paint()});
     this.state='out';this.paint();
     let ses=null,why='';try{const r=await withTimeout(this.sb.auth.getSession(),8000);ses=r&&r.data&&r.data.session;if(r&&r.error)why=r.error.message||String(r.error)}catch(e){why=e&&e.message==='timeout'?'délai dépassé':(e&&e.message)||String(e)}
-    if(q.has('code')||q.has('error')||h.has('access_token')||h.has('error'))try{history.replaceState(null,'',location.pathname)}catch(e){}
+    if(q.has('code')||q.has('error')||h.has('access_token')||h.has('error'))try{history.replaceState(null,'',location.pathname+(isLanguis?'?app=languis':''))}catch(e){}
     if(oerr)toast('Connexion Google impossible : '+oerr);
     this.user=ses&&ses.user||null;
     if(!this.user&&!oerr&&(q.has('code')||h.has('access_token')))toast('La connexion Google n’a pas abouti'+(why?' ('+why+')':'')+'. Réessaie avec le bouton Se connecter.');
     if(this.user)this.start();else{this.state='out';this.paint()}
     addEventListener('online',()=>this.soon(300));
-    addEventListener('offline',()=>{if(this.on()){this.state='offline';this.paint()}});
+    addEventListener('offline',()=>{if(this.on()||(isLanguis&&this.user)){this.state='offline';this.paint()}});
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')this.soon(300)});
-    setInterval(()=>{if(document.visibilityState==='visible')this.run()},60000)},
+    setInterval(()=>{if(document.visibilityState==='visible')this.run()},isLanguis?30000:60000)},
   start(){if(!this.user)return;const m=this.meta;if(m.uid!==this.user.id){Object.assign(m,this.blank(),{uid:this.user.id});this.linking=true;this.saveMeta()}this.run()},
-  signIn(){if(!this.sb)return;this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('./',location.href).href,queryParams:{prompt:'select_account'}}}).then(r=>{if(r&&r.error)toast('Connexion Google impossible : '+r.error.message)}).catch(()=>toast('Connexion Google impossible pour le moment.'))},
-  async signOut(){if(!this.sb)return;try{await this.sb.auth.signOut({scope:'local'})}catch(e){}this.user=null;Object.assign(this.meta,this.blank());this.saveMeta();for(const h of this.hooks)try{h.reset()}catch(e){}this.state='out';this.paint()},
+  signIn(){if(!this.sb)return;
+    try{if(isLanguis)sessionStorage.setItem('lr-oauth',String(Date.now()));else sessionStorage.removeItem('lr-oauth')}
+    catch(e){if(isLanguis){toast('Utilise le code par e-mail pour te connecter.');return}}
+    this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('./',location.href).href,queryParams:{prompt:'select_account'}}}).then(r=>{if(r&&r.error)toast('Connexion Google impossible : '+r.error.message)}).catch(()=>toast('Connexion Google impossible pour le moment.'))},
+  async signOut(){if(!this.sb)return;try{await this.sb.auth.signOut({scope:'local'})}catch(e){}this.user=null;this.lcApproved=false;this.lcAsked=false;Object.assign(this.meta,this.blank());this.saveMeta();if(!isLanguis)for(const h of this.hooks)try{h.reset()}catch(e){}this.state='out';this.paint()},
   async run(){
     if(!this.user||!this.sb||!this.meta)return;if(this.busy){this.again=true;return}
     if(!navigator.onLine){this.state='offline';this.paint();return}
+    if(isLanguis&&VSync.meta&&!VSync.meta.uid&&V.st.sets.length&&!this.lcApproved){
+      this.state='approval';this.paint();
+      if(!this.lcAsked){
+        this.lcAsked=true;
+        const ask=()=>{if(this.state==='approval'&&this.user&&!dlg.open)lcAccount()};
+        if(dlg.open)dlg.addEventListener('close',ask,{once:true});else ask();
+      }
+      return;
+    }
     this.busy=true;this.state='busy';this.paint();
-    try{await L.flush();if(this.linking){await this.pull(true);this.linking=false}await this.push();await this.pull(false);for(const h of this.hooks)await h.run();this.state='ok';this.err='';this.last=Date.now()}
+    try{if(isLanguis){await lcSync();this.state='ok';this.err='';this.last=Date.now();return}await L.flush();if(this.linking){await this.pull(true);this.linking=false}await this.push();await this.pull(false);for(const h of this.hooks)await h.run();this.state='ok';this.err='';this.last=Date.now()}
     catch(e){this.state=navigator.onLine?'error':'offline';this.err=e&&(e.message||e.error_description)||String(e);
       if(e&&(e.status===401||/JWT|refresh token/i.test(this.err))){try{const r=await this.sb.auth.getSession();if(!r||!r.data||!r.data.session){this.user=null;this.state='out'}}catch(x){}}}
     finally{this.busy=false;this.saveMeta();this.paint();if(this.again){this.again=false;this.soon(200)}else if(this.state==='error')this.soon(30000)}},
@@ -2003,7 +2026,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     for(let i=0;i<cr.length;i+=100){const r=await this.sb.from('cards').upsert(cr.slice(i,i+100),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in snapC)if(m.dC[id]===snapC[id])delete m.dC[id];for(const id in snapTC)if(m.tC[id]===snapTC[id])delete m.tC[id]},
   async fetchAll(table,cols,cur){const out=[];const since=cur?new Date(Date.parse(cur)-5000).toISOString():null;let from=0;
-    for(;;){let q=this.sb.from(table).select(cols).order('updated_at',{ascending:true}).order('id',{ascending:true}).range(from,from+499);if(since)q=q.gt('updated_at',since);
+    for(;;){let q=this.sb.from(table).select(cols).order('updated_at',{ascending:true}).order('id',{ascending:true}).range(from,from+499);if(table==='clips')q=q.neq('vset','languis-v1');if(since)q=q.gt('updated_at',since);
       const r=await q;if(r.error)throw r.error;out.push(...r.data);if(r.data.length<500)break;from+=500}
     return out},
   async pull(link){const m=this.meta;let ch=false;const seenD=new Set(),seenC=new Set();
@@ -2042,12 +2065,12 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
 const GICON='<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
 function paintAcct(){const b=$('#acct');if(!b)return;const s=Sync;
   if(!s.sb){b.hidden=true;return}b.hidden=false;
-  if(!s.user){b.className='acct out';b.innerHTML=GICON+'<span>Se connecter</span>';b.setAttribute('aria-label','Se connecter avec Google');b.title='Se connecter avec Google pour synchroniser tes sets';return}
+  if(!s.user){b.className='acct out';b.innerHTML=GICON+'<span>Se connecter</span>';b.setAttribute('aria-label',isLanguis?'Synchroniser les vidéos Languis':'Se connecter avec Google');b.title=isLanguis?'Synchroniser les vidéos Languis':'Se connecter avec Google pour synchroniser tes sets';return}
   const md=s.user.user_metadata||{},nm=md.full_name||md.name||s.user.email||'',pic=typeof md.avatar_url==='string'&&/^https:\/\//.test(md.avatar_url)?md.avatar_url:'';
   b.className='acct in';b.innerHTML=pic?'<img alt="" src="'+esc(pic)+'" referrerpolicy="no-referrer">':'<span class="ini">'+esc((nm.trim()[0]||'?').toUpperCase())+'</span>';
   b.setAttribute('aria-label','Mon compte : '+nm);b.title=nm}
 function signInDialog(){const s=Sync,app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-  openDlg('<div class="dlg"><h2>Se connecter</h2><p class="muted">Pour retrouver tes sets sur tous tes appareils.</p>'
+  openDlg('<div class="dlg"><h2>Se connecter</h2><p class="muted">'+(isLanguis?'Connecte-toi avec le même compte sur le site et dans l’application. Sur le site, confirme l’envoi de tes vidéos Languis vers ton compte. Sur le téléphone, tu peux utiliser le code par e-mail.':'Pour retrouver tes sets sur tous tes appareils.')+'</p>'
    +'<div class="actions" style="justify-content:flex-start"><button class="btn'+(app?'':' primary')+'" type="button" id="si-g">'+GICON+' Continuer avec Google</button></div>'
    +'<hr style="border:0;border-top:1px solid var(--line);margin:1rem 0">'
    +'<p'+(app?'':' class="muted"')+'>'+(app?'Dans l’appli de l’écran d’accueil, le plus simple est de recevoir un code par e-mail :':'Ou recevoir un code par e-mail :')+'</p>'
@@ -2068,7 +2091,7 @@ function signInDialog(){const s=Sync,app=navigator.standalone===true||matchMedia
     catch(err){const m=err&&err.message||'';x.textContent=/rate|seconds|limit/i.test(m)?'Trop de demandes : attends un peu avant de redemander un code.':/expired|invalid/i.test(m)?'Code incorrect ou expiré.':/not allowed|signups/i.test(m)?'Aucun compte avec cette adresse : connecte-toi d’abord avec Google sur un autre appareil.':'Impossible pour le moment ('+m+').'}
     finally{busy=false;go.disabled=false}};
   em.addEventListener('keydown',e=>{if(e.key==='Enter')go.click()});cd.addEventListener('keydown',e=>{if(e.key==='Enter')go.click()})}
-function acctDialog(){const s=Sync;if(!s.user){signInDialog();return}
+function acctDialog(){if(isLanguis){lcAccount();return}const s=Sync;if(!s.user){signInDialog();return}
   const md=s.user.user_metadata||{},nm=md.full_name||md.name||'',em=s.user.email||'';
   const st=s.state==='ok'?'Synchronisé'+(s.last?' à '+new Date(s.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):''):s.state==='busy'?'Synchronisation en cours…':s.state==='offline'?'Hors ligne : tes changements partiront au retour de la connexion.':s.state==='error'?'Synchronisation en pause ('+s.err+'). Nouvel essai automatique.':'';
   openDlg('<div class="dlg"><h2>Mon compte</h2><p>'+(nm?'<strong>'+esc(nm)+'</strong><br>':'')+esc(em)+'</p><p class="muted" style="margin-top:.6rem">'+esc(st)+'</p><p class="muted" style="margin-top:.6rem">Tes sets se synchronisent entre tous les appareils où tu es connecté avec ce compte Google. Tu restes connecté tant que tu ne te déconnectes pas.</p>'
@@ -2190,9 +2213,9 @@ var VSync={meta:null,gen:0,up:null,
   async loadMeta(){let m=null;try{if(IDB.db)m=await IDB.get('vsync')}catch(e){}this.meta=Object.assign(this.blank(),isObj(m)?m:{});if(!Array.isArray(this.meta.rm))this.meta.rm=[]},
   saveMeta(){clearTimeout(this.mt);this.mt=setTimeout(()=>{try{if(IDB.db)IDB.set('vsync',this.meta)}catch(e){}},0)},
   on(){return !!(Sync.sb&&Sync.user&&this.meta&&this.meta.uid===Sync.user.id)},
-  mark(k,id){if(!this.on())return;const m=this.meta,g=++this.gen;
+  mark(k,id){if(!this.on()&&!(isLanguis&&this.meta?.uid))return;const m=this.meta,g=++this.gen;
     if(k==='s'){m.dS[id]=g;delete m.tS[id]}else if(k==='c'){m.dC[id]=g;delete m.tC[id]}else if(k==='ts'){m.tS[id]=g;delete m.dS[id]}else{m.tC[id]=g;delete m.dC[id]}
-    this.saveMeta();Sync.soon(1200)},
+    this.saveMeta();if(isLanguis)lcPaint();Sync.soon(1200)},
   reset(){if(!this.meta)return;Object.assign(this.meta,this.blank());this.saveMeta()},
   async run(){if(!Sync.user||!Sync.sb||!this.meta||!V.ready)return;let link=false;
     if(this.meta.uid!==Sync.user.id){Object.assign(this.meta,this.blank(),{uid:Sync.user.id});link=true}
@@ -2522,11 +2545,184 @@ function lrEmpty(){
     '<g transform="rotate(10 166 122)"><path d="M146 99h44q14 0 14 14v20q0 12-14 12l1 14-20-14h-25q-14 0-14-14v-18q0-14 14-14" fill="#512b08"/><path d="M150 117h35m-35 11h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>'+
     '<path d="M34 33v18m-9-9h18m162 3 9-10m-3 23 14-2M56 145l-8 9" stroke="#ff9900" stroke-linecap="round" stroke-width="5"/></svg>'+
     '<h2>'+(filtered?'Aucune vidéo dans ce filtre':'Ta première vidéo')+'</h2><p>'+(filtered?'Choisis un autre set ou ajoute une vidéo à ta sélection.':'Importe une vidéo ou colle un lien YouTube pour commencer à réviser.')+'</p>'+
-    '<button type="button" class="btn primary" data-act="lr-add">'+ICV.plus+'Ajouter une vidéo</button></div>';
+    '<button type="button" class="btn primary" data-act="lr-add">'+ICV.plus+'Ajouter une vidéo</button><button type="button" class="btn ghost" style="margin-top:10px" data-act="lr-cloud">Retrouver mes vidéos</button></div>';
+}
+/* Le fil de Languis possède son propre espace de synchronisation.
+   Les lignes sont regroupées dans clips avec un identifiant réservé qui
+   ne correspond à aucun set Memoris, y compris pour les anciens clients. */
+const LC_GROUP='languis-v1';
+const lcPath=(uid,path)=>VPATH.test(path)&&path.startsWith(uid+'/lg1-');
+function lcPending(m=VSync.meta){
+  return m?['dS','dC','tS','tC'].reduce((n,k)=>n+Object.keys(m[k]).length,0):0;
+}
+function lcLabel(){
+  if(!Sync.user)return 'Synchroniser';
+  if(Sync.state==='approval')return 'Activer';
+  if(Sync.state==='error')return 'À vérifier';
+  if(Sync.state==='offline')return 'Hors ligne';
+  const n=lcPending();
+  if(Sync.busy||n)return n?'Envoi · '+n:'Synchronisation…';
+  return Sync.state==='ok'?'Synchronisé':'Synchroniser';
+}
+function lcPaint(){
+  const text=lcLabel();
+  for(const b of document.querySelectorAll('.lc-btn')){
+    b.title=text;b.setAttribute('aria-label',text+' · vidéos Languis');
+    b.dataset.state=Sync.state;
+    const label=b.querySelector('span');if(label)label.textContent=text;
+  }
+  const status=document.getElementById('lc-status');
+  if(status)status.textContent=Sync.state==='error'?Sync.err:text;
+}
+function lcAccount(){
+  if(!Sync.sb){toast('Connexion indisponible. Vérifie ta connexion puis recharge la page.');return}
+  if(reels()){
+    feedPause();
+    dlg.addEventListener('close',()=>{if(reels()&&!dlg.open)feedResume()},{once:true});
+  }
+  if(!Sync.user){signInDialog();return}
+  if(Sync.state==='approval'){
+    const uid=Sync.user.id;
+    openDlg('<div class="dlg"><h2>Synchroniser mes vidéos</h2><p>Envoyer les sets et les '+V.st.clips.length+' extraits de cet appareil vers le compte <b>'+esc(Sync.user.email||'')+'</b> ?</p><p class="muted">Les vidéos restent sur cet appareil. Sur les autres appareils, connecte-toi au même compte pour les retrouver. Les suppressions seront aussi synchronisées.</p><div class="actions"><button type="button" class="btn" id="lc-other">Changer de compte</button><button type="button" class="btn" data-close>Plus tard</button><button type="button" class="btn primary" id="lc-activate">Activer</button></div></div>',null,'Synchroniser mes vidéos');
+    $('#lc-activate').onclick=()=>{if(uid!==Sync.user?.id)return;Sync.lcApproved=true;dlg.close();Sync.run()};
+    $('#lc-other').onclick=async()=>{dlg.close();await Sync.signOut()};
+    return;
+  }
+  openDlg('<div class="dlg"><h2>Vidéos Languis</h2><p>'+esc(Sync.user.email||'')+'</p>'+
+    '<p role="status" id="lc-status" style="overflow-wrap:anywhere"></p>'+
+    '<p class="muted">Les sets vidéo, extraits, favoris et traductions sont partagés entre les appareils connectés à ce compte. Les flashcards et les articles restent sur cet appareil.</p>'+
+    '<div class="actions"><button type="button" class="btn" id="lc-out">Se déconnecter</button><button type="button" class="btn primary" id="lc-sync">Synchroniser maintenant</button><button type="button" class="btn" data-close>Fermer</button></div></div>',null,'Vidéos Languis');
+  lcPaint();
+  $('#lc-sync').onclick=()=>Sync.run();
+  $('#lc-out').onclick=async()=>{
+    if(Sync.busy){toast('Attends la fin de la synchronisation.');return}
+    if(await confirmBox('Se déconnecter de Languis ? Les vidéos de cet appareil restent en place.','Se déconnecter')){
+      dlg.close();await Sync.signOut();lcPaint();
+    }
+  };
+}
+function lcRefresh(){
+  if(!reels())return;
+  const old=curClip(),row=$('.lr-sets');
+  if(row)row.innerHTML=lrStories();
+  const ids=lrOrder(),current=new Set(FV.ids),missing=ids.length!==current.size||ids.some(id=>!current.has(id));
+  if(!FV.editing&&!FV.land&&!lrExpanded&&missing){
+    lrOpen(old?.id);
+  }else if(old?.src.path&&!FV.url&&!FV.editing&&curSlide()?.querySelector('.vmsg:not([hidden])')){
+    feedActivate(FV.i);
+  }
+}
+async function lcSync(){
+  const m=VSync.meta,uid=Sync.user.id,sb=Sync.sb;
+  if(!m||!V.ready||!IDB.db)throw Error('Stockage local indisponible. Recharge la page.');
+  if(m.uid&&m.uid!==uid&&!V.st.sets.length&&!V.st.clips.length&&!lcPending(m)&&!m.rm.length)Object.assign(m,VSync.blank(),{linked:false});
+  if(m.uid&&m.uid!==uid)throw Error('Ces vidéos sont liées à un autre compte. Reconnecte-toi au compte utilisé sur cet appareil.');
+  const check=()=>{if(Sync.user?.id!==uid)throw Error('Connexion interrompue.')};
+  const save=async()=>{
+    check();clearTimeout(V.t);clearTimeout(VSync.mt);
+    await IDB.set('videos',V.st);await IDB.set('vsync',m);
+  };
+  // Récupérer la bibliothèque avant de publier les fichiers présents sur cet appareil.
+  const link=!m.uid||!m.linked;
+  m.uid=uid;
+  const rows=[];
+  for(let i=0;;i+=100){
+    let q=sb.from('clips').select('id,data,deleted,updated_at').eq('user_id',uid).eq('vset',LC_GROUP);
+    if(!link&&m.cC)q=q.gt('updated_at',new Date(Date.parse(m.cC)-5000).toISOString());
+    const r=await q.order('updated_at').order('id').range(i,i+99);
+    check();if(r.error)throw r.error;
+    rows.push(...r.data);if(r.data.length<100)break;
+  }
+  const seen=new Set(),removed=new Set();let changed=false;
+  for(const kind of ['s','c'])for(const row of rows){
+    if(!row.id.startsWith('lg1-'+kind+'-'))continue;
+    const id=row.id.slice(6),d=row.data;
+    if(!okId(id))continue;
+    seen.add(row.id);
+    if(kind==='s'){
+      if(m.dS[id]||m.tS[id])continue;
+      const s=V.set(id);
+      if(row.deleted){
+        removed.add(id);
+        if(s){V.st.sets=V.st.sets.filter(x=>x.id!==id);V.st.clips=V.st.clips.filter(x=>x.set!==id);changed=true}
+      }else if(isObj(d)){
+        const item={id,title:String(d.title||'Sans titre').slice(0,120),desc:String(d.desc||'').slice(0,400),created:+d.created||0,touched:+d.touched||0};
+        if(!s){V.st.sets.push(item);changed=true}
+        else if(s.title!==item.title||s.desc!==item.desc||s.touched!==item.touched){Object.assign(s,item);changed=true}
+      }
+    }else{
+      if(m.dC[id]||m.tC[id])continue;
+      const c=V.clip(id);
+      if(row.deleted){if(c){V.st.clips=V.st.clips.filter(x=>x.id!==id);changed=true}continue}
+      if(!isObj(d)||!V.set(d.set)||removed.has(d.set))continue;
+      const item=vClip(d,id,d.set,0);
+      if(!item||(item.src.k==='file'&&!lcPath(uid,item.src.path)))continue;
+      if(!c){V.st.clips.push(item);changed=true}
+      else if(c.set!==item.set||JSON.stringify(vData(c))!==JSON.stringify(vData(item))){
+        if(c.src.k==='file'&&c.src.path!==item.src.path)await vBlobDel('vblob:'+id);
+        Object.assign(c,item);changed=true;
+      }
+    }
+  }
+  if(link){
+    for(const s of V.st.sets)if(!seen.has('lg1-s-'+s.id))m.dS[s.id]=++VSync.gen;
+    for(const c of V.st.clips)if(!seen.has('lg1-c-'+c.id))m.dC[c.id]=++VSync.gen;
+  }
+  if(rows.length)m.cC=rows[rows.length-1].updated_at;
+  m.linked=true;
+  if(changed){V.model();lcRefresh()}
+  if(!link&&!changed&&!lcPending(m)&&!m.rm.length){lcRefresh();return}
+  await save();lcPaint();
+  let failed=0,reason='';
+  for(const k of ['dS','dC','tC','tS']){
+    const set=k.endsWith('S'),deleted=k.startsWith('t');
+    for(const [id,g] of Object.entries(m[k])){
+      check();if(m[k][id]!==g)continue;
+      const item=set?V.set(id):V.clip(id);
+      if(!deleted&&!item){delete m[k][id];continue}
+      let data=null;
+      if(!deleted&&set)data={title:item.title,desc:item.desc,created:item.created,touched:item.touched};
+      if(!deleted&&!set){
+        if(!V.set(item.set))continue;
+        if(item.src.k==='file'&&!item.src.path){
+          const src=item.src,blob=await vBlobGet('vblob:'+id);check();
+          if(!blob){failed++;reason='Fichier local absent.';continue}
+          const ext=({'video/quicktime':'mov','video/webm':'webm','video/x-m4v':'m4v','video/3gpp':'3gp','video/ogg':'ogv'})[src.mime]||'mp4';
+          const path=uid+'/lg1-'+id+'-'+(src.rev||rid(6))+'.'+ext;
+          VSync.up=id;let r;
+          try{r=await sb.storage.from('videos').upload(path,blob,{contentType:src.mime||'video/mp4',upsert:true,cacheControl:'31536000'})}finally{VSync.up=null}
+          check();
+          if(r.error){failed++;reason=r.error.message||'Fichier refusé.';continue}
+          if(m[k][id]!==g||item.src!==src)continue;
+          src.path=path;delete src.local;delete src.rev;delete src.err;
+          // Garder le fichier d’origine même après un envoi réussi.
+        }
+        if(item.src.k==='file'&&!lcPath(uid,item.src.path))throw Error('Vidéo liée à un autre compte.');
+        data={...vData(item),set:item.set};
+      }
+      check();
+      const entry={user_id:uid,id:'lg1-'+(set?'s':'c')+'-'+id,vset:LC_GROUP,data,deleted};
+      const r=await sb.from('clips').upsert([entry],{onConflict:'user_id,id'});
+      check();if(r.error)throw r.error;
+      if(m[k][id]===g)delete m[k][id];
+      VSync.saveMeta();if(!set&&!deleted)V.save();lcPaint();
+    }
+  }
+  if(!failed&&!lcPending()&&m.rm.length){
+    const paths=m.rm.filter(p=>lcPath(uid,p)&&!V.st.clips.some(c=>c.src.path===p)).slice(0,100);
+    if(paths.length){const r=await sb.storage.from('videos').remove(paths);if(!r.error)m.rm=m.rm.filter(p=>!paths.includes(p))}
+  }
+  await save();
+  if(failed)throw Error(pl(failed,'vidéo')+' en attente. '+reason);
+  lcRefresh();
+}
+
+function lcButton(){
+  return '<button class="lr-action lc-btn" type="button" data-act="lr-cloud" aria-label="Synchroniser les vidéos" title="Synchroniser les vidéos">'+lrIcon('<path d="M6 18H5a4 4 0 0 1-1-8 7 7 0 0 1 13-2 5 5 0 0 1 1 10h-1M12 21V10m-4 4 4-4 4 4"/>')+'<span>'+esc(lcLabel())+'</span></button>';
 }
 function lrFrame(player){
   return '<div class="feed lr-feed" id="feed" role="region" aria-label="Fil vidéo Languis">'+
-    '<div class="lr-head"><a href="./" class="lr-action" aria-label="Retour au choix des applications">'+lrIcons.apps+'</a><h1>Languis<span aria-hidden="true">.</span></h1>'+
+    '<div class="lr-head"><a href="./" class="lr-action" aria-label="Retour au choix des applications">'+lrIcons.apps+'</a><h1>Languis<span aria-hidden="true">.</span></h1>'+lcButton()+
     '<button type="button" class="lr-action lr-filter" aria-label="Filtrer les sets" data-act="lr-filter">'+lrIcons.filter+'<span>Filtrer'+(lrSelected.length?' · '+lrSelected.length:'')+'</span></button>'+
     '<button type="button" class="lr-action hot" data-act="lr-add" aria-label="Ajouter des vidéos">'+ICV.plus+'</button></div>'+
     '<nav class="lr-sets" aria-label="Sets vidéo">'+lrStories()+'</nav>'+
@@ -2616,6 +2812,7 @@ function lrExit(){
   lrExpand(false);
 }
 function lrBind(){
+  lcPaint();
   $('.lr-sets').scrollLeft=lrOffset;
   const active=$('.lr-story[aria-pressed="true"]');
   if(active&&lrSelected.length<=1)active.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -2741,9 +2938,10 @@ function feedStop(){const v=FV.el;if(v){try{v.pause()}catch(e){}v.onerror=null;i
   document.querySelectorAll('#fscroll .slide.playing,#fscroll .slide.paused,#fscroll .slide.loading').forEach(s=>s.classList.remove('playing','paused','loading'));
   document.querySelectorAll('#fscroll .ythost,#fscroll iframe').forEach(x=>x.remove())}
 async function vSrcURL(c,tok){if(c.src.k!=='file')return null;let b=null;
-  if(c.src.path){b=await vBlobGet('vcache:'+c.src.path);if(b)VC.touch(c.src.path);
+  if(isLanguis)b=await vBlobGet('vblob:'+c.id);
+  if(!b&&c.src.path){b=await vBlobGet('vcache:'+c.src.path);if(b)VC.touch(c.src.path);
     else if((c.src.size||0)<=12*1024*1024&&Sync.sb&&Sync.user&&navigator.onLine){await VC.ensure(c);if(tok!==FV.tok)return null;b=await vBlobGet('vcache:'+c.src.path)}}
-  if(!b)b=await vBlobGet('vblob:'+c.id);
+  if(!b&&!isLanguis)b=await vBlobGet('vblob:'+c.id);
   if(b)return {url:URL.createObjectURL(b),blob:true};
   if(c.src.path&&Sync.sb&&Sync.user&&navigator.onLine){try{const r=await Sync.sb.storage.from('videos').createSignedUrl(c.src.path,3600);if(!r.error&&r.data&&r.data.signedUrl){VC.ensure(c);return {url:r.data.signedUrl,blob:false}}}catch(e){}}
   return null}
@@ -2760,7 +2958,7 @@ async function feedActivate(i){const n=FV.ids.length,tok=++FV.tok;document.query
   sl.classList.add('loading');const s=await vSrcURL(c,tok);
   if(tok!==FV.tok){if(s&&s.blob)URL.revokeObjectURL(s.url);return}
   sl.classList.remove('loading');
-  if(!s){showMsg(sl,reels()?'Vidéo indisponible sur cet appareil. Importe à nouveau le fichier.':!navigator.onLine?'Cette vidéo n’est pas encore enregistrée sur cet appareil : reconnecte-toi à Internet pour la voir.':(Sync.user?'Vidéo introuvable pour le moment. Réessaie dans un instant.':'Connecte-toi (en haut de l’écran d’accueil) pour voir cette vidéo sur cet appareil.'));return}
+  if(!s){showMsg(sl,reels()?(c.src.path?'Vidéo non chargée. Vérifie ta connexion et la synchronisation.':'Fichier local introuvable. Vérifie le navigateur d’origine.'):!navigator.onLine?'Cette vidéo n’est pas encore enregistrée sur cet appareil : reconnecte-toi à Internet pour la voir.':(Sync.user?'Vidéo introuvable pour le moment. Réessaie dans un instant.':'Connecte-toi (en haut de l’écran d’accueil) pour voir cette vidéo sur cet appareil.'));return}
   const v=feedVideo();FV.url=s.url;FV.urlBlob=s.blob;v.onerror=()=>{if(tok===FV.tok){sl.classList.remove('playing');showMsg(sl,'Cette vidéo ne peut pas être lue sur cet appareil (format non pris en charge).')}};
   v.src=s.url;sl.querySelector('.media').appendChild(v);v.muted=FV.muted;sl.classList.add('playing');
   try{await v.play()}catch(e){if(tok!==FV.tok)return;
@@ -2835,6 +3033,7 @@ function paintNav(){const sec=['vhome','vset','feed'].includes(ui.view)?'videos'
 /* ===== Clics et clavier propres aux vidéos ===== */
 document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return;const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const a=el.dataset.act,s=VM.set.get(ui.vsetId);
   switch(a){
+    case 'lr-cloud':lcAccount();break;
     case 'lr-home':lrOpen();break;
     case 'lr-manage':vgo('vhome');break;
     case 'lr-add':lrAdd();break;
