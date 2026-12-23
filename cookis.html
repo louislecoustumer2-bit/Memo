@@ -112,7 +112,7 @@ footer{padding:14px 28px calc(14px + var(--safe));border-top:1px solid var(--str
 .range label{font-weight:680;font-size:15px;display:flex;align-items:center;gap:7px}
 .range output{font-size:14px;font-weight:650;color:var(--accent);text-align:right}
 .track{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--sub)}
-input[type=range]{width:100%;height:32px;margin:0;cursor:grab;min-width:0;touch-action:pan-y}
+input[type=range]{width:100%;height:36px;margin:0;cursor:grab;min-width:0;touch-action:pan-y}
 footer .row{gap:18px}
 footer .range{flex:1}
 .empty{display:grid;justify-items:center;gap:14px;grid-column:1/-1;padding:52px 10px;text-align:center}
@@ -125,7 +125,7 @@ footer .range{flex:1}
 .line b{text-align:right;font-size:14px}
 .line input{width:21px;height:21px;flex:none;margin:0}
 .line:has(:checked){opacity:.58;text-decoration:line-through}
-.line img,.smallPhoto{object-fit:contain;width:38px;height:38px}
+.line img{object-fit:contain;width:38px;height:38px}
 .selection{padding:14px 0;border-bottom:1px solid var(--stroke)}
 .selection button{display:flex;align-items:center;gap:12px;text-align:left;font-size:15px;font-weight:640;margin-bottom:9px;width:100%}
 .selection .photo{width:56px;border-radius:10px;aspect-ratio:1;flex:none}
@@ -183,6 +183,7 @@ const paths={
  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
  rest:'M6 3h12M6 21h12M7 3v4l10 10v4M17 3v4L7 17v4M9 8h6M9 19h6',
  cook:'M12 22c-8 0-11-8-5-14 0 4 3 4 3 4s-1-6 4-10c0 5 6 7 6 13 0 4-3 7-8 7Z',
+ cold:'M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-2-1-4M18 19l-1-4 4-2M6 19l1-4-4-2M18 5l-1 4 4 2',
  oven:'M3 3h18v18H3zM3 8h18M7 5.5h.2m3 0h.2M7 12h10M7 17h10',
  robot:'M6 11h15c0 6-3 9-8 9s-7-3-7-9ZM3 21V6q0-3 3-3h10q3 0 3 4H4m10 0v4M3 21h18',
  close:'M6 6l12 12M6 18 18 6',back:'M20 12H4m7-7-7 7 7 7',check:'M4 12l5 5L20 6',next:'M9 5l7 7-7 7'
@@ -209,8 +210,11 @@ const batches=r=>state.cart[r.i]||[]
 const total=r=>batches(r).reduce((a,b)=>a+Number(b),0)
 const count=r=>batches(r).length
 const units=r=>r.unit||'personnes'
-const amount=(q,u)=>q==null?'':fmt(q)+(u?' '+esc(u.replace(/^(cuillère|pincée|sachet|rouleau)s?\b/,'$1'+(q>=2?'s':''))):'')
-const photoKey=n=>meta.aliases?.[n.toLowerCase()]||n.toLowerCase()
+const amount=(q,u)=>q==null?'':fmt(q)+(u?' '+esc(u.replace(/^(cuillère|pincée|sachet|rouleau|carré)s?\b/,'$1'+(q>=2?'s':''))):'')
+function photoKey(n){
+ const name=n.toLowerCase().split(' (5 g par carré)')[0].replace(/ pour (le moule|la plaque)$/,'')
+ return meta.aliases?.[name]||meta.images?.[name]&&name||(name.startsWith('beurre')?'beurre':name)
+}
 function ingredientImage(key,small=false){
  const path=meta.images?.[key]
  if(!path)return small?'':icon('Entrées')
@@ -231,10 +235,19 @@ function photo(r){
 function rating(r){
  return `<span class="rating"><span class="star" aria-hidden="true">★</span> ${fmt(r.score)}/5 <span>· ${fmt(r.reviews)} avis</span></span>`
 }
+// Keep the original order of the catalogue so existing cookis-v1 lists retain their recipe indices.
 function recipeObject(row,i){
  const [cat,title,base,duration,slug,,ingredients,steps]=row.recipe
+ // Separate extra quantities from the ingredient name so the serving selector also scales them.
  const id=slug.split('_').at(-1)
  const d=meta.info?.[id]||{}
+ for(const [name,q,u] of ingredients.slice()){
+   const parts=name.match(/^(.+?) \+ (\d+) (g pour (?:le moule|la plaque)|carrés \(5 g\))$/)
+   if(!parts)continue
+   const j=ingredients.findIndex(x=>x[0]===name)
+   const extra=parts[3].startsWith('g')?[parts[1]+' '+parts[3].slice(2),Number(parts[2]),'g']:['chocolat noir (5 g par carré)',Number(parts[2]),'carrés']
+   ingredients.splice(j,1,[parts[1],q,u],extra)
+ }
  const name=title.replace(/\s*:\s*la meilleure recette\s*$/i,'').trim()
  const kit=d.kit||[]
  const search=norm([name,...ingredients.map(x=>x[0]),...kit].join(' '))
@@ -271,7 +284,7 @@ function changeTab(next){
 }
 function card(r){
  const field=order().replace('-','')
- let label='Prépa. '+minutes(r.prep),other='Cuisson '+minutes(r.cook)
+ let label='Prépa. '+minutes(r.prep),other='Cuisson '+(r.cookText||minutes(r.cook))
  if(field==='cook')[label,other]=[other,label]
  const time=r.prep==null?minutes(r.duration):label+' · '+other
  return `<button class="card" data-open="${r.i}">${photo(r)}<span class="cap"><strong>${esc(r.name)}</strong>${rating(r)}<span class="summary">${icon('clock')}${esc(time)}</span></span></button>`
@@ -325,8 +338,8 @@ function renderCart(){
  <section class="panel"><h3>Recettes sélectionnées</h3>${rows.map(r=>`<div class="selection"><button data-open="${r.i}">${photo(r)}<span>${esc(r.name)}<br><small>Prépa. ${minutes(r.prep)} · Cuisson ${minutes(r.cook)}</small></span>${icon('next')}</button><div class="range">${slider(r,"cart")}</div></div>`).join('')}</section>`
 }
 function equipment(r){
- const keys=/^(four|robot|mixeur|blender|micro-ondes|batteur|réfrigérateur|congélateur|cocotte-minute)/
- const tags=r.kit.map(t=>`<span class="tag ${keys.test(t)?'key':''}">${keys.test(t)?icon(/four|ondes|réfrigérateur|congélateur/.test(t)?'oven':'robot'):''}${esc(t.charAt(0).toUpperCase()+t.slice(1))}</span>`)
+ const keys=/^(four$|robot|mixeur|blender|micro-ondes|batteur|réfrigérateur|congélateur|cocotte-minute)/
+ const tags=r.kit.map(t=>`<span class="tag ${keys.test(t)?'key':''}">${keys.test(t)?icon(/réfrigérateur|congélateur/.test(t)?'cold':t==='cocotte-minute'?'Plats':/four|ondes/.test(t)?'oven':'robot'):''}${esc(t.charAt(0).toUpperCase()+t.slice(1))}</span>`)
  const n=Math.max(3,r.kit.filter(t=>keys.test(t)).length)
  return `<div class="kit"><b>Matériel</b>${tags.slice(0,n).join('')||'Non renseigné'}</div>${tags.length>n?'<details class="note"><summary>Autres ustensiles ('+(tags.length-n)+')</summary><div class="extra">'+tags.slice(n).join('')+'</div></details>':''}${r.note?'<p class="note">'+esc(r.note)+'</p>':''}`
 }
@@ -435,6 +448,7 @@ async function loadJSON(file){
  return res.json()
 }
 async function init(){
+ if('scrollRestoration' in history)history.scrollRestoration='manual'
  $('#glass').innerHTML=icon('search')
  $('.close').innerHTML=icon('close')
  $('#count').textContent='Chargement…'
