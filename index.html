@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>
 // Les anciens liens de connexion Google reviennent à la racine du site.
-const MEMO_V='2026-12-23g';
+const MEMO_V='2026-12-23h';
 const query=new URLSearchParams(location.search), fragment=new URLSearchParams(location.hash.slice(1));
 if (query.has('code') || query.has('error') || fragment.has('access_token') || fragment.has('error')) {
   let target='';
@@ -59,25 +59,42 @@ span svg{background:var(--color);color:var(--arrow);width:1.22em;height:1.22em;p
 a:focus-visible{outline:3px solid white;outline-offset:4px}
 @media(hover:hover){a:hover{transform:translateY(-5px);box-shadow:0 14px 28px #07111c40}a:hover img{transform:scale(1.06) rotate(-3deg)}}
 a:active{transform:scale(.97)}
-@media(max-width:760px) and (orientation:portrait), (max-width:670px) and (min-height:541px), (max-width:540px){
-  main{background-position:center,23% top;gap:22px;padding-bottom:calc(5vh + env(safe-area-inset-bottom))}
-  nav{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px;gap:12px}
-  a{height:clamp(102px,15.5vh,145px);border-radius:20px;padding:10px 14px 12px;gap:6px}
-  span{font-size:clamp(1rem,5.2vw,1.35rem)}
-}
 @media(orientation:landscape) and (max-height:540px) and (min-width:541px){
   main{gap:14px;padding-block:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-bottom))}
   h1{font-size:2.4rem}
   a{height:clamp(90px,28vh,118px);padding:6px 10px 10px;border-radius:16px;gap:4px}
   span{font-size:clamp(.9rem,2.45vw,1.25rem)}
 }
-@media(prefers-reduced-motion:reduce){a,img{transition:none!important;transform:none!important}}
-@media(max-height:540px) and (max-width:540px){
-  main{padding-block:10px;gap:8px}
-  h1{font-size:1.75rem}
-  a{height:clamp(72px,33vh,110px);padding:5px 12px 8px;gap:2px}
-  span{font-size:1rem}
+/* Sur téléphone, le titre occupe la rangée supérieure sans décaler les quatre raccourcis. */
+@media (max-width:760px), (max-width:1024px) and (max-height:540px) and (pointer:coarse),
+       (max-width:1024px) and (max-height:480px) and (orientation:landscape){
+  main{
+    display:grid;grid-template-rows:1fr auto 1fr;grid-template-columns:minmax(0,1fr);
+    justify-items:center;gap:0;
+    padding-block:max(10px,env(safe-area-inset-top),env(safe-area-inset-bottom));
+    padding-inline:max(5vw,env(safe-area-inset-left),env(safe-area-inset-right));
+    background:linear-gradient(to bottom,#09091152,transparent 23%,transparent 77%,#09091129),
+               url("memo-fond-mobile.webp") 29% top / cover no-repeat;
+  }
+  h1{grid-row:1;align-self:start;margin-block:clamp(10px,3.8vh,34px) 10px;font-size:clamp(2rem,5.2vh,3rem);text-shadow:0 2px 14px #000b}
+  nav{grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));max-width:390px;gap:12px}
+  a{height:clamp(98px,14.5vh,145px);height:clamp(98px,14.5dvh,145px);border-radius:20px;padding:10px 12px 12px;gap:5px}
+  span{justify-content:center;font-size:clamp(1rem,5vw,1.35rem)}
+  span svg{display:none}
+  @media (orientation:landscape) and (min-width:541px){
+    main{gap:0;padding-block:max(8px,env(safe-area-inset-top),env(safe-area-inset-bottom));background-position:center,center 25%}
+    h1{font-size:clamp(1.6rem,9vh,2.4rem);margin-block:6px}
+    nav{grid-template-columns:repeat(4,minmax(0,1fr));max-width:740px;gap:10px}
+    a{height:clamp(78px,27vh,124px);padding:6px 9px 9px;gap:4px}
+    span{font-size:clamp(.9rem,2.45vw,1.25rem)}
+  }
+  @media(max-height:540px) and (max-width:540px){
+    h1{font-size:1.75rem;margin-block:4px}
+    a{height:clamp(62px,29vh,108px);padding:5px 12px 8px;gap:2px}
+    span{font-size:1rem}
+  }
 }
+@media(prefers-reduced-motion:reduce){a,img{transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
