@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mémo</title>
 <meta name="description" content="Ouvre Memoris, Languis, Artis ou Cookis.">
-<meta name="theme-color" content="#f8f8f5">
+<meta name="theme-color" content="#172328">
 <meta name="apple-mobile-web-app-title" content="Mémo">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -29,33 +29,55 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
 </script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f8f8f5;color:#18231f;font-family:system-ui,-apple-system,sans-serif}
-main{min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:center;padding:44px 5vw 9vh}
-h1{display:flex;align-items:center;gap:.22em;margin:0;font-size:clamp(3rem,6.6vw,5.2rem);line-height:1;font-weight:800;letter-spacing:-.068em}
-h1 svg{width:1.04em;height:1.04em}
-p{margin:18px 0 clamp(32px,6vh,60px);font-size:clamp(1rem,1.8vw,1.2rem);color:#58635f}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px);width:min(100%,1020px)}
-a{display:flex;flex-direction:column;justify-content:space-between;border-radius:clamp(22px,2.4vw,32px);padding:clamp(18px,2.4vw,32px);background:var(--tint);color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 1px #18231f0c;transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
-.memoris{--ink:#064c39;--tint:#d9f1e5;--color:#0b6b4f;--arrow:white}
-.languis{--ink:#653400;--tint:#ffebc5;--color:#ff9900;--arrow:#412500}
-.cookis{--ink:#71331e;--tint:#f5dfce;--color:#a74730;--arrow:white}
-.artis{--ink:#073c65;--tint:#d9effc;--color:#00a8e1;--arrow:#032b47}
-img{align-self:center;width:87%;margin:4% 0 12%;transition:transform .24s}
-span{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(1.55rem,3vw,2.25rem);letter-spacing:-.052em;font-weight:750}
-span svg{background:var(--color);color:var(--arrow);width:1.24em;height:1.24em;padding:.28em;border-radius:50%;flex:none}
-a:focus-visible{outline:3px solid currentColor;outline-offset:5px}
-@media(hover:hover){a:hover{transform:translateY(-5px);box-shadow:0 12px 24px -12px #112c2730}a:hover img{transform:scale(1.06) rotate(-3deg)}}
-a:active{transform:scale(.97)}
-@media(max-width:720px){
- main{padding:32px 5vw max(42px,env(safe-area-inset-bottom))}
- nav{grid-template-columns:1fr;max-width:460px;gap:14px}
- a{flex-direction:row;align-items:center;gap:5%;padding:12px 6% 12px 3%}
- img{width:32%;margin:0}
- span{flex:1;font-size:clamp(1.4rem,6.3vw,1.9rem)}
- p{margin:12px 0 32px}
+body{margin:0;background:#172328;color:#fffaf0;font-family:system-ui,-apple-system,sans-serif}
+main{
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  gap:clamp(20px,3.8vh,40px);
+  padding:max(24px,env(safe-area-inset-top)) max(5vw,env(safe-area-inset-right)) calc(clamp(32px,7vh,88px) + env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left));
+  background:linear-gradient(to bottom,transparent 38%,rgb(12 21 28 / .08) 50%,rgb(9 18 26 / .72) 100%),url("memo-fond.webp") 42% top / cover no-repeat;
 }
-@media(prefers-color-scheme:dark){body{background:#121817;color:#fafaf7}p{color:#bdc8c3}}
+h1{display:flex;align-items:center;gap:.18em;margin:0;font-size:clamp(3rem,5.6vw,4.6rem);line-height:1;font-weight:800;letter-spacing:-.06em;text-shadow:0 2px 18px #091e26a6}
+h1 svg{width:1em;height:1em;filter:drop-shadow(0 3px 6px #101e2438)}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(12px,1.5vw,20px);width:min(100%,960px)}
+a{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:10px;
+  min-width:0;height:clamp(130px,21vh,176px);padding:14px clamp(14px,1.5vw,22px) 18px;
+  border-radius:24px;border:1px solid #ffffff85;background:var(--tint);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  color:var(--ink);text-decoration:none;box-shadow:0 6px 26px #0e1b2724;
+  transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent;
+}
+.memoris{--ink:#064c39;--tint:#dff5eaef;--color:#0b6b4f;--arrow:white}
+.languis{--ink:#653400;--tint:#ffebccef;--color:#ff9900;--arrow:#412500}
+.cookis{--ink:#71331e;--tint:#fae3d3ef;--color:#a74730;--arrow:white}
+.artis{--ink:#073c65;--tint:#ddf0fcef;--color:#00a8e1;--arrow:#032b47}
+img{width:100%;height:100%;min-height:0;object-fit:contain;transition:transform .24s}
+.cookis img{height:82%}
+span{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:clamp(1.15rem,2.1vw,1.6rem);letter-spacing:-.045em;font-weight:750}
+span svg{background:var(--color);color:var(--arrow);width:1.22em;height:1.22em;padding:.28em;border-radius:50%;flex:none}
+a:focus-visible{outline:3px solid white;outline-offset:4px}
+@media(hover:hover){a:hover{transform:translateY(-5px);box-shadow:0 14px 28px #07111c40}a:hover img{transform:scale(1.06) rotate(-3deg)}}
+a:active{transform:scale(.97)}
+@media(max-width:760px) and (orientation:portrait), (max-width:670px) and (min-height:541px), (max-width:540px){
+  main{background-position:center,23% top;gap:22px;padding-bottom:calc(5vh + env(safe-area-inset-bottom))}
+  nav{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px;gap:12px}
+  a{height:clamp(102px,15.5vh,145px);border-radius:20px;padding:10px 14px 12px;gap:6px}
+  span{font-size:clamp(1rem,5.2vw,1.35rem)}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:541px){
+  main{gap:14px;padding-block:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-bottom))}
+  h1{font-size:2.4rem}
+  a{height:clamp(90px,28vh,118px);padding:6px 10px 10px;border-radius:16px;gap:4px}
+  span{font-size:clamp(.9rem,2.45vw,1.25rem)}
+}
 @media(prefers-reduced-motion:reduce){a,img{transition:none!important;transform:none!important}}
+@media(max-height:540px) and (max-width:540px){
+  main{padding-block:10px;gap:8px}
+  h1{font-size:1.75rem}
+  a{height:clamp(72px,33vh,110px);padding:5px 12px 8px;gap:2px}
+  span{font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -65,7 +87,6 @@ a:active{transform:scale(.97)}
 <rect x="21" y="10" width="38" height="53" rx="8" fill="#ff9900"/>
 <rect x="32" y="18" width="38" height="51" rx="8" fill="#00a8e1" transform="rotate(21 51 44)"/>
 </svg>Mémo</h1>
-<p>Choisis ton application</p>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24">
 <path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
 </symbol></svg>
