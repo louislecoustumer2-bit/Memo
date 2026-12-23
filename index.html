@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mémo</title>
-<meta name="description" content="Ouvre Memoris, Languis ou Artis.">
+<meta name="description" content="Ouvre Memoris, Languis, Artis ou Cookis.">
 <meta name="theme-color" content="#f8f8f5">
 <meta name="apple-mobile-web-app-title" content="Mémo">
 <link rel="manifest" href="manifest.webmanifest">
@@ -34,10 +34,11 @@ main{min-height:100vh;min-height:100svh;display:grid;align-content:center;justif
 h1{display:flex;align-items:center;gap:.22em;margin:0;font-size:clamp(3rem,6.6vw,5.2rem);line-height:1;font-weight:800;letter-spacing:-.068em}
 h1 svg{width:1.04em;height:1.04em}
 p{margin:18px 0 clamp(32px,6vh,60px);font-size:clamp(1rem,1.8vw,1.2rem);color:#58635f}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);width:min(100%,1020px)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px);width:min(100%,1020px)}
 a{display:flex;flex-direction:column;justify-content:space-between;border-radius:clamp(22px,2.4vw,32px);padding:clamp(18px,2.4vw,32px);background:var(--tint);color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 1px #18231f0c;transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
 .memoris{--ink:#064c39;--tint:#d9f1e5;--color:#0b6b4f;--arrow:white}
 .languis{--ink:#653400;--tint:#ffebc5;--color:#ff9900;--arrow:#412500}
+.cookis{--ink:#71331e;--tint:#f5dfce;--color:#a74730;--arrow:white}
 .artis{--ink:#073c65;--tint:#d9effc;--color:#00a8e1;--arrow:#032b47}
 img{align-self:center;width:87%;margin:4% 0 12%;transition:transform .24s}
 span{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(1.55rem,3vw,2.25rem);letter-spacing:-.052em;font-weight:750}
@@ -72,6 +73,7 @@ a:active{transform:scale(.97)}
   <a class="memoris" href="./app.html"><img src="memoris.svg" alt=""><span>Memoris<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="languis" href="./app.html?app=languis"><img src="languis.svg" alt=""><span>Languis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="artis" href="./app.html?app=artis"><img src="artis.svg" alt=""><span>Artis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="cookis" href="./cookis.html"><img src="cookis.svg" alt=""><span>Cookis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </nav>
 </main>
 </body>
