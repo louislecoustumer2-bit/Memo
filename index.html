@@ -13,6 +13,7 @@
 // Les anciens liens de connexion Google reviennent à la racine du site.
 const MEMO_V='2026-12-23h';
 const query=new URLSearchParams(location.search), fragment=new URLSearchParams(location.hash.slice(1));
+const onHub=/\/ourodoris\/(index\.html)?$/.test(location.pathname);
 if (query.has('code') || query.has('error') || fragment.has('access_token') || fragment.has('error')) {
   let target='';
   try{
@@ -23,8 +24,10 @@ if (query.has('code') || query.has('error') || fragment.has('access_token') || f
   }catch(e){}
   location.replace('./'+(target||'memoris')+'/'+location.search+location.hash);
 }
-// Seule l'adresse …/ourodoris/ s'installe : la racine du site englobe toutes les applis et empêcherait de les installer à part.
-if (/\/ourodoris\/(index\.html)?$/.test(location.pathname)) { const l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest'; document.head.appendChild(l); }
+// L'accueil vit à …/ourodoris/ : c'est cette adresse qui s'installe. La racine du site, qui englobe toutes les applis,
+// ne s'installe pas (sinon les autres applis ne pourraient plus s'installer à part) : elle renvoie vers l'accueil.
+else if (!onHub) location.replace('./ourodoris/'+location.hash);
+if (onHub) { const l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest'; document.head.appendChild(l); }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 <style>
@@ -130,6 +133,7 @@ dialog#inst::backdrop{background:#000a}
 </div></dialog>
 <script>
 (()=>{const d=document.getElementById('inst'),ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let bip=null;
+  if(/\/ourodoris\/(index\.html)?$/.test(location.pathname)){const o=d.querySelector('[data-go="./ourodoris/"]');if(o)o.hidden=true}
   if(ios){document.getElementById('how-ios').hidden=false;document.getElementById('how-other').hidden=true;document.getElementById('inst-note').hidden=false}
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;document.getElementById('inst-hub').hidden=false});
   document.getElementById('inst-open').onclick=()=>{if(d.showModal)d.showModal();else d.setAttribute('open','')};
