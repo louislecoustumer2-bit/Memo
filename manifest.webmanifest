@@ -1,7 +1,7 @@
 {
-  "name": "Mémo",
-  "short_name": "Mémo",
-  "description": "Memoris, Languis, Artis et Cookis",
+  "name": "Ourodoris",
+  "short_name": "Ourodoris",
+  "description": "Ouvre Memoris, Languis, Artis et Cookis",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

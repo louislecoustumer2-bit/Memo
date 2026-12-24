@@ -3,11 +3,11 @@
   "short_name": "Memoris",
   "description": "Flashcards, extraits vidéos et articles",
   "lang": "fr",
-  "start_url": "./app.html",
+  "start_url": "./app.html?app=memoris",
   "scope": "./",
   "display": "standalone",
   "background_color": "#EEF2EF",
-  "theme_color": "#000000",
+  "theme_color": "#0B6B4F",
   "icons": [
     {
       "src": "memoris-192.png",

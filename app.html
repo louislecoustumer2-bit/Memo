@@ -21,7 +21,7 @@ document.documentElement.dataset.app = appId;
 document.title = appName;
 document.querySelector('[name="apple-mobile-web-app-title"]').content = appName;
 document.querySelector('[name="theme-color"]').content =
-  {memoris:'#000000',languis:'#FF9900',artis:'#00A8E1'}[appId];
+  {memoris:'#0B6B4F',languis:'#FF9900',artis:'#00A8E1'}[appId];
 for (const [rel,suffix] of [['manifest','.webmanifest'],['icon','.svg'],['apple-touch-icon','-180.png']]) {
   const link=document.createElement('link');
   link.rel=rel;
@@ -82,7 +82,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (max-width:600px){.sync{display:none}.brand{font-size:1.35rem}.brand img{width:34px;height:34px}}
 </style>
 <header class="top"><div class="wrap top-in">
-<a class="launcher" href="./" title="Accueil Mémo" aria-label="Retour à l’accueil de Mémo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.1 12 2.5l9 7.6v10.1a1 1 0 0 1-1 1h-5.3v-7.5H9.3v7.5H4a1 1 0 0 1-1-1Z"/></svg></a>
+<a class="launcher" href="./" title="Accueil Ourodoris" aria-label="Retour à l’accueil d’Ourodoris"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.1 12 2.5l9 7.6v10.1a1 1 0 0 1-1 1h-5.3v-7.5H9.3v7.5H4a1 1 0 0 1-1-1Z"/></svg></a>
 <button class="brand" type="button" data-act="brand"><img width="42" height="36" alt=""><span></span></button>
 <script>
 const brandButton=document.querySelector('.brand');
@@ -1876,7 +1876,7 @@ function cardDialog(deckId,c,draft){
   const tbBelow=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
   const face=(k,lab,ph)=>'<fieldset class="facebox paper" data-face="'+k+'"><legend class="mono">'+lab+'</legend>'+(tbBelow?'':'<div class="tb" role="toolbar" aria-label="Mise en forme du '+lab.toLowerCase()+'"><button class="tbb" type="button" data-fmt="bold" data-for="'+k+'" aria-pressed="false" aria-label="Gras" title="Gras (Ctrl + B)">G</button><button class="tbb" type="button" data-fmt="g" data-for="'+k+'" aria-pressed="false" aria-label="Vert" title="Vert"><i class="sw g"></i></button><button class="tbb" type="button" data-fmt="r" data-for="'+k+'" aria-pressed="false" aria-label="Rouge" title="Rouge"><i class="sw r"></i></button><button class="tbb" type="button" data-fmt="u" data-for="'+k+'" aria-pressed="false" aria-label="Bleu" title="Bleu"><i class="sw u"></i></button><button class="tbb clr" type="button" data-fmt="clear" data-for="'+k+'" aria-label="Effacer la mise en forme" title="Effacer la mise en forme">Effacer</button></div>')+'<div class="rte" id="ed-'+k+'" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte du '+lab.toLowerCase()+'" data-side="'+k+'" data-ph="'+ph+'"></div>'+(tbBelow?'<div class="tb below" role="toolbar" aria-label="Mise en forme du '+lab.toLowerCase()+'"><button class="tbb" type="button" data-fmt="bold" data-for="'+k+'" aria-pressed="false" aria-label="Gras" title="Gras (Ctrl + B)">G</button><button class="tbb" type="button" data-fmt="g" data-for="'+k+'" aria-pressed="false" aria-label="Vert" title="Vert"><i class="sw g"></i></button><button class="tbb" type="button" data-fmt="r" data-for="'+k+'" aria-pressed="false" aria-label="Rouge" title="Rouge"><i class="sw r"></i></button><button class="tbb" type="button" data-fmt="u" data-for="'+k+'" aria-pressed="false" aria-label="Bleu" title="Bleu"><i class="sw u"></i></button><button class="tbb clr" type="button" data-fmt="clear" data-for="'+k+'" aria-label="Effacer la mise en forme" title="Effacer la mise en forme">Effacer</button></div>':'')
     +(imgOK?'<div class="imgz" data-side="'+k+'"><div class="pvs" role="list" aria-label="Images du '+lab.toLowerCase()+'"></div><div class="imgbtns"><button class="btn sm" type="button" data-pick="'+k+'">Ajouter une image</button><button class="btn ghost sm" type="button" data-wiki="'+k+'" title="Chercher une image (Wikipédia, Commons, photos libres, nature, art)">Chercher une image</button></div><input type="file" id="fi-'+k+'" accept="image/*,.heic,.heif,.avif,.svg" multiple hidden></div><div class="wpick" data-wp="'+k+'" hidden></div>':'')
-    +(k==='b'?'<div class="lnkz"><div class="lks" id="ed-lks" role="list" aria-label="Liens du verso"></div><button class="btn ghost sm" type="button" id="ed-lnk" title="Vidéo YouTube, article Mémo, article Wikipédia ou page web">'+LIC.url+'Ajouter un lien</button><div class="lp-host" id="ed-lp" hidden></div></div>':'')+'</fieldset>';
+    +(k==='b'?'<div class="lnkz"><div class="lks" id="ed-lks" role="list" aria-label="Liens du verso"></div><button class="btn ghost sm" type="button" id="ed-lnk" title="Vidéo YouTube, un de tes articles, article Wikipédia ou page web">'+LIC.url+'Ajouter un lien</button><div class="lp-host" id="ed-lp" hidden></div></div>':'')+'</fieldset>';
   let offSel=null;const clean=()=>{if(offSel)offSel();for(const k of ['f','b'])for(const it of ed[k].items)if(it.url){URL.revokeObjectURL(it.url);it.url=''}};
   openDlg('<div class="dlg"><h2>'+(c?'Modifier la carte':'Nouvelle carte')+'</h2><div class="faces">'+face('f','Recto','Terme ou question')+face('b','Verso','Définition ou réponse')+'</div>'
    +'<p class="hint">Sélectionne un passage, puis G pour le mettre en gras ou une pastille pour le colorer.'+(imgOK?' Jusqu’à 9 images par face (JPG, PNG, WebP ou GIF) : depuis ton appareil, « Chercher une image », glisser-déposer ou coller. La croix retire une image.':' Les images ne sont pas disponibles ici.')+' Ctrl + Entrée pour enregistrer.</p>'
@@ -1950,8 +1950,8 @@ const LNKT=/\[(?:lien|link|youtube|vid[ée]o|wikip[ée]dia|article(?: m[ée]mo)?
 function cellLinks(x){const out=[];String(x||'').replace(LNKG,(m,kind,v)=>{const [u,...rest]=v.split(/\s+\|\s+/),t=rest.join(' | ').trim();
     if(/^article/i.test(kind)){const n=simp(v,false),a=typeof AM!=='undefined'?AM.list.find(z=>simp(aTitle(z),false)===n):null;if(a)out.push({k:'art',v:a.id,t:aTitle(a)});return m}
     const L=linkFromUrl(u.trim());if(L){if(t)L.t=t.slice(0,200);out.push(L)}return m});return linksOK(out)}
-const noLinks=x=>String(x||'').replace(LNKG,(m,kind,v)=>{if(/^article/i.test(kind)){const n=simp(v,false);return typeof AM!=='undefined'&&AM.list.some(z=>simp(aTitle(z),false)===n)?'':'Article Mémo : '+v}return ''}).replace(/[ \t]{2,}/g,' ').trim();
-const linkCell=ls=>(ls||[]).map(l=>l.k==='art'?'[Article Mémo: '+linkLabel(l).replace(/[\[\]|]/g,' ')+']':'[Lien: '+(l.k==='yt'?'https://www.youtube.com/watch?v='+l.v+(l.s?'&t='+l.s+'s':''):l.v)+(l.t?' | '+l.t.replace(/[\[\]|]/g,' '):'')+']').join(' ');
+const noLinks=x=>String(x||'').replace(LNKG,(m,kind,v)=>{if(/^article/i.test(kind)){const n=simp(v,false);return typeof AM!=='undefined'&&AM.list.some(z=>simp(aTitle(z),false)===n)?'':'Article : '+v}return ''}).replace(/[ \t]{2,}/g,' ').trim();
+const linkCell=ls=>(ls||[]).map(l=>l.k==='art'?'[Article: '+linkLabel(l).replace(/[\[\]|]/g,' ')+']':'[Lien: '+(l.k==='yt'?'https://www.youtube.com/watch?v='+l.v+(l.s?'&t='+l.s+'s':''):l.v)+(l.t?' | '+l.t.replace(/[\[\]|]/g,' '):'')+']').join(' ');
 /* Images d'un ZIP en cours d'import (nom de fichier -> image). */
 let ZIPIMG=null;
 const zkey=x=>{x=String(x||'').replace(/\\/g,'/');try{x=decodeURIComponent(x)}catch(e){}return x.replace(/^\.\//,'').toLowerCase()};
@@ -2230,7 +2230,7 @@ async function buildZip(d,sep,prog){const cs=M.by.get(d.id)||[],files=[],seen=ne
   for(const s of jobs)if(s.data)files.push({name:s.ref,data:s.data});
   cs.forEach((c,i)=>{const cell=k=>plan[i][k].filter(s=>s.ref).map(s=>'[Image: '+s.ref+']').join(' ');rows.push([c.f.t+(c.f.l&&c.f.l.length?' '+linkCell(c.f.l):''),c.b.t,cell('f'),cell('b')].concat(hasL?[linkCell(c.b.l)]:[]))});
   const base=csvName(d),csv='\uFEFF'+toCSV(rows,sep);files.unshift({name:base+'.csv',data:new TextEncoder().encode(csv)});
-  files.push({name:'LISEZMOI.txt',data:new TextEncoder().encode('Export ' + appName + ' : '+d.title+'\n\n'+base+'.csv : une carte par ligne (recto, verso, images du recto, images du verso).\nLes images sont dans le dossier images/ ; dans le CSV, chaque image est notée [Image: images/nom-du-fichier].\nLes liens du verso (vidéos YouTube, articles Wikipédia, pages web) sont notés [Lien: adresse | titre], et les articles Mémo [Article Mémo: titre].\nPour retrouver ce set dans ' + appName + ' : Importer → Fichier CSV ou ZIP, puis choisis ce fichier ZIP.\n')});
+  files.push({name:'LISEZMOI.txt',data:new TextEncoder().encode('Export ' + appName + ' : '+d.title+'\n\n'+base+'.csv : une carte par ligne (recto, verso, images du recto, images du verso).\nLes images sont dans le dossier images/ ; dans le CSV, chaque image est notée [Image: images/nom-du-fichier].\nLes liens du verso (vidéos YouTube, articles Wikipédia, pages web) sont notés [Lien: adresse | titre], et tes articles [Article: titre].\nPour retrouver ce set dans ' + appName + ' : Importer → Fichier CSV ou ZIP, puis choisis ce fichier ZIP.\n')});
   return {blob:zipBlob(files),n,links,lost,total:jobs.length}}
 const csvName=d=>d.title.replace(/[\\/:*?"<>|#%&{}$!'@+`=]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'set';
 function exportDialog(d){
@@ -2373,7 +2373,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-24b';
+const MEMO_V='2026-12-24c';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -4166,7 +4166,7 @@ async function aExportZip(a,prog){const files=[],blocks=[];let n=0,links=0;
   const attr=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   const md='# '+aTitle(a).replace(/\n/g,' ')+'\n\n'+aGroups(blocks).map(g=>{if(g.t==='p')return aMd(g);if(g.t==='h')return '## '+escMd(g.x);
     if(g.t==='ln'){const l=linkOK({k:g.k,v:g.v,s:g.s,t:g.x});if(!l)return '';const lb=escMd(linkLabel(l)).replace(/[\[\]]/g,'');
-      return l.k==='yt'?'[▶ '+lb+'](https://www.youtube.com/watch?v='+l.v+(l.s?'&t='+l.s+'s':'')+')':l.k==='art'?'*Article Mémo : '+lb+'*':'['+lb+']('+l.v+')'}
+      return l.k==='yt'?'[▶ '+lb+'](https://www.youtube.com/watch?v='+l.v+(l.s?'&t='+l.s+'s':'')+')':l.k==='art'?'*Article : '+lb+'*':'['+lb+']('+l.v+')'}
     const caps=g.imgs.map(b=>(b.cap||'').replace(/\*/g,'')).filter(Boolean),cl=caps.length?'  \n*'+caps.join(' · ')+'*':'';
     if(g.imgs.length===1&&g.w===100){const b=g.imgs[0];return '!['+(b.cap||'').replace(/[[\]]/g,'')+']('+encodeURI(b.v)+')'+cl}
     /* Taille ou rangée : balises <img> avec une largeur, que lisent Obsidian, GitHub, Typora… */
@@ -4940,9 +4940,9 @@ function linkFromUrl(u){u=String(u||'').trim();if(!u)return null;
   u=u.replace(/^http:\/\//i,'https://');const w=wpParse(u);if(w)return linkOK({k:'wp',v:wpUrl(w.lang,w.title)+(w.hash?'#'+w.hash:''),t:w.title});
   return linkOK({k:'url',v:u})}
 const lnkHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
-function linkLabel(l){if(l.k==='art'){const a=typeof AM!=='undefined'&&AM.byId?AM.byId.get(l.v):null;return a?aTitle(a):(l.t||'Article Mémo')}
+function linkLabel(l){if(l.k==='art'){const a=typeof AM!=='undefined'&&AM.byId?AM.byId.get(l.v):null;return a?aTitle(a):(l.t||'Article')}
   if(l.k==='yt')return l.t||'Vidéo YouTube';if(l.k==='wp'){const w=wpParse(l.v);return l.t||(w?w.title:'Wikipédia')}return l.t||lnkHost(l.v)||'Lien'}
-const LNK_KIND={yt:'YouTube',art:'Article Mémo',wp:'Wikipédia',url:'Lien'};
+const LNK_KIND={yt:'YouTube',art:'Article '+(typeof appName==='string'?appName:''),wp:'Wikipédia',url:'Lien'};
 const LIC={
   yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#E62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>',
   art:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7M9 8h3" stroke-linecap="round"/></svg>',
@@ -4960,19 +4960,19 @@ async function ytTitle(id){try{const r=await fetchT('https://noembed.com/embed?u
 /* ===== Choisir un lien : coller une adresse, ou chercher un article Mémo ou Wikipédia ===== */
 function linkPanel(host,o){const lang=o.lang||'fr';
   host.innerHTML='<div class="lp"><label class="sr" for="lp-q">Lien ou recherche</label><input id="lp-q" class="lp-q" type="search" autocomplete="off" placeholder="Colle un lien YouTube ou Wikipédia, ou cherche un article" enterkeyhint="search"><div class="lp-res" role="list" aria-live="polite"></div>'
-    +'<p class="lp-hint">Les vidéos YouTube, les articles Mémo et Wikipédia s’ouvrent dans l’appli. <a href="https://www.youtube.com/" target="_blank" rel="noopener">Chercher une vidéo sur YouTube ↗</a> puis colle son lien ici.</p></div>';
+    +'<p class="lp-hint">Les vidéos YouTube, tes articles et Wikipédia s’ouvrent dans l’appli. <a href="https://www.youtube.com/" target="_blank" rel="noopener">Chercher une vidéo sur YouTube ↗</a> puis colle son lien ici.</p></div>';
   const q=host.querySelector('.lp-q'),res=host.querySelector('.lp-res');let tok=0,tmr=0;
   const row=(l,sub,th)=>'<div class="lp-row" role="listitem">'+(th?'<span class="flk-th sm"><img src="'+esc(th)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></span>':'<span class="flk-ic">'+LIC[l.k]+'</span>')
     +'<span class="flk-tx"><span class="flk-t">'+esc(linkLabel(l))+'</span><span class="flk-k mono">'+esc(sub||LNK_KIND[l.k])+'</span></span><button type="button" class="btn sm primary" data-lp-add=\''+esc(JSON.stringify(l))+'\'>Ajouter</button></div>';
   const add=l=>{l=linkOK(l);if(!l)return;if(o.add(l)!==false){q.value='';paint();q.focus()}};
   res.addEventListener('click',e=>{const b=e.target.closest('[data-lp-add]');if(!b)return;let l=null;try{l=JSON.parse(b.getAttribute('data-lp-add'))}catch(x){}if(l)add(l)});
   async function paint(){const my=++tok,v=q.value.trim();
-    if(!v){const arts=(typeof AM!=='undefined'?AM.list:[]).slice(0,4);res.innerHTML=arts.length?'<p class="lp-h mono">Articles Mémo récents</p>'+arts.map(a=>row({k:'art',v:a.id,t:aTitle(a)})).join(''):'';return}
+    if(!v){const arts=(typeof AM!=='undefined'?AM.list:[]).slice(0,4);res.innerHTML=arts.length?'<p class="lp-h mono">Tes articles récents</p>'+arts.map(a=>row({k:'art',v:a.id,t:aTitle(a)})).join(''):'';return}
     const L=linkFromUrl(v);
     if(L&&/[:/.]/.test(v)&&!/\s/.test(v)){res.innerHTML=row(L,L.k==='url'?'Page web · s’ouvre dans le navigateur':null,L.k==='yt'?'https://i.ytimg.com/vi/'+L.v+'/mqdefault.jpg':'');
       if(L.k==='yt'&&!L.t){const t=await ytTitle(L.v);if(my!==tok)return;if(t){L.t=t;res.innerHTML=row(L,null,'https://i.ytimg.com/vi/'+L.v+'/mqdefault.jpg')}}return}
     const n=simp(v,false),arts=(typeof AM!=='undefined'?AM.list:[]).filter(a=>simp(aTitle(a)+' '+aText(a,true),false).includes(n)).slice(0,4);
-    res.innerHTML=(arts.length?'<p class="lp-h mono">Articles Mémo</p>'+arts.map(a=>row({k:'art',v:a.id,t:aTitle(a)})).join(''):'')+'<p class="lp-h mono">Wikipédia</p><p class="lp-wait muted">Recherche…</p>';
+    res.innerHTML=(arts.length?'<p class="lp-h mono">Tes articles</p>'+arts.map(a=>row({k:'art',v:a.id,t:aTitle(a)})).join(''):'')+'<p class="lp-h mono">Wikipédia</p><p class="lp-wait muted">Recherche…</p>';
     try{const r=await fetchT('https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&list=search&srlimit=6&srprop=snippet&srsearch='+encodeURIComponent(v),{credentials:'omit'},12000);const j=await r.json();if(my!==tok)return;
       const hits=(j.query&&j.query.search)||[],w=res.querySelector('.lp-wait');if(!w)return;
       w.outerHTML=hits.length?hits.map(h=>row({k:'wp',v:wpUrl(lang,h.title),t:h.title},(String(h.snippet||'').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&#0?39;/g,'’').slice(0,90)||'Wikipédia')+'…')).join(''):'<p class="muted">Aucun article Wikipédia trouvé.</p>'}
@@ -4993,7 +4993,7 @@ function lsEl(){let e=document.getElementById('lsheet');if(e)return e;e=document
     const z=ev.target.closest('[data-act="azoom"]');if(z){ev.preventDefault();ev.stopPropagation();const x=AM.byId.get(z.closest('[data-aid]').dataset.aid);if(x)zoomOpen(x.blocks.filter(b=>b.t==='img').map(b=>({src:imgSrc(b.v)})),+z.dataset.k||0);return}},true);
   return e}
 function openLink(l){l=linkOK(l);if(!l)return;if(l.k==='url'){window.open(l.v,'_blank','noopener');return}
-  if(l.k==='art'&&!AM.byId.get(l.v)){toast('Cet article n’existe plus dans Mémo.');return}
+  if(l.k==='art'&&!AM.byId.get(l.v)){toast('Cet article n’existe plus.');return}
   LS.stack=[];lsPush(l)}
 function lsPush(l){const e=lsEl();if(l.k==='url'){window.open(l.v,'_blank','noopener');return}LS.stack.push(l);
   if(e.hidden){e.hidden=false;document.documentElement.classList.add('ls-on');LS.prevFocus=document.activeElement;try{history.pushState({memo:'lsheet'},'');LS.pushed=true}catch(x){LS.pushed=false}}
@@ -5006,9 +5006,9 @@ document.addEventListener('keydown',e=>{if(!lsOpen())return;if(e.key==='Escape')
 function lsPaint(){const e=lsEl(),l=LS.stack[LS.stack.length-1],body=e.querySelector('.ls-body'),ext=e.querySelector('.ls-ext');
   e.querySelector('.ls-back').hidden=LS.stack.length<2;e.querySelector('.ls-k').textContent=LNK_KIND[l.k];body.scrollTop=0;
   if(l.k==='yt'){ext.href='https://www.youtube.com/watch?v='+l.v+(l.s?'&t='+l.s+'s':'');ext.hidden=false;
-    body.innerHTML='<div class="ls-yt"><div class="ls-ytf">'+ytFrame(l.v,l.s,true)+'</div><h2 class="ls-yt-t">'+esc(linkLabel(l))+'</h2><p class="muted">La vidéo se lit ici, dans Mémo. « Ouvrir ↗ » l’ouvre dans YouTube.</p></div>';
+    body.innerHTML='<div class="ls-yt"><div class="ls-ytf">'+ytFrame(l.v,l.s,true)+'</div><h2 class="ls-yt-t">'+esc(linkLabel(l))+'</h2><p class="muted">La vidéo se lit ici, dans l’appli. « Ouvrir ↗ » l’ouvre dans YouTube.</p></div>';
     if(!l.t)ytTitle(l.v).then(t=>{if(t&&LS.stack[LS.stack.length-1]===l){l.t=t;const h=body.querySelector('.ls-yt-t');if(h)h.textContent=t}})}
-  else if(l.k==='art'){const a=AM.byId.get(l.v);ext.hidden=true;body.innerHTML=a?'<article class="aread ls-art" data-aid="'+esc(a.id)+'">'+aBodyHTML(a)+'</article>':'<p class="muted ls-pad">Cet article n’existe plus dans Mémo.</p>'}
+  else if(l.k==='art'){const a=AM.byId.get(l.v);ext.hidden=true;body.innerHTML=a?'<article class="aread ls-art" data-aid="'+esc(a.id)+'">'+aBodyHTML(a)+'</article>':'<p class="muted ls-pad">Cet article n’existe plus.</p>'}
   else if(l.k==='wp'){const w=wpParse(l.v);ext.href=l.v;ext.hidden=false;body.innerHTML='<div class="ls-wp"><p class="muted ls-pad">Chargement de l’article Wikipédia…</p></div>';
     wpLoad(w.lang,w.title).then(r=>{if(LS.stack[LS.stack.length-1]!==l)return;l.t=r.title;body.querySelector('.ls-wp').innerHTML='<h1 class="wp-h1">'+esc(r.title)+'</h1><div class="wp-src mono">Wikipédia · '+esc(w.lang)+' · texte sous licence CC BY-SA</div>'+r.html;
         if(w.hash){const t=body.querySelector('[id="'+w.hash.replace(/"/g,'')+'"]');if(t)t.scrollIntoView()}})
