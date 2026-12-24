@@ -3840,3 +3840,675 @@ Object.assign(window.artCatalogue, {
 "wiki": "Lamentation of Christ (Mantegna)"
 }
 });
+/* Explications : pourquoi chaque tableau est célèbre, et les œuvres qu’il a inspirées. */
+(function(x){for(const k in x)Object.assign(window.artCatalogue[k]||(window.artCatalogue[k]={}),x[k])})({
+"p1": {
+"expl": "Van Gogh la peint en juin 1889 depuis sa chambre de l’asile de Saint-Rémy, où il s’est fait interner après la crise de l’oreille coupée. Il la peint de jour, de mémoire, et invente le village. Lui-même la jugeait ratée, trop éloignée de la nature. C’est justement ce qui la rend célèbre : le ciel ne copie plus le réel, il exprime une émotion par des tourbillons et des couleurs violentes. Cette liberté annonce l’expressionnisme du XXe siècle. Achetée par le MoMA de New York en 1941, elle est devenue l’image même du génie tourmenté.",
+"insp": "La chanson « Vincent (Starry, Starry Night) » de Don McLean (1971) ; le film « La Passion Van Gogh » (2017), entièrement peint à la main ; l’épisode de Doctor Who « Vincent et le Docteur » (2010)."
+},
+"p2": {
+"expl": "Ce n’est pas un portrait mais une « tronie », une étude de visage imaginaire : on ignore qui a posé. Le tableau a failli disparaître : en 1881, il est vendu aux enchères à La Haye pour deux florins et trente cents, sale et mal identifié. Son acheteur le lègue au musée du Mauritshuis en 1902. Sa célébrité tient au regard tourné vers nous, aux lèvres entrouvertes et à la lumière de Vermeer : la « perle » n’est faite que de deux touches de blanc. On la surnomme la « Joconde du Nord ».",
+"insp": "Le roman « La Jeune Fille à la perle » de Tracy Chevalier (1999) et son adaptation au cinéma avec Scarlett Johansson (2003) ; la version de Banksy, « Girl with a Pierced Eardrum », peinte sur un mur de Bristol en 2014."
+},
+"p3": {
+"expl": "C’est le tableau qui a donné son nom à un mouvement entier. Monet peint le port du Havre au lever du soleil, en quelques touches rapides, sans dessin précis. En 1874, il l’expose avec ses amis refusés par le Salon officiel, dans l’ancien atelier du photographe Nadar. Le critique Louis Leroy se moque du titre dans Le Charivari et intitule son article « L’exposition des impressionnistes ». L’insulte devient un drapeau : l’impressionnisme est né. Volé au musée Marmottan en 1985, le tableau n’a été retrouvé qu’en 1990, en Corse."
+},
+"p4": {
+"expl": "Vélasquez, peintre de la cour d’Espagne, se représente lui-même en train de peindre, entouré de l’infante Marguerite et de ses demoiselles d’honneur. Mais que peint-il ? Le roi et la reine n’apparaissent que dans un miroir au fond : ils sont à notre place, devant le tableau. Ce jeu de regards, où le spectateur devient le sujet, fascine depuis plus de trois siècles. Le peintre Luca Giordano l’appelait « la théologie de la peinture ». C’est l’une des œuvres les plus étudiées de l’histoire de l’art, et le joyau du musée du Prado.",
+"insp": "Picasso en a peint 58 variations en 1957, exposées au musée Picasso de Barcelone ; le philosophe Michel Foucault ouvre son livre « Les Mots et les Choses » (1966) par une analyse du tableau."
+},
+"p5": {
+"expl": "Léonard de Vinci peint Lisa Gherardini, épouse d’un marchand florentin, avec la technique du sfumato : des contours fondus dans une brume qui rendent son sourire insaisissable. Mais le tableau n’est devenu le plus célèbre du monde qu’en 1911, quand un vitrier italien, Vincenzo Peruggia, le vole au Louvre. Pendant deux ans, les journaux du monde entier en parlent ; le poète Apollinaire est même arrêté et Picasso interrogé. Retrouvé à Florence en 1913, il revient en héros. Aujourd’hui, il est protégé par une vitre blindée et vu par des millions de visiteurs chaque année.",
+"insp": "Marcel Duchamp lui ajoute une moustache dans « L.H.O.O.Q. » (1919) ; Andy Warhol la répète dans « Thirty Are Better Than One » (1963) ; Fernando Botero en peint une version ronde."
+},
+"p6": {
+"expl": "Le 26 avril 1937, la ville basque de Guernica est bombardée par l’aviation allemande et italienne (pendant la guerre d’Espagne, le général Franco, soutenu par Hitler et Mussolini, se bat contre la République). C’est l’un des premiers bombardements visant des civils. Picasso, chargé de peindre une œuvre pour le pavillon espagnol de l’Exposition universelle de Paris, répond en un mois par cette toile immense en noir et blanc : cris, chevaux et corps démembrés. Il refuse qu’elle aille en Espagne tant que le pays n’est pas une démocratie : elle n’y arrive qu’en 1981. Elle est devenue le symbole universel des horreurs de la guerre.",
+"insp": "Une tapisserie reproduisant Guernica est accrochée au siège de l’ONU à New York ; elle a été voilée en 2003 pendant le discours de Colin Powell justifiant la guerre en Irak."
+},
+"p7": {
+"expl": "Picasso peint cinq prostituées d’une maison close de la rue d’Avinyó, à Barcelone. Il brise les corps en facettes et donne à deux visages l’aspect de masques africains, qu’il venait de découvrir au musée du Trocadéro. Le tableau choque jusqu’à ses amis : Braque dit qu’il donne l’impression de boire du pétrole, Matisse y voit une provocation. Picasso le garde roulé dans son atelier ; il n’est exposé qu’en 1916. C’est pourtant l’acte de naissance du cubisme et, pour beaucoup, le premier tableau de l’art moderne."
+},
+"p8": {
+"expl": "Léonard de Vinci peint sur le mur du réfectoire d’un couvent de Milan l’instant où Jésus annonce : « L’un de vous me trahira. » Les apôtres réagissent en groupes de trois, chacun avec son émotion. Mais Léonard a voulu tester une peinture à l’huile et à la tempera sur un mur sec, au lieu de la fresque : elle commence à s’écailler de son vivant. Le réfectoire a été bombardé en 1943 ; le mur, protégé par des sacs de sable, a tenu. Une restauration de vingt ans, achevée en 1999, l’a sauvé.",
+"insp": "Le film « Viridiana » de Luis Buñuel (1961), où des mendiants reproduisent la scène, a fait scandale et a été interdit en Espagne ; Andy Warhol en a tiré une série de près de cent œuvres (1986) ; le roman « Da Vinci Code » de Dan Brown (2003) bâtit son intrigue sur le tableau."
+},
+"p9": {
+"expl": "Le modèle est Cécilia Gallerani, une jeune femme cultivée de seize ans, maîtresse du duc de Milan Ludovic Sforza. L’hermine est un symbole de pureté, mais aussi un clin d’œil au duc, surnommé « l’Hermine ». Léonard innove en faisant pivoter le buste et la tête dans deux directions, comme surpris en mouvement, ce qui donne vie au portrait. C’est l’un des quatre portraits de femme peints par Léonard. Il a eu une histoire mouvementée : volé par les nazis pendant la guerre puis retrouvé, il appartient depuis 2016 à l’État polonais, qui l’a acquis avec toute la collection Czartoryski pour 100 millions d’euros."
+},
+"p10": {
+"expl": "C’est le premier grand nu féminin non religieux peint depuis l’Antiquité. Botticelli représente la déesse de l’amour arrivant sur le rivage, poussée par les vents, dans la pose pudique des statues antiques. Le tableau est fait pour l’entourage des Médicis, à Florence, où des penseurs cherchent à concilier mythologie grecque et christianisme : la beauté de Vénus y symbolise un amour spirituel. Selon la légende, il aurait échappé aux bûchers du moine Savonarole, qui faisait brûler les œuvres jugées païennes. C’est aujourd’hui le symbole de la Renaissance italienne et le trésor de la galerie des Offices.",
+"insp": "Uma Thurman en Vénus sortant d’une coquille dans « Les Aventures du baron de Münchhausen » de Terry Gilliam (1988) ; la pochette de l’album « Artpop » de Lady Gaga (2013), réalisée par Jeff Koons."
+},
+"p11": {
+"expl": "Neuf personnages mythologiques se tiennent dans un bois d’orangers : Vénus au centre, les trois Grâces qui dansent, Mercure, et à droite Zéphyr qui poursuit la nymphe Chloris, qui se transforme en Flore. Le tableau reste une énigme : on ne sait ni pour quelle occasion exacte il a été peint, ni comment le lire. On a identifié près de 190 espèces de fleurs différentes, toutes peintes avec précision. Avec « La Naissance de Vénus », c’est l’œuvre qui incarne l’esprit des Médicis et de la Florence de la Renaissance."
+},
+"p12": {
+"expl": "Michel-Ange se considérait comme sculpteur, pas comme peintre, quand le pape Jules II lui commande en 1508 le plafond de la chapelle Sixtine. Il y travaille quatre ans, peignant la tête renversée sur un échafaudage. Dans cette scène, Dieu tend le doigt vers Adam, qui reçoit la vie : les deux index ne se touchent pas tout à fait, et c’est cet espace minuscule qui rend l’image inoubliable. En 1990, un médecin américain a remarqué que la forme qui entoure Dieu ressemble à la coupe d’un cerveau humain.",
+"insp": "L’affiche du film « E.T. l’extra-terrestre » de Spielberg (1982), avec deux doigts qui se touchent, et d’innombrables parodies dans la publicité."
+},
+"p13": {
+"expl": "Raphaël, 26 ans, peint pour les appartements du pape une réunion imaginaire des grands penseurs de l’Antiquité. Au centre, Platon montre le ciel et Aristote la terre : deux visions du monde. Le tableau est célèbre pour sa perspective parfaite, qui donne l’impression d’une architecture réelle, et pour ses clins d’œil : Platon a les traits de Léonard de Vinci, Héraclite, assis seul, ceux de Michel-Ange, et Raphaël s’est glissé parmi les personnages, regardant vers nous. C’est le symbole de l’humanisme de la Renaissance."
+},
+"p14": {
+"expl": "Ce triptyque raconte l’histoire du monde : à gauche, le paradis terrestre ; au centre, une foule nue qui s’abandonne aux plaisirs ; à droite, un enfer peuplé de monstres et d’instruments de musique devenus objets de torture. Personne ne sait exactement ce que Bosch voulait dire, et c’est ce mystère qui fascine. Le roi d’Espagne Philippe II, pourtant très pieux, l’a acheté pour son palais de l’Escurial. Ses créatures étranges font de Bosch un ancêtre du surréalisme : Dalí et les surréalistes l’admiraient. Il est au musée du Prado."
+},
+"p15": {
+"expl": "Jan van Eyck porte la peinture à l’huile à une perfection inédite : on distingue chaque poil du petit chien et chaque reflet du lustre. Au fond, un miroir convexe reflète la pièce et deux personnes à la porte, dont peut-être le peintre. Au-dessus, il a écrit en latin « Jan van Eyck fut ici, 1434 », comme un témoin. On a longtemps cru qu’il s’agissait d’un mariage et que la femme était enceinte ; en réalité, c’est la mode de l’époque. Les historiens en débattent encore. Il est à la National Gallery de Londres."
+},
+"p16": {
+"expl": "Brueghel illustre l’épisode biblique où les hommes, voulant atteindre le ciel, construisent une tour ; Dieu les punit en mélangeant leurs langues. Il s’inspire du Colisée de Rome, qu’il avait vu en voyage, et place la tour dans un port flamand plein de détails : ouvriers, grues, bateaux. Peint à Anvers, grand port où l’on parlait toutes les langues, le tableau est aussi une réflexion sur l’orgueil des puissants. C’est devenu l’image de référence de la tour de Babel. Il est conservé à Vienne.",
+"insp": "La tour de Babel du film « Metropolis » de Fritz Lang (1927) reprend sa silhouette."
+},
+"p17": {
+"expl": "Le sujet n’a rien d’héroïque, et c’est ce qui fait sa force : Vermeer donne à un geste quotidien la dignité d’un tableau religieux. La lumière, posée en petits points sur le pain et la cruche, semble presque vibrer. Le tableau était déjà célèbre au XVIIIe siècle. Il est l’une des œuvres phares du Rijksmuseum d’Amsterdam. En France, il est devenu familier grâce à la publicité : la marque de yaourts « La Laitière » l’utilise depuis 1973.",
+"insp": "Les publicités des desserts « La Laitière », qui mettent en scène la servante de Vermeer depuis 1973."
+},
+"p18": {
+"expl": "Rembrandt peint une compagnie de la garde civile d’Amsterdam. Au lieu d’aligner les membres sagement, comme c’était l’usage, il les montre en plein mouvement, au moment du départ, avec une lumière théâtrale. Le titre est une erreur : au XVIIIe siècle, le vernis avait tant noirci qu’on a cru à une scène nocturne. En 1715, la toile a été découpée sur les côtés pour entrer dans l’hôtel de ville. Elle a été attaquée au couteau en 1975 et à l’acide en 1990. Depuis 2019, sa restauration se fait sous les yeux du public.",
+"insp": "Le film « La Ronde de nuit » (Nightwatching) de Peter Greenaway (2007), qui imagine un complot caché dans le tableau."
+},
+"p19": {
+"expl": "C’est la première grande commande de Rembrandt, qui n’a que 26 ans. Il peint la guilde des chirurgiens d’Amsterdam assistant à une dissection publique, sur le corps d’un voleur pendu le jour même. Au lieu d’un portrait de groupe figé, il crée une scène vivante : chacun réagit différemment au geste du docteur Tulp, qui montre les muscles du bras. Le tableau illustre aussi l’essor de la science au Siècle d’or hollandais. Il a lancé la carrière de Rembrandt. Il est conservé au Mauritshuis de La Haye.",
+"insp": "L’écrivain W. G. Sebald consacre un long passage au tableau dans « Les Anneaux de Saturne » (1995)."
+},
+"p20": {
+"expl": "Le Caravage peint pour une église de Rome l’instant où Jésus appelle Matthieu, un collecteur d’impôts, à le suivre. La scène se passe dans une taverne, avec des personnages en vêtements de l’époque. Un rayon de lumière traverse l’obscurité et suit le geste du Christ, dont la main reprend celle d’Adam peinte par Michel-Ange. Ce contraste brutal entre ombre et lumière, le « clair-obscur », fait scandale autant qu’il fascine. Il fait du Caravage une star et lance une mode dans toute l’Europe, le caravagisme."
+},
+"p21": {
+"expl": "Artemisia Gentileschi peint l’héroïne biblique qui tue un général ennemi pour sauver son peuple. Contrairement aux versions masculines, Judith n’est pas hésitante : elle tranche avec force, aidée de sa servante, et le sang gicle. En 1611, Artemisia avait été violée par le peintre Agostino Tassi ; au procès, c’est elle qu’on a soumise à la torture pour vérifier son témoignage. Beaucoup ont lu le tableau comme une revanche, même si les historiens restent prudents. Première femme admise à l’Académie de dessin de Florence, elle a été redécouverte dans les années 1970 comme une figure du féminisme."
+},
+"p22": {
+"expl": "Contexte : en 1808, Napoléon envahit l’Espagne et place son frère Joseph sur le trône. Le 2 mai, les Madrilènes se soulèvent ; dans la nuit et le lendemain, l’armée française fusille des centaines d’habitants. Six ans plus tard, Goya peint ces exécutions. Les soldats n’ont pas de visage : c’est une machine à tuer. Face à eux, un homme en chemise blanche lève les bras comme le Christ en croix ; sa main porte une marque de clou. Pour la première fois, la guerre n’est plus glorieuse mais montrée comme un massacre. On le considère comme le premier tableau de guerre moderne. Goya peint aussi son pendant, « Dos de Mayo », sur l’insurrection.",
+"insp": "Édouard Manet s’en inspire pour « L’Exécution de Maximilien » (1867-1869) ; Picasso aussi, pour « Massacre en Corée » (1951)."
+},
+"p23": {
+"expl": "Goya, vieux, sourd et désabusé, peint directement sur les murs de sa maison, près de Madrid, quatorze « peintures noires ». Celle-ci se trouvait dans la salle à manger. Elle montre le titan Saturne qui, par peur d’être détrôné, dévore ses enfants. Goya ne l’a jamais destinée au public : elle n’a été détachée du mur et transférée sur toile qu’en 1874, après sa mort. On y voit une image du temps qui détruit tout, ou de l’Espagne qui dévore ses propres enfants dans les guerres. Son regard fou en fait l’une des images les plus terrifiantes de l’art.",
+"insp": "Christopher Nolan l’a utilisé comme référence visuelle pour le cyclope Polyphème de son film « L’Odyssée » (2026) ; Guillermo del Toro s’en est inspiré pour l’Homme pâle du « Labyrinthe de Pan » (2006)."
+},
+"p24": {
+"expl": "Contexte : en juillet 1830, pendant les « Trois Glorieuses », les Parisiens renversent le roi Charles X, jugé trop autoritaire. Delacroix, qui n’a pas combattu, écrit : « Si je n’ai pas vaincu pour la patrie, au moins peindrai-je pour elle. » Il invente une allégorie, une femme du peuple au bonnet phrygien et au drapeau tricolore, qui mène ouvriers, bourgeois et enfants sur les barricades. L’État l’achète, puis la cache vite : elle semble trop révolutionnaire. Exposée au Louvre à partir de 1874, elle est devenue le symbole de la République française et figurait sur les billets de 100 francs.",
+"insp": "La pochette de l’album « Viva la Vida » de Coldplay (2008) ; on dit souvent que le garçon aux pistolets a inspiré à Victor Hugo le personnage de Gavroche dans « Les Misérables »."
+},
+"p25": {
+"expl": "Contexte : en 1816, la frégate La Méduse s’échoue au large de la Mauritanie. Son capitaine, un noble nommé pour sa fidélité au roi plutôt que pour ses compétences, s’enfuit en canot. Cent quarante-sept personnes sont abandonnées sur un radeau ; après treize jours de faim, de folie et de cannibalisme, quinze seulement survivent. Le scandale éclabousse la monarchie. Géricault, 27 ans, interroge les rescapés, étudie des cadavres à la morgue et construit une maquette du radeau. Exposée au Salon de 1819, la toile immense choque par son réalisme. Elle devient le manifeste du romantisme.",
+"insp": "Dans « Astérix légionnaire » (1967), les pirates naufragés prennent la pose du tableau et l’un d’eux s’écrie : « Je suis médusé ! » ; l’écrivain Julian Barnes lui consacre un chapitre d’« Une histoire du monde en 10 chapitres ½ » (1989)."
+},
+"p26": {
+"expl": "Napoléon commande à David le tableau de son sacre à Notre-Dame, le 2 décembre 1804. C’est une œuvre de propagande de près de dix mètres de long. David choisit de montrer l’empereur couronnant Joséphine plutôt que se couronnant lui-même, geste jugé trop arrogant. Il ajoute même dans une tribune la mère de Napoléon, qui n’était pas présente, fâchée avec son fils. Le pape Pie VII, venu de Rome, n’a qu’un rôle de spectateur. Le tableau est célèbre comme l’image officielle de l’Empire. Il est au Louvre ; une seconde version est à Versailles."
+},
+"p27": {
+"expl": "Contexte : en pleine Révolution, le 13 juillet 1793, le journaliste Jean-Paul Marat, l’un des chefs les plus radicaux, est poignardé dans sa baignoire par Charlotte Corday, une jeune femme proche des Girondins. David, député et ami de Marat, organise ses funérailles et peint ce tableau en quelques mois. Il le transforme en martyr : le corps rappelle le Christ descendu de la croix, la blessure est discrète, la lettre de la meurtrière encore dans sa main. C’est l’un des premiers grands tableaux de propagande politique de l’histoire.",
+"insp": "Edvard Munch a peint sa propre « Mort de Marat » (1907) ; le peintre Paul Baudry a représenté la scène du point de vue de Charlotte Corday (1860)."
+},
+"p28": {
+"expl": "Ingres peint pour Caroline Murat, sœur de Napoléon, une femme de harem vue de dos, qui se retourne vers nous. Au Salon de 1819, les critiques s’en moquent : elle aurait deux ou trois vertèbres de trop et un bras trop long. Ingres a volontairement allongé le corps pour obtenir une ligne plus belle, préférant l’élégance à l’exactitude anatomique. Cette liberté, choquante à l’époque, annonce les déformations de l’art moderne. Le tableau est aussi l’un des emblèmes de l’orientalisme, la fascination de l’Europe pour un Orient rêvé. Il est au Louvre.",
+"insp": "L’affiche des Guerrilla Girls « Les femmes doivent-elles être nues pour entrer au Metropolitan Museum ? » (1989) reprend l’odalisque avec une tête de gorille."
+},
+"p29": {
+"expl": "Un homme vu de dos, debout sur un rocher, contemple une mer de brouillard. Friedrich ne montre pas son visage : nous regardons le paysage avec lui. Cette figure de dos, typique du peintre, résume le romantisme allemand : l’individu seul face à l’immensité de la nature, entre admiration et inquiétude, ce que les philosophes appellent le « sublime ». Oublié après la mort de Friedrich, le tableau a été redécouvert au XXe siècle et il est aujourd’hui l’une des images les plus reproduites sur les couvertures de livres et les affiches. Il est à la Kunsthalle de Hambourg."
+},
+"p30": {
+"expl": "Le tableau est refusé au Salon officiel de 1863. Il est montré au « Salon des refusés », créé par Napoléon III, où le public vient surtout pour se moquer. Le scandale : une femme nue, qui n’est ni une déesse ni une nymphe, mais une Parisienne contemporaine, pique-nique avec deux hommes habillés en tenue moderne et regarde le spectateur droit dans les yeux. La touche rapide et les aplats choquent aussi. Manet s’inspire pourtant de maîtres anciens, Titien et Raphaël. Ce tableau marque le début de la peinture moderne.",
+"insp": "Claude Monet peint son propre « Déjeuner sur l’herbe » (1865-1866) ; Picasso en réalise des dizaines de variations (1959-1962) ; le groupe Bow Wow Wow le reconstitue en photo pour une pochette d’album (1981)."
+},
+"p31": {
+"expl": "Manet reprend la pose de « La Vénus d’Urbin » de Titien, mais remplace la déesse par une prostituée parisienne qui nous fixe sans pudeur. Le chien, symbole de fidélité, devient un chat noir aux aguets ; la servante apporte les fleurs d’un client. Au Salon de 1865, le scandale est énorme : on doit placer des gardes pour protéger la toile des coups de parapluie et des crachats. Émile Zola le défend. Le tableau oblige l’art à regarder la réalité de son époque, au lieu de la cacher derrière la mythologie. Il est au musée d’Orsay.",
+"insp": "Paul Cézanne répond avec « Une moderne Olympia » (1873-1874) ; Picasso en fait une parodie en 1901."
+},
+"p32": {
+"expl": "C’est le dernier grand tableau de Manet, peint alors qu’il est malade. Une serveuse au regard absent se tient derrière le comptoir du célèbre cabaret, et le miroir derrière elle reflète la salle. Mais son reflet est décalé vers la droite, face à un client qui n’existe pas devant elle. Erreur ou choix voulu ? Les historiens en débattent encore : ce trouble entre réalité et reflet fait du tableau une méditation sur la solitude au milieu de la foule. Il est à la Courtauld Gallery de Londres."
+},
+"p33": {
+"expl": "Renoir peint un dimanche après-midi dans une guinguette de Montmartre, où les Parisiens viennent danser. Il installe sa toile sur place et fait poser ses amis. La lumière filtre à travers les arbres et tache les visages et les vêtements de reflets : c’est l’impressionnisme dans ce qu’il a de plus joyeux. La critique de l’époque n’a pas aimé ces taches, mais le tableau est devenu le symbole de la Belle Époque. Une version plus petite s’est vendue 78 millions de dollars en 1990. La grande est au musée d’Orsay."
+},
+"p34": {
+"expl": "Renoir réunit ses amis sur la terrasse d’un restaurant au bord de la Seine, à Chatou, un après-midi d’été. On y reconnaît le peintre Caillebotte, à cheval sur sa chaise, et, à gauche, la couturière Aline Charigot, future épouse de Renoir, avec un petit chien. Le tableau capte un moment de bonheur partagé : verres, fruits, conversations et lumière qui joue sur les nappes. Il est célèbre comme le tableau de l’amitié et des loisirs nouveaux de la fin du XIXe siècle. Il est à Washington.",
+"insp": "Dans le film « Le Fabuleux Destin d’Amélie Poulain » (2001), le voisin d’Amélie, l’« homme de verre », copie le tableau chaque année depuis vingt ans."
+},
+"p35": {
+"expl": "Degas peint une leçon de danse à l’Opéra de Paris, avec le vieux maître de ballet Jules Perrot et ses élèves qui attendent, s’étirent ou se grattent le dos. Il ne montre pas le spectacle, mais les coulisses, la fatigue et l’attente. Le cadrage, avec des personnages coupés, s’inspire de la photographie et des estampes japonaises. Degas a consacré plus de mille œuvres aux danseuses ; ce tableau est l’un des plus célèbres. Il est au musée d’Orsay."
+},
+"p36": {
+"expl": "Monet peint un champ de coquelicots près d’Argenteuil. On y voit deux fois la même paire, sa femme Camille et leur fils Jean, en haut et en bas de la colline, comme si la promenade se déroulait dans le temps. Les fleurs ne sont que des taches de rouge, sans dessin. Le tableau est présenté en 1874 à la première exposition des impressionnistes. Avec sa simplicité joyeuse, il est devenu l’une des images les plus populaires de l’impressionnisme. Il est au musée d’Orsay."
+},
+"p37": {
+"expl": "À Giverny, Monet fait creuser un bassin et planter des nymphéas, qu’il peint pendant près de trente ans, plus de deux cents fois. Peu à peu, le ciel, l’eau et les fleurs se confondent ; il n’y a plus d’horizon. À la fin de sa vie, malgré la cataracte, il peint de grands panneaux qu’il offre à l’État au lendemain de l’armistice de 1918, à la demande de son ami Clemenceau. Installés au musée de l’Orangerie en 1927, ils ont été redécouverts dans les années 1950 par les peintres abstraits américains, qui ont vu en Monet un précurseur de l’abstraction."
+},
+"p38": {
+"expl": "Seurat passe deux ans sur ce tableau. Au lieu de mélanger les couleurs sur la palette, il pose des milliers de petits points de couleurs pures, qui se mélangent dans l’œil du spectateur, en s’appuyant sur les théories scientifiques du chimiste Chevreul. C’est la naissance du pointillisme, ou néo-impressionnisme. Exposé en 1886 à la dernière exposition des impressionnistes, il fait sensation. Ses personnages figés, presque géométriques, donnent une étrange impression d’immobilité. Il est à l’Art Institute de Chicago.",
+"insp": "La comédie musicale « Sunday in the Park with George » de Stephen Sondheim (1984) ; une scène célèbre du film « La Folle Journée de Ferris Bueller » (1986), où un adolescent fixe le tableau au musée."
+},
+"p39": {
+"expl": "Cézanne peint cinq versions de paysans provençaux concentrés sur une partie de cartes. Pas d’anecdote, pas d’émotion : les corps sont construits comme des cylindres et des volumes solides. Cette recherche de structure annonce le cubisme : Picasso et Braque considéraient Cézanne comme leur père à tous. Le tableau est aussi célèbre pour son prix : l’une des versions aurait été achetée par le Qatar en 2011 pour environ 250 millions de dollars, ce qui en faisait alors le tableau le plus cher du monde."
+},
+"p40": {
+"expl": "Van Gogh peint sa chambre dans la Maison jaune d’Arles, où il espère fonder un atelier d’artistes avec Gauguin. Il veut exprimer le repos absolu par des couleurs vives et une perspective volontairement déformée. Il en est si satisfait qu’il en peint trois versions. Ce tableau intime est devenu l’un des plus célèbres de l’artiste, parce qu’il nous fait entrer dans sa vie quotidienne, quelques semaines avant sa crise et l’oreille coupée. Une inondation ayant abîmé la première version pendant son hospitalisation, il en peint deux copies à Saint-Rémy, dont une plus petite pour sa mère et sa sœur.",
+"insp": "En 2016, l’Art Institute de Chicago a reconstitué la chambre en vrai et l’a proposée à la location sur Airbnb."
+},
+"p41": {
+"expl": "Van Gogh relève ici un défi : peindre la nuit, sur place, à la lumière des lampes à gaz. C’est son premier tableau avec un ciel étoilé, un an avant « La Nuit étoilée ». Il écrit à sa sœur qu’il a peint une nuit sans noir, seulement avec du bleu, du violet et du vert. Le jaune vif de la terrasse s’oppose au bleu profond du ciel. Le café existe toujours et s’appelle aujourd’hui « Café Van Gogh ». Le tableau est au musée Kröller-Müller, aux Pays-Bas."
+},
+"p42": {
+"expl": "Munch raconte qu’en se promenant au coucher du soleil, il a ressenti « un cri infini qui traversait la nature ». Il peint une figure au visage de fantôme, les mains sur les oreilles, sous un ciel rouge sang. Ce n’est plus le monde qu’il représente, mais l’angoisse elle-même : le tableau annonce l’expressionnisme. Il en existe plusieurs versions ; deux ont été volées, en 1994 et en 2004, puis retrouvées. En 2012, une version au pastel s’est vendue près de 120 millions de dollars. C’est devenu l’image universelle de l’angoisse moderne.",
+"insp": "Le masque du tueur des films « Scream » (1996) en est inspiré ; l’émoji « visage qui hurle de peur » 😱 le reprend ; Andy Warhol l’a décliné en sérigraphies."
+},
+"p43": {
+"expl": "Au sommet de sa « période dorée », Klimt peint un couple enlacé, enveloppé d’un manteau couvert de feuilles d’or. Il s’inspire des mosaïques byzantines de Ravenne, qu’il avait admirées en Italie. L’homme est couvert de motifs géométriques, la femme de fleurs et de cercles. À Vienne, au moment où Klimt est critiqué pour ses œuvres jugées indécentes, l’État autrichien achète le tableau avant même qu’il soit terminé. Il est devenu le symbole de l’Art nouveau viennois. Il est au Belvédère, à Vienne."
+},
+"p44": {
+"expl": "Dalí raconte que l’idée des montres molles lui est venue en regardant un camembert coulant au soleil. Le temps, que l’on croit rigide, devient ici souple et déformable, comme dans les rêves. Peint en 1931, ce petit tableau devient aussitôt l’emblème du surréalisme et de la « méthode paranoïaque-critique » de Dalí, qui veut peindre les images de l’inconscient avec une précision photographique. Il est au MoMA de New York.",
+"insp": "Les montres molles sont reprises dans d’innombrables parodies, des Simpson à la publicité."
+},
+"p45": {
+"expl": "Magritte peint une pipe très réaliste, avec en dessous l’inscription « Ceci n’est pas une pipe ». Et il a raison : ce n’est qu’une image de pipe, on ne peut pas la fumer. Ce tableau simple pose une question vertigineuse sur le rapport entre les mots, les images et les choses. Il est devenu l’une des œuvres les plus citées de l’art du XXe siècle et annonce l’art conceptuel, où l’idée compte plus que l’objet. Il est au musée d’art du comté de Los Angeles.",
+"insp": "Le philosophe Michel Foucault lui consacre un essai, « Ceci n’est pas une pipe » (1973)."
+},
+"p46": {
+"expl": "Magritte expliquait : « Tout ce que nous voyons cache une autre chose, nous voulons toujours voir ce qui est caché par ce que nous voyons. » Cette frustration du regard en fait l’une des images surréalistes les plus célèbres. Il le peint en 1964, trois ans avant sa mort, comme un autoportrait. L’homme au chapeau melon, figure anonyme du bourgeois, revient dans des dizaines de ses tableaux : c’est devenu sa signature. Le tableau appartient à une collection privée.",
+"insp": "Le film « L’Affaire Thomas Crown » (1999), dont la scène finale au musée multiplie les hommes au chapeau melon ; on le retrouve aussi dans de nombreuses pochettes d’albums et publicités."
+},
+"p47": {
+"expl": "Frida Kahlo peint ce double autoportrait en 1939, au moment de son divorce avec le peintre Diego Rivera. À gauche, une Frida européenne en robe blanche ; à droite, une Frida mexicaine en costume traditionnel, celle que Diego aimait. Leurs cœurs à nu sont reliés par une veine ; l’une tient une pince qui arrête le sang. C’est son plus grand tableau et l’un de ses plus célèbres, parce qu’il montre ses deux identités et sa souffrance amoureuse avec une franchise rare."
+},
+"p48": {
+"expl": "Hopper peint un diner de New York la nuit : trois clients et un serveur derrière une grande vitre, sans aucune porte visible. Peint juste après l’attaque de Pearl Harbor, en 1942, le tableau capte la solitude des villes modernes et l’inquiétude d’une époque. L’Art Institute de Chicago l’achète pour 3 000 dollars la même année. C’est devenu l’image même de la solitude urbaine américaine, l’une des plus reproduites du XXe siècle. Hopper disait ne pas avoir voulu peindre la solitude, mais avoir peint « inconsciemment, peut-être, la solitude d’une grande ville ». Le décor s’inspire d’un restaurant de Greenwich Village, simplifié.",
+"insp": "Ridley Scott s’en est inspiré pour l’atmosphère de « Blade Runner » (1982) ; Gottfried Helnwein l’a parodié avec James Dean, Marilyn Monroe, Humphrey Bogart et Elvis dans « Boulevard of Broken Dreams » (1984)."
+},
+"p49": {
+"expl": "Grant Wood a vu dans l’Iowa une petite maison de style néogothique et imaginé le genre de personnes qui pourraient y vivre. Les modèles sont la sœur du peintre et son dentiste. On ne sait toujours pas si Grant Wood se moquait de l’Amérique rurale ou lui rendait hommage, et cette ambiguïté fait partie du charme. Primé en 1930 par l’Art Institute de Chicago, qui l’achète, il devient pendant la Grande Dépression un symbole des valeurs américaines. C’est l’un des tableaux les plus parodiés au monde.",
+"insp": "La photographie « American Gothic, Washington » de Gordon Parks (1942), avec une femme de ménage noire, Ella Watson ; d’innombrables parodies dans la publicité et les dessins animés."
+},
+"p50": {
+"expl": "Warhol peint 32 toiles, une pour chaque saveur de soupe Campbell vendue à l’époque. Exposées en 1962 à Los Angeles, alignées sur des étagères comme dans un supermarché, elles déroutent : un produit banal de consommation devient une œuvre d’art. Une galerie voisine se moque en exposant de vraies boîtes moins chères. Warhol disait avoir mangé cette soupe à midi pendant vingt ans. C’est l’une des œuvres fondatrices du pop art. Elles sont au MoMA de New York.",
+"insp": "En 2012, pour les 50 ans de l’œuvre, Campbell a vendu des boîtes de soupe aux étiquettes inspirées de Warhol."
+},
+"p51": {
+"expl": "Van Gogh peint ces tournesols à Arles pour décorer la chambre de Gauguin, qu’il attend avec impatience : c’est un cadeau d’amitié. Il en réalise sept versions, presque entièrement en jaune, couleur qu’il associe à la joie et à la lumière du Midi. Oser peindre jaune sur jaune était audacieux. En 1987, une version s’est vendue près de 40 millions de dollars à un assureur japonais, un record à l’époque, qui a fait exploser le marché de l’art. En 2022, des militants écologistes ont jeté de la soupe sur celle de Londres, protégée par une vitre.",
+"insp": "Gauguin a peint « Van Gogh peignant des tournesols » (1888), pendant leur séjour commun à Arles."
+},
+"p52": {
+"expl": "C’est le premier grand tableau de Van Gogh, peint aux Pays-Bas, deux ans avant sa découverte de la couleur à Paris. Une famille de paysans mange dans une pièce sombre. Il voulait montrer « des gens qui mangent leurs pommes de terre avec les mains qu’ils plongent dans le plat » : des mains qui ont travaillé la terre. Il le considérait comme son œuvre la plus réussie, mais son ami Van Rappard la critique durement, ce qui met fin à leur amitié. Le contraste avec ses tableaux colorés d’Arles le rend célèbre. Il est au musée Van Gogh d’Amsterdam."
+},
+"p53": {
+"expl": "Van Gogh peint ce champ à Auvers-sur-Oise en juillet 1890, quelques semaines avant sa mort. Il écrit à son frère avoir voulu exprimer « la tristesse, la solitude extrême ». Le ciel d’orage, les corbeaux noirs et les chemins qui ne mènent nulle part ont fait naître la légende de son « dernier tableau », celui d’un adieu. Les historiens pensent en réalité qu’il a peint d’autres toiles après. Mais la légende a fait sa célébrité. Il est au musée Van Gogh d’Amsterdam.",
+"insp": "Dans le film « Rêves » d’Akira Kurosawa (1990), un étudiant entre dans les tableaux de Van Gogh, joué par Martin Scorsese, jusqu’à ce champ où s’envolent les corbeaux."
+},
+"p54": {
+"expl": "Le 23 décembre 1888, après une violente dispute avec Gauguin, Van Gogh se coupe l’oreille gauche au rasoir et l’apporte à une jeune femme. Interné, il rentre chez lui en janvier et se peint avec son bandage. Comme il se regarde dans un miroir, le bandage apparaît sur l’oreille droite. Derrière lui, une estampe japonaise rappelle son rêve d’un Japon idéal. Cet autoportrait est célèbre parce qu’il fixe un épisode devenu légendaire de sa vie, et qu’il se montre sans fard, calme malgré la crise. Il est à la Courtauld Gallery de Londres."
+},
+"p55": {
+"expl": "Van Gogh peint ces branches fleuries en février 1890 pour la naissance de son neveu, le fils de son frère Théo, qui porte son prénom, Vincent. Les fleurs blanches sur ciel bleu, symbole de vie nouvelle, s’inspirent des estampes japonaises. Le tableau est accroché au-dessus du berceau. Ce neveu deviendra un acteur clé de la création du musée Van Gogh d’Amsterdam, où le tableau est conservé. C’est l’une des œuvres les plus sereines de l’artiste, peinte à l’asile de Saint-Rémy. Elle est aujourd’hui l’un des motifs les plus reproduits au monde."
+},
+"p56": {
+"expl": "Le docteur Gachet, médecin et peintre amateur, soigne Van Gogh à Auvers-sur-Oise dans les dernières semaines de sa vie. Van Gogh le peint mélancolique, avec une digitale, plante utilisée comme remède. Il voulait montrer « l’expression navrée de notre temps ». En 1990, la première version s’est vendue 82,5 millions de dollars à un homme d’affaires japonais : c’était alors le tableau le plus cher du monde. Depuis sa mort, on ne sait plus exactement où elle se trouve. La seconde version est au musée d’Orsay."
+},
+"p57": {
+"expl": "Van Gogh peint un café d’Arles ouvert toute la nuit, où dorment des vagabonds. Il écrit : « J’ai cherché à exprimer avec le rouge et le vert les terribles passions humaines », et ajoute que le café est un endroit « où l’on peut se ruiner, devenir fou, commettre des crimes ». Les couleurs ne décrivent plus le lieu : elles traduisent un malaise. Cette idée de la couleur comme émotion inspirera les fauves et les expressionnistes. Il est à la galerie d’art de l’université Yale."
+},
+"p58": {
+"expl": "Van Gogh peint ces iris dans le jardin de l’asile de Saint-Rémy, dès sa première semaine d’internement, en mai 1889. Il appelait la peinture « le paratonnerre de sa maladie ». L’influence des estampes japonaises se voit dans les contours nets et le cadrage. En 1987, le tableau se vend 53,9 millions de dollars à un homme d’affaires australien, record mondial, mais celui-ci ne peut pas payer. Le Getty Museum de Los Angeles l’a racheté en 1990."
+},
+"p59": {
+"expl": "Van Gogh peint l’église d’Auvers-sur-Oise en juin 1890, un mois avant sa mort. Le bâtiment semble onduler, comme vivant, sous un ciel bleu de cobalt presque nocturne. Le chemin se divise en deux devant une paysanne. On y voit souvent une méditation sur le doute et la religion, que Van Gogh, fils de pasteur, avait abandonnée. Ce tableau visionnaire, aux formes déformées, annonce l’expressionnisme. Il écrit à sa sœur que l’église paraît « violacée » contre un ciel « d’un bleu profond et simple », et qu’il retrouve là les études qu’il avait faites de l’église de Nuenen, aux Pays-Bas. Il est au musée d’Orsay.",
+"insp": "Dans l’épisode de Doctor Who « Vincent et le Docteur » (2010), une créature invisible apparaît à la fenêtre de l’église, et c’est ce détail qui pousse le Docteur à rencontrer Van Gogh."
+},
+"p60": {
+"expl": "Van Gogh peint le Rhône la nuit, à Arles, directement sur place, à la lumière des réverbères à gaz. Il rêvait depuis longtemps de peindre un ciel étoilé : on y reconnaît la Grande Ourse. Les reflets jaunes des lampes dans l’eau répondent aux étoiles. C’est l’un des premiers tableaux de nuit peints en extérieur, une prouesse à l’époque. Il est exposé en 1889 au Salon des indépendants. Moins célèbre que « La Nuit étoilée », il en est l’ancêtre, plus calme et plus réaliste. Il est au musée d’Orsay."
+},
+"p61": {
+"expl": "C’est l’un des manifestes de la peinture en plein air. Monet peint dehors, vite, pour saisir le vent qui fait flotter le voile et l’herbe. Ce n’est pas un portrait : les visages sont à peine esquissés. Ce qui compte, c’est la lumière d’un instant. Ce tableau résume l’impressionnisme. Camille meurt en 1879 ; en 1886, Monet reprend le même sujet avec une autre jeune femme, sans visage du tout. La version de 1875 est à Washington."
+},
+"p62": {
+"expl": "Monet loue un appartement près de la gare Saint-Lazare et peint douze vues de la gare. Selon Renoir, il aurait convaincu le chef de gare de faire chauffer les locomotives pour avoir plus de fumée. Pour la première fois, un peintre fait d’une gare, symbole de la modernité industrielle, un sujet digne d’un tableau. La vapeur bleue et la lumière filtrée par la verrière deviennent presque abstraites. Sept de ces toiles sont présentées à l’exposition impressionniste de 1877. Celle-ci est au musée d’Orsay."
+},
+"p63": {
+"expl": "Monet loue une chambre face à la cathédrale de Rouen et peint sa façade plus de trente fois, à toutes les heures et par tous les temps. Le sujet n’est plus la cathédrale mais la lumière qui la transforme. En 1895, vingt de ces toiles sont exposées ensemble : Clemenceau, son ami, publie un article intitulé « La révolution des cathédrales ». Peindre une série du même motif est une idée neuve, qui annonce l’art du XXe siècle. Cinq versions sont au musée d’Orsay.",
+"insp": "Roy Lichtenstein a repris la série en points de trame avec ses « Cathédrales de Rouen » (1969)."
+},
+"p64": {
+"expl": "Monet, passionné d’estampes japonaises, fait construire dans son jardin de Giverny un pont de bois en arc, au-dessus du bassin aux nymphéas qu’il a créé en détournant une rivière. Il le peint une douzaine de fois en 1899, puis à nouveau à la fin de sa vie, quand la cataracte lui fait voir les couleurs en rouge et brun : ces dernières versions sont presque abstraites. Le pont est devenu le symbole de Giverny, qui attire aujourd’hui des centaines de milliers de visiteurs."
+},
+"p65": {
+"expl": "Monet peint 25 toiles de meules de blé près de chez lui, à Giverny, du matin au soir et de l’été à l’hiver. Exposées ensemble en 1891, elles connaissent un immense succès. En 1896, à Moscou, le jeune Vassily Kandinsky voit l’une d’elles et ne reconnaît pas le sujet : il comprend que la couleur peut se suffire à elle-même. Cette révélation le conduit vers l’abstraction. En 2019, une « Meule » s’est vendue 110,7 millions de dollars, record pour Monet."
+},
+"p66": {
+"expl": "Monet peint un paysage de neige près d’Étretat, avec une seule pie posée sur une barrière. Il remarque ce que personne ne peignait : les ombres sur la neige ne sont pas grises, mais bleues et violettes. Le tableau est refusé au Salon de 1869, jugé trop audacieux. Il est aujourd’hui l’un des paysages de neige les plus célèbres et l’un des tableaux préférés des visiteurs du musée d’Orsay, qui l’a acquis en 1984. Monet peignait la neige en plein air, malgré le froid : un journaliste raconte l’avoir vu en Normandie, emmitouflé dans trois manteaux, une chaufferette aux pieds."
+},
+"p67": {
+"expl": "Lors de séjours à Londres, Monet peint le palais de Westminster depuis une chambre de l’hôpital Saint-Thomas, de l’autre côté de la Tamise. Il est fasciné par le fameux brouillard londonien, épaissi par la fumée du charbon, qui dissout les formes. Il réalise une vingtaine de versions et en termine plusieurs de mémoire à Giverny. Le monument gothique devient une silhouette fantomatique dans un ciel orange ou violet : c’est la lumière, pas le bâtiment, qui est le vrai sujet."
+},
+"p68": {
+"expl": "Renoir peint ce tableau dans le jardin de son atelier de Montmartre. Le soleil passe à travers les feuilles et pose des taches de lumière sur la robe et le sol. Exposé en 1877, le tableau est moqué par les critiques, qui voient ces taches comme des « taches de graisse ». C’est pourtant ce jeu de lumière qui fait sa célébrité aujourd’hui. Le peintre Caillebotte l’a acheté et légué à l’État. Il est au musée d’Orsay."
+},
+"p69": {
+"expl": "Ce tableau est célèbre parce qu’on y voit Renoir changer de style. Il commence la partie droite vers 1881, en touches douces et impressionnistes. Il revient à la toile quatre ans plus tard et peint la partie gauche dans un style plus net et plus dessiné, au moment où il doute de l’impressionnisme. On le remarque aussi aux vêtements : la mode a changé entre les deux campagnes ! Le tableau montre ainsi une « crise » artistique en direct. Il est à la National Gallery de Londres."
+},
+"p70": {
+"expl": "Le tableau doit une partie de sa célébrité à son modèle. La danseuse est Suzanne Valadon, alors modèle, qui deviendra elle-même une peintre importante et la mère du peintre Maurice Utrillo. Le tableau fait partie d’une série de trois danses, avec « Danse à la ville » et « Danse à la campagne ». Il capte l’élan et la joie des fêtes populaires de la Belle Époque. Il est au musée des Beaux-Arts de Boston."
+},
+"p71": {
+"expl": "Degas fait poser deux amis, l’actrice Ellen Andrée et le graveur Marcellin Desboutin, dans un café de Pigalle. Exposé à Londres en 1893, le tableau fait scandale : la critique y voit une leçon de morale sur l’alcoolisme et la déchéance. Les deux modèles sont même soupçonnés d’être alcooliques, et Degas doit préciser qu’il ne s’agit que d’une mise en scène. L’absinthe, la « fée verte », sera interdite en France en 1915. Le tableau est devenu le symbole de la solitude et des ravages de l’alcool. Il est au musée d’Orsay."
+},
+"p72": {
+"expl": "Degas montre une danseuse de l’Opéra de Paris en pleine représentation, vue depuis une loge. Mais derrière le décor, un homme en habit noir l’observe : c’est un « abonné », un riche spectateur qui avait accès aux coulisses. À l’époque, les jeunes danseuses, souvent pauvres, étaient soumises à ces protecteurs. Derrière la grâce, le tableau montre une réalité sociale dure. Ce pastel est l’une des œuvres les plus célèbres de Degas. Il est au musée d’Orsay."
+},
+"p73": {
+"expl": "C’est l’un des premiers tableaux à montrer des ouvriers des villes au travail, sans les embellir. Le tableau est refusé au Salon de 1875 : on juge « vulgaire » de représenter des travailleurs manuels de manière aussi réaliste. Caillebotte l’expose l’année suivante avec les impressionnistes. Il a aussi joué un rôle clé : riche, il achetait les tableaux de ses amis et en a légué une grande partie à l’État. Le tableau est au musée d’Orsay."
+},
+"p74": {
+"expl": "Caillebotte peint un carrefour du nouveau Paris du baron Haussmann, avec ses larges avenues et ses immeubles réguliers. Les passants élégants se croisent sous leurs parapluies sans se regarder. Le cadrage, avec un homme coupé à droite, ressemble à une photographie. Le tableau est présenté à l’exposition impressionniste de 1877, que Caillebotte finance lui-même. Il est devenu une image emblématique de la ville moderne et de l’anonymat. Issu d’une famille très riche, Caillebotte n’avait pas besoin de vendre : il pouvait se permettre ce format immense, de plus de deux mètres de haut. Il est à l’Art Institute de Chicago."
+},
+"p75": {
+"expl": "Cézanne a peint la montagne Sainte-Victoire, près d’Aix-en-Provence, plus de quatre-vingts fois, à l’huile et à l’aquarelle. Il ne cherche pas à la copier, mais à construire le paysage par des touches de couleur posées comme des briques. Il écrit qu’il faut « traiter la nature par le cylindre, la sphère, le cône ». Cette phrase et ces tableaux inspirent directement le cubisme de Picasso et Braque, puis l’abstraction. La montagne est devenue le symbole de Cézanne et de sa recherche obstinée."
+},
+"p76": {
+"expl": "C’est le plus grand tableau de Cézanne, auquel il travaille pendant sept ans jusqu’à sa mort. Des femmes nues se baignent sous des arbres qui forment une voûte, comme une cathédrale. Les corps sont simplifiés en volumes, sans recherche de beauté classique. Exposée en 1907, lors d’une rétrospective Cézanne à Paris, cette œuvre bouleverse les jeunes peintres : Picasso peint « Les Demoiselles d’Avignon » la même année, et Matisse s’en inspire aussi. Elle est au musée d’art de Philadelphie."
+},
+"p77": {
+"expl": "Cézanne disait : « Je veux étonner Paris avec une pomme. » Dans cette nature morte, la table penche, les fruits semblent vus de plusieurs points de vue à la fois, et les plis des tissus créent des montagnes. Cézanne abandonne la perspective classique, qui montrait les objets d’un seul point de vue. Cette idée sera au cœur du cubisme. Le tableau, l’une de ses natures mortes les plus ambitieuses, montre qu’un sujet modeste peut révolutionner la peinture. Il est au musée d’Orsay."
+},
+"p78": {
+"expl": "Gauguin peint à Tahiti cette immense frise qu’il considère comme son testament, au moment où il traverse la maladie, la misère et le deuil de sa fille Aline. Elle se lit de droite à gauche : de la naissance, avec un nouveau-né, à la mort, avec une vieille femme, en passant par un homme qui cueille un fruit au centre. Le titre pose les grandes questions de l’existence humaine. Le tableau est célèbre comme le plus ambitieux de Gauguin et un symbole de sa quête d’un paradis perdu. Il est au musée des Beaux-Arts de Boston."
+},
+"p79": {
+"expl": "À Pont-Aven, en Bretagne, Gauguin peint des paysannes qui, après la messe, voient la scène biblique de Jacob luttant avec l’ange. Il rompt avec l’impressionnisme : le sol devient rouge vif, sans perspective, les formes sont cernées de noir comme dans un vitrail. Il ne peint plus ce qu’il voit, mais une vision intérieure. Ce style, le synthétisme, inspire les peintres nabis puis les fauves. Gauguin a voulu offrir le tableau à une église voisine, mais le curé l’a refusé. Il est à Édimbourg."
+},
+"p80": {
+"expl": "Gauguin s’inspire d’un vieux crucifix en bois d’une chapelle près de Pont-Aven et place le Christ dans la campagne bretonne d’automne, entouré de paysannes en prière. Il le peint en jaune vif, une couleur arbitraire, et simplifie les formes. Cette façon de mêler la foi populaire bretonne et une peinture audacieuse en fait une œuvre clé du symbolisme et du synthétisme. Gauguin l’a ensuite placé derrière lui dans un autoportrait. Il est à Buffalo, aux États-Unis."
+},
+"p81": {
+"expl": "Ce tableau date des premiers mois de Gauguin à Tahiti, en 1891. Il cherchait un paradis loin de la civilisation européenne. Les formes sont plates, les couleurs vives, les visages pensifs. Il est célèbre comme l’une des images fondatrices du primitivisme, qui inspirera Matisse et Picasso. Aujourd’hui, il fait aussi débat : on y voit le regard d’un colonisateur sur un Tahiti rêvé et sur de très jeunes femmes. Gauguin y reste deux ans, revient à Paris où son exposition est un échec, puis repart pour toujours en Polynésie en 1895. Il est au musée d’Orsay."
+},
+"p82": {
+"expl": "Toulouse-Lautrec, habitué du cabaret de Montmartre, peint ses amis attablés et, au fond, la danseuse La Goulue. Au premier plan, le visage d’une femme semble vert sous l’éclairage électrique, comme un masque. Lautrec s’est représenté lui-même au fond, petit homme à côté de son grand cousin. Ses affiches et ses tableaux ont fait du Moulin Rouge un mythe. Atteint d’une maladie des os qui avait stoppé sa croissance, Lautrec vivait au cœur de Montmartre et peignait ses cabarets, ses danseuses et ses maisons closes sans jugement, en témoin de la nuit parisienne. Le tableau est à l’Art Institute de Chicago.",
+"insp": "Le film « Moulin Rouge ! » de Baz Luhrmann (2001), où John Leguizamo joue Toulouse-Lautrec, et celui de John Huston (1952), consacré au peintre."
+},
+"p83": {
+"expl": "C’est le dernier tableau de Seurat, resté inachevé à sa mort brutale, à 31 ans, en 1891. Il applique une théorie scientifique selon laquelle les lignes qui montent expriment la joie. L’écuyère, le clown et le public sont peints en points de couleur, dans des formes presque géométriques. Le tableau était exposé au Salon des indépendants quand Seurat est mort. Ses figures stylisées annoncent l’art du XXe siècle et l’affiche. Il est au musée d’Orsay."
+},
+"p84": {
+"expl": "Seurat, 24 ans, peint des ouvriers qui se reposent au bord de la Seine, face aux cheminées des usines. Le tableau est refusé au Salon officiel de 1884. Il est alors exposé au premier Salon des indépendants, que Seurat aide à fonder, ouvert à tous les artistes sans jury. Il prépare déjà le pointillisme de « La Grande Jatte », dont l’île est visible en face, avec ses bourgeois. Il est à la National Gallery de Londres."
+},
+"p85": {
+"expl": "C’est le dernier tableau d’Henri Rousseau, dit le Douanier, ancien employé de l’octroi et peintre autodidacte, longtemps moqué pour sa naïveté. Il n’a jamais voyagé : ses jungles viennent des serres du Jardin des plantes de Paris. Ici, une femme nue sur un divan semble rêver la forêt. Rousseau était admiré par Picasso, qui organise en 1908 un banquet en son honneur. Les surréalistes voient en lui un précurseur. Le tableau est au MoMA de New York."
+},
+"p86": {
+"expl": "Rousseau propose le tableau à sa ville natale, Laval, qui le refuse. Oublié, il est redécouvert en 1923 et l’écrivain Jean Cocteau le célèbre. Cette scène calme et étrange, comme un rêve, fascine les surréalistes. Elle est devenue l’une des images les plus célèbres de la peinture naïve. Rousseau décrit lui-même la scène : une joueuse de mandoline, épuisée, s’est endormie près de sa cruche ; un lion passe par hasard et la flaire sans la dévorer, grâce à l’effet de la lune. Elle est au MoMA de New York."
+},
+"p87": {
+"expl": "C’est le premier tableau de jungle de Rousseau, exposé en 1891 au Salon des indépendants. Un tigre surgit dans une forêt balayée par une tempête et un éclair. Les critiques se moquent de cette peinture jugée enfantine ; seul le peintre Félix Vallotton le défend. Rousseau, qui n’a jamais vu de jungle, invente un monde à partir des jardins botaniques et des livres illustrés. Rousseau, qui commence à peindre tard, n’a jamais pris de cours : son style « naïf », sans perspective savante, sera admiré plus tard par Picasso et les avant-gardes. Il est à la National Gallery de Londres."
+},
+"p88": {
+"expl": "Le tableau est commandé par la mère du peintre Robert Delaunay, qui raconte à Rousseau ses souvenirs d’un voyage en Inde. Une silhouette noire joue de la flûte au clair de lune, et les serpents sortent de la jungle pour l’écouter. L’atmosphère mystérieuse, presque magique, et la précision des plantes font de ce tableau un chef-d’œuvre de l’art naïf, admiré par les avant-gardes. Le tableau a appartenu au couturier Jacques Doucet, grand collectionneur d’avant-garde, qui le lègue au Louvre en 1936. Il est au musée d’Orsay."
+},
+"p89": {
+"expl": "Klimt peint Adele Bloch-Bauer, épouse d’un riche industriel viennois, dans un décor entièrement doré. En 1938, les nazis s’emparent de la collection de la famille, juive. Après la guerre, le tableau reste au Belvédère de Vienne. Sa nièce, Maria Altmann, réfugiée aux États-Unis, attaque l’Autriche en justice et gagne en 2006. Le tableau est vendu 135 millions de dollars, record de l’époque, à Ronald Lauder, qui l’expose à la Neue Galerie de New York. Il est devenu un symbole des œuvres spoliées pendant la Shoah.",
+"insp": "Le film « La Femme au tableau » (2015), avec Helen Mirren dans le rôle de Maria Altmann."
+},
+"p90": {
+"expl": "Ce motif d’arbre aux branches en spirales dorées fait partie d’une grande frise en mosaïque créée par Klimt pour la salle à manger du palais Stoclet, à Bruxelles. Le palais est une « œuvre d’art totale », où architecture, mobilier et décor ont été pensés ensemble par des artistes viennois. L’arbre relie la terre et le ciel, symbole du cycle de la vie. Les dessins préparatoires sont à Vienne. Ce motif est devenu l’un des plus reproduits de l’Art nouveau."
+},
+"p91": {
+"expl": "Klimt représente les trois âges de la vie : un bébé endormi, une jeune mère, et une vieille femme nue au corps fatigué, qui cache son visage. Montrer ainsi la vieillesse sans l’embellir, à côté de la beauté, est audacieux. Il s’inspire d’une sculpture de Rodin. Le tableau reçoit une médaille d’or à Rome en 1911. Il est devenu une méditation célèbre sur le temps qui passe. Il est à la Galerie nationale d’art moderne de Rome."
+},
+"p92": {
+"expl": "Klimt peint l’héroïne biblique, qui a tranché la tête du général Holopherne pour sauver son peuple, comme une femme fatale au regard extatique, à demi dénudée. Le mélange d’érotisme et de violence choque la Vienne de 1901. On l’a souvent confondue avec Salomé. Le cadre doré, réalisé par le frère de Klimt, porte le titre gravé. Le tableau est emblématique de la Sécession viennoise, qui voulait libérer l’art des conventions. Il est au Belvédère, à Vienne."
+},
+"p93": {
+"expl": "Le collectionneur russe Sergueï Chtchoukine commande à Matisse deux grands panneaux, « La Danse » et « La Musique », pour l’escalier de sa maison de Moscou. Avec seulement trois couleurs, le rouge des corps, le vert et le bleu, Matisse crée une ronde pleine d’énergie primitive. Exposée à Paris en 1910, l’œuvre est moquée. Chtchoukine hésite à cause de la nudité, puis l’accepte. Après la Révolution russe de 1917, elle est confisquée par l’État. Elle est au musée de l’Ermitage, à Saint-Pétersbourg ; une première version est au MoMA."
+},
+"p94": {
+"expl": "Matisse avait d’abord peint ce tableau en bleu et vert. Avant de le livrer au collectionneur Chtchoukine, il repeint tout en rouge. Le résultat est révolutionnaire : la nappe et le mur, du même rouge et couverts des mêmes motifs, se confondent, et la profondeur disparaît. La toile devient une surface décorative, comme un tapis. Cette liberté totale de la couleur est l’un des grands apports de Matisse à l’art moderne. Le tableau est à l’Ermitage."
+},
+"p95": {
+"expl": "Matisse peint sa femme Amélie avec des couleurs violentes et arbitraires : du vert sur le visage, du bleu, du rouge. Au Salon d’automne de 1905, les œuvres de Matisse et de ses amis sont réunies dans une même salle. Le critique Louis Vauxcelles, voyant une sculpture classique au milieu, parle de « Donatello parmi les fauves ». Le mot donne son nom au fauvisme. Le tableau est acheté par les collectionneurs américains Leo et Gertrude Stein. Il est au musée d’art moderne de San Francisco."
+},
+"p96": {
+"expl": "Matisse peint un paradis où des personnages nus dansent, s’enlacent ou jouent de la musique, dans des couleurs éclatantes. Présenté en 1906, il fait scandale, même chez les peintres d’avant-garde : Signac le critique sévèrement. Le jeune Picasso, piqué par ce succès, répond l’année suivante avec « Les Demoiselles d’Avignon » : c’est le début de la rivalité la plus célèbre de l’art moderne. Le tableau est à la fondation Barnes de Philadelphie, qui ne le prête jamais.",
+"insp": "La ronde à l’arrière-plan sera le point de départ de « La Danse » (1910)."
+},
+"p97": {
+"expl": "C’est le grand tableau de la période bleue de Picasso, peint à Barcelone. Un couple nu fait face à une mère qui tient un bébé. L’homme a les traits de Carlos Casagemas, ami intime de Picasso, mort tragiquement en 1901 après un chagrin d’amour. Les radiographies montrent que Picasso s’était d’abord représenté lui-même à sa place. Le bleu froid exprime la tristesse, la pauvreté et le deuil. Le tableau est au musée d’art de Cleveland."
+},
+"p98": {
+"expl": "Pendant sa période bleue, Picasso, pauvre et marqué par la mort de son ami Casagemas, peint un vieux mendiant aveugle à Barcelone. Son corps maigre et allongé rappelle les figures du Greco. La guitare brune est la seule tache chaude dans un monde bleu. Les radiographies ont révélé, sous la peinture, le visage d’une femme : faute d’argent, Picasso réutilisait ses toiles. Les années bleues sont les plus pauvres de sa vie : on raconte qu’il brûlait parfois ses dessins pour se chauffer. Le tableau est à l’Art Institute de Chicago.",
+"insp": "Le poète américain Wallace Stevens s’en inspire pour « L’Homme à la guitare bleue » (1937), qui inspirera à son tour une série de gravures de David Hockney (1977)."
+},
+"p99": {
+"expl": "Picasso, 24 ans, vit à Montmartre au Bateau-Lavoir, dans la misère. Il peint un jeune garçon du quartier, une pipe à la main ; il ajoute plus tard la couronne de fleurs. C’est la période rose, plus douce que la bleue. Le tableau est surtout célèbre pour son prix : vendu 104 millions de dollars en 2004, il est le premier tableau à dépasser 100 millions aux enchères. Picasso le peint à l’époque où il fréquente le cirque Medrano, où il découvre acrobates et arlequins, ses sujets favoris de la période rose. Il appartient à une collection privée."
+},
+"p100": {
+"expl": "Le modèle est la photographe Dora Maar, compagne de Picasso. Le tableau est peint juste après « Guernica », où une mère pleurait son enfant mort. Le visage est découpé en formes anguleuses de couleurs vives ; elle mord son mouchoir. Picasso disait que Dora était pour lui « la femme qui pleure ». Ce tableau est devenu l’image de la douleur moderne et de la guerre. Il est à la Tate Modern de Londres ; une autre version a été volée à Melbourne en 1986, puis restituée."
+},
+"p101": {
+"expl": "Picasso peint deux versions de ce tableau le même été, à Fontainebleau. C’est l’un des sommets du cubisme dit « synthétique » : les personnages sont faits de grands aplats de couleur assemblés comme des morceaux de papier découpé. On y voit souvent un hommage à ses amis : Pierrot serait le poète Apollinaire, mort en 1918, le moine Max Jacob, qui s’était retiré dans un monastère, et Arlequin Picasso lui-même. Derrière la gaieté, c’est donc peut-être un adieu à la bohème de sa jeunesse. Une version est au MoMA, l’autre à Philadelphie."
+},
+"p102": {
+"expl": "Kandinsky est l’un des inventeurs de la peinture abstraite. Dès 1911, dans son livre « Du spirituel dans l’art », il compare la peinture à la musique : les couleurs et les formes doivent toucher l’âme comme des notes. En 1923, alors qu’il enseigne au Bauhaus, école d’art moderne allemande, il peint cette composition faite de cercles, de lignes et de triangles. Il la considérait comme l’aboutissement de son œuvre d’après-guerre. Elle est au musée Guggenheim de New York."
+},
+"p103": {
+"expl": "Malevitch expose ce carré noir en décembre 1915 à Petrograd, accroché en hauteur dans un coin de la salle, la place traditionnelle des icônes dans les maisons russes. C’est un manifeste : il veut réduire la peinture à rien, au « zéro des formes », et fonde le suprématisme. Le tableau a fait scandale et reste l’une des œuvres les plus discutées du XXe siècle. En 2015, des analyses ont révélé sous la peinture une inscription reprenant une plaisanterie raciste de l’humoriste Alphonse Allais, auteur d’un monochrome noir en 1897. Il est à la galerie Tretiakov de Moscou."
+},
+"p104": {
+"expl": "Mondrian réduit la peinture à l’essentiel : des lignes noires droites, du blanc, et les trois couleurs primaires. Avec le mouvement néerlandais De Stijl, il cherche une harmonie universelle, valable pour l’art comme pour l’architecture et les objets. Ces compositions, qu’il appelle « néoplasticisme », semblent simples mais l’équilibre des surfaces est calculé avec une précision extrême. Elles ont influencé le design, la mode et l’architecture du XXe siècle. Cette version est au Kunsthaus de Zurich.",
+"insp": "La robe Mondrian d’Yves Saint Laurent (1965), devenue une icône de la mode, et de nombreux objets, affiches et pochettes de disques."
+},
+"p105": {
+"expl": "Fuyant la guerre, Mondrian s’installe à New York en 1940. Il découvre une ville quadrillée et se passionne pour le jazz et le boogie-woogie. Dans ce tableau, il abandonne ses lignes noires : des lignes jaunes ponctuées de petits carrés colorés évoquent les rues de Manhattan, les feux de circulation et le rythme saccadé de la musique. C’est son dernier tableau achevé ; il meurt en 1944. Il montre qu’un peintre de 70 ans peut encore se réinventer. Il est au MoMA de New York."
+},
+"p106": {
+"expl": "Duchamp décompose un corps en mouvement en formes superposées, comme dans les photographies de mouvement d’Étienne-Jules Marey. Même les cubistes refusent le tableau au Salon des indépendants de 1912 et lui demandent de changer le titre. Mais c’est en 1913, à l’Armory Show de New York, qu’il fait scandale : un critique le compare à « une explosion dans une fabrique de tuiles ». Le tableau rend Duchamp célèbre aux États-Unis. Peu après, il abandonne la peinture pour inventer les « ready-made ». Il est au musée d’art de Philadelphie."
+},
+"p107": {
+"expl": "Arrivé à Paris en 1910, le jeune Chagall peint les souvenirs de son village natal près de Vitebsk, en Russie : une vache, une paysanne qui trait, des maisons, dont certaines la tête en bas. Il mêle les formes cubistes qu’il découvre à Paris et l’imaginaire de la culture juive d’Europe de l’Est. Le poète Apollinaire qualifie son art de « surnaturel ». Ce mélange de rêve et de nostalgie, sans logique, annonce le surréalisme. Le tableau est au MoMA de New York."
+},
+"p108": {
+"expl": "Le 7 juillet 1915, Bella Rosenfeld apporte des fleurs à Chagall pour son anniversaire, quelques semaines avant leur mariage. Il peint la scène aussitôt : il flotte dans les airs et se tord le cou pour l’embrasser, elle-même semble décoller. L’amour fait littéralement s’envoler. Ce tableau est devenu l’une des images les plus célèbres de l’amour dans l’art moderne, et Bella restera la muse de Chagall toute sa vie. Il est au MoMA de New York."
+},
+"p109": {
+"expl": "Ces hommes au chapeau melon ressemblent tous à Magritte, qui s’habillait toujours ainsi. Tombent-ils comme la pluie, montent-ils, ou restent-ils immobiles ? Le titre fait référence à Golconde, ville indienne célèbre pour ses mines de diamants, symbole de richesse. Le tableau évoque l’uniformité de la société moderne et l’anonymat des individus. Il est devenu l’une des images surréalistes les plus reconnaissables. Magritte voulait que ses titres ne décrivent pas l’image : ses amis poètes l’aidaient à les choisir, comme des énigmes à part entière. Il est à la Menil Collection de Houston."
+},
+"p110": {
+"expl": "Le jour et la nuit coexistent : c’est impossible, et pourtant le tableau semble parfaitement calme. Il en a peint plus d’une quinzaine de versions. Magritte écrivait que cette évocation de la nuit et du jour avait le pouvoir « de nous surprendre et de nous enchanter », pouvoir qu’il appelait la poésie. En 2022, une version s’est vendue près de 80 millions de dollars, record pour Magritte. Ce paradoxe, peint sans aucun effet spectaculaire, résume le surréalisme de Magritte : ce sont les choses ordinaires qui deviennent mystérieuses.",
+"insp": "William Friedkin s’en est inspiré pour l’affiche du film « L’Exorciste » (1973), où un prêtre se tient sous un réverbère devant une maison."
+},
+"p111": {
+"expl": "Dans ce baiser à travers un drap, le désir est là, mais le contact est impossible. On a souvent rapproché le tableau d’un drame vécu par Magritte enfant : sa mère s’est noyée dans la Sambre et a été retrouvée la chemise de nuit sur le visage. Magritte refusait cette lecture. Ce tableau énigmatique sur l’amour et l’incommunicabilité est l’un des plus célèbres du surréalisme. Une version est au MoMA de New York."
+},
+"p112": {
+"expl": "Dalí s’inspire de l’éléphant portant un obélisque, sculpté par le Bernin à Rome. Le contraste entre le poids des animaux et la fragilité de leurs pattes crée un malaise. Ces éléphants deviennent un motif récurrent de Dalí. Le tableau illustre sa « méthode paranoïaque-critique », qui consiste à peindre les visions du délire avec une précision réaliste. Ici, ils traversent le désert au coucher du soleil, comme une procession de rêve. On les retrouve dans « La Tentation de saint Antoine » (1946), où ils défilent devant le saint."
+},
+"p113": {
+"expl": "Le titre, très long, raconte un rêve de Gala, l’épouse de Dalí : une abeille vole autour d’une grenade et, juste avant le réveil, sa piqûre devient une baïonnette. Dalí s’inspire des théories de Freud, qui expliquait que les sensations extérieures se transforment en images dans les rêves. Les tigres surgissent d’un poisson sorti d’une grenade ; l’éléphant aux pattes fines vient du Bernin. Dalí appelait ses tableaux des « photographies de rêve peintes à la main ». Il est au musée Thyssen-Bornemisza de Madrid."
+},
+"p114": {
+"expl": "Dalí s’inspire d’un petit dessin du mystique espagnol saint Jean de la Croix, qui avait vu le Christ en croix d’en haut. Il peint le Christ sans clous ni sang, flottant au-dessus d’un port de Catalogne. La ville de Glasgow l’achète en 1952 pour une somme jugée scandaleuse à l’époque. En 1961, un visiteur le lacère avec une pierre ; il est restauré. Le tableau est aujourd’hui l’un des préférés des Écossais. Il est au musée Kelvingrove de Glasgow."
+},
+"p115": {
+"expl": "À 18 ans, Frida Kahlo est gravement blessée dans un accident de bus : une barre de fer lui traverse le corps. Elle subira plus de trente opérations. En 1944, obligée de porter un corset d’acier, elle se peint le corps ouvert, la colonne vertébrale remplacée par une colonne antique brisée, la peau percée de clous, sur fond de désert. Elle pleure, mais regarde le spectateur droit dans les yeux. Ce tableau est devenu le symbole de sa résilience face à la douleur. Il est au musée Dolores Olmedo, à Mexico."
+},
+"p116": {
+"expl": "Frida Kahlo peint cet autoportrait en 1940, après son divorce avec le peintre Diego Rivera. Le collier d’épines rappelle la couronne du Christ ; le colibri mort qui y pend est, au Mexique, un porte-bonheur amoureux. Le singe, cadeau de Rivera, et le chat noir, symbole de malchance, l’encadrent. Mélange de religion catholique, de traditions mexicaines et de souffrance personnelle, ce tableau résume son art. Avec ses sourcils joints et son regard frontal, elle crée une image d’elle-même devenue une icône mondiale, reproduite sur d’innombrables objets. Il est au Harry Ransom Center, à Austin."
+},
+"p117": {
+"expl": "Pollock pose sa toile au sol et fait couler ou projeter la peinture avec un bâton, en tournant autour : c’est le « dripping ». Il disait être « dans » le tableau. En 1950, les photos et le film d’Hans Namuth le montrant au travail le rendent célèbre ; le magazine Life se demandait déjà s’il était le plus grand peintre vivant des États-Unis. On voit ses empreintes de mains en haut de la toile. Cette « peinture d’action » fait de New York la nouvelle capitale de l’art. Le tableau est à la National Gallery de Washington."
+},
+"p118": {
+"expl": "Pollock peint cette toile immense avec ses coulures colorées, traversée de huit grands poteaux bleus. En 1973, le gouvernement australien l’achète 1,3 million de dollars australiens, un record pour une œuvre américaine. C’est un scandale politique : les journaux se moquent d’une dépense jugée folle pour un « gribouillage ». L’œuvre vaut aujourd’hui des centaines de millions et est devenue la fierté de la National Gallery of Australia, à Canberra. Les poteaux bleus ont été ajoutés à la fin, imprimés avec une planche trempée de peinture, pour structurer le chaos des coulures."
+},
+"p119": {
+"expl": "Marilyn Monroe meurt en août 1962. Quelques semaines plus tard, Warhol réalise ce diptyque à partir d’une photo promotionnelle du film « Niagara » : 50 fois le même visage, en couleurs criardes à gauche, en noir et blanc de plus en plus effacé à droite. La répétition parle à la fois de la célébrité, produite en série comme un objet de consommation, et de la mort. C’est l’une des œuvres fondatrices du pop art. Elle est à la Tate Modern de Londres."
+},
+"p120": {
+"expl": "Lichtenstein agrandit une case d’une bande dessinée de guerre de 1962, en reproduisant à la main ses points de trame et ses onomatopées. Le tableau, en deux panneaux, montre un avion qui en abat un autre. Quand la Tate de Londres l’achète en 1966, c’est un scandale : on accuse Lichtenstein de copier une BD sans apporter rien de neuf, et le dessinateur d’origine n’a jamais été crédité. Le tableau est pourtant devenu une icône du pop art. Il est à la Tate Modern."
+},
+"p121": {
+"expl": "Christina Olson, voisine du peintre dans le Maine, souffrait d’une maladie qui l’empêchait de marcher ; elle se déplaçait en rampant. Wyeth la peint de dos, dans un champ, tournée vers sa maison. On ne voit pas son handicap au premier regard, seulement une tension et un désir. Le MoMA l’achète en 1949 pour 1 800 dollars. C’est devenu l’un des tableaux américains les plus célèbres, symbole de la volonté face à l’adversité. Wyeth a fait poser sa femme pour le buste ; seuls les bras et les mains sont ceux de Christina.",
+"insp": "Terrence Malick s’en est inspiré pour certaines images des « Moissons du ciel » (1978)."
+},
+"p122": {
+"expl": "Hockney, installé en Californie, peint une piscine devant une maison moderne, juste après un plongeon. Le décor est peint en aplats nets et lisses, mais la gerbe d’eau est peinte en détail : elle lui a demandé deux semaines, pour un instant qui dure deux secondes. Ce contraste résume la Californie ensoleillée des années 1960, entre calme et éclaboussure. Le tableau est l’un des plus célèbres de l’art britannique. Il est à la Tate de Londres.",
+"insp": "Le film « A Bigger Splash » de Jack Hazan (1973), consacré à Hockney, et celui de Luca Guadagnino (2015), qui reprend son titre."
+},
+"p123": {
+"expl": "Bacon reprend le portrait du pape Innocent X peint par Vélasquez en 1650, qu’il n’est jamais allé voir, même lors d’un séjour à Rome, et connaissait par des reproductions. Il en réalise une quarantaine de variations. Ici, le pape hurle derrière des traînées de peinture qui ressemblent à une cage. Le cri vient aussi du film « Le Cuirassé Potemkine » d’Eisenstein, où une femme blessée crie. Le tableau, qui défigure un symbole d’autorité, est devenu l’une des images les plus fortes de l’angoisse d’après-guerre. Il est à Des Moines, aux États-Unis."
+},
+"p124": {
+"expl": "Whistler peint sa mère, qui a remplacé un modèle absent. Il l’intitule « Arrangement en gris et noir » pour dire que ce qui compte, ce sont les formes et les couleurs, pas le sujet. Ironie : le tableau est devenu l’image même de la mère. En 1891, l’État français l’achète : c’est le premier tableau d’un Américain à entrer dans les collections nationales. Pendant la Grande Dépression, il fait une tournée aux États-Unis et figure sur un timbre pour la fête des mères. Il est au musée d’Orsay.",
+"insp": "Dans le film « Bean » (1997), Mr Bean est chargé de convoyer le tableau et finit par l’abîmer."
+},
+"p125": {
+"expl": "Sargent peint Virginie Gautreau, une Américaine célèbre pour sa beauté à Paris, en robe noire décolletée et la peau poudrée de blanc. Dans la première version, une bretelle tombe de son épaule. Au Salon de 1884, c’est un scandale : on trouve le portrait indécent, la famille du modèle est furieuse. Sargent repeint la bretelle, mais sa carrière à Paris est ruinée ; il part s’installer à Londres. Il vend le tableau au Metropolitan Museum en 1916 en disant que c’est sans doute ce qu’il a fait de mieux."
+},
+"p126": {
+"expl": "Contexte : pendant la guerre d’Indépendance américaine, dans la nuit de Noël 1776, George Washington traverse le fleuve Delaware gelé avec ses troupes pour surprendre l’ennemi à Trenton. Cette victoire relance la révolution, alors mal engagée. Le peintre germano-américain Leutze peint la scène 75 ans plus tard, à Düsseldorf, pour encourager les libéraux européens après l’échec des révolutions de 1848. Le tableau contient des erreurs, comme le drapeau, qui n’existait pas encore. Il est pourtant devenu une image patriotique emblématique. Il est au Metropolitan Museum de New York.",
+"insp": "Le peintre Larry Rivers en a fait une version déconstruite en 1953, considérée comme l’une des premières œuvres du pop art."
+},
+"p127": {
+"expl": "Le Téméraire, navire de guerre héros de la bataille de Trafalgar en 1805, est remorqué en 1838 vers la casse par un petit remorqueur à vapeur. Turner fait de cette scène un adieu à l’époque de la marine à voile, dans un coucher de soleil flamboyant. Il refusait de vendre ce tableau, qu’il appelait « mon chéri ». En 2005, les Britanniques l’ont élu leur tableau préféré. Depuis 2020, il figure sur le billet de 20 livres. Il est à la National Gallery de Londres.",
+"insp": "Dans « Skyfall » (2012), James Bond rencontre le nouveau Q devant ce tableau, symbole d’un héros vieillissant."
+},
+"p128": {
+"expl": "Turner est l’un des premiers peintres à faire du train un sujet. Les formes se dissolvent dans la lumière et la vitesse. Un petit lièvre court devant le train, symbole de la nature dépassée par la machine. Turner peint ici la modernité, la révolution industrielle, avec une liberté presque abstraite. Monet et Pissarro, réfugiés à Londres en 1870, découvrent ses œuvres : il est considéré comme un précurseur de l’impressionnisme. Le tableau est à la National Gallery de Londres."
+},
+"p129": {
+"expl": "Constable peint la campagne du Suffolk où il a grandi, qu’il connaît par cœur. Le tableau n’a pas de succès en Angleterre. Mais exposé à Paris en 1824, il reçoit une médaille d’or et impressionne les peintres français, dont Delacroix. Sa manière de peindre les nuages et la lumière en plein air inspire les peintres de Barbizon, puis les impressionnistes. C’est aujourd’hui l’un des tableaux les plus aimés des Britanniques. Il est à la National Gallery de Londres."
+},
+"p130": {
+"expl": "Exposé à Londres en 1782, le tableau fait sensation. Une femme endormie est renversée sur son lit ; un démon est assis sur sa poitrine et une tête de cheval aux yeux vides surgit des rideaux, jeu de mots sur l’anglais « nightmare » (« jument de la nuit »). Füssli mêle érotisme et horreur, ce qui choque et fascine. C’est l’une des premières images de l’art fantastique et du romantisme noir. Il est à l’Institut des arts de Detroit.",
+"insp": "Mary Shelley décrit la mort d’Élisabeth dans « Frankenstein » (1818) d’une manière qui rappelle le tableau ; le film « Gothic » de Ken Russell (1986) le reconstitue."
+},
+"p131": {
+"expl": "Millais, membre de la confrérie préraphaélite, peint l’héroïne de « Hamlet » noyée dans une rivière. Il passe des mois à peindre le décor au bord d’une rivière du Surrey, fleur par fleur. Le modèle, Elizabeth Siddal, pose dans une baignoire chauffée par des lampes ; un jour elles s’éteignent, elle tombe gravement malade, et son père exige que Millais paie le médecin. Le tableau, d’une précision botanique stupéfiante, est l’un des plus célèbres de l’art britannique. Il est à la Tate Britain.",
+"insp": "Kirsten Dunst flotte comme Ophélie dans « Melancholia » de Lars von Trier (2011) ; Kylie Minogue reprend la pose dans le clip de « Where the Wild Roses Grow » de Nick Cave (1995)."
+},
+"p132": {
+"expl": "Waterhouse illustre un poème de Tennyson : une jeune femme, enfermée dans une tour, est condamnée à ne voir le monde qu’à travers un miroir. Le jour où elle regarde directement le chevalier Lancelot, la malédiction tombe : elle s’en va en barque vers Camelot et meurt en chemin. Waterhouse la montre au moment du départ, résignée, une chaîne à la main. Inspiré par les préraphaélites, le tableau est l’un des plus populaires de la Tate Britain."
+},
+"p133": {
+"expl": "Leighton peint une femme endormie dans une robe orange transparente, dans une pose inspirée d’une sculpture de Michel-Ange. Quand l’art victorien passe de mode, le tableau ne trouve même pas d’acheteur aux enchères dans les années 1960. Le musée de Ponce, à Porto Rico, l’achète en 1963 pour quelques milliers de dollars. Redécouvert depuis, il est devenu une icône, surnommé la « Joconde de l’hémisphère sud ». La robe semble transparente comme de la soie ; le laurier-rose, plante toxique, en haut à droite, rappellerait le lien entre le sommeil et la mort. Il est toujours à Ponce."
+},
+"p134": {
+"expl": "William Bouguereau est le peintre officiel le plus admiré du Second Empire et de la IIIe République. Sa Vénus, au corps parfaitement lisse, entourée de nymphes et d’amours, triomphe au Salon de 1879. Mais il devient la cible des impressionnistes et des modernes, qui méprisent cette peinture « léchée » et académique. Longtemps ridiculisé, il a été réhabilité à la fin du XXe siècle pour sa virtuosité. Membre influent des jurys du Salon, Bouguereau incarne l’art officiel contre lequel se battent les impressionnistes. Le tableau est au musée d’Orsay."
+},
+"p135": {
+"expl": "Selon une légende, au XVIIe siècle, les cosaques zaporogues, guerriers libres installés sur le Dniepr, en actuelle Ukraine, auraient répondu au sultan ottoman qui exigeait leur soumission par une lettre remplie d’insultes. Répine, né en Ukraine, passe onze ans sur le tableau. Il étudie chaque rire, du sourire au fou rire. Le tsar Alexandre III l’achète pour un prix record pour un tableau russe. Les personnages sont peints d’après des amis, des étudiants ou des passants : l’historien Dmytro Yavornytsky a posé pour le scribe. Il est au Musée russe de Saint-Pétersbourg."
+},
+"p136": {
+"expl": "Ce tableau rend Répine célèbre avant ses 30 ans. Chaque visage est un portrait : épuisement, révolte ou résignation. Au premier plan, un jeune homme relève la tête. Le tableau dénonce la misère du peuple russe et devient l’emblème du réalisme social. Il est exposé à l’Exposition universelle de Vienne en 1873. Dostoïevski l’admirait. Répine avait aperçu des haleurs lors d’une promenade sur la Neva, puis il est parti les étudier plusieurs étés sur la Volga. Il est au Musée russe de Saint-Pétersbourg."
+},
+"p137": {
+"expl": "Selon une croyance des marins, la neuvième vague d’une tempête est la plus forte. Aïvazovski peint des naufragés accrochés à un mât, face à une vague gigantesque, mais au lever du soleil : la lumière dorée laisse un espoir. Le peintre, qui a réalisé environ 6 000 tableaux de mer, peignait de mémoire dans son atelier, sans jamais travailler sur le motif. C’est l’un des tableaux russes les plus célèbres. Il est au Musée russe de Saint-Pétersbourg."
+},
+"p138": {
+"expl": "Brioullov peint la destruction de Pompéi par l’éruption du Vésuve en 79 après J.-C. : des familles fuient sous une pluie de feu, des statues s’effondrent. Il s’est représenté parmi les fuyards, portant ses pinceaux. Exposé à Rome puis à Paris, où il reçoit une médaille d’or en 1834, c’est le premier tableau russe à connaître un succès international. Le tableau enthousiasme aussi l’écrivain Nicolas Gogol, qui lui consacre un article. Il est au Musée russe de Saint-Pétersbourg.",
+"insp": "L’écrivain anglais Edward Bulwer-Lytton, qui avait vu le tableau à Milan, écrit son roman « Les Derniers Jours de Pompéi » (1834)."
+},
+"p139": {
+"expl": "Chichkine, grand peintre de forêts, peint les pins ; les oursons sont l’œuvre de son ami Konstantin Savitski. Le collectionneur Tretiakov, qui achète le tableau, fait effacer la signature de Savitski. Ce tableau est devenu l’image préférée des Russes grâce à l’emballage des bonbons au chocolat « Michka Kossolapy » (« l’ours maladroit »), qui le reproduit depuis l’époque soviétique. La lumière dorée qui traverse la brume du matin est rendue avec une précision presque photographique, qui fait de Chichkine le grand peintre de la forêt russe. Il est à la galerie Tretiakov de Moscou.",
+"insp": "Les emballages des bonbons russes « Michka Kossolapy » le reproduisent depuis des décennies."
+},
+"p140": {
+"expl": "Böcklin n’a jamais expliqué le tableau, qu’il appelait « un tableau pour rêver ». Il en peint cinq versions. Au début du XXe siècle, sa reproduction est accrochée dans d’innombrables salons allemands. Hitler en a possédé une version. L’atmosphère silencieuse et funèbre a fasciné les symbolistes et les surréalistes. La première version est commandée par une jeune veuve, Marie Berna, qui voulait un tableau pour se recueillir. Le titre ne vient pas de Böcklin, mais d’un marchand d’art.",
+"insp": "Le compositeur Sergueï Rachmaninov compose son poème symphonique « L’Île des morts » (1909) après avoir vu une reproduction du tableau."
+},
+"p141": {
+"expl": "À l’époque, ce vide est radical : pas de bateau, pas de sujet, presque rien. L’écrivain Heinrich von Kleist écrit qu’en le regardant, on a l’impression d’avoir « les paupières coupées ». Le roi de Prusse achète le tableau. Ce face-à-face entre l’homme et l’infini est un manifeste du romantisme, et certains y voient un précurseur de la peinture abstraite de Rothko. Les radiographies montrent que Friedrich avait d’abord peint des bateaux, puis les a effacés pour ne garder que le vide. Il est à Berlin."
+},
+"p142": {
+"expl": "Friedrich s’inspire des expéditions polaires de l’époque et de la débâcle de l’Elbe. Le tableau, jugé trop étrange, ne trouve pas d’acheteur de son vivant. On y lit l’impuissance de l’homme face à la nature, ou une image de l’Allemagne politiquement figée de son temps. Il a longtemps été appelé à tort « Le Naufrage de l’Espérance », titre d’une autre œuvre de Friedrich aujourd’hui perdue. Sa composition en angles aigus, presque géométrique, semble annoncer l’abstraction. Redécouvert au XXe siècle, il est à la Kunsthalle de Hambourg."
+},
+"p143": {
+"expl": "Pellizza da Volpedo travaille dix ans sur ce tableau. Une foule d’ouvriers et de paysans avance vers nous, calme et déterminée, en plein soleil. Le « quatrième état », c’est le prolétariat, après la noblesse, le clergé et la bourgeoisie. Le tableau, peint en petites touches divisionnistes, devient un symbole du mouvement ouvrier et du socialisme en Italie. Le peintre a fait poser des paysans de son village, Volpedo, dans le Piémont. Il est au Museo del Novecento de Milan.",
+"insp": "Le générique du film « 1900 » de Bernardo Bertolucci (1976) s’ouvre sur ce tableau."
+},
+"p144": {
+"expl": "Hayez peint un baiser passionné dans un décor médiéval. Mais le tableau a un sens politique : il est peint en 1859, quand le royaume de Piémont s’allie à la France contre l’Autriche pour unifier l’Italie. Les couleurs des vêtements évoqueraient les drapeaux italien et français. Le baiser devient celui d’un patriote qui part au combat. C’est devenu l’image romantique la plus célèbre d’Italie. Reproduit à l’infini sur des cartes postales et des emballages, il est devenu l’image même du baiser romantique. Il est à la pinacothèque de Brera, à Milan."
+},
+"p145": {
+"expl": "De Chirico invente la « peinture métaphysique » : des lieux réels rendus inquiétants par des ombres trop longues, une perspective faussée et un silence absolu. Ses tableaux bouleversent les futurs surréalistes : Magritte, Max Ernst et Yves Tanguy racontent avoir été saisis en découvrant ses œuvres. De Chirico peint ces places vides à Paris, en rêvant de l’Italie de son enfance ; le poète Apollinaire est l’un des premiers à le défendre. Il appartient à une collection privée."
+},
+"p146": {
+"expl": "En 1917, la seule exposition personnelle de Modigliani, à Paris, est fermée par la police le jour même de l’ouverture : ses nus sont jugés indécents, parce qu’ils montrent la pilosité. Modigliani meurt pauvre en 1920, à 35 ans. Un siècle plus tard, ses nus sont parmi les tableaux les plus chers du monde : ce « Nu couché » s’est vendu 170 millions de dollars en 2015. Leurs corps allongés et sensuels, aux formes simplifiées, sont reconnaissables entre tous."
+},
+"p147": {
+"expl": "Des bergers découvrent sur un tombeau l’inscription latine « Et in Arcadia ego », qui signifie « Moi aussi, j’existe en Arcadie » : c’est la mort qui parle, présente même au paradis des bergers. Ce tableau calme et savant est l’un des chefs-d’œuvre du classicisme français ; Louis XIV l’a acheté. Il a aussi nourri d’innombrables théories ésotériques, sur le trésor de Rennes-le-Château ou une société secrète, toutes inventées. Les bergers et la jeune femme forment une composition calme et géométrique, inspirée de la sculpture antique : la peinture devient une méditation philosophique. Il est au Louvre.",
+"insp": "Le livre « L’Énigme sacrée » (1982), qui a inspiré « Da Vinci Code », bâtit une théorie du complot autour du tableau."
+},
+"p148": {
+"expl": "Le tableau illustre trois tentations : le jeu, le vin et la luxure. Georges de La Tour, très célèbre en son temps, a été complètement oublié pendant trois siècles, avant d’être redécouvert au XXe siècle. L’achat du tableau par le Louvre en 1972 a provoqué une polémique nationale. Le spectateur devient complice : il est le seul à voir la carte cachée dans le dos du tricheur. Les regards et les mains font de la scène un petit théâtre muet. Il en existe une autre version, avec un as de trèfle, au Kimbell Art Museum, au Texas."
+},
+"p149": {
+"expl": "La flamme, qui consume la bougie, rappelle que la vie est brève : c’est une « vanité ». Georges de La Tour, influencé par le Caravage, est le maître des scènes éclairées à la bougie. Oublié pendant trois siècles, il est redécouvert grâce à une exposition de 1934 à Paris. Ce tableau silencieux est devenu l’image même de la méditation. Repentie, elle a renoncé à sa vie passée pour méditer sur la mort, le crâne posé sur ses genoux. Il est au Louvre."
+},
+"p150": {
+"expl": "Louis XIV commande ce portrait pour l’offrir à son petit-fils, devenu roi d’Espagne. Mais il le trouve si réussi qu’il le garde. Le roi, 63 ans, pose dans son immense manteau bleu fleurdelisé doublé d’hermine, avec l’épée de Charlemagne et le sceptre. Il montre ses jambes de danseur, fier de ses talons rouges. Ce portrait est devenu l’image officielle de la monarchie absolue et le modèle de tous les portraits royaux. Il est au Louvre."
+},
+"p151": {
+"expl": "Un courtisan commande ce tableau en demandant que sa maîtresse soit poussée sur une balançoire par un évêque, tandis que lui regarde sous ses jupons. Un premier peintre refuse, jugeant le sujet indécent ; Fragonard accepte, remplaçant l’évêque par un homme âgé. Le soulier qui s’envole, les roses et les feuillages font de ce tableau le chef-d’œuvre du style rococo, léger et libertin. Après la Révolution, il deviendra le symbole de la frivolité de l’aristocratie. Il est à la Wallace Collection de Londres.",
+"insp": "L’artiste Yinka Shonibare en fait une sculpture avec un mannequin sans tête (2001) ; dans « La Reine des neiges » de Disney (2013), Anna imite la pose de la jeune femme devant le tableau."
+},
+"p152": {
+"expl": "Watteau présente ce tableau à l’Académie royale de peinture pour y être admis. Il ne correspond à aucune catégorie existante : ni scène d’histoire, ni scène de genre. L’Académie invente donc pour lui un nouveau genre, la « fête galante » : des couples élégants dans un paysage rêvé. On débat encore pour savoir s’ils partent vers l’île de l’amour ou s’ils la quittent, avec mélancolie. Ce tableau ouvre l’art du XVIIIe siècle. Il est au Louvre.",
+"insp": "Claude Debussy s’en inspire pour sa pièce pour piano « L’Isle joyeuse » (1904)."
+},
+"p153": {
+"expl": "Un comédien de la commedia dell’arte, vêtu de blanc, se tient debout face à nous, les bras ballants, l’air triste et absent, tandis que ses camarades s’amusent derrière lui. On ne sait presque rien de ce tableau : ni pour qui il a été peint, ni pourquoi. Selon la légende, il servait d’enseigne à un café quand le directeur du Louvre, Vivant Denon, l’a découvert au début du XIXe siècle. Ce clown mélancolique, peint grandeur nature, est devenu une figure de l’artiste incompris. Il est au Louvre.",
+"insp": "Le Pierrot lunaire de Jean-Louis Barrault dans « Les Enfants du paradis » de Marcel Carné (1945) lui doit beaucoup."
+},
+"p154": {
+"expl": "David peint trois frères romains qui jurent de combattre pour Rome jusqu’à la mort, tandis que leurs sœurs s’effondrent, car l’une d’elles est fiancée à un ennemi. Le serment n’existe pas dans les textes antiques : David l’invente. Exposé au Salon de 1785, le tableau fait sensation. Ses lignes droites, son austérité et son message, le devoir au-dessus des sentiments, en font le manifeste du néoclassicisme. Quatre ans plus tard, la Révolution en fera un symbole du sacrifice pour la patrie. Il est au Louvre."
+},
+"p155": {
+"expl": "David peint Bonaparte franchissant les Alpes en 1800 sur un cheval fougueux, désignant le sommet. En réalité, il a traversé le col sur une mule, par beau temps, et a refusé de poser : « Ce n’est pas l’exactitude des traits qui fait la ressemblance, c’est le caractère. » Sur les rochers, son nom est gravé à côté de ceux d’Hannibal et de Charlemagne. C’est un chef-d’œuvre de propagande, dont David peint cinq versions. L’une est au château de Malmaison.",
+"insp": "Paul Delaroche répond en 1850 avec un Bonaparte réaliste sur sa mule ; Kehinde Wiley remplace Napoléon par un jeune Noir américain en tenue de rue (2005)."
+},
+"p156": {
+"expl": "Juliette Récamier, célèbre pour sa beauté et son salon littéraire, pose pour David à 23 ans. Mais, trouvant que le peintre avance trop lentement, elle commande en parallèle son portrait à son élève Gérard. Vexé, David refuse de terminer : le tableau est resté inachevé, d’où son fond nu. Cette simplicité, avec la robe blanche à l’antique, a fait son charme. Le lit de repos sur lequel elle s’allonge s’appelle depuis une « récamier ». Il est au Louvre.",
+"insp": "René Magritte remplace Juliette par un cercueil dans « Perspective : Madame Récamier de David » (1951)."
+},
+"p157": {
+"expl": "Ingres a 82 ans quand il termine ce tableau, et il l’écrit fièrement sur la toile. Des dizaines de femmes nues se prélassent dans un harem, une scène qu’il n’a jamais vue et qu’il imagine à partir des lettres d’une voyageuse anglaise. D’abord rectangulaire, la toile est transformée en tableau rond, comme un trou de serrure. Le prince Napoléon l’achète, mais son épouse la trouve indécente et le rend. Exposé en 1905, le tableau inspire Picasso pour « Les Demoiselles d’Avignon ». Il est au Louvre."
+},
+"p158": {
+"expl": "Delacroix s’inspire d’une pièce de Lord Byron : le roi assyrien Sardanapale, assiégé, fait tuer ses femmes, ses chevaux et ses serviteurs avant de se donner la mort sur son bûcher. Au Salon de 1827, la critique est horrifiée par ce chaos de corps, de sang et de bijoux, et par sa composition sans perspective. Le ministère prévient Delacroix qu’il n’aura plus de commandes s’il continue ainsi. C’est pourtant l’un des grands manifestes du romantisme, contre l’ordre classique. Il est au Louvre."
+},
+"p159": {
+"expl": "En 1832, Delacroix accompagne une mission diplomatique au Maroc et en Algérie, récemment conquise par la France. À Alger, il aurait pu entrer dans un harem, ce qui était rarissime pour un Européen. Il peint trois femmes et une servante dans une pièce aux tapis colorés. Ce tableau devient le modèle de l’orientalisme, et sa liberté de couleur inspire les impressionnistes. Le tableau fait sensation au Salon de 1834 et l’État l’achète aussitôt. Delacroix rapporte de ce voyage des centaines de dessins et d’aquarelles qui nourriront son œuvre jusqu’à sa mort. Il est au Louvre.",
+"insp": "Picasso en peint quinze variations (1954-1955) ; l’une d’elles s’est vendue 179 millions de dollars en 2015 ; l’écrivaine algérienne Assia Djebar reprend le titre pour un recueil (1980)."
+},
+"p160": {
+"expl": "Courbet peint l’enterrement d’un villageois d’Ornans, sa ville natale, dans le Jura. Au Salon de 1850, c’est un scandale : il utilise un format immense, plus de six mètres de long, réservé aux grands sujets d’histoire, pour des gens ordinaires, peints sans idéalisation, parfois laids. Les critiques sont furieux. Courbet répond que c’est l’enterrement du romantisme. Le tableau devient le manifeste du réalisme. Pour cette toile immense, Courbet fait poser une quarantaine d’habitants d’Ornans, dont sa propre famille, un par un, dans son atelier trop petit. Il est au musée d’Orsay."
+},
+"p161": {
+"expl": "En 1855, le jury de l’Exposition universelle refuse ce tableau immense. Courbet construit alors à ses frais un « Pavillon du réalisme » juste à côté, pour exposer ses œuvres : c’est l’une des premières expositions personnelles de l’histoire. Il se peint au centre, entre un modèle nu et un enfant ; à droite, ses amis, dont le poète Baudelaire ; à gauche, la société qu’il critique. Il l’appelle « allégorie réelle ». Delacroix, venu le voir, le considère comme un chef-d’œuvre. Il est au musée d’Orsay."
+},
+"p162": {
+"expl": "Courbet a environ 25 ans quand il peint ce visage affolé. Cet autoportrait théâtral montre un artiste romantique en quête de lui-même, avant de devenir le maître du réalisme. Courbet l’a gardé toute sa vie. Longtemps peu connu car resté en collection privée, il est devenu célèbre depuis la grande rétrospective de 2007 à Paris, où il servait d’affiche, et il est aujourd’hui partout. Courbet s’est beaucoup représenté dans sa jeunesse, en amoureux, en blessé ou en homme à la pipe : il construisait déjà sa propre légende."
+},
+"p163": {
+"expl": "Le glanage, qui consiste à ramasser les épis oubliés après la moisson, était un droit accordé aux plus pauvres. Au Salon de 1857, une partie de la critique, effrayée par les révolutions récentes, y voit une menace socialiste : un critique les appelle « les trois Parques du paupérisme ». Au fond, les riches meules et le régisseur à cheval soulignent l’injustice. Le tableau donne une dignité monumentale aux travailleurs. Il est au musée d’Orsay.",
+"insp": "Agnès Varda s’en inspire pour son documentaire « Les Glaneurs et la Glaneuse » (2000)."
+},
+"p164": {
+"expl": "Ce petit tableau de prière paysanne est devenu l’un des plus célèbres de France, au point de provoquer une affaire nationale. En 1889, le tableau provoque une bataille d’enchères entre le Louvre et des Américains, qui l’emportent : émotion nationale. Un riche Français, Alfred Chauchard, le rachète et le lègue au Louvre. Dalí en était obsédé : il était persuadé qu’un cercueil d’enfant était caché sous le panier. Une radiographie de 1963 a révélé une forme qui y ressemble. Le tableau est au musée d’Orsay.",
+"insp": "Dalí lui a consacré de nombreuses œuvres, dont « Réminiscence archéologique de l’Angélus de Millet » (vers 1935), et un livre, « Le Mythe tragique de l’Angélus de Millet »."
+},
+"p165": {
+"expl": "De retour de Madrid, où il a admiré Vélasquez, Manet peint un jeune fifre de la garde impériale sur un fond gris uni, sans décor ni ombre. Le Salon de 1866 le refuse : on le compare à une carte à jouer. Le jeune Émile Zola le défend dans ses articles, si violemment qu’il doit interrompre sa chronique du Salon. Cette peinture plate, en aplats de couleur, annonce l’art moderne. Il est au musée d’Orsay."
+},
+"p166": {
+"expl": "Manet s’inspire des « Majas au balcon » de Goya. Au Salon de 1869, le tableau déroute : les personnages ne se regardent pas et ne font rien ensemble, comme des inconnus. Ce silence et ce vert criard sont très modernes. C’est la première fois que Berthe Morisot pose pour Manet, qui la peindra souvent. Comme dans « Un bar aux Folies Bergère », Manet aime les regards absents : ses personnages semblent coupés les uns des autres, une solitude très moderne. Il est au musée d’Orsay.",
+"insp": "René Magritte remplace les personnages par des cercueils dans « Perspective II : Le Balcon de Manet » (1950)."
+},
+"p167": {
+"expl": "Brueghel peint une noce paysanne dans une grange : la mariée trône sous une tenture verte, les invités mangent de la bouillie, deux hommes portent des plats sur une porte décrochée, un enfant lèche son assiette. Selon un biographe, Brueghel se déguisait en paysan pour se mêler aux fêtes de village. Avec humour et tendresse, il fait du peuple un vrai sujet de peinture, ce qui lui vaut le surnom de « Brueghel le Paysan ». Le tableau est au Kunsthistorisches Museum de Vienne."
+},
+"p168": {
+"expl": "Ce tableau fait partie d’une série sur les saisons, peinte pour un riche marchand d’Anvers ; cinq tableaux nous sont parvenus. Des chasseurs fatigués rentrent au village, tandis que des patineurs jouent sur les étangs gelés. Brueghel peint pendant le terrible hiver 1564-1565, au cœur du « petit âge glaciaire ». On y voit l’un des premiers grands paysages d’hiver de l’art occidental. Tout y est pensé : la diagonale des arbres et des chasseurs mène l’œil vers la vallée et des montagnes inventées, car il n’y en a pas en Flandre. Il est au Kunsthistorisches Museum de Vienne.",
+"insp": "Andreï Tarkovski le montre longuement dans « Solaris » (1972) et s’en inspire pour « Le Miroir » (1975) ; dans « Melancholia » de Lars von Trier (2011), on le voit brûler."
+},
+"p169": {
+"expl": "Icare, qui s’est approché trop près du soleil, tombe dans la mer. Mais on ne voit que ses jambes, minuscules, dans un coin. Le laboureur, le berger et le pêcheur continuent leur travail sans rien remarquer : le monde ne s’arrête pas pour la chute d’un homme. Ce renversement, où le héros devient un détail, fait la célébrité du tableau. On pense aujourd’hui qu’il s’agit d’une copie ancienne d’un original perdu de Brueghel. Il est aux Musées royaux des beaux-arts de Bruxelles.",
+"insp": "Le poète W. H. Auden en tire « Musée des Beaux-Arts » (1938), et William Carlos Williams un autre poème (1960)."
+},
+"p170": {
+"expl": "Brueghel peint un village entier où plus d’une centaine de proverbes flamands sont représentés au pied de la lettre : « se taper la tête contre un mur », « jeter des perles aux cochons », « pisser contre la lune ». Le monde est littéralement à l’envers, comme le globe renversé sur une enseigne. C’est un jeu de devinettes et une satire de la folie humaine. Les spectateurs s’amusent encore à retrouver chaque proverbe. Il est à la Gemäldegalerie de Berlin."
+},
+"p171": {
+"expl": "C’est l’un des premiers nus de l’art occidental qui ne soit pas une déesse ou une nymphe : une femme réelle, qui regarde le spectateur, et dont Goya montre la pilosité. Le tableau appartenait au Premier ministre Godoy, avec sa version habillée. En 1815, l’Inquisition convoque Goya pour qu’il s’explique sur cette œuvre jugée obscène. Le mystère de l’identité du modèle a fait couler beaucoup d’encre. La « maja » désigne une femme du peuple madrilène, élégante et effrontée. Le tableau est au Prado."
+},
+"p172": {
+"expl": "Goya, peintre de la cour, représente le roi d’Espagne et sa famille couverts de bijoux et de décorations. Mais les visages sont si peu flatteurs, la reine si autoritaire et le roi si effacé, qu’on y a vu une satire : un écrivain français a dit qu’on croirait voir « l’épicier du coin et sa famille qui viennent de gagner le gros lot ». Comme Vélasquez dans « Les Ménines », Goya s’est peint dans l’ombre, devant une toile. Le tableau est au Prado."
+},
+"p173": {
+"expl": "En 1500, à 28 ans, Dürer ose se peindre exactement comme on représentait le Christ. C’est audacieux : le peintre se présente comme un créateur à l’image de Dieu. Jusque-là, les artistes étaient considérés comme de simples artisans. Cet autoportrait est un manifeste de la dignité de l’artiste à la Renaissance. Il porte un riche manteau bordé de fourrure, affirmant aussi son nouveau statut social. Il est à l’Alte Pinakothek de Munich."
+},
+"p174": {
+"expl": "Dürer peint un jeune lièvre à l’aquarelle et à la gouache, poil par poil, avec une précision jamais vue. On distingue le reflet d’une fenêtre dans son œil. C’est l’une des premières études de la nature pour elle-même dans l’art européen. L’œuvre est si fragile à la lumière que le musée de l’Albertina, à Vienne, ne l’expose que très rarement. Dürer l’a sans doute peint dans son atelier, peut-être d’après un animal vivant ou empaillé. Il est devenu l’une des images animales les plus célèbres au monde."
+},
+"p175": {
+"expl": "Rembrandt peint ce tableau à la fin de sa vie, ruiné et endeuillé. Il illustre la parabole biblique du fils qui, après avoir dilapidé sa fortune, revient en haillons chez son père, qui le pardonne. Les mains du père, posées sur le dos du fils, sont différentes : l’une masculine, l’autre plus féminine. Ce tableau sur le pardon et la tendresse est considéré comme l’un des plus émouvants de l’art. Il est à l’Ermitage de Saint-Pétersbourg.",
+"insp": "Andreï Tarkovski le reconstitue dans la scène finale de « Solaris » (1972) ; le prêtre Henri Nouwen lui consacre un livre, « Le Retour de l’enfant prodigue » (1992)."
+},
+"p176": {
+"expl": "C’est l’un des premiers grands portraits de ville de la peinture. La lumière éclaire certains toits au loin, tandis que le premier plan reste dans l’ombre. Marcel Proust le considérait comme « le plus beau tableau du monde ». Dans « À la recherche du temps perdu », l’écrivain Bergotte meurt devant ce tableau en contemplant un « petit pan de mur jaune ». Il est au Mauritshuis de La Haye.",
+"insp": "Marcel Proust lui consacre l’une des scènes les plus célèbres de « La Prisonnière » (1923)."
+},
+"p177": {
+"expl": "Vermeer livre ici un manifeste sur son propre art. Vermeer l’a gardé jusqu’à sa mort. En 1940, Hitler l’achète pour le musée qu’il projetait à Linz ; il est retrouvé en 1945 dans une mine de sel en Autriche. Les héritiers du comte Czernin, qui l’avait vendu à Hitler, affirment qu’il y a été forcé ; la justice autrichienne a refusé de le leur rendre en 2011. Il est au Kunsthistorisches Museum de Vienne."
+},
+"p178": {
+"expl": "Carel Fabritius, élève de Rembrandt, peint un petit chardonneret enchaîné à sa mangeoire, avec une virtuosité qui donne l’illusion d’un véritable oiseau. La même année, en 1654, il meurt à 32 ans dans l’explosion d’une poudrière qui détruit une partie de Delft, et la plupart de ses œuvres disparaissent. Ce petit tableau est l’un des rares survivants. Il est peint en trompe-l’œil, sans doute pour être accroché à un mur ou servir de volet de placard. Il est au Mauritshuis de La Haye.",
+"insp": "Le roman de Donna Tartt « Le Chardonneret » (2013), prix Pulitzer, et son adaptation au cinéma (2019)."
+},
+"p179": {
+"expl": "Titien peint pour un duc une jeune femme nue allongée, qui regarde le spectateur avec assurance, tandis que deux servantes rangent des vêtements. Ce n’est peut-être pas Vénus, mais une épouse idéale. Le petit chien endormi symbolise la fidélité. Ce nu sensuel et naturel a servi de modèle à des générations de peintres. L’écrivain américain Mark Twain l’a qualifié de tableau le plus obscène du monde. Il est à la galerie des Offices de Florence.",
+"insp": "Édouard Manet s’en inspire directement pour « Olympia » (1863), en remplaçant le chien par un chat noir."
+},
+"p180": {
+"expl": "Véronèse peint le premier miracle du Christ, l’eau changée en vin, dans un banquet vénitien somptueux avec plus de cent personnages. Il glisse parmi les musiciens Titien, Tintoret et lui-même. Le tableau ornait le réfectoire d’un monastère de Venise. En 1797, les troupes de Napoléon l’emportent, découpé en morceaux pour le transport ; il n’a jamais été rendu. Avec près de dix mètres de long, c’est le plus grand tableau du Louvre, accroché face à la Joconde."
+},
+"p181": {
+"expl": "Que signifie la scène ? Personne ne le sait. Les radiographies ont montré qu’à la place du jeune homme, Giorgione avait d’abord peint une femme nue au bain : il n’y avait donc pas d’histoire précise. C’est l’un des premiers tableaux où le paysage et l’atmosphère deviennent le vrai sujet. Le tableau appartenait à un noble vénitien, Gabriele Vendramin. Giorgione, mort jeune de la peste vers 1510, a laissé très peu d’œuvres certaines, ce qui ajoute au mystère. Il est aux galeries de l’Académie de Venise."
+},
+"p182": {
+"expl": "Le jeune Caravage peint le dieu du vin comme un garçon de la rue romaine, aux ongles sales, qui nous tend une coupe de vin avec un air ambigu. Les fruits sont en partie pourris. Le mélange de mythologie et de réalité crue est nouveau. Lors d’une restauration, on a découvert, dans le reflet de la carafe, un minuscule autoportrait du peintre à son chevalet. Le tableau est à la galerie des Offices de Florence."
+},
+"p183": {
+"expl": "C’est l’une des premières natures mortes indépendantes de l’art italien : pour la première fois, des fruits suffisent à faire un tableau. Le Caravage les peint avec un réalisme total, y compris une pomme véreuse et des feuilles flétries, qui rappellent que tout se fane. Le tableau appartenait au cardinal Federico Borromeo, qui le légua à la bibliothèque qu’il avait fondée. Le fond clair et uniforme, sans table ni décor, fait de la corbeille une sorte de portrait. Il est à la pinacothèque Ambrosienne de Milan."
+},
+"p184": {
+"expl": "Le Caravage peint la tête de Méduse sur un vrai bouclier de parade, convexe, comme si elle venait d’être tranchée par Persée, la bouche ouverte sur un cri, le sang jaillissant. Ce bouclier est un cadeau d’un cardinal au grand-duc de Toscane. On dit que le Caravage s’est pris lui-même pour modèle. La prouesse technique, peindre un relief sur une surface bombée, et la violence de l’image en font une œuvre célèbre. Il est à la galerie des Offices."
+},
+"p185": {
+"expl": "Le Caravage peint Judith tranchant la tête du général Holopherne avec un réalisme brutal : le sang gicle, l’homme crie, et la jeune femme montre à la fois détermination et dégoût. Le peintre a peut-être assisté à des exécutions publiques à Rome. Oublié, le tableau n’a été redécouvert qu’en 1951. Sa violence et son clair-obscur ont inspiré de nombreux peintres, dont Artemisia Gentileschi. En 1599, Rome assiste à la décapitation publique de Beatrice Cenci, une jeune noble condamnée pour le meurtre de son père violent ; le tableau date de cette période. Il est au palais Barberini, à Rome.",
+"insp": "Artemisia Gentileschi reprend le sujet avec plus de force encore (vers 1612-1620)."
+},
+"p186": {
+"expl": "Raphaël peint la Vierge et l’Enfant descendant des nuages entre deux saints, comme sur une scène dont les rideaux s’ouvrent. Le tableau, vendu en 1754 au roi de Pologne et électeur de Saxe, part à Dresde. Emporté par les Soviétiques en 1945, il est rendu en 1955. Mais sa célébrité tient surtout aux deux petits anges accoudés en bas, l’air rêveur : ils sont devenus l’un des motifs les plus reproduits au monde, sur des cartes et des objets. Le tableau est à Dresde.",
+"insp": "Les deux angelots sont reproduits à l’infini sur des cartes postales, des tasses et des emballages."
+},
+"p187": {
+"expl": "Il existe deux versions de ce tableau, à cause d’un conflit avec la confrérie de Milan qui l’avait commandée : la première, plus mystérieuse, est au Louvre, la seconde à la National Gallery de Londres. La composition en pyramide, la lumière douce et les plantes peintes avec une précision de botaniste en font un chef-d’œuvre. La première version se serait retrouvée en France dès le XVIe siècle, ce qui explique sa présence au Louvre."
+},
+"p188": {
+"expl": "Léonard a une vingtaine d’années et travaille encore dans l’atelier de son maître Verrocchio quand il peint ce tableau. Il ne lui a été attribué qu’au XIXe siècle. Le bras de la Vierge semble trop long : en réalité, le tableau était fait pour être vu d’en bas, sur le côté, et la perspective se corrige alors. On y voit déjà son goût pour les paysages brumeux et la précision des plantes. Il est à la galerie des Offices."
+},
+"p189": {
+"expl": "En 2005, deux marchands achètent pour 1 175 dollars, lors d’une vente à La Nouvelle-Orléans, un tableau abîmé et repeint. Après restauration, il est attribué à Léonard de Vinci, attribution encore contestée par certains spécialistes. En 2017, il est vendu 450 millions de dollars chez Christie’s : c’est le tableau le plus cher de l’histoire. L’acheteur serait le prince héritier saoudien. Depuis, il n’a plus été montré en public, ce qui alimente le mystère. Les sceptiques font remarquer que le globe de cristal, qui devrait déformer l’image comme une lentille, ne le fait pas."
+},
+"p190": {
+"expl": "Plus de vingt ans après le plafond, Michel-Ange peint sur le mur de l’autel de la chapelle Sixtine le jugement de l’humanité. Plus de trois cents personnages, souvent nus. Le maître de cérémonie du pape s’en indigne ; Michel-Ange se venge en le peignant en juge des enfers avec des oreilles d’âne. Après le concile de Trente, un peintre est chargé de couvrir les nudités : on le surnomme « le faiseur de culottes ». Michel-Ange s’est peint dans la peau écorchée de saint Barthélemy."
+},
+"p191": {
+"expl": "Selon une légende, en 1323, saint Étienne et saint Augustin sont descendus du ciel pour enterrer eux-mêmes le comte d’Orgaz, bienfaiteur d’une église de Tolède. Le Greco peint la scène en deux parties : en bas, l’enterrement, avec des nobles de son temps ; en haut, le ciel qui s’ouvre pour accueillir l’âme du comte. Il y glisse son fils, enfant. Ses figures allongées, redécouvertes au XXe siècle, ont fasciné les modernes comme Picasso. Le tableau est toujours dans l’église Santo Tomé."
+},
+"p192": {
+"expl": "Le Greco, peintre crétois installé à Tolède, fait de sa ville d’adoption une vision dramatique. Il déplace certains bâtiments pour mieux composer le paysage. C’est l’un des premiers paysages autonomes de l’art espagnol, et l’un des plus visionnaires : sa liberté et son expressivité annoncent les peintres du XXe siècle. À l’époque, on ne peignait presque jamais une ville pour elle-même, sans sujet religieux ou historique. Le ciel noir déchiré de lumière donne l’impression d’une vision mystique. Il est au Metropolitan Museum de New York."
+},
+"p193": {
+"expl": "Cette gravure sur bois fait partie de la série des « Trente-six vues du mont Fuji » d’Hokusai. Imprimée à des milliers d’exemplaires, elle utilise le bleu de Prusse, importé d’Europe. Quand le Japon s’ouvre au monde, au XIXe siècle, ces estampes arrivent en Europe et provoquent une véritable vague de « japonisme » : Van Gogh, Monet et Debussy en sont fascinés. C’est aujourd’hui l’œuvre d’art asiatique la plus célèbre du monde. Hokusai, qui se surnommait « le vieux fou de dessin », la crée vers 70 ans.",
+"insp": "Claude Debussy en fait la couverture de la partition de « La Mer » (1905) ; l’émoji vague 🌊 en est inspiré."
+},
+"p194": {
+"expl": "À Arles, Van Gogh découvre un pont-levis en bois qui lui rappelle les Pays-Bas. Il le peint plusieurs fois, avec des lavandières au bord du canal, dans des couleurs vives inspirées des estampes japonaises : il écrivait à son frère qu’il se sentait « au Japon » dans le Midi. Le tableau marque sa découverte de la lumière provençale. Le pont original a été détruit en 1944 ; une copie a été reconstruite près d’Arles. Le tableau est au musée Kröller-Müller, aux Pays-Bas."
+},
+"p195": {
+"expl": "Mary Cassatt, Américaine installée à Paris, est l’une des rares femmes à exposer avec les impressionnistes, invitée par Degas. Elle peint une mère qui lave les pieds de sa fille. La vue plongeante, les motifs et les aplats viennent des estampes japonaises qu’elle découvre à une grande exposition parisienne de 1890. Elle montre la maternité sans mièvrerie, dans un geste quotidien. Elle a aussi aidé de riches collectionneurs américains à acheter des œuvres impressionnistes, aujourd’hui dans les musées des États-Unis. Le tableau est à l’Art Institute de Chicago."
+},
+"p196": {
+"expl": "Berthe Morisot peint sa sœur Edma, qui a abandonné la peinture après son mariage, veillant sur sa fille endormie. Le voile de mousseline crée une intimité douce. En 1874, Berthe Morisot est la seule femme à participer à la première exposition des impressionnistes, où elle présente ce tableau. Elle s’impose dans un monde d’hommes avec un regard intime et moderne. Berthe Morisot épousera plus tard Eugène Manet, le frère du peintre. Le tableau est au musée d’Orsay."
+},
+"p197": {
+"expl": "Ce grand retable de Gand est un chef-d’œuvre de la peinture à l’huile naissante. Il est aussi l’œuvre d’art la plus volée de l’histoire : emporté par Napoléon, vendu en partie, réclamé après la Première Guerre mondiale, un panneau a été volé en 1934 et jamais retrouvé. Pendant la Seconde Guerre mondiale, les nazis l’ont caché dans une mine de sel en Autriche, d’où il a été sauvé. Une restauration récente a révélé que l’agneau avait des yeux étonnamment humains. Il est à la cathédrale Saint-Bavon de Gand.",
+"insp": "Le film « Monuments Men » de George Clooney (2014) raconte son sauvetage pendant la guerre."
+},
+"p198": {
+"expl": "Uccello peint une bataille de 1432 entre Florence et Sienne, en trois grands panneaux aujourd’hui dispersés entre Florence, Paris et Londres. Selon Vasari, le peintre était obsédé par la perspective, au point d’y passer ses nuits. Les lances brisées sont alignées vers le point de fuite, et les chevaux ressemblent à des jouets. Ce mélange de science et de fantaisie fascine encore. Laurent de Médicis s’est emparé des panneaux pour son palais. Les chevaux tombés et les soldats morts sont pour Uccello autant d’exercices de raccourci, comme des mannequins géométriques."
+},
+"p199": {
+"expl": "Ce tableau est célèbre pour son raccourci, une prouesse de perspective. Il triche avec la perspective : les pieds sont plus petits qu’ils ne devraient l’être, pour ne pas cacher le visage. La blessure des mains et des pieds est montrée sans détour. Ce tableau, retrouvé dans l’atelier de Mantegna à sa mort, a fasciné par son réalisme. Les visages des pleureuses, coupés par le bord du tableau, donnent l’impression d’être présent dans la pièce. Il est à la pinacothèque de Brera, à Milan.",
+"insp": "Pier Paolo Pasolini cadre la mort du héros de « Mamma Roma » (1962) comme ce tableau ; l’écrivain John Berger l’a comparé à la photo de la dépouille de Che Guevara."
+}
+});
