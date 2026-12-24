@@ -542,6 +542,7 @@ body.feeding #toast{z-index:80}
 .media img.poster:not([src]){display:none}
 .media video{background:transparent}
 .media .ythost,.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.is-ytv .media .ythost,.is-ytv .media iframe{pointer-events:none}
 .tap{position:absolute;inset:0;z-index:2;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
 .playic{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:3;pointer-events:none;opacity:0;transition:opacity .15s}
 .playic svg{width:100%;height:100%}
@@ -2423,7 +2424,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-24e';
+const MEMO_V='2026-12-24f';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -2655,14 +2656,14 @@ var VC={idx:{},
 /* Normalisation */
 const VPATH=/^[0-9a-f-]{36}\/[A-Za-z0-9_.-]{1,90}$/;
 function vSrc(s){s=isObj(s)?s:{};
-  if(s.k==='yt'){const id=typeof s.id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(s.id)?s.id:'';if(!id)return null;const st=Math.max(0,Math.floor(+s.s||0)),en=Math.max(0,Math.floor(+s.e||0));return {k:'yt',id,s:st,e:en>st?en:0}}
+  if(s.k==='yt'){const id=typeof s.id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(s.id)?s.id:'';if(!id)return null;const st=Math.max(0,Math.floor(+s.s||0)),en=Math.max(0,Math.floor(+s.e||0));const o={k:'yt',id,s:st,e:en>st?en:0},w=Math.floor(+s.w||0),h=Math.floor(+s.h||0);if(w>0&&h>0&&w<10000&&h<10000){o.w=w;o.h=h}return o}
   if(s.k==='file'){const o={k:'file',path:typeof s.path==='string'&&VPATH.test(s.path)?s.path:'',mime:typeof s.mime==='string'&&/^video\/[a-z0-9.+-]{1,40}$/.test(s.mime)?s.mime:'video/mp4',size:Math.max(0,Math.floor(+s.size||0)),dur:Math.max(0,+(+s.dur||0).toFixed(2)),w:Math.max(0,Math.floor(+s.w||0)),h:Math.max(0,Math.floor(+s.h||0))};
     if(!o.path){o.local=true;o.rev=typeof s.rev==='string'&&/^[a-z0-9]{4,12}$/.test(s.rev)?s.rev:rid(6);if(typeof s.err==='string'&&s.err)o.err=s.err.slice(0,120)}return o}
   return null}
 const okPoster=p=>typeof p==='string'&&p.length<90000&&/^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(p);
 function vClip(x,id,set,i){x=isObj(x)?x:{};const src=vSrc(x.src);if(!src)return null;const b=side(x.b);delete b.img;
   return {id,set,src,title:String(x.title||'').slice(0,140),b,fav:x.fav===true,c:Number(x.c)||Date.now(),o:Number.isFinite(+x.o)?+x.o:i,poster:okPoster(x.poster)?x.poster:''}}
-function vData(c){const s=c.src,src=s.k==='yt'?{k:'yt',id:s.id,s:s.s,e:s.e}:{k:'file',path:s.path,mime:s.mime,size:s.size,dur:s.dur,w:s.w,h:s.h};const b={t:c.b.t};if(c.b.r)b.r=c.b.r;
+function vData(c){const s=c.src,src=s.k==='yt'?Object.assign({k:'yt',id:s.id,s:s.s,e:s.e},s.w&&s.h?{w:s.w,h:s.h}:{}):{k:'file',path:s.path,mime:s.mime,size:s.size,dur:s.dur,w:s.w,h:s.h};const b={t:c.b.t};if(c.b.r)b.r=c.b.r;
   return {src,title:c.title,b,fav:!!c.fav,c:c.c,o:c.o,poster:c.poster}}
 function vUpgrade(raw){const out={v:1,sets:[],clips:[]};if(!isObj(raw))return out;const ids=new Set();
   (Array.isArray(raw.sets)?raw.sets:[]).forEach(s=>{if(!isObj(s)||!okId(s.id)||ids.has(s.id))return;ids.add(s.id);const created=Number(s.created)||Date.now();out.sets.push({id:s.id,title:String(s.title||'Sans titre').slice(0,120),desc:String(s.desc||'').slice(0,400),created,touched:Number(s.touched)||created})});
@@ -2907,9 +2908,9 @@ function vVSet(){const s=VM.set.get(ui.vsetId);if(!s){ui.view='vhome';return vVH
    +'<button class="btn primary sm vadd" type="button" data-act="vadd" aria-label="Ajouter des extraits">'+ICV.plus+'<span>Ajouter</span></button></div>'
    +(srch?'<div class="vsearch"><label class="sr" for="vq">Rechercher un titre</label><input id="vq" data-fk="vq" type="search" placeholder="Rechercher un titre…" value="'+esc(ui.vq||'')+'" autocomplete="off"></div>':'')
    +'</section><div id="vclips">'+vClipsHTML(s)+'</div>'}
-function vAddDialog(s){openDlg('<div class="dlg"><h2>Ajouter des extraits</h2><div class="vadd-choices"><button class="mode" type="button" id="va-file">'+ICV.upload+'<b>Importer des vidéos</b><span>Depuis ton téléphone ou ton ordinateur, plusieurs à la fois (50 Mo max chacune).</span></button>'
-  +'<button class="mode" type="button" id="va-yt">'+ICV.yt+'<b>Ajouter un lien YouTube</b><span>Une vidéo ou un Short, avec un début et une fin.</span></button></div><div class="actions"><button class="btn" type="button" data-close>Annuler</button></div></div>',null,'Ajouter des extraits');
-  $('#va-file').onclick=()=>{dlg.close();vPick.click()};$('#va-yt').onclick=()=>{dlg.close();vClipDialog(s.id,null,'yt')}}
+function vAddDialog(s){openDlg('<div class="dlg"><h2>Ajouter des extraits</h2><div class="vadd-choices"><button class="mode" type="button" id="va-yt">'+ICV.yt+'<b>Ajouter un lien vidéo</b><span>Une vidéo ou un Short YouTube, avec un début et une fin. Rien à télécharger : elle se lit en ligne, dans le même lecteur.</span></button>'
+  +'<button class="mode" type="button" id="va-file">'+ICV.upload+'<b>Importer des vidéos</b><span>Depuis ton téléphone ou ton ordinateur, plusieurs à la fois (50 Mo max chacune).</span></button></div><div class="actions"><button class="btn" type="button" data-close>Annuler</button></div></div>',null,'Ajouter des extraits');
+  $('#va-file').onclick=()=>{dlg.close();vPick.click()};$('#va-yt').onclick=()=>vClipDialog(s.id,null,'yt')}
 
 /* Import de fichiers vidéo */
 const vPick=document.createElement('input');vPick.type='file';vPick.accept='video/*,.mov,.mp4,.m4v,.webm';vPick.multiple=true;vPick.hidden=true;document.body.appendChild(vPick);
@@ -2939,10 +2940,15 @@ async function vImportFiles(setId,files){if(vImporting){toast('Un import est dé
   if(bad.length)msg+=(msg?' ':'')+'Le navigateur n’a pas pu enregistrer '+(bad.length>1?bad.length+' vidéos':'« '+bad[0]+' »')+'.';
   if(msg)toast(msg);if(added.length){lrAdded(added[0]);vAutoTranslate(setId,added)}}
 
+/* Format et titre d'une vidéo YouTube : un Short est vertical ; sinon on demande au service oEmbed public. */
+async function ytFormat(id,url){const short=/\/shorts\//i.test(String(url||''));let w=short?9:16,h=short?16:9,t='';
+  try{const r=await fetchT('https://noembed.com/embed?url='+encodeURIComponent(short?'https://www.youtube.com/shorts/'+id:'https://www.youtube.com/watch?v='+id),{credentials:'omit'},6000);
+    if(r.ok){const j=await r.json();if(typeof j.title==='string')t=j.title;if(!short&&+j.width>0&&+j.height>0){w=+j.width;h=+j.height}}}catch(e){}
+  return {w,h,t}}
 /* Fenêtre d'un extrait (lien YouTube ou fichier) */
 function vClipDialog(setId,c,kind){const isYt=c?c.src.k==='yt':kind==='yt';const ed={blob:null,meta:null};let offRich=null;
-  openDlg('<div class="dlg"><h2>'+(c?'Modifier l’extrait':'Nouvel extrait YouTube')+'</h2>'
-   +(isYt?'<div class="field"><label class="f" for="vc-url">Lien YouTube</label><input id="vc-url" type="text" inputmode="url" autocomplete="off" placeholder="https://youtu.be/… ou https://youtube.com/shorts/…" value="'+(c?esc('https://youtu.be/'+c.src.id):'')+'"></div>'
+  openDlg('<div class="dlg"><h2>'+(c?'Modifier l’extrait':'Nouvel extrait par lien')+'</h2>'
+   +(isYt?'<div class="field"><label class="f" for="vc-url">Lien de la vidéo (YouTube)</label><input id="vc-url" type="text" inputmode="url" autocomplete="off" placeholder="https://youtu.be/… ou https://youtube.com/shorts/…" value="'+(c?esc('https://youtu.be/'+c.src.id):'')+'"></div>'
        +'<div class="vc-row"><div class="field"><label class="f" for="vc-start">Début</label><input id="vc-start" type="text" inputmode="numeric" placeholder="0:00" value="'+(c?tFmt(c.src.s):'')+'"></div><div class="field"><label class="f" for="vc-end">Fin (facultatif)</label><input id="vc-end" type="text" inputmode="numeric" placeholder="ex. 1:24" value="'+(c&&c.src.e?tFmt(c.src.e):'')+'"></div></div>'
        +'<div class="vc-pv" id="vc-pv"></div><p class="hint">Colle le lien d’une vidéo ou d’un Short. Si le lien contient déjà un moment (« ?t=90 »), il sert de début. L’extrait tourne en boucle entre le début et la fin.</p>'
      :'<div class="vc-file"><div class="vc-pv" id="vc-pv"></div><div class="vc-fi"><p id="vc-info"></p><button class="btn sm" type="button" id="vc-rep">Remplacer la vidéo</button></div></div>')
@@ -2961,12 +2967,14 @@ function vClipDialog(setId,c,kind){const isYt=c?c.src.k==='yt':kind==='yt';const
     fi.onchange=async()=>{const f=fi.files&&fi.files[0];fi.value='';if(!f)return;err.textContent='';if(!isVideoFile(f)){err.textContent='Choisis un fichier vidéo (MP4, MOV ou WebM).';return}
       if(f.size>VMAX){err.textContent='Cette vidéo fait '+vMB(f.size)+' : la limite est de 50 Mo. Raccourcis l’extrait puis réessaie.';return}
       if(!$('#vc-t').value.trim())$('#vc-t').value=vNameTitle(f.name);$('#vc-rep').disabled=true;const m=await vProbe(f);$('#vc-rep').disabled=false;ed.blob=f;ed.meta={dur:m.dur,w:m.w,h:m.h,poster:m.poster,size:f.size};info()}}
-  const save=async()=>{err.textContent='';const B=readEditor(rte),title=$('#vc-t').value.trim().slice(0,140),b={t:B.t};if(B.r)b.r=B.r;
+  const save=async()=>{err.textContent='';const B=readEditor(rte),b={t:B.t};let title=$('#vc-t').value.trim().slice(0,140);if(B.r)b.r=B.r;
     if(isYt){const p=ytParse($('#vc-url').value);if(!p){err.textContent='Ce lien YouTube n’est pas reconnu. Copie-le depuis le bouton Partager de YouTube.';return}
       const sIn=$('#vc-start').value.trim(),eIn=$('#vc-end').value.trim();let s=sIn?tParse(sIn):p.t,e=eIn?tParse(eIn):0;
       if(!Number.isFinite(s)||!Number.isFinite(e)){err.textContent='Écris les temps comme 1:30 ou 90 (secondes).';return}
       if(e&&e<=s){err.textContent='La fin doit être après le début.';return}
-      const src={k:'yt',id:p.id,s,e};
+      const src={k:'yt',id:p.id,s,e},sv=$('#vc-save');sv.disabled=true;
+      try{const fmt=await ytFormat(p.id,$('#vc-url').value);if(fmt){src.w=fmt.w;src.h=fmt.h;if(!title&&fmt.t)title=fmt.t.slice(0,140)}}finally{sv.disabled=false}
+      if(!dlg.open)return;
       let added;if(c)VS.updateClip(c.id,{src,title,b});else added=VS.addClip(setId,{src,title,b});dlg.close();if(added)lrAdded(added);toast(c?'Extrait modifié.':'Extrait ajouté.');return}
     if(ed.blob){const sv=$('#vc-save');sv.disabled=true;try{await vBlobPut('vblob:'+c.id,ed.blob)}catch(x){sv.disabled=false;err.textContent='Le navigateur n’a pas pu enregistrer la vidéo.';return}
       VS.updateClip(c.id,{src:{k:'file',mime:vMime(ed.blob),size:ed.blob.size,dur:ed.meta.dur,w:ed.meta.w,h:ed.meta.h},poster:ed.meta.poster,title,b})}
@@ -3345,9 +3353,9 @@ function vStart(setId,fromId,from){const all=VM.by.get(setId)||[];let cs=vList(s
   render({top:true})}
 function vFeed(){const s=VM.set.get(FV.setId),n=FV.ids.length;
   const slides=FV.ids.map((id,i)=>{const c=VM.clip.get(id);if(!c)return '<section class="slide" data-i="'+i+'"></section>';
-    const ar=c.src.k==='file'&&c.src.w&&c.src.h?c.src.w+'/'+c.src.h:(c.src.k==='yt'?'16/9':'9/16');
-    return '<section class="slide '+(c.src.k==='yt'?'is-yt':'is-file')+'" data-i="'+i+'" data-id="'+esc(c.id)+'"><div class="vbox" style="--ar:'+ar+'"><div class="media"><img class="poster" alt="" referrerpolicy="no-referrer"></div>'
-      +(c.src.k==='file'||reels()?'<div class="tap" aria-hidden="true"></div>':'<div class="lsw" aria-hidden="true"></div><div class="lsw r" aria-hidden="true"></div>')+'<span class="playic" aria-hidden="true">'+ICV.play+'</span><p class="vmsg" hidden></p>'
+    const ar=c.src.w&&c.src.h?c.src.w+'/'+c.src.h:(c.src.k==='yt'?'16/9':'9/16');
+    return '<section class="slide is-file'+(c.src.k==='yt'?' is-ytv':'')+'" data-i="'+i+'" data-id="'+esc(c.id)+'"><div class="vbox" style="--ar:'+ar+'"><div class="media"><img class="poster" alt="" referrerpolicy="no-referrer"></div>'
+      +'<div class="tap" aria-hidden="true"></div><span class="playic" aria-hidden="true">'+ICV.play+'</span><p class="vmsg" hidden></p>'
       +'<p class="cap"'+(c.title?'':' hidden')+'>'+capHTML(c)+'</p>'
       +'<div class="vacts"><button class="vact bulb'+(c.b.t?' has':'')+'" type="button" data-act="vbulb" aria-pressed="false" aria-label="Voir le dos (traduction)" title="Voir le dos (B)">'+ICV.bulb+'</button>'
       +'<button class="vact vstar" type="button" data-act="vfav" aria-pressed="'+(!!c.fav)+'" aria-label="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'" title="Favori (F)">'+STAR+'</button>'
@@ -3464,11 +3472,11 @@ function ytAPI(){if(window.YT&&window.YT.Player)return Promise.resolve(window.YT
 const ytLink=c=>'https://www.youtube.com/watch?v='+c.src.id+(c.src.s?'&t='+c.src.s+'s':'');
 async function ytMount(sl,c,tok){let Y;try{Y=await ytAPI()}catch(e){if(tok===FV.tok)showMsg(sl,'YouTube ne répond pas. Vérifie ta connexion.',ytLink(c));return}
   if(tok!==FV.tok)return;const host=document.createElement('div');host.className='ythost';sl.querySelector('.media').appendChild(host);
-  const s=c.src.s||0,e=c.src.e||0,pv={autoplay:1,playsinline:1,controls:1,rel:0,modestbranding:1,iv_load_policy:3,fs:0,start:s,mute:FV.muted?1:0,origin:location.origin};if(e)pv.end=e;
+  const s=c.src.s||0,e=c.src.e||0,pv={autoplay:1,playsinline:1,controls:0,disablekb:1,rel:0,modestbranding:1,iv_load_policy:3,fs:0,cc_load_policy:0,start:s,mute:FV.muted?1:0,origin:location.origin};if(e)pv.end=e;
   try{FV.yt=new Y.Player(host,{width:'100%',height:'100%',videoId:c.src.id,playerVars:pv,events:{
     onReady:ev=>{if(tok!==FV.tok)return;sl.classList.add('playing');try{if(FV.muted)ev.target.mute();else ev.target.unMute();ev.target.playVideo()}catch(x){}
       clearTimeout(FV.ytTimer);FV.ytTimer=setTimeout(()=>{if(tok!==FV.tok||!FV.yt)return;let st=-1;try{st=FV.yt.getPlayerState()}catch(x){}if(st!==1&&st!==3&&!FV.muted){try{FV.yt.mute();FV.yt.playVideo();const h=$('.shint');if(h)h.hidden=false}catch(x){}}},1800)},
-    onStateChange:ev=>{if(tok!==FV.tok)return;if(reels()&&(ev.data===1||ev.data===2))setPaused(sl,ev.data===2);if(ev.data===0){try{ev.target.seekTo(s,true);ev.target.playVideo()}catch(x){}}},
+    onStateChange:ev=>{if(tok!==FV.tok)return;if(ev.data===1||ev.data===2)setPaused(sl,ev.data===2);if(ev.data===0){try{ev.target.seekTo(s,true);ev.target.playVideo()}catch(x){}}},
     onError:()=>{if(tok===FV.tok)showMsg(sl,'Cette vidéo YouTube ne peut pas être lue ici (intégration désactivée par son auteur ou vidéo supprimée).',ytLink(c))}}})}catch(x){showMsg(sl,'Lecteur YouTube indisponible.',ytLink(c))}}
 function feedToggle(){const c=curClip(),sl=curSlide();if(!c||!sl)return;
   if(c.src.k==='file'){const v=FV.el;if(!v||!v.parentNode)return;if(v.paused){if(FV.muted===false&&v.muted){v.muted=false;const h=$('.shint');if(h)h.hidden=true}const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}
