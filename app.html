@@ -1593,7 +1593,7 @@ function vLData(){
     +(vidRows?'<div class="ld-list" role="list">'+vidRows+'</div>':'<p class="muted ld-empty">Aucun set vidéo pour l’instant.</p>')+'</section>'
     +'<p class="foot-note">Tes flashcards Languis sont enregistrées sur cet appareil ; tes sets vidéo se synchronisent avec ton compte.</p>'}
 document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('[data-ld-lang]'))return;const v=okLang(t.value),id=t.dataset.id;
-  if(t.dataset.k==='d'){const d=L.d(id);if(d){d.lang=v;L.save();L.model()}}else VS.updateSet(id,{lang:v});
+  if(t.dataset.k==='d'){const d=L.d(id);if(d){d.lang=v;L.save();L.model();Sync.mark('d',id)}}else VS.updateSet(id,{lang:v});
   render();const l=setLang(t.dataset.k==='d'?M.deck.get(id):VM.set.get(id));toast(l?'Langue : '+LANGS[l]+'.':'Langue : autre.')});
 /* Bulles de langue : réviser toutes les cartes des sets de cette langue. */
 function openCardsLang(l){const ds=M.decks.filter(d=>setLang(d)===l),cards=ds.flatMap(d=>M.by.get(d.id)||[]);
@@ -2498,7 +2498,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-24h';
+const MEMO_V='2026-12-24i';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -2515,8 +2515,9 @@ const Upd={nv:'',last:0,
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Upd.check()});
 addEventListener('focus',()=>Upd.check());setInterval(()=>{if(document.visibilityState==='visible')Upd.check(true)},20*60000);setTimeout(()=>Upd.check(true),8000);
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
+const DECK_APP=isLanguis?'languis':'memoris';
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
-  on(){return isMemoris&&!!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
+  on(){return cardReader&&!!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
   blank(){return {uid:null,cD:null,cC:null,dD:{},dC:{},tD:{},tC:{},ip:{},hp:{}}},
   async loadMeta(){let m=null;try{if(IDB.db)m=await IDB.get('sync')}catch(e){}this.meta=Object.assign(this.blank(),isObj(m)?m:{})},
   saveMeta(){clearTimeout(this.mt);this.mt=setTimeout(()=>{try{if(IDB.db)IDB.set('sync',this.meta)}catch(e){}},0)},
@@ -2551,7 +2552,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
   async run(){
     if(!this.user||!this.sb||!this.meta)return;if(this.busy){this.again=true;return}
     if(!navigator.onLine){this.state='offline';this.paint();return}
-    if(hasReels&&VSync.meta&&!VSync.meta.uid&&(V.st.sets.length||artHasData())&&!this.lcApproved){
+    if(hasReels&&VSync.meta&&!VSync.meta.uid&&(V.st.sets.length||artHasData()||(isLanguis&&L.st.decks.length))&&!this.lcApproved){
       this.state='approval';this.paint();
       if(!this.lcAsked){
         this.lcAsked=true;
@@ -2561,10 +2562,21 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
       return;
     }
     this.busy=true;this.state='busy';this.paint();
-    try{if(hasReels){await lcSync();this.state='ok';this.err='';this.last=Date.now();return}await L.flush();if(this.linking){await this.pull(true);this.linking=false}await this.push();await this.pull(false);for(const h of this.hooks)await h.run();this.state='ok';this.err='';this.last=Date.now()}
+    try{if(hasReels){await lcSync();if(isLanguis)await this.cardsRun();this.state='ok';this.err='';this.last=Date.now();return}await this.cardsRun();for(const h of this.hooks)await h.run();this.state='ok';this.err='';this.last=Date.now()}
     catch(e){this.state=navigator.onLine?'error':'offline';this.err=e&&(e.message||e.error_description)||String(e);
       if(e&&(e.status===401||/JWT|refresh token/i.test(this.err))){try{const r=await this.sb.auth.getSession();if(!r||!r.data||!r.data.session){this.user=null;this.state='out'}}catch(x){}}}
     finally{this.busy=false;this.saveMeta();this.paint();if(this.again){this.again=false;this.soon(200)}else if(this.state==='error')this.soon(30000)}},
+  // Sets de flashcards : Memoris et Languis partagent les tables decks et cards, chaque ligne porte son appli.
+  async cardsRun(){const m=this.meta;await L.flush();
+    if(this.linking||(isLanguis&&!m.dk)){await this.pull(true);if(isLanguis)await this.claim();this.linking=false;m.dk=1}
+    await this.push();await this.pull(false)},
+  // Un set de Languis qui porterait l'identifiant d'un set de Memoris reçoit un nouvel identifiant avant l'envoi.
+  async claim(){const m=this.meta,ids=Object.keys(m.dD),cids=Object.keys(m.dC),taken=new Set();
+    for(const [t,list] of [['decks',ids],['cards',cids]])for(let i=0;i<list.length;i+=150){const r=await this.sb.from(t).select('id').in('id',list.slice(i,i+150)).neq('app',DECK_APP);if(r.error)throw r.error;for(const x of r.data)taken.add(t[0]+x.id)}
+    if(!taken.size)return;
+    for(const d of L.st.decks){if(taken.has('d'+d.id)&&m.dD[d.id]){const n=rid();delete m.dD[d.id];m.dD[n]=++this.gen;d.id=n;for(const c of d.cards){if(!m.dC[c.id])m.dC[c.id]=++this.gen}}
+      for(const c of d.cards)if(taken.has('c'+c.id)&&m.dC[c.id]){const n=rid();delete m.dC[c.id];m.dC[n]=++this.gen;delete m.ip[c.id+'.f'];delete m.ip[c.id+'.b'];c.id=n}}
+    L.save();L.model()},
   where(){const m=new Map();for(const d of L.st.decks)for(const c of d.cards)m.set(c.id,{d,c});return m},
   async sha(s){const b=await crypto.subtle.digest('SHA-256',enc.encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,40)},
   async upImg(data){const h=await this.sha(data),m=this.meta;if(m.hp[h])return m.hp[h];const path=this.user.id+'/'+h+'.jpg',bl=dataToBlob(data);if(!bl)return '';
@@ -2573,32 +2585,32 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
   async downImg(path){const r=await this.sb.storage.from('images').download(path);if(r.error)throw r.error;return await blobToData(r.data)},
   async push(){const m=this.meta,uid=this.user.id,W=this.where();
     const snapD=Object.assign({},m.dD),snapTD=Object.assign({},m.tD),snapC=Object.assign({},m.dC),snapTC=Object.assign({},m.tC);
-    const dr=[];for(const id in snapD){const d=L.d(id);if(!d){delete m.dD[id];continue}dr.push({user_id:uid,id,title:d.title,descr:d.desc||'',created:d.created||0,touched:d.touched||0,deleted:false})}
-    for(const id in snapTD)dr.push({user_id:uid,id,title:'',descr:'',created:0,touched:0,deleted:true});
+    const dr=[];for(const id in snapD){const d=L.d(id);if(!d){delete m.dD[id];continue}dr.push({user_id:uid,id,app:DECK_APP,lang:okLang(d.lang),title:d.title,descr:d.desc||'',created:d.created||0,touched:d.touched||0,deleted:false})}
+    for(const id in snapTD)dr.push({user_id:uid,id,app:DECK_APP,title:'',descr:'',created:0,touched:0,deleted:true});
     for(let i=0;i<dr.length;i+=200){const r=await this.sb.from('decks').upsert(dr.slice(i,i+200),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in snapD)if(m.dD[id]===snapD[id])delete m.dD[id];for(const id in snapTD)if(m.tD[id]===snapTD[id])delete m.tD[id];
     const cr=[];for(const id in snapC){const w=W.get(id);if(!w){delete m.dC[id];continue}const c=w.c,data={f:Object.assign({},c.f),b:Object.assign({},c.b),fav:c.fav===true,c:c.c,o:c.o};
       for(const k of ['f','b']){const s=data[k];if(isData(s.img)){const p=await this.upImg(s.img);m.ip[id+'.'+k]=p;s.img=p?'sb:'+p:''}else{if(!isUrl(s.img))s.img='';delete m.ip[id+'.'+k]}
         if(Array.isArray(s.p)){const out=[];for(let i=0;i<s.p.length;i++){const u=s.p[i],key=id+'.'+k+'.p'+i;if(isData(u)){const pp=await this.upImg(u);if(pp){m.ip[key]=pp;out.push('sb:'+pp)}}else{delete m.ip[key];if(isUrl(u))out.push(u)}}if(out.length>1)s.p=out;else delete s.p}}
-      cr.push({user_id:uid,id,deck:w.d.id,data,deleted:false})}
-    for(const id in snapTC)cr.push({user_id:uid,id,deck:'',data:null,deleted:true});
+      cr.push({user_id:uid,id,app:DECK_APP,deck:w.d.id,data,deleted:false})}
+    for(const id in snapTC)cr.push({user_id:uid,id,app:DECK_APP,deck:'',data:null,deleted:true});
     for(let i=0;i<cr.length;i+=100){const r=await this.sb.from('cards').upsert(cr.slice(i,i+100),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in snapC)if(m.dC[id]===snapC[id])delete m.dC[id];for(const id in snapTC)if(m.tC[id]===snapTC[id])delete m.tC[id]},
   async fetchAll(table,cols,cur){const out=[];const since=cur?new Date(Date.parse(cur)-5000).toISOString():null;let from=0;
-    for(;;){let q=this.sb.from(table).select(cols).order('updated_at',{ascending:true}).order('id',{ascending:true}).range(from,from+499);if(table==='clips')q=q.neq('vset','languis-v1').neq('vset','artis-v1');if(since)q=q.gt('updated_at',since);
+    for(;;){let q=this.sb.from(table).select(cols).order('updated_at',{ascending:true}).order('id',{ascending:true}).range(from,from+499);if(table==='clips')q=q.neq('vset','languis-v1').neq('vset','artis-v1');if(isLanguis&&(table==='decks'||table==='cards'))q=q.eq('app','languis');if(since)q=q.gt('updated_at',since);
       const r=await q;if(r.error)throw r.error;out.push(...r.data);if(r.data.length<500)break;from+=500}
     return out},
   async pull(link){const m=this.meta;let ch=false;const seenD=new Set(),seenC=new Set();
-    const ds=await this.fetchAll('decks','id,title,descr,created,touched,deleted,updated_at',link?null:m.cD);
-    const cs=await this.fetchAll('cards','id,deck,data,deleted,updated_at',link?null:m.cC);
+    const ds=await this.fetchAll('decks','id,app,lang,title,descr,created,touched,deleted,updated_at',link?null:m.cD);
+    const cs=await this.fetchAll('cards','id,app,deck,data,deleted,updated_at',link?null:m.cC);
     let cD=m.cD,cC=m.cC;
     for(const r of ds){seenD.add(r.id);if(!cD||r.updated_at>cD)cD=r.updated_at;if(m.dD[r.id]||m.tD[r.id])continue;const d=L.d(r.id);
-      if(r.deleted){if(d){L.st.decks=L.st.decks.filter(x=>x.id!==r.id);ch=true}continue}
-      const v={title:String(r.title||'Sans titre').slice(0,120),desc:String(r.descr||'').slice(0,400),created:Number(r.created)||0,touched:Number(r.touched)||0};
-      if(!d){L.st.decks.push(Object.assign({id:r.id},v,{cards:[]}));ch=true}else if(d.title!==v.title||d.desc!==v.desc||d.created!==v.created||d.touched!==v.touched){Object.assign(d,v);ch=true}}
+      if(r.deleted||(r.app&&r.app!==DECK_APP)){if(d){L.st.decks=L.st.decks.filter(x=>x.id!==r.id);ch=true}continue}
+      const v={title:String(r.title||'Sans titre').slice(0,120),desc:String(r.descr||'').slice(0,400),created:Number(r.created)||0,touched:Number(r.touched)||0,lang:okLang(r.lang)};
+      if(!d){L.st.decks.push(Object.assign({id:r.id},v,{cards:[]}));ch=true}else if(d.title!==v.title||d.desc!==v.desc||d.created!==v.created||d.touched!==v.touched||okLang(d.lang)!==v.lang){Object.assign(d,v);ch=true}}
     let W=this.where();
     for(const r of cs){seenC.add(r.id);if(!cC||r.updated_at>cC)cC=r.updated_at;if(m.dC[r.id]||m.tC[r.id])continue;const w=W.get(r.id);
-      if(r.deleted||!isObj(r.data)){if(w){w.d.cards=w.d.cards.filter(x=>x.id!==r.id);W.delete(r.id);ch=true}continue}
+      if(r.deleted||!isObj(r.data)||(r.app&&r.app!==DECK_APP)){if(w){w.d.cards=w.d.cards.filter(x=>x.id!==r.id);W.delete(r.id);ch=true}continue}
       const d=L.d(r.deck);if(!d)continue;const data=clone(r.data);
       for(const k of ['f','b']){const s=isObj(data[k])?data[k]:(data[k]={});const p=typeof s.img==='string'&&s.img.startsWith('sb:')?s.img.slice(3):'';const key=r.id+'.'+k;
         if(!p){if(!isUrl(s.img))s.img='';delete m.ip[key];continue}
@@ -3158,14 +3170,14 @@ function lcAccount(){
   if(!Sync.user){signInDialog();return}
   if(Sync.state==='approval'){
     const uid=Sync.user.id;
-    openDlg('<div class="dlg"><h2>Synchroniser '+appName+'</h2><p>Envoyer '+(isArtis?'tes classements, tes avis, ':'')+'les sets et les '+V.st.clips.length+' extraits de cet appareil vers le compte <b>'+esc(Sync.user.email||'')+'</b> ?</p><p class="muted">Les vidéos restent sur cet appareil. Sur les autres appareils, connecte-toi au même compte pour les retrouver. Les suppressions seront aussi synchronisées.</p><div class="actions"><button type="button" class="btn" id="lc-other">Changer de compte</button><button type="button" class="btn" data-close>Plus tard</button><button type="button" class="btn primary" id="lc-activate">Activer</button></div></div>',null,'Synchroniser '+appName);
+    openDlg('<div class="dlg"><h2>Synchroniser '+appName+'</h2><p>Envoyer '+(isArtis?'tes classements, tes avis, ':'')+(isLanguis?'les '+L.st.decks.length+' sets de flashcards, ':'')+'les sets et les '+V.st.clips.length+' extraits de cet appareil vers le compte <b>'+esc(Sync.user.email||'')+'</b> ?</p><p class="muted">Les vidéos restent sur cet appareil. Sur les autres appareils, connecte-toi au même compte pour les retrouver. Les suppressions seront aussi synchronisées.</p><div class="actions"><button type="button" class="btn" id="lc-other">Changer de compte</button><button type="button" class="btn" data-close>Plus tard</button><button type="button" class="btn primary" id="lc-activate">Activer</button></div></div>',null,'Synchroniser '+appName);
     $('#lc-activate').onclick=()=>{if(uid!==Sync.user?.id)return;Sync.lcApproved=true;dlg.close();Sync.run()};
     $('#lc-other').onclick=async()=>{dlg.close();await Sync.signOut()};
     return;
   }
   openDlg('<div class="dlg"><h2>Synchronisation · '+appName+'</h2><p>'+esc(Sync.user.email||'')+'</p>'+
     '<p role="status" id="lc-status" style="overflow-wrap:anywhere"></p>'+
-    '<p class="muted">Les sets vidéo, extraits, favoris et traductions sont partagés entre les appareils connectés à ce compte. '+(isArtis?'Tes classements et avis sont aussi synchronisés.':'Les flashcards et les articles restent sur cet appareil.')+'</p>'+
+    '<p class="muted">Les sets vidéo, extraits, favoris et traductions sont partagés entre les appareils connectés à ce compte. '+(isArtis?'Tes classements et avis sont aussi synchronisés.':isLanguis?'Les sets de flashcards, leurs cartes et leur langue sont aussi synchronisés.':'Les flashcards et les articles restent sur cet appareil.')+'</p>'+
     '<div class="actions"><button type="button" class="btn" id="lc-out">Se déconnecter</button><button type="button" class="btn primary" id="lc-sync">Synchroniser maintenant</button><button type="button" class="btn" data-close>Fermer</button></div></div>',null,'Synchronisation de '+appName);
   lcPaint();
   $('#lc-sync').onclick=()=>Sync.run();

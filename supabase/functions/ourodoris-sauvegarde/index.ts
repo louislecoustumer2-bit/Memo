@@ -9,8 +9,8 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
 const TABLES = {
-  decks: "id,title,descr,created,touched,updated_at",
-  cards: "id,deck,data,updated_at",
+  decks: "id,app,lang,title,descr,created,touched,updated_at",
+  cards: "id,app,deck,data,updated_at",
   articles: "id,data,updated_at",
   vsets: "id,title,descr,created,touched,updated_at",
   clips: "id,vset,data,updated_at",
@@ -48,7 +48,9 @@ Deno.serve(async (req) => {
         const [decks, cards, articles, vsets, clips] = await Promise.all(
           (Object.keys(TABLES) as (keyof typeof TABLES)[]).map((t) => lignes(t, uid)),
         );
-        return json({ exporte: new Date().toISOString(), decks, cards, articles, vsets, clips });
+        const { data: etats, error: e2 } = await sb.from("app_state").select("app,data,updated_at").eq("user_id", uid);
+        if (e2) throw new Error("app_state : " + e2.message);
+        return json({ exporte: new Date().toISOString(), decks, cards, articles, vsets, clips, applis: etats });
       }
       case "medias": {
         const { data, error } = await sb.rpc("ourodoris_medias", { p_uid: uid });

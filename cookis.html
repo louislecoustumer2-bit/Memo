@@ -152,10 +152,29 @@ footer{padding:10px 16px calc(10px + var(--safe))}
 @media(max-width:420px){.pill.chosen{font-size:13px;padding:0 10px}.pill.chosen svg{display:none}.titleline{gap:8px}.count{padding:4px 8px}}
 @media(max-width:360px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cap{padding:8px}.rating{flex-wrap:wrap}.search{padding:0 8px}}
 @media(max-height:500px){footer{padding-block:5px}.bar{padding-block:3px}}
+
+/* Compte et synchronisation */
+#acct{margin-left:auto;position:relative}
+#acct i{position:absolute;right:1px;top:1px;width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:transparent}
+#acct[data-s=ok] i{background:#3c9a5f}#acct[data-s=busy] i{background:#e0a030}#acct[data-s=error] i,#acct[data-s=offline] i{background:#c74e30}
+#account{width:min(430px,92vw);height:fit-content;max-height:90dvh;border-radius:22px;overflow:auto}
+#account .in{padding:22px 22px 18px;display:grid;gap:12px}
+#account h2{font-size:26px}
+#account p{color:var(--sub);font-size:15px}
+#account .who{color:var(--ink);font-weight:650;overflow-wrap:anywhere}
+#account .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:4px}
+#account .pill{border:1px solid var(--stroke);border-radius:999px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;background:#fff}
+#account .pill.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+#account .google{justify-self:start}
+#account label{font-size:13px;font-weight:650;color:var(--sub);display:grid;gap:5px}
+#account input{border:1px solid var(--stroke);border-radius:12px;min-height:44px;padding:0 12px;font-size:16px;background:#fff}
+#account hr{border:0;border-top:1px solid var(--stroke);margin:2px 0}
+#account .err{color:#b3261e;font-size:14px;min-height:0}
+#account .err:empty{display:none}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="launcher" href="./" title="Accueil Ourodoris" aria-label="Retour à l’accueil d’Ourodoris"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.1 12 2.5l9 7.6v10.1a1 1 0 0 1-1 1h-5.3v-7.5H9.3v7.5H4a1 1 0 0 1-1-1Z"/></svg></a><div class="brand"><img src="cookis.svg" alt="">Cookis</div></div></header>
+<header><div class="wrap"><a class="launcher" href="./" title="Accueil Ourodoris" aria-label="Retour à l’accueil d’Ourodoris"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.1 12 2.5l9 7.6v10.1a1 1 0 0 1-1 1h-5.3v-7.5H9.3v7.5H4a1 1 0 0 1-1-1Z"/></svg></a><div class="brand"><img src="cookis.svg" alt="">Cookis</div><button id="acct" class="launcher" type="button" aria-label="Compte et synchronisation" title="Compte et synchronisation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.5-9.97A6 6 0 0 1 18 8a4.5 4.5 0 0 1 0 10Z"/><path d="m9.5 13 2 2 3.5-3.5"/></svg><i></i></button></div></header>
 <main class="wrap">
 <div class="titleline"><h1 id="title">Plats</h1><span class="count" id="count" aria-live="polite"></span></div>
 <div class="tools">
@@ -166,11 +185,13 @@ footer{padding:10px 16px calc(10px + var(--safe))}
 <div id="grid"></div><div id="shopping" hidden></div>
 </main>
 <nav aria-label="Sections"></nav>
+<dialog id="account" aria-labelledby="ac-title"><div class="in" id="ac-body"></div></dialog>
 <dialog id="detail" aria-labelledby="name">
 <div class="bar"><button id="return"></button><button class="close" aria-label="Fermer la recette" autofocus></button></div>
 <div id="sheet"></div>
 <footer><button id="go" class="pill primary">Ajouter aux Courses</button></footer>
 </dialog>
+<script src="supabase.js"></script>
 <script>
 const recipes=[["Plats","Poulet curry et oignons",4,20,"poulet-curry-et-oignons-facile_13026","🍛",[["Filet de poulet",4,""],["Oignon",2,""],["Crème fraîche",50,"cl"],["Curry",null,""],["Cumin",null,""],["Piment",null,""],["Sel",null,""],["Poivre",null,""]],["Faire revenir les oignons émincés avec les épices.","Ajouter le poulet en dés et le faire dorer.","Incorporer la crème et poursuivre à feu doux jusqu’à cuisson complète."]],["Plats","Quiche lorraine au curry",6,45,"quiche-lorraine-au-curry_81273","🥧",[["Lardons",150,"g"],["Pâte brisée",1,"rouleau"],["Œuf",3,""],["Crème fraîche",20,"cl"],["Fromage râpé",null,""],["Curry",null,""],["Sel",null,""],["Poivre",null,""],["Muscade",null,""],["Piment d'Espelette",null,""]],["Chauffer le four à 200 °C et garnir un moule de pâte.","Dorer les lardons puis les mélanger aux œufs, à la crème et aux épices.","Verser sur la pâte, couvrir de fromage et cuire environ 30 minutes."]],["Desserts","Mousse au chocolat",4,15,"mousse-au-chocolat-facile_13585","🍫",[["Chocolat noir",100,"g"],["Œuf",3,""],["Sucre vanillé",1,"sachet"]],["Faire fondre le chocolat au bain-marie.","Mélanger avec les jaunes et le sucre vanillé.","Incorporer les blancs montés en neige et réfrigérer au moins deux heures."]],["Desserts","Gâteau au yaourt",6,55,"gateau-au-yaourt-simple_26217","🍰",[["Sucre",150,"g"],["Huile de tournesol",10,"cl"],["Levure chimique",1,"sachet"],["Farine",200,"g"],["Œuf",3,""],["Yaourt nature",1,""]],["Fouetter les œufs et le sucre jusqu’à obtenir une mousse claire.","Ajouter progressivement l’huile et le yaourt.","Incorporer délicatement la farine tamisée avec la levure.","Verser dans un moule graissé et cuire à 180 °C pendant 40 à 45 minutes."]],["Boissons","Citronnade maison",4,10,"super-citronnade-maison_94891","🍋",[["Citron",4,""],["Sucre",50,"g"],["Eau gazeuse",100,"cl"]],["Presser les citrons et dissoudre le sucre dans leur jus.","Mélanger avec l’eau gazeuse dans une carafe et servir frais."]],["Boissons","Smoothie vitaminé",4,10,"smoothie-vitamine-du-petit-dejeuner_72591","🥝",[["Banane",2,""],["Orange",2,""],["Kiwi",4,""],["Lait de soja",25,"cl"]],["Peler les bananes et les kiwis puis les couper.","Presser les oranges et mixer leur jus avec les fruits et le lait de soja."]]];const photos=["https://assets.afcdn.com/recipe/20160405/6932_w150h150c1cx2125cy1414.webp","https://assets.afcdn.com/recipe/20211215/125894_w640cx1750cy1312cxt0cyt0cxb3500cyb2625.webp","https://assets.afcdn.com/recipe/20210311/118508_w150h150c1cx300cy168cxt0cyt0cxb600cyb337.webp","https://assets.afcdn.com/recipe/20130910/24225_w150h150c1cx1296cy968.webp","https://assets.afcdn.com/recipe/20130823/10336_w640cx1367cy2128.webp","https://assets.afcdn.com/recipe/20150204/46028_w150h150c1cx1250cy1672.webp"];const ratings=[[4.7,531],[4.9,11],[4.6,1342],[4.7,328],[4.6,24],[4.6,27]];
 const $=s=>document.querySelector(s)
@@ -205,7 +226,7 @@ let tab='Plats',selected=null,items=[],meta={},state={}
 try{state=JSON.parse(localStorage.getItem('cookis-v1'))||{}}catch{}
 state.portions??={};state.cart??={};state.checked??={};state.orders??={}
 function save(){
- try{localStorage.setItem('cookis-v1',JSON.stringify(state))}
+ try{localStorage.setItem('cookis-v1',JSON.stringify(state));Cloud.touch()}
  catch{$('#notice').textContent='Sauvegarde locale indisponible. Garde cette page ouverte pour conserver ta liste.'}
 }
 const portion=r=>state.portions[r.i]||r.base
@@ -454,6 +475,99 @@ async function init(){
  else if(!details.value)$('#notice').textContent='Temps détaillés et matériel indisponibles. Recharge la page.'
  changeTab(tab)
 }
+
+/* ===== Synchronisation avec le compte Google (même compte que Memoris, Languis et Artis) =====
+   La liste de courses, les portions, les cases cochées et les tris vivent dans une ligne app_state par compte. */
+const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-'
+const GICON='<svg viewBox="0 0 48 48" aria-hidden="true" style="stroke:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
+const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v)
+const KEYS=['portions','cart','checked','orders']
+function cleanState(d){const o={};for(const k of KEYS)o[k]=isObj(d&&d[k])?d[k]:{};return o}
+const Cloud={sb:null,user:null,state:'off',err:'',busy:false,again:false,t:0,last:0,KEY:'cookis-cloud-v1',
+ meta(){try{const m=JSON.parse(localStorage.getItem(this.KEY));return isObj(m)?m:{}}catch{return {}}},
+ setMeta(m){try{localStorage.setItem(this.KEY,JSON.stringify(m))}catch{}},
+ touch(){if(!this.user)return;const m=this.meta();m.gen=(m.gen||0)+1;m.dirty=true;this.setMeta(m);this.soon(1200)},
+ soon(ms){clearTimeout(this.t);this.t=setTimeout(()=>this.run(),ms||0)},
+ async init(){
+  if(!window.supabase||typeof window.supabase.createClient!=='function'){this.paint();return}
+  try{this.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'cookis-sb-auth-v1',flowType:'implicit',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:async(n,t,fn)=>await fn()}})}catch{this.sb=null;this.paint();return}
+  const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search),oerr=h.get('error_description')||q.get('error_description')
+  this.sb.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user||null,was=this.user&&this.user.id;this.user=u;if(u&&u.id!==was)this.soon(0);else if(!u){this.state='out'}this.paint()})
+  let ses=null;try{const r=await this.sb.auth.getSession();ses=r&&r.data&&r.data.session}catch{}
+  if(h.has('access_token')||h.has('error')||q.has('code')||q.has('error'))try{history.replaceState(null,'',location.pathname)}catch{}
+  if(oerr)note('Connexion Google impossible : '+oerr)
+  this.user=ses&&ses.user||null;this.state=this.user?'busy':'out';this.paint()
+  if(this.user)this.run()
+  addEventListener('online',()=>this.soon(300))
+  addEventListener('offline',()=>{if(this.user){this.state='offline';this.paint()}})
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')this.soon(300)})
+  setInterval(()=>{if(document.visibilityState==='visible')this.run()},30000)},
+ async run(){
+  if(!this.user||!this.sb)return;if(this.busy){this.again=true;return}
+  if(!navigator.onLine){this.state='offline';this.paint();return}
+  this.busy=true;this.state='busy';this.paint();const uid=this.user.id
+  try{
+   let m=this.meta();if(m.uid!==uid){m={uid,seen:'',gen:1,dirty:true,link:true};this.setMeta(m)}
+   const r=await this.sb.from('app_state').select('data,updated_at').eq('app','cookis').maybeSingle()
+   if(r.error)throw r.error
+   if(this.user?.id!==uid)return
+   const row=r.data,before=JSON.stringify(state)
+   if(m.link){
+     // Première connexion de cet appareil : la liste du compte et celle de l'appareil sont réunies.
+     if(row&&isObj(row.data)){const srv=cleanState(row.data);for(const k of KEYS)state[k]=Object.assign({},srv[k],state[k])}
+     m=this.meta();delete m.link;m.dirty=true;m.gen=(m.gen||0)+1;this.setMeta(m)
+   }else if(row&&row.updated_at!==m.seen&&!m.dirty){Object.assign(state,cleanState(row.data))}
+   if(JSON.stringify(state)!==before){try{localStorage.setItem('cookis-v1',JSON.stringify(state))}catch{}refresh()}
+   m=this.meta()
+   if(m.dirty){const gen=m.gen,data=JSON.parse(JSON.stringify(cleanState(state)))
+     const w=await this.sb.from('app_state').upsert({app:'cookis',data},{onConflict:'user_id,app'}).select('updated_at').single()
+     if(w.error)throw w.error
+     m=this.meta();if(m.gen===gen)m.dirty=false;m.seen=w.data&&w.data.updated_at||m.seen;this.setMeta(m)
+     if(m.dirty)this.again=true
+   }else if(row){m.seen=row.updated_at;this.setMeta(m)}
+   this.state='ok';this.err='';this.last=Date.now()
+  }catch(e){this.state=navigator.onLine?'error':'offline';this.err=e&&(e.message||e.error_description)||String(e)
+   if(e&&(e.status===401||/JWT|refresh token/i.test(this.err))){try{const r=await this.sb.auth.getSession();if(!r?.data?.session){this.user=null;this.state='out'}}catch{}}}
+  finally{this.busy=false;this.paint();if(this.again){this.again=false;this.soon(300)}else if(this.state==='error')this.soon(30000)}},
+ signIn(){if(!this.sb)return;try{sessionStorage.setItem('lr-oauth','cookis|'+Date.now())}catch{}
+  this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('./',document.baseURI).href,queryParams:{prompt:'select_account'}}}).then(r=>{if(r&&r.error)note('Connexion Google impossible : '+r.error.message)}).catch(()=>note('Connexion Google impossible pour le moment.'))},
+ async signOut(){if(!this.sb)return;try{await this.sb.auth.signOut({scope:'local'})}catch{}this.user=null;this.setMeta({});this.state='out';this.paint()},
+ paint(){const b=$('#acct');if(b){b.dataset.s=this.user?this.state:'out';b.title=this.user?'Synchronisation : '+this.label():'Se connecter pour synchroniser';b.setAttribute('aria-label',b.title)}
+  if($('#account').open)acctPaint()},
+ label(){return this.state==='ok'?'à jour'+(this.last?' ('+new Date(this.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+')':''):this.state==='busy'?'en cours…':this.state==='offline'?'hors ligne, tes changements partiront au retour du réseau':this.state==='error'?'en pause ('+this.err+')':'—'}
+}
+function note(t){$('#notice').textContent=t}
+function refresh(){renderNav();if(dialog.open&&selected){const p=$('#portions');if(p)p.value=portion(selected)}renderList()}
+const acctDlg=$('#account')
+function acctPaint(){const b=$('#ac-body'),u=Cloud.user
+ if(u){const md=u.user_metadata||{},nm=md.full_name||md.name||''
+  if(b.dataset.mode==='in'){const st=$('#ac-st');if(st)st.textContent='Synchronisation '+Cloud.label()+'.';return}
+  b.dataset.mode='in'
+  b.innerHTML=`<h2 id="ac-title">Mon compte</h2><p class="who">${nm?esc(nm)+'<br>':''}${esc(u.email||'')}</p><p id="ac-st" role="status">Synchronisation ${esc(Cloud.label())}.</p><p>Ta liste de courses, tes portions, tes cases cochées et tes tris sont les mêmes sur tous les appareils et sur le site où tu es connecté avec ce compte.</p><div class="acts"><button class="pill" id="ac-out" type="button">Se déconnecter</button><button class="pill" id="ac-sync" type="button">Synchroniser</button><button class="pill primary" id="ac-close" type="button">Fermer</button></div>`
+  return}
+ b.dataset.mode='out'
+ const app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches
+ b.innerHTML=`<h2 id="ac-title">Synchroniser Cookis</h2><p>Connecte-toi avec le même compte que dans Memoris pour retrouver ta liste de courses sur ton téléphone, ton ordinateur et le site.</p><button class="pill google${app?'':' primary'}" id="ac-g" type="button" style="${app?'':'background:#fff;color:var(--ink);border-color:var(--stroke)'}">${GICON}Continuer avec Google</button><hr><p>${app?'Dans l’appli de l’écran d’accueil, le plus simple est de recevoir un code par e-mail :':'Ou recevoir un code par e-mail :'}</p><label>Adresse e-mail de ton compte<input id="ac-e" type="email" autocomplete="email" inputmode="email" placeholder="toi@gmail.com"></label><label id="ac-cw" hidden>Code reçu par e-mail<input id="ac-c" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label><p class="err" id="ac-x" role="alert"></p><div class="acts"><button class="pill" id="ac-close" type="button">Annuler</button><button class="pill${app?' primary':''}" id="ac-go" type="button">Recevoir un code</button></div>`
+ try{$('#ac-e').value=localStorage.getItem('cookis-email')||''}catch{}
+ let sent=false,busy=false
+ const go=$('#ac-go'),x=$('#ac-x'),em=$('#ac-e'),cd=$('#ac-c')
+ go.onclick=async()=>{if(busy||!Cloud.sb)return;x.textContent='';const e=em.value.trim().toLowerCase()
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){x.textContent='Adresse e-mail invalide.';return}
+  busy=true;go.disabled=true
+  try{if(!sent){const r=await Cloud.sb.auth.signInWithOtp({email:e,options:{shouldCreateUser:false}});if(r.error)throw r.error;sent=true;try{localStorage.setItem('cookis-email',e)}catch{}
+     $('#ac-cw').hidden=false;go.textContent='Valider le code';cd.focus();x.textContent=''}
+   else{const t=cd.value.replace(/\D/g,'');if(t.length<6){x.textContent='Le code fait au moins 6 chiffres.';return}
+     const r=await Cloud.sb.auth.verifyOtp({email:e,token:t,type:'email'});if(r.error)throw r.error;acctPaint()}}
+  catch(err){const m=err&&err.message||'';x.textContent=/rate|seconds|limit/i.test(m)?'Trop de demandes : attends un peu avant de redemander un code.':/expired|invalid/i.test(m)?'Code incorrect ou expiré.':/not allowed|signups/i.test(m)?'Aucun compte avec cette adresse : connecte-toi d’abord avec Google.':'Impossible pour le moment ('+m+').'}
+  finally{busy=false;go.disabled=false}}
+ em.addEventListener('keydown',e=>{if(e.key==='Enter')go.click()});cd.addEventListener('keydown',e=>{if(e.key==='Enter')go.click()})}
+$('#acct').addEventListener('click',()=>{if(!Cloud.sb){note('Synchronisation indisponible : vérifie ta connexion puis recharge la page.');return}$('#ac-body').dataset.mode='';acctPaint();acctDlg.showModal()})
+acctDlg.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===acctDlg){acctDlg.close();return}if(!b)return
+ if(b.id==='ac-close')acctDlg.close()
+ if(b.id==='ac-g'){acctDlg.close();Cloud.signIn()}
+ if(b.id==='ac-sync')Cloud.run()
+ if(b.id==='ac-out'&&confirm('Te déconnecter sur cet appareil ? Ta liste reste ici et dans ton compte.')){await Cloud.signOut();$('#ac-body').dataset.mode='';acctPaint()}})
 init()
+Cloud.init()
 </script>
 </body></html>

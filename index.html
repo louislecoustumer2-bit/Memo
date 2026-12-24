@@ -20,7 +20,7 @@ if (query.has('code') || query.has('error') || fragment.has('access_token') || f
     const parts=(sessionStorage.getItem('lr-oauth')||'').split('|');
     const started=Number(parts.pop());
     sessionStorage.removeItem('lr-oauth');
-    if(Date.now()-started<15*60*1000 && started<=Date.now()&&['memoris','languis','artis'].includes(parts[0]))target=parts[0];
+    if(Date.now()-started<15*60*1000 && started<=Date.now()&&['memoris','languis','artis','cookis'].includes(parts[0]))target=parts[0];
   }catch(e){}
   location.replace('./'+(target||'memoris')+'/'+location.search+location.hash);
 }
