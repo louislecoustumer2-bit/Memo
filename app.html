@@ -1302,10 +1302,12 @@ const sys={ready:false,writable:false,stale:false,dead:false,persist:true,dl:nul
 const isAsset=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{8,64}$/.test(v);
 const isData=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v);
 const isUrl=v=>typeof v==='string'&&v.length<=2048&&/^https:\/\/[^\s"'<>\\`]+$/.test(v);
+// Image d'un article Wikipédia, trouvée sur l'appareil au premier affichage : « wiki:fr:La_Joconde ».
+const isWikiImg=v=>typeof v==='string'&&v.length<=260&&/^wiki:(fr|en|es):[^\s"'<>\\`]{1,250}$/.test(v);
 const PAL={g:'#15803d',r:'#dc2626',u:'#1d4ed8'};
 function colorCode(v){v=String(v||'').trim().toLowerCase();const m=/^rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(v);if(m)v='#'+[m[1],m[2],m[3]].map(n=>Number(n).toString(16).padStart(2,'0')).join('');for(const k in PAL)if(PAL[k]===v)return k;return ''}
 const okRuns=(r,t)=>Array.isArray(r)&&r.length>0&&r.length<=800&&r.every(x=>Array.isArray(x)&&x.length===2&&typeof x[0]==='string'&&typeof x[1]==='string'&&/^b?[gru]?$/.test(x[1]))&&r.map(x=>x[0]).join('')===t&&r.some(x=>x[1]);
-const side=x=>{x=isObj(x)?x:{};const t=typeof x.t==='string'?x.t.slice(0,MAX_TXT):'',o={t,img:(isAsset(x.img)||isData(x.img)||isUrl(x.img))?x.img:''};if(okRuns(x.r,t))o.r=x.r.map(y=>[y[0],y[1]]);if(o.img&&Array.isArray(x.p)){const pp=x.p.filter(v=>isUrl(v)||isData(v)||isAsset(v)).slice(0,9);if(pp.length>1)o.p=pp}if(Array.isArray(x.l)){const ll=linksOK(x.l);if(ll.length)o.l=ll}return o};
+const side=x=>{x=isObj(x)?x:{};const t=typeof x.t==='string'?x.t.slice(0,MAX_TXT):'',o={t,img:(isAsset(x.img)||isData(x.img)||isUrl(x.img)||isWikiImg(x.img))?x.img:''};if(okRuns(x.r,t))o.r=x.r.map(y=>[y[0],y[1]]);if(o.img&&Array.isArray(x.p)){const pp=x.p.filter(v=>isUrl(v)||isData(v)||isAsset(v)).slice(0,9);if(pp.length>1)o.p=pp}if(Array.isArray(x.l)){const ll=linksOK(x.l);if(ll.length)o.l=ll}return o};
 function richHTML(s){if(!s.r)return esc(s.t);return s.r.map(x=>{let h=esc(x[0]);const st=x[1];if(!st)return h;const c=st.replace('b','');if(c)h='<span class="tc-'+c+'">'+h+'</span>';if(st.charAt(0)==='b')h='<strong>'+h+'</strong>';return h}).join('')}
 function readEditor(el,max){const runs=[];let text='';const mx=max||MAX_TXT;
   const push=(x,st)=>{if(!x)return;text+=x;const L=runs[runs.length-1];if(L&&L[1]===st)L[0]+=x;else runs.push([x,st])};
@@ -1432,7 +1434,20 @@ const S={
 };
 function imgsOf(cs){const out=[];for(const c of cs)for(const s of [c.f,c.b])if(isAsset(s.img))out.push(s.img);return out}
 function dropImgs(ids){if(mode!=='db'||!D.assets||!ids.length)return;(async()=>{for(const id of ids){try{await D.assets.delete(id)}catch(e){}}})()}
-const imgSrc=v=>isData(v)?v:isAsset(v)?'/_blob/'+v:isUrl(v)?v:'';
+const imgSrc=v=>isData(v)?v:isAsset(v)?'/_blob/'+v:isUrl(v)?v:isWikiImg(v)?wimgSrc(v):'';
+const wimgPh=v=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><!--'+v.replace(/-/g,'_')+'--><rect width="4" height="3" fill="#e9e7e2"/></svg>');
+const wimgWait=new Set(),wimgBusy=new Set();let wimgT=0;
+function wimgSrc(v){let u='';try{u=localStorage.getItem('wimg:'+v)||''}catch(e){}if(u==='none')return '';if(u)return u;wimgWait.add(v);clearTimeout(wimgT);wimgT=setTimeout(wimgRun,60);return wimgPh(v)}
+async function wimgRun(){if(!navigator.onLine)return;const todo=[...wimgWait].filter(v=>!wimgBusy.has(v)).slice(0,4);if(!todo.length)return;
+  await Promise.all(todo.map(async v=>{wimgBusy.add(v);wimgWait.delete(v);try{
+    const [,lang,raw]=v.match(/^wiki:(\w+):(.+)$/);let title=raw;try{title=decodeURIComponent(raw)}catch(e){}title=title.replace(/_/g,' ');let u='';
+    try{const r=await fetch('https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=900&pilicense=any&titles='+encodeURIComponent(title));
+      if(r.ok){const j=await r.json(),pg=Object.values(j&&j.query&&j.query.pages||{})[0];u=pg&&pg.thumbnail&&pg.thumbnail.source||''}}catch(e){}
+    if(!u)u=await picFind(title,title,'',lang+'.wikipedia.org').catch(()=>'');
+    try{localStorage.setItem('wimg:'+v,u||'none')}catch(e){}
+    const ph=wimgPh(v);document.querySelectorAll('img').forEach(im=>{if(im.getAttribute('src')===ph){if(u)im.src=u;else im.remove()}});
+  }finally{wimgBusy.delete(v)}}));
+  if(wimgWait.size)wimgRun()}
 async function putImage(blob){if(mode==='db'){if(!D.assets)throw new Error('Les images ne sont pas disponibles ici.');const r=await D.assets.upload(blob,{type:'image/jpeg'});if(!r||!isAsset(r.id))throw new Error('Envoi de l’image impossible.');return r.id}return await blobToData(blob)}
 const blobToData=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('Image illisible.'));r.readAsDataURL(b)});
 function dataToBlob(d){const m=/^data:([^;]+);base64,(.*)$/.exec(d);if(!m)return null;const bin=atob(m[2]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:m[1]})}
@@ -2529,7 +2544,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-24n';
+const MEMO_V='2026-12-24o';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -2621,7 +2636,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     for(let i=0;i<dr.length;i+=200){const r=await this.sb.from('decks').upsert(dr.slice(i,i+200),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in snapD)if(m.dD[id]===snapD[id])delete m.dD[id];for(const id in snapTD)if(m.tD[id]===snapTD[id])delete m.tD[id];
     const cr=[];for(const id in snapC){const w=W.get(id);if(!w){delete m.dC[id];continue}const c=w.c,data={f:Object.assign({},c.f),b:Object.assign({},c.b),fav:c.fav===true,c:c.c,o:c.o};
-      for(const k of ['f','b']){const s=data[k];if(isData(s.img)){const p=await this.upImg(s.img);m.ip[id+'.'+k]=p;s.img=p?'sb:'+p:''}else{if(!isUrl(s.img))s.img='';delete m.ip[id+'.'+k]}
+      for(const k of ['f','b']){const s=data[k];if(isData(s.img)){const p=await this.upImg(s.img);m.ip[id+'.'+k]=p;s.img=p?'sb:'+p:''}else{if(!isUrl(s.img)&&!isWikiImg(s.img))s.img='';delete m.ip[id+'.'+k]}
         if(Array.isArray(s.p)){const out=[];for(let i=0;i<s.p.length;i++){const u=s.p[i],key=id+'.'+k+'.p'+i;if(isData(u)){const pp=await this.upImg(u);if(pp){m.ip[key]=pp;out.push('sb:'+pp)}}else{delete m.ip[key];if(isUrl(u))out.push(u)}}if(out.length>1)s.p=out;else delete s.p}}
       cr.push({user_id:uid,id,app:DECK_APP,deck:w.d.id,data,deleted:false})}
     for(const id in snapTC)cr.push({user_id:uid,id,app:DECK_APP,deck:'',data:null,deleted:true});
@@ -2644,7 +2659,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
       if(r.deleted||!isObj(r.data)||(r.app&&r.app!==DECK_APP)){if(w){w.d.cards=w.d.cards.filter(x=>x.id!==r.id);W.delete(r.id);ch=true}continue}
       const d=L.d(r.deck);if(!d)continue;const data=clone(r.data);
       for(const k of ['f','b']){const s=isObj(data[k])?data[k]:(data[k]={});const p=typeof s.img==='string'&&s.img.startsWith('sb:')?s.img.slice(3):'';const key=r.id+'.'+k;
-        if(!p){if(!isUrl(s.img))s.img='';delete m.ip[key];continue}
+        if(!p){if(!isUrl(s.img)&&!isWikiImg(s.img))s.img='';delete m.ip[key];continue}
         const old=w&&w.c[k]&&isData(w.c[k].img)?w.c[k].img:'';
         if(old&&m.ip[key]===p)s.img=old;else{s.img=await this.downImg(p);m.ip[key]=p}}
       for(const k of ['f','b']){const s=data[k];if(!isObj(s)||!Array.isArray(s.p))continue;const oldP=w&&w.c[k]&&Array.isArray(w.c[k].p)?w.c[k].p:[],out=[];
