@@ -556,7 +556,7 @@ body.feeding #toast{z-index:80}
 @keyframes vspin{to{transform:rotate(360deg)}}
 .vmsg{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);z-index:4;text-align:center;background:rgb(0 0 0/.7);padding:14px 16px;border-radius:12px;font-size:.98rem;line-height:1.4}
 .vmsg a{color:#9FE8C8;font-weight:700}
-.cap{position:absolute;left:16px;right:16px;bottom:calc(52px + env(safe-area-inset-bottom));z-index:3;margin:0;text-align:center;font:700 1.05rem/1.35 var(--fb);color:#fff;text-shadow:0 1px 3px rgb(0 0 0/.85),0 0 14px rgb(0 0 0/.5);pointer-events:none;overflow-wrap:anywhere}
+.cap{position:absolute;left:16px;right:16px;bottom:calc(52px + env(safe-area-inset-bottom));z-index:3;margin:0;text-align:center;font:700 1.05rem/1.35 var(--fb);color:var(--cap,#3DD69B);text-shadow:0 1px 2px rgb(0 0 0/.95),0 0 3px rgb(0 0 0/.8),0 0 16px rgb(0 0 0/.55);pointer-events:none;overflow-wrap:anywhere}
 .slide.is-yt .cap{bottom:calc(84px + env(safe-area-inset-bottom))}
 .vacts{position:absolute;right:10px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;gap:14px;align-items:center}
 .slide.is-yt .vacts{bottom:calc(160px + env(safe-area-inset-bottom))}
@@ -798,6 +798,9 @@ body.vland .feed-top,body.vland .feed-nav,body.vland .shint{visibility:hidden}
 .arnext-b svg{width:18px;height:18px}
 /* Le fond des actions porte la couleur de marque. Le texte sur fond clair
    utilise une teinte plus foncée pour conserver le contraste. */
+:root{--cap:#3DD69B}
+:root[data-app="languis"]{--cap:#FF9900}
+:root[data-app="artis"]{--cap:#1DB8F0}
 :root[data-app="languis"],[data-app="languis"] .paper{
   --bg:#fff8eb;--ink:#322511;--line:#ead9ba;--muted:#715d42;
   --accent:#ff9900;--on-accent:#301d00;--soft:#ffebc5;--accent-text:#854400;--bright:#ffba51
@@ -877,7 +880,7 @@ body:has(.lr-feed) .top{display:none}
 .lr-main .vbox{width:100%;aspect-ratio:auto}
 .lr-main .vacts{bottom:68px;gap:9px}
 .lr-main .vact{height:42px;width:42px}
-.lr-main .cap{bottom:20px;right:68px;text-align:left;max-height:28%;overflow:auto}
+.lr-main .cap{bottom:20px;left:68px;right:68px;text-align:center;max-height:28%;overflow:auto}
 .lr-main .is-yt .cap{bottom:56px}
 .lr-main .is-yt .tap{top:54px;bottom:60px}
 .lr-main .tap{touch-action:pan-y pinch-zoom}
@@ -940,7 +943,7 @@ body:has(.lr-feed) .top{display:none}
  .lr-story{display:flex;width:auto;gap:6px}.lr-story i{width:32px;height:32px;flex:none;font-size:.75rem}
  .lr-story>span{max-width:90px}
  .lr-main .vbox:not(.land) .vacts{flex-direction:row;right:5px;bottom:6px}
- .lr-main .cap{bottom:8px;right:190px}
+ .lr-main .cap{bottom:8px;left:190px;right:190px}
  .lr-empty>svg{display:none}.lr-empty p{margin:4px 0 10px}
  .lr-bottom .lr-action{height:39px}
 }
@@ -2498,7 +2501,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-24i';
+const MEMO_V='2026-12-24j';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
