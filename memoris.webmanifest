@@ -7,7 +7,7 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#EEF2EF",
-  "theme_color": "#0B6B4F",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "memoris-192.png",
@@ -18,6 +18,17 @@
       "src": "memoris-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "memoris-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "memoris.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ],
   "id": "./app.html"

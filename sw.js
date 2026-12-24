@@ -1,13 +1,14 @@
 // Mémo : garde l'appli disponible hors connexion (les sets eux-mêmes sont dans le navigateur).
-const CACHE = 'memo-v16';
+const CACHE = 'memo-v17';
 // Images des cartes hébergées ailleurs (Cram, Wikimédia) : gardées pour l'usage hors connexion quand le site le permet.
 const IMG_CACHE = 'memo-img-v1';
 const IMG_HOST = /^(assets\.cram\.com|thumb\.wikimedia\.org|upload\.wikimedia\.org)$/;
 const noCors = new Set();
-const FILES = ['./', 'index.html', 'memo-fond.webp', 'memo-fond-mobile.webp', 'cookis.svg', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'supabase.js', 'app.html', 'artis/catalogue.js'];
-for (const app of ['memoris', 'languis', 'artis']) {
-  FILES.push(app+'.svg', app+'.webmanifest', app+'-192.png', app+'-512.png');
+const FILES = ['./', 'index.html', 'memo-fond.webp', 'memo-fond-mobile.webp', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'supabase.js', 'app.html', 'artis/catalogue.js'];
+for (const app of ['memoris', 'languis', 'artis', 'cookis']) {
+  FILES.push(app+'.svg', app+'.webmanifest', app+'-192.png', app+'-512.png', app+'-180.png', app+'-maskable-512.png');
 }
+FILES.push('icon-180.png');
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

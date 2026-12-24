@@ -18,6 +18,17 @@
       "src": "artis-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "artis-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "artis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ],
   "id": "./app.html?app=artis"

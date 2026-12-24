@@ -1,1 +1,33 @@
-{"name":"Cookis","short_name":"Cookis","id":"./cookis.html","start_url":"./cookis.html","scope":"./","display":"standalone","background_color":"#faf5ed","theme_color":"#a74730","icons":[{"src":"cookis.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "name": "Cookis",
+  "short_name": "Cookis",
+  "id": "./cookis.html",
+  "start_url": "./cookis.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf5ed",
+  "theme_color": "#a74730",
+  "icons": [
+    {
+      "src": "cookis-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "cookis-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "cookis-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "cookis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

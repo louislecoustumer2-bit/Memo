@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mémo</title>
 <meta name="description" content="Ouvre Memoris, Languis, Artis ou Cookis.">
-<meta name="theme-color" content="#172328">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-title" content="Mémo">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <script>
 // Les anciens liens de connexion Google reviennent à la racine du site.
 const MEMO_V='2026-12-23h';
@@ -38,7 +38,8 @@ main{
   background:linear-gradient(to bottom,transparent 38%,rgb(12 21 28 / .08) 50%,rgb(9 18 26 / .72) 100%),url("memo-fond.webp") 42% top / cover no-repeat;
 }
 h1{display:flex;align-items:center;gap:.18em;margin:0;font-size:clamp(3rem,5.6vw,4.6rem);line-height:1;font-weight:800;letter-spacing:-.06em;text-shadow:0 2px 18px #091e26a6}
-h1 svg{width:1em;height:1em;filter:drop-shadow(0 3px 6px #101e2438)}
+h1 svg,h1 .logo{width:1em;height:1em;filter:drop-shadow(0 3px 6px #101e2438)}
+h1 .logo{min-height:0;border-radius:.22em;object-fit:contain}
 nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(12px,1.5vw,20px);width:min(100%,960px)}
 a{
   display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:10px;
@@ -48,16 +49,15 @@ a{
   color:var(--ink);text-decoration:none;box-shadow:0 6px 26px #0e1b2724;
   transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent;
 }
-.memoris{--ink:#064c39;--tint:#dff5eaef;--color:#0b6b4f;--arrow:white}
+.memoris{--ink:#0a0a0a;--tint:#f4f4f2ef;--color:#000;--arrow:white}
 .languis{--ink:#653400;--tint:#ffebccef;--color:#ff9900;--arrow:#412500}
 .cookis{--ink:#71331e;--tint:#fae3d3ef;--color:#a74730;--arrow:white}
 .artis{--ink:#073c65;--tint:#ddf0fcef;--color:#00a8e1;--arrow:#032b47}
-img{width:100%;height:100%;min-height:0;object-fit:contain;transition:transform .24s}
-.cookis img{height:82%}
+nav img{width:100%;height:78%;min-height:0;object-fit:contain;transition:transform .24s;filter:drop-shadow(0 4px 10px #0b141c33)}
 span{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:clamp(1.15rem,2.1vw,1.6rem);letter-spacing:-.045em;font-weight:750}
 span svg{background:var(--color);color:var(--arrow);width:1.22em;height:1.22em;padding:.28em;border-radius:50%;flex:none}
 a:focus-visible{outline:3px solid white;outline-offset:4px}
-@media(hover:hover){a:hover{transform:translateY(-5px);box-shadow:0 14px 28px #07111c40}a:hover img{transform:scale(1.06) rotate(-3deg)}}
+@media(hover:hover){nav a:hover{transform:translateY(-5px);box-shadow:0 14px 28px #07111c40}nav a:hover img{transform:scale(1.06) rotate(-3deg)}}
 a:active{transform:scale(.97)}
 @media(orientation:landscape) and (max-height:540px) and (min-width:541px){
   main{gap:14px;padding-block:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-bottom))}
@@ -78,6 +78,7 @@ a:active{transform:scale(.97)}
   }
   h1{grid-row:1;align-self:start;margin-block:clamp(10px,3.8vh,34px) 10px;font-size:clamp(2rem,5.2vh,3rem);text-shadow:0 2px 14px #000b}
   nav{grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));max-width:390px;gap:12px}
+  .inst-open{grid-row:3;align-self:start;margin-top:clamp(12px,2.4vh,22px)}
   a{height:clamp(98px,14.5vh,145px);height:clamp(98px,14.5dvh,145px);border-radius:20px;padding:10px 12px 12px;gap:5px}
   span{justify-content:center;font-size:clamp(1rem,5vw,1.35rem)}
   span svg{display:none}
@@ -95,15 +96,31 @@ a:active{transform:scale(.97)}
   }
 }
 @media(prefers-reduced-motion:reduce){a,img{transition:none!important;transform:none!important}}
+/* Installer les applis */
+.inst-open{font:700 .95rem/1 system-ui,-apple-system,sans-serif;color:#fff;background:#ffffff1f;border:1px solid #ffffff70;border-radius:999px;padding:.7rem 1.15rem;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:inline-flex;align-items:center;gap:.5rem}
+.inst-open svg{width:18px;height:18px}
+.inst-open:focus-visible{outline:3px solid #fff;outline-offset:3px}
+dialog#inst{border:0;border-radius:22px;padding:0;max-width:min(440px,calc(100vw - 24px));width:100%;color:#13201a;background:#fff;box-shadow:0 20px 60px #0008}
+dialog#inst::backdrop{background:#000a}
+.ib{padding:22px 20px 18px;display:grid;gap:12px;font-size:.95rem;line-height:1.45}
+.ib h2{margin:0;font-size:1.35rem;letter-spacing:-.02em}
+.ib p{margin:0;color:#4a5651}
+.ihow{background:#f2f4f3;border-radius:14px;padding:10px 12px}
+.ihow b{color:#13201a}
+.ilist{display:grid;gap:8px}
+.irow{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid #e2e7e4;border-radius:14px}
+.irow img{width:44px;height:44px;flex:none}
+.irow div{display:flex;flex-direction:column;min-width:0;flex:1}
+.irow small{color:#5b6762;font-size:.8rem}
+.ib button{font:700 .9rem/1 system-ui,-apple-system,sans-serif;border-radius:10px;padding:.65rem .9rem;cursor:pointer;border:1px solid #d3dcd7;background:#fff;color:#13201a}
+.ib .primary{background:#000;color:#fff;border-color:#000}
+.ib .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<h1><svg viewBox="0 0 80 80" aria-hidden="true">
-<rect x="10" y="18" width="38" height="51" rx="8" fill="#0b6b4f" transform="rotate(-21 29 44)"/>
-<rect x="21" y="10" width="38" height="53" rx="8" fill="#ff9900"/>
-<rect x="32" y="18" width="38" height="51" rx="8" fill="#00a8e1" transform="rotate(21 51 44)"/>
-</svg>Mémo</h1>
+<h1><img class="logo" src="icon.svg" alt="">Mémo</h1>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24">
 <path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
 </symbol></svg>
@@ -113,6 +130,32 @@ a:active{transform:scale(.97)}
   <a class="artis" href="./app.html?app=artis"><img src="artis.svg" alt=""><span>Artis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="cookis" href="./cookis.html"><img src="cookis.svg" alt=""><span>Cookis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </nav>
+<button class="inst-open" type="button" id="inst-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>Installer les applis</button>
 </main>
+<dialog id="inst" aria-labelledby="inst-t"><div class="ib">
+<h2 id="inst-t">Installer les applis</h2>
+<p>Chaque appli s’installe à part, avec son icône. Ouvre-la, puis :</p>
+<div class="ihow" id="how-ios" hidden><b>iPhone, dans Safari :</b> touche <b>Partager</b> (le carré avec une flèche), puis <b>Sur l’écran d’accueil</b>.<br><b>Dans Chrome :</b> touche <b>Partager</b> ou <b>⋯</b>, puis <b>Ajouter à l’écran d’accueil</b>.</div>
+<div class="ihow" id="how-other"><b>Android ou ordinateur (Chrome, Edge) :</b> ouvre le menu <b>⋮</b>, puis <b>Installer l’appli</b> ou <b>Ajouter à l’écran d’accueil</b>.</div>
+<div class="ilist">
+<div class="irow"><img src="memoris.svg" alt=""><div><b>Memoris</b><small>Flashcards et articles</small></div><button type="button" data-go="./app.html">Ouvrir</button></div>
+<div class="irow"><img src="languis.svg" alt=""><div><b>Languis</b><small>Vidéos pour apprendre les langues</small></div><button type="button" data-go="./app.html?app=languis">Ouvrir</button></div>
+<div class="irow"><img src="artis.svg" alt=""><div><b>Artis</b><small>Films, livres et tableaux</small></div><button type="button" data-go="./app.html?app=artis">Ouvrir</button></div>
+<div class="irow"><img src="cookis.svg" alt=""><div><b>Cookis</b><small>Recettes et liste de courses</small></div><button type="button" data-go="./cookis.html">Ouvrir</button></div>
+<div class="irow"><img src="icon.svg" alt=""><div><b>Mémo</b><small>Cette page d’accueil</small></div><button type="button" class="primary" id="inst-hub" hidden>Installer</button></div>
+</div>
+<p id="inst-note" hidden>Sur iPhone, chaque appli installée garde ses données à part : connecte-toi avec Google dans chacune pour tout retrouver.</p>
+<div class="row"><button type="button" class="primary" id="inst-close">Fermer</button></div>
+</div></dialog>
+<script>
+(()=>{const d=document.getElementById('inst'),ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let bip=null;
+  if(ios){document.getElementById('how-ios').hidden=false;document.getElementById('how-other').hidden=true;document.getElementById('inst-note').hidden=false}
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;document.getElementById('inst-hub').hidden=false});
+  document.getElementById('inst-open').onclick=()=>{if(d.showModal)d.showModal();else d.setAttribute('open','')};
+  document.getElementById('inst-close').onclick=()=>d.close();
+  d.addEventListener('click',e=>{if(e.target===d)d.close();const b=e.target.closest('[data-go]');if(b)location.href=b.dataset.go});
+  document.getElementById('inst-hub').onclick=async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;document.getElementById('inst-hub').hidden=true};
+})();
+</script>
 </body>
 </html>
