@@ -644,6 +644,17 @@ body.feeding #toast{z-index:80}
 @media (max-width:700px),(display-mode:standalone){.tile-edit{display:grid}.set-face:not(.vtile) .mono{padding-right:44px}.vtile .tile-edit{top:18px;right:18px}}
 .cap .cap-b{display:inline}
 .slide:not(.reveal) .cap{display:none}
+.is-pic .media img.poster{object-fit:contain;background:#0d0c0a}
+.is-pic .media img.poster{display:block}
+.is-pic .pic-wait{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:rgb(255 255 255/.55);font:700 1rem/1.3 var(--fb)}
+.is-pic img.poster[src]+.pic-wait{display:none}
+.is-pic .playic,.is-txt .playic{display:none!important}
+.noth.qth{padding:10px;font:italic 600 .8rem/1.3 Georgia,serif;color:#f6f1e7;background:#16130f;text-align:center;display:grid;place-items:center;overflow:hidden}
+.qcard{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:56px 28px 150px;background:radial-gradient(circle at 50% 35%,#1d1a16,#0b0a09 72%);color:#f6f1e7;text-align:center}
+.qcard .qmark{font:700 5.5rem/0.6 Georgia,'Times New Roman',serif;color:var(--cap,var(--accent));margin-bottom:.35em}
+.qcard blockquote{margin:0;font:italic 500 1.5rem/1.38 Georgia,'Times New Roman',serif;max-width:34ch;overflow-wrap:anywhere;text-wrap:balance}
+.qcard.q-xl blockquote{font-size:2rem}.qcard.q-l blockquote{font-size:1.6rem}.qcard.q-m blockquote{font-size:1.3rem}.qcard.q-s blockquote{font-size:1.08rem}
+.lr-main .qcard{padding-bottom:120px}
 .vpair{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(40px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:14px}
 .vpair .vact{background:var(--accent);color:var(--on-accent);opacity:1;box-shadow:0 2px 10px rgb(0 0 0/.35);backdrop-filter:none;-webkit-backdrop-filter:none}
 .vpair .vact svg{width:24px;height:24px}
@@ -2517,7 +2528,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-24l';
+const MEMO_V='2026-12-24m';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -2764,11 +2775,15 @@ function vSrc(s){s=isObj(s)?s:{};
   if(s.k==='yt'){const id=typeof s.id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(s.id)?s.id:'';if(!id)return null;const st=Math.max(0,Math.floor(+s.s||0)),en=Math.max(0,Math.floor(+s.e||0));const o={k:'yt',id,s:st,e:en>st?en:0},w=Math.floor(+s.w||0),h=Math.floor(+s.h||0);if(w>0&&h>0&&w<10000&&h<10000){o.w=w;o.h=h}return o}
   if(s.k==='file'){const o={k:'file',path:typeof s.path==='string'&&VPATH.test(s.path)?s.path:'',mime:typeof s.mime==='string'&&/^video\/[a-z0-9.+-]{1,40}$/.test(s.mime)?s.mime:'video/mp4',size:Math.max(0,Math.floor(+s.size||0)),dur:Math.max(0,+(+s.dur||0).toFixed(2)),w:Math.max(0,Math.floor(+s.w||0)),h:Math.max(0,Math.floor(+s.h||0))};
     if(!o.path){o.local=true;o.rev=typeof s.rev==='string'&&/^[a-z0-9]{4,12}$/.test(s.rev)?s.rev:rid(6);if(typeof s.err==='string'&&s.err)o.err=s.err.slice(0,120)}return o}
+  // Diapositive « tableau » : une image trouvée sur Wikipédia (q = recherche, u = image retenue).
+  if(s.k==='pic'){const q=String(s.q||'').trim().slice(0,200),u=typeof s.u==='string'&&/^https:\/\/[^\s"'<>]{8,800}$/.test(s.u)?s.u:'';if(!q&&!u)return null;return {k:'pic',q,u}}
+  // Diapositive « citation » : un texte affiché en grand.
+  if(s.k==='txt'){const x=String(s.x||'').trim().slice(0,700);if(!x)return null;return {k:'txt',x}}
   return null}
 const okPoster=p=>typeof p==='string'&&p.length<90000&&/^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(p);
 function vClip(x,id,set,i){x=isObj(x)?x:{};const src=vSrc(x.src);if(!src)return null;const b=side(x.b);delete b.img;
   return {id,set,src,title:String(x.title||'').slice(0,140),b,fav:x.fav===true,c:Number(x.c)||Date.now(),o:Number.isFinite(+x.o)?+x.o:i,poster:okPoster(x.poster)?x.poster:''}}
-function vData(c){const s=c.src,src=s.k==='yt'?Object.assign({k:'yt',id:s.id,s:s.s,e:s.e},s.w&&s.h?{w:s.w,h:s.h}:{}):{k:'file',path:s.path,mime:s.mime,size:s.size,dur:s.dur,w:s.w,h:s.h};const b={t:c.b.t};if(c.b.r)b.r=c.b.r;
+function vData(c){const s=c.src,src=s.k==='pic'?{k:'pic',q:s.q,u:s.u}:s.k==='txt'?{k:'txt',x:s.x}:s.k==='yt'?Object.assign({k:'yt',id:s.id,s:s.s,e:s.e},s.w&&s.h?{w:s.w,h:s.h}:{}):{k:'file',path:s.path,mime:s.mime,size:s.size,dur:s.dur,w:s.w,h:s.h};const b={t:c.b.t};if(c.b.r)b.r=c.b.r;
   return {src,title:c.title,b,fav:!!c.fav,c:c.c,o:c.o,poster:c.poster}}
 function vUpgrade(raw){const out={v:1,sets:[],clips:[]};if(!isObj(raw))return out;const ids=new Set();
   (Array.isArray(raw.sets)?raw.sets:[]).forEach(s=>{if(!isObj(s)||!okId(s.id)||ids.has(s.id))return;ids.add(s.id);const created=Number(s.created)||Date.now();out.sets.push({id:s.id,title:String(s.title||'Sans titre').slice(0,120),desc:String(s.desc||'').slice(0,400),created,touched:Number(s.touched)||created,lang:okLang(s.lang)})});
@@ -2873,7 +2888,30 @@ function tParse(v){v=String(v==null?'':v).trim().toLowerCase().replace(/\s+/g,''
   m=/^(?:(\d+)[:h])?(\d{1,2})[:'](\d{1,2})$/.exec(v);if(m)return (+m[1]||0)*3600+(+m[2])*60+(+m[3]);return NaN}
 function tFmt(s){s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
 const ytThumb=id=>'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
-const vThumb=c=>c.poster||(c.src.k==='yt'?ytThumb(c.src.id):'');
+/* Tableaux : l'image vient de l'article Wikipédia de l'œuvre, cherché une fois puis gardé dans l'extrait (synchronisé). */
+const picSmall=u=>u?u.replace(/\/(\d{2,4})px-/,'/400px-'):'';
+const PICW=['le','la','les','de','du','des','et','en','au','aux','un','une','the','of','a','l','d','sur','dans','avec','pour','par','à'];
+const picWords=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').filter(w=>w.length>1&&!PICW.includes(w));
+const picBusy=new Set();
+async function picFind(q,title,artist,host){
+  const url='https://'+host+'/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=6&gsrsearch='+encodeURIComponent(q)+'&prop=pageimages&piprop=thumbnail&pithumbsize=1280';
+  const r=await fetch(url);if(!r.ok)return '';const j=await r.json(),pages=Object.values(j&&j.query&&j.query.pages||{}).filter(p=>p.thumbnail&&p.thumbnail.source).sort((a,b)=>a.index-b.index);
+  const tw=picWords(title),aw=new Set(picWords(artist));let best=null,bs=-1;
+  for(const p of pages){const pw=new Set(picWords(p.title));let sc=tw.filter(w=>pw.has(w)).length*3;const onlyArtist=[...pw].every(w=>aw.has(w));if(onlyArtist)sc-=5;if(/^(liste|list) /i.test(p.title))sc-=4;if(sc>bs){bs=sc;best=p}}
+  return best&&bs>0?best.thumbnail.source:''}
+async function picResolve(c){if(!c||c.src.k!=='pic'||c.src.u||picBusy.has(c.id)||!navigator.onLine)return;picBusy.add(c.id);
+  try{let u='';try{u=localStorage.getItem('pic:'+c.src.q)||''}catch(e){}
+    if(!u){const title=c.b.t||'',artist=(c.title||'').split(' · ')[0]||'';
+      u=await picFind(c.src.q,title,artist,'fr.wikipedia.org').catch(()=>'')||await picFind(c.src.q,title,artist,'en.wikipedia.org').catch(()=>'');
+      if(u)try{localStorage.setItem('pic:'+c.src.q,u)}catch(e){}}
+    const cur=V.clip(c.id);if(!u||!cur||cur.src.k!=='pic')return;cur.src={k:'pic',q:cur.src.q,u};const m=VM.clip.get(c.id);if(m&&m!==cur)m.src=cur.src;
+    V.save();VSync.mark('c',c.id);
+    document.querySelectorAll('#fscroll .slide[data-id="'+c.id+'"] img.poster').forEach(im=>{im.src=u});
+    document.querySelectorAll('img[data-pic="'+c.id+'"]').forEach(im=>{im.src=picSmall(u)})}
+  finally{picBusy.delete(c.id)}}
+function quoteHTML(c){const x=c.src.x||'',n=x.length,sz=n<60?'q-xl':n<130?'q-l':n<240?'q-m':'q-s';
+  return '<figure class="qcard '+sz+'"><span class="qmark" aria-hidden="true">“</span><blockquote>'+esc(x).replace(/\n/g,'<br>')+'</blockquote></figure>'}
+const vThumb=c=>c.poster||(c.src.k==='yt'?ytThumb(c.src.id):c.src.k==='pic'?picSmall(c.src.u):'');
 const vMB=n=>n>=1024*1024*100?Math.round(n/1048576)+' Mo':(n/1048576).toFixed(1).replace('.',',')+' Mo';
 function vMime(f){const t=String(f.type||'').toLowerCase();if(/^video\//.test(t))return t;const e=(/\.([a-z0-9]+)$/i.exec(f.name||'')||[])[1]||'';return ({mov:'video/quicktime',qt:'video/quicktime',webm:'video/webm',m4v:'video/x-m4v','3gp':'video/3gpp',ogv:'video/ogg'})[e.toLowerCase()]||'video/mp4'}
 const isVideoFile=f=>f&&(/^video\//.test(f.type||'')||/\.(mp4|mov|qt|m4v|webm|3gp|ogv)$/i.test(f.name||''));
@@ -2952,9 +2990,9 @@ function vSetDialog(s){openDlg('<div class="dlg"><h2>'+(s?'Modifier le set':'Nou
   $('#vs-ok').onclick=go2;dlg.onkeydown=e=>{if(e.key==='Enter'&&e.target&&e.target.tagName==='INPUT'){e.preventDefault();go2()}};$('#vs-t').focus()}
 function vStar(c,act){const t=c.fav?'Retirer des favoris':'Ajouter aux favoris';return '<button class="star" type="button" data-act="'+(act||'vclip-fav')+'" data-id="'+esc(c.id)+'" aria-pressed="'+(!!c.fav)+'" aria-label="'+t+'" title="'+t+'">'+STAR+'</button>'}
 function clipCard(c){const th=vThumb(c),st=vStatus(c);
-  const badge=c.src.k==='yt'?'YouTube'+(c.src.e?' · '+tFmt(c.src.e-c.src.s):''):(c.src.dur?tFmt(c.src.dur):'Vidéo');
+  const badge=c.src.k==='pic'?'Tableau':c.src.k==='txt'?'Citation':c.src.k==='yt'?'YouTube'+(c.src.e?' · '+tFmt(c.src.e-c.src.s):''):(c.src.dur?tFmt(c.src.dur):'Vidéo');
   return '<article class="clip"><button class="clip-thumb" type="button" data-act="vplay-from" data-id="'+esc(c.id)+'" aria-label="Regarder à partir de cet extrait">'
-    +(th?'<img src="'+esc(th)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="noth">'+ICV.film+'</span>')
+    +(th?'<img src="'+esc(th)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':c.src.k==='txt'?'<span class="noth qth">“'+esc(c.src.x.length>90?c.src.x.slice(0,88)+'…':c.src.x)+'”</span>':'<span class="noth">'+ICV.film+'</span>')
     +'<span class="badge">'+esc(badge)+'</span>'+(st?'<span class="badge st'+(c.src.err?' bad':'')+'" title="'+esc(c.src.err||'')+'">'+esc(st)+'</span>':'')+'<span class="clip-play">'+ICV.play+'</span></button>'
     +'<div class="clip-body paper">'+clipTitleHTML(c)+clipBackHTML(c)
     +'<div class="clip-acts">'+vStar(c)+'<button class="ibtn" type="button" data-act="vclip-del" data-id="'+esc(c.id)+'" aria-label="Supprimer l’extrait" title="Supprimer">'+ICV.trash+'</button></div></div></article>'}
@@ -3051,7 +3089,18 @@ async function ytFormat(id,url){const short=/\/shorts\//i.test(String(url||''));
     if(r.ok){const j=await r.json();if(typeof j.title==='string')t=j.title;if(!short&&+j.width>0&&+j.height>0){w=+j.width;h=+j.height}}}catch(e){}
   return {w,h,t}}
 /* Fenêtre d'un extrait (lien YouTube ou fichier) */
-function vClipDialog(setId,c,kind){const isYt=c?c.src.k==='yt':kind==='yt';const ed={blob:null,meta:null};let offRich=null;
+function vStillDialog(c){const pic=c.src.k==='pic';
+  openDlg('<div class="dlg"><h2>'+(pic?'Modifier le tableau':'Modifier la citation')+'</h2>'
+    +(pic?'':'<div class="field"><label class="f" for="vs-x">Citation</label><textarea id="vs-x" rows="5" maxlength="700">'+esc(c.src.x)+'</textarea></div>')
+    +'<div class="field"><label class="f" for="vs-t">Titre ('+(pic?'artiste · date':'auteur · œuvre · date')+')</label><input id="vs-t" type="text" maxlength="140" value="'+esc(c.title)+'"></div>'
+    +'<div class="field"><label class="f" for="vs-b">Description'+(pic?' (nom du tableau)':'')+'</label><input id="vs-b" type="text" maxlength="400" value="'+esc(c.b.t||'')+'"></div>'
+    +(pic?'<div class="field"><label class="f" for="vs-q">Recherche de l’image sur Wikipédia</label><input id="vs-q" type="text" maxlength="200" value="'+esc(c.src.q)+'"></div>':'')
+    +'<div class="actions"><button class="btn" type="button" id="vs-del" style="margin-right:auto">Supprimer</button><button class="btn" type="button" data-close>Annuler</button><button class="btn primary" type="button" id="vs-ok">Enregistrer</button></div></div>',null,pic?'Modifier le tableau':'Modifier la citation');
+  $('#vs-ok').onclick=()=>{const t=$('#vs-t').value.trim(),b=$('#vs-b').value.trim();let src=c.src;
+    if(pic){const q=$('#vs-q').value.trim();if(q&&q!==c.src.q)src={k:'pic',q,u:''}}else{const x=$('#vs-x').value.trim();if(!x){toast('La citation est vide.');return}src={k:'txt',x}}
+    VS.updateClip(c.id,{title:t,b:{t:b},src});dlg.close();toast('Enregistré.')};
+  $('#vs-del').onclick=async()=>{dlg.close();if(await confirmBox('Supprimer cette diapositive ?','Supprimer')){VS.deleteClip(c.id);toast('Supprimée.')}}}
+function vClipDialog(setId,c,kind){if(c&&(c.src.k==='pic'||c.src.k==='txt')){vStillDialog(c);return}const isYt=c?c.src.k==='yt':kind==='yt';const ed={blob:null,meta:null};let offRich=null;
   openDlg('<div class="dlg"><h2>'+(c?'Modifier l’extrait':'Nouvel extrait par lien')+'</h2>'
    +(isYt?'<div class="field"><label class="f" for="vc-url">Lien de la vidéo (YouTube)</label><input id="vc-url" type="text" inputmode="url" autocomplete="off" placeholder="https://youtu.be/… ou https://youtube.com/shorts/…" value="'+(c?esc('https://youtu.be/'+c.src.id):'')+'"></div>'
        +'<div class="vc-row"><div class="field"><label class="f" for="vc-start">Début</label><input id="vc-start" type="text" inputmode="numeric" placeholder="0:00" value="'+(c?tFmt(c.src.s):'')+'"></div><div class="field"><label class="f" for="vc-end">Fin (facultatif)</label><input id="vc-end" type="text" inputmode="numeric" placeholder="ex. 1:24" value="'+(c&&c.src.e?tFmt(c.src.e):'')+'"></div></div>'
@@ -3461,8 +3510,8 @@ function vStart(setId,fromId,from){const all=VM.by.get(setId)||[];let cs=vList(s
   render({top:true})}
 function vFeed(){const s=VM.set.get(FV.setId),n=FV.ids.length;
   const slides=FV.ids.map((id,i)=>{const c=VM.clip.get(id);if(!c)return '<section class="slide" data-i="'+i+'"></section>';
-    const ar=c.src.w&&c.src.h?c.src.w+'/'+c.src.h:(c.src.k==='yt'?'16/9':'9/16');
-    return '<section class="slide is-file'+(c.src.k==='yt'?' is-ytv':'')+'" data-i="'+i+'" data-id="'+esc(c.id)+'"><div class="vbox" style="--ar:'+ar+'"><div class="media"><img class="poster" alt="" referrerpolicy="no-referrer"></div>'
+    const ar=c.src.w&&c.src.h?c.src.w+'/'+c.src.h:(c.src.k==='yt'?'16/9':'9/16'),still=c.src.k==='pic'||c.src.k==='txt';
+    return '<section class="slide is-file'+(c.src.k==='yt'?' is-ytv':'')+(still?' is-still is-'+c.src.k:'')+'" data-i="'+i+'" data-id="'+esc(c.id)+'"><div class="vbox" style="--ar:'+ar+'"><div class="media">'+(c.src.k==='txt'?quoteHTML(c):'<img class="poster" alt="" referrerpolicy="no-referrer">'+(c.src.k==='pic'?'<span class="pic-wait">'+esc(c.b.t||'Tableau')+'</span>':''))+'</div>'
       +'<div class="tap" aria-hidden="true"></div><span class="playic" aria-hidden="true">'+ICV.play+'</span><p class="vmsg" hidden></p>'
       +'<p class="cap" hidden>'+capHTML(c)+'</p>'
       +'<div class="vpair"><button class="vact bulb'+(c.b.t||c.title?' has':'')+'" type="button" data-act="vbulb" aria-pressed="false" aria-label="Voir le titre et la description" title="Titre et description (B)">'+ICV.bulb+'</button><button class="vact vplus" type="button" data-act="vplus" aria-label="Ajouter une vidéo à ce set" title="Ajouter une vidéo">'+ICV.plus+'</button></div>'
@@ -3480,7 +3529,7 @@ function vFeed(){const s=VM.set.get(FV.setId),n=FV.ids.length;
    +'<div class="vsheet paper" id="vsheet" role="dialog" aria-label="Dos de l’extrait" hidden></div>';
   return reels()?lrFrame(player):'<div class="feed" id="feed" role="region" aria-label="Extraits vidéos">'+player+'</div>'}
 /* Mode horizontal : l'extrait occupe tout l'écran, tourné d'un quart de tour si le téléphone reste en portrait. */
-const landOK=c=>reels()||c.src.k==='yt'||(c.src.k==='file'&&!!c.src.w&&!!c.src.h&&c.src.w>c.src.h);
+const landOK=c=>c.src.k==='txt'?false:reels()||c.src.k==='pic'||c.src.k==='yt'||(c.src.k==='file'&&!!c.src.w&&!!c.src.h&&c.src.w>c.src.h);
 function landPaint(){const on=FV.land;document.body.classList.toggle('vland',on);if(reels())lrAlign();
   document.querySelectorAll('#fscroll .vbox.land').forEach(b=>b.classList.remove('land'));
   const d=FV.landDir;FV.landDir=0;if(on){const sl=curSlide(),vb=sl&&sl.querySelector('.vbox');if(vb){vb.classList.add('land');
@@ -3568,6 +3617,7 @@ async function feedActivate(i){const n=FV.ids.length,tok=++FV.tok;document.query
     setPaused(sl,false);
   }
   for(let j=i+1;j<=i+2&&j<n;j++){const x=VM.clip.get(FV.ids[j]);if(x)VC.ensure(x)}
+  if(c.src.k==='pic'||c.src.k==='txt'){for(let j=i;j<=i+3&&j<n;j++){const x=VM.clip.get(FV.ids[j]);if(x&&x.src.k==='pic')picResolve(x)}return}
   if(c.src.k==='yt'){ytMount(sl,c,tok);return}
   sl.classList.add('loading');const s=await vSrcURL(c,tok);
   if(tok!==FV.tok){if(s&&s.blob)URL.revokeObjectURL(s.url);return}
