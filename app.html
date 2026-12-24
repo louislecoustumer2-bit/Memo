@@ -2544,7 +2544,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-24p';
+const MEMO_V='2026-12-24q';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -2905,16 +2905,30 @@ function tParse(v){v=String(v==null?'':v).trim().toLowerCase().replace(/\s+/g,''
 function tFmt(s){s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
 const ytThumb=id=>'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
 /* Tableaux : l'image vient de l'article Wikipédia de l'œuvre, cherché une fois puis gardé dans l'extrait (synchronisé). */
-const picSmall=u=>u?u.replace(/\/(\d{2,4})px-/,'/400px-'):'';
+const picSmall=u=>u?u.replace(/\/(\d{2,4})px-/,'/400px-').replace(/(covers\.openlibrary\.org\/b\/id\/\d+)-L\.jpg$/,'$1-M.jpg'):'';
 const PICW=['le','la','les','de','du','des','et','en','au','aux','un','une','the','of','a','l','d','sur','dans','avec','pour','par','à'];
 const picWords=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').filter(w=>w.length>1&&!PICW.includes(w));
 const picBusy=new Set();
-async function picFind(q,title,artist,host){
-  const url='https://'+host+'/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=6&gsrsearch='+encodeURIComponent(q)+'&prop=pageimages&piprop=thumbnail&pithumbsize=1280&pilicense=any';
-  const r=await fetch(url);if(!r.ok)return '';const j=await r.json(),pages=Object.values(j&&j.query&&j.query.pages||{}).filter(p=>p.thumbnail&&p.thumbnail.source).sort((a,b)=>a.index-b.index);
+async function picFind(q,title,artist,host,kind){
+  const url='https://'+host+'/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=6&gsrsearch='+encodeURIComponent(q)+'&prop=pageimages|description&piprop=thumbnail&pithumbsize=1280&pilicense=any';
+  const r=await fetchT(url,{credentials:'omit'},12000);if(!r.ok)throw new Error('http '+r.status);const j=await r.json(),pages=Object.values(j&&j.query&&j.query.pages||{}).filter(p=>p.thumbnail&&p.thumbnail.source).sort((a,b)=>a.index-b.index);
   const tw=picWords(title),aw=new Set(picWords(artist));let best=null,bs=-1;
-  for(const p of pages){const pw=new Set(picWords(p.title));let sc=tw.filter(w=>pw.has(w)).length*3;const onlyArtist=[...pw].every(w=>aw.has(w));if(onlyArtist)sc-=5;if(/^(liste|list) /i.test(p.title))sc-=4;if(sc>bs){bs=sc;best=p}}
+  for(const p of pages){const pw=new Set(picWords(p.title));let sc=tw.filter(w=>pw.has(w)).length*3;const onlyArtist=[...pw].every(w=>aw.has(w));if(onlyArtist)sc-=5;if(/^(liste|list) /i.test(p.title))sc-=4;
+    if(kind&&sc>0&&p.description)sc+=kind.test(p.description)?3:-1;if(sc>bs){bs=sc;best=p}}
   return best&&bs>0?best.thumbnail.source:''}
+/* Article exact (pas de page d'homonymie) : son image principale. */
+async function picExact(host,title){
+  const j=await getJSON('https://'+host+'/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages|pageprops&ppprop=disambiguation&piprop=thumbnail&pithumbsize=1280&pilicense=any&titles='+encodeURIComponent(title));
+  const p=Object.values(j&&j.query&&j.query.pages||{})[0];
+  if(!p||'missing' in p||'invalid' in p||(p.pageprops&&'disambiguation' in p.pageprops))return '';
+  return p.thumbnail&&p.thumbnail.source||''}
+/* Couverture d'Open Library, si Wikipédia n'en a pas. */
+async function olCover(title,author){
+  const tw=picWords(title);if(!tw.length)return '';
+  const q=new URLSearchParams({title,limit:'8',fields:'title,cover_i'});if(author)q.set('author',author);
+  const j=await getJSON('https://openlibrary.org/search.json?'+q,12000);
+  for(const d of j.docs||[]){if(!d.cover_i)continue;const pw=new Set(picWords(d.title));if(tw.every(w=>pw.has(w)))return 'https://covers.openlibrary.org/b/id/'+d.cover_i+'-L.jpg'}
+  return ''}
 async function picResolve(c){if(!c||c.src.k!=='pic'||c.src.u||picBusy.has(c.id)||!navigator.onLine)return;picBusy.add(c.id);
   try{let u='';try{u=localStorage.getItem('pic:'+c.src.q)||''}catch(e){}
     if(!u){const title=c.b.t||'',artist=(c.title||'').split(' · ')[0]||'';
@@ -5582,7 +5596,8 @@ function artWrite(work,rank){
 function artCover(w,large=false){
   const wk=artBase.has(w.id)&&!/^[clp]([1-9]|[1-4]\d|50)$/.test(w.id);
   if(wk){let u='';try{u=localStorage.getItem('artimg:'+w.id)||''}catch{}
-    if(u&&u!=='none')return '<img class="art-cover" data-art-image="'+esc(w.id)+'" loading="'+(large?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(large?u:picSmall(u))+'" alt="'+(large?esc(w.title):'')+'">';
+    if(u==='none'||(u.startsWith('none:')&&Date.now()-(+u.slice(5)||0)>12096e5))u='';
+    if(u&&!u.startsWith('none'))return '<img class="art-cover" data-art-image="'+esc(w.id)+'" loading="'+(large?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(large?u:picSmall(u))+'" alt="'+(large?esc(w.title):'')+'">';
     if(!u){artWikiQueue();return '<span class="art-wiki" data-art-wiki="'+esc(w.id)+'" data-large="'+(large?1:'')+'">'+artFallback(w)+'</span>'}
     return artFallback(w)}
   const src=artBase.has(w.id)?'artis/images/'+w.id+'.webp':w.image;
@@ -5592,15 +5607,39 @@ function artCover(w,large=false){
 /* Fiches ajoutées sans image locale : affiche ou couverture trouvée sur Wikipédia, puis gardée sur l'appareil. */
 let artWikiT=0;const artWikiBusy=new Set();
 function artWikiQueue(){clearTimeout(artWikiT);artWikiT=setTimeout(artWikiRun,120)}
+const artWikiFail=new Map();
+async function artFindImg(w,d){
+  const en=d.wiki||w.title,yr=String(d.year||'').match(/\d{3,4}/)?.[0]||'',last=String(w.maker||'').split(/[,&]| et /)[0].trim();
+  const steps=w.cat==='cinema'?[
+    ()=>picFind(en+' '+yr+' film',en,w.maker,'en.wikipedia.org',/film|movie/i),
+    ()=>picExact('en.wikipedia.org',en+' ('+yr+' film)'),
+    ()=>picExact('en.wikipedia.org',en+' (film)'),
+    ()=>picFind(w.title+' film '+yr,w.title,w.maker,'fr.wikipedia.org',/film/i)
+  ]:w.cat==='livres'?[
+    ()=>picFind(en+' '+last,en,w.maker,'en.wikipedia.org',/novel|book|play|poem|collection|essay|memoir|story|novella|fable|tale|epic|tragedy|comedy|treatise|manga|comic/i),
+    ()=>picExact('en.wikipedia.org',en+' (novel)'),
+    ()=>picExact('fr.wikipedia.org',w.title),
+    ()=>picFind(w.title+' '+last,w.title,w.maker,'fr.wikipedia.org',/roman|livre|pièce|poème|recueil|essai|nouvelle|conte|récit|ouvrage|bande dessinée|manga|tragédie|comédie/i),
+    ()=>olCover(en,last),
+    ()=>en!==w.title?olCover(w.title,last):'',
+    ()=>olCover(en,'')
+  ]:[
+    ()=>picFind(en+' '+w.maker,en,w.maker,'en.wikipedia.org',/painting|portrait|fresco|work|canvas|triptych|altarpiece|print/i),
+    ()=>picExact('en.wikipedia.org',en),
+    ()=>picFind(w.title+' '+w.maker,w.title,w.maker,'fr.wikipedia.org',/tableau|peinture|toile|fresque|œuvre|portrait|estampe/i)
+  ];
+  let failed=false;
+  for(const step of steps){try{const u=await step();if(u&&isUrl(u))return {u}}catch{failed=true}}
+  return {u:'',failed}}
 async function artWikiRun(){if(!navigator.onLine||!window.artCatalogue)return;
-  const ids=[...new Set([...document.querySelectorAll('[data-art-wiki]')].map(e=>e.dataset.artWiki))].filter(id=>!artWikiBusy.has(id)).slice(0,4);
-  if(!ids.length)return;
+  const now=Date.now(),ids=[...new Set([...document.querySelectorAll('[data-art-wiki]')].map(e=>e.dataset.artWiki))].filter(id=>!artWikiBusy.has(id)&&!((artWikiFail.get(id)||{}).until>now)).slice(0,3);
+  if(!ids.length){if(artWikiFail.size)setTimeout(artWikiQueue,30000);return}
   await Promise.all(ids.map(async id=>{artWikiBusy.add(id);try{
     const w=artWorks.get(id),d=window.artCatalogue?.[id];if(!w||!d)return;
-    const en=d.wiki||w.title,yr=String(d.year||'').match(/\d{3,4}/)?.[0]||'';
-    let u=await picFind(en+' '+(w.cat==='cinema'?yr+' film':w.maker),en,w.maker,'en.wikipedia.org').catch(()=>'');
-    if(!u)u=await picFind(w.title+' '+w.maker,w.title,w.maker,'fr.wikipedia.org').catch(()=>'');
-    try{localStorage.setItem('artimg:'+id,u||'none')}catch{}
+    const {u,failed}=await artFindImg(w,d);
+    if(!u&&failed){const f=artWikiFail.get(id)||{n:0};f.n++;f.until=Date.now()+(f.n>3?864e5:30000*f.n);artWikiFail.set(id,f);return}
+    artWikiFail.delete(id);
+    try{localStorage.setItem('artimg:'+id,u||'none:'+Date.now())}catch{}
     document.querySelectorAll('[data-art-wiki="'+id+'"]').forEach(el=>{if(u){const big=!!el.dataset.large;el.outerHTML='<img class="art-cover" data-art-image="'+esc(id)+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(big?u:picSmall(u))+'" alt="'+(big?esc(w.title):'')+'">'}else el.removeAttribute('data-art-wiki')});
   }catch{}finally{artWikiBusy.delete(id)}}));
   artWikiQueue()}
