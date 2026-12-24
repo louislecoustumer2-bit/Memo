@@ -875,6 +875,12 @@ body:has(.lr-feed) .top{display:none}
 .ld-lang{display:flex;align-items:center;gap:6px;flex:none;padding:4px 6px 4px 4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
 .ld-lang select{border:0;background:transparent;font:600 .82rem var(--fb);color:var(--ink);max-width:128px;cursor:pointer}
 .ld-empty{margin:4px 2px}
+.ld-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.ld-add{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:var(--accent);color:var(--on-accent);cursor:pointer;box-shadow:0 2px 8px rgb(0 0 0/.18)}
+.ld-add svg{width:20px;height:20px;stroke-width:2.4}
+.ld-add:active{transform:scale(.94)}
+.ld-add.ping{animation:ldping .8s ease-out 3}
+@keyframes ldping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 70%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
 .lr-main{position:relative;flex:1;width:min(100%,620px);min-height:0;border-radius:22px;background:#0d0c0a;color:white}
 .lr-main .feed-scroll{border-radius:inherit}
 .lr-main .vbox{width:100%;aspect-ratio:auto}
@@ -1577,24 +1583,23 @@ function cur(){const s=session;if(!s.cur||s.cur.i!==s.i)s.cur={i:s.i,on:false,re
 let cardExpanded=false,cardNative=false;
 /* ===== Languis : Data, la base de tes sets (flashcards et vidéos), avec la langue de chaque set ===== */
 function ldGo(){if(typeof FV!=='undefined'&&FV.on)feedTeardown();ui.view='ldata';ui.notice='';session=null;render({top:true})}
+/* Le + des sections Vidéos et Flashcards mène au + du set regardé, dans Data. */
+function ldTarget(k,id){ldGo();setTimeout(()=>{const b=(id&&document.querySelector('.ld-add[data-k="'+k+'"][data-id="'+CSS.escape(id)+'"]'))||document.querySelector('.ld-block[data-k="'+k+'"]');if(!b)return;
+  b.scrollIntoView({block:'center',behavior:'smooth'});if(b.matches('.ld-add')){try{b.focus({preventScroll:true})}catch(e){}b.classList.remove('ping');void b.offsetWidth;b.classList.add('ping');setTimeout(()=>b.classList.remove('ping'),2600)}},60)}
 function ldLangSel(k,x){const v=x.lang||'';const g=guessLang(x.title);
   return '<label class="ld-lang" title="Langue du set"><i class="ld-flag">'+FLAG[setLang(x)||'xx']+'</i><span class="sr">Langue de « '+esc(x.title)+' »</span><select data-ld-lang data-k="'+k+'" data-id="'+esc(x.id)+'">'
     +'<option value=""'+(v===''?' selected':'')+'>'+(g?'Auto · '+LANGS[g]:'Choisir…')+'</option>'+LANG_ORDER.map(l=>'<option value="'+l+'"'+(v===l?' selected':'')+'>'+LANGS[l]+'</option>').join('')+'<option value="xx"'+(v==='xx'?' selected':'')+'>Autre langue</option></select></label>'}
 function ldRow(k,x,n,thumb){const ini=Array.from(x.title.trim()).slice(0,2).join('').toUpperCase();
-  return '<div class="ld-row" role="listitem"><button type="button" class="ld-open" data-act="ld-open" data-k="'+k+'" data-id="'+esc(x.id)+'"><span class="ld-av">'+(thumb?'<img src="'+esc(thumb)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':esc(ini))+'</span><span class="ld-tx"><b>'+esc(x.title)+'</b><small>'+n+'</small></span></button>'+ldLangSel(k,x)+'</div>'}
+  return '<div class="ld-row" role="listitem"><button type="button" class="ld-open" data-act="ld-open" data-k="'+k+'" data-id="'+esc(x.id)+'"><span class="ld-av">'+(thumb?'<img src="'+esc(thumb)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':esc(ini))+'</span><span class="ld-tx"><b>'+esc(x.title)+'</b><small>'+n+'</small></span></button><span class="ld-side">'+ldLangSel(k,x)+'<button type="button" class="ld-add" data-act="ld-add" data-k="'+k+'" data-id="'+esc(x.id)+'" aria-label="'+(k==='d'?'Ajouter une flashcard à':'Ajouter une vidéo à')+' « '+esc(x.title)+' »" title="'+(k==='d'?'Ajouter une flashcard':'Ajouter une vidéo')+'">'+ICV.plus+'</button></span></div>'}
 function vLData(){
   const decks=M.decks.slice().sort((a,b)=>a.title.localeCompare(b.title,'fr')),vsets=(typeof VM!=='undefined'?VM.sets:[]).slice().sort((a,b)=>a.title.localeCompare(b.title,'fr'));
-  const by=l=>({d:decks.filter(d=>setLang(d)===l).length,v:vsets.filter(s=>setLang(s)===l).length});
-  const chips=LANG_ORDER.map(l=>{const c=by(l);return '<span class="ld-chip"><i class="ld-flag">'+FLAG[l]+'</i>'+LANGS[l]+' · '+pl(c.d,'set')+' de cartes, '+pl(c.v,'set')+' vidéo</span>'}).join('');
   const cardRows=decks.map(d=>{const cs=M.by.get(d.id)||[],sm=cs.find(x=>x.f.img||x.b.img);return ldRow('d',d,pl(cs.length,'carte'),sm?imgSrc(sm.f.img||sm.b.img):'')}).join('');
   const vidRows=vsets.map(s=>{const cs=VM.by.get(s.id)||[];return ldRow('v',s,pl(cs.length,'extrait'),cs[0]?vThumb(cs[0]):'')}).join('');
-  return '<section class="hero ld-hero"><div><h1>Data</h1><p class="sub">Tous tes sets, rangés par type. Choisis la langue de chacun : elle sert aux bulles Anglais et Espagnol des sections Vidéos et Flashcards.</p></div></section>'
-    +'<div class="ld-chips">'+chips+'</div>'
-    +'<section class="ld-block" aria-label="Sets de flashcards"><div class="ld-h"><span class="ld-ic">'+ICV.cards+'</span><h2>Flashcards</h2><span class="mono ld-n">'+pl(decks.length,'set')+'</span><span class="ld-sp"></span><button class="btn sm" type="button" data-act="import"'+dis()+'>Importer</button><button class="btn primary sm" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button></div>'
+  return '<section class="hero ld-hero"><div><h1>Data</h1></div></section>'
+    +'<section class="ld-block" data-k="d" aria-label="Sets de flashcards"><div class="ld-h"><span class="ld-ic">'+ICV.cards+'</span><h2>Flashcards</h2><span class="mono ld-n">'+pl(decks.length,'set')+'</span><span class="ld-sp"></span><button class="btn sm" type="button" data-act="import"'+dis()+'>Importer</button><button class="btn primary sm" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button></div>'
     +(cardRows?'<div class="ld-list" role="list">'+cardRows+'</div>':'<p class="muted ld-empty">Aucun set de flashcards pour l’instant.</p>')+'</section>'
-    +'<section class="ld-block" aria-label="Sets vidéo"><div class="ld-h"><span class="ld-ic">'+ICV.film+'</span><h2>Vidéos</h2><span class="mono ld-n">'+pl(vsets.length,'set')+'</span><span class="ld-sp"></span><button class="btn primary sm" type="button" data-act="vnew-set">Nouveau set</button></div>'
-    +(vidRows?'<div class="ld-list" role="list">'+vidRows+'</div>':'<p class="muted ld-empty">Aucun set vidéo pour l’instant.</p>')+'</section>'
-    +'<p class="foot-note">Tes flashcards Languis sont enregistrées sur cet appareil ; tes sets vidéo se synchronisent avec ton compte.</p>'}
+    +'<section class="ld-block" data-k="v" aria-label="Sets vidéo"><div class="ld-h"><span class="ld-ic">'+ICV.film+'</span><h2>Vidéos</h2><span class="mono ld-n">'+pl(vsets.length,'set')+'</span><span class="ld-sp"></span><button class="btn primary sm" type="button" data-act="vnew-set">Nouveau set</button></div>'
+    +(vidRows?'<div class="ld-list" role="list">'+vidRows+'</div>':'<p class="muted ld-empty">Aucun set vidéo pour l’instant.</p>')+'</section>'}
 document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('[data-ld-lang]'))return;const v=okLang(t.value),id=t.dataset.id;
   if(t.dataset.k==='d'){const d=L.d(id);if(d){d.lang=v;L.save();L.model();Sync.mark('d',id)}}else VS.updateSet(id,{lang:v});
   render();const l=setLang(t.dataset.k==='d'?M.deck.get(id):VM.set.get(id));toast(l?'Langue : '+LANGS[l]+'.':'Langue : autre.')});
@@ -1648,7 +1653,7 @@ function cardStories(s,c){
     const art='<span>'+esc(initials)+'</span>'+(src?'<img data-story loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(src)+'">':'');
     html+='<button type="button" class="lr-story" data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+art+'</i><span>'+esc(d.title)+'</span></button>';
   }
-  return html+'<button type="button" class="lr-story add" data-act="new-deck"'+dis()+'><i>'+ICV.plus+'</i><span>Nouveau</span></button></nav>';
+  return html+'<button type="button" class="lr-story add" data-act="new-deck"'+dis()+'><i>'+ICV.plus+'</i><span>'+(isLanguis?'Ajouter':'Nouveau')+'</span></button></nav>';
 }
 function cardActions(s,k){
   const arrow=(prev)=>'<button type="button" class="lr-action" data-act="'+(prev?'card-prev':'card-next')+'" aria-label="Carte '+(prev?'précédente':'suivante')+'"'+(prev&&!s.i?' disabled':'')+'>'+lrIcons.arrow+'</button>';
@@ -2407,6 +2412,7 @@ document.addEventListener('click',async e=>{
     case 'home':go('home');break;
     case 'card-all':openCards();break;
     case 'card-lang':openCardsLang(el.dataset.lang);break;
+    case 'ld-add':if(el.dataset.k==='d'){if(M.deck.get(el.dataset.id)&&sys.writable)cardDialog(el.dataset.id,null)}else{const x=VM.set.get(el.dataset.id);if(x)vAddDialog(x)}break;
     case 'ld-open':if(el.dataset.k==='d')go('deck',el.dataset.id);else vgo('vset',el.dataset.id);break;
     case 'card-screen':cardFullscreen(!cardExpanded);break;
     case 'card-prev':swipeTo(-1);break;
@@ -2422,7 +2428,7 @@ document.addEventListener('click',async e=>{
     case 'desc-edit':inlineEdit(el,'desc');break;
     case 'open-list':go('deck',el.dataset.id);break;
     case 'del-deck-home':{const x=M.deck.get(el.dataset.id);if(x&&await confirmBox('Supprimer « '+x.title+' » et ses '+pl((M.by.get(x.id)||[]).length,'carte')+' ? C’est définitif.')){if(await S.deleteDeck(x.id))toast('Set supprimé.')}}break;
-    case 'new-deck':if(sys.writable)deckDialog(null);break;
+    case 'new-deck':if(isLanguis&&el.closest('.card-reader')){const it=session&&session.queue[session.i],c=it&&M.cards.get(it.c);ldTarget('d',c?c.deck:session?.deckId);break}if(sys.writable)deckDialog(null);break;
     case 'sample':if(sys.writable)makeSample();break;
     case 'import':if(sys.writable)importDialog(ui.view==='deck'?ui.deckId:null);break;
     case 'edit-deck':if(d)deckDialog(d);break;
@@ -2501,7 +2507,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-24j';
+const MEMO_V='2026-12-24k';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -3126,7 +3132,7 @@ function lrStories(){
     const art=thumb?'<img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(thumb)+'">':esc(Array.from(s.title).slice(0,2).join('').toUpperCase());
     html+='<button type="button" class="lr-story" data-act="lr-one" data-id="'+esc(s.id)+'" title="'+esc(s.title)+'" aria-label="'+esc(s.title)+'" aria-pressed="'+(!lrLang&&lrSelected.includes(s.id))+'"><i aria-hidden="true">'+art+'</i><span>'+esc(s.title)+'</span></button>';
   }
-  return html+'<button type="button" class="lr-story add" data-act="lr-new"><i>'+ICV.plus+'</i><span>Nouveau</span></button>';
+  return html+'<button type="button" class="lr-story add" data-act="lr-new"><i>'+ICV.plus+'</i><span>'+(isLanguis?'Ajouter':'Nouveau')+'</span></button>';
 }
 function lrEmpty(){
   const filtered=lrSelected.length>0;
@@ -3646,7 +3652,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'lr-home':lrOpen();break;
     case 'lr-manage':vgo('vhome');break;
     case 'lr-add':lrAdd();break;
-    case 'lr-new':lrAdd(true);break;
+    case 'lr-new':if(isLanguis){ldTarget('v',curClip()?.set||null);break}lrAdd(true);break;
     case 'lr-filter':lrFilter();break;
     case 'lr-one':lrSelect([el.dataset.id]);lrOpen();break;
     case 'lr-all':lrSelect([]);lrOpen();break;
