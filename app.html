@@ -1089,6 +1089,33 @@ body:has(.ar-view) .top{display:none}
 .lnkz>.btn svg{width:16px;height:16px}
 .lks{display:flex;flex-wrap:wrap;gap:6px}
 .lks:empty{display:none}
+.lnkz:has(.lks:empty){display:none}
+.pvs:empty{display:none}
+/* Bouton vert « Ajouter » : importer, Wikipédia, YouTube, Spotify, image */
+.addz{display:grid;gap:8px;margin-top:10px}
+.add-btn{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:.45rem 1.05rem .45rem .8rem;border:0;border-radius:999px;background:#0B6B4F;color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgb(0 0 0/.14)}
+.add-btn:hover{background:#095A43}
+.add-btn[aria-expanded="true"]{background:#064C39}
+.add-btn svg{width:18px;height:18px;transition:transform .18s}
+.add-btn[aria-expanded="true"] svg{transform:rotate(45deg)}
+.add-menu{display:flex;flex-wrap:wrap;gap:8px}
+.add-menu[hidden],.add-pane[hidden]{display:none}
+.add-opt{display:flex;flex-direction:column;align-items:center;gap:5px;width:70px;padding:8px 2px 7px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:.72rem;font-weight:600;cursor:pointer}
+.add-opt:hover{border-color:#0B6B4F}
+.add-opt[aria-pressed="true"]{border-color:#0B6B4F;background:#E5F2EC;box-shadow:inset 0 0 0 1px #0B6B4F}
+.add-opt:disabled{opacity:.45;cursor:not-allowed}
+.ao-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.ao-ic svg{width:24px;height:24px}
+.ao-imp{background:#0B6B4F;color:#fff}.ao-wp{background:#fff;border:1px solid #CFD6D2;color:#111}.ao-wp svg{width:28px;height:28px}.ao-yt{background:#FF0000}.ao-sp{background:#1DB954;color:#000}.ao-img{background:#3B6FD8;color:#fff}
+.add-up{margin:0;font-size:.82rem;color:var(--muted)}
+.add-up:empty{display:none}
+.flk-th.sq{width:48px;aspect-ratio:1}
+.k-sp .flk-ic{background:#1DB954;border-color:#1DB954;color:#000}
+.k-vid .flk-ic{background:#111;border-color:#111;color:#fff}
+.ls-spot{max-width:640px;margin:0 auto}
+.ls-spot iframe{display:block;width:100%;border:0;border-radius:14px;background:#121212}
+.ls-vid{max-width:960px;margin:0 auto}
+.ls-vid video{display:block;width:100%;max-height:72vh;border-radius:14px;background:#000}
 .lk{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 4px 3px 4px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.85rem}
 .lk .flk-ic{width:24px;height:24px;border-radius:999px}
 .lk .flk-ic svg{width:15px;height:15px}
@@ -1869,27 +1896,30 @@ async function finishSide(S){if(!S.dirty)return {img:S.orig.img,p:S.orig.p};cons
   const urls=vals.map(v=>imgSrc(v)),mo=await montage(urls);return {img:mo&&mo.data?mo.data:vals[0],p:vals.slice(0,9)}}
 function cardDialog(deckId,c,draft){
   const mkS=sd=>{const img=sd&&sd.img||'',p=sd&&Array.isArray(sd.p)&&sd.p.length>1?sd.p.slice():null;return {items:img?(p?p.map(v=>({val:v})):[{val:img}]):[],orig:{img,p},dirty:false}};
-  const ed={id:c?c.id:null,deckId,f:mkS(c&&c.f),b:mkS(c&&c.b)};ed.links=linksOK(c&&c.b&&c.b.l);
+  const ed={id:c?c.id:null,deckId,f:mkS(c&&c.f),b:mkS(c&&c.b)};ed.lk={f:linksOK(c&&c.f&&c.f.l),b:linksOK(c&&c.b&&c.b.l)};ed.links=ed.lk.b;ed.up=0;
   let fs=c?c.f:{t:''},bs=c?c.b:{t:''};
-  if(draft&&Array.isArray(draft.blinks))ed.links=linksOK(draft.blinks);
+  if(draft&&Array.isArray(draft.blinks))ed.links=ed.lk.b=linksOK(draft.blinks);
+  if(draft&&Array.isArray(draft.flinks))ed.lk.f=linksOK(draft.flinks);
   if(draft){fs=side(draft.fs||{t:draft.ft||''});bs=side(draft.bs||{t:draft.bt||''});for(const k of ['f','b']){const l=draft[k+'imgs'];if(Array.isArray(l)&&draft[k+'dirty']){ed[k].items=l.filter(v=>typeof v==='string'&&(isUrl(v)||isData(v)||isAsset(v))).slice(0,9).map(v=>({val:v}));ed[k].dirty=true}else if(typeof draft[k+'img']==='string'&&draft[k+'img']!==ed[k].orig.img){ed[k].items=draft[k+'img']?[{val:draft[k+'img']}]:[];ed[k].dirty=true}}}
   const imgOK=mode==='local'||(mode==='db'&&!!D.assets);
   const tbBelow=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
   const face=(k,lab,ph)=>'<fieldset class="facebox paper" data-face="'+k+'"><legend class="mono">'+lab+'</legend>'+(tbBelow?'':'<div class="tb" role="toolbar" aria-label="Mise en forme du '+lab.toLowerCase()+'"><button class="tbb" type="button" data-fmt="bold" data-for="'+k+'" aria-pressed="false" aria-label="Gras" title="Gras (Ctrl + B)">G</button><button class="tbb" type="button" data-fmt="g" data-for="'+k+'" aria-pressed="false" aria-label="Vert" title="Vert"><i class="sw g"></i></button><button class="tbb" type="button" data-fmt="r" data-for="'+k+'" aria-pressed="false" aria-label="Rouge" title="Rouge"><i class="sw r"></i></button><button class="tbb" type="button" data-fmt="u" data-for="'+k+'" aria-pressed="false" aria-label="Bleu" title="Bleu"><i class="sw u"></i></button><button class="tbb clr" type="button" data-fmt="clear" data-for="'+k+'" aria-label="Effacer la mise en forme" title="Effacer la mise en forme">Effacer</button></div>')+'<div class="rte" id="ed-'+k+'" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte du '+lab.toLowerCase()+'" data-side="'+k+'" data-ph="'+ph+'"></div>'+(tbBelow?'<div class="tb below" role="toolbar" aria-label="Mise en forme du '+lab.toLowerCase()+'"><button class="tbb" type="button" data-fmt="bold" data-for="'+k+'" aria-pressed="false" aria-label="Gras" title="Gras (Ctrl + B)">G</button><button class="tbb" type="button" data-fmt="g" data-for="'+k+'" aria-pressed="false" aria-label="Vert" title="Vert"><i class="sw g"></i></button><button class="tbb" type="button" data-fmt="r" data-for="'+k+'" aria-pressed="false" aria-label="Rouge" title="Rouge"><i class="sw r"></i></button><button class="tbb" type="button" data-fmt="u" data-for="'+k+'" aria-pressed="false" aria-label="Bleu" title="Bleu"><i class="sw u"></i></button><button class="tbb clr" type="button" data-fmt="clear" data-for="'+k+'" aria-label="Effacer la mise en forme" title="Effacer la mise en forme">Effacer</button></div>':'')
-    +(imgOK?'<div class="imgz" data-side="'+k+'"><div class="pvs" role="list" aria-label="Images du '+lab.toLowerCase()+'"></div><div class="imgbtns"><button class="btn sm" type="button" data-pick="'+k+'">Ajouter une image</button><button class="btn ghost sm" type="button" data-wiki="'+k+'" title="Chercher une image (Wikipédia, Commons, photos libres, nature, art)">Chercher une image</button></div><input type="file" id="fi-'+k+'" accept="image/*,.heic,.heif,.avif,.svg" multiple hidden></div><div class="wpick" data-wp="'+k+'" hidden></div>':'')
-    +(k==='b'?'<div class="lnkz"><div class="lks" id="ed-lks" role="list" aria-label="Liens du verso"></div><button class="btn ghost sm" type="button" id="ed-lnk" title="Vidéo YouTube, un de tes articles, article Wikipédia ou page web">'+LIC.url+'Ajouter un lien</button><div class="lp-host" id="ed-lp" hidden></div></div>':'')+'</fieldset>';
+    +(imgOK?'<div class="imgz" data-side="'+k+'"><div class="pvs" role="list" aria-label="Images du '+lab.toLowerCase()+'"></div><input type="file" id="fi-'+k+'" accept="image/*,video/*,.heic,.heif,.avif,.svg,.mov,.m4v" multiple hidden></div>':'')
+    +'<div class="lnkz"><div class="lks" data-lks="'+k+'" role="list" aria-label="Liens et vidéos du '+lab.toLowerCase()+'"></div></div>'
+    +'<div class="addz"><button type="button" class="add-btn" data-add="'+k+'" aria-expanded="false">'+AOIC.plus+'Ajouter</button>'
+    +'<div class="add-menu" data-am="'+k+'" role="group" aria-label="Ajouter au '+lab.toLowerCase()+'" hidden>'
+    +[['imp','Importer','Photos et vidéos de ton appareil'],['wp','Wikipédia','Article Wikipédia ou un de tes articles'],['yt','YouTube','Chercher une vidéo YouTube'],['sp','Spotify','Chercher un morceau sur Spotify'],['img','Image','Chercher une image (Wikipédia, Commons, photos libres, nature, art)']].filter(o=>imgOK||(o[0]!=='imp'&&o[0]!=='img')).map(o=>'<button type="button" class="add-opt" data-ao="'+o[0]+'" data-for="'+k+'" aria-pressed="false" title="'+o[2]+'"><span class="ao-ic ao-'+o[0]+'">'+AOIC[o[0]]+'</span>'+o[1]+'</button>').join('')
+    +'</div><p class="add-up" data-up="'+k+'" role="status"></p><div class="add-pane" data-ap="'+k+'" hidden></div></div></fieldset>';
   let offSel=null;const clean=()=>{if(offSel)offSel();for(const k of ['f','b'])for(const it of ed[k].items)if(it.url){URL.revokeObjectURL(it.url);it.url=''}};
   openDlg('<div class="dlg"><h2>'+(c?'Modifier la carte':'Nouvelle carte')+'</h2><div class="faces">'+face('f','Recto','Terme ou question')+face('b','Verso','Définition ou réponse')+'</div>'
-   +'<p class="hint">Sélectionne un passage, puis G pour le mettre en gras ou une pastille pour le colorer.'+(imgOK?' Jusqu’à 9 images par face (JPG, PNG, WebP ou GIF) : depuis ton appareil, « Chercher une image », glisser-déposer ou coller. La croix retire une image.':' Les images ne sont pas disponibles ici.')+' Ctrl + Entrée pour enregistrer.</p>'
+   +'<p class="hint">Sélectionne un passage, puis G pour le mettre en gras ou une pastille pour le colorer.'+(imgOK?' « Ajouter » : photos et vidéos de ton appareil, Wikipédia, YouTube, Spotify ou une image trouvée en ligne (9 images au plus par face). Tu peux aussi glisser-déposer ou coller une image. La croix retire un élément.':' Les images ne sont pas disponibles ici.')+' Ctrl + Entrée pour enregistrer.</p>'
    +'<p class="err" id="ed-e" role="alert"></p><div class="actions"><button class="btn" type="button" data-close>Fermer</button>'+(c?'':'<button class="btn" type="button" id="ed-more">Enregistrer et ajouter une autre</button>')+'<button class="btn primary" type="button" id="ed-save">Enregistrer</button></div></div>',clean,c?'Modifier la carte':'Nouvelle carte');
   dlgState={type:'card',ed};
   const err=$('#ed-e');let busy=false;
   const eds={f:$('#ed-f'),b:$('#ed-b')},lastR={f:null,b:null};fillEditor(eds.f,fs);fillEditor(eds.b,bs);
-  const lks=$('#ed-lks'),lpH=$('#ed-lp');
-  const paintLks=()=>{if(!lks)return;lks.innerHTML=ed.links.map((l,i)=>'<span class="lk k-'+l.k+'" role="listitem"><span class="flk-ic">'+LIC[l.k]+'</span><span class="lk-t" title="'+esc(LNK_KIND[l.k])+'">'+esc(linkLabel(l))+'</span><button type="button" class="lkx" data-lkx="'+i+'" aria-label="Retirer le lien '+esc(linkLabel(l))+'">✕</button></span>').join('')};paintLks();
-  if(lks)lks.addEventListener('click',e=>{const b=e.target.closest('[data-lkx]');if(!b)return;ed.links.splice(+b.dataset.lkx,1);paintLks()});
-  const lb=$('#ed-lnk');if(lb)lb.onclick=()=>{if(!lpH.hidden){lpH.hidden=true;lpH.innerHTML='';return}lpH.hidden=false;
-    linkPanel(lpH,{add(l){if(ed.links.length>=LNK_MAX){err.textContent=LNK_MAX+' liens au maximum par carte.';return false}if(ed.links.some(x=>x.k===l.k&&x.v===l.v)){err.textContent='Ce lien est déjà sur la carte.';return false}err.textContent='';ed.links.push(l);paintLks();lpH.hidden=true;lpH.innerHTML='';lb.focus();return true}})};
+  const paintLks=k=>{const box=dlg.querySelector('[data-lks="'+k+'"]');if(!box)return;box.innerHTML=ed.lk[k].map((l,i)=>'<span class="lk k-'+l.k+'" role="listitem"><span class="flk-ic">'+LIC[l.k]+'</span><span class="lk-t" title="'+esc(LNK_KIND[l.k])+'">'+esc(linkLabel(l))+'</span><button type="button" class="lkx" data-lkx="'+i+'" aria-label="Retirer '+esc(linkLabel(l))+'">✕</button></span>').join('')};
+  for(const k of ['f','b']){paintLks(k);const box=dlg.querySelector('[data-lks="'+k+'"]');if(box)box.addEventListener('click',e=>{const b=e.target.closest('[data-lkx]');if(!b)return;ed.lk[k].splice(+b.dataset.lkx,1);paintLks(k)})}
+  const addLink=(k,l)=>{const L=ed.lk[k];if(L.length>=LNK_MAX){err.textContent=LNK_MAX+' liens au maximum par face.';return false}if(L.some(x=>x.k===l.k&&x.v===l.v)){err.textContent='C’est déjà sur cette face.';return false}err.textContent='';L.push(l);paintLks(k);return true};
   const sideOf=n=>{for(const k of ['f','b'])if(n&&eds[k].contains(n))return k;return null};
   const updTb=()=>{const sel=getSelection(),k=sel&&sel.rangeCount?sideOf(sel.anchorNode):null;if(k)lastR[k]=sel.getRangeAt(0).cloneRange();
     for(const sd of ['f','b']){const on=sd===k;let bold=false,col='';if(on){try{bold=document.queryCommandState('bold');col=colorCode(document.queryCommandValue('foreColor'))}catch(x){}}
@@ -1905,19 +1935,25 @@ function cardDialog(deckId,c,draft){
     el.addEventListener('drop',e=>{if(!filesIn(e))e.preventDefault()})}
   const MAXI=9;
   const paintZ=k=>{const z=dlg.querySelector('.imgz[data-side="'+k+'"]');if(!z)return;const S=ed[k],n=S.items.length,box=z.querySelector('.pvs');
-    box.innerHTML=n?S.items.map((it,i)=>'<span class="pv" role="listitem"><img src="'+esc(it.url||imgSrc(it.val))+'" alt="Image '+(i+1)+'" referrerpolicy="no-referrer"><button type="button" class="pvx" data-rm="'+i+'" aria-label="Retirer l’image '+(i+1)+'" title="Retirer cette image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>').join(''):'<span class="pv empty"><span>Aucune image</span></span>';
-    box.querySelectorAll('[data-rm]').forEach(bt=>bt.onclick=()=>{const i=+bt.dataset.rm,it=S.items[i];if(!it)return;if(it.url)URL.revokeObjectURL(it.url);S.items.splice(i,1);S.dirty=true;paintZ(k);const nb=box.querySelector('[data-rm="'+Math.min(i,S.items.length-1)+'"]')||z.querySelector('[data-pick]');if(nb)nb.focus()});
-    const pk=z.querySelector('[data-pick]'),wk=z.querySelector('[data-wiki]');pk.textContent=n?'Ajouter une autre image':'Ajouter une image';pk.disabled=wk.disabled=n>=MAXI;pk.title=n>=MAXI?MAXI+' images au maximum':''};
+    box.innerHTML=!n?'':S.items.map((it,i)=>'<span class="pv" role="listitem"><img src="'+esc(it.url||imgSrc(it.val))+'" alt="Image '+(i+1)+'" referrerpolicy="no-referrer"><button type="button" class="pvx" data-rm="'+i+'" aria-label="Retirer l’image '+(i+1)+'" title="Retirer cette image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>').join('');
+    box.querySelectorAll('[data-rm]').forEach(bt=>bt.onclick=()=>{const i=+bt.dataset.rm,it=S.items[i];if(!it)return;if(it.url)URL.revokeObjectURL(it.url);S.items.splice(i,1);S.dirty=true;paintZ(k);const nb=box.querySelector('[data-rm="'+Math.min(i,S.items.length-1)+'"]')||dlg.querySelector('[data-add="'+k+'"]');if(nb)nb.focus()});
+    dlg.querySelectorAll('.add-opt[data-ao="img"][data-for="'+k+'"]').forEach(b=>{b.disabled=n>=MAXI;b.title=n>=MAXI?MAXI+' images au maximum':'Chercher une image'})};
   const addImg=(k,it)=>{const S=ed[k];if(S.items.length>=MAXI){err.textContent=MAXI+' images au maximum par face.';return false}S.items.push(it);S.dirty=true;err.textContent='';paintZ(k);return true};
   const setImg=async(k,file)=>{try{const bl=await squeeze(file,mode==='db'?1400:900,mode==='db'?.86:.8);return mode==='db'?addImg(k,{blob:bl,url:URL.createObjectURL(bl)}):addImg(k,{val:await blobToData(bl)})}catch(x){err.textContent=x.message||'Cette image est illisible.';return false}};
-  const addFiles=async(k,list)=>{for(const f of list){if(!isImgFile(f))continue;if(!(await setImg(k,f)))break}};
+  const addVideo=async(k,file)=>{const up=dlg.querySelector('[data-up="'+k+'"]');
+    if(!(typeof Sync!=='undefined'&&Sync.sb&&Sync.user)){err.textContent='Connecte-toi avec Google pour ajouter des vidéos : elles sont rangées dans ton compte.';return false}
+    if(file.size>VMAX){err.textContent='« '+file.name+' » est trop lourde : 50 Mo au maximum par vidéo.';return false}
+    if(ed.lk[k].length>=LNK_MAX){err.textContent=LNK_MAX+' liens au maximum par face.';return false}
+    ed.up++;if(up)up.textContent='Envoi de la vidéo « '+file.name+' »…';
+    try{const meta=await vidMeta(file),ext=((/\.(mp4|m4v|mov|webm|3gp)$/i.exec(file.name||'')||[0,'mp4'])[1]).toLowerCase(),path=Sync.user.id+'/cv-'+rid(10).toLowerCase()+'.'+ext;
+      const r=await Sync.sb.storage.from('videos').upload(path,file,{contentType:file.type||'video/mp4',upsert:false,cacheControl:'31536000'});if(r.error)throw r.error;
+      if(!dlg.open)return false;addLink(k,linkOK({k:'vid',v:path,t:(file.name||'Vidéo').replace(/\.[^.]+$/,'').slice(0,120),d:meta.d,i:meta.i}));return true}
+    catch(x){err.textContent='Envoi de la vidéo impossible'+(x&&x.message?' ('+x.message+')':'')+'. Réessaie.';return false}
+    finally{ed.up--;if(up&&!ed.up)up.textContent=''}};
+  const addFiles=async(k,list)=>{for(const f of list){if(isVidFile(f)){await addVideo(k,f);continue}if(!isImgFile(f))continue;if(!(await setImg(k,f)))break}};
   /* Ancien montage sans la liste de ses images : on le découpe pour pouvoir retirer ou garder chaque image. */
   for(const k of ['f','b']){const S=ed[k];if(S.items.length===1&&!S.orig.p&&isData(S.items[0].val)&&!S.dirty){const im0=new Image();im0.onload=()=>{if(S.dirty||!dlg.open||S.items.length!==1)return;const G=mDetect(im0,0);if(!G)return;const cr=G.R.map(t=>mCrop(im0,t,G.s)).filter(Boolean);if(cr.length>1){S.items=cr.map(v=>({val:v}));paintZ(k)}};im0.src=S.items[0].val}}
   for(const k of ['f','b']){const z=dlg.querySelector('.imgz[data-side="'+k+'"]');if(!z)continue;paintZ(k);
-    z.querySelector('[data-pick]').onclick=()=>$('#fi-'+k).click();
-    const wb=z.querySelector('[data-wiki]'),wp=dlg.querySelector('.wpick[data-wp="'+k+'"]');
-    if(wb&&wp)wb.onclick=()=>{if(!wp.hidden){wp.hidden=true;return}const q=(readEditor(eds[k]).t||readEditor(eds[k==='f'?'b':'f']).t||'').replace(/\s+/g,' ').trim().slice(0,80);
-      imgSearchPanel(wp,q,{add:v=>addImg(k,{val:v}),full:()=>ed[k].items.length>=MAXI,fullMsg:MAXI+' images au maximum par face.'})};
     $('#fi-'+k).onchange=e=>{const fl=Array.from(e.target.files||[]);e.target.value='';if(fl.length)addFiles(k,fl)};
     const fs=z.closest('.facebox');fs.ondragover=e=>{const t=Array.from((e.dataTransfer&&e.dataTransfer.types)||[]);if(t.includes('Files')||t.includes('text/uri-list')||(t.includes('text/html')&&!e.target.closest('.rte'))){e.preventDefault();z.classList.add('over')}};fs.ondragleave=()=>z.classList.remove('over');
     fs.ondrop=e=>{z.classList.remove('over');const dt=e.dataTransfer;if(!dt)return;const fl=Array.from(dt.files||[]).filter(isImgFile);if(fl.length){e.preventDefault();e.stopPropagation();addFiles(k,fl);return}
@@ -1925,16 +1961,29 @@ function cardDialog(deckId,c,draft){
       if(html){try{const im=new DOMParser().parseFromString(html,'text/html').querySelector('img');const v=im&&im.getAttribute('src');if(v)src=/^data:/i.test(v)?v:new URL(v,ul[0]||location.href).href}catch(x){}}
       if(!src)src=ul.find(aLooksImg)||'';if(!src)return;e.preventDefault();e.stopPropagation();if(ed[k].items.length>=MAXI){err.textContent=MAXI+' images au maximum par face.';return}err.textContent='Ajout de l’image…';
       webImg(src).then(v=>{if(!dlg.open)return;if(!v){err.textContent='Ce site ne laisse pas récupérer cette image : enregistre-la, puis ajoute-la avec « Ajouter une image ».';return}err.textContent='';addImg(k,{val:v})})}}
+  /* Bouton vert « Ajouter » : un menu de cinq choix, puis le panneau du choix sous le menu. */
+  const faceQ=k=>(readEditor(eds[k]).t||readEditor(eds[k==='f'?'b':'f']).t||'').replace(/\s+/g,' ').trim().slice(0,80);
+  for(const k of ['f','b']){const btn=dlg.querySelector('[data-add="'+k+'"]'),menu=dlg.querySelector('[data-am="'+k+'"]'),pane=dlg.querySelector('[data-ap="'+k+'"]');if(!btn)continue;
+    const closePane=()=>{pane.hidden=true;pane.innerHTML='';menu.querySelectorAll('.add-opt').forEach(b=>b.setAttribute('aria-pressed','false'))};
+    const doneLink=l=>{if(addLink(k,l)){closePane();menu.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}};
+    btn.onclick=()=>{const open=menu.hidden;menu.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(!open)closePane()};
+    menu.addEventListener('click',e=>{const o=e.target.closest('.add-opt');if(!o||o.disabled)return;const a=o.dataset.ao;
+      if(a==='imp'){closePane();const fi=$('#fi-'+k);if(fi)fi.click();return}
+      if(o.getAttribute('aria-pressed')==='true'){closePane();return}
+      closePane();o.setAttribute('aria-pressed','true');pane.hidden=false;
+      if(a==='wp')linkPanel(pane,{add(l){doneLink(l);return false},ph:'Cherche un article Wikipédia ou un de tes articles',hint:'Les articles s’ouvrent dans l’appli. Tu peux aussi coller l’adresse d’une page.'});
+      else if(a==='yt'||a==='sp')mediaPanel(pane,a,{q:faceQ(k),add:doneLink});
+      else if(a==='img')imgSearchPanel(pane,faceQ(k),{add:v=>addImg(k,{val:v}),full:()=>ed[k].items.length>=MAXI,fullMsg:MAXI+' images au maximum par face.'})})}
   dlg.onpaste=e=>{const cd=e.clipboardData,a=document.activeElement,sd=a&&a.closest&&a.closest('[data-side]'),f=imgOK?Array.from((cd&&cd.files)||[]).find(x=>/^image\//.test(x.type)):null;
     if(f){e.preventDefault();addFiles(sd?sd.dataset.side:'f',[f]);return}
     if(a&&a.classList&&a.classList.contains('rte')&&cd){e.preventDefault();const t=cd.getData('text/plain');if(t)document.execCommand('insertText',false,t.replace(/\r\n?/g,'\n'))}};
   const setBusy=b=>{for(const id of ['ed-save','ed-more']){const el=$('#'+id);if(el){el.disabled=b}}const sv=$('#ed-save');if(sv)sv.textContent=b?'Enregistrement…':'Enregistrer'};
-  const commit=async again=>{if(busy)return;const FR=readEditor(eds.f),BR=readEditor(eds.b),fT=FR.t,bT=BR.t;
-    const has=k=>(k==='f'?fT:bT)||ed[k].items.length||(k==='b'&&ed.links.length);
-    if(!has('f')||!has('b')){err.textContent='Le recto et le verso doivent contenir un texte, une image ou (au verso) un lien.';return}
+  const commit=async again=>{if(busy)return;if(ed.up){err.textContent='Attends la fin de l’envoi de la vidéo.';return}const FR=readEditor(eds.f),BR=readEditor(eds.b),fT=FR.t,bT=BR.t;
+    const has=k=>(k==='f'?fT:bT)||ed[k].items.length||ed.lk[k].length;
+    if(!has('f')||!has('b')){err.textContent='Le recto et le verso doivent contenir un texte, une image, une vidéo ou un lien.';return}
     busy=true;setBusy(true);
     try{const ref={};for(const k of ['f','b'])ref[k]=await finishSide(ed[k]);
-      const f={t:fT,img:ref.f.img,r:FR.r,p:ref.f.p||undefined,l:c&&c.f&&c.f.l?c.f.l:undefined},b={t:bT,img:ref.b.img,r:BR.r,p:ref.b.p||undefined,l:ed.links.length?ed.links.slice():undefined};
+      const f={t:fT,img:ref.f.img,r:FR.r,p:ref.f.p||undefined,l:ed.lk.f.length?ed.lk.f.slice():undefined},b={t:bT,img:ref.b.img,r:BR.r,p:ref.b.p||undefined,l:ed.lk.b.length?ed.lk.b.slice():undefined};
       if(c)S.updateCard(c.id,{f,b}).catch(()=>{});else S.addCards(deckId,[{f,b}]).catch(()=>{});
       const old=[];for(const k of ['f','b']){const keep=new Set([ref[k].img].concat(ref[k].p||[]));for(const v of [ed[k].orig.img].concat(ed[k].orig.p||[]))if(v&&isAsset(v)&&!keep.has(v))old.push(v)}dropImgs(old);
       if(again){toast('Carte ajoutée.');cardDialog(deckId,null)}else{dlg.close();toast(c?'Carte modifiée.':'Carte ajoutée.')}
@@ -1952,7 +2001,7 @@ function cellLinks(x){const out=[];String(x||'').replace(LNKG,(m,kind,v)=>{const
     if(/^article/i.test(kind)){const n=simp(v,false),a=typeof AM!=='undefined'?AM.list.find(z=>simp(aTitle(z),false)===n):null;if(a)out.push({k:'art',v:a.id,t:aTitle(a)});return m}
     const L=linkFromUrl(u.trim());if(L){if(t)L.t=t.slice(0,200);out.push(L)}return m});return linksOK(out)}
 const noLinks=x=>String(x||'').replace(LNKG,(m,kind,v)=>{if(/^article/i.test(kind)){const n=simp(v,false);return typeof AM!=='undefined'&&AM.list.some(z=>simp(aTitle(z),false)===n)?'':'Article : '+v}return ''}).replace(/[ \t]{2,}/g,' ').trim();
-const linkCell=ls=>(ls||[]).map(l=>l.k==='art'?'[Article: '+linkLabel(l).replace(/[\[\]|]/g,' ')+']':'[Lien: '+(l.k==='yt'?'https://www.youtube.com/watch?v='+l.v+(l.s?'&t='+l.s+'s':''):l.v)+(l.t?' | '+l.t.replace(/[\[\]|]/g,' '):'')+']').join(' ');
+const linkCell=ls=>(ls||[]).filter(l=>l.k!=='vid').map(l=>l.k==='sp'?'[Lien: https://open.spotify.com/'+l.v+(l.t?' | '+l.t.replace(/[\[\]|]/g,' '):'')+']':l.k==='art'?'[Article: '+linkLabel(l).replace(/[\[\]|]/g,' ')+']':'[Lien: '+(l.k==='yt'?'https://www.youtube.com/watch?v='+l.v+(l.s?'&t='+l.s+'s':''):l.v)+(l.t?' | '+l.t.replace(/[\[\]|]/g,' '):'')+']').join(' ');
 /* Images d'un ZIP en cours d'import (nom de fichier -> image). */
 let ZIPIMG=null;
 const zkey=x=>{x=String(x||'').replace(/\\/g,'/');try{x=decodeURIComponent(x)}catch(e){}return x.replace(/^\.\//,'').toLowerCase()};
@@ -2270,7 +2319,7 @@ function restoreDraft(){const d=pendingDraft;pendingDraft=null;if(!d||dlg.open)r
   else if(d.type==='card'){if(!M.deck.has(d.deckId))return;const c=d.id?M.cards.get(d.id):null;if(d.id&&!c)return;cardDialog(d.deckId,c,d)}}
 function hotState(){let draft=null;
   if(dlg.open&&dlgState){if(dlgState.type==='deck'){const t=$('#dk-t'),ds=$('#dk-d');draft={type:'deck',id:dlgState.id,title:t?t.value:'',desc:ds?ds.value:''}}
-    else if(dlgState.type==='card'){const ed=dlgState.ed,a=$('#ed-f'),b=$('#ed-b');draft={type:'card',deckId:ed.deckId,id:ed.id,blinks:ed.links,fs:a?readEditor(a):{t:''},bs:b?readEditor(b):{t:''},fimgs:ed.f.items.filter(x=>x.val).map(x=>x.val),fdirty:ed.f.dirty,bimgs:ed.b.items.filter(x=>x.val).map(x=>x.val),bdirty:ed.b.dirty}}}
+    else if(dlgState.type==='card'){const ed=dlgState.ed,a=$('#ed-f'),b=$('#ed-b');draft={type:'card',deckId:ed.deckId,id:ed.id,blinks:ed.lk.b,flinks:ed.lk.f,fs:a?readEditor(a):{t:''},bs:b?readEditor(b):{t:''},fimgs:ed.f.items.filter(x=>x.val).map(x=>x.val),fdirty:ed.f.dirty,bimgs:ed.b.items.filter(x=>x.val).map(x=>x.val),bdirty:ed.b.dirty}}}
   return clone({ui:only(ui,['view','deckId','scope','q','limit']),session,draft})}
 
 /* ===== Événements ===== */
@@ -2374,7 +2423,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-24d';
+const MEMO_V='2026-12-24e';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -4927,41 +4976,58 @@ const LNK_MAX=8;
 function wpParse(u){try{const x=new URL(u),m=/^([a-z-]{2,14})\.(?:m\.)?wikipedia\.org$/i.exec(x.hostname);if(!m)return null;const p=/^\/wiki\/(.+)$/.exec(x.pathname);if(!p)return null;
   let title=p[1];try{title=decodeURIComponent(title)}catch(e){}title=title.replace(/_/g,' ').trim();if(!title)return null;return {lang:m[1].toLowerCase(),title,hash:x.hash?x.hash.slice(1):''}}catch(e){return null}}
 const wpUrl=(lang,title)=>'https://'+lang+'.wikipedia.org/wiki/'+encodeURIComponent(String(title).replace(/ /g,'_')).replace(/%2F/g,'/').replace(/%3A/g,':').replace(/%2C/g,',').replace(/%28/g,'(').replace(/%29/g,')');
-function linkOK(l){if(!isObj(l)||!/^(yt|art|wp|url)$/.test(l.k))return null;const v=typeof l.v==='string'?l.v.trim():'';let o=null;
+function linkOK(l){if(!isObj(l)||!/^(yt|art|wp|url|sp|vid)$/.test(l.k))return null;const v=typeof l.v==='string'?l.v.trim():'';let o=null;
   if(l.k==='yt'){if(!/^[A-Za-z0-9_-]{11}$/.test(v))return null;o={k:'yt',v};const s=Math.floor(Number(l.s));if(s>0&&s<86400)o.s=s}
   else if(l.k==='art'){if(!okId(v))return null;o={k:'art',v}}
+  else if(l.k==='sp'){if(!/^(track|album|playlist|episode|show|artist)\/[A-Za-z0-9]{22}$/.test(v))return null;o={k:'sp',v}}
+  else if(l.k==='vid'){if(!/^[0-9a-f-]{36}\/[\w.-]{1,120}$/.test(v))return null;o={k:'vid',v};const d=Math.round(Number(l.d));if(d>0&&d<86400)o.d=d}
   else{if(!isUrl(v)||v.length>2000)return null;o={k:l.k==='wp'&&wpParse(v)?'wp':'url',v}}
-  const t=typeof l.t==='string'?l.t.replace(/\s+/g,' ').trim().slice(0,200):'';if(t)o.t=t;return o}
+  const t=typeof l.t==='string'?l.t.replace(/\s+/g,' ').trim().slice(0,200):'';if(t)o.t=t;
+  if((o.k==='sp'||o.k==='vid')&&typeof l.i==='string'&&((isUrl(l.i)&&l.i.length<600)||(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(l.i)&&l.i.length<16000)))o.i=l.i;
+  return o}
 const linksOK=a=>Array.isArray(a)?a.map(linkOK).filter(Boolean).slice(0,LNK_MAX):[];
 /* Adresse collée → lien (ou null). */
 function linkFromUrl(u){u=String(u||'').trim();if(!u)return null;
   let m=/^memo:article\/([A-Za-z0-9_-]{1,64})$/i.exec(u);if(m)return {k:'art',v:m[1]};
   const y=typeof ytParse==='function'?ytParse(u):null;if(y&&/youtu/i.test(u))return linkOK({k:'yt',v:y.id,s:y.t});
+  m=/^spotify:(track|album|playlist|episode|show|artist):([A-Za-z0-9]{22})$/i.exec(u)||/^(?:https?:\/\/)?open\.spotify\.com\/(?:intl-[a-z]{2}\/)?(?:embed\/)?(track|album|playlist|episode|show|artist)\/([A-Za-z0-9]{22})/i.exec(u);
+  if(m)return linkOK({k:'sp',v:m[1].toLowerCase()+'/'+m[2]});
   if(!/^https?:\/\//i.test(u)){if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(u))u='https://'+u;else return null}
   u=u.replace(/^http:\/\//i,'https://');const w=wpParse(u);if(w)return linkOK({k:'wp',v:wpUrl(w.lang,w.title)+(w.hash?'#'+w.hash:''),t:w.title});
   return linkOK({k:'url',v:u})}
 const lnkHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 function linkLabel(l){if(l.k==='art'){const a=typeof AM!=='undefined'&&AM.byId?AM.byId.get(l.v):null;return a?aTitle(a):(l.t||'Article')}
-  if(l.k==='yt')return l.t||'Vidéo YouTube';if(l.k==='wp'){const w=wpParse(l.v);return l.t||(w?w.title:'Wikipédia')}return l.t||lnkHost(l.v)||'Lien'}
-const LNK_KIND={yt:'YouTube',art:'Article '+(typeof appName==='string'?appName:''),wp:'Wikipédia',url:'Lien'};
+  if(l.k==='yt')return l.t||'Vidéo YouTube';if(l.k==='sp')return l.t||'Morceau Spotify';if(l.k==='vid')return l.t||'Vidéo';if(l.k==='wp'){const w=wpParse(l.v);return l.t||(w?w.title:'Wikipédia')}return l.t||lnkHost(l.v)||'Lien'}
+const LNK_KIND={yt:'YouTube',art:'Article '+(typeof appName==='string'?appName:''),wp:'Wikipédia',url:'Lien',sp:'Spotify',vid:'Vidéo'};
 const LIC={
   yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#E62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>',
   art:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7M9 8h3" stroke-linecap="round"/></svg>',
   wp:'<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17.2" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-size="15" font-weight="700" fill="currentColor">W</text></svg>',
-  url:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'};
-const lnkData=l=>' data-k="'+l.k+'" data-v="'+esc(l.v)+'"'+(l.s?' data-s="'+l.s+'"':'')+(l.t?' data-t="'+esc(l.t)+'"':'');
+  url:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  sp:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1DB954"/><path d="M6.6 9.3c3.6-1.1 7.6-.8 10.9 1M7.2 12.4c3-.9 6.2-.6 8.9.9M7.8 15.3c2.4-.7 4.8-.5 6.9.7" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  vid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="M16.5 10l5-3v10l-5-3z"/></svg>'};
+/* Icônes du bouton « Ajouter » */
+const AOIC={plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  imp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>',
+  wp:'<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17.6" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-size="16" font-weight="700" fill="currentColor">W</text></svg>',
+  yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8.2l6 3.8-6 3.8z" fill="#fff"/></svg>',
+  sp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.6c4.4-1.4 9.4-1 13.4 1.2M5.8 12.3c3.6-1.1 7.6-.7 10.8 1M6.6 15.8c2.9-.8 5.9-.6 8.4.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+  img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 2.5-2.5L20 19"/></svg>'};
+const lnkData=l=>' data-k="'+l.k+'" data-v="'+esc(l.v)+'"'+(l.s?' data-s="'+l.s+'"':'')+(l.d?' data-d="'+l.d+'"':'')+(l.t?' data-t="'+esc(l.t)+'"':'')+(l.i?' data-i="'+esc(l.i)+'"':'');
+const lnkThumb=l=>l.k==='yt'?'https://i.ytimg.com/vi/'+l.v+'/mqdefault.jpg':(l.k==='sp'||l.k==='vid')&&l.i?l.i:'';
+const durTxt=s=>s>=3600?Math.floor(s/3600)+' h '+String(Math.floor(s%3600/60)).padStart(2,'0'):Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 /* Liens au bas d'une face de carte. */
 function linksHTML(ls){if(!ls||!ls.length)return '';return '<div class="flinks">'+ls.map(l=>'<button type="button" class="flink k-'+l.k+'" data-act="lnk"'+lnkData(l)+' title="Ouvrir : '+esc(linkLabel(l))+'">'
-    +(l.k==='yt'?'<span class="flk-th"><img src="https://i.ytimg.com/vi/'+l.v+'/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><i>'+LIC.yt+'</i></span>':'<span class="flk-ic">'+LIC[l.k]+'</span>')
-    +'<span class="flk-tx"><span class="flk-t">'+esc(linkLabel(l))+'</span><span class="flk-k mono">'+LNK_KIND[l.k]+(l.k==='url'?' · '+esc(lnkHost(l.v)):'')+'</span></span></button>').join('')+'</div>'}
-const linkFromEl=el=>linkOK({k:el.dataset.k,v:el.dataset.v,s:+el.dataset.s||0,t:el.dataset.t||''});
+    +(lnkThumb(l)?'<span class="flk-th'+(l.k==='sp'?' sq':'')+'"><img src="'+esc(lnkThumb(l))+'" alt="" loading="lazy" referrerpolicy="no-referrer"><i>'+LIC[l.k]+'</i></span>':'<span class="flk-ic">'+LIC[l.k]+'</span>')
+    +'<span class="flk-tx"><span class="flk-t">'+esc(linkLabel(l))+'</span><span class="flk-k mono">'+LNK_KIND[l.k]+(l.k==='url'?' · '+esc(lnkHost(l.v)):'')+(l.k==='vid'&&l.d?' · '+durTxt(l.d):'')+'</span></span></button>').join('')+'</div>'}
+const linkFromEl=el=>linkOK({k:el.dataset.k,v:el.dataset.v,s:+el.dataset.s||0,d:+el.dataset.d||0,t:el.dataset.t||'',i:el.dataset.i||''});
 /* Titre d'une vidéo YouTube (service oEmbed public ; sans réponse, on garde « Vidéo YouTube »). */
 async function ytTitle(id){try{const r=await fetchT('https://noembed.com/embed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+id),{credentials:'omit'},8000);if(!r.ok)return '';const j=await r.json();return typeof j.title==='string'?j.title.slice(0,200):''}catch(e){return ''}}
 
 /* ===== Choisir un lien : coller une adresse, ou chercher un article Mémo ou Wikipédia ===== */
 function linkPanel(host,o){const lang=o.lang||'fr';
-  host.innerHTML='<div class="lp"><label class="sr" for="lp-q">Lien ou recherche</label><input id="lp-q" class="lp-q" type="search" autocomplete="off" placeholder="Colle un lien YouTube ou Wikipédia, ou cherche un article" enterkeyhint="search"><div class="lp-res" role="list" aria-live="polite"></div>'
-    +'<p class="lp-hint">Les vidéos YouTube, tes articles et Wikipédia s’ouvrent dans l’appli. <a href="https://www.youtube.com/" target="_blank" rel="noopener">Chercher une vidéo sur YouTube ↗</a> puis colle son lien ici.</p></div>';
+  host.innerHTML='<div class="lp"><label class="sr" for="lp-q">Lien ou recherche</label><input id="lp-q" class="lp-q" type="search" autocomplete="off" placeholder="'+esc(o.ph||'Colle un lien YouTube ou Wikipédia, ou cherche un article')+'" enterkeyhint="search"><div class="lp-res" role="list" aria-live="polite"></div>'
+    +'<p class="lp-hint">'+(o.hint||'Les vidéos YouTube, tes articles et Wikipédia s’ouvrent dans l’appli. <a href="https://www.youtube.com/" target="_blank" rel="noopener">Chercher une vidéo sur YouTube ↗</a> puis colle son lien ici.')+'</p></div>';
   const q=host.querySelector('.lp-q'),res=host.querySelector('.lp-res');let tok=0,tmr=0;
   const row=(l,sub,th)=>'<div class="lp-row" role="listitem">'+(th?'<span class="flk-th sm"><img src="'+esc(th)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></span>':'<span class="flk-ic">'+LIC[l.k]+'</span>')
     +'<span class="flk-tx"><span class="flk-t">'+esc(linkLabel(l))+'</span><span class="flk-k mono">'+esc(sub||LNK_KIND[l.k])+'</span></span><button type="button" class="btn sm primary" data-lp-add=\''+esc(JSON.stringify(l))+'\'>Ajouter</button></div>';
@@ -5009,12 +5075,57 @@ function lsPaint(){const e=lsEl(),l=LS.stack[LS.stack.length-1],body=e.querySele
   if(l.k==='yt'){ext.href='https://www.youtube.com/watch?v='+l.v+(l.s?'&t='+l.s+'s':'');ext.hidden=false;
     body.innerHTML='<div class="ls-yt"><div class="ls-ytf">'+ytFrame(l.v,l.s,true)+'</div><h2 class="ls-yt-t">'+esc(linkLabel(l))+'</h2><p class="muted">La vidéo se lit ici, dans l’appli. « Ouvrir ↗ » l’ouvre dans YouTube.</p></div>';
     if(!l.t)ytTitle(l.v).then(t=>{if(t&&LS.stack[LS.stack.length-1]===l){l.t=t;const h=body.querySelector('.ls-yt-t');if(h)h.textContent=t}})}
+  else if(l.k==='sp'){const ty=l.v.split('/')[0];ext.href='https://open.spotify.com/'+l.v;ext.hidden=false;
+    body.innerHTML='<div class="ls-spot"><iframe src="https://open.spotify.com/embed/'+l.v+'?utm_source=generator" height="'+(ty==='track'||ty==='episode'?352:480)+'" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Lecteur Spotify"></iframe><h2 class="ls-yt-t">'+esc(linkLabel(l))+'</h2><p class="muted">Le morceau se lit ici, dans l’appli. Si tu es connecté à Spotify dans ce navigateur, tu l’écoutes en entier ; sinon, un extrait de 30 secondes. « Ouvrir ↗ » l’ouvre dans Spotify.</p></div>'}
+  else if(l.k==='vid'){ext.hidden=true;body.innerHTML='<div class="ls-vid"><p class="muted ls-pad">Chargement de la vidéo…</p></div>';
+    vidUrl(l.v).then(u=>{if(LS.stack[LS.stack.length-1]!==l)return;body.querySelector('.ls-vid').innerHTML='<video src="'+esc(u)+'" controls playsinline autoplay preload="metadata"'+(l.i?' poster="'+esc(l.i)+'"':'')+'></video><h2 class="ls-yt-t">'+esc(linkLabel(l))+'</h2>'})
+      .catch(x=>{if(LS.stack[LS.stack.length-1]!==l)return;body.querySelector('.ls-vid').innerHTML='<p class="ls-pad">Impossible de lire cette vidéo'+(x&&x.message?' : '+esc(x.message):'')+'.</p>'})}
   else if(l.k==='art'){const a=AM.byId.get(l.v);ext.hidden=true;body.innerHTML=a?'<article class="aread ls-art" data-aid="'+esc(a.id)+'">'+aBodyHTML(a)+'</article>':'<p class="muted ls-pad">Cet article n’existe plus.</p>'}
   else if(l.k==='wp'){const w=wpParse(l.v);ext.href=l.v;ext.hidden=false;body.innerHTML='<div class="ls-wp"><p class="muted ls-pad">Chargement de l’article Wikipédia…</p></div>';
     wpLoad(w.lang,w.title).then(r=>{if(LS.stack[LS.stack.length-1]!==l)return;l.t=r.title;body.querySelector('.ls-wp').innerHTML='<h1 class="wp-h1">'+esc(r.title)+'</h1><div class="wp-src mono">Wikipédia · '+esc(w.lang)+' · texte sous licence CC BY-SA</div>'+r.html;
         if(w.hash){const t=body.querySelector('[id="'+w.hash.replace(/"/g,'')+'"]');if(t)t.scrollIntoView()}})
       .catch(x=>{if(LS.stack[LS.stack.length-1]!==l)return;body.querySelector('.ls-wp').innerHTML='<p class="ls-pad">Impossible d’afficher cet article ici'+(x&&x.message?' ('+esc(x.message)+')':'')+'.</p><p class="ls-pad"><a class="btn" href="'+esc(l.v)+'" target="_blank" rel="noopener">Ouvrir sur Wikipédia ↗</a></p>'})}
   setTimeout(()=>{const c=e.querySelector('.ls-close');if(c)c.focus({preventScroll:true})},30)}
+/* Vidéos importées sur une carte : rangées dans le stockage du compte, lues par une adresse temporaire. */
+const VIDU=new Map();
+async function vidUrl(path){const c=VIDU.get(path);if(c&&c.t>Date.now())return c.u;
+  if(!(typeof Sync!=='undefined'&&Sync.sb&&Sync.user))throw new Error('connecte-toi pour voir tes vidéos');
+  const r=await Sync.sb.storage.from('videos').createSignedUrl(path,3600);if(r.error||!r.data)throw new Error('vidéo introuvable');
+  VIDU.set(path,{u:r.data.signedUrl,t:Date.now()+50*60000});return r.data.signedUrl}
+function vidMeta(file){return new Promise(res=>{let done=false;const u=URL.createObjectURL(file),v=document.createElement('video');
+  const end=o=>{if(done)return;done=true;try{v.removeAttribute('src');v.load()}catch(e){}URL.revokeObjectURL(u);res(o)};
+  v.muted=true;v.playsInline=true;v.preload='auto';
+  v.onloadedmetadata=()=>{const d=isFinite(v.duration)?Math.round(v.duration):0;v.onseeked=()=>{let i='';try{const w=192,h=Math.max(1,Math.round(w*(v.videoHeight||9)/(v.videoWidth||16))),c=document.createElement('canvas');c.width=w;c.height=Math.min(h,340);c.getContext('2d').drawImage(v,0,0,w,c.height);i=c.toDataURL('image/jpeg',.72)}catch(e){}end({d,i:i.length<16000?i:''})};
+    try{v.currentTime=Math.min(1,(v.duration||3)/3)}catch(e){end({d})}};
+  v.onerror=()=>end({d:0});setTimeout(()=>end({d:0}),9000);v.src=u})}
+const isVidFile=f=>!!f&&(/^video\//i.test(f.type||'')||/\.(mp4|m4v|mov|webm|3gp)$/i.test(f.name||''));
+/* Recherche YouTube et Spotify faites par le serveur de l'appli (une page web ne peut pas interroger ces services). */
+const SRCH_URL='https://hybxysgsfdrcslooyynk.supabase.co/functions/v1/ourodoris-recherche';
+async function spInfo(v){try{const r=await fetchT('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/'+v),{credentials:'omit'},8000);if(!r.ok)return null;const j=await r.json();return {t:typeof j.title==='string'?j.title.slice(0,200):'',i:typeof j.thumbnail_url==='string'?j.thumbnail_url:''}}catch(e){return null}}
+function mediaPanel(host,kind,o){const yt=kind==='yt';
+  host.innerHTML='<div class="lp"><label class="sr" for="mp-q-'+kind+'">'+(yt?'Recherche YouTube':'Recherche Spotify')+'</label><input id="mp-q-'+kind+'" class="lp-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="'+(yt?'Cherche une vidéo YouTube, ou colle son lien':'Cherche un morceau, ou colle un lien Spotify')+'"><div class="lp-res" role="list" aria-live="polite"></div>'
+    +'<p class="lp-hint">'+(yt?'La vidéo se lira dans l’appli, sans ouvrir YouTube.':'Le morceau se lira dans l’appli avec le lecteur Spotify.')+'</p></div>';
+  const q=host.querySelector('.lp-q'),res=host.querySelector('.lp-res');let tok=0,tmr=0;q.value=o.q||'';
+  const row=(l,sub,th)=>'<div class="lp-row" role="listitem">'+(th?'<span class="flk-th sm'+(yt?'':' sq')+'"><img src="'+esc(th)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></span>':'<span class="flk-ic">'+LIC[l.k]+'</span>')
+    +'<span class="flk-tx"><span class="flk-t">'+esc(linkLabel(l))+'</span><span class="flk-k mono">'+esc(sub||LNK_KIND[l.k])+'</span></span><button type="button" class="btn sm primary" data-lp-add=\''+esc(JSON.stringify(l))+'\'>Ajouter</button></div>';
+  const add=l=>{l=linkOK(l);if(l)o.add(l)};
+  res.addEventListener('click',e=>{const b=e.target.closest('[data-lp-add]');if(!b)return;let l=null;try{l=JSON.parse(b.getAttribute('data-lp-add'))}catch(x){}if(l)add(l)});
+  async function paint(){const my=++tok,v=q.value.trim();if(!v){res.innerHTML='';return}
+    const L=linkFromUrl(v);
+    if(L&&!/\s/.test(v)&&/[:/.]/.test(v)){if(L.k!==(yt?'yt':'sp')){res.innerHTML='<p class="muted">Ce lien n’est pas '+(yt?'une vidéo YouTube':'un lien Spotify')+'.</p>';return}
+      res.innerHTML=row(L,null,lnkThumb(L));
+      const x=yt?{t:await ytTitle(L.v)}:await spInfo(L.v);if(my!==tok||!x)return;if(x.t)L.t=x.t;if(x.i)L.i=x.i;res.innerHTML=row(L,null,lnkThumb(L));return}
+    res.innerHTML='<p class="lp-wait muted">Recherche…</p>';
+    try{const r=await fetchT(SRCH_URL+'?type='+(yt?'youtube':'spotify')+'&q='+encodeURIComponent(v),{credentials:'omit'},20000);const j=await r.json().catch(()=>({}));if(my!==tok)return;
+      if(!r.ok){if(j.nonConfigure){res.innerHTML='<p class="muted">La recherche Spotify n’est pas encore activée. En attendant, colle ici le lien du morceau : dans Spotify, ⋯ → Partager → Copier le lien.</p>';return}throw new Error(j.erreur||String(r.status))}
+      const hits=Array.isArray(j.resultats)?j.resultats:[];
+      res.innerHTML=hits.length?hits.map(h=>yt?row({k:'yt',v:h.id,t:h.titre},[h.chaine,h.duree,h.vues].filter(Boolean).join(' · '),'https://i.ytimg.com/vi/'+h.id+'/mqdefault.jpg')
+        :row({k:'sp',v:h.id,t:h.titre+(h.artiste?' — '+h.artiste:''),i:h.image},[h.artiste,h.album,h.annee].filter(Boolean).join(' · '),h.image)).join(''):'<p class="muted">Aucun résultat : essaie d’autres mots.</p>'}
+    catch(e){if(my===tok)res.innerHTML='<p class="muted">'+(yt?'YouTube':'Spotify')+' ne répond pas pour le moment. Tu peux coller un lien.</p>'}}
+  q.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(paint,500)});
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();clearTimeout(tmr);const L=linkFromUrl(q.value);if(L&&L.k===(yt?'yt':'sp')&&!/\s/.test(q.value.trim()))add(L);else paint()}else if(e.key==='Escape')e.stopPropagation()});
+  if(q.value)paint();setTimeout(()=>q.focus(),30)}
+
 /* Lecteur YouTube intégré (lecture sur place, aussi sur iPhone grâce à playsinline). */
 const ytFrame=(id,s,auto)=>'<iframe src="https://www.youtube.com/embed/'+id+'?playsinline=1&rel=0&modestbranding=1'+(auto?'&autoplay=1':'')+(s?'&start='+s:'')+'" title="Vidéo YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>';
 function ytInline(b){const box=b.closest('.ayt');if(!box)return;const f=box.querySelector('.ayt-f');if(!f)return;f.innerHTML=ytFrame(box.dataset.id,+box.dataset.s||0,true);box.classList.add('on')}
