@@ -151,3 +151,1787 @@ window.artCatalogue = {
   "p49": {"year": "1930", "credit": "https://commons.wikimedia.org/wiki/File%3AArt_Institute_of_Chicago-0955.jpg", "story": "Un homme à la fourche et une femme posent devant une maison de l’Iowa dont la fenêtre reprend la forme d’un arc gothique. Wood a fait poser son dentiste et sa sœur pour incarner un fermier et sa fille."},
   "p50": {"year": "1962", "credit": "https://www.pinterest.com/pin/campbells-soup-cans-by-andy-warhol-1962--464293042838694211/", "story": "Trente-deux toiles reprennent chacune une variété de soupe Campbell’s commercialisée à l’époque. La répétition du même emballage rouge et blanc transpose dans le musée l’expérience familière du rayon d’une épicerie américaine."}
 };
+// Fiches ajoutées : pas d’image locale, l’affiche ou la couverture est cherchée sur Wikipédia (champ wiki = titre original).
+Object.assign(window.artCatalogue, {
+"c51": {
+"year": "1941",
+"cast": "Orson Welles, Joseph Cotten, Dorothy Comingore",
+"story": "À la mort du magnat de la presse Charles Foster Kane, un journaliste cherche le sens de son dernier mot, « Rosebud ». Les témoignages de ses proches reconstituent l’ascension et la solitude d’un homme qui voulait tout posséder.",
+"wiki": "Citizen Kane"
+},
+"c52": {
+"year": "1942",
+"cast": "Humphrey Bogart, Ingrid Bergman, Paul Henreid",
+"story": "Dans le Maroc sous contrôle de Vichy, Rick tient un café où se croisent réfugiés et espions. Le retour d’Ilsa, la femme qu’il a aimée à Paris, l’oblige à choisir entre sa rancune et la cause qu’elle défend avec son mari résistant.",
+"wiki": "Casablanca"
+},
+"c53": {
+"year": "1939",
+"cast": "Vivien Leigh, Clark Gable, Olivia de Havilland",
+"story": "Scarlett O’Hara, fille d’un planteur de Géorgie, traverse la guerre de Sécession sans renoncer à sa terre ni à son orgueil. Sa liaison orageuse avec Rhett Butler se joue sur fond de ruine du vieux Sud.",
+"wiki": "Gone with the Wind"
+},
+"c54": {
+"year": "1958",
+"cast": "James Stewart, Kim Novak, Barbara Bel Geddes",
+"story": "Un ancien policier sujet au vertige est engagé pour suivre une femme qui semble hantée par une morte. Après un drame, il croise une inconnue qui lui ressemble et tente de la transformer en celle qu’il a perdue.",
+"wiki": "Vertigo"
+},
+"c55": {
+"year": "1959",
+"cast": "Cary Grant, Eva Marie Saint, James Mason",
+"story": "Pris pour un agent secret, un publicitaire new-yorkais est traqué par des espions. Sa fuite le mène d’un champ de maïs survolé par un avion jusqu’aux visages sculptés du mont Rushmore.",
+"wiki": "North by Northwest"
+},
+"c56": {
+"year": "1963",
+"cast": "Tippi Hedren, Rod Taylor, Jessica Tandy",
+"story": "Une jeune femme rejoint un avocat dans un village côtier de Californie. Sans explication, les oiseaux se mettent à attaquer les habitants, de plus en plus nombreux et de plus en plus violents.",
+"wiki": "The Birds"
+},
+"c57": {
+"year": "1955",
+"cast": "Simone Signoret, Véra Clouzot, Paul Meurisse",
+"story": "L’épouse et la maîtresse d’un directeur d’école tyrannique s’allient pour le noyer dans une baignoire. Mais le corps disparaît, et des signes laissent croire que le mort est toujours là.",
+"wiki": "Les Diaboliques"
+},
+"c58": {
+"year": "1953",
+"cast": "Yves Montand, Charles Vanel, Peter van Eyck",
+"story": "Dans un village d’Amérique du Sud, quatre hommes sans le sou acceptent de conduire deux camions chargés de nitroglycérine. Chaque nid-de-poule de la route peut les faire exploser.",
+"wiki": "The Wages of Fear"
+},
+"c59": {
+"year": "1959",
+"cast": "Jean-Pierre Léaud, Claire Maurier, Albert Rémy",
+"story": "Antoine Doinel, douze ans, accumule les mensonges et les fugues entre une école sévère et des parents distraits. Envoyé dans un centre pour mineurs, il s’échappe vers la mer.",
+"wiki": "The 400 Blows"
+},
+"c60": {
+"year": "1960",
+"cast": "Jean-Paul Belmondo, Jean Seberg, Daniel Boulanger",
+"story": "Après avoir tué un policier, un petit voyou parisien tente de convaincre une étudiante américaine de fuir avec lui en Italie. Le film invente une manière libre et heurtée de filmer la ville.",
+"wiki": "Breathless"
+},
+"c61": {
+"year": "1963",
+"cast": "Brigitte Bardot, Michel Piccoli, Jack Palance",
+"story": "Un scénariste accepte de réécrire une adaptation de l’Odyssée pour un producteur américain. À Capri, sa femme se détache de lui, persuadée qu’il l’a laissée au producteur.",
+"wiki": "Contempt"
+},
+"c62": {
+"year": "1945",
+"cast": "Arletty, Jean-Louis Barrault, Pierre Brasseur",
+"story": "Sur le boulevard du Crime, au XIXᵉ siècle, quatre hommes aiment la même femme, Garance. Un mime, un acteur, un criminel et un comte se croisent dans les théâtres populaires.",
+"wiki": "Children of Paradise"
+},
+"c63": {
+"year": "1937",
+"cast": "Jean Gabin, Pierre Fresnay, Erich von Stroheim",
+"story": "Pendant la Première Guerre mondiale, des officiers français prisonniers préparent leur évasion. Entre geôliers et captifs, les liens de classe comptent parfois plus que les nations.",
+"wiki": "La Grande Illusion"
+},
+"c64": {
+"year": "1939",
+"cast": "Marcel Dalio, Nora Gregor, Roland Toutain",
+"story": "Dans un château de Sologne, une partie de chasse réunit aristocrates et domestiques. Les intrigues amoureuses des maîtres et des valets dérapent jusqu’au drame.",
+"wiki": "The Rules of the Game"
+},
+"c65": {
+"year": "1962",
+"cast": "Jeanne Moreau, Oskar Werner, Henri Serre",
+"story": "Avant 1914, un Autrichien et un Français deviennent amis inséparables et tombent amoureux de la même femme, Catherine. Leur trio survit à la guerre mais pas aux caprices du cœur.",
+"wiki": "Jules and Jim"
+},
+"c66": {
+"year": "1964",
+"cast": "Catherine Deneuve, Nino Castelnuovo, Anne Vernon",
+"story": "Geneviève, fille d’une marchande de parapluies, aime Guy, garagiste appelé en Algérie. Entièrement chanté, le film suit ce que la séparation fait de leur amour.",
+"wiki": "The Umbrellas of Cherbourg"
+},
+"c67": {
+"year": "1967",
+"cast": "Jacques Tati, Barbara Dennek, Rita Maiden",
+"story": "Monsieur Hulot erre dans un Paris de verre et d’acier où un groupe de touristes américaines cherche la ville d’autrefois. Un restaurant qui ouvre trop tôt finit en fête joyeuse.",
+"wiki": "Playtime"
+},
+"c68": {
+"year": "1958",
+"cast": "Jacques Tati, Jean-Pierre Zola, Adrienne Servantie",
+"story": "Le petit Gérard s’ennuie dans la villa ultramoderne de ses parents. Il préfère la compagnie de son oncle, Monsieur Hulot, qui vit dans un vieux quartier plein de vie.",
+"wiki": "Mon Oncle"
+},
+"c69": {
+"year": "1970",
+"cast": "Alain Delon, Bourvil, Gian Maria Volonté",
+"story": "Un truand sorti de prison, un évadé et un ancien policier alcoolique préparent le cambriolage d’une bijouterie de la place Vendôme. Un commissaire obstiné referme peu à peu le piège.",
+"wiki": "Le Cercle Rouge"
+},
+"c70": {
+"year": "1967",
+"cast": "Alain Delon, Nathalie Delon, François Périer",
+"story": "Jef Costello, tueur à gages solitaire, exécute un contrat dans une boîte de nuit. Vu par une pianiste, il se retrouve traqué à la fois par la police et par ses commanditaires.",
+"wiki": "Le Samouraï"
+},
+"c71": {
+"year": "1963",
+"cast": "Lino Ventura, Bernard Blier, Francis Blanche",
+"story": "Un ancien truand reconverti hérite des affaires d’un ami mourant et de sa fille à élever. Les associés du défunt n’entendent pas se laisser faire.",
+"wiki": "Monsieur Gangster"
+},
+"c72": {
+"year": "1966",
+"cast": "Bourvil, Louis de Funès, Terry-Thomas",
+"story": "En 1942, un peintre en bâtiment et un chef d’orchestre aident des aviateurs anglais tombés sur Paris à passer en zone libre. Leur équipée est poursuivie par les Allemands.",
+"wiki": "Don't Look Now... We're Being Shot At!"
+},
+"c73": {
+"year": "1998",
+"cast": "Thierry Lhermitte, Jacques Villeret, Francis Huster",
+"story": "Un éditeur parisien participe chaque semaine à un dîner où chacun amène un invité ridicule. Bloqué chez lui par un lumbago avec François Pignon, il voit sa soirée tourner au désastre.",
+"wiki": "The Dinner Game"
+},
+"c74": {
+"year": "1993",
+"cast": "Jean Reno, Christian Clavier, Valérie Lemercier",
+"story": "Un chevalier du XIIᵉ siècle et son écuyer sont projetés à la fin du XXᵉ par une potion ratée. Ils découvrent la vie moderne chez une descendante du chevalier.",
+"wiki": "Les Visiteurs"
+},
+"c75": {
+"year": "1982",
+"cast": "Anémone, Thierry Lhermitte, Josiane Balasko",
+"story": "Le soir de Noël, la permanence téléphonique SOS Détresse Amitié voit défiler des visiteurs de plus en plus encombrants. Une soirée de bonne volonté tourne au massacre.",
+"wiki": "Santa Claus Is a Stinker"
+},
+"c76": {
+"year": "1986",
+"cast": "Yves Montand, Gérard Depardieu, Daniel Auteuil",
+"story": "Dans un village de Provence, le Papet et son neveu bouchent la source d’une ferme convoitée. Le nouveau propriétaire, un bossu venu de la ville, s’épuise à chercher l’eau.",
+"wiki": "Jean de Florette"
+},
+"c77": {
+"year": "1986",
+"cast": "Emmanuelle Béart, Yves Montand, Daniel Auteuil",
+"story": "Devenue bergère, la fille de Jean de Florette découvre qui a causé la mort de son père. Elle tient sa vengeance en privant le village de son eau.",
+"wiki": "Manon of the Spring"
+},
+"c78": {
+"year": "1990",
+"cast": "Gérard Depardieu, Anne Brochet, Vincent Perez",
+"story": "Poète, bretteur et affligé d’un nez démesuré, Cyrano aime en secret sa cousine Roxane. Il prête ses mots au beau Christian pour qu’elle l’aime.",
+"wiki": "Cyrano de Bergerac"
+},
+"c79": {
+"year": "1997",
+"cast": "Roberto Benigni, Nicoletta Braschi, Giorgio Cantarini",
+"story": "Guido, libraire juif et fantaisiste, est déporté avec son fils dans un camp. Pour le protéger, il lui fait croire que tout cela n’est qu’un grand jeu.",
+"wiki": "Life Is Beautiful"
+},
+"c80": {
+"year": "1988",
+"cast": "Philippe Noiret, Salvatore Cascio, Jacques Perrin",
+"story": "Un cinéaste célèbre revient dans son village de Sicile pour l’enterrement d’Alfredo, le projectionniste qui lui a transmis l’amour du cinéma. Toute son enfance remonte.",
+"wiki": "Cinema Paradiso"
+},
+"c81": {
+"year": "1960",
+"cast": "Marcello Mastroianni, Anita Ekberg, Anouk Aimée",
+"story": "Un journaliste mondain erre dans les nuits de Rome entre fêtes, stars et aristocrates désœuvrés. Le bain d’Anita Ekberg dans la fontaine de Trevi est resté légendaire.",
+"wiki": "La Dolce Vita"
+},
+"c82": {
+"year": "1963",
+"cast": "Marcello Mastroianni, Claudia Cardinale, Anouk Aimée",
+"story": "Un réalisateur en panne d’inspiration se réfugie dans une station thermale. Souvenirs, fantasmes et femmes de sa vie envahissent le film qu’il n’arrive pas à faire.",
+"wiki": "8½"
+},
+"c83": {
+"year": "1948",
+"cast": "Lamberto Maggiorani, Enzo Staiola, Lianella Carell",
+"story": "Dans la Rome de l’après-guerre, un chômeur obtient un emploi à condition d’avoir un vélo. Le jour où on le lui vole, il parcourt la ville avec son fils pour le retrouver.",
+"wiki": "Bicycle Thieves"
+},
+"c84": {
+"year": "1968",
+"cast": "Claudia Cardinale, Henry Fonda, Charles Bronson",
+"story": "Une ancienne prostituée arrive dans l’Ouest et trouve sa nouvelle famille massacrée. Un mystérieux joueur d’harmonica poursuit le tueur qui convoite ses terres.",
+"wiki": "Once Upon a Time in the West"
+},
+"c85": {
+"year": "1984",
+"cast": "Robert De Niro, James Woods, Elizabeth McGovern",
+"story": "Des gamins juifs du Lower East Side deviennent des gangsters pendant la Prohibition. Des années plus tard, Noodles revient à New York affronter la trahison de son ami.",
+"wiki": "Once Upon a Time in America"
+},
+"c86": {
+"year": "1963",
+"cast": "Burt Lancaster, Alain Delon, Claudia Cardinale",
+"story": "En Sicile, pendant l’unification de l’Italie, un prince voit son monde aristocratique s’effacer. Son neveu épouse la fille d’un riche bourgeois pour que tout change sans que rien ne change.",
+"wiki": "The Leopard"
+},
+"c87": {
+"year": "1954",
+"cast": "Toshirō Mifune, Takashi Shimura, Keiko Tsushima",
+"story": "Au XVIᵉ siècle, des paysans menacés par des bandits engagent sept samouraïs sans maître. Ensemble, ils préparent le village à l’assaut.",
+"wiki": "Seven Samurai"
+},
+"c88": {
+"year": "1950",
+"cast": "Toshirō Mifune, Machiko Kyō, Masayuki Mori",
+"story": "Un crime commis dans une forêt est raconté par quatre témoins dont les versions se contredisent. Le film interroge la possibilité même de la vérité.",
+"wiki": "Rashomon"
+},
+"c89": {
+"year": "1985",
+"cast": "Tatsuya Nakadai, Akira Terao, Mieko Harada",
+"story": "Un vieux seigneur de guerre partage son domaine entre ses trois fils. La rivalité des héritiers plonge le royaume dans le chaos, dans une transposition du Roi Lear.",
+"wiki": "Ran"
+},
+"c90": {
+"year": "1953",
+"cast": "Chishū Ryū, Chieko Higashiyama, Setsuko Hara",
+"story": "Un couple âgé rend visite à ses enfants installés à Tokyo, trop occupés pour s’en soucier. Seule leur belle-fille veuve leur témoigne une véritable tendresse.",
+"wiki": "Tokyo Story"
+},
+"c91": {
+"year": "1988",
+"cast": "Noriko Hidaka, Chika Sakamoto, Shigesato Itoi",
+"story": "Deux sœurs emménagent à la campagne pendant que leur mère est hospitalisée. Elles découvrent dans la forêt voisine de grandes créatures bienveillantes.",
+"wiki": "My Neighbor Totoro"
+},
+"c92": {
+"year": "1997",
+"cast": "Yōji Matsuda, Yuriko Ishida, Yūko Tanaka",
+"story": "Frappé d’une malédiction, le prince Ashitaka part vers l’ouest. Il se retrouve pris dans la guerre entre une cité de forges et les dieux de la forêt menés par San.",
+"wiki": "Princess Mononoke"
+},
+"c93": {
+"year": "2004",
+"cast": "Chieko Baisho, Takuya Kimura, Akihiro Miwa",
+"story": "Transformée en vieille femme par une sorcière, la jeune Sophie trouve refuge dans le château mobile du magicien Hurle. Autour d’eux, une guerre fait rage.",
+"wiki": "Howl's Moving Castle"
+},
+"c94": {
+"year": "2003",
+"cast": "Choi Min-sik, Yoo Ji-tae, Kang Hye-jung",
+"story": "Un homme ordinaire est séquestré quinze ans sans savoir pourquoi, puis relâché. Il dispose de cinq jours pour découvrir l’identité de son geôlier.",
+"wiki": "Oldboy"
+},
+"c95": {
+"year": "2003",
+"cast": "Song Kang-ho, Kim Sang-kyung, Park Hae-il",
+"story": "En 1986, dans une campagne coréenne, deux policiers aux méthodes opposées enquêtent sur une série de meurtres de femmes. L’enquête piétine et les ronge.",
+"wiki": "Memories of Murder"
+},
+"c96": {
+"year": "1993",
+"cast": "Leslie Cheung, Zhang Fengyi, Gong Li",
+"story": "Deux garçons formés à l’opéra de Pékin deviennent des stars. Leur amitié traverse un demi-siècle de bouleversements politiques en Chine.",
+"wiki": "Farewell My Concubine"
+},
+"c97": {
+"year": "2000",
+"cast": "Chow Yun-fat, Michelle Yeoh, Zhang Ziyi",
+"story": "Un maître d’arts martiaux confie son épée légendaire à une amie, avant qu’elle ne soit volée. La piste mène à une jeune aristocrate qui rêve de liberté.",
+"wiki": "Crouching Tiger, Hidden Dragon"
+},
+"c98": {
+"year": "2005",
+"cast": "Heath Ledger, Jake Gyllenhaal, Michelle Williams",
+"story": "En 1963, deux jeunes cow-boys gardent des moutons dans les montagnes du Wyoming et tombent amoureux. Pendant vingt ans, ils vivent leur amour en cachette.",
+"wiki": "Brokeback Mountain"
+},
+"c99": {
+"year": "1962",
+"cast": "Peter O’Toole, Omar Sharif, Alec Guinness",
+"story": "Officier britannique excentrique, T. E. Lawrence unit les tribus arabes contre l’Empire ottoman. Sa légende grandit à mesure qu’il se perd dans le désert.",
+"wiki": "Lawrence of Arabia"
+},
+"c100": {
+"year": "1965",
+"cast": "Omar Sharif, Julie Christie, Geraldine Chaplin",
+"story": "Médecin et poète, Iouri Jivago est pris dans la tourmente de la révolution russe. Il aime Lara, qu’il ne cesse de perdre et de retrouver.",
+"wiki": "Doctor Zhivago"
+},
+"c101": {
+"year": "1957",
+"cast": "Alec Guinness, William Holden, Sessue Hayakawa",
+"story": "Prisonnier des Japonais en Birmanie, un colonel britannique met un point d’honneur à construire un pont parfait. Un commando allié est chargé de le faire sauter.",
+"wiki": "The Bridge on the River Kwai"
+},
+"c102": {
+"year": "1959",
+"cast": "Charlton Heston, Jack Hawkins, Stephen Boyd",
+"story": "Prince juif trahi par son ami d’enfance devenu tribun romain, Judah Ben-Hur est condamné aux galères. Il revient se venger lors d’une course de chars.",
+"wiki": "Ben-Hur"
+},
+"c103": {
+"year": "1952",
+"cast": "Gene Kelly, Debbie Reynolds, Donald O’Connor",
+"story": "À Hollywood, l’arrivée du cinéma parlant menace une star dont la voix est insupportable. Un acteur et une jeune chanteuse trouvent la solution.",
+"wiki": "Singin' in the Rain"
+},
+"c104": {
+"year": "1959",
+"cast": "Marilyn Monroe, Tony Curtis, Jack Lemmon",
+"story": "Témoins d’un règlement de comptes, deux musiciens se déguisent en femmes et rejoignent un orchestre féminin. En Floride, ils tombent sous le charme de la chanteuse Sugar.",
+"wiki": "Some Like It Hot"
+},
+"c105": {
+"year": "1950",
+"cast": "Gloria Swanson, William Holden, Erich von Stroheim",
+"story": "Un scénariste fauché se réfugie dans la villa d’une star oubliée du muet qui prépare son retour. Il devient son prisonnier.",
+"wiki": "Sunset Boulevard"
+},
+"c106": {
+"year": "1960",
+"cast": "Jack Lemmon, Shirley MacLaine, Fred MacMurray",
+"story": "Un employé d’assurances prête son appartement à ses supérieurs pour leurs rendez-vous. Il découvre que la liftière qu’il aime est la maîtresse de son patron.",
+"wiki": "The Apartment"
+},
+"c107": {
+"year": "1936",
+"cast": "Charlie Chaplin, Paulette Goddard, Henry Bergman",
+"story": "Ouvrier à la chaîne, Charlot est broyé par les cadences de l’usine. Avec une orpheline, il cherche sa place dans une société en crise.",
+"wiki": "Modern Times"
+},
+"c108": {
+"year": "1940",
+"cast": "Charlie Chaplin, Paulette Goddard, Jack Oakie",
+"story": "Un barbier juif ressemble trait pour trait au dictateur Hynkel. La confusion le conduit à prononcer un discours pour la paix.",
+"wiki": "The Great Dictator"
+},
+"c109": {
+"year": "1931",
+"cast": "Charlie Chaplin, Virginia Cherrill, Harry Myers",
+"story": "Le vagabond tombe amoureux d’une fleuriste aveugle qui le prend pour un homme riche. Il fait tout pour payer l’opération qui lui rendra la vue.",
+"wiki": "City Lights"
+},
+"c110": {
+"year": "1927",
+"cast": "Brigitte Helm, Gustav Fröhlich, Alfred Abel",
+"story": "Dans une ville futuriste, les élites vivent dans les hauteurs pendant que les ouvriers peinent sous terre. Le fils du maître de la ville s’éprend de Maria, qui prêche la réconciliation.",
+"wiki": "Metropolis"
+},
+"c111": {
+"year": "1931",
+"cast": "Peter Lorre, Otto Wernicke, Gustaf Gründgens",
+"story": "Un tueur d’enfants terrorise Berlin. La police multiplie les rafles, si bien que la pègre décide de le traquer elle-même.",
+"wiki": "M"
+},
+"c112": {
+"year": "1939",
+"cast": "Judy Garland, Ray Bolger, Bert Lahr",
+"story": "Emportée par une tornade, Dorothy se retrouve au pays d’Oz. Avec un épouvantail, un homme en fer-blanc et un lion peureux, elle part trouver le magicien qui la ramènera chez elle.",
+"wiki": "The Wizard of Oz"
+},
+"c113": {
+"year": "1937",
+"cast": "Adriana Caselotti, Lucille La Verne, Harry Stockwell",
+"story": "Menacée par sa belle-mère jalouse, Blanche-Neige se réfugie chez sept nains dans la forêt. La reine la retrouve avec une pomme empoisonnée.",
+"wiki": "Snow White and the Seven Dwarfs"
+},
+"c114": {
+"year": "1994",
+"cast": "Matthew Broderick, Jeremy Irons, James Earl Jones",
+"story": "Le lionceau Simba se croit responsable de la mort de son père, assassiné par son oncle Scar. Exilé, il doit revenir prendre sa place.",
+"wiki": "The Lion King"
+},
+"c115": {
+"year": "1995",
+"cast": "Tom Hanks, Tim Allen, Don Rickles",
+"story": "Woody, le cow-boy préféré d’Andy, voit arriver un rival flambant neuf : Buzz l’Éclair, persuadé d’être un vrai ranger de l’espace. Perdus loin de la maison, ils doivent s’entraider.",
+"wiki": "Toy Story"
+},
+"c116": {
+"year": "2009",
+"cast": "Ed Asner, Christopher Plummer, Jordan Nagai",
+"story": "Veuf, Carl attache des milliers de ballons à sa maison pour partir en Amérique du Sud. Un jeune scout s’est embarqué à son insu.",
+"wiki": "Up"
+},
+"c117": {
+"year": "2008",
+"cast": "Ben Burtt, Elissa Knight, Jeff Garlin",
+"story": "Sur une Terre abandonnée, un petit robot compacte les déchets depuis des siècles. L’arrivée d’EVE, une sonde élégante, l’entraîne vers le vaisseau où l’humanité s’est réfugiée.",
+"wiki": "WALL-E"
+},
+"c118": {
+"year": "2015",
+"cast": "Amy Poehler, Phyllis Smith, Bill Hader",
+"story": "Dans la tête de Riley, onze ans, cinq émotions pilotent ses réactions. Le déménagement de sa famille met Joie et Tristesse à rude épreuve.",
+"wiki": "Inside Out"
+},
+"c119": {
+"year": "2017",
+"cast": "Anthony Gonzalez, Gael García Bernal, Benjamin Bratt",
+"story": "Miguel rêve d’être musicien malgré l’interdiction de sa famille. Le jour des morts, il se retrouve au pays des ancêtres.",
+"wiki": "Coco"
+},
+"c120": {
+"year": "1977",
+"cast": "Mark Hamill, Harrison Ford, Carrie Fisher",
+"story": "Un jeune fermier de Tatooine rejoint la rébellion contre l’Empire. Avec un vieux chevalier Jedi et un contrebandier, il part sauver la princesse Leia.",
+"wiki": "Star Wars"
+},
+"c121": {
+"year": "1980",
+"cast": "Mark Hamill, Harrison Ford, Carrie Fisher",
+"story": "Traqués par l’Empire, les rebelles se dispersent. Luke apprend la Force auprès de Yoda avant d’affronter Dark Vador.",
+"wiki": "The Empire Strikes Back"
+},
+"c122": {
+"year": "1975",
+"cast": "Roy Scheider, Robert Shaw, Richard Dreyfuss",
+"story": "Un grand requin blanc attaque les baigneurs d’une station balnéaire. Un shérif, un océanographe et un chasseur partent le traquer en mer.",
+"wiki": "Jaws"
+},
+"c123": {
+"year": "1982",
+"cast": "Henry Thomas, Drew Barrymore, Dee Wallace",
+"story": "Un petit garçon recueille un extraterrestre abandonné sur Terre. Avec ses frère et sœur, il l’aide à rentrer chez lui malgré les agents qui le recherchent.",
+"wiki": "E.T. the Extra-Terrestrial"
+},
+"c124": {
+"year": "1998",
+"cast": "Tom Hanks, Matt Damon, Tom Sizemore",
+"story": "Après le débarquement en Normandie, un capitaine et ses hommes doivent retrouver un parachutiste dont les trois frères sont morts. La mission met leur vie en jeu.",
+"wiki": "Saving Private Ryan"
+},
+"c125": {
+"year": "1981",
+"cast": "Harrison Ford, Karen Allen, Paul Freeman",
+"story": "En 1936, l’archéologue Indiana Jones devance les nazis dans la recherche de l’Arche d’alliance. Sa quête le mène du Népal à l’Égypte.",
+"wiki": "Raiders of the Lost Ark"
+},
+"c126": {
+"year": "1979",
+"cast": "Martin Sheen, Marlon Brando, Robert Duvall",
+"story": "Pendant la guerre du Viêt Nam, un capitaine remonte un fleuve pour éliminer un colonel devenu incontrôlable. Le voyage s’enfonce dans la folie.",
+"wiki": "Apocalypse Now"
+},
+"c127": {
+"year": "1974",
+"cast": "Al Pacino, Robert De Niro, Robert Duvall",
+"story": "Michael Corleone consolide son empire au prix de sa famille. En parallèle, le jeune Vito arrive de Sicile et bâtit sa puissance à New York.",
+"wiki": "The Godfather Part II"
+},
+"c128": {
+"year": "1978",
+"cast": "Robert De Niro, Christopher Walken, Meryl Streep",
+"story": "Trois amis ouvriers de Pennsylvanie partent au Viêt Nam. La guerre et la roulette russe les brisent chacun à leur manière.",
+"wiki": "The Deer Hunter"
+},
+"c129": {
+"year": "1975",
+"cast": "Jack Nicholson, Louise Fletcher, Will Sampson",
+"story": "Pour échapper à la prison, McMurphy simule la folie et se retrouve dans un hôpital psychiatrique. Il défie l’infirmière Ratched et réveille les autres patients.",
+"wiki": "One Flew Over the Cuckoo's Nest"
+},
+"c130": {
+"year": "1984",
+"cast": "F. Murray Abraham, Tom Hulce, Elizabeth Berridge",
+"story": "Vieillard reclus, le compositeur Salieri raconte sa jalousie envers le jeune Mozart, génie insolent. Il dit avoir causé sa perte.",
+"wiki": "Amadeus"
+},
+"c131": {
+"year": "1971",
+"cast": "Malcolm McDowell, Patrick Magee, Michael Bates",
+"story": "Dans une Angleterre future, Alex et sa bande se livrent à la violence par plaisir. Arrêté, il accepte une thérapie qui doit le rendre incapable de faire le mal.",
+"wiki": "A Clockwork Orange"
+},
+"c132": {
+"year": "1975",
+"cast": "Ryan O’Neal, Marisa Berenson, Patrick Magee",
+"story": "Au XVIIIᵉ siècle, un jeune Irlandais sans fortune s’élève dans la haute société par la ruse et le mariage. Son ascension prépare sa chute.",
+"wiki": "Barry Lyndon"
+},
+"c133": {
+"year": "1987",
+"cast": "Matthew Modine, R. Lee Ermey, Vincent D’Onofrio",
+"story": "Des recrues des Marines subissent un entraînement inhumain avant d’être envoyées au Viêt Nam. Leur guerre culmine dans les ruines de Hué.",
+"wiki": "Full Metal Jacket"
+},
+"c134": {
+"year": "1964",
+"cast": "Peter Sellers, George C. Scott, Sterling Hayden",
+"story": "Un général américain déséquilibré lance une attaque nucléaire contre l’URSS. Au Pentagone, les dirigeants tentent d’éviter l’apocalypse.",
+"wiki": "Dr. Strangelove"
+},
+"c135": {
+"year": "1979",
+"cast": "Sigourney Weaver, Tom Skerritt, John Hurt",
+"story": "L’équipage d’un cargo spatial recueille une créature sur une planète inconnue. À bord, elle élimine un à un les membres de l’équipage.",
+"wiki": "Alien"
+},
+"c136": {
+"year": "1991",
+"cast": "Arnold Schwarzenegger, Linda Hamilton, Edward Furlong",
+"story": "Un cyborg venu du futur protège le jeune John Connor d’un robot en métal liquide. Sa mère veut empêcher la catastrophe qui menace l’humanité.",
+"wiki": "Terminator 2: Judgment Day"
+},
+"c137": {
+"year": "1976",
+"cast": "Sylvester Stallone, Talia Shire, Burt Young",
+"story": "Boxeur de seconde zone à Philadelphie, Rocky Balboa reçoit la chance d’affronter le champion du monde. Il se prépare pour tenir jusqu’au bout.",
+"wiki": "Rocky"
+},
+"c138": {
+"year": "1983",
+"cast": "Al Pacino, Michelle Pfeiffer, Steven Bauer",
+"story": "Réfugié cubain arrivé à Miami, Tony Montana grimpe dans le trafic de cocaïne. Sa démesure le mène à la ruine.",
+"wiki": "Scarface"
+},
+"c139": {
+"year": "1995",
+"cast": "Al Pacino, Robert De Niro, Val Kilmer",
+"story": "À Los Angeles, un braqueur méthodique et un policier obsessionnel se traquent. Les deux hommes se ressemblent plus qu’ils ne le voudraient.",
+"wiki": "Heat"
+},
+"c140": {
+"year": "1991",
+"cast": "Jodie Foster, Anthony Hopkins, Scott Glenn",
+"story": "Une stagiaire du FBI interroge le psychiatre cannibale Hannibal Lecter pour arrêter un tueur en série. Lecter exige en échange des confidences.",
+"wiki": "The Silence of the Lambs"
+},
+"c141": {
+"year": "1995",
+"cast": "Kevin Spacey, Gabriel Byrne, Chazz Palminteri",
+"story": "Seul survivant d’un massacre dans un port, un petit escroc raconte à la police comment cinq malfrats ont été manipulés par le mystérieux Keyser Söze.",
+"wiki": "The Usual Suspects"
+},
+"c142": {
+"year": "1992",
+"cast": "Harvey Keitel, Tim Roth, Michael Madsen",
+"story": "Après un braquage qui tourne mal, des truands qui ne connaissent que leurs surnoms se retrouvent dans un entrepôt. L’un d’eux est un indic.",
+"wiki": "Reservoir Dogs"
+},
+"c143": {
+"year": "2003",
+"cast": "Uma Thurman, Lucy Liu, Vivica A. Fox",
+"story": "Laissée pour morte le jour de son mariage, la Mariée se réveille après quatre ans de coma. Elle dresse la liste de ceux qu’elle va tuer.",
+"wiki": "Kill Bill: Volume 1"
+},
+"c144": {
+"year": "2009",
+"cast": "Brad Pitt, Christoph Waltz, Mélanie Laurent",
+"story": "Dans la France occupée, un commando de soldats juifs américains sème la terreur chez les nazis. Une jeune exploitante de cinéma prépare sa propre vengeance.",
+"wiki": "Inglourious Basterds"
+},
+"c145": {
+"year": "2007",
+"cast": "Tommy Lee Jones, Javier Bardem, Josh Brolin",
+"story": "Un chasseur texan trouve une valise de billets près d’un trafic qui a mal tourné. Un tueur implacable se lance à sa poursuite.",
+"wiki": "No Country for Old Men"
+},
+"c146": {
+"year": "1996",
+"cast": "Frances McDormand, William H. Macy, Steve Buscemi",
+"story": "Un vendeur de voitures endetté fait enlever sa femme pour toucher une rançon. Une policière enceinte enquête dans la neige du Minnesota.",
+"wiki": "Fargo"
+},
+"c147": {
+"year": "1998",
+"cast": "Jeff Bridges, John Goodman, Julianne Moore",
+"story": "Pris pour un millionnaire homonyme, le Duc, fainéant passionné de bowling, est entraîné dans une affaire d’enlèvement absurde.",
+"wiki": "The Big Lebowski"
+},
+"c148": {
+"year": "2004",
+"cast": "Jim Carrey, Kate Winslet, Kirsten Dunst",
+"story": "Joel découvre que son ex-compagne l’a fait effacer de sa mémoire. Il décide de subir la même opération, puis tente de sauver ses souvenirs.",
+"wiki": "Eternal Sunshine of the Spotless Mind"
+},
+"c149": {
+"year": "1998",
+"cast": "Jim Carrey, Ed Harris, Laura Linney",
+"story": "Depuis sa naissance, Truman vit sans le savoir dans un décor géant filmé en direct. Des détails étranges le poussent à chercher la sortie.",
+"wiki": "The Truman Show"
+},
+"c150": {
+"year": "1989",
+"cast": "Robin Williams, Robert Sean Leonard, Ethan Hawke",
+"story": "Dans un lycée rigide de 1959, un professeur de lettres apprend à ses élèves à penser par eux-mêmes. Certains prennent sa leçon au pied de la lettre.",
+"wiki": "Dead Poets Society"
+},
+"c151": {
+"year": "1997",
+"cast": "Matt Damon, Robin Williams, Ben Affleck",
+"story": "Agent d’entretien au MIT, Will est un génie des mathématiques. Un psychologue tente de l’aider à affronter son passé.",
+"wiki": "Good Will Hunting"
+},
+"c152": {
+"year": "1999",
+"cast": "Kevin Spacey, Annette Bening, Thora Birch",
+"story": "En pleine crise, un père de famille de banlieue envoie promener son travail et ses conventions. Autour de lui, chacun cache ses frustrations.",
+"wiki": "American Beauty"
+},
+"c153": {
+"year": "2019",
+"cast": "George MacKay, Dean-Charles Chapman, Mark Strong",
+"story": "Deux jeunes soldats britanniques doivent traverser les lignes ennemies pour porter un message. Le film semble tourné en un seul plan.",
+"wiki": "1917"
+},
+"c154": {
+"year": "2013",
+"cast": "Sandra Bullock, George Clooney, Ed Harris",
+"story": "Des débris détruisent la navette d’une ingénieure et d’un astronaute en orbite. Seule, elle tente de regagner la Terre.",
+"wiki": "Gravity"
+},
+"c155": {
+"year": "2018",
+"cast": "Yalitza Aparicio, Marina de Tavira, Diego Cortina Autrey",
+"story": "À Mexico au début des années 1970, la vie d’une famille bourgeoise et de sa domestique Cleo. Le film en noir et blanc suit une année décisive pour toutes deux.",
+"wiki": "Roma"
+},
+"c156": {
+"year": "2006",
+"cast": "Ivana Baquero, Sergi López, Maribel Verdú",
+"story": "En 1944, dans l’Espagne franquiste, une fillette découvre un labyrinthe gardé par un faune. Trois épreuves doivent prouver qu’elle est une princesse.",
+"wiki": "Pan's Labyrinth"
+},
+"c157": {
+"year": "2017",
+"cast": "Sally Hawkins, Michael Shannon, Richard Jenkins",
+"story": "En 1962, une femme de ménage muette d’un laboratoire secret se lie avec une créature amphibie captive. Elle décide de la libérer.",
+"wiki": "The Shape of Water"
+},
+"c158": {
+"year": "2015",
+"cast": "Tom Hardy, Charlize Theron, Nicholas Hoult",
+"story": "Dans un désert post-apocalyptique, Furiosa fuit un tyran avec ses épouses captives. Max se joint à leur course effrénée.",
+"wiki": "Mad Max: Fury Road"
+},
+"c159": {
+"year": "1988",
+"cast": "Jean-Marc Barr, Jean Reno, Rosanna Arquette",
+"story": "Deux amis d’enfance, Jacques et Enzo, rivalisent en plongée en apnée. L’un est attiré par les profondeurs plus que par la vie sur terre.",
+"wiki": "The Big Blue"
+},
+"c160": {
+"year": "1994",
+"cast": "Jean Reno, Natalie Portman, Gary Oldman",
+"story": "Tueur à gages solitaire, Léon recueille sa jeune voisine Mathilda après le meurtre de sa famille. Elle veut apprendre son métier pour se venger.",
+"wiki": "Léon: The Professional"
+},
+"c161": {
+"year": "1997",
+"cast": "Bruce Willis, Milla Jovovich, Gary Oldman",
+"story": "Au XXIIIᵉ siècle, un chauffeur de taxi recueille une jeune femme tombée du ciel. Elle est la clé pour sauver la Terre d’un mal absolu.",
+"wiki": "The Fifth Element"
+},
+"c162": {
+"year": "2004",
+"cast": "Gérard Jugnot, François Berléand, Jean-Baptiste Maunier",
+"story": "En 1949, un surveillant d’un internat pour garçons difficiles forme une chorale. La musique transforme les enfants.",
+"wiki": "The Chorus"
+},
+"c163": {
+"year": "2011",
+"cast": "Jean Dujardin, Bérénice Bejo, John Goodman",
+"story": "En 1927, une star du muet refuse le parlant et voit sa carrière s’effondrer. Une jeune actrice qu’il a lancée devient une vedette.",
+"wiki": "The Artist"
+},
+"c164": {
+"year": "2009",
+"cast": "Tahar Rahim, Niels Arestrup, Adel Bencherif",
+"story": "Condamné à six ans de prison, Malik, illettré, passe sous la coupe d’un parrain corse. Il apprend vite et se construit son propre réseau.",
+"wiki": "A Prophet"
+},
+"c165": {
+"year": "2012",
+"cast": "Jean-Louis Trintignant, Emmanuelle Riva, Isabelle Huppert",
+"story": "Georges et Anne, professeurs de musique retraités, s’aiment depuis toujours. Une attaque cérébrale bouleverse leur vie à deux.",
+"wiki": "Amour"
+},
+"c166": {
+"year": "2013",
+"cast": "Adèle Exarchopoulos, Léa Seydoux, Salim Kechiouche",
+"story": "Lycéenne à Lille, Adèle tombe amoureuse d’Emma, une étudiante aux cheveux bleus. Le film suit leur histoire pendant plusieurs années.",
+"wiki": "Blue Is the Warmest Colour"
+},
+"c167": {
+"year": "2010",
+"cast": "Lambert Wilson, Michael Lonsdale, Olivier Rabourdin",
+"story": "Dans un monastère de l’Atlas algérien, des moines vivent en harmonie avec les villageois. La montée de la violence les oblige à décider s’ils restent.",
+"wiki": "Of Gods and Men"
+},
+"c168": {
+"year": "2011",
+"cast": "Ryan Gosling, Carey Mulligan, Bryan Cranston",
+"story": "Cascadeur le jour et chauffeur pour des braqueurs la nuit, un homme silencieux s’attache à sa voisine. Pour la protéger, il se retrouve face à la pègre.",
+"wiki": "Drive"
+},
+"c169": {
+"year": "2013",
+"cast": "Joaquin Phoenix, Scarlett Johansson, Amy Adams",
+"story": "Dans un futur proche, un homme solitaire tombe amoureux du système d’exploitation de son ordinateur, doté d’une voix et d’une personnalité.",
+"wiki": "Her"
+},
+"c170": {
+"year": "2016",
+"cast": "Trevante Rhodes, Mahershala Ali, Naomie Harris",
+"story": "À trois âges de sa vie, Chiron grandit dans un quartier pauvre de Miami. Il cherche qui il est face à une mère dépendante et à son attirance pour un ami.",
+"wiki": "Moonlight"
+},
+"c171": {
+"year": "2017",
+"cast": "Daniel Kaluuya, Allison Williams, Catherine Keener",
+"story": "Un jeune photographe noir rencontre la famille de sa petite amie blanche. Derrière leur accueil chaleureux se cache un projet terrifiant.",
+"wiki": "Get Out"
+},
+"c172": {
+"year": "2010",
+"cast": "Jesse Eisenberg, Andrew Garfield, Justin Timberlake",
+"story": "Étudiant à Harvard, Mark Zuckerberg crée Facebook. Les procès qui suivent révèlent les amitiés sacrifiées en chemin.",
+"wiki": "The Social Network"
+},
+"c173": {
+"year": "2014",
+"cast": "Ben Affleck, Rosamund Pike, Neil Patrick Harris",
+"story": "Le jour de leur anniversaire de mariage, Amy disparaît. Les soupçons se portent sur son mari, alors que les médias s’emparent de l’affaire.",
+"wiki": "Gone Girl"
+},
+"c174": {
+"year": "2006",
+"cast": "Hugh Jackman, Christian Bale, Scarlett Johansson",
+"story": "Dans le Londres victorien, deux magiciens rivaux s’affrontent pour réaliser le tour ultime. Leur obsession les mène à des sacrifices terribles.",
+"wiki": "The Prestige"
+},
+"c175": {
+"year": "2000",
+"cast": "Guy Pearce, Carrie-Anne Moss, Joe Pantoliano",
+"story": "Incapable de former de nouveaux souvenirs, un homme traque l’assassin de sa femme à l’aide de notes et de tatouages. Le film remonte le temps.",
+"wiki": "Memento"
+},
+"c176": {
+"year": "2017",
+"cast": "Fionn Whitehead, Tom Hardy, Kenneth Branagh",
+"story": "En 1940, des centaines de milliers de soldats alliés sont encerclés sur la plage de Dunkerque. Sur terre, sur mer et dans les airs, la course pour les évacuer commence.",
+"wiki": "Dunkirk"
+},
+"c177": {
+"year": "2015",
+"cast": "Emily Blunt, Benicio del Toro, Josh Brolin",
+"story": "Une agente du FBI rejoint une équipe chargée de démanteler un cartel à la frontière mexicaine. Elle découvre des méthodes qui la dépassent.",
+"wiki": "Sicario"
+},
+"c178": {
+"year": "2013",
+"cast": "Hugh Jackman, Jake Gyllenhaal, Paul Dano",
+"story": "Deux fillettes disparaissent un jour de Thanksgiving. Face à l’enquête qui piétine, le père de l’une d’elles décide d’agir seul.",
+"wiki": "Prisoners"
+},
+"c179": {
+"year": "2010",
+"cast": "Lubna Azabal, Mélissa Désormeaux-Poulin, Maxim Gaudette",
+"story": "À la mort de leur mère, des jumeaux reçoivent deux lettres à remettre à un père et à un frère dont ils ignoraient l’existence. Leur quête les mène au Moyen-Orient.",
+"wiki": "Incendies"
+},
+"c180": {
+"year": "2001",
+"cast": "Naomi Watts, Laura Harring, Justin Theroux",
+"story": "À Hollywood, une aspirante actrice aide une femme amnésique à retrouver son identité. L’enquête bascule dans le rêve.",
+"wiki": "Mulholland Drive"
+},
+"c181": {
+"year": "1980",
+"cast": "John Hurt, Anthony Hopkins, Anne Bancroft",
+"story": "Dans le Londres victorien, un chirurgien découvre John Merrick, exhibé comme un monstre. Il révèle l’homme sensible caché derrière les difformités.",
+"wiki": "The Elephant Man"
+},
+"c182": {
+"year": "1989",
+"cast": "Michael J. Fox, Christopher Lloyd, Lea Thompson",
+"story": "Marty et Doc voyagent en 2015 pour sauver les enfants de Marty. Un almanach sportif volé bouleverse le présent.",
+"wiki": "Back to the Future Part II"
+},
+"c183": {
+"year": "1979",
+"cast": "Michel Blanc, Josiane Balasko, Thierry Lhermitte",
+"story": "La bande des Bronzés se retrouve dans une station de ski. Entre pistes et chalets, les catastrophes s’enchaînent.",
+"wiki": "Les Bronzés font du ski"
+},
+"c184": {
+"year": "2008",
+"cast": "Kad Merad, Dany Boon, Zoé Félix",
+"story": "Muté dans le Nord pour sanction, un directeur de poste du Midi part à reculons. Il découvre des habitants chaleureux et un patois déroutant.",
+"wiki": "Welcome to the Sticks"
+},
+"c185": {
+"year": "2006",
+"cast": "Jean Dujardin, Bérénice Bejo, Aure Atika",
+"story": "En 1955, l’agent Hubert Bonisseur de La Bath est envoyé au Caire pour enquêter sur la disparition de son ami. Il accumule les maladresses avec assurance.",
+"wiki": "OSS 117: Cairo, Nest of Spies"
+},
+"c186": {
+"year": "2002",
+"cast": "Gérard Depardieu, Christian Clavier, Jamel Debbouze",
+"story": "Cléopâtre parie avec César qu’elle bâtira un palais en trois mois. L’architecte Numérobis appelle à l’aide Astérix, Obélix et Panoramix.",
+"wiki": "Asterix & Obelix: Mission Cleopatra"
+},
+"c187": {
+"year": "2000",
+"cast": "Jean-Pierre Bacri, Anne Alvaro, Alain Chabat",
+"story": "Un chef d’entreprise sans culture tombe sous le charme d’une comédienne qui lui donne des cours d’anglais. Il tente de se faire accepter par ses amis artistes.",
+"wiki": "The Taste of Others"
+},
+"c188": {
+"year": "2007",
+"cast": "Patton Oswalt, Lou Romano, Brian Dennehy",
+"story": "Rémy, un rat passionné de cuisine, s’associe à un jeune commis pour devenir chef dans un grand restaurant parisien.",
+"wiki": "Ratatouille"
+},
+"c189": {
+"year": "2004",
+"cast": "Craig T. Nelson, Holly Hunter, Samuel L. Jackson",
+"story": "Une famille de super-héros contraints de vivre incognito reprend du service. Un ennemi qui leur en veut prépare un plan dangereux.",
+"wiki": "The Incredibles"
+},
+"c190": {
+"year": "2001",
+"cast": "Mike Myers, Eddie Murphy, Cameron Diaz",
+"story": "Un ogre bourru accepte de délivrer une princesse pour récupérer la tranquillité de son marais. Un âne bavard l’accompagne.",
+"wiki": "Shrek"
+},
+"c191": {
+"year": "2013",
+"cast": "Kristen Bell, Idina Menzel, Jonathan Groff",
+"story": "Elsa, qui a le pouvoir de créer la glace, plonge son royaume dans un hiver éternel. Sa sœur Anna part la retrouver.",
+"wiki": "Frozen"
+},
+"c192": {
+"year": "2019",
+"cast": "Joaquin Phoenix, Robert De Niro, Zazie Beetz",
+"story": "À Gotham, Arthur Fleck, clown raté et fragile, est malmené par une société indifférente. Il bascule peu à peu dans la violence.",
+"wiki": "Joker"
+},
+"c193": {
+"year": "2018",
+"cast": "Shameik Moore, Jake Johnson, Hailee Steinfeld",
+"story": "Mordu par une araignée, l’adolescent Miles Morales rencontre des Spider-Men venus d’autres univers. Ensemble, ils doivent sauver New York.",
+"wiki": "Spider-Man: Into the Spider-Verse"
+},
+"c194": {
+"year": "2019",
+"cast": "Robert Downey Jr., Chris Evans, Scarlett Johansson",
+"story": "Après la victoire de Thanos, les Avengers survivants tentent l’impossible pour ramener la moitié de l’univers disparue.",
+"wiki": "Avengers: Endgame"
+},
+"c195": {
+"year": "2022",
+"cast": "Tom Cruise, Miles Teller, Jennifer Connelly",
+"story": "Trente ans après ses débuts, Maverick forme de jeunes pilotes à une mission très risquée. Parmi eux se trouve le fils de son ancien coéquipier.",
+"wiki": "Top Gun: Maverick"
+},
+"c196": {
+"year": "2023",
+"cast": "Margot Robbie, Ryan Gosling, America Ferrera",
+"story": "Barbie vit une vie parfaite à Barbieland jusqu’à ce que des pensées sombres la troublent. Avec Ken, elle part dans le monde réel.",
+"wiki": "Barbie"
+},
+"c197": {
+"year": "2019",
+"cast": "Saoirse Ronan, Emma Watson, Florence Pugh",
+"story": "Après la guerre de Sécession, quatre sœurs grandissent dans le Massachusetts. Jo, qui veut écrire, refuse le destin tracé pour les femmes.",
+"wiki": "Little Women"
+},
+"c198": {
+"year": "2003",
+"cast": "Bill Murray, Scarlett Johansson, Giovanni Ribisi",
+"story": "À Tokyo, une star vieillissante et une jeune femme délaissée par son mari se rencontrent dans un hôtel. Une amitié tendre naît de leur insomnie.",
+"wiki": "Lost in Translation"
+},
+"c199": {
+"year": "2008",
+"cast": "Dev Patel, Freida Pinto, Anil Kapoor",
+"story": "Un jeune homme des bidonvilles de Bombay est à une question de gagner le grand prix d’un jeu télévisé. Accusé de tricher, il raconte comment sa vie lui a donné les réponses.",
+"wiki": "Slumdog Millionaire"
+},
+"c200": {
+"year": "1996",
+"cast": "Ewan McGregor, Ewen Bremner, Robert Carlyle",
+"story": "À Édimbourg, Renton et ses amis héroïnomanes enchaînent combines et rechutes. Il cherche à s’en sortir.",
+"wiki": "Trainspotting"
+},
+"c201": {
+"year": "2002",
+"cast": "Adrien Brody, Thomas Kretschmann, Frank Finlay",
+"story": "Pianiste juif de Varsovie, Władysław Szpilman survit au ghetto et à la destruction de la ville en se cachant.",
+"wiki": "The Pianist"
+},
+"c202": {
+"year": "1974",
+"cast": "Jack Nicholson, Faye Dunaway, John Huston",
+"story": "À Los Angeles, un détective privé enquête sur un adultère et découvre une affaire de détournement de l’eau. La vérité est plus sombre qu’il ne l’imaginait.",
+"wiki": "Chinatown"
+},
+"c203": {
+"year": "1966",
+"cast": "Anouk Aimée, Jean-Louis Trintignant, Pierre Barouh",
+"story": "Deux veufs se rencontrent en allant voir leurs enfants dans une pension de Deauville. Une histoire d’amour naît, hantée par le passé.",
+"wiki": "A Man and a Woman"
+},
+"c204": {
+"year": "1972",
+"cast": "Fernando Rey, Delphine Seyrig, Stéphane Audran",
+"story": "Six bourgeois tentent de dîner ensemble, mais leur repas est sans cesse interrompu par des événements absurdes et des rêves.",
+"wiki": "The Discreet Charm of the Bourgeoisie"
+},
+"c205": {
+"year": "1967",
+"cast": "Catherine Deneuve, Jean Sorel, Michel Piccoli",
+"story": "Épouse d’un chirurgien, Séverine passe ses après-midis dans une maison close sous le nom de Belle de jour. Ses fantasmes rejoignent sa réalité.",
+"wiki": "Belle de Jour"
+},
+"c206": {
+"year": "1957",
+"cast": "Max von Sydow, Gunnar Björnstrand, Bengt Ekerot",
+"story": "De retour des croisades, un chevalier défie la Mort aux échecs pour gagner du temps. Il traverse une Suède ravagée par la peste.",
+"wiki": "The Seventh Seal"
+},
+"c207": {
+"year": "1966",
+"cast": "Bibi Andersson, Liv Ullmann, Gunnar Björnstrand",
+"story": "Une actrice devenue muette est confiée à une infirmière dans une maison au bord de la mer. Leurs identités se confondent peu à peu.",
+"wiki": "Persona"
+},
+"c208": {
+"year": "1979",
+"cast": "Alexandre Kaïdanovski, Anatoli Solonitsyne, Nikolaï Grinko",
+"story": "Un passeur guide un écrivain et un scientifique dans la Zone, un territoire interdit. On dit qu’une chambre y exauce les désirs.",
+"wiki": "Stalker"
+},
+"c209": {
+"year": "1925",
+"cast": "Alexandre Antonov, Vladimir Barski, Grigori Alexandrov",
+"story": "En 1905, les marins d’un cuirassé se mutinent contre leurs officiers. À Odessa, la population les soutient, avant d’être massacrée sur un escalier.",
+"wiki": "Battleship Potemkin"
+},
+"c210": {
+"year": "1922",
+"cast": "Max Schreck, Gustav von Wangenheim, Greta Schröder",
+"story": "Un agent immobilier se rend dans les Carpates chez le comte Orlok. Le vampire le suit jusqu’à sa ville, où il apporte la peste.",
+"wiki": "Nosferatu"
+},
+"c211": {
+"year": "1987",
+"cast": "Bruno Ganz, Solveig Dommartin, Otto Sander",
+"story": "Deux anges veillent sur Berlin et écoutent les pensées des habitants. L’un d’eux tombe amoureux d’une trapéziste et renonce à l’éternité.",
+"wiki": "Wings of Desire"
+},
+"c212": {
+"year": "1984",
+"cast": "Harry Dean Stanton, Nastassja Kinski, Dean Stockwell",
+"story": "Un homme surgit du désert après quatre ans d’absence. Avec son fils, il part à la recherche de la femme qu’il a perdue.",
+"wiki": "Paris, Texas"
+},
+"c213": {
+"year": "1999",
+"cast": "Cecilia Roth, Marisa Paredes, Penélope Cruz",
+"story": "Après la mort de son fils, une infirmière part à Barcelone retrouver le père qu’il n’a jamais connu. Elle croise des femmes qui l’aident à vivre.",
+"wiki": "All About My Mother"
+},
+"c214": {
+"year": "2002",
+"cast": "Javier Cámara, Darío Grandinetti, Leonor Watling",
+"story": "Deux hommes veillent sur deux femmes plongées dans le coma. À l’hôpital, une étrange amitié se noue entre eux.",
+"wiki": "Talk to Her"
+},
+"c215": {
+"year": "2006",
+"cast": "Penélope Cruz, Carmen Maura, Lola Dueñas",
+"story": "Une mère de Madrid doit cacher un drame survenu chez elle. Au même moment, sa mère décédée semble réapparaître au village.",
+"wiki": "Volver"
+},
+"c216": {
+"year": "1985",
+"cast": "",
+"story": "Pendant plus de neuf heures, des survivants, des témoins et des bourreaux racontent l’extermination des Juifs d’Europe. Le film refuse les images d’archives et fait parler les lieux.",
+"wiki": "Shoah"
+},
+"l51": {
+"year": "1835",
+"story": "Dans une pension miteuse de Paris, le jeune Rastignac observe le vieux Goriot se ruiner pour ses deux filles ingrates. Le forçat Vautrin lui enseigne les règles cyniques de la réussite.",
+"wiki": "Le Père Goriot"
+},
+"l52": {
+"year": "1833",
+"story": "À Saumur, la fille d’un tonnelier avare tombe amoureuse de son cousin ruiné. L’avarice du père va peser sur toute sa vie.",
+"wiki": "Eugénie Grandet"
+},
+"l53": {
+"year": "1837–1843",
+"story": "Lucien de Rubempré, jeune poète d’Angoulême, monte à Paris pour devenir célèbre. Il découvre le monde corrompu du journalisme et de l’édition.",
+"wiki": "Illusions perdues"
+},
+"l54": {
+"year": "1839",
+"story": "Fabrice del Dongo, jeune noble italien, rêve de gloire napoléonienne et assiste à Waterloo sans rien y comprendre. Emprisonné à Parme, il tombe amoureux de la fille du gouverneur.",
+"wiki": "La Chartreuse de Parme"
+},
+"l55": {
+"year": "1759",
+"story": "Chassé du château où il vivait, le naïf Candide parcourt le monde en croyant que tout est pour le mieux. Les catastrophes qu’il traverse mettent à mal cette philosophie.",
+"wiki": "Candide"
+},
+"l56": {
+"year": "1782",
+"story": "Par lettres, la marquise de Merteuil et le vicomte de Valmont s’amusent à séduire et à perdre leurs victimes. Leur jeu tourne contre eux.",
+"wiki": "Les Liaisons dangereuses"
+},
+"l57": {
+"year": "1669",
+"story": "Orgon accueille chez lui Tartuffe, un faux dévot qui convoite sa femme et sa fortune. Sa famille tente de lui ouvrir les yeux.",
+"wiki": "Tartuffe"
+},
+"l58": {
+"year": "1677",
+"story": "Épouse de Thésée, Phèdre brûle d’un amour coupable pour son beau-fils Hippolyte. La fausse nouvelle de la mort du roi précipite la tragédie.",
+"wiki": "Phèdre"
+},
+"l59": {
+"year": "1637",
+"story": "Rodrigue doit venger l’honneur de son père en tuant celui de Chimène, la femme qu’il aime. Entre amour et devoir, chacun doit choisir.",
+"wiki": "Le Cid"
+},
+"l60": {
+"year": "1897",
+"story": "Poète et bretteur au nez immense, Cyrano aime sa cousine Roxane sans oser le lui dire. Il écrit pour le beau Christian les lettres qui la séduisent.",
+"wiki": "Cyrano de Bergerac"
+},
+"l61": {
+"year": "1867",
+"story": "Thérèse et son amant Laurent noient son mari lors d’une promenade en barque. Le remords et la peur les rongent jusqu’à la folie.",
+"wiki": "Thérèse Raquin"
+},
+"l62": {
+"year": "1877",
+"story": "Blanchisseuse dans le Paris ouvrier, Gervaise rêve d’une vie simple et honnête. L’alcoolisme de son mari et la misère la font sombrer.",
+"wiki": "L'Assommoir"
+},
+"l63": {
+"year": "1880",
+"story": "Fille de Gervaise, Nana devient une courtisane qui ruine les hommes riches du Second Empire. Son destin reflète la décadence d’une société.",
+"wiki": "Nana"
+},
+"l64": {
+"year": "1890",
+"story": "Mécanicien sur la ligne Paris-Le Havre, Jacques Lantier lutte contre une pulsion meurtrière héréditaire. Il se laisse entraîner dans un crime par la femme qu’il aime.",
+"wiki": "La Bête humaine"
+},
+"l65": {
+"year": "1883",
+"story": "Jeanne sort du couvent pleine de rêves et épouse un vicomte. Les désillusions s’enchaînent tout au long de sa vie en Normandie.",
+"wiki": "Une vie"
+},
+"l66": {
+"year": "1888",
+"story": "Lorsque son frère cadet hérite d’un ami de la famille, Pierre soupçonne un secret honteux. Sa jalousie le pousse à enquêter sur sa propre mère.",
+"wiki": "Pierre et Jean"
+},
+"l67": {
+"year": "1880",
+"story": "Pendant la guerre de 1870, des bourgeois fuient Rouen en diligence avec une prostituée. Ils la méprisent tout en profitant d’elle.",
+"wiki": "Boule de suif"
+},
+"l68": {
+"year": "1887",
+"story": "Le narrateur tient le journal de son angoisse : une présence invisible boit son eau et le domine. Il sombre peu à peu dans la folie.",
+"wiki": "Le Horla"
+},
+"l69": {
+"year": "1857",
+"story": "Dans ce recueil, Baudelaire tire la beauté de l’ennui, du vice et de la ville moderne. Le poète oscille entre le spleen et l’idéal.",
+"wiki": "Les Fleurs du mal"
+},
+"l70": {
+"year": "1856",
+"story": "Recueil de souvenirs, Les Contemplations sont marquées par la mort de Léopoldine, la fille du poète. Elles vont de la joie de l’enfance au deuil.",
+"wiki": "Les Contemplations"
+},
+"l71": {
+"year": "1829",
+"story": "Un homme condamné à mort raconte ses dernières semaines jusqu’à l’échafaud. Victor Hugo y plaide contre la peine de mort.",
+"wiki": "Le Dernier Jour d'un condamné"
+},
+"l72": {
+"year": "1874",
+"story": "En 1793, pendant la guerre de Vendée, un chef royaliste, son neveu républicain et un révolutionnaire implacable s’affrontent. Un acte de bonté bouleverse tout.",
+"wiki": "Quatrevingt-treize"
+},
+"l73": {
+"year": "1870",
+"story": "Le professeur Aronnax est fait prisonnier à bord du Nautilus, le sous-marin du capitaine Nemo. Il découvre les merveilles des océans.",
+"wiki": "Vingt mille lieues sous les mers"
+},
+"l74": {
+"year": "1872",
+"story": "Le flegmatique Phileas Fogg parie qu’il fera le tour de la Terre en quatre-vingts jours. Avec son valet Passepartout, il affronte mille obstacles.",
+"wiki": "Le Tour du monde en quatre-vingts jours"
+},
+"l75": {
+"year": "1864",
+"story": "Le professeur Lidenbrock déchiffre un vieux manuscrit indiquant un chemin vers le centre de la Terre. Il s’enfonce dans un volcan islandais avec son neveu.",
+"wiki": "Voyage au centre de la Terre"
+},
+"l76": {
+"year": "1876",
+"story": "Courrier du tsar, Michel Strogoff doit traverser la Sibérie envahie par les Tartares pour porter un message vital à Irkoutsk.",
+"wiki": "Michel Strogoff"
+},
+"l77": {
+"year": "1913",
+"story": "Dans un village de Sologne, Augustin Meaulnes découvre un domaine mystérieux où se tient une fête étrange. Il cherche ensuite à retrouver la jeune fille rencontrée là-bas.",
+"wiki": "Le Grand Meaulnes"
+},
+"l78": {
+"year": "1968",
+"story": "À Genève, Solal, haut fonctionnaire de la Société des Nations, séduit Ariane, l’épouse d’un de ses subordonnés. Leur passion absolue s’use dans l’isolement.",
+"wiki": "Belle du Seigneur"
+},
+"l79": {
+"year": "1933",
+"story": "En 1927, à Shanghai, des révolutionnaires communistes préparent une insurrection. Chacun affronte la mort et le sens de son engagement.",
+"wiki": "La Condition humaine"
+},
+"l80": {
+"year": "1958",
+"story": "Dans un parc national du Kenya, une fillette s’est liée d’amitié avec un lion. Cette amitié inquiète ses parents et les Masaï.",
+"wiki": "Le Lion"
+},
+"l81": {
+"year": "1960",
+"story": "Romain Gary raconte l’amour démesuré de sa mère, qui lui prédisait un destin glorieux. Il passe sa vie à tenir cette promesse.",
+"wiki": "La Promesse de l'aube"
+},
+"l82": {
+"year": "1975",
+"story": "À Belleville, le petit Momo est élevé par Madame Rosa, une ancienne prostituée qui garde des enfants. Quand elle tombe malade, il veille sur elle.",
+"wiki": "La Vie devant soi"
+},
+"l83": {
+"year": "1954",
+"story": "Pendant des vacances sur la Côte d’Azur, Cécile, dix-sept ans, voit son père s’éprendre d’une femme qui pourrait bouleverser leur vie insouciante. Elle décide d’intervenir.",
+"wiki": "Bonjour tristesse"
+},
+"l84": {
+"year": "1949",
+"story": "Simone de Beauvoir analyse la condition des femmes à travers l’histoire, la biologie et la société. L’essai est devenu un texte fondateur du féminisme.",
+"wiki": "Le Deuxième Sexe"
+},
+"l85": {
+"year": "1938",
+"story": "À Bouville, Antoine Roquentin est saisi d’un malaise devant l’existence brute des choses. Il découvre que rien ne justifie d’exister.",
+"wiki": "La Nausée"
+},
+"l86": {
+"year": "1964",
+"story": "Sartre raconte son enfance auprès de son grand-père, entre livres et comédie familiale. Il y analyse sa vocation d’écrivain.",
+"wiki": "Les Mots"
+},
+"l87": {
+"year": "1956",
+"story": "Dans un bar d’Amsterdam, un ancien avocat parisien confesse à un inconnu la faute qui a fait s’effondrer sa bonne conscience.",
+"wiki": "La Chute"
+},
+"l88": {
+"year": "1942",
+"story": "Camus réfléchit à l’absurde, ce divorce entre l’homme et un monde sans réponse. Sisyphe, condamné à rouler son rocher, en devient le héros.",
+"wiki": "Le Mythe de Sisyphe"
+},
+"l89": {
+"year": "1951",
+"story": "Au soir de sa vie, l’empereur Hadrien écrit au futur Marc Aurèle. Il revient sur son règne, ses voyages et son amour pour Antinoüs.",
+"wiki": "Mémoires d'Hadrien"
+},
+"l90": {
+"year": "1968",
+"story": "Au XVIᵉ siècle, Zénon, médecin et alchimiste, parcourt l’Europe des guerres de religion. Sa liberté de pensée le met en danger.",
+"wiki": "L'Œuvre au noir"
+},
+"l91": {
+"year": "1984",
+"story": "En Indochine, une adolescente française pauvre vit une liaison avec un riche Chinois. Des années plus tard, la narratrice se souvient.",
+"wiki": "L'Amant"
+},
+"l92": {
+"year": "1965",
+"story": "Un jeune couple parisien des années 1960 rêve de beaux objets et d’une vie aisée. Leur désir de posséder les paralyse.",
+"wiki": "Les Choses"
+},
+"l93": {
+"year": "1975",
+"story": "Perec alterne le récit d’une île gouvernée par l’idéal olympique et ses souvenirs d’enfance d’orphelin. Les deux histoires se rejoignent.",
+"wiki": "W ou le souvenir d'enfance"
+},
+"l94": {
+"year": "1959",
+"story": "Venue de province passer deux jours chez son oncle à Paris, Zazie veut prendre le métro, en grève. Elle part seule à l’aventure.",
+"wiki": "Zazie dans le métro"
+},
+"l95": {
+"year": "1985",
+"story": "Dans la France du XVIIIᵉ siècle, Jean-Baptiste Grenouille naît sans odeur mais doté d’un odorat exceptionnel. Il est prêt à tout pour créer le parfum parfait.",
+"wiki": "Das Parfum"
+},
+"l96": {
+"year": "1980",
+"story": "En 1327, dans une abbaye du nord de l’Italie, le moine Guillaume de Baskerville enquête sur une série de morts mystérieuses liées à la bibliothèque.",
+"wiki": "Il nome della rosa"
+},
+"l97": {
+"year": "1947",
+"story": "Déporté à Auschwitz en 1944, Primo Levi raconte la vie dans le camp et la destruction de l’humain. Un témoignage d’une précision bouleversante.",
+"wiki": "Se questo è un uomo"
+},
+"l98": {
+"year": "1947",
+"story": "Cachée avec sa famille à Amsterdam pendant l’Occupation, Anne Frank, treize ans, tient son journal. Elle y raconte la peur, l’ennui et ses rêves.",
+"wiki": "Het Achterhuis"
+},
+"l99": {
+"year": "1925",
+"story": "Un matin, Joseph K. est arrêté sans savoir de quoi on l’accuse. Il se débat dans une justice incompréhensible.",
+"wiki": "Der Process"
+},
+"l100": {
+"year": "1926",
+"story": "L’arpenteur K. arrive dans un village dominé par un château. Il ne parvient jamais à y être admis.",
+"wiki": "Das Schloss"
+},
+"l101": {
+"year": "1924",
+"story": "Venu rendre visite à son cousin dans un sanatorium suisse, Hans Castorp y reste sept ans. Il découvre l’amour, la maladie et les grands débats de son temps.",
+"wiki": "Der Zauberberg"
+},
+"l102": {
+"year": "1922",
+"story": "Dans l’Inde ancienne, un jeune brahmane quitte sa famille pour chercher l’illumination. Sa quête le mène à l’ascèse, au plaisir puis à la sagesse.",
+"wiki": "Siddhartha"
+},
+"l103": {
+"year": "1927",
+"story": "Harry Haller, intellectuel solitaire, se sent déchiré entre l’homme et le loup qu’il porte en lui. Une jeune femme l’entraîne dans un monde de jazz et de rêves.",
+"wiki": "Der Steppenwolf"
+},
+"l104": {
+"year": "1929",
+"story": "Engagé volontaire, le jeune Paul Bäumer découvre l’horreur des tranchées. Le roman raconte une génération détruite par la guerre.",
+"wiki": "Im Westen nichts Neues"
+},
+"l105": {
+"year": "1774",
+"story": "Par lettres, Werther raconte sa passion pour Charlotte, promise à un autre. Son amour sans espoir le mène au désespoir.",
+"wiki": "Die Leiden des jungen Werthers"
+},
+"l106": {
+"year": "1808",
+"story": "Savant las du savoir, Faust signe un pacte avec Méphistophélès. En échange de son âme, il veut connaître un moment de bonheur parfait.",
+"wiki": "Faust"
+},
+"l107": {
+"year": "1880",
+"story": "Le meurtre de Fiodor Karamazov met en cause ses fils, aux caractères opposés. Le roman interroge la foi, la liberté et la responsabilité.",
+"wiki": "Les Frères Karamazov"
+},
+"l108": {
+"year": "1869",
+"story": "Le prince Mychkine, d’une bonté désarmante, revient à Saint-Pétersbourg. Il se retrouve pris entre deux femmes et une société qui ne le comprend pas.",
+"wiki": "L'Idiot"
+},
+"l109": {
+"year": "1842",
+"story": "Tchitchikov parcourt la Russie pour racheter aux propriétaires des serfs morts, encore inscrits sur les registres. Il veut s’en servir pour s’enrichir.",
+"wiki": "Les Âmes mortes"
+},
+"l110": {
+"year": "1833",
+"story": "Jeune dandy blasé, Onéguine repousse l’amour sincère de Tatiana. Des années plus tard, il la retrouve mariée et c’est lui qui l’aime.",
+"wiki": "Eugène Onéguine"
+},
+"l111": {
+"year": "1967",
+"story": "Le diable débarque à Moscou dans les années 1930 et sème le chaos. En parallèle, un écrivain persécuté et sa bien-aimée vivent une histoire d’amour.",
+"wiki": "Le Maître et Marguerite"
+},
+"l112": {
+"year": "1957",
+"story": "Médecin et poète, Iouri Jivago traverse la révolution russe et la guerre civile. Il aime Lara, qu’il ne cesse de perdre.",
+"wiki": "Le Docteur Jivago"
+},
+"l113": {
+"year": "1962",
+"story": "Le roman décrit une seule journée d’un prisonnier dans un camp du goulag. Le froid, la faim et le travail rythment sa survie.",
+"wiki": "Une journée d'Ivan Denissovitch"
+},
+"l114": {
+"year": "1955",
+"story": "Humbert Humbert, professeur cultivé, raconte son obsession pour une adolescente. Le roman est le plaidoyer d’un narrateur qui se ment à lui-même.",
+"wiki": "Lolita"
+},
+"l115": {
+"year": "1320",
+"story": "Guidé par Virgile puis par Béatrice, Dante traverse l’Enfer, le Purgatoire et le Paradis. Il y rencontre les âmes des morts.",
+"wiki": "La Divina Commedia"
+},
+"l116": {
+"year": "1353",
+"story": "Pour fuir la peste qui ravage Florence, dix jeunes gens se réfugient à la campagne. Chacun raconte une histoire par jour pendant dix jours.",
+"wiki": "Decameron"
+},
+"l117": {
+"year": "1532",
+"story": "Machiavel explique comment un souverain conquiert et garde le pouvoir. Son réalisme a fait du mot machiavélique un adjectif.",
+"wiki": "Il Principe"
+},
+"l118": {
+"year": "1958",
+"story": "En Sicile, pendant l’unification de l’Italie, le prince Salina voit son monde aristocratique disparaître. Son neveu épouse une riche bourgeoise.",
+"wiki": "Il Gattopardo"
+},
+"l119": {
+"year": "1979",
+"story": "Un lecteur commence un roman, mais un défaut d’impression l’empêche de continuer. Il se lance dans une quête de dix débuts de romans.",
+"wiki": "Se una notte d'inverno un viaggiatore"
+},
+"l120": {
+"year": "1957",
+"story": "À douze ans, Côme refuse de manger des escargots et monte dans un arbre. Il n’en redescendra jamais.",
+"wiki": "Il barone rampante"
+},
+"l121": {
+"year": "1597",
+"story": "À Vérone, deux jeunes gens de familles ennemies tombent amoureux. Leur amour secret finit tragiquement.",
+"wiki": "Romeo and Juliet"
+},
+"l122": {
+"year": "1603",
+"story": "Le prince Hamlet apprend du spectre de son père qu’il a été assassiné par son oncle, devenu roi. Il hésite à se venger.",
+"wiki": "Hamlet"
+},
+"l123": {
+"year": "1623",
+"story": "Trois sorcières prédisent au général Macbeth qu’il sera roi. Poussé par sa femme, il assassine le roi Duncan.",
+"wiki": "Macbeth"
+},
+"l124": {
+"year": "1608",
+"story": "Le vieux roi Lear partage son royaume entre ses filles selon leurs déclarations d’amour. Il déshérite la seule sincère.",
+"wiki": "King Lear"
+},
+"l125": {
+"year": "1719",
+"story": "Naufragé sur une île déserte, Robinson y survit pendant vingt-huit ans. Il y rencontre un indigène qu’il nomme Vendredi.",
+"wiki": "Robinson Crusoe"
+},
+"l126": {
+"year": "1726",
+"story": "Le chirurgien Gulliver découvre des pays extraordinaires : Lilliput, peuplé de minuscules habitants, puis le pays des géants. Une satire de la société anglaise.",
+"wiki": "Gulliver's Travels"
+},
+"l127": {
+"year": "1811",
+"story": "Après la mort de leur père, deux sœurs aux tempéraments opposés, la raisonnable Elinor et la passionnée Marianne, affrontent l’amour et la pauvreté.",
+"wiki": "Sense and Sensibility"
+},
+"l128": {
+"year": "1815",
+"story": "Jeune femme riche et sûre d’elle, Emma Woodhouse joue les marieuses dans son village. Ses erreurs lui apprennent à se connaître.",
+"wiki": "Emma"
+},
+"l129": {
+"year": "1838",
+"story": "Orphelin né dans un hospice, Oliver s’enfuit à Londres. Il tombe entre les mains d’une bande de jeunes voleurs dirigée par Fagin.",
+"wiki": "Oliver Twist"
+},
+"l130": {
+"year": "1850",
+"story": "David Copperfield raconte sa vie, de son enfance malheureuse à sa réussite d’écrivain. Il croise une galerie de personnages inoubliables.",
+"wiki": "David Copperfield"
+},
+"l131": {
+"year": "1843",
+"story": "La nuit de Noël, l’avare Ebenezer Scrooge reçoit la visite de trois esprits. Ils lui montrent son passé, son présent et son avenir.",
+"wiki": "A Christmas Carol"
+},
+"l132": {
+"year": "1865",
+"story": "En suivant un lapin blanc, Alice tombe dans un monde absurde. Elle y rencontre le Chapelier fou et la Reine de cœur.",
+"wiki": "Alice's Adventures in Wonderland"
+},
+"l133": {
+"year": "1886",
+"story": "À Londres, un avocat enquête sur les liens entre le respectable docteur Jekyll et le monstrueux M. Hyde.",
+"wiki": "Strange Case of Dr Jekyll and Mr Hyde"
+},
+"l134": {
+"year": "1883",
+"story": "Le jeune Jim Hawkins trouve la carte d’un trésor de pirate. Il embarque pour l’île, mais le cuisinier Long John Silver a d’autres projets.",
+"wiki": "Treasure Island"
+},
+"l135": {
+"year": "1892",
+"story": "Douze enquêtes du détective Sherlock Holmes, racontées par son ami le docteur Watson. La déduction y triomphe des mystères.",
+"wiki": "The Adventures of Sherlock Holmes"
+},
+"l136": {
+"year": "1902",
+"story": "Une légende parle d’un chien diabolique qui poursuit la famille Baskerville. Sherlock Holmes enquête dans les landes du Devon.",
+"wiki": "The Hound of the Baskervilles"
+},
+"l137": {
+"year": "1895",
+"story": "Un inventeur voyage jusqu’en l’an 802 701. Il découvre une humanité divisée en deux espèces.",
+"wiki": "The Time Machine"
+},
+"l138": {
+"year": "1898",
+"story": "Des Martiens débarquent en Angleterre avec des machines de guerre invincibles. Le narrateur tente de survivre.",
+"wiki": "The War of the Worlds"
+},
+"l139": {
+"year": "1899",
+"story": "Le marin Marlow remonte un fleuve africain pour retrouver Kurtz, un agent de la traite de l’ivoire devenu une sorte de dieu.",
+"wiki": "Heart of Darkness"
+},
+"l140": {
+"year": "1925",
+"story": "Une journée de juin 1923, Clarissa Dalloway prépare une réception à Londres. Ses pensées croisent celles d’un ancien soldat traumatisé.",
+"wiki": "Mrs Dalloway"
+},
+"l141": {
+"year": "1929",
+"story": "Virginia Woolf explique qu’une femme doit avoir de l’argent et une pièce à elle pour écrire. Un essai fondateur.",
+"wiki": "A Room of One's Own"
+},
+"l142": {
+"year": "1954",
+"story": "Des garçons naufragés sur une île déserte tentent de s’organiser. La société qu’ils créent bascule dans la violence.",
+"wiki": "Lord of the Flies"
+},
+"l143": {
+"year": "1953",
+"story": "Dans une société où les livres sont interdits, le pompier Montag est chargé de les brûler. Une rencontre le pousse à lire.",
+"wiki": "Fahrenheit 451"
+},
+"l144": {
+"year": "1950",
+"story": "Les humains colonisent Mars et y reproduisent leurs erreurs. Un recueil d’histoires sur la conquête et la disparition.",
+"wiki": "The Martian Chronicles"
+},
+"l145": {
+"year": "1939",
+"story": "Pendant la Grande Dépression, la famille Joad quitte l’Oklahoma pour la Californie. Elle découvre l’exploitation des travailleurs agricoles.",
+"wiki": "The Grapes of Wrath"
+},
+"l146": {
+"year": "1937",
+"story": "Deux ouvriers agricoles, George et le colosse simple d’esprit Lennie, rêvent de posséder une ferme. Le rêve tourne au drame.",
+"wiki": "Of Mice and Men"
+},
+"l147": {
+"year": "1952",
+"story": "En Californie, deux générations de frères rejouent la rivalité de Caïn et Abel. Le roman parle de liberté et d’héritage.",
+"wiki": "East of Eden"
+},
+"l148": {
+"year": "1951",
+"story": "Renvoyé de son lycée, Holden Caulfield erre trois jours à New York. Il rejette l’hypocrisie du monde des adultes.",
+"wiki": "The Catcher in the Rye"
+},
+"l149": {
+"year": "1960",
+"story": "En Alabama, dans les années 1930, la petite Scout voit son père, avocat, défendre un Noir accusé à tort. Elle découvre le racisme.",
+"wiki": "To Kill a Mockingbird"
+},
+"l150": {
+"year": "1929",
+"story": "Dans le Mississippi, le déclin de la famille Compson est raconté par trois frères puis par un narrateur. Le temps y est éclaté.",
+"wiki": "The Sound and the Fury"
+},
+"l151": {
+"year": "1940",
+"story": "Pendant la guerre d’Espagne, un Américain engagé chez les républicains doit faire sauter un pont. Il passe trois jours avec des guérilleros.",
+"wiki": "For Whom the Bell Tolls"
+},
+"l152": {
+"year": "1929",
+"story": "Ambulancier américain sur le front italien, Frederic Henry tombe amoureux d’une infirmière anglaise. Ensemble, ils fuient la guerre.",
+"wiki": "A Farewell to Arms"
+},
+"l153": {
+"year": "1926",
+"story": "Des expatriés américains et anglais vont de Paris aux fêtes de Pampelune. Une génération perdue se cherche.",
+"wiki": "The Sun Also Rises"
+},
+"l154": {
+"year": "1957",
+"story": "Sal Paradise et Dean Moriarty traversent les États-Unis en voiture. Jazz, amitié et liberté rythment leurs voyages.",
+"wiki": "On the Road"
+},
+"l155": {
+"year": "1987",
+"story": "Après la guerre de Sécession, une ancienne esclave vit hantée par le fantôme de sa fille. Une jeune femme mystérieuse frappe à sa porte.",
+"wiki": "Beloved"
+},
+"l156": {
+"year": "1982",
+"story": "Dans le Sud des États-Unis, Celie écrit des lettres à Dieu. Elle raconte les violences qu’elle subit et sa lente libération.",
+"wiki": "The Color Purple"
+},
+"l157": {
+"year": "1985",
+"story": "Dans une dictature religieuse, les femmes fertiles sont réduites au rôle de servantes. Defred raconte sa vie et ses souvenirs.",
+"wiki": "The Handmaid's Tale"
+},
+"l158": {
+"year": "1978",
+"story": "Fils d’une infirmière féministe, Garp devient écrivain. Sa vie est une suite de joies et de drames.",
+"wiki": "The World According to Garp"
+},
+"l159": {
+"year": "1938",
+"story": "La jeune épouse de Maxim de Winter s’installe à Manderley. Elle vit dans l’ombre de la première femme, Rebecca.",
+"wiki": "Rebecca"
+},
+"l160": {
+"year": "1934",
+"story": "Bloqué par la neige, l’Orient-Express devient le théâtre d’un meurtre. Hercule Poirot interroge les passagers.",
+"wiki": "Murder on the Orient Express"
+},
+"l161": {
+"year": "1939",
+"story": "Dix personnes sont invitées sur une île par un hôte mystérieux. Elles meurent une à une selon une comptine.",
+"wiki": "And Then There Were None"
+},
+"l162": {
+"year": "1997",
+"story": "Le jour de ses onze ans, Harry apprend qu’il est un sorcier. Il entre à Poudlard et découvre le secret de la mort de ses parents.",
+"wiki": "Harry Potter and the Philosopher's Stone"
+},
+"l163": {
+"year": "1951",
+"story": "Un mathématicien prédit la chute de l’Empire galactique. Il crée une fondation pour abréger les siècles de barbarie.",
+"wiki": "Foundation"
+},
+"l164": {
+"year": "1984",
+"story": "Un pirate informatique déchu est engagé pour une mission dans le cyberespace. Le roman a inventé l’univers cyberpunk.",
+"wiki": "Neuromancer"
+},
+"l165": {
+"year": "1979",
+"story": "Quelques secondes avant la destruction de la Terre, Arthur Dent est sauvé par un ami extraterrestre. Il part en auto-stop à travers la galaxie.",
+"wiki": "The Hitchhiker's Guide to the Galaxy"
+},
+"l166": {
+"year": "1969",
+"story": "Dans un futur où les morts sont maintenus en semi-vie, un employé voit la réalité se dégrader autour de lui. Un produit mystérieux semble la clé.",
+"wiki": "Ubik"
+},
+"l167": {
+"year": "1968",
+"story": "Chasseur de primes, Rick Deckard traque des androïdes évadés dans un monde dévasté. Il se demande ce qui distingue l’humain de la machine.",
+"wiki": "Do Androids Dream of Electric Sheep?"
+},
+"l168": {
+"year": "1968",
+"story": "Une expédition en Antarctique découvre un couple endormi depuis 900 000 ans. Leur réveil révèle une civilisation disparue.",
+"wiki": "La Nuit des temps"
+},
+"l169": {
+"year": "1959",
+"story": "Nicolas raconte ses journées d’écolier, ses copains et ses bêtises. Des histoires drôles sur l’enfance.",
+"wiki": "Le Petit Nicolas"
+},
+"l170": {
+"year": "1992",
+"story": "Dans la forêt amazonienne, un vieil homme qui lit des romans d’amour est chargé de traquer un jaguar.",
+"wiki": "Un viejo que leía novelas de amor"
+},
+"l171": {
+"year": "1982",
+"story": "Au Chili, la saga de la famille Trueba sur quatre générations. La politique et la magie s’y mêlent.",
+"wiki": "La casa de los espíritus"
+},
+"l172": {
+"year": "1955",
+"story": "Juan Preciado se rend à Comala pour retrouver son père, Pedro Páramo. Il découvre un village peuplé de morts.",
+"wiki": "Pedro Páramo"
+},
+"l173": {
+"year": "1944",
+"story": "Des nouvelles où se croisent bibliothèques infinies, labyrinthes et mondes imaginaires. Borges y joue avec la réalité.",
+"wiki": "Ficciones"
+},
+"l174": {
+"year": "1963",
+"story": "Horacio Oliveira erre entre Paris et Buenos Aires. Le roman peut se lire dans plusieurs ordres.",
+"wiki": "Rayuela"
+},
+"l175": {
+"year": "1963",
+"story": "Dans une école militaire de Lima, des cadets vivent dans la violence et la loi du silence. Un meurtre fait éclater le système.",
+"wiki": "La ciudad y los perros"
+},
+"l176": {
+"year": "1967",
+"story": "Pour une carte postale ironique, un étudiant tchèque est exclu du Parti. Des années plus tard, il prépare sa vengeance.",
+"wiki": "Žert"
+},
+"l177": {
+"year": "1984",
+"story": "À Prague, en 1968, un chirurgien coureur de femmes, son épouse et sa maîtresse cherchent leur place entre légèreté et poids de la vie.",
+"wiki": "Nesnesitelná lehkost bytí"
+},
+"l178": {
+"year": "1982",
+"story": "Employé de bureau à Lisbonne, Bernardo Soares note ses rêveries et son ennui. Un journal intime fragmentaire.",
+"wiki": "Livro do Desassossego"
+},
+"l179": {
+"year": "1995",
+"story": "Une épidémie de cécité frappe une ville. Les malades sont enfermés, et l’humanité se défait.",
+"wiki": "Ensaio sobre a cegueira"
+},
+"l180": {
+"year": "IXᵉ siècle",
+"story": "Pour échapper à la mort, Shéhérazade raconte chaque nuit une histoire au sultan. Aladin, Sindbad et Ali Baba y apparaissent.",
+"wiki": "Les Mille et Une Nuits"
+},
+"l181": {
+"year": "XIᵉ siècle",
+"story": "À la cour impériale du Japon, le prince Genji vit des amours multiples. Le roman décrit un monde raffiné et éphémère.",
+"wiki": "Genji monogatari"
+},
+"l182": {
+"year": "2002",
+"story": "Un adolescent fugue et un vieil homme qui parle aux chats suivent des chemins parallèles. Leurs destins se rejoignent.",
+"wiki": "Kafka on the Shore"
+},
+"l183": {
+"year": "1987",
+"story": "À Tokyo, à la fin des années 1960, Toru se souvient de son amour pour Naoko, fragile, et de Midori, pleine de vie.",
+"wiki": "Norwegian Wood"
+},
+"l184": {
+"year": "1956",
+"story": "Un jeune moine bègue est fasciné par la beauté du Pavillon d’or de Kyoto. Son obsession le pousse à le détruire.",
+"wiki": "Kinkaku-ji"
+},
+"l185": {
+"year": "1942",
+"story": "Stefan Zweig raconte l’Europe d’avant 1914 et son effondrement. Un témoignage nostalgique et lucide.",
+"wiki": "Die Welt von Gestern"
+},
+"l186": {
+"year": "1943",
+"story": "Sur un paquebot, un inconnu affronte le champion du monde d’échecs. Il a appris le jeu dans une cellule de la Gestapo.",
+"wiki": "Schachnovelle"
+},
+"l187": {
+"year": "1922",
+"story": "Un écrivain reçoit la lettre d’une femme qui l’a aimé toute sa vie sans qu’il s’en souvienne.",
+"wiki": "Brief einer Unbekannten"
+},
+"l188": {
+"year": "1697",
+"story": "Cendrillon, la Belle au bois dormant, le Petit Poucet ou Barbe-Bleue : Perrault fixe les grands contes populaires.",
+"wiki": "Histoires ou contes du temps passé"
+},
+"l189": {
+"year": "1668",
+"story": "Le Corbeau et le Renard, la Cigale et la Fourmi : La Fontaine met en scène des animaux pour peindre les hommes.",
+"wiki": "Fables de La Fontaine"
+},
+"l190": {
+"year": "1580",
+"story": "Montaigne se prend lui-même pour sujet et réfléchit librement à la vie, à la mort, à l’amitié et à l’éducation.",
+"wiki": "Essais"
+},
+"l191": {
+"year": "1534",
+"story": "Le géant Gargantua grandit, étudie et fait la guerre. Rabelais mêle farce, satire et humanisme.",
+"wiki": "Gargantua"
+},
+"l192": {
+"year": "1670",
+"story": "Fragments d’une apologie du christianisme, les Pensées décrivent la misère et la grandeur de l’homme.",
+"wiki": "Pensées"
+},
+"l193": {
+"year": "1834",
+"story": "À Florence, Lorenzo de Médicis se fait le compagnon de débauche du duc pour mieux l’assassiner. Le crime ne change rien.",
+"wiki": "Lorenzaccio"
+},
+"l194": {
+"year": "1838",
+"story": "Valet amoureux de la reine d’Espagne, Ruy Blas est fait ministre par un noble qui veut se venger d’elle.",
+"wiki": "Ruy Blas"
+},
+"l195": {
+"year": "1925",
+"story": "Des adolescents parisiens se cherchent entre famille, amitiés et trafic de fausse monnaie. Un écrivain écrit un roman sur eux.",
+"wiki": "Les Faux-monnayeurs"
+},
+"l196": {
+"year": "1927",
+"story": "Dans les Landes, Thérèse a tenté d’empoisonner son mari. Acquittée, elle revient chez elle et se souvient.",
+"wiki": "Thérèse Desqueyroux"
+},
+"l197": {
+"year": "1942",
+"story": "Un officier allemand est logé chez un vieil homme et sa nièce. Ils lui opposent un silence obstiné.",
+"wiki": "Le Silence de la mer"
+},
+"l198": {
+"year": "1951",
+"story": "En 1832, un jeune colonel italien traverse la Provence ravagée par le choléra. Il rencontre une jeune femme.",
+"wiki": "Le Hussard sur le toit"
+},
+"l199": {
+"year": "1930",
+"story": "Dans un village de Haute-Provence presque abandonné, le dernier habitant fait revivre la terre avec une femme.",
+"wiki": "Regain"
+},
+"l200": {
+"year": "1964",
+"story": "Abandonnée par son fiancé lors d’un bal, Lol V. Stein revit cette scène des années plus tard.",
+"wiki": "Le Ravissement de Lol V. Stein"
+},
+"l201": {
+"year": "1998",
+"story": "Deux demi-frères, un biologiste et un professeur obsédé par le sexe, incarnent le malaise de la fin du XXᵉ siècle.",
+"wiki": "Les Particules élémentaires"
+},
+"l202": {
+"year": "1967",
+"story": "Tournier réécrit Robinson Crusoé : sur son île, Robinson découvre auprès de Vendredi une autre manière de vivre.",
+"wiki": "Vendredi ou les Limbes du Pacifique"
+},
+"l203": {
+"year": "1970",
+"story": "Abel Tiffauges, garagiste parisien, est fait prisonnier en Prusse. Fasciné par l’Allemagne, il devient recruteur d’enfants pour une école nazie.",
+"wiki": "Le Roi des Aulnes"
+},
+"l204": {
+"year": "2006",
+"story": "Ancien officier SS, Max Aue raconte sa participation à l’extermination des Juifs. Un roman vertigineux sur le mal.",
+"wiki": "Les Bienveillantes"
+},
+"l205": {
+"year": "2006",
+"story": "Une concierge cultivée et une adolescente surdouée vivent dans le même immeuble parisien. Un nouveau voisin japonais les rapproche.",
+"wiki": "L'Élégance du hérisson"
+},
+"l206": {
+"year": "1931",
+"story": "En Argentine, des pilotes de l’Aéropostale assurent le courrier de nuit. Un chef exigeant attend un pilote pris dans une tempête.",
+"wiki": "Vol de nuit"
+},
+"l207": {
+"year": "1939",
+"story": "Saint-Exupéry raconte ses années de pilote, ses camarades et son accident dans le désert. Une réflexion sur la fraternité.",
+"wiki": "Terre des hommes"
+}
+});
