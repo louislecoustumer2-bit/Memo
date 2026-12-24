@@ -1935,3 +1935,1908 @@ Object.assign(window.artCatalogue, {
 "wiki": "Terre des hommes"
 }
 });
+Object.assign(window.artCatalogue, {
+"c217": {
+"year": "2006",
+"cast": "Leonardo DiCaprio, Matt Damon, Jack Nicholson",
+"story": "À Boston, un policier infiltre la mafia irlandaise pendant qu’un truand infiltre la police pour le compte du même parrain. Chacun cherche à démasquer l’autre avant d’être découvert.",
+"wiki": "The Departed"
+},
+"c218": {
+"year": "1995",
+"cast": "Robert De Niro, Sharon Stone, Joe Pesci",
+"story": "Dans le Las Vegas des années 1970, un bookmaker dirige un casino pour la mafia. Son mariage avec une arnaqueuse et la violence de son ami d’enfance précipitent sa chute.",
+"wiki": "Casino"
+},
+"c219": {
+"year": "1980",
+"cast": "Robert De Niro, Cathy Moriarty, Joe Pesci",
+"story": "La vie du boxeur Jake LaMotta, champion du monde des poids moyens, dont la jalousie et la violence détruisent sa famille et sa carrière. Filmé en noir et blanc.",
+"wiki": "Raging Bull"
+},
+"c220": {
+"year": "2002",
+"cast": "Leonardo DiCaprio, Tom Hanks, Christopher Walken",
+"story": "Dans les années 1960, un adolescent devient faussaire de génie et se fait passer pour pilote, médecin et avocat. Un agent du FBI le poursuit pendant des années.",
+"wiki": "Catch Me If You Can"
+},
+"c221": {
+"year": "2002",
+"cast": "Tom Cruise, Colin Farrell, Samantha Morton",
+"story": "En 2054, une unité de police arrête les meurtriers avant leur crime grâce à des voyants. Son chef découvre qu’il est lui-même accusé d’un meurtre à venir.",
+"wiki": "Minority Report"
+},
+"c222": {
+"year": "1977",
+"cast": "Richard Dreyfuss, François Truffaut, Teri Garr",
+"story": "Après avoir vu un ovni, un électricien est obsédé par une forme de montagne. Il découvre que des extraterrestres ont donné rendez-vous aux humains.",
+"wiki": "Close Encounters of the Third Kind"
+},
+"c223": {
+"year": "1989",
+"cast": "Harrison Ford, Sean Connery, Alison Doody",
+"story": "L’archéologue part à la recherche de son père, disparu alors qu’il cherchait le Saint-Graal. Ensemble, ils affrontent les nazis jusqu’à la coupe légendaire.",
+"wiki": "Indiana Jones and the Last Crusade"
+},
+"c224": {
+"year": "1964",
+"cast": "Clint Eastwood, Gian Maria Volonté, Marianne Koch",
+"story": "Un pistolero sans nom arrive dans une petite ville mexicaine déchirée par deux familles rivales. Il les monte l’une contre l’autre pour s’enrichir.",
+"wiki": "A Fistful of Dollars"
+},
+"c225": {
+"year": "1992",
+"cast": "Clint Eastwood, Gene Hackman, Morgan Freeman",
+"story": "Un ancien tueur devenu fermier reprend les armes pour toucher une prime offerte par des prostituées. Il affronte un shérif brutal dans une petite ville du Wyoming.",
+"wiki": "Unforgiven"
+},
+"c226": {
+"year": "2004",
+"cast": "Clint Eastwood, Hilary Swank, Morgan Freeman",
+"story": "Un vieil entraîneur de boxe accepte à contrecœur d’entraîner une jeune serveuse déterminée. Elle devient une championne, jusqu’au combat qui change tout.",
+"wiki": "Million Dollar Baby"
+},
+"c227": {
+"year": "2008",
+"cast": "Clint Eastwood, Bee Vang, Ahney Her",
+"story": "Vétéran de la guerre de Corée, veuf et raciste, Walt se lie malgré lui avec ses voisins hmongs. Il protège le jeune Thao d’un gang.",
+"wiki": "Gran Torino"
+},
+"c228": {
+"year": "1990",
+"cast": "Kevin Costner, Mary McDonnell, Graham Greene",
+"story": "Pendant la guerre de Sécession, un lieutenant envoyé dans un fort isolé se lie avec une tribu sioux. Il adopte peu à peu leur mode de vie.",
+"wiki": "Dances with Wolves"
+},
+"c229": {
+"year": "1995",
+"cast": "Mel Gibson, Sophie Marceau, Patrick McGoohan",
+"story": "À la fin du XIIIᵉ siècle, William Wallace mène la révolte des Écossais contre le roi d’Angleterre, après l’assassinat de sa femme.",
+"wiki": "Braveheart"
+},
+"c230": {
+"year": "1992",
+"cast": "Daniel Day-Lewis, Madeleine Stowe, Wes Studi",
+"story": "En 1757, pendant la guerre entre Français et Anglais en Amérique, un trappeur élevé par des Mohicans protège les filles d’un colonel anglais.",
+"wiki": "The Last of the Mohicans"
+},
+"c231": {
+"year": "1986",
+"cast": "Sigourney Weaver, Michael Biehn, Carrie Henn",
+"story": "Ripley retourne sur la planète où son équipage avait trouvé la créature, accompagnée de Marines. Une colonie entière a été décimée.",
+"wiki": "Aliens (film)"
+},
+"c232": {
+"year": "1984",
+"cast": "Arnold Schwarzenegger, Linda Hamilton, Michael Biehn",
+"story": "Un cyborg venu de 2029 est envoyé à Los Angeles pour tuer Sarah Connor, la future mère du chef de la résistance humaine. Un soldat du futur la protège.",
+"wiki": "The Terminator"
+},
+"c233": {
+"year": "1988",
+"cast": "Bruce Willis, Alan Rickman, Bonnie Bedelia",
+"story": "Le soir de Noël, un policier new-yorkais se retrouve seul face à des terroristes qui ont pris en otage le gratte-ciel où travaille sa femme.",
+"wiki": "Die Hard"
+},
+"c234": {
+"year": "1993",
+"cast": "Harrison Ford, Tommy Lee Jones, Sela Ward",
+"story": "Condamné à tort pour le meurtre de sa femme, un chirurgien s’évade et cherche le vrai coupable, un manchot, traqué par un marshal obstiné.",
+"wiki": "The Fugitive"
+},
+"c235": {
+"year": "1997",
+"cast": "Tommy Lee Jones, Will Smith, Linda Fiorentino",
+"story": "Un policier new-yorkais est recruté par une agence secrète qui surveille les extraterrestres vivant sur Terre. Avec l’agent K, il doit sauver la planète.",
+"wiki": "Men in Black"
+},
+"c236": {
+"year": "2007",
+"cast": "Jake Gyllenhaal, Mark Ruffalo, Robert Downey Jr.",
+"story": "À San Francisco, un dessinateur de presse, un journaliste et un policier traquent pendant des années un tueur en série qui envoie des messages codés.",
+"wiki": "Zodiac (film)"
+},
+"c237": {
+"year": "2008",
+"cast": "Brad Pitt, Cate Blanchett, Taraji P. Henson",
+"story": "Né vieillard en 1918 à La Nouvelle-Orléans, Benjamin rajeunit au fil des années. Il aime Daisy, qui vieillit pendant que lui redevient enfant.",
+"wiki": "The Curious Case of Benjamin Button"
+},
+"c238": {
+"year": "2015",
+"cast": "Leonardo DiCaprio, Tom Hardy, Will Poulter",
+"story": "En 1823, un trappeur grièvement blessé par un ours est abandonné par ses compagnons. Il survit dans la nature glacée pour se venger.",
+"wiki": "The Revenant (2015 film)"
+},
+"c239": {
+"year": "2014",
+"cast": "Michael Keaton, Edward Norton, Emma Stone",
+"story": "Un acteur célèbre pour un rôle de super-héros tente de relancer sa carrière en montant une pièce à Broadway. Le film semble tourné en un seul plan.",
+"wiki": "Birdman (film)"
+},
+"c240": {
+"year": "2014",
+"cast": "Ralph Fiennes, Tony Revolori, Adrien Brody",
+"story": "Dans un pays imaginaire d’Europe centrale, le concierge d’un grand hôtel et son jeune groom sont mêlés au vol d’un tableau et à une querelle d’héritage.",
+"wiki": "The Grand Budapest Hotel"
+},
+"c241": {
+"year": "2010",
+"cast": "Colin Firth, Geoffrey Rush, Helena Bonham Carter",
+"story": "Le futur roi George VI, bègue, fait appel à un orthophoniste australien aux méthodes peu orthodoxes pour pouvoir s’adresser à son peuple en guerre.",
+"wiki": "The King's Speech"
+},
+"c242": {
+"year": "2001",
+"cast": "Daniel Radcliffe, Rupert Grint, Emma Watson",
+"story": "Le jour de ses onze ans, Harry apprend qu’il est un sorcier et entre à Poudlard. Avec Ron et Hermione, il protège la pierre philosophale.",
+"wiki": "Harry Potter and the Philosopher's Stone (film)"
+},
+"c243": {
+"year": "2003",
+"cast": "Albert Brooks, Ellen DeGeneres, Alexander Gould",
+"story": "Un poisson-clown traverse l’océan pour retrouver son fils, capturé par un plongeur. Il est aidé par Dory, une poissonne qui perd la mémoire.",
+"wiki": "Finding Nemo"
+},
+"c244": {
+"year": "2001",
+"cast": "John Goodman, Billy Crystal, Mary Gibbs",
+"story": "Dans une ville de monstres, l’énergie vient des cris des enfants. Deux employés de l’usine voient débarquer une petite fille humaine.",
+"wiki": "Monsters, Inc."
+},
+"c245": {
+"year": "1992",
+"cast": "Scott Weinger, Robin Williams, Linda Larkin",
+"story": "Un jeune voleur d’Agrabah trouve une lampe magique habitée par un génie. Il se fait passer pour un prince pour séduire la princesse Jasmine.",
+"wiki": "Aladdin (1992 Disney film)"
+},
+"c246": {
+"year": "1991",
+"cast": "Paige O’Hara, Robby Benson, Richard White",
+"story": "Pour sauver son père, Belle accepte d’être prisonnière d’une bête dans un château enchanté. Elle découvre le cœur d’un prince maudit.",
+"wiki": "Beauty and the Beast (1991 film)"
+},
+"c247": {
+"year": "1967",
+"cast": "Bruce Reitherman, Phil Harris, Sebastian Cabot",
+"story": "Élevé par des loups, le petit Mowgli doit rejoindre le village des hommes, escorté par la panthère Bagheera et l’ours Baloo, pour échapper au tigre Shere Khan.",
+"wiki": "The Jungle Book (1967 film)"
+},
+"c248": {
+"year": "1988",
+"cast": "Mitsuo Iwata, Nozomu Sasaki, Mami Koyama",
+"story": "En 2019, dans un Néo-Tokyo violent, un jeune motard acquiert des pouvoirs psychiques destructeurs. Son ami tente de l’arrêter.",
+"wiki": "Akira (1988 film)"
+},
+"c249": {
+"year": "1988",
+"cast": "Tsutomu Tatsumi, Ayano Shiraishi, Akemi Yamaguchi",
+"story": "En 1945, après le bombardement de Kobe, un adolescent et sa petite sœur tentent de survivre seuls dans le Japon en guerre.",
+"wiki": "Grave of the Fireflies"
+},
+"c250": {
+"year": "2016",
+"cast": "Ryūnosuke Kamiki, Mone Kamishiraishi, Masami Nagasawa",
+"story": "Un lycéen de Tokyo et une lycéenne d’un village de montagne échangent leurs corps pendant leur sommeil. Ils cherchent à se rencontrer.",
+"wiki": "Your Name"
+},
+"c251": {
+"year": "1984",
+"cast": "Sumi Shimamoto, Gorō Naya, Yōji Matsuda",
+"story": "Dans un monde ravagé par une forêt toxique, une princesse tente de réconcilier les hommes et les insectes géants.",
+"wiki": "Nausicaä of the Valley of the Wind (film)"
+},
+"c252": {
+"year": "2019",
+"cast": "Damien Bonnard, Alexis Manenti, Djebril Zonga",
+"story": "À Montfermeil, un policier rejoint une brigade anticriminalité. Une interpellation filmée par un drone fait monter la tension dans la cité.",
+"wiki": "Les Misérables (2019 film)"
+},
+"c253": {
+"year": "1991",
+"cast": "Dominique Pinon, Marie-Laure Dougnac, Jean-Claude Dreyfus",
+"story": "Dans un monde où la nourriture manque, un boucher sert de la viande humaine aux habitants de son immeuble. Un ancien clown est engagé comme homme à tout faire.",
+"wiki": "Delicatessen (film)"
+},
+"c254": {
+"year": "1978",
+"cast": "Michel Blanc, Josiane Balasko, Thierry Lhermitte",
+"story": "Des vacanciers se retrouvent dans un club de vacances en Côte d’Ivoire. Entre dragues ratées et activités forcées, les déboires s’enchaînent.",
+"wiki": "Les Bronzés"
+},
+"c255": {
+"year": "1994",
+"cast": "Alain Chabat, Dominique Farrugia, Chantal Lauby",
+"story": "Pendant le Festival de Cannes, une attachée de presse veut profiter des meurtres d’un tueur à la faucille et au marteau pour promouvoir un navet.",
+"wiki": "La Cité de la peur"
+},
+"c256": {
+"year": "1972",
+"cast": "Pierre Richard, Bernard Blier, Jean Rochefort",
+"story": "Pour piéger un rival, un chef des services secrets fait passer un violoniste distrait pour un agent dangereux. Tout le monde se met à l’espionner.",
+"wiki": "The Tall Blond Man with One Black Shoe"
+},
+"c257": {
+"year": "1973",
+"cast": "Louis de Funès, Suzy Delair, Claude Giraud",
+"story": "Un industriel raciste, poursuivi par des tueurs, se déguise en rabbin. Il est accueilli dans la communauté juive de la rue des Rosiers.",
+"wiki": "The Mad Adventures of Rabbi Jacob"
+},
+"c258": {
+"year": "1965",
+"cast": "Bourvil, Louis de Funès, Venantino Venantini",
+"story": "Un brave Français conduit une Cadillac de Naples à Bordeaux sans savoir qu’elle est bourrée de drogue et d’or. Le patron de la bande le suit.",
+"wiki": "The Sucker"
+},
+"c259": {
+"year": "1956",
+"cast": "Jean Gabin, Bourvil, Louis de Funès",
+"story": "En 1942, deux hommes transportent de nuit un cochon découpé à travers Paris occupé pour le marché noir. Leur équipée tourne à l’affrontement.",
+"wiki": "La Traversée de Paris"
+},
+"c260": {
+"year": "1964",
+"cast": "Louis de Funès, Michel Galabru, Geneviève Grad",
+"story": "Muté à Saint-Tropez, un gendarme zélé chasse les nudistes. Sa fille, qui se vante d’avoir un père riche, s’attire de gros ennuis.",
+"wiki": "The Troops of St. Tropez"
+},
+"c261": {
+"year": "1969",
+"cast": "Jean Gabin, Alain Delon, Lino Ventura",
+"story": "Un gangster évadé s’associe à une famille de truands siciliens pour voler une collection de bijoux, poursuivi par un commissaire tenace.",
+"wiki": "The Sicilian Clan"
+},
+"c262": {
+"year": "1975",
+"cast": "Philippe Noiret, Romy Schneider, Jean Bouise",
+"story": "En 1944, un chirurgien découvre que sa femme et sa fille ont été massacrées par des SS dans son château. Seul, il se venge.",
+"wiki": "The Old Gun"
+},
+"c263": {
+"year": "1998",
+"cast": "Samy Naceri, Frédéric Diefenthal, Marion Cotillard",
+"story": "À Marseille, un chauffeur de taxi fou de vitesse est forcé d’aider un policier maladroit à arrêter un gang de braqueurs allemands.",
+"wiki": "Taxi (1998 film)"
+},
+"c264": {
+"year": "2010",
+"cast": "François Cluzet, Marion Cotillard, Jean Dujardin",
+"story": "Malgré l’accident grave d’un ami, une bande de copains part comme chaque été au Cap-Ferret. Les non-dits éclatent.",
+"wiki": "Little White Lies (2010 film)"
+},
+"c265": {
+"year": "2012",
+"cast": "Patrick Bruel, Valérie Benguigui, Charles Berling",
+"story": "Lors d’un dîner, un futur père annonce le prénom qu’il a choisi pour son fils. La provocation déclenche une soirée de révélations.",
+"wiki": "What's in a Name? (2012 film)"
+},
+"c266": {
+"year": "2014",
+"cast": "Christian Clavier, Chantal Lauby, Ary Abittan",
+"story": "Un couple bourgeois catholique a vu ses trois filles épouser un musulman, un juif et un Chinois. La quatrième annonce son mariage avec un catholique.",
+"wiki": "Serial (Bad) Weddings"
+},
+"c267": {
+"year": "2007",
+"cast": "Marion Cotillard, Sylvie Testud, Pascal Greggory",
+"story": "La vie d’Édith Piaf, de son enfance misérable à sa gloire internationale, ses amours et sa mort à 47 ans. Marion Cotillard a reçu l’Oscar.",
+"wiki": "La Vie en Rose (film)"
+},
+"c268": {
+"year": "2014",
+"cast": "Anne Dorval, Antoine Olivier Pilon, Suzanne Clément",
+"story": "Une mère veuve récupère son fils adolescent, violent et hyperactif. Une voisine mystérieuse les aide à retrouver un équilibre.",
+"wiki": "Mommy (2014 film)"
+},
+"c269": {
+"year": "2002",
+"cast": "Catherine Deneuve, Isabelle Huppert, Emmanuelle Béart",
+"story": "Dans une maison isolée par la neige, le maître de maison est retrouvé mort. Huit femmes, toutes suspectes, s’accusent en chansons.",
+"wiki": "8 Women"
+},
+"c270": {
+"year": "1990",
+"cast": "Anne Parillaud, Jean-Hugues Anglade, Tchéky Karyo",
+"story": "Condamnée pour meurtre, une jeune droguée est transformée en tueuse par les services secrets. Elle tente de mener une vie normale.",
+"wiki": "La Femme Nikita (film)"
+},
+"c271": {
+"year": "1994",
+"cast": "Isabelle Adjani, Daniel Auteuil, Vincent Perez",
+"story": "En 1572, Marguerite de Valois épouse le protestant Henri de Navarre. Quelques jours plus tard, le massacre de la Saint-Barthélemy ensanglante Paris.",
+"wiki": "La Reine Margot (1994 film)"
+},
+"c272": {
+"year": "1992",
+"cast": "Catherine Deneuve, Vincent Perez, Linh Dan Pham",
+"story": "Dans les années 1930, une planteuse française élève une princesse annamite. Leur amour pour le même officier les sépare.",
+"wiki": "Indochine (film)"
+},
+"c273": {
+"year": "1980",
+"cast": "Catherine Deneuve, Gérard Depardieu, Heinz Bennent",
+"story": "Sous l’Occupation, la directrice d’un théâtre parisien cache son mari juif dans la cave tout en montant une nouvelle pièce.",
+"wiki": "The Last Metro"
+},
+"c274": {
+"year": "1952",
+"cast": "Brigitte Fossey, Georges Poujouly, Lucien Hubert",
+"story": "En 1940, une fillette dont les parents ont été tués est recueillie par une famille de paysans. Avec le fils, elle crée un cimetière secret pour animaux.",
+"wiki": "Forbidden Games"
+},
+"c275": {
+"year": "1965",
+"cast": "Jean-Paul Belmondo, Anna Karina, Graziella Galvani",
+"story": "Un homme quitte sa femme et sa vie bourgeoise pour fuir vers le sud avec son ancienne baby-sitter, poursuivie par des trafiquants.",
+"wiki": "Pierrot le Fou"
+},
+"c276": {
+"year": "1993",
+"cast": "Juliette Binoche, Benoît Régent, Emmanuelle Riva",
+"story": "Après la mort de son mari compositeur et de leur fille dans un accident, une femme tente de couper tout lien avec son passé.",
+"wiki": "Three Colours: Blue"
+},
+"c277": {
+"year": "2004",
+"cast": "Bruno Ganz, Alexandra Maria Lara, Ulrich Matthes",
+"story": "Les douze derniers jours d’Hitler dans son bunker berlinois, en avril 1945, vus par sa jeune secrétaire.",
+"wiki": "Downfall (2004 film)"
+},
+"c278": {
+"year": "2006",
+"cast": "Ulrich Mühe, Sebastian Koch, Martina Gedeck",
+"story": "En 1984, à Berlin-Est, un agent de la Stasi espionne un écrivain et sa compagne. Il se met peu à peu à les protéger.",
+"wiki": "The Lives of Others"
+},
+"c279": {
+"year": "2003",
+"cast": "Daniel Brühl, Katrin Saß, Chulpan Khamatova",
+"story": "Pour ne pas provoquer de choc à sa mère sortant du coma, un jeune Berlinois lui cache la chute du Mur et recrée la RDA dans leur appartement.",
+"wiki": "Good Bye, Lenin!"
+},
+"c280": {
+"year": "1998",
+"cast": "Franka Potente, Moritz Bleibtreu, Herbert Knaup",
+"story": "Lola a vingt minutes pour trouver 100 000 marks et sauver son petit ami. Le film raconte trois versions de sa course.",
+"wiki": "Run Lola Run"
+},
+"c281": {
+"year": "1981",
+"cast": "Jürgen Prochnow, Herbert Grönemeyer, Klaus Wennemann",
+"story": "En 1941, l’équipage d’un sous-marin allemand vit la peur et l’étouffement lors d’une patrouille dans l’Atlantique.",
+"wiki": "Das Boot"
+},
+"c282": {
+"year": "2000",
+"cast": "Ellen Burstyn, Jared Leto, Jennifer Connelly",
+"story": "À Brooklyn, une veuve et son fils sombrent chacun dans une dépendance, aux pilules amaigrissantes pour elle, à l’héroïne pour lui.",
+"wiki": "Requiem for a Dream"
+},
+"c283": {
+"year": "2010",
+"cast": "Natalie Portman, Mila Kunis, Vincent Cassel",
+"story": "Une danseuse obtient le double rôle du cygne blanc et du cygne noir dans Le Lac des cygnes. Sa quête de perfection la mène à la folie.",
+"wiki": "Black Swan (film)"
+},
+"c284": {
+"year": "1998",
+"cast": "Edward Norton, Edward Furlong, Beverly D’Angelo",
+"story": "Ancien néonazi sorti de prison, Derek tente d’empêcher son jeune frère de suivre le même chemin.",
+"wiki": "American History X"
+},
+"c285": {
+"year": "1999",
+"cast": "Bruce Willis, Haley Joel Osment, Toni Collette",
+"story": "Un psychologue pour enfants tente d’aider un garçon qui affirme voir des morts. Un dénouement célèbre bouleverse tout le film.",
+"wiki": "The Sixth Sense"
+},
+"c286": {
+"year": "2000",
+"cast": "Tom Hanks, Helen Hunt, Nick Searcy",
+"story": "Seul survivant d’un accident d’avion, un cadre de FedEx survit quatre ans sur une île déserte, avec un ballon nommé Wilson pour seul compagnon.",
+"wiki": "Cast Away"
+},
+"c287": {
+"year": "1993",
+"cast": "Tom Hanks, Denzel Washington, Antonio Banderas",
+"story": "Licencié parce qu’il est malade du sida, un avocat attaque son cabinet en justice, défendu par un avocat d’abord homophobe.",
+"wiki": "Philadelphia (film)"
+},
+"c288": {
+"year": "1988",
+"cast": "Dustin Hoffman, Tom Cruise, Valeria Golino",
+"story": "Un jeune homme d’affaires découvre que son père a légué sa fortune à un frère autiste dont il ignorait l’existence. Il l’emmène en voyage à travers les États-Unis.",
+"wiki": "Rain Man"
+},
+"c289": {
+"year": "1991",
+"cast": "Susan Sarandon, Geena Davis, Brad Pitt",
+"story": "Deux amies partent en week-end. Après le meurtre d’un homme qui agressait Thelma, elles fuient à travers le Sud-Ouest américain.",
+"wiki": "Thelma & Louise"
+},
+"c290": {
+"year": "1978",
+"cast": "John Travolta, Olivia Newton-John, Stockard Channing",
+"story": "Dans un lycée des années 1950, un blouson noir et une jeune fille sage vivent un amour d’été qui se complique à la rentrée.",
+"wiki": "Grease (film)"
+},
+"c291": {
+"year": "1961",
+"cast": "Natalie Wood, Richard Beymer, Rita Moreno",
+"story": "À New York, deux bandes rivales s’affrontent. Tony, ancien membre des Jets, tombe amoureux de Maria, sœur du chef des Sharks portoricains.",
+"wiki": "West Side Story (1961 film)"
+},
+"c292": {
+"year": "1964",
+"cast": "Julie Andrews, Dick Van Dyke, David Tomlinson",
+"story": "À Londres en 1910, une nounou magique arrive par les airs pour s’occuper de deux enfants et réconcilier leur famille.",
+"wiki": "Mary Poppins (film)"
+},
+"c293": {
+"year": "1965",
+"cast": "Julie Andrews, Christopher Plummer, Eleanor Parker",
+"story": "En 1938, une novice devient gouvernante des sept enfants d’un capitaine autrichien veuf. Elle leur apprend à chanter avant de fuir les nazis.",
+"wiki": "The Sound of Music (film)"
+},
+"c294": {
+"year": "1961",
+"cast": "Audrey Hepburn, George Peppard, Patricia Neal",
+"story": "À New York, Holly Golightly, une jeune femme fantasque qui vit de la générosité des hommes riches, se lie avec un écrivain voisin.",
+"wiki": "Breakfast at Tiffany's (film)"
+},
+"c295": {
+"year": "1953",
+"cast": "Audrey Hepburn, Gregory Peck, Eddie Albert",
+"story": "Une princesse en visite à Rome s’échappe pour une journée de liberté. Un journaliste qui l’a reconnue l’accompagne sans révéler son métier.",
+"wiki": "Roman Holiday"
+},
+"c296": {
+"year": "1967",
+"cast": "Dustin Hoffman, Anne Bancroft, Katharine Ross",
+"story": "Jeune diplômé désœuvré, Benjamin est séduit par Mrs Robinson, une amie de ses parents, puis tombe amoureux de sa fille.",
+"wiki": "The Graduate"
+},
+"c297": {
+"year": "1967",
+"cast": "Warren Beatty, Faye Dunaway, Gene Hackman",
+"story": "Pendant la Grande Dépression, une serveuse et un petit voleur deviennent un couple de braqueurs de banques célèbre et traqué.",
+"wiki": "Bonnie and Clyde (film)"
+},
+"c298": {
+"year": "1977",
+"cast": "Woody Allen, Diane Keaton, Tony Roberts",
+"story": "Un humoriste new-yorkais névrosé revient sur sa relation avec Annie, une chanteuse fantasque, et cherche à comprendre pourquoi elle a échoué.",
+"wiki": "Annie Hall"
+},
+"c299": {
+"year": "2011",
+"cast": "Owen Wilson, Rachel McAdams, Marion Cotillard",
+"story": "Chaque nuit à minuit, un scénariste américain en vacances à Paris est transporté dans les années 1920, où il croise Hemingway, Picasso et Fitzgerald.",
+"wiki": "Midnight in Paris"
+},
+"c300": {
+"year": "2003",
+"cast": "Johnny Depp, Orlando Bloom, Keira Knightley",
+"story": "Le pirate Jack Sparrow et un jeune forgeron poursuivent des pirates maudits, transformés en squelettes au clair de lune, qui ont enlevé la fille du gouverneur.",
+"wiki": "Pirates of the Caribbean: The Curse of the Black Pearl"
+},
+"c301": {
+"year": "2004",
+"cast": "Brad Pitt, Eric Bana, Orlando Bloom",
+"story": "Le prince troyen Pâris enlève Hélène, reine de Sparte, ce qui déclenche la guerre. Achille, le plus grand guerrier grec, affronte Hector.",
+"wiki": "Troy (film)"
+},
+"c302": {
+"year": "1984",
+"cast": "Bill Murray, Dan Aykroyd, Sigourney Weaver",
+"story": "Trois scientifiques renvoyés de leur université créent une entreprise de chasse aux fantômes à New York, juste avant qu’un démon menace la ville.",
+"wiki": "Ghostbusters"
+},
+"c303": {
+"year": "1985",
+"cast": "Sean Astin, Josh Brolin, Corey Feldman",
+"story": "Pour sauver leur quartier, une bande d’enfants part à la recherche du trésor d’un pirate, poursuivie par une famille de gangsters.",
+"wiki": "The Goonies"
+},
+"c304": {
+"year": "1990",
+"cast": "Johnny Depp, Winona Ryder, Dianne Wiest",
+"story": "Créature inachevée aux mains en ciseaux, Edward est recueilli par une représentante en cosmétiques dans une banlieue colorée. Il tombe amoureux de sa fille.",
+"wiki": "Edward Scissorhands"
+},
+"c305": {
+"year": "2005",
+"cast": "Johnny Depp, Freddie Highmore, David Kelly",
+"story": "Un garçon pauvre gagne, avec quatre autres enfants, une visite de l’usine du mystérieux chocolatier Willy Wonka.",
+"wiki": "Charlie and the Chocolate Factory (film)"
+},
+"c306": {
+"year": "2003",
+"cast": "Ewan McGregor, Albert Finney, Billy Crudup",
+"story": "Au chevet de son père mourant, un fils tente de démêler le vrai du faux dans les histoires extraordinaires que celui-ci a toujours racontées.",
+"wiki": "Big Fish"
+},
+"c307": {
+"year": "2019",
+"cast": "Leonardo DiCaprio, Brad Pitt, Margot Robbie",
+"story": "En 1969, un acteur de western sur le déclin et sa doublure tentent de survivre à Hollywood. Leur voisine est l’actrice Sharon Tate.",
+"wiki": "Once Upon a Time in Hollywood"
+},
+"c308": {
+"year": "2023",
+"cast": "Leonardo DiCaprio, Lily Gladstone, Robert De Niro",
+"story": "Dans les années 1920, en Oklahoma, des Osages enrichis par le pétrole sont assassinés un à un. Un vétéran épouse une Osage pour s’emparer de sa fortune.",
+"wiki": "Killers of the Flower Moon (film)"
+},
+"c309": {
+"year": "2023",
+"cast": "Emma Stone, Mark Ruffalo, Willem Dafoe",
+"story": "Ramenée à la vie par un savant excentrique, Bella découvre le monde avec une liberté totale, de Lisbonne à Paris.",
+"wiki": "Poor Things (film)"
+},
+"c310": {
+"year": "2023",
+"cast": "Christian Friedel, Sandra Hüller, Johann Karthaus",
+"story": "Le commandant d’Auschwitz et sa famille mènent une vie paisible dans leur maison avec jardin, juste derrière le mur du camp.",
+"wiki": "The Zone of Interest"
+},
+"c311": {
+"year": "2023",
+"cast": "Greta Lee, Teo Yoo, John Magaro",
+"story": "Deux amis d’enfance séparés quand l’une a quitté la Corée se retrouvent vingt ans plus tard à New York, où elle est mariée.",
+"wiki": "Past Lives (film)"
+},
+"c312": {
+"year": "2024",
+"cast": "Pierre Niney, Bastien Bouillon, Anaïs Demoustier",
+"story": "Trahi le jour de ses noces et emprisonné au château d’If, Edmond Dantès s’évade, découvre un trésor et revient pour se venger.",
+"wiki": "The Count of Monte Cristo (2024 film)"
+},
+"c313": {
+"year": "1998",
+"cast": "Brad Pitt, Anthony Hopkins, Claire Forlani",
+"story": "La Mort prend l’apparence d’un jeune homme pour découvrir la vie humaine auprès d’un magnat de la presse, dont elle aime la fille.",
+"wiki": "Meet Joe Black"
+},
+"c314": {
+"year": "1996",
+"cast": "Ralph Fiennes, Juliette Binoche, Kristin Scott Thomas",
+"story": "À la fin de la guerre, une infirmière soigne un aviateur gravement brûlé dans un monastère italien. Il se souvient d’un amour interdit dans le désert.",
+"wiki": "The English Patient (film)"
+},
+"c315": {
+"year": "1985",
+"cast": "Meryl Streep, Robert Redford, Klaus Maria Brandauer",
+"story": "Au début du XXᵉ siècle, une aristocrate danoise dirige une plantation de café au Kenya et aime un chasseur épris de liberté.",
+"wiki": "Out of Africa (film)"
+},
+"c316": {
+"year": "1957",
+"cast": "Kirk Douglas, Adolphe Menjou, George Macready",
+"story": "En 1916, un colonel défend trois soldats français accusés de lâcheté après l’échec d’une attaque impossible ordonnée par un général.",
+"wiki": "Paths of Glory"
+},
+"c317": {
+"year": "1960",
+"cast": "Kirk Douglas, Laurence Olivier, Jean Simmons",
+"story": "Un esclave thrace devenu gladiateur mène une révolte d’esclaves contre Rome au Iᵉʳ siècle avant notre ère.",
+"wiki": "Spartacus (film)"
+},
+"c318": {
+"year": "1941",
+"cast": "Humphrey Bogart, Mary Astor, Peter Lorre",
+"story": "Le détective Sam Spade est mêlé à la recherche d’une statuette précieuse convoitée par des escrocs sans scrupules.",
+"wiki": "The Maltese Falcon (1941 film)"
+},
+"c319": {
+"year": "1946",
+"cast": "James Stewart, Donna Reed, Lionel Barrymore",
+"story": "Un soir de Noël, un homme désespéré veut se suicider. Un ange lui montre ce que serait devenue sa ville s’il n’avait jamais existé.",
+"wiki": "It's a Wonderful Life"
+},
+"l208": {
+"year": "1845",
+"story": "Vingt ans plus tard, d’Artagnan, toujours lieutenant, retrouve Athos, Porthos et Aramis pendant la Fronde. Ils tentent de sauver le roi Charles Iᵉʳ d’Angleterre.",
+"wiki": "Twenty Years After"
+},
+"l209": {
+"year": "1845",
+"story": "En 1572, Marguerite de Valois épouse Henri de Navarre. Après le massacre de la Saint-Barthélemy, elle protège un gentilhomme protestant qu’elle aime.",
+"wiki": "La Reine Margot (novel)"
+},
+"l210": {
+"year": "1831",
+"story": "Un jeune homme ruiné reçoit une peau magique qui exauce tous ses désirs, mais rétrécit à chaque vœu, en même temps que sa vie.",
+"wiki": "La Peau de chagrin"
+},
+"l211": {
+"year": "1832",
+"story": "Laissé pour mort à la bataille d’Eylau, un colonel revient dix ans plus tard. Sa femme, remariée et riche, refuse de le reconnaître.",
+"wiki": "Colonel Chabert"
+},
+"l212": {
+"year": "1846",
+"story": "Vieille fille pauvre et jalouse, Lisbeth Fischer complote en secret pour ruiner la famille de sa riche cousine.",
+"wiki": "La Cousine Bette"
+},
+"l213": {
+"year": "1836",
+"story": "Félix de Vandenesse raconte son amour pur pour Madame de Mortsauf, une femme mariée vivant en Touraine, qui reste fidèle à son devoir.",
+"wiki": "Le Lys dans la vallée"
+},
+"l214": {
+"year": "1862",
+"story": "À Carthage, après la première guerre punique, les mercenaires se révoltent. Leur chef Mâtho s’éprend de Salammbô, fille du général Hamilcar.",
+"wiki": "Salammbô"
+},
+"l215": {
+"year": "1877",
+"story": "Trois récits : la vie d’une servante dévouée et de son perroquet, la légende de saint Julien et la mort de Jean-Baptiste.",
+"wiki": "Three Tales (Flaubert)"
+},
+"l216": {
+"year": "1871",
+"story": "Sous le Second Empire, Aristide Saccard s’enrichit grâce aux travaux du baron Haussmann. Sa jeune femme Renée vit une liaison avec son beau-fils.",
+"wiki": "La Curée"
+},
+"l217": {
+"year": "1873",
+"story": "Évadé du bagne, Florent revient à Paris et s’installe aux Halles chez son frère charcutier. Il se mêle à un complot républicain.",
+"wiki": "The Belly of Paris"
+},
+"l218": {
+"year": "1886",
+"story": "Le peintre Claude Lantier rêve d’un chef-d’œuvre qui révolutionnerait l’art. Son échec le consume, sous les yeux de son ami écrivain.",
+"wiki": "L'Œuvre"
+},
+"l219": {
+"year": "1892",
+"story": "Pendant la guerre de 1870, deux soldats que tout oppose deviennent amis. Ils vivent la défaite de Sedan puis la Commune de Paris.",
+"wiki": "La Débâcle"
+},
+"l220": {
+"year": "1869",
+"story": "Enfant mutilé dont le visage garde un rire éternel, Gwynplaine devient saltimbanque, avant de découvrir qu’il est un lord anglais.",
+"wiki": "The Man Who Laughs"
+},
+"l221": {
+"year": "1866",
+"story": "Sur l’île de Guernesey, le pêcheur Gilliatt affronte la mer et une pieuvre géante pour récupérer la machine d’un navire échoué et épouser la femme qu’il aime.",
+"wiki": "The Toilers of the Sea"
+},
+"l222": {
+"year": "1830",
+"story": "En Espagne, au XVIᵉ siècle, un bandit au grand cœur, le roi et un vieux duc aiment la même femme. La première de la pièce a déclenché une bataille.",
+"wiki": "Hernani (drama)"
+},
+"l223": {
+"year": "1845",
+"story": "En Andalousie, le brigadier Don José abandonne tout par amour pour Carmen, une bohémienne libre et insaisissable. Sa jalousie le mène au crime.",
+"wiki": "Carmen (novella)"
+},
+"l224": {
+"year": "1848",
+"story": "À Paris, la courtisane Marguerite Gautier renonce à son amour pour Armand Duval à la demande du père de celui-ci. Malade, elle meurt seule.",
+"wiki": "La Dame aux Camélias"
+},
+"l225": {
+"year": "1731",
+"story": "Le chevalier Des Grieux abandonne tout pour Manon, une jeune femme charmante mais attirée par le luxe. Leur passion les mène jusqu’en Louisiane.",
+"wiki": "Manon Lescaut"
+},
+"l226": {
+"year": "1678",
+"story": "À la cour d’Henri II, une jeune femme mariée sans amour à un prince est éprise du duc de Nemours. Elle choisit de rester fidèle.",
+"wiki": "The Princess of Cleves"
+},
+"l227": {
+"year": "1721",
+"story": "Deux Persans en voyage en France décrivent dans des lettres les mœurs et la politique françaises. Une satire de la société de Louis XIV.",
+"wiki": "Persian Letters"
+},
+"l228": {
+"year": "1796",
+"story": "Un valet et son maître voyagent sans but. Jacques raconte ses amours, sans cesse interrompu, et affirme que tout est écrit là-haut.",
+"wiki": "Jacques the Fatalist"
+},
+"l229": {
+"year": "1782",
+"story": "Rousseau raconte sa vie avec une sincérité totale, de son enfance à Genève à ses années d’errance et à ses disputes avec les philosophes.",
+"wiki": "Confessions (Rousseau)"
+},
+"l230": {
+"year": "1788",
+"story": "Sur l’île de France, deux enfants grandissent ensemble dans une nature paradisiaque. Leur amour est brisé par le départ de Virginie pour la France.",
+"wiki": "Paul et Virginie"
+},
+"l231": {
+"year": "1849",
+"story": "Chateaubriand raconte sa vie, de son enfance à Combourg à la Révolution, l’exil et l’Empire, en écrivant pour être lu après sa mort.",
+"wiki": "Mémoires d'Outre-Tombe"
+},
+"l232": {
+"year": "1816",
+"story": "Un jeune homme séduit Ellénore par vanité, puis n’ose plus la quitter. Leur liaison devient une prison pour l’un comme pour l’autre.",
+"wiki": "Adolphe"
+},
+"l233": {
+"year": "1872",
+"story": "Un bourgeois de Tarascon vantard et peureux part chasser le lion en Algérie pour soutenir sa réputation.",
+"wiki": "Tartarin of Tarascon"
+},
+"l234": {
+"year": "1869",
+"story": "Installé dans un moulin de Provence, le narrateur raconte des histoires de la région, dont celle de la chèvre de Monsieur Seguin.",
+"wiki": "Letters from My Windmill"
+},
+"l235": {
+"year": "1894",
+"story": "Un garçon roux surnommé Poil de carotte grandit dans une famille où sa mère le maltraite. Il trouve des moyens d’exister malgré tout.",
+"wiki": "Poil de carotte"
+},
+"l236": {
+"year": "1878",
+"story": "Le petit Rémi, enfant trouvé, est vendu à un musicien ambulant. Il parcourt la France avec une troupe d’animaux et cherche sa vraie famille.",
+"wiki": "Nobody's Boy"
+},
+"l237": {
+"year": "1858",
+"story": "Petite fille curieuse et désobéissante, Sophie multiplie les bêtises dans le château de ses parents et en paie les conséquences.",
+"wiki": "Les Malheurs de Sophie"
+},
+"l238": {
+"year": "1910",
+"story": "À l’Opéra de Paris, un génie défiguré vivant dans les souterrains terrorise la troupe et fait de la jeune chanteuse Christine Daaé sa protégée.",
+"wiki": "The Phantom of the Opera"
+},
+"l239": {
+"year": "1907",
+"story": "Une jeune femme est agressée dans une chambre fermée de l’intérieur. Le jeune reporter Rouletabille résout l’énigme.",
+"wiki": "The Mystery of the Yellow Room"
+},
+"l240": {
+"year": "1907",
+"story": "Le cambrioleur élégant et insaisissable Arsène Lupin vole les riches avec panache, se joue de la police et affronte Herlock Sholmès.",
+"wiki": "Arsène Lupin, Gentleman Burglar"
+},
+"l241": {
+"year": "1923",
+"story": "Pendant la Première Guerre mondiale, un lycéen de quinze ans vit une liaison avec une jeune femme dont le mari est au front.",
+"wiki": "The Devil in the Flesh"
+},
+"l242": {
+"year": "1929",
+"story": "Un frère et une sœur vivent enfermés dans leur chambre, dans un monde de jeux et de rivalités, jusqu’à la tragédie.",
+"wiki": "Les Enfants Terribles"
+},
+"l243": {
+"year": "1957",
+"story": "Marcel Pagnol se souvient de son enfance marseillaise et des vacances dans les collines de Provence, où son père instituteur devient un héros de la chasse.",
+"wiki": "My Father's Glory"
+},
+"l244": {
+"year": "1958",
+"story": "Pagnol raconte la suite de ses vacances dans les collines, son ami Lili et les raccourcis interdits que sa famille emprunte à travers des propriétés privées.",
+"wiki": "My Mother's Castle"
+},
+"l245": {
+"year": "1944",
+"story": "Après leur mort, trois personnages sont enfermés ensemble dans un salon pour l’éternité. Ils comprennent que chacun est le bourreau des autres.",
+"wiki": "No Exit"
+},
+"l246": {
+"year": "1944",
+"story": "Antigone défie l’ordre du roi Créon en enterrant son frère. Malgré les tentatives de Créon pour la sauver, elle choisit la mort.",
+"wiki": "Antigone (Anouilh play)"
+},
+"l247": {
+"year": "1952",
+"story": "Deux vagabonds attendent au bord d’une route un certain Godot qui ne vient jamais. Ils passent le temps en parlant de tout et de rien.",
+"wiki": "Waiting for Godot"
+},
+"l248": {
+"year": "1959",
+"story": "Dans une petite ville, les habitants se transforment un à un en rhinocéros. Seul Bérenger résiste à cette épidémie de conformisme.",
+"wiki": "Rhinoceros (play)"
+},
+"l249": {
+"year": "1950",
+"story": "Deux couples anglais échangent des banalités absurdes dans un salon. La conversation se défait jusqu’à n’être plus que des sons.",
+"wiki": "The Bald Soprano"
+},
+"l250": {
+"year": "1944",
+"story": "Après la mort de sa sœur, l’empereur romain Caligula découvre que les hommes meurent et ne sont pas heureux. Il pousse sa liberté jusqu’au meurtre.",
+"wiki": "Caligula (play)"
+},
+"l251": {
+"year": "1994",
+"story": "Roman inachevé retrouvé après la mort de Camus, il raconte l’enfance pauvre de Jacques Cormery à Alger et sa recherche de son père mort à la guerre.",
+"wiki": "The First Man"
+},
+"l252": {
+"year": "1950",
+"story": "En Indochine, une mère et ses deux enfants luttent contre la misère et la mer qui détruit chaque année les barrages de leur concession.",
+"wiki": "The Sea Wall"
+},
+"l253": {
+"year": "1958",
+"story": "Simone de Beauvoir raconte son enfance dans une famille bourgeoise et sa libération par les études, jusqu’à sa rencontre avec Sartre.",
+"wiki": "Memoirs of a Dutiful Daughter"
+},
+"l254": {
+"year": "1980",
+"story": "Deux récits s’entrecroisent : l’exode des hommes bleus du Sahara en 1909, et la vie de Lalla, jeune fille du désert exilée à Marseille.",
+"wiki": "Desert (Le Clézio novel)"
+},
+"l255": {
+"year": "1978",
+"story": "Amnésique, un détective privé enquête sur son propre passé dans le Paris de l’Occupation, en suivant des traces et des témoins effacés.",
+"wiki": "Missing Person (novel)"
+},
+"l256": {
+"year": "2008",
+"story": "Annie Ernaux raconte soixante ans de la société française, de 1941 à 2006, à travers des photos et des souvenirs mêlant sa vie et celle de toute une génération.",
+"wiki": "The Years (Ernaux)"
+},
+"l257": {
+"year": "1985",
+"story": "Benjamin Malaussène, bouc émissaire professionnel dans un grand magasin parisien, est soupçonné d’une série d’attentats à la bombe.",
+"wiki": "The Scapegoat (Pennac novel)"
+},
+"l258": {
+"year": "1999",
+"story": "Une jeune Belge est embauchée dans une grande entreprise japonaise. Elle descend un à un les échelons jusqu’à devenir dame pipi.",
+"wiki": "Fear and Trembling (novel)"
+},
+"l259": {
+"year": "2000",
+"story": "Carrère enquête sur Jean-Claude Romand, qui a fait croire pendant dix-huit ans qu’il était médecin avant de tuer sa famille.",
+"wiki": "The Adversary (book)"
+},
+"l260": {
+"year": "2016",
+"story": "Un couple parisien engage une nounou parfaite pour ses deux enfants. Le roman commence par le drame et remonte jusqu’à lui.",
+"wiki": "Lullaby (Slimani novel)"
+},
+"l261": {
+"year": "2013",
+"story": "Après la Première Guerre mondiale, deux soldats démobilisés, dont l’un est défiguré, montent une escroquerie aux monuments aux morts.",
+"wiki": "The Great Swindle"
+},
+"l262": {
+"year": "2012",
+"story": "Un jeune écrivain enquête pour innocenter son mentor, accusé du meurtre d’une adolescente disparue trente ans plus tôt dans le New Hampshire.",
+"wiki": "The Truth About the Harry Quebert Affair"
+},
+"l263": {
+"year": "2013",
+"story": "Le frère de l’Arabe tué dans L’Étranger raconte enfin l’histoire de la victime, à qui Camus n’avait jamais donné de nom.",
+"wiki": "The Meursault Investigation"
+},
+"l264": {
+"year": "1819",
+"story": "Dans l’Angleterre du XIIᵉ siècle, un chevalier saxon déshérité revient des croisades. Il affronte des seigneurs normands, avec l’aide de Robin des Bois.",
+"wiki": "Ivanhoe"
+},
+"l265": {
+"year": "1884",
+"story": "Pour fuir son père violent, Huck descend le Mississippi sur un radeau avec Jim, un esclave en fuite. Leur amitié défie les préjugés.",
+"wiki": "Adventures of Huckleberry Finn"
+},
+"l266": {
+"year": "1852",
+"story": "Le destin de Tom, un esclave fidèle vendu à plusieurs maîtres, et d’Eliza, qui fuit avec son enfant. Le roman a joué un rôle dans l’abolition de l’esclavage.",
+"wiki": "Uncle Tom's Cabin"
+},
+"l267": {
+"year": "1850",
+"story": "Dans le Boston puritain du XVIIᵉ siècle, Hester Prynne doit porter un A rouge pour avoir eu un enfant hors mariage. Elle refuse de dénoncer le père.",
+"wiki": "The Scarlet Letter"
+},
+"l268": {
+"year": "1826",
+"story": "En 1757, pendant la guerre entre Français et Anglais, le trappeur Œil-de-faucon et ses amis mohicans escortent deux sœurs à travers la forêt.",
+"wiki": "The Last of the Mohicans"
+},
+"l269": {
+"year": "1868",
+"story": "Pendant la guerre de Sécession, quatre sœurs grandissent avec leur mère dans le Massachusetts. Jo, la rebelle, rêve d’écrire.",
+"wiki": "Little Women"
+},
+"l270": {
+"year": "1900",
+"story": "Emportée par une tornade, Dorothy arrive au pays d’Oz. Avec un épouvantail, un bûcheron en fer-blanc et un lion, elle cherche le magicien.",
+"wiki": "The Wonderful Wizard of Oz"
+},
+"l271": {
+"year": "1903",
+"story": "Buck, un chien domestique volé en Californie, devient chien de traîneau pendant la ruée vers l’or du Klondike. Il retrouve peu à peu son instinct sauvage.",
+"wiki": "The Call of the Wild"
+},
+"l272": {
+"year": "1906",
+"story": "Né dans le Grand Nord, un chien-loup connaît la cruauté des hommes avant d’être apprivoisé par un maître bienveillant.",
+"wiki": "White Fang"
+},
+"l273": {
+"year": "1909",
+"story": "Un jeune marin sans éducation tombe amoureux d’une bourgeoise et décide de devenir écrivain. Le succès arrive, mais il le laisse vide.",
+"wiki": "Martin Eden"
+},
+"l274": {
+"year": "1936",
+"story": "Scarlett O’Hara, fille d’un planteur de Géorgie, traverse la guerre de Sécession et la reconstruction, entre son amour pour Ashley et Rhett Butler.",
+"wiki": "Gone with the Wind (novel)"
+},
+"l275": {
+"year": "1961",
+"story": "Pendant la Seconde Guerre mondiale, un aviateur américain tente par tous les moyens d’échapper aux missions, piégé par une règle absurde.",
+"wiki": "Catch-22"
+},
+"l276": {
+"year": "1969",
+"story": "Billy Pilgrim, soldat américain prisonnier, survit au bombardement de Dresde. Il voyage dans le temps et est enlevé par des extraterrestres.",
+"wiki": "Slaughterhouse-Five"
+},
+"l277": {
+"year": "1962",
+"story": "Dans un hôpital psychiatrique, l’arrivée de McMurphy, un délinquant rebelle, bouscule l’autorité de l’infirmière Ratched. Le récit est raconté par un patient amérindien.",
+"wiki": "One Flew Over the Cuckoo's Nest (novel)"
+},
+"l278": {
+"year": "1969",
+"story": "La famille Corleone règne sur la mafia new-yorkaise. Après l’attentat contre son père Vito, Michael prend la tête de la famille.",
+"wiki": "The Godfather (novel)"
+},
+"l279": {
+"year": "1977",
+"story": "Jack Torrance devient gardien d’un hôtel isolé du Colorado pendant l’hiver. Les fantômes de l’hôtel le poussent à la folie, tandis que son fils a un don de voyance.",
+"wiki": "The Shining (novel)"
+},
+"l280": {
+"year": "1986",
+"story": "Dans la petite ville de Derry, sept enfants affrontent une créature qui prend l’apparence de leurs peurs, souvent celle d’un clown. Adultes, ils reviennent l’achever.",
+"wiki": "It (novel)"
+},
+"l281": {
+"year": "1987",
+"story": "Après un accident, un romancier est recueilli par une infirmière qui se dit sa plus grande fan. Elle le séquestre pour qu’il ressuscite son héroïne.",
+"wiki": "Misery (novel)"
+},
+"l282": {
+"year": "1950",
+"story": "Quatre enfants découvrent un pays magique, Narnia, en passant par une armoire. Avec le lion Aslan, ils combattent la Sorcière blanche.",
+"wiki": "The Lion, the Witch and the Wardrobe"
+},
+"l283": {
+"year": "1891",
+"story": "Fille de paysans pauvres, Tess est séduite par un riche cousin, puis rejetée par l’homme qu’elle aime quand il apprend son passé.",
+"wiki": "Tess of the d'Urbervilles"
+},
+"l284": {
+"year": "1871",
+"story": "Dans une ville de province anglaise, Dorothea Brooke, une jeune femme idéaliste, épouse un vieux savant et découvre la désillusion.",
+"wiki": "Middlemarch"
+},
+"l285": {
+"year": "1848",
+"story": "Au début du XIXᵉ siècle, Becky Sharp, une orpheline ambitieuse et rusée, gravit l’échelle sociale anglaise, tandis que son amie Amelia reste naïve.",
+"wiki": "Vanity Fair (novel)"
+},
+"l286": {
+"year": "1916",
+"story": "Stephen Dedalus grandit à Dublin entre l’éducation catholique et l’éveil de sa sensibilité. Il choisit de devenir artiste et de quitter l’Irlande.",
+"wiki": "A Portrait of the Artist as a Young Man"
+},
+"l287": {
+"year": "1962",
+"story": "Dans une Angleterre future, Alex, quinze ans, et sa bande se livrent à la violence. Arrêté, il subit un traitement censé le rendre incapable de faire le mal.",
+"wiki": "A Clockwork Orange (novel)"
+},
+"l288": {
+"year": "1989",
+"story": "En 1956, un majordome anglais traverse la campagne pour retrouver une ancienne gouvernante. Il revient sur sa vie de devoir et ses regrets.",
+"wiki": "The Remains of the Day"
+},
+"l289": {
+"year": "2001",
+"story": "En 1935, une adolescente accuse à tort l’amant de sa sœur d’un crime. Ce mensonge brise trois vies, qu’elle tente de réparer par l’écriture.",
+"wiki": "Atonement (novel)"
+},
+"l290": {
+"year": "1981",
+"story": "Né à minuit le jour de l’indépendance de l’Inde, Saleem Sinai est relié par télépathie aux autres enfants nés à cette heure. Sa vie suit l’histoire du pays.",
+"wiki": "Midnight's Children"
+},
+"l291": {
+"year": "1997",
+"story": "Au Kerala, en 1969, des jumeaux voient leur famille se briser à cause d’un amour interdit entre leur mère et un intouchable.",
+"wiki": "The God of Small Things"
+},
+"l292": {
+"year": "2001",
+"story": "Après un naufrage, un adolescent indien survit 227 jours sur un canot de sauvetage en compagnie d’un tigre du Bengale.",
+"wiki": "Life of Pi"
+},
+"l293": {
+"year": "2003",
+"story": "À Kaboul, Amir, fils d’une famille aisée, trahit son ami Hassan. Des années plus tard, exilé aux États-Unis, il revient en Afghanistan pour se racheter.",
+"wiki": "The Kite Runner"
+},
+"l294": {
+"year": "2005",
+"story": "Un journaliste et une hackeuse surdouée enquêtent sur la disparition d’une jeune fille il y a quarante ans dans une riche famille suédoise.",
+"wiki": "The Girl with the Dragon Tattoo"
+},
+"l295": {
+"year": "2003",
+"story": "Après le meurtre du conservateur du Louvre, un professeur de symbologie et une cryptologue suivent des indices cachés dans les œuvres de Léonard de Vinci.",
+"wiki": "The Da Vinci Code"
+},
+"l296": {
+"year": "2008",
+"story": "Dans un pays futuriste, Katniss se porte volontaire à la place de sa sœur pour participer à un jeu télévisé où des adolescents doivent s’entretuer.",
+"wiki": "The Hunger Games (novel)"
+},
+"l297": {
+"year": "1991",
+"story": "Une adolescente norvégienne reçoit des lettres mystérieuses qui lui racontent l’histoire de la philosophie, de Socrate à Sartre.",
+"wiki": "Sophie's World"
+},
+"l298": {
+"year": "1959",
+"story": "À trois ans, Oskar décide de ne plus grandir. Muni de son tambour, il traverse l’Allemagne nazie et l’après-guerre.",
+"wiki": "The Tin Drum"
+},
+"l299": {
+"year": "1995",
+"story": "Un adolescent vit une liaison avec une femme plus âgée qui aime qu’on lui fasse la lecture. Des années plus tard, il la retrouve jugée pour crimes nazis.",
+"wiki": "The Reader"
+},
+"l300": {
+"year": "1912",
+"story": "Un écrivain vieillissant en vacances à Venise est fasciné par la beauté d’un jeune garçon polonais, alors qu’une épidémie de choléra s’étend.",
+"wiki": "Death in Venice"
+},
+"l301": {
+"year": "1883",
+"story": "Une marionnette de bois fabriquée par le menuisier Geppetto prend vie. Son nez s’allonge quand il ment, et il rêve de devenir un vrai garçon.",
+"wiki": "The Adventures of Pinocchio"
+},
+"l302": {
+"year": "1872",
+"story": "Dans une ville de province russe, un groupe de révolutionnaires manipulé par Piotr Verkhovenski sème le chaos jusqu’au meurtre.",
+"wiki": "Demons (Dostoevsky novel)"
+},
+"l303": {
+"year": "1862",
+"story": "Un jeune médecin nihiliste, Bazarov, rejette toutes les traditions. Son séjour chez un ami révèle le fossé entre deux générations.",
+"wiki": "Fathers and Sons (novel)"
+},
+"l304": {
+"year": "1940",
+"story": "Un jeune officier est affecté dans un fort à la frontière d’un désert. Il passe sa vie à attendre une invasion qui ne vient pas.",
+"wiki": "The Tartar Steppe"
+},
+"l305": {
+"year": "2011",
+"story": "Dans un quartier pauvre de Naples, dans les années 1950, l’amitié intense entre Elena et Lila, une enfant brillante et rebelle.",
+"wiki": "My Brilliant Friend"
+},
+"l306": {
+"year": "1932",
+"story": "En Andalousie, le jour de son mariage, une jeune femme s’enfuit avec Leonardo, son ancien amour. Le marié les poursuit.",
+"wiki": "Blood Wedding"
+},
+"l307": {
+"year": "1945",
+"story": "Après la mort de son mari, une mère autoritaire impose à ses cinq filles huit ans de deuil enfermées dans leur maison andalouse.",
+"wiki": "The House of Bernarda Alba"
+},
+"l308": {
+"year": "1554",
+"story": "Un jeune garçon pauvre sert successivement plusieurs maîtres, dont un aveugle et un prêtre avare, en apprenant la ruse pour survivre.",
+"wiki": "Lazarillo de Tormes"
+},
+"l309": {
+"year": "1949",
+"story": "Des nouvelles où apparaissent un point de l’espace qui contient l’univers entier, des labyrinthes et des immortels.",
+"wiki": "The Aleph (short story collection)"
+},
+"l310": {
+"year": "2000",
+"story": "Une femme revient en République dominicaine et se souvient de la dictature de Trujillo, tandis que le récit suit les conjurés qui préparent son assassinat.",
+"wiki": "The Feast of the Goat"
+},
+"l311": {
+"year": "1958",
+"story": "Okonkwo, un guerrier respecté d’un village igbo du Nigeria, voit son monde se défaire avec l’arrivée des missionnaires et des colons britanniques.",
+"wiki": "Things Fall Apart"
+},
+"l312": {
+"year": "1953",
+"story": "Camara Laye raconte son enfance en Guinée, entre son père forgeron, les traditions du village et son départ pour les études.",
+"wiki": "The Dark Child"
+},
+"l313": {
+"year": "1894",
+"story": "Élevé par des loups en Inde, Mowgli apprend la loi de la jungle auprès de l’ours Baloo et de la panthère Bagheera, menacé par le tigre Shere Khan.",
+"wiki": "The Jungle Book"
+},
+"l314": {
+"year": "1889",
+"story": "Trois amis hypocondriaques et leur chien remontent la Tamise en barque. Leurs déboires comiques s’enchaînent.",
+"wiki": "Three Men in a Boat"
+},
+"l315": {
+"year": "1923",
+"story": "Avant de quitter la ville où il a vécu douze ans, le prophète Almustafa répond aux questions des habitants sur l’amour, le travail ou la mort.",
+"wiki": "The Prophet (book)"
+},
+"p51": {
+"year": "1888",
+"story": "Un bouquet de tournesols dans un vase en terre, sur un fond jaune. Van Gogh les a peints à Arles pour décorer la chambre de Gauguin.",
+"wiki": "Sunflowers (Van Gogh series)"
+},
+"p52": {
+"year": "1885",
+"story": "Une famille de paysans partage un plat de pommes de terre sous la lumière d’une lampe à pétrole. Van Gogh voulait montrer des mains qui ont travaillé la terre.",
+"wiki": "The Potato Eaters"
+},
+"p53": {
+"year": "1890",
+"story": "Un champ de blé jaune sous un ciel d’orage bleu sombre, traversé par un vol de corbeaux noirs. Trois chemins s’y perdent.",
+"wiki": "Wheatfield with Crows"
+},
+"p54": {
+"year": "1889",
+"story": "Van Gogh se peint en manteau et bonnet de fourrure, l’oreille bandée, peu après la crise où il s’est mutilé. Une estampe japonaise est accrochée derrière lui.",
+"wiki": "Self-Portrait with Bandaged Ear"
+},
+"p55": {
+"year": "1890",
+"story": "Des branches d’amandier en fleurs blanches se détachent sur un ciel bleu. Van Gogh l’a peint pour la naissance de son neveu.",
+"wiki": "Almond Blossoms"
+},
+"p56": {
+"year": "1890",
+"story": "Le médecin qui soignait Van Gogh à Auvers est accoudé à une table, la tête appuyée sur la main, l’air mélancolique, avec une branche de digitale.",
+"wiki": "Portrait of Dr. Gachet"
+},
+"p57": {
+"year": "1888",
+"story": "L’intérieur d’un café d’Arles la nuit, avec un billard, des murs rouges, un plafond vert et quelques clients solitaires sous des lampes jaunes.",
+"wiki": "The Night Café"
+},
+"p58": {
+"year": "1889",
+"story": "Un parterre d’iris bleus aux longues feuilles, avec un seul iris blanc. Van Gogh les a peints dans le jardin de l’asile de Saint-Rémy.",
+"wiki": "Irises (painting)"
+},
+"p59": {
+"year": "1890",
+"story": "L’église du village se dresse sous un ciel bleu profond, déformée comme si elle ondulait, tandis qu’un chemin se divise au premier plan.",
+"wiki": "The Church at Auvers"
+},
+"p60": {
+"year": "1888",
+"story": "Le ciel étoilé et les lumières d’Arles se reflètent dans le Rhône. Un couple se promène au bord de l’eau.",
+"wiki": "Starry Night Over the Rhône"
+},
+"p61": {
+"year": "1875",
+"story": "Camille, la femme de Monet, se tient sur une colline, une ombrelle à la main, vue d’en bas contre un ciel nuageux. Leur fils Jean est derrière.",
+"wiki": "Woman with a Parasol – Madame Monet and Her Son"
+},
+"p62": {
+"year": "1877",
+"story": "Sous la verrière de la gare parisienne, les locomotives crachent de la vapeur bleue. Monet en a peint une série.",
+"wiki": "The Gare Saint-Lazare"
+},
+"p63": {
+"year": "1892–1894",
+"story": "La façade de la cathédrale de Rouen peinte à différentes heures du jour. Monet en a réalisé plus de trente versions pour saisir les variations de la lumière.",
+"wiki": "Rouen Cathedral (Monet series)"
+},
+"p64": {
+"year": "1899",
+"story": "Un pont de bois vert enjambe le bassin aux nymphéas du jardin de Monet à Giverny, entouré de végétation luxuriante.",
+"wiki": "Bridge over a Pond of Water Lilies"
+},
+"p65": {
+"year": "1890–1891",
+"story": "Des meules de blé dans un champ près de Giverny, peintes à différentes saisons et heures. La série étudie la lumière et l’atmosphère.",
+"wiki": "Haystacks (Monet series)"
+},
+"p66": {
+"year": "1868–1869",
+"story": "Un paysage de neige en Normandie, baigné de lumière. Une pie est perchée sur une barrière, seule touche noire dans le blanc.",
+"wiki": "The Magpie (Monet)"
+},
+"p67": {
+"year": "1900–1905",
+"story": "La silhouette du palais de Westminster se découpe dans le brouillard londonien, au coucher du soleil, au-dessus de la Tamise.",
+"wiki": "Houses of Parliament (Monet series)"
+},
+"p68": {
+"year": "1876",
+"story": "Une jeune femme en robe blanche à nœuds bleus se tient sur une balançoire dans un jardin, parlant avec un homme. Des taches de soleil passent à travers le feuillage.",
+"wiki": "The Swing (Renoir)"
+},
+"p69": {
+"year": "1881–1886",
+"story": "Une foule parisienne ouvre ses parapluies sous une averse. Au premier plan, une jeune femme tient un panier et une fillette joue au cerceau.",
+"wiki": "The Umbrellas (painting)"
+},
+"p70": {
+"year": "1883",
+"story": "Un couple danse dans une guinguette au bord de la Seine. La jeune femme, au chapeau rouge, détourne le visage de son cavalier.",
+"wiki": "Dance at Bougival"
+},
+"p71": {
+"year": "1875–1876",
+"story": "Une femme et un homme sont assis côte à côte dans un café parisien, silencieux et absents. Devant elle, un verre d’absinthe verte.",
+"wiki": "L'Absinthe"
+},
+"p72": {
+"year": "1878",
+"story": "Une danseuse étoile en tutu blanc salue sur la scène de l’Opéra, vue d’en haut. Dans les coulisses, un homme en habit noir l’observe.",
+"wiki": "L'Étoile (Degas)"
+},
+"p73": {
+"year": "1875",
+"story": "Trois ouvriers torse nu rabotent le parquet d’un appartement parisien, éclairés par la lumière d’une fenêtre. Le tableau a choqué par son réalisme.",
+"wiki": "The Floor Scrapers"
+},
+"p74": {
+"year": "1877",
+"story": "Des Parisiens élégants se promènent sous leurs parapluies dans un carrefour du nouveau Paris d’Haussmann, sur les pavés mouillés.",
+"wiki": "Paris Street; Rainy Day"
+},
+"p75": {
+"year": "1904–1906",
+"story": "La montagne provençale domine un paysage construit en touches de couleurs, presque géométriques. Cézanne l’a peinte des dizaines de fois.",
+"wiki": "Mont Sainte-Victoire (Cézanne)"
+},
+"p76": {
+"year": "1898–1905",
+"story": "Des femmes nues se baignent au bord de l’eau sous des arbres qui forment une arche. Les corps sont simplifiés en volumes.",
+"wiki": "The Bathers (Cézanne)"
+},
+"p77": {
+"year": "1899",
+"story": "Des pommes et des oranges sur une table couverte de nappes blanches et de tissus colorés. Les objets semblent prêts à basculer.",
+"wiki": "Still Life with Apples and Oranges"
+},
+"p78": {
+"year": "1897–1898",
+"story": "Une grande frise tahitienne représente les âges de la vie, du nouveau-né à la vieille femme, autour d’un jeune homme qui cueille un fruit.",
+"wiki": "Where Do We Come From? What Are We? Where Are We Going?"
+},
+"p79": {
+"year": "1888",
+"story": "Des Bretonnes en coiffe blanche voient, après la messe, Jacob lutter avec l’ange, sur un fond rouge vif traversé par un tronc d’arbre.",
+"wiki": "Vision After the Sermon"
+},
+"p80": {
+"year": "1889",
+"story": "Trois Bretonnes prient au pied d’un Christ en croix peint en jaune, dans un paysage d’automne aux couleurs vives.",
+"wiki": "The Yellow Christ"
+},
+"p81": {
+"year": "1891",
+"story": "Deux Tahitiennes assises sur la plage, l’une en robe rose, l’autre en paréo, absorbées dans leurs pensées.",
+"wiki": "Tahitian Women on the Beach"
+},
+"p82": {
+"year": "1892–1895",
+"story": "Des habitués du cabaret parisien sont attablés. Au premier plan, le visage verdâtre d’une danseuse, éclairé par la lumière artificielle. Le peintre lui-même passe au fond.",
+"wiki": "At the Moulin Rouge"
+},
+"p83": {
+"year": "1891",
+"story": "Une écuyère se tient debout sur un cheval au galop, devant un clown et un public en gradins, peints en petits points de couleur.",
+"wiki": "The Circus (Seurat)"
+},
+"p84": {
+"year": "1884",
+"story": "Des ouvriers se reposent et se baignent au bord de la Seine, devant les usines de Clichy, par une chaude journée d’été.",
+"wiki": "Bathers at Asnières"
+},
+"p85": {
+"year": "1910",
+"story": "Une femme nue allongée sur un divan rouge au milieu d’une jungle fantastique, avec des lions, un éléphant et un charmeur de serpents qui joue de la flûte.",
+"wiki": "The Dream (Rousseau painting)"
+},
+"p86": {
+"year": "1897",
+"story": "Une bohémienne dort dans le désert sous la lune, à côté de sa mandoline et de sa cruche. Un lion la renifle sans l’attaquer.",
+"wiki": "The Sleeping Gypsy"
+},
+"p87": {
+"year": "1891",
+"story": "Un tigre se tapit dans une jungle balayée par une tempête tropicale, sous un éclair, prêt à bondir sur une proie invisible.",
+"wiki": "Tiger in a Tropical Storm (Surprised!)"
+},
+"p88": {
+"year": "1907",
+"story": "Une silhouette sombre joue de la flûte au bord d’un fleuve, au clair de lune. Des serpents sortent de la jungle pour l’écouter.",
+"wiki": "The Snake Charmer (painting)"
+},
+"p89": {
+"year": "1907",
+"story": "Une riche Viennoise est assise, enveloppée dans une robe et un décor entièrement dorés, couverts de motifs d’yeux et de spirales.",
+"wiki": "Portrait of Adele Bloch-Bauer I"
+},
+"p90": {
+"year": "1909",
+"story": "Un grand arbre aux branches en spirales dorées, avec un oiseau noir. C’est une partie de la frise réalisée pour le palais Stoclet à Bruxelles.",
+"wiki": "Stoclet Frieze"
+},
+"p91": {
+"year": "1905",
+"story": "Une jeune mère tient un bébé endormi contre elle, tandis qu’à côté, une vieille femme nue cache son visage dans sa main.",
+"wiki": "The Three Ages of Woman"
+},
+"p92": {
+"year": "1901",
+"story": "L’héroïne biblique, à demi vêtue et parée d’un collier d’or, tient la tête coupée du général assyrien, l’air extatique.",
+"wiki": "Judith and the Head of Holofernes"
+},
+"p93": {
+"year": "1910",
+"story": "Cinq danseurs nus au corps rouge forment une ronde sur une colline verte, sous un ciel bleu, avec seulement trois couleurs.",
+"wiki": "Dance (Matisse)"
+},
+"p94": {
+"year": "1908",
+"story": "Une femme dispose des fruits sur une table, dans une pièce entièrement rouge où les motifs de la nappe et du mur se confondent. Une fenêtre ouvre sur un jardin.",
+"wiki": "Harmony in Red"
+},
+"p95": {
+"year": "1905",
+"story": "Le portrait de la femme du peintre, coiffée d’un énorme chapeau, peint en couleurs vives et arbitraires. Il a fait scandale au Salon des fauves.",
+"wiki": "Woman with a Hat"
+},
+"p96": {
+"year": "1905–1906",
+"story": "Des personnages nus se reposent, dansent ou s’enlacent dans un paysage idyllique aux couleurs éclatantes.",
+"wiki": "Le Bonheur de Vivre"
+},
+"p97": {
+"year": "1903",
+"story": "Un couple nu fait face à une mère qui tient un bébé, dans une atmosphère bleue et mélancolique. C’est un chef-d’œuvre de la période bleue.",
+"wiki": "La Vie (painting)"
+},
+"p98": {
+"year": "1903–1904",
+"story": "Un vieil homme aveugle et décharné joue de la guitare, recroquevillé, dans des tons bleus. La guitare brune est la seule touche chaude.",
+"wiki": "The Old Guitarist"
+},
+"p99": {
+"year": "1905",
+"story": "Un jeune garçon parisien, une couronne de fleurs sur la tête, tient une pipe, devant un fond de bouquets. Il date de la période rose.",
+"wiki": "Garçon à la pipe"
+},
+"p100": {
+"year": "1937",
+"story": "Le visage d’une femme en larmes, découpé en formes anguleuses et en couleurs vives, mord un mouchoir. Le modèle est la photographe Dora Maar.",
+"wiki": "The Weeping Woman"
+},
+"p101": {
+"year": "1921",
+"story": "Un Pierrot, un Arlequin et un moine jouent de la musique, assemblés en aplats de couleur comme un collage cubiste.",
+"wiki": "Three Musicians"
+},
+"p102": {
+"year": "1923",
+"story": "Des cercles, des lignes et des triangles colorés s’organisent sur un fond clair, comme une partition visuelle.",
+"wiki": "Composition VIII"
+},
+"p103": {
+"year": "1915",
+"story": "Un simple carré noir sur un fond blanc. Malevitch voulait réduire la peinture à l’essentiel et fonder le suprématisme.",
+"wiki": "Black Square (painting)"
+},
+"p104": {
+"year": "1930",
+"story": "Des lignes noires verticales et horizontales découpent la toile en rectangles blancs, avec un grand carré rouge, un petit bleu et un jaune.",
+"wiki": "Composition with Red, Blue and Yellow"
+},
+"p105": {
+"year": "1942–1943",
+"story": "Une grille de lignes jaunes ponctuées de petits carrés rouges, bleus et gris évoque les rues de Manhattan et le rythme du jazz.",
+"wiki": "Broadway Boogie Woogie"
+},
+"p106": {
+"year": "1912",
+"story": "Une figure décomposée en formes brunes superposées semble descendre un escalier, comme une suite d’images de mouvement.",
+"wiki": "Nude Descending a Staircase, No. 2"
+},
+"p107": {
+"year": "1911",
+"story": "Le profil vert d’un homme fait face à une tête de vache, dans laquelle est peinte une trayeuse. Le village russe flotte autour, certains à l’envers.",
+"wiki": "I and the Village"
+},
+"p108": {
+"year": "1915",
+"story": "Dans une pièce, le peintre flotte en l’air en se tordant le cou pour embrasser sa fiancée Bella, qui tient un bouquet.",
+"wiki": "Birthday (Chagall)"
+},
+"p109": {
+"year": "1953",
+"story": "Des dizaines d’hommes identiques en manteau et chapeau melon flottent dans le ciel devant des façades de maisons, comme une pluie immobile.",
+"wiki": "Golconda (painting)"
+},
+"p110": {
+"year": "1954",
+"story": "Une rue est plongée dans la nuit, éclairée par un réverbère, sous un ciel de plein jour bleu et nuageux.",
+"wiki": "The Empire of Light"
+},
+"p111": {
+"year": "1928",
+"story": "Un homme et une femme s’embrassent, la tête entièrement enveloppée dans un drap blanc.",
+"wiki": "The Lovers (Magritte)"
+},
+"p112": {
+"year": "1948",
+"story": "Deux éléphants aux pattes immenses et fines comme des fils portent des obélisques sur leur dos, dans un désert rouge au coucher du soleil.",
+"wiki": "The Elephants (Dalí)"
+},
+"p113": {
+"year": "1944",
+"story": "Une femme nue flotte au-dessus d’un rocher, tandis que deux tigres et un fusil jaillissent d’un poisson qui sort d’une grenade. Un éléphant aux pattes fines passe au loin.",
+"wiki": "Dream Caused by the Flight of a Bee Around a Pomegranate a Second Before Awakening"
+},
+"p114": {
+"year": "1951",
+"story": "Le Christ sur la croix est vu d’en haut, flottant dans le ciel noir au-dessus d’un lac où se trouvent des pêcheurs.",
+"wiki": "Christ of Saint John of the Cross"
+},
+"p115": {
+"year": "1944",
+"story": "Frida Kahlo se représente avec le corps ouvert, sa colonne vertébrale remplacée par une colonne ionique brisée, le corps percé de clous et tenu par un corset.",
+"wiki": "The Broken Column"
+},
+"p116": {
+"year": "1940",
+"story": "La peintre porte un collier d’épines qui la fait saigner, auquel pend un colibri mort. Un singe et un chat noir se tiennent sur ses épaules.",
+"wiki": "Self-Portrait with Thorn Necklace and Hummingbird"
+},
+"p117": {
+"year": "1950",
+"story": "Un réseau dense de coulures et d’éclaboussures de peinture blanche, noire, rose et grise, projetées sur une toile posée au sol.",
+"wiki": "Number 1, 1950 (Lavender Mist)"
+},
+"p118": {
+"year": "1952",
+"story": "Des coulures de couleurs vives recouvrent la toile, traversées par huit grands poteaux bleu foncé disposés en biais.",
+"wiki": "Blue Poles"
+},
+"p119": {
+"year": "1962",
+"story": "Cinquante fois le même portrait de Marilyn Monroe, en couleurs vives à gauche et en noir et blanc de plus en plus effacé à droite.",
+"wiki": "Marilyn Diptych"
+},
+"p120": {
+"year": "1963",
+"story": "Un avion de chasse tire une roquette qui fait exploser un avion ennemi, dans le style d’une case de bande dessinée agrandie, avec ses points de trame.",
+"wiki": "Whaam!"
+},
+"p121": {
+"year": "1948",
+"story": "Une jeune femme vue de dos, en robe rose, est allongée dans un champ d’herbe sèche et regarde une ferme grise au loin. Elle était paralysée des jambes.",
+"wiki": "Christina's World"
+},
+"p122": {
+"year": "1967",
+"story": "Une gerbe d’eau blanche jaillit d’une piscine californienne au pied d’une maison moderne, après un plongeon dont on ne voit pas l’auteur.",
+"wiki": "A Bigger Splash"
+},
+"p123": {
+"year": "1953",
+"story": "Le pape, assis sur son trône, crie, le visage déformé, derrière des traînées verticales qui ressemblent à un rideau ou à une cage.",
+"wiki": "Study after Velázquez's Portrait of Pope Innocent X"
+},
+"p124": {
+"year": "1871",
+"story": "La mère du peintre, vêtue de noir, est assise de profil sur une chaise, les mains croisées, devant un mur gris et un rideau.",
+"wiki": "Whistler's Mother"
+},
+"p125": {
+"year": "1884",
+"story": "Une femme de la haute société parisienne pose de profil, en robe de soirée noire décolletée, la peau très pâle. Le tableau a fait scandale.",
+"wiki": "Madame X (Madame Pierre Gautreau)"
+},
+"p126": {
+"year": "1851",
+"story": "Debout dans une barque qui avance entre les glaces, George Washington traverse le fleuve avec ses soldats, la nuit de Noël 1776.",
+"wiki": "Washington Crossing the Delaware"
+},
+"p127": {
+"year": "1839",
+"story": "Un vieux navire de guerre, héros de Trafalgar, est remorqué par un petit remorqueur à vapeur vers la casse, au coucher du soleil.",
+"wiki": "The Fighting Temeraire"
+},
+"p128": {
+"year": "1844",
+"story": "Une locomotive surgit de la brume et de la pluie sur un pont au-dessus de la Tamise. Un lièvre court devant elle.",
+"wiki": "Rain, Steam and Speed – The Great Western Railway"
+},
+"p129": {
+"year": "1821",
+"story": "Une charrette tirée par des chevaux traverse un gué près d’une ferme, dans la campagne anglaise du Suffolk, sous un ciel nuageux.",
+"wiki": "The Hay Wain"
+},
+"p130": {
+"year": "1781",
+"story": "Une femme endormie est renversée sur son lit. Un démon est assis sur sa poitrine et une tête de cheval aux yeux vides surgit des rideaux.",
+"wiki": "The Nightmare"
+},
+"p131": {
+"year": "1851–1852",
+"story": "L’héroïne de Hamlet flotte, noyée, sur le dos dans une rivière, les mains ouvertes, au milieu de fleurs et de plantes peintes avec précision.",
+"wiki": "Ophelia (painting)"
+},
+"p132": {
+"year": "1888",
+"story": "Une jeune femme en robe blanche est assise dans une barque, une chaîne à la main, et descend la rivière vers Camelot.",
+"wiki": "The Lady of Shalott (painting)"
+},
+"p133": {
+"year": "1895",
+"story": "Une femme endormie, lovée sur un banc de marbre, porte une robe orange transparente. La mer scintille derrière elle.",
+"wiki": "Flaming June"
+},
+"p134": {
+"year": "1879",
+"story": "Vénus nue se tient sur une coquille tirée par des dauphins, entourée de nymphes, de tritons et d’amours qui volent.",
+"wiki": "The Birth of Venus (Bouguereau)"
+},
+"p135": {
+"year": "1880–1891",
+"story": "Des cosaques éclatent de rire en rédigeant une réponse insultante au sultan ottoman qui les sommait de se soumettre.",
+"wiki": "Reply of the Zaporozhian Cossacks"
+},
+"p136": {
+"year": "1870–1873",
+"story": "Onze hommes épuisés, harnachés à des cordes, tirent une péniche le long de la Volga sous un soleil écrasant.",
+"wiki": "Barge Haulers on the Volga"
+},
+"p137": {
+"year": "1850",
+"story": "Des naufragés accrochés à un mât brisé affrontent des vagues gigantesques au lever du soleil, dans une lumière dorée.",
+"wiki": "The Ninth Wave"
+},
+"p138": {
+"year": "1830–1833",
+"story": "Pendant l’éruption du Vésuve, les habitants de Pompéi fuient sous une pluie de cendres et de feu, tandis que les statues s’effondrent.",
+"wiki": "The Last Day of Pompeii"
+},
+"p139": {
+"year": "1889",
+"story": "Quatre oursons jouent sur un arbre tombé dans une forêt de pins baignée par la brume du matin.",
+"wiki": "Morning in a Pine Forest"
+},
+"p140": {
+"year": "1880",
+"story": "Une barque approche d’une île rocheuse plantée de cyprès, au milieu d’une eau sombre. Une silhouette blanche se tient debout près d’un cercueil.",
+"wiki": "Isle of the Dead (painting)"
+},
+"p141": {
+"year": "1808–1810",
+"story": "Un minuscule moine se tient sur une dune face à une mer sombre et à un immense ciel vide.",
+"wiki": "The Monk by the Sea"
+},
+"p142": {
+"year": "1823–1824",
+"story": "Des plaques de glace se dressent comme une pyramide brisée dans l’Arctique. On aperçoit l’épave d’un navire écrasé.",
+"wiki": "The Sea of Ice"
+},
+"p143": {
+"year": "1901",
+"story": "Une foule d’ouvriers et de paysans avance vers le spectateur en plein soleil, menée par deux hommes et une femme portant un enfant.",
+"wiki": "The Fourth Estate"
+},
+"p144": {
+"year": "1859",
+"story": "Un jeune homme en cape embrasse passionnément une jeune femme en robe de soie bleue, dans l’escalier d’un château médiéval.",
+"wiki": "The Kiss (Hayez)"
+},
+"p145": {
+"year": "1914",
+"story": "Une fillette fait rouler un cerceau dans une rue déserte bordée d’arcades, vers l’ombre d’une statue. Une roulotte vide est garée.",
+"wiki": "Mystery and Melancholy of a Street"
+},
+"p146": {
+"year": "1917",
+"story": "Une femme nue allongée sur un drap rouge, au corps allongé et doré, regarde le spectateur. Il a été l’un des tableaux les plus chers du monde.",
+"wiki": "Nu couché (Modigliani)"
+},
+"p147": {
+"year": "1637–1638",
+"story": "Des bergers déchiffrent l’inscription d’un tombeau dans un paysage idyllique : « Et in Arcadia ego », la mort est présente même au paradis.",
+"wiki": "Et in Arcadia ego (Poussin)"
+},
+"p148": {
+"year": "1636–1638",
+"story": "Un joueur sort un as caché dans sa ceinture pour duper un jeune homme naïf, tandis qu’une courtisane et une servante échangent des regards complices.",
+"wiki": "The Cheat with the Ace of Diamonds"
+},
+"p149": {
+"year": "1640–1645",
+"story": "Marie-Madeleine, assise dans la pénombre, méditant devant la flamme d’une bougie, pose la main sur un crâne.",
+"wiki": "Magdalene with the Smoking Flame"
+},
+"p150": {
+"year": "1701",
+"story": "Le roi pose debout en grand manteau d’hermine bleu fleurdelisé, la main sur son sceptre, montrant ses jambes de danseur.",
+"wiki": "Portrait of Louis XIV"
+},
+"p151": {
+"year": "1767",
+"story": "Une jeune femme en robe rose se balance dans un jardin et lance son soulier en l’air, sous le regard de son amant caché dans les buissons.",
+"wiki": "The Swing (Fragonard)"
+},
+"p152": {
+"year": "1717",
+"story": "Des couples élégants se préparent à embarquer pour l’île de l’amour, dans un paysage doré, accompagnés d’amours qui volent.",
+"wiki": "The Embarkation for Cythera"
+},
+"p153": {
+"year": "1718–1719",
+"story": "Un comédien vêtu de blanc se tient debout, les bras ballants, face au spectateur, l’air rêveur. Derrière lui, d’autres acteurs tirent un âne.",
+"wiki": "Pierrot (Watteau)"
+},
+"p154": {
+"year": "1784",
+"story": "Trois frères romains jurent sur les épées que leur tend leur père de se battre pour Rome, tandis que les femmes de la famille pleurent.",
+"wiki": "Oath of the Horatii"
+},
+"p155": {
+"year": "1801",
+"story": "Napoléon, sur un cheval cabré, montre le sommet des Alpes, sa cape gonflée par le vent. Les noms d’Hannibal et de Charlemagne sont gravés sur les rochers.",
+"wiki": "Napoleon Crossing the Alps"
+},
+"p156": {
+"year": "1800",
+"story": "Une jeune femme en robe blanche à l’antique est allongée sur une méridienne, pieds nus, dans un décor dépouillé.",
+"wiki": "Portrait of Madame Récamier"
+},
+"p157": {
+"year": "1862",
+"story": "Dans un tableau rond, des dizaines de femmes nues se prélassent dans un harem. Au premier plan, l’une d’elles joue du luth, de dos.",
+"wiki": "The Turkish Bath"
+},
+"p158": {
+"year": "1827",
+"story": "Allongé sur un lit, un roi assyrien assiégé regarde ses serviteurs tuer ses femmes et ses chevaux avant que tout ne brûle.",
+"wiki": "The Death of Sardanapalus"
+},
+"p159": {
+"year": "1834",
+"story": "Trois femmes algériennes richement vêtues sont assises dans une pièce aux tapis colorés, servies par une domestique noire.",
+"wiki": "The Women of Algiers"
+},
+"p160": {
+"year": "1849–1850",
+"story": "Les habitants d’un village du Jura assistent à un enterrement autour d’une fosse. Le tableau, immense, montre des gens ordinaires.",
+"wiki": "A Burial At Ornans"
+},
+"p161": {
+"year": "1855",
+"story": "Courbet se représente en train de peindre un paysage, entouré d’un modèle nu, d’un enfant et de ses amis, comme Baudelaire, et de figures de la société.",
+"wiki": "The Painter's Studio"
+},
+"p162": {
+"year": "1843–1845",
+"story": "Courbet se peint les yeux écarquillés, les mains dans les cheveux, comme s’il allait sortir du tableau.",
+"wiki": "The Desperate Man"
+},
+"p163": {
+"year": "1857",
+"story": "Trois paysannes courbées ramassent les épis restés au sol après la moisson, tandis qu’au loin s’élèvent de grandes meules.",
+"wiki": "The Gleaners"
+},
+"p164": {
+"year": "1857–1859",
+"story": "Au coucher du soleil, un couple de paysans interrompt son travail dans un champ pour prier, en entendant sonner la cloche du village.",
+"wiki": "The Angelus (painting)"
+},
+"p165": {
+"year": "1866",
+"story": "Un jeune garçon de la garde impériale, en pantalon rouge, joue du fifre sur un fond gris uni, sans décor.",
+"wiki": "The Fifer"
+},
+"p166": {
+"year": "1868–1869",
+"story": "Trois personnages se tiennent sur un balcon aux grilles vertes, dont la peintre Berthe Morisot, assise, le regard perdu.",
+"wiki": "The Balcony (Manet)"
+},
+"p167": {
+"year": "1567",
+"story": "Des paysans font la fête dans une grange. La mariée est assise sous une tenture verte, tandis que deux hommes portent des plats de bouillie.",
+"wiki": "The Peasant Wedding"
+},
+"p168": {
+"year": "1565",
+"story": "Des chasseurs reviennent au village avec leurs chiens dans un paysage enneigé, tandis que des patineurs s’amusent sur les étangs gelés.",
+"wiki": "The Hunters in the Snow"
+},
+"p169": {
+"year": "vers 1560",
+"story": "Un laboureur, un berger et un pêcheur poursuivent leur travail sans voir, dans un coin de la mer, les jambes d’Icare qui vient de tomber.",
+"wiki": "Landscape with the Fall of Icarus"
+},
+"p170": {
+"year": "1559",
+"story": "Un village rempli de personnages illustre plus d’une centaine de proverbes flamands, comme se taper la tête contre un mur.",
+"wiki": "Netherlandish Proverbs"
+},
+"p171": {
+"year": "1797–1800",
+"story": "Une femme nue est allongée sur des coussins, les mains derrière la tête, et regarde le spectateur. Goya en a peint une version habillée.",
+"wiki": "La maja desnuda"
+},
+"p172": {
+"year": "1800–1801",
+"story": "Le roi d’Espagne pose avec sa famille, couverte de bijoux et de décorations. Goya s’est peint dans l’ombre, devant une toile.",
+"wiki": "Charles IV of Spain and His Family"
+},
+"p173": {
+"year": "1500",
+"story": "Dürer se peint de face, avec de longs cheveux bouclés et un manteau de fourrure, la main sur la poitrine, comme une figure du Christ.",
+"wiki": "Self-Portrait (Dürer, Munich)"
+},
+"p174": {
+"year": "1502",
+"story": "Un jeune lièvre accroupi, peint à l’aquarelle poil par poil. On voit le reflet d’une fenêtre dans son œil.",
+"wiki": "Young Hare"
+},
+"p175": {
+"year": "1668",
+"story": "Un fils en haillons s’agenouille devant son vieux père, qui pose les mains sur ses épaules pour le pardonner, sous le regard du frère aîné.",
+"wiki": "The Return of the Prodigal Son (Rembrandt)"
+},
+"p176": {
+"year": "1660–1661",
+"story": "La ville de Delft vue depuis l’autre rive d’un canal, sous un grand ciel nuageux. Le soleil éclaire les toits au loin.",
+"wiki": "View of Delft"
+},
+"p177": {
+"year": "1666–1668",
+"story": "Un peintre vu de dos peint une jeune femme déguisée en muse de l’Histoire, devant une grande carte des Pays-Bas. Un rideau s’ouvre sur la scène.",
+"wiki": "The Art of Painting"
+},
+"p178": {
+"year": "1654",
+"story": "Un petit chardonneret est perché sur sa mangeoire accrochée à un mur clair, retenu par une fine chaînette.",
+"wiki": "The Goldfinch (painting)"
+},
+"p179": {
+"year": "1538",
+"story": "Une jeune femme nue est allongée sur un lit et regarde le spectateur. Au fond, deux servantes cherchent des vêtements dans un coffre.",
+"wiki": "Venus of Urbino"
+},
+"p180": {
+"year": "1563",
+"story": "Un festin vénitien somptueux réunit plus de cent personnages, au milieu desquels le Christ transforme l’eau en vin. C’est le plus grand tableau du Louvre.",
+"wiki": "The Wedding at Cana"
+},
+"p181": {
+"year": "1506–1508",
+"story": "Un jeune homme debout et une femme qui allaite un enfant se trouvent dans un paysage, tandis qu’un éclair traverse le ciel d’orage. Son sens reste mystérieux.",
+"wiki": "The Tempest (Giorgione)"
+},
+"p182": {
+"year": "1596",
+"story": "Un jeune dieu du vin, couronné de feuilles de vigne et à demi allongé, tend une coupe de vin au spectateur. Une corbeille de fruits est posée devant lui.",
+"wiki": "Bacchus (Caravaggio)"
+},
+"p183": {
+"year": "1599",
+"story": "Une corbeille de raisins, pommes et figues posée au bord d’une table, sur un fond clair. Certaines feuilles sont flétries et un fruit est véreux.",
+"wiki": "Basket of Fruit (Caravaggio)"
+},
+"p184": {
+"year": "1597",
+"story": "Sur un bouclier rond, la tête de Méduse aux cheveux de serpents crie au moment où elle vient d’être tranchée.",
+"wiki": "Medusa (Caravaggio)"
+},
+"p185": {
+"year": "1598–1599",
+"story": "Une jeune femme tranche la gorge d’un général assyrien endormi, avec une expression de dégoût, aidée par une vieille servante.",
+"wiki": "Judith Beheading Holofernes (Caravaggio)"
+},
+"p186": {
+"year": "1512",
+"story": "La Vierge, l’Enfant dans les bras, descend des nuages entre deux saints. En bas, deux petits anges accoudés la regardent.",
+"wiki": "Sistine Madonna"
+},
+"p187": {
+"year": "1483–1486",
+"story": "La Vierge, Jésus enfant, Jean-Baptiste et un ange se trouvent dans une grotte aux rochers fantastiques, baignés d’une lumière douce.",
+"wiki": "Virgin of the Rocks"
+},
+"p188": {
+"year": "1472–1475",
+"story": "Dans un jardin, l’ange Gabriel, agenouillé, annonce à la Vierge, assise devant un pupitre, qu’elle sera la mère du Christ.",
+"wiki": "Annunciation (Leonardo)"
+},
+"p189": {
+"year": "vers 1500",
+"story": "Le Christ, de face, lève la main droite pour bénir et tient un globe de cristal. C’est le tableau le plus cher jamais vendu.",
+"wiki": "Salvator Mundi (Leonardo)"
+},
+"p190": {
+"year": "1536–1541",
+"story": "Sur le mur de l’autel de la chapelle Sixtine, le Christ juge l’humanité. Les élus montent au ciel, tandis que les damnés sont précipités en enfer.",
+"wiki": "The Last Judgment (Michelangelo)"
+},
+"p191": {
+"year": "1586–1588",
+"story": "Deux saints déposent le corps d’un comte dans sa tombe devant des nobles de Tolède, tandis qu’au-dessus le ciel s’ouvre pour accueillir son âme.",
+"wiki": "The Burial of the Count of Orgaz"
+},
+"p192": {
+"year": "1596–1600",
+"story": "La ville de Tolède est dominée par un ciel d’orage sombre et tourmenté, avec des collines d’un vert intense.",
+"wiki": "View of Toledo"
+},
+"p193": {
+"year": "vers 1831",
+"story": "Une vague géante aux crêtes en griffes menace trois barques de pêcheurs, avec le mont Fuji tout petit à l’arrière-plan.",
+"wiki": "The Great Wave off Kanagawa"
+},
+"p194": {
+"year": "1888",
+"story": "Un pont-levis de bois enjambe un canal près d’Arles. Des lavandières travaillent au bord de l’eau, et une charrette traverse le pont.",
+"wiki": "Langlois Bridge at Arles"
+},
+"p195": {
+"year": "1893",
+"story": "Une mère lave les pieds de sa petite fille assise sur ses genoux, au-dessus d’une bassine. Le point de vue en plongée rappelle les estampes japonaises.",
+"wiki": "The Child's Bath"
+},
+"p196": {
+"year": "1872",
+"story": "Une jeune femme veille sur son bébé endormi dans un berceau voilé de mousseline. Le modèle est la sœur de la peintre.",
+"wiki": "The Cradle (Morisot)"
+},
+"p197": {
+"year": "1432",
+"story": "Au centre de ce grand retable de Gand, des saints, des prophètes et des anges convergent vers un agneau sur un autel, symbole du Christ.",
+"wiki": "Ghent Altarpiece"
+},
+"p198": {
+"year": "1435–1460",
+"story": "Des cavaliers en armure s’affrontent avec de longues lances, sur des chevaux qui ressemblent à des jouets, dans une perspective savante.",
+"wiki": "The Battle of San Romano"
+},
+"p199": {
+"year": "1475–1478",
+"story": "Le corps du Christ, allongé sur une dalle, est vu depuis les pieds, dans un raccourci saisissant. Trois personnages le pleurent.",
+"wiki": "Lamentation of Christ (Mantegna)"
+}
+});
