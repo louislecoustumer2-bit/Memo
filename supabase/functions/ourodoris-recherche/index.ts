@@ -66,7 +66,7 @@ async function youtube(q: string) {
 // sinon on répond « non configuré » et l'appli propose de coller un lien Spotify.
 let jeton = { v: "", fin: 0 };
 async function jetonSpotify() {
-  const id = Deno.env.get("SPOTIFY_CLIENT_ID"), secret = Deno.env.get("SPOTIFY_CLIENT_SECRET");
+  const id = (Deno.env.get("SPOTIFY_CLIENT_ID") || "").replace(/[\s"']/g, ""), secret = (Deno.env.get("SPOTIFY_CLIENT_SECRET") || "").replace(/[\s"']/g, "");
   if (!id || !secret) return "";
   if (jeton.v && Date.now() < jeton.fin) return jeton.v;
   const r = await fetch("https://accounts.spotify.com/api/token", {
@@ -74,7 +74,14 @@ async function jetonSpotify() {
     headers: { "content-type": "application/x-www-form-urlencoded", authorization: "Basic " + btoa(id + ":" + secret) },
     body: "grant_type=client_credentials", signal: AbortSignal.timeout(8000),
   });
-  if (!r.ok) throw new Error("Spotify refuse la connexion (" + r.status + ")");
+  if (!r.ok) {
+    let why = "";
+    try { const e = await r.json(); why = String(e.error || "") + (e.error_description ? " : " + e.error_description : ""); } catch (_) { /* rien */ }
+    const conseil = !/^[0-9a-f]{32}$/i.test(id) || !/^[0-9a-f]{32}$/i.test(secret)
+      ? " — un des deux codes n’a pas la forme attendue (32 caractères 0-9 a-f) : vérifie qu’ils ne sont pas inversés ou tronqués"
+      : "";
+    throw new Error("Spotify refuse la connexion (" + r.status + (why ? ", " + why : "") + ")" + conseil);
+  }
   const j = await r.json();
   jeton = { v: j.access_token, fin: Date.now() + (Number(j.expires_in) - 60) * 1000 };
   return jeton.v;
