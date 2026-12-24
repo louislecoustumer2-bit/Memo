@@ -1713,10 +1713,52 @@ function cardHint(){
   if(!cardReader||!c||swiping)return;
   const k=cur();
   if(k.pick!=null)return;
+  if(isLanguis&&!k.pair){lgHint(c,k);return}
   const pair=k.pair||hintPair(c,it.r);
   if(!pair){toast('Pas de deuxième réponse comparable. Retourne la carte pour voir la solution.');return}
   k.on=false;k.pair=pair;k.opts=pair.options;render({focus:true});
 }
+
+/* Languis : l'indice propose la traduction française des mots en gras du recto (et une traduction voisine comme leurre). */
+const LG_BOLD=/[\u{1D400}-\u{1D7FF}](?:[\u{1D400}-\u{1D7FF}\u0300-\u036f\s'’.-]*[\u{1D400}-\u{1D7FF}\u0300-\u036f])?/u;
+const lgPlain=t=>String(t||'').normalize('NFKC').normalize('NFC').replace(/\s+/g,' ').trim();
+const lgHasBold=sd=>Array.isArray(sd&&sd.r)&&sd.r.some(x=>String(x[1]).charAt(0)==='b');
+function lgWord(c){
+  if(lgHasBold(c.f))return qAns(c.f);
+  const m=LG_BOLD.exec(String(c.f&&c.f.t||''))||LG_BOLD.exec(String(c.b&&c.b.t||''));
+  return m?lgPlain(m[0]):''}
+const lgTrMemo=new WeakMap();
+function lgBackTr(c){const b=c.b||{};if(lgTrMemo.has(b))return lgTrMemo.get(b);
+  const t=String(b.t||'');let end=-1,tr='';
+  if(lgHasBold(b)){let pos=0;for(const [x,k] of b.r){if(String(k).charAt(0)==='b'){end=pos+x.length;break}pos+=x.length}}
+  if(end<0){const m=LG_BOLD.exec(t);if(m)end=m.index+m[0].length}
+  if(end>=0){const m=/^\s*\(([^()]{1,80})\)/.exec(t.slice(end));if(m)tr=lgPlain(m[1])}
+  lgTrMemo.set(b,tr);return tr}
+const lgFrom=c=>{const d=M.deck.get(c.deck);const l=setLang(d);return l&&l!=='fr'?l:'en'};
+const lgCacheKey=(c,w)=>'lgtr:'+lgFrom(c)+':'+w.toLowerCase();
+function lgKnownTr(c){const t=lgBackTr(c);if(t)return t;const w=lgWord(c);if(!w)return '';try{return localStorage.getItem(lgCacheKey(c,w))||''}catch(e){return ''}}
+function lgDecoy(c,tr,word){
+  const key=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(),k0=key(tr),wc=tr.split(' ').length,w0=key(word||'');
+  const pool=[];
+  for(const scope of [x=>x.deck===c.deck,x=>x.deck!==c.deck]){
+    for(const x of M.cards.values()){if(x.id===c.id||!scope(x))continue;const t=lgKnownTr(x);if(!t)continue;const kt=key(t);
+      if(kt===k0||kt.includes(k0)||k0.includes(kt)||key(lgWord(x))===w0)continue;
+      pool.push({t,sc:(t.split(' ').length===wc?6:0)-Math.abs(t.length-tr.length)/3+(/^[A-ZÀ-Þ]/.test(t)===/^[A-ZÀ-Þ]/.test(tr)?1:0)+Math.random()*3})}
+    if(pool.length>=8)break}
+  pool.sort((a,b)=>b.sc-a.sc);const top=pool.slice(0,12);
+  return top.length?top[Math.floor(Math.random()*top.length)].t:''}
+async function lgHint(c,k){
+  const word=lgWord(c);let tr=lgKnownTr(c);
+  if(!tr&&word){
+    if(!navigator.onLine){toast('Pas de traduction pour cette carte hors connexion.');return}
+    toast('Traduction de « '+word+' »…');
+    try{tr=lgPlain(await vTranslate(word,lgFrom(c)))}catch(e){tr=''}
+    if(tr&&tr.toLowerCase()!==word.toLowerCase()){try{localStorage.setItem(lgCacheKey(c,word),tr)}catch(e){}}else tr=''}
+  if(!tr){toast(word?'Traduction introuvable pour le moment. Retourne la carte pour voir la solution.':'Mets le mot en gras au recto pour avoir sa traduction en indice.');return}
+  const s=session;if(!s||s.cur!==k||k.pick!=null||(s.queue[s.i]||{}).c!==c.id)return;
+  const good={t:tr,ok:true},bad=lgDecoy(c,tr,word);
+  const pair={prompt:(word?'« '+word+' » en français :':'En français :'),options:bad?shuffle([good,{t:bad,ok:false}]):[good]};
+  k.on=false;k.pair=pair;k.opts=pair.options;render({focus:true})}
 
 function vStudy(){
   const s=session;while(s.i<s.queue.length&&!M.cards.get(s.queue[s.i].c))s.i++;
@@ -2544,7 +2586,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-24q';
+const MEMO_V='2026-12-24r';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
