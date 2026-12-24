@@ -9,7 +9,8 @@
 <meta name="theme-color" content="#0B6B4F">
 <meta name="apple-mobile-web-app-title" content="">
 <script>
-const requestedApp = new URLSearchParams(location.search).get('app');
+const pathApp = (location.pathname.match(/\/(memoris|languis|artis)\/(?:index\.html)?$/)||[])[1];
+const requestedApp = pathApp || new URLSearchParams(location.search).get('app');
 const appId = ['languis','artis'].includes(requestedApp) ? requestedApp : 'memoris';
 const appName = appId[0].toUpperCase()+appId.slice(1);
 const isArtis = appId === 'artis';
@@ -2373,7 +2374,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-24c';
+const MEMO_V='2026-12-24d';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -2419,9 +2420,9 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     setInterval(()=>{if(document.visibilityState==='visible')this.run()},hasReels?30000:60000)},
   start(){if(!this.user)return;const m=this.meta;if(m.uid!==this.user.id){Object.assign(m,this.blank(),{uid:this.user.id});this.linking=true;this.saveMeta()}this.run()},
   signIn(){if(!this.sb)return;
-    try{if(hasReels)sessionStorage.setItem('lr-oauth',appId+'|'+Date.now());else sessionStorage.removeItem('lr-oauth')}
+    try{sessionStorage.setItem('lr-oauth',appId+'|'+Date.now())}
     catch(e){if(hasReels){toast('Utilise le code par e-mail pour te connecter.');return}}
-    this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('./',location.href).href,queryParams:{prompt:'select_account'}}}).then(r=>{if(r&&r.error)toast('Connexion Google impossible : '+r.error.message)}).catch(()=>toast('Connexion Google impossible pour le moment.'))},
+    this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('./',document.baseURI).href,queryParams:{prompt:'select_account'}}}).then(r=>{if(r&&r.error)toast('Connexion Google impossible : '+r.error.message)}).catch(()=>toast('Connexion Google impossible pour le moment.'))},
   async signOut(){if(!this.sb)return;try{await this.sb.auth.signOut({scope:'local'})}catch(e){}this.user=null;this.lcApproved=false;this.lcAsked=false;Object.assign(this.meta,this.blank());this.saveMeta();if(!hasReels)for(const h of this.hooks)try{h.reset()}catch(e){}this.state='out';this.paint()},
   async run(){
     if(!this.user||!this.sb||!this.meta)return;if(this.busy){this.again=true;return}

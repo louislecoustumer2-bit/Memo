@@ -7,7 +7,6 @@
 <meta name="description" content="Ouvre Memoris, Languis, Artis ou Cookis.">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-title" content="Ourodoris">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <script>
@@ -20,11 +19,12 @@ if (query.has('code') || query.has('error') || fragment.has('access_token') || f
     const parts=(sessionStorage.getItem('lr-oauth')||'').split('|');
     const started=Number(parts.pop());
     sessionStorage.removeItem('lr-oauth');
-    if(Date.now()-started<15*60*1000 && started<=Date.now())target=parts[0]==='artis'?'artis':'languis';
+    if(Date.now()-started<15*60*1000 && started<=Date.now()&&['memoris','languis','artis'].includes(parts[0]))target=parts[0];
   }catch(e){}
-  if(target)query.set('app',target);
-  location.replace('./app.html'+(target?'?'+query.toString():location.search)+location.hash);
+  location.replace('./'+(target||'memoris')+'/'+location.search+location.hash);
 }
+// Seule l'adresse …/ourodoris/ s'installe : la racine du site englobe toutes les applis et empêcherait de les installer à part.
+if (/\/ourodoris\/(index\.html)?$/.test(location.pathname)) { const l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest'; document.head.appendChild(l); }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 <style>
@@ -106,24 +106,24 @@ dialog#inst::backdrop{background:#000a}
 <path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
 </symbol></svg>
 <nav aria-label="Applications">
-  <a class="memoris" href="./app.html?app=memoris"><img src="memoris.svg" alt=""><span>Memoris<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
-  <a class="languis" href="./app.html?app=languis"><img src="languis.svg" alt=""><span>Languis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
-  <a class="artis" href="./app.html?app=artis"><img src="artis.svg" alt=""><span>Artis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
-  <a class="cookis" href="./cookis.html"><img src="cookis.svg" alt=""><span>Cookis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="memoris" href="./memoris/"><img src="memoris.svg" alt=""><span>Memoris<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="languis" href="./languis/"><img src="languis.svg" alt=""><span>Languis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="artis" href="./artis/"><img src="artis.svg" alt=""><span>Artis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="cookis" href="./cookis/"><img src="cookis.svg" alt=""><span>Cookis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </nav>
 <button class="inst-open" type="button" id="inst-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>Installer les applis</button>
 </main>
 <dialog id="inst" aria-labelledby="inst-t"><div class="ib">
 <h2 id="inst-t">Installer les applis</h2>
-<p>Chaque appli s’installe à part, avec son icône. Ouvre-la, puis :</p>
+<p>Chaque appli s’installe à part, avec son icône. Si tu avais déjà installé Mémo, Ourodoris ou une appli, <b>supprime d’abord ces anciennes icônes</b>. Ensuite, ouvre chaque appli ci-dessous, puis :</p>
 <div class="ihow" id="how-ios" hidden><b>iPhone, dans Safari :</b> touche <b>Partager</b> (le carré avec une flèche), puis <b>Sur l’écran d’accueil</b>.<br><b>Dans Chrome :</b> touche <b>Partager</b> ou <b>⋯</b>, puis <b>Ajouter à l’écran d’accueil</b>.</div>
 <div class="ihow" id="how-other"><b>Android ou ordinateur (Chrome, Edge) :</b> ouvre le menu <b>⋮</b>, puis <b>Installer l’appli</b> ou <b>Ajouter à l’écran d’accueil</b>.</div>
 <div class="ilist">
-<div class="irow"><img src="memoris.svg" alt=""><div><b>Memoris</b><small>Flashcards et articles</small></div><button type="button" data-go="./app.html?app=memoris">Ouvrir</button></div>
-<div class="irow"><img src="languis.svg" alt=""><div><b>Languis</b><small>Vidéos pour apprendre les langues</small></div><button type="button" data-go="./app.html?app=languis">Ouvrir</button></div>
-<div class="irow"><img src="artis.svg" alt=""><div><b>Artis</b><small>Films, livres et tableaux</small></div><button type="button" data-go="./app.html?app=artis">Ouvrir</button></div>
-<div class="irow"><img src="cookis.svg" alt=""><div><b>Cookis</b><small>Recettes et liste de courses</small></div><button type="button" data-go="./cookis.html">Ouvrir</button></div>
-<div class="irow"><img src="icon.svg" alt=""><div><b>Ourodoris</b><small>Cette page d’accueil, qui ouvre les quatre applis</small></div><button type="button" class="primary" id="inst-hub" hidden>Installer</button></div>
+<div class="irow"><img src="memoris.svg" alt=""><div><b>Memoris</b><small>Flashcards et articles</small></div><button type="button" data-go="./memoris/">Ouvrir</button></div>
+<div class="irow"><img src="languis.svg" alt=""><div><b>Languis</b><small>Vidéos pour apprendre les langues</small></div><button type="button" data-go="./languis/">Ouvrir</button></div>
+<div class="irow"><img src="artis.svg" alt=""><div><b>Artis</b><small>Films, livres et tableaux</small></div><button type="button" data-go="./artis/">Ouvrir</button></div>
+<div class="irow"><img src="cookis.svg" alt=""><div><b>Cookis</b><small>Recettes et liste de courses</small></div><button type="button" data-go="./cookis/">Ouvrir</button></div>
+<div class="irow"><img src="icon.svg" alt=""><div><b>Ourodoris</b><small>Cette page d’accueil, qui ouvre les quatre applis</small></div><button type="button" data-go="./ourodoris/">Ouvrir</button><button type="button" class="primary" id="inst-hub" hidden>Installer</button></div>
 </div>
 <p id="inst-note" hidden>Sur iPhone, chaque appli installée garde ses données à part : connecte-toi avec Google dans chacune pour tout retrouver.</p>
 <div class="row"><button type="button" class="primary" id="inst-close">Fermer</button></div>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memoris</title><meta name="theme-color" content="#0B6B4F"><meta name="apple-mobile-web-app-title" content="Memoris">
+<link rel="manifest" href="memoris.webmanifest"><link rel="icon" href="memoris.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="memoris-180.png">
+</head><body style="margin:0;background:#EEF2EF">
+<script>
+/* Memoris a sa propre adresse pour pouvoir s'installer à part sur l'écran d'accueil.
+   Cette page charge le code commun (app.html) sans le recopier : toute modification de app.html s'applique ici aussi. */
+fetch('app.html',{cache:'no-cache',credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()})
+  .then(h=>{h=h.replace(/<head>/i,'<head><base href="../">');document.open();document.write(h);document.close()})
+  .catch(()=>location.replace('../app.html?app=memoris'));
+</script>
+</body></html>

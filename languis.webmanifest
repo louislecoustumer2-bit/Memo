@@ -3,8 +3,8 @@
   "short_name": "Languis",
   "description": "Flashcards, extraits vidéos et articles",
   "lang": "fr",
-  "start_url": "./app.html?app=languis",
-  "scope": "./",
+  "start_url": "./languis/",
+  "scope": "./languis/",
   "display": "standalone",
   "background_color": "#FFF8EB",
   "theme_color": "#FF9900",
@@ -31,5 +31,5 @@
       "type": "image/svg+xml"
     }
   ],
-  "id": "./app.html?app=languis"
+  "id": "./languis/"
 }

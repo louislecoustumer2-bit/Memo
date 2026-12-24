@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cookis</title><meta name="theme-color" content="#a74730"><meta name="apple-mobile-web-app-title" content="Cookis">
+<link rel="manifest" href="cookis.webmanifest"><link rel="icon" href="cookis.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="cookis-180.png">
+</head><body style="margin:0;background:#fcfaf6">
+<script>
+/* Cookis a sa propre adresse pour pouvoir s'installer à part sur l'écran d'accueil.
+   Cette page charge le code commun (cookis.html) sans le recopier : toute modification de cookis.html s'applique ici aussi. */
+fetch('cookis.html',{cache:'no-cache',credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()})
+  .then(h=>{h=h.replace(/<head>/i,'<head><base href="../">');document.open();document.write(h);document.close()})
+  .catch(()=>location.replace('../cookis.html'));
+</script>
+</body></html>

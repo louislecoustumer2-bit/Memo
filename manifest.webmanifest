@@ -3,8 +3,8 @@
   "short_name": "Ourodoris",
   "description": "Ouvre Memoris, Languis, Artis et Cookis",
   "lang": "fr",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "./ourodoris/",
+  "scope": "./ourodoris/",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
@@ -31,5 +31,5 @@
       "type": "image/svg+xml"
     }
   ],
-  "id": "./"
+  "id": "./ourodoris/"
 }
