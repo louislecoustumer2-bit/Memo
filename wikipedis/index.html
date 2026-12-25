@@ -78,6 +78,8 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 .fig{margin:10px auto 16px;display:grid;justify-items:center;gap:6px}
 .fig img{max-width:100%;max-height:420px;border-radius:10px}
 .fig figcaption{font-size:.84rem;color:var(--muted);text-align:center;max-width:60ch}
+.fiche.solo{grid-template-columns:minmax(0,820px);justify-content:center}
+.pfig{margin:16px auto 22px;clear:both}.pfig img{cursor:zoom-in}
 .ilinks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .ilinks a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;font-weight:650;font-size:.92rem;background:var(--soft)}
 .ilinks a:hover{border-color:var(--accent-2)}
@@ -325,16 +327,15 @@ function blocksHTML(blocks){let body='';
     else if(b.t==='p')body+='<p>'+runs(b)+'</p>';
     else if(b.t==='ln'){const href=b.k==='art'?'#'+b.v:b.v,ext=b.k!=='art';body+='<div class="ilinks"><a href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(b.x||b.v)+(ext?' ↗':'')+'</a></div>'}}
   return body.replace(/<\/div><div class="ilinks">/g,'')}
-function viewPerson(x){const pt=portraitOf(x),body=blocksHTML(x.p.blocks);
+/* Une seule image par personne : son portrait, sous le titre. Les autres illustrations des données ne sont pas affichées ici. */
+function viewPerson(x){const pt=portraitOf(x),im=imgOf(x),body=blocksHTML((x.p.blocks||[]).filter(b=>b.t!=='img'));
   const ws=[];const seen=new Set();for(const m of x.p.makers||[])for(const w of byMaker.get(key(m))||[])if(!seen.has(w.id)){seen.add(w.id);ws.push(w)}
   const source=pt.src?'<a href="'+esc(pt.src)+'" target="_blank" rel="noopener">Source ↗</a>':'';
   const license=pt.license?' · <a href="https://creativecommons.org/licenses/by-sa/'+pt.license+'/" target="_blank" rel="noopener">CC BY-SA '+pt.license+'</a>':'';
   const caption=esc(pt.cap).replace(/, CC BY-SA [34]\.0\.$/,'.');
-  const box='<aside class="box person"><div class="bimg">'+coverHTML(x,true)+'</div>'
-    +'<div class="portrait-info note">'+(caption?'<p>'+caption+'</p>':'')+source+license+'</div>'
-    +'<dl><dt>Type</dt><dd>Personne</dd>'+(ws.length?'<dt>Dans Wikipedis</dt><dd>'+pl(ws.length,'œuvre')+'</dd>':'')+'</dl></aside>';
+  const fig=im&&im.u?'<figure class="fig pfig"><img src="'+esc(im.u)+'" alt="'+esc('Portrait de '+x.title)+'" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.hidden=true"><figcaption>'+[caption,source+license].filter(Boolean).join(' ')+'</figcaption></figure>':'';
   document.title=x.title+' · Wikipedis';
-  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche"><article class="f-main"><p class="f-kind">Personne</p><h1>'+esc(x.title)+'</h1>'+(x.sub?'<p class="f-sub">'+esc(x.sub)+'</p>':'')+body+'</article>'+box+'</div>'
+  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche solo"><article class="f-main"><p class="f-kind">Personne</p><h1>'+esc(x.title)+'</h1>'+(x.sub?'<p class="f-sub">'+esc(x.sub)+'</p>':'')+fig+body+'</article></div>'
     +relHTML(ws.length>1?'Ses œuvres dans Wikipedis':'Son œuvre dans Wikipedis',ws);
   look()}
 function viewEvent(x){const e=x.e,k=events.indexOf(x),im=e.img,near=(y,l)=>y?'<a href="#'+esc(y.id)+'"><small>'+l+' · '+esc(y.sub)+'</small>'+esc(y.title)+'</a>':'';
@@ -374,7 +375,7 @@ let qT=0;document.addEventListener('input',e=>{if(e.target.id==='q'||e.target.id
 document.addEventListener('click',e=>{
   const c=e.target.closest('.chip');if(c){st.f=c.dataset.f;st.lim=48;refreshList();return}
   if(e.target.closest('[data-more]')){st.lim+=48;const y=scrollY;refreshList();scrollTo(0,y);return}
-  const im=e.target.closest('.box .bimg img');if(im){const z=document.createElement('div');z.className='zoom';z.innerHTML='<img src="'+esc(im.currentSrc||im.src)+'" alt="">';z.onclick=()=>z.remove();document.body.append(z)}
+  const im=e.target.closest('.box .bimg img,.pfig img');if(im){const z=document.createElement('div');z.className='zoom';z.innerHTML='<img src="'+esc(im.currentSrc||im.src)+'" alt="">';z.onclick=()=>z.remove();document.body.append(z)}
   if(e.target.closest('.brand')&&cur===''){e.preventDefault();st.q='';st.f='all';st.lim=48;const a=$('#q');if(a)a.value='';viewList();scrollTo(0,0)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){const z=$('.zoom');if(z)z.remove()}});
 if(!works.length&&!people.length){main.innerHTML='<p class="empty">Wikipedis n’a pas pu se charger. Vérifie ta connexion puis recharge la page.</p>';return}
