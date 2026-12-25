@@ -4284,6 +4284,7 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
     for(let i=0;i<Math.max(L.length,Pt.length);i++){if(L[i])works.push(['livres',...L[i]]);if(Pt[i])works.push(['peinture',...Pt[i]])}
     for(const w of works){const pid=pOf.get(artNormalize(w[3]||''));if(pid){if(!byP.has(pid))byP.set(pid,[]);byP.get(pid).push(w)}}
     for(const pid of Object.keys(P).sort((a,b)=>(P[a].o||0)-(P[b].o||0))){const p=P[pid],B=(p.blocks||[]).map(b=>Object.assign({},b)),ws=byP.get(pid)||[];
+      if(p.portrait&&isUrl(p.portrait.v)&&!B.some(b=>b.t==='img'))B.unshift({t:'img',v:p.portrait.v,cap:p.portrait.cap||'',w:45});
       if(ws.length){let k=B.findIndex(b=>b.t==='h'&&/^voir aussi/i.test(b.x));if(k<0)k=B.length;
         B.splice(k,0,{t:'h',x:ws.length>1?'Ses œuvres dans Wikipedis':'Son œuvre dans Wikipedis'},...ws.map(w=>({t:'ln',k:'art',v:'wk-'+w[1],x:w[2]})))}
       const t=stamp();out.push({id:pid,v:1,title:p.title,blocks:B,created:t,updated:t,wk:true})}
@@ -6392,6 +6393,7 @@ function artTeachHTML(d){let h='';const s=d.stats;
 function wkPersonOf(maker){const P=window.wkPersons;if(!P||!maker)return null;const k=artNormalize(maker);
   for(const id in P)if((P[id].makers||[]).some(m=>artNormalize(m)===k))return Object.assign({id},P[id]);return null}
 function wkPersonHTML(p){const parts=String(p.title||'').split(' · ');let h='<section class="wk-person"><h3>Fiche de l’auteur '+artLink(wkUrl(p.id),'Wikipedis ↗','wk-tag')+'</h3><p class="wk-name">'+esc(parts[0])+'</p>'+(parts[1]?'<p class="art-idee" style="margin:0">'+esc(parts.slice(1).join(' · '))+'</p>':'');const wp=[];
+  const pt=p.portrait;if(pt&&isUrl(pt.v))h+='<figure class="wk-fig"><img src="'+esc(pt.v)+'" alt="'+esc('Portrait de '+parts[0])+'" loading="lazy" referrerpolicy="no-referrer">'+(pt.cap?'<figcaption>'+esc(pt.cap)+'</figcaption>':'')+'</figure>';
   for(const b of p.blocks||[]){
     if(b.t==='h'){if(/^voir aussi/i.test(b.x))break;h+='<h4>'+esc(b.x)+'</h4>'}
     else if(b.t==='p')h+='<p class="art-desc">'+richHTML({t:b.x,r:b.r})+'</p>';
