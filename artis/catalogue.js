@@ -4512,3 +4512,2558 @@ Object.assign(window.artCatalogue, {
 "insp": "Pier Paolo Pasolini cadre la mort du héros de « Mamma Roma » (1962) comme ce tableau ; l’écrivain John Berger l’a comparé à la photo de la dépouille de Che Guevara."
 }
 });
+/* Nouvelles fiches : tableaux et livres des vidéos d’Artis. */
+Object.assign(window.artCatalogue, {
+"p200": {
+"year": "1800–1805",
+"story": "La même jeune femme que dans « La Maja nue », dans la même pose, mais vêtue d’une robe blanche moulante et d’un boléro.",
+"expl": "Goya peint cette version habillée quelques années après « La Maja nue ». Les deux tableaux appartenaient au Premier ministre Manuel Godoy, qui les gardait dans un cabinet privé. Selon une légende tenace, un mécanisme permettait de cacher la version nue derrière la version habillée. En 1815, l’Inquisition saisit les deux toiles et convoque Goya. On ignore toujours l’identité du modèle. Exposées côte à côte au musée du Prado, elles forment le duo le plus célèbre de la peinture espagnole et posent une question troublante : le vêtement rend-il le corps moins sensuel ?",
+"wiki": "La maja vestida"
+},
+"p201": {
+"year": "1533",
+"story": "Deux diplomates français posent devant une étagère couverte d’instruments scientifiques, d’un luth et de livres. Au sol, une forme étrange et allongée traverse le tableau.",
+"expl": "Holbein peint à Londres l’ambassadeur Jean de Dinteville et l’évêque Georges de Selve. La forme étrange du premier plan est un crâne déformé, une « anamorphose » : il n’apparaît correctement que si l’on se place sur le côté du tableau. Au milieu du savoir et de la richesse, la mort est là. Les objets parlent aussi de leur époque : un luth à la corde cassée et un livre de cantiques luthériens évoquent les déchirements de l’Église pendant la Réforme. Le tableau est l’un des plus énigmatiques de la Renaissance. Il est à la National Gallery de Londres.",
+"wiki": "The Ambassadors (Holbein)",
+"insp": "Le psychanalyste Jacques Lacan a consacré au crâne déformé une partie célèbre de son Séminaire (1964)."
+},
+"p202": {
+"year": "1866",
+"story": "Un sexe de femme, vu en gros plan, entre des cuisses ouvertes et un buste couvert d’un drap.",
+"expl": "Courbet peint ce tableau pour un diplomate ottoman, Khalil-Bey, grand collectionneur d’art érotique. Montrer ainsi un sexe féminin, sans prétexte mythologique et avec un réalisme total, était impensable. Le tableau reste caché pendant plus d’un siècle. Le psychanalyste Jacques Lacan l’a possédé et le dissimulait derrière un panneau coulissant peint par André Masson. Il n’entre au musée d’Orsay qu’en 1995. Il fait encore scandale : en 2011, Facebook supprime le compte d’un enseignant qui l’avait publié. En 2018, des historiens ont identifié le modèle : une danseuse de l’Opéra, Constance Quéniaux.",
+"wiki": "L'Origine du monde"
+},
+"p203": {
+"year": "1854",
+"story": "Sur une route de campagne près de Montpellier, un peintre, sac au dos et barbe en avant, salue un homme élégant accompagné de son domestique.",
+"expl": "Courbet se représente arrivant à Montpellier chez son mécène Alfred Bruyas, qui l’accueille sur la route. Mais c’est l’artiste, tête haute, qui domine la scène, tandis que le riche collectionneur s’incline presque. Exposé en 1855, le tableau est moqué : des caricaturistes le rebaptisent « La Fortune saluant le génie ». Il affirme pourtant une idée moderne : l’artiste est l’égal des puissants. Avec sa lumière crue du Midi, il annonce aussi la peinture de plein air. Il est au musée Fabre de Montpellier.",
+"wiki": "Bonjour, Monsieur Courbet",
+"insp": "Paul Gauguin le pastiche avec « Bonjour Monsieur Gauguin » (1889), peint en Bretagne."
+},
+"p204": {
+"year": "1866",
+"story": "Quatre femmes en robes blanches d’été cueillent des fleurs et se reposent à l’ombre d’un arbre, dans un jardin baigné de soleil.",
+"expl": "Monet, 26 ans, veut peindre un grand tableau entièrement en plein air, ce qui ne se faisait pas pour de tels formats. Il fait creuser une tranchée dans le jardin pour descendre la toile et peindre le haut sans échelle. Sa compagne Camille pose pour plusieurs des femmes. Le Salon de 1867 le refuse. Son ami Bazille l’achète en plusieurs fois pour aider Monet, alors très pauvre. Ce tableau sur la lumière du soleil filtrée par les feuilles est un pas décisif vers l’impressionnisme. Il est au musée d’Orsay.",
+"wiki": "Women in the Garden"
+},
+"p205": {
+"year": "1892",
+"story": "La danseuse La Goulue, en robe décolletée, entre au Moulin Rouge entre deux femmes, l’air hautain.",
+"expl": "La Goulue, de son vrai nom Louise Weber, est la reine du cancan et la vedette du Moulin Rouge, ouvert en 1889. Lautrec, qui fréquente le cabaret chaque soir, la peint sans complaisance : un visage dur, presque las, loin de l’image festive de l’affiche. C’est son affiche « Moulin Rouge – La Goulue » (1891), placardée dans tout Paris, qui a fait leur gloire commune. Lautrec saisit la vie nocturne de Montmartre comme un reporter, avec un trait rapide inspiré des estampes japonaises. Le tableau est au MoMA de New York.",
+"wiki": "La Goulue Arriving at the Moulin Rouge with Two Women"
+},
+"p206": {
+"year": "1907",
+"story": "Une jeune femme rousse, nue, recroquevillée sur elle-même, reçoit une pluie de pièces d’or qui coule entre ses cuisses.",
+"expl": "Dans la mythologie, Zeus séduit Danaé, enfermée par son père, en se transformant en pluie d’or. Klimt fait de ce mythe une image d’extase intime, avec une audace qui choque la Vienne bourgeoise. Le corps enroulé remplit presque tout le tableau carré. On retrouve l’or et les motifs décoratifs de sa « période dorée », la même année que « Le Baiser ». Le tableau illustre l’obsession de Klimt pour le désir féminin, sujet qui lui valut de nombreux scandales. Il appartient à une collection privée viennoise.",
+"wiki": "Danaë (Klimt)"
+},
+"p207": {
+"year": "1910",
+"story": "Cinq hommes nus au corps rouge, assis ou debout sur une colline verte, jouent du violon, de la flûte ou chantent, sous un ciel bleu.",
+"expl": "C’est le pendant de « La Danse », commandé par le collectionneur Sergueï Chtchoukine pour l’escalier de sa maison de Moscou. Matisse n’utilise que trois couleurs et des formes très simplifiées : les musiciens, immobiles et isolés, s’opposent à la ronde tourbillonnante de « La Danse ». Exposés au Salon d’automne de 1910, les deux panneaux sont tournés en dérision. Chtchoukine les installe pourtant chez lui. Confisqués après la révolution de 1917, ils sont aujourd’hui exposés ensemble au musée de l’Ermitage, à Saint-Pétersbourg.",
+"wiki": "Music (Matisse)"
+},
+"p208": {
+"year": "1952",
+"story": "Une femme nue assise, bras levés derrière la tête, est formée de morceaux de papier peint en bleu, découpés et collés sur fond blanc.",
+"expl": "Après une grave opération en 1941, Matisse, en fauteuil roulant, ne peut plus peindre comme avant. Il invente une nouvelle technique : il découpe aux ciseaux des feuilles peintes à la gouache, que ses assistantes fixent au mur. Il appelle cela « dessiner dans la couleur ». La série des « Nus bleus », réalisée à 82 ans, est l’aboutissement de cette recherche : un corps entier en quelques formes. Ces papiers découpés, longtemps vus comme une œuvre de vieillesse, sont aujourd’hui considérés comme l’une de ses grandes inventions. Celui-ci est au Centre Pompidou.",
+"wiki": "Blue Nudes"
+},
+"p209": {
+"year": "1905–1906",
+"story": "L’écrivaine américaine Gertrude Stein, assise dans un fauteuil, en manteau brun, se penche en avant, le visage figé comme un masque.",
+"expl": "Gertrude Stein, collectionneuse et amie de Picasso, pose plus de quatre-vingts fois. Insatisfait, Picasso efface le visage. Il le repeint de mémoire au retour d’un voyage en Espagne, sous l’influence de la sculpture ibérique : un visage-masque aux yeux en amande. Quand on lui fait remarquer qu’elle ne lui ressemble pas, il répond : « Elle finira par lui ressembler. » Ce portrait marque le passage vers les « Demoiselles d’Avignon » et le cubisme. Gertrude Stein l’a légué au Metropolitan Museum de New York.",
+"wiki": "Portrait of Gertrude Stein"
+},
+"p210": {
+"year": "1932",
+"story": "Une jeune femme regarde son reflet dans un grand miroir ovale. Son visage est à la fois de face et de profil, et son reflet est plus sombre.",
+"expl": "Le modèle est Marie-Thérèse Walter, jeune maîtresse secrète de Picasso. Le tableau, aux couleurs vives et aux formes cernées de noir comme un vitrail, mêle deux visages : l’un lisse et lumineux, l’autre plus sombre, maquillé. Dans le miroir, le reflet semble vieilli et inquiet. On y lit une méditation sur la jeunesse, la sensualité et la mort. Picasso le considérait comme l’un de ses tableaux préférés. Il est au MoMA de New York.",
+"wiki": "Girl before a Mirror"
+},
+"p211": {
+"year": "1905",
+"story": "Une famille de saltimbanques, des acrobates ambulants, se tient dans un paysage désert, avec un arlequin, un gros clown, des enfants et une femme assise à l’écart.",
+"expl": "C’est le grand tableau de la période rose de Picasso, quand il fréquente le cirque Medrano. Ces artistes de cirque, pauvres et silencieux, ne se regardent pas : ils semblent perdus dans un désert, comme des exilés. On y voit une image de l’artiste marginal, et Picasso lui-même en arlequin. En 1914, la vente du tableau aux enchères à Paris, pour une somme record, est l’un des premiers grands succès financiers de l’art moderne. Il est à la National Gallery de Washington.",
+"wiki": "Family of Saltimbanques",
+"insp": "Le poète Rainer Maria Rilke, qui a vécu avec le tableau à Munich, s’en inspire pour la cinquième de ses « Élégies de Duino » (1922)."
+},
+"p212": {
+"year": "1913",
+"story": "Une explosion de couleurs, de lignes et de taches tourbillonne sur toute la toile, sans aucun objet reconnaissable.",
+"expl": "Kandinsky considérait cette toile comme la plus complexe qu’il ait peinte avant la Première Guerre mondiale. Il réalise plus de trente études préparatoires, puis peint le tableau final en quelques jours. On y devine des thèmes religieux, le Déluge, la Résurrection, le Jugement dernier, dissous dans une symphonie de couleurs. Kandinsky voulait que la peinture agisse directement sur l’âme, comme la musique. C’est l’un des sommets de l’abstraction lyrique. Le tableau est à la galerie Tretiakov de Moscou.",
+"wiki": "Composition VII"
+},
+"p213": {
+"year": "1925",
+"story": "À gauche, des formes jaunes et un rectangle ; à droite, un grand cercle bleu sombre, des lignes noires ondulantes et des damiers.",
+"expl": "Kandinsky peint ce tableau en 1925, au Bauhaus, la célèbre école d’art et de design allemande où il enseigne. Il y développe une théorie : chaque couleur a sa forme et son caractère. Le jaune, chaud et agressif, va avec le triangle ; le rouge avec le carré ; le bleu, calme et profond, avec le cercle. Le tableau oppose ainsi deux mondes, l’un lumineux et géométrique, l’autre sombre et mouvant. Il est l’un des chefs-d’œuvre de sa période géométrique. Il est au Centre Pompidou.",
+"wiki": "Yellow-Red-Blue"
+},
+"p214": {
+"year": "1918",
+"story": "Un carré blanc légèrement incliné flotte sur un fond blanc à peine différent.",
+"expl": "Après le « Carré noir », Malevitch va encore plus loin : il réduit la peinture à deux blancs presque identiques. Le carré, de travers, semble flotter et se dissoudre dans l’infini. Malevitch y voyait la libération totale de l’art, au-delà des objets et même des couleurs. On ne peut pas aller plus loin : ce tableau marque une limite de la peinture. Il annonce l’art minimal et le monochrome du XXe siècle. Il est au MoMA de New York.",
+"wiki": "White on White"
+},
+"p215": {
+"year": "1942–1944",
+"story": "Une toile carrée posée sur la pointe, en losange, couverte d’une mosaïque de petits carrés et rectangles colorés, avec des morceaux de ruban adhésif.",
+"expl": "C’est le dernier tableau de Mondrian, resté inachevé à sa mort à New York, en février 1944. On y voit encore les bandes de papier et de ruban adhésif qu’il déplaçait pour trouver l’équilibre. Le titre célèbre à la fois le jazz, que Mondrian adorait, et l’espoir d’une victoire alliée dans la guerre. En 1998, le musée de La Haye l’achète pour une somme considérable, ce qui provoque une polémique aux Pays-Bas. C’est un testament : le rythme de la ville moderne traduit en couleurs pures.",
+"wiki": "Victory Boogie Woogie"
+},
+"p216": {
+"year": "1914–1918",
+"story": "Un homme et une femme enlacés volent au-dessus d’une petite ville russe aux maisons de bois.",
+"expl": "Chagall et sa femme Bella survolent Vitebsk, la ville natale du peintre. Revenu en Russie en 1914, Chagall y est bloqué par la Première Guerre mondiale. Il peint cette image de bonheur au moment où le monde s’effondre : l’amour permet littéralement de s’élever au-dessus de la réalité. Les maisons, la palissade et la chèvre rappellent le monde juif de son enfance. C’est l’une des images les plus célèbres de Chagall. Elle est à la galerie Tretiakov de Moscou.",
+"wiki": "Over the Town"
+},
+"p217": {
+"year": "1930",
+"story": "Une grille de six cases montre un œuf, une chaussure, un chapeau, une bougie, un verre et un marteau, chacun accompagné d’un mot qui ne lui correspond pas.",
+"expl": "Sous l’œuf, Magritte écrit « l’Acacia » ; sous la chaussure, « la Lune ». Comme dans un livre d’apprentissage pour enfants, mais faux. Magritte montre que le lien entre les mots et les choses est arbitraire : rien n’oblige un œuf à s’appeler « œuf ». Ce jeu, qui fait penser aux devinettes et aux rêves, annonce « Ceci n’est pas une pipe ». Il a beaucoup intéressé les philosophes du langage. Le tableau appartient à une collection privée.",
+"wiki": "The Key of Dreams"
+},
+"p218": {
+"year": "1928",
+"story": "Un œil humain géant occupe toute la toile ; à la place de l’iris, on voit un ciel bleu traversé de nuages blancs.",
+"expl": "Magritte joue sur le titre : l’œil est-il un miroir qui reflète le ciel, ou une fenêtre ouverte sur l’intérieur ? Celui qui regarde est aussi regardé. Cette image simple et vertigineuse est devenue l’une des plus célèbres du surréalisme. Elle a été achetée par le MoMA de New York en 1936. Elle a ensuite connu une seconde vie dans la publicité et le graphisme.",
+"wiki": "The False Mirror",
+"insp": "Le logo en forme d’œil de la chaîne américaine CBS (1951) s’en est inspiré."
+},
+"p219": {
+"year": "1946",
+"story": "Un saint nu, à genoux dans un désert, brandit une croix face à un cheval cabré et à des éléphants aux pattes immenses portant des femmes et des monuments.",
+"expl": "Dalí peint ce tableau pour un concours organisé par un producteur d’Hollywood : le vainqueur verrait son œuvre apparaître dans un film. C’est Max Ernst qui gagne. Le tableau devient pourtant l’un des plus célèbres de Dalí. Saint Antoine résiste aux tentations : la luxure, le pouvoir, la richesse, portés par des animaux aux pattes fines comme des fils, symboles de fragilité et de désir. On y retrouve l’obélisque du Bernin. Il est aux Musées royaux des beaux-arts de Bruxelles.",
+"wiki": "The Temptation of St. Anthony (Dalí)"
+},
+"p220": {
+"year": "1929",
+"story": "Une grande tête molle de profil, les yeux fermés, est posée au sol ; une sauterelle s’accroche à sa bouche et une femme sort de son crâne.",
+"expl": "Dalí peint ce tableau en 1929, l’été où il rencontre Gala, sa future épouse. La tête molle est un autoportrait, inspiré d’un rocher du cap de Creus, en Catalogne. Le tableau exprime ses angoisses intimes face au désir, avec des symboles qui reviennent dans toute son œuvre, comme la sauterelle, qui le terrifiait. C’est l’un des manifestes de son surréalisme, nourri de la psychanalyse de Freud. Dalí l’a gardé jusqu’à sa mort. Il est au musée Reina Sofía, à Madrid.",
+"wiki": "The Great Masturbator"
+},
+"p221": {
+"year": "1936",
+"story": "Un corps monstrueux se déchire lui-même : une main serre un sein, un pied écrase une jambe, sous un ciel d’orage. Quelques haricots sont éparpillés au sol.",
+"expl": "Dalí peint ce tableau quelques mois avant le début de la guerre civile espagnole, en 1936. Il lui donne ensuite pour sous-titre « Prémonition de la guerre civile ». Le corps qui s’arrache ses propres membres est l’image d’un pays qui se détruit lui-même. Dalí disait avoir ajouté quelques haricots bouillis, car on ne pouvait imaginer avaler toute cette chair sans un légume triste pour l’accompagner. C’est l’un des tableaux politiques les plus forts du surréalisme. Il est au musée d’art de Philadelphie.",
+"wiki": "Soft Construction with Boiled Beans (Premonition of Civil War)",
+"insp": "Il est souvent rapproché de « Guernica » de Picasso, peint l’année suivante."
+},
+"p222": {
+"year": "1952–1954",
+"story": "Les montres molles de 1931 flottent au-dessus d’un paysage inondé, découpé en blocs réguliers comme des briques en suspension.",
+"expl": "Vingt ans après « La Persistance de la mémoire », Dalí reprend son propre tableau et le fait exploser. Le paysage se désintègre en petits blocs, comme des atomes. Après la bombe d’Hiroshima, Dalí se passionne pour la physique nucléaire et la mécanique quantique : il parle de « mysticisme nucléaire ». Le tableau montre que même ses images les plus célèbres ne sont pas stables. Il est au musée Dalí de St. Petersburg, en Floride.",
+"wiki": "The Disintegration of the Persistence of Memory"
+},
+"p223": {
+"year": "1946",
+"story": "Un cerf à tête de femme, le visage de Frida Kahlo, court dans une forêt, le corps percé de neuf flèches.",
+"expl": "Frida Kahlo peint ce tableau en 1946, après une opération de la colonne vertébrale à New York qui ne l’a pas soulagée. Le cerf blessé, toujours debout, est une image de sa douleur physique et morale. Le regard reste calme, presque indifférent. Au sol, une branche brisée ; au loin, la mer et l’orage. Elle l’offre en cadeau de mariage à des amis. Le tableau résume son art : la souffrance transformée en symbole. Il appartient à une collection privée.",
+"wiki": "The Wounded Deer"
+},
+"p224": {
+"year": "1949",
+"story": "Frida Kahlo, les cheveux défaits enroulés autour de son cou, pleure ; sur son front, comme un troisième œil, apparaît le visage de Diego Rivera.",
+"expl": "Frida Kahlo peint cet autoportrait alors que son mari, le peintre Diego Rivera, a une liaison avec l’actrice María Félix. Diego l’obsède littéralement : il est dans sa tête. Les cheveux qui semblent l’étrangler et les larmes disent la jalousie et la douleur. En 2021, le tableau s’est vendu près de 35 millions de dollars, record pour une œuvre d’art latino-américaine. Il illustre la célébrité mondiale de Frida Kahlo, devenue une icône bien au-delà de la peinture.",
+"wiki": "Diego and I"
+},
+"p225": {
+"year": "1950",
+"story": "Une toile de plus de cinq mètres de long couverte d’un entrelacs de coulures noires, blanches et brunes.",
+"expl": "Pollock peint cette toile immense au sol, dans sa grange de Long Island, en faisant couler la peinture avec un bâton, d’un geste ample, comme une danse. Les photographies d’Hans Namuth, prises cette année-là, montrent son corps en mouvement autour de la toile. Le tableau n’a ni centre ni bord : il pourrait continuer à l’infini. C’est l’un des sommets de la « peinture d’action » et de l’expressionnisme abstrait américain. Il est au Metropolitan Museum de New York.",
+"wiki": "Autumn Rhythm (Number 30)"
+},
+"p226": {
+"year": "1952",
+"story": "Un enchevêtrement dense de coulures de peinture rouge, jaune, bleue, blanche et noire recouvre toute la toile.",
+"expl": "Peint en 1952, ce tableau est souvent vu comme une affirmation de liberté en pleine guerre froide : une explosion de couleurs, sans règle. Pollock y revient à la couleur après une période de toiles noires. L’œuvre est devenue populaire d’une façon inattendue : en 1964, un fabricant américain en a fait un puzzle présenté comme le plus difficile du monde. Il est à la Buffalo AKG Art Museum, aux États-Unis.",
+"wiki": "Convergence (Pollock)"
+},
+"p227": {
+"year": "1948",
+"story": "Un réseau très dense de coulures brunes, jaunes, grises et blanches recouvre un grand panneau vertical.",
+"expl": "Pollock peint cette œuvre en faisant couler et projeter la peinture sur un panneau de fibres posé au sol. Les couches s’entremêlent au point de former une sorte de nid. Le tableau est surtout célèbre pour son prix : en 2006, il aurait été vendu environ 140 millions de dollars lors d’une vente privée, ce qui en faisait alors le tableau le plus cher du monde. Il est devenu un symbole de l’envolée du marché de l’art contemporain.",
+"wiki": "No. 5, 1948"
+},
+"p228": {
+"year": "1964",
+"story": "Le même portrait de Marilyn Monroe, en sérigraphie, sur un fond de couleur vive, rouge, orange, bleu clair ou turquoise selon les versions.",
+"expl": "En 1964, Warhol réalise une série de portraits de Marilyn sur fond uni. Peu après, une visiteuse de son atelier, la Factory, sort un pistolet et tire sur une pile de quatre de ces toiles : elles prennent le nom de « Shot Marilyns », les « Marilyn abattues ». En 2022, la version sur fond bleu sauge, qui n’avait pourtant pas été touchée, s’est vendue 195 millions de dollars : record pour une œuvre américaine aux enchères. La série résume le pop art : la célébrité, la répétition et la violence.",
+"wiki": "Shot Marilyns"
+},
+"p229": {
+"year": "1963",
+"story": "Une jeune femme en larmes est engloutie par une vague bleue. Dans une bulle, elle dit qu’elle préfère couler plutôt que d’appeler Brad à l’aide.",
+"expl": "Lichtenstein reprend une case d’une bande dessinée romantique de 1962. En l’agrandissant, avec les points de trame imprimés et les traits noirs épais, il transforme le mélodrame en œuvre d’art, avec ironie. La vague rappelle aussi « La Grande Vague » d’Hokusai. Le tableau se moque des clichés sentimentaux de la culture populaire, tout en les célébrant. C’est l’une des images les plus célèbres du pop art. Il est au MoMA de New York.",
+"wiki": "Drowning Girl"
+},
+"p230": {
+"year": "1961",
+"story": "Donald, sur un ponton, croit avoir attrapé un gros poisson, mais il a accroché sa propre veste, sous les yeux de Mickey qui rit.",
+"expl": "C’est la première œuvre de Lichtenstein à reprendre une image de bande dessinée, en 1961. Selon une anecdote, l’un de ses fils lui aurait montré un livre de Mickey en le mettant au défi de dessiner aussi bien. Il imite les couleurs primaires et les points de trame de l’impression bon marché. Ce tableau marque la naissance de son style et l’un des débuts du pop art américain. Il est à la National Gallery de Washington.",
+"wiki": "Look Mickey"
+},
+"p231": {
+"year": "1961",
+"story": "Trois grands rectangles aux bords flous, orange, rouge et jaune, flottent sur un fond rouge intense.",
+"expl": "Rothko est le maître de la peinture « en champs de couleur » : de grands rectangles aux contours vaporeux qui semblent vibrer. Il refusait qu’on le dise abstrait et voulait provoquer des émotions profondes, presque religieuses, chez le spectateur, placé tout près de la toile. En 2012, ce tableau s’est vendu près de 87 millions de dollars, alors un record pour une œuvre d’art contemporain aux enchères. Il appartient à une collection privée.",
+"wiki": "Orange, Red, Yellow"
+},
+"p232": {
+"year": "1953",
+"story": "Deux grands rectangles bleus aux bords flous se superposent sur un fond couleur rouille.",
+"expl": "Rothko peint ce tableau en 1953, au moment où il trouve son style définitif. Les couleurs ne représentent rien ; elles agissent directement sur l’émotion. Rothko disait que les gens qui pleuraient devant ses tableaux vivaient la même expérience religieuse que lui en les peignant. Il demandait qu’on accroche ses toiles bas et qu’on les regarde de près, pour être enveloppé par la couleur. Le tableau est au musée d’art contemporain de Los Angeles.",
+"wiki": "No. 61 (Rust and Blue)"
+},
+"p233": {
+"year": "1972",
+"story": "Au bord d’une piscine, dans les collines, un homme en veste rose regarde un nageur qui glisse sous l’eau.",
+"expl": "L’homme debout est Peter Schlesinger, ancien compagnon de Hockney, dont la rupture inspire le tableau. Hockney combine deux photos dans une même scène, avec une eau peinte en motifs lumineux, typique de ses piscines californiennes. Il recommence la toile plusieurs fois et la termine en deux semaines pour une exposition. En 2018, elle s’est vendue 90 millions de dollars : un record, à l’époque, pour un artiste vivant. Elle appartient à une collection privée.",
+"wiki": "Portrait of an Artist (Pool with Two Figures)"
+},
+"p234": {
+"year": "1969",
+"story": "Un triptyque montre trois fois le peintre Lucian Freud assis sur une chaise, dans une sorte de cage, le corps tordu.",
+"expl": "Francis Bacon peint son ami et rival Lucian Freud, autre grand peintre britannique. Comme toujours chez Bacon, le corps est déformé, comme en mouvement, enfermé dans un espace étouffant. Les trois panneaux ont longtemps été séparés, puis réunis. En 2013, le triptyque s’est vendu 142 millions de dollars, ce qui en faisait alors l’œuvre d’art la plus chère jamais vendue aux enchères. Il illustre l’amitié tumultueuse de deux géants de la peinture.",
+"wiki": "Three Studies of Lucian Freud"
+},
+"p235": {
+"year": "1981",
+"story": "Une tête de profil, comme une radiographie ou un crâne d’écorché, peinte en couleurs vives sur un fond bleu et rouge, avec des traits nerveux.",
+"expl": "Jean-Michel Basquiat a 21 ans quand il peint cette tête. Ancien graffeur de New York, il signait ses inscriptions « SAMO ». Enfant, après un accident, il avait reçu un livre d’anatomie qui a marqué tout son travail : on voit l’intérieur et l’extérieur de la tête en même temps. Son art, entre graffiti, expressionnisme et culture noire américaine, fait de lui une star. Il meurt à 27 ans en 1988. Ses crânes sont devenus parmi les œuvres les plus chères du marché. Celui-ci est au Broad, à Los Angeles.",
+"wiki": "Untitled (Skull)"
+},
+"p236": {
+"year": "1954–1955",
+"story": "Un drapeau américain peint en couleurs épaisses, sur un collage de papier journal visible sous la peinture.",
+"expl": "Jasper Johns raconte qu’il a rêvé qu’il peignait un drapeau américain, et l’a fait le lendemain. Il utilise de la cire chaude mêlée de pigments, sur des bouts de journaux. Le résultat pose une question vertigineuse : est-ce un drapeau ou un tableau ? Un objet connu de tous devient une œuvre d’art. Ce travail ouvre la voie au pop art et à l’art conceptuel. Il est au MoMA de New York.",
+"wiki": "Flag (painting)"
+},
+"p237": {
+"year": "1875",
+"story": "Dans la nuit noire, des étincelles dorées de feu d’artifice retombent au-dessus d’un parc ; on devine à peine des silhouettes.",
+"expl": "Whistler peint un feu d’artifice dans un jardin de Londres. Le critique John Ruskin l’accuse d’avoir « jeté un pot de peinture à la figure du public ». Whistler l’attaque en justice en 1878 : c’est un procès célèbre sur ce qu’est l’art. Il gagne, mais n’obtient qu’un dommage symbolique d’un farthing, la plus petite pièce anglaise, et les frais du procès le ruinent. Ce tableau presque abstrait annonce la peinture du XXe siècle. Il est à l’Institut des arts de Detroit.",
+"wiki": "Nocturne in Black and Gold – The Falling Rocket"
+},
+"p238": {
+"year": "1885–1886",
+"story": "Deux petites filles en robes blanches allument des lanternes chinoises dans un jardin plein de lys et d’œillets, au crépuscule.",
+"expl": "Sargent veut saisir la lumière très particulière du crépuscule. Il ne peint donc que quelques minutes chaque soir, pendant deux étés, dans un jardin anglais. Les fillettes sont les filles d’un ami illustrateur. Le titre vient d’une chanson populaire. Le tableau, exposé en 1887, est un immense succès et acheté pour la Tate. Il montre un impressionnisme anglais délicat. Il est à la Tate Britain.",
+"wiki": "Carnation, Lily, Lily, Rose"
+},
+"p239": {
+"year": "1919",
+"story": "Une file de soldats britanniques aux yeux bandés, aveuglés par le gaz moutarde, avance en se tenant par l’épaule, au milieu de blessés couchés.",
+"expl": "Envoyé comme peintre de guerre en 1918, Sargent voit près d’Arras des soldats victimes du gaz moutarde. Il en fait cette immense frise de six mètres de long, commandée pour un mémorial. La file d’aveugles rappelle « La Parabole des aveugles » de Brueghel et les frises antiques. C’est l’une des images les plus fortes de la Première Guerre mondiale, sans héroïsme. Le tableau est à l’Imperial War Museum de Londres.",
+"wiki": "Gassed (painting)"
+},
+"p240": {
+"year": "1875",
+"story": "Dans un amphithéâtre, le chirurgien Samuel Gross, les mains ensanglantées, explique une opération à ses étudiants ; une femme cache son visage.",
+"expl": "Eakins peint une opération réelle à Philadelphie, avec un réalisme qui choque : du sang sur les mains du chirurgien et sur la plaie. Le tableau est refusé à l’exposition d’art du centenaire des États-Unis, en 1876, et relégué dans la section médicale. Il est pourtant considéré comme l’un des plus grands tableaux américains du XIXe siècle. En 2006, menacé de partir, il a été sauvé par une souscription de la ville de Philadelphie, où il se trouve.",
+"wiki": "The Gross Clinic"
+},
+"p241": {
+"year": "1899",
+"story": "Un marin noir est allongé sur le pont d’un petit bateau démâté, entouré de requins, avec une trombe d’eau à l’horizon.",
+"expl": "Winslow Homer peint un homme seul face à la mort, dans une mer déchaînée. Les visiteurs voulaient savoir s’il survivrait ; Homer répondit avec ironie qu’il serait sauvé. Montrer un homme noir en héros, seul face à la nature, était rare à l’époque. Le tableau est devenu une image de la condition humaine et, pour certains, de l’histoire de l’esclavage. Il est au Metropolitan Museum de New York.",
+"wiki": "The Gulf Stream (painting)",
+"insp": "Kerry James Marshall lui répond avec son propre « Gulf Stream » (2003), où des Noirs voguent paisiblement."
+},
+"p242": {
+"year": "1778",
+"story": "Un jeune homme nu se débat dans l’eau d’un port, attaqué par un requin, tandis que des marins tentent de le hisser dans une barque.",
+"expl": "En 1749, Brook Watson, 14 ans, est attaqué par un requin dans le port de La Havane et perd une jambe. Devenu riche et maire de Londres, il commande le tableau à Copley. C’est révolutionnaire : un fait divers récent, mettant en scène un homme ordinaire, est peint dans le style grandiose réservé aux sujets d’histoire. Au centre de la barque, un marin noir tend la corde, place rare à l’époque. Le tableau est à la National Gallery de Washington.",
+"wiki": "Watson and the Shark"
+},
+"p243": {
+"year": "1770",
+"story": "Le général britannique Wolfe agonise sur le champ de bataille, entouré de ses officiers et d’un guerrier amérindien, au moment de la victoire.",
+"expl": "Contexte : en 1759, pendant la guerre de Sept Ans, les Britanniques prennent Québec aux Français ; leur général James Wolfe meurt au combat. Benjamin West, peintre américain installé à Londres, ose représenter les soldats en uniformes de l’époque, au lieu de toges antiques. On lui conseille de ne pas le faire. Le succès est immense et change la peinture d’histoire : un événement moderne peut devenir un sujet héroïque. Le tableau est au Musée des beaux-arts du Canada, à Ottawa.",
+"wiki": "The Death of General Wolfe"
+},
+"p244": {
+"year": "1812",
+"story": "Un immense tourbillon de neige noire et de nuages menace une armée minuscule dans les Alpes ; le soleil n’est qu’un disque pâle.",
+"expl": "Turner aurait eu l’idée en voyant un orage de neige dans le Yorkshire. Il illustre l’armée du général carthaginois Hannibal qui franchit les Alpes en 218 avant J.-C. pour attaquer Rome. Les soldats sont presque invisibles : le vrai sujet est la force de la nature. Peint en pleine guerre contre Napoléon, autre conquérant qui a traversé les Alpes, le tableau rappelle que les empires finissent mal. Il est à la Tate Britain.",
+"wiki": "Snow Storm: Hannibal and his Army Crossing the Alps"
+},
+"p245": {
+"year": "1840",
+"story": "Dans un coucher de soleil rouge et orange, un navire s’éloigne dans la tempête ; au premier plan, des corps enchaînés et des mains émergent de l’eau, entourés de poissons.",
+"expl": "Turner s’inspire d’un massacre réel : en 1781, le capitaine du navire négrier Zong fit jeter à la mer plus de cent trente esclaves africains pour toucher l’assurance. Le tableau est exposé en 1840, l’année d’une grande conférence contre l’esclavage à Londres. La splendeur des couleurs rend l’horreur encore plus forte. Le critique John Ruskin le posséda, puis le vendit, le trouvant trop douloureux à regarder. Il est au musée des Beaux-Arts de Boston.",
+"wiki": "The Slave Ship"
+},
+"p246": {
+"year": "1823",
+"story": "La cathédrale gothique de Salisbury se dresse au bout d’une allée d’arbres ; au premier plan, une vache boit et un couple se promène.",
+"expl": "L’évêque de Salisbury, ami de Constable, commande cette vue de sa cathédrale. Mais il se plaint des nuages sombres et demande un ciel plus clair ; Constable peint une seconde version. La cathédrale, encadrée par les arbres, semble faire partie de la nature. Constable, qui étudiait le ciel avec passion, fait des nuages un vrai sujet. Le tableau est au Victoria and Albert Museum de Londres.",
+"wiki": "Salisbury Cathedral from the Bishop's Grounds"
+},
+"p247": {
+"year": "1750",
+"story": "Un jeune couple pose sous un chêne, devant ses champs de blé : lui debout avec son fusil et son chien, elle assise en robe bleue.",
+"expl": "Gainsborough peint un couple de jeunes mariés sur leur domaine, dans le Suffolk. La moitié du tableau est occupée par leurs terres, comme si le paysage faisait partie du portrait. Les genoux de la jeune femme sont restés inachevés : on ignore ce qui devait s’y trouver. Le tableau est devenu un exemple célèbre du lien entre art et propriété. Il est à la National Gallery de Londres.",
+"wiki": "Mr and Mrs Andrews",
+"insp": "John Berger en fait une analyse célèbre dans son livre « Voir le voir » (1972), où il y voit un portrait de propriétaires fiers de leurs biens."
+},
+"p248": {
+"year": "1770",
+"story": "Un jeune garçon en costume de satin bleu, à la mode du XVIIe siècle, pose debout, une main sur la hanche, un chapeau dans l’autre.",
+"expl": "Gainsborough rend hommage au peintre Van Dyck, dont il imite le costume. En 1921, le tableau est vendu à un milliardaire américain, Henry Huntington, pour un prix record. Les Britanniques sont bouleversés de le voir partir. Il est revenu à Londres pour une exposition en 2022, exactement cent ans après son départ. Il est à la bibliothèque Huntington, en Californie.",
+"wiki": "The Blue Boy",
+"insp": "Kehinde Wiley lui répond avec « A Portrait of a Young Gentleman » (2021), qui montre un jeune Noir en costume moderne."
+},
+"p249": {
+"year": "1805",
+"story": "Un immense dragon rouge, ailes déployées, vu de dos, domine une femme vêtue de soleil, allongée sous lui.",
+"expl": "William Blake, poète et peintre visionnaire, illustre l’Apocalypse de la Bible : la femme vêtue de soleil menacée par un dragon. Il réalise une série d’aquarelles d’une puissance hallucinée. Méconnu de son vivant, Blake est aujourd’hui considéré comme l’un des grands artistes britanniques. Cette image a connu une célébrité inattendue grâce au cinéma et au roman policier. L’aquarelle est au musée de Brooklyn.",
+"wiki": "The Great Red Dragon paintings",
+"insp": "Le roman « Dragon rouge » de Thomas Harris (1981), dont le tueur est obsédé par cette image, adapté au cinéma dans « Le Sixième Sens » (1986) et « Dragon rouge » (2002)."
+},
+"p250": {
+"year": "1849–1850",
+"story": "Dans l’atelier d’un charpentier, l’enfant Jésus montre sa paume blessée par un clou à sa mère agenouillée, entouré de Joseph, de sainte Anne et de Jean-Baptiste enfant.",
+"expl": "Millais, 20 ans, membre de la toute jeune confrérie préraphaélite, peint la Sainte Famille comme de vrais artisans, dans un atelier poussiéreux, avec des copeaux et des outils. La blessure de l’enfant annonce la crucifixion. Exposé en 1850, le tableau déclenche un scandale : Charles Dickens l’attaque violemment, trouvant la Vierge laide et la scène vulgaire. Ce réalisme sans idéalisation était justement le programme des préraphaélites. Le tableau est à la Tate Britain.",
+"wiki": "Christ in the House of His Parents"
+},
+"p251": {
+"year": "1874",
+"story": "Une femme aux cheveux sombres et à la robe bleu-vert tient une grenade entamée, dans un couloir obscur où passe un rayon de lumière.",
+"expl": "Dans la mythologie, Proserpine, enlevée par le dieu des Enfers, est condamnée à y revenir chaque année parce qu’elle a mangé quelques grains de grenade. Le modèle est Jane Morris, épouse du designer William Morris, dont Rossetti était amoureux. On y lit une allusion à leur amour impossible : elle aussi est prisonnière d’un mariage. Rossetti en a peint huit versions. C’est l’une des images emblématiques des préraphaélites. Une version est à la Tate Britain.",
+"wiki": "Proserpine (Rossetti painting)"
+},
+"p252": {
+"year": "1864–1870",
+"story": "Une jeune femme rousse, les yeux clos, semble en extase ; une colombe rouge dépose un pavot dans ses mains.",
+"expl": "Rossetti peint ce tableau en mémoire de sa femme, Elizabeth Siddal, morte en 1862 d’une surdose de laudanum, un dérivé de l’opium. Il la représente en Béatrice, la bien-aimée du poète Dante, au moment de sa mort mystique. Le pavot évoque à la fois le sommeil et la drogue qui l’a tuée. Le tableau est un portrait de deuil, flou et lumineux comme un souvenir. C’est l’une des œuvres les plus émouvantes de l’art victorien. Il est à la Tate Britain.",
+"wiki": "Beata Beatrix"
+},
+"p253": {
+"year": "1851–1853",
+"story": "Le Christ, couronné et tenant une lanterne, frappe la nuit à une vieille porte envahie de lierre, sans poignée.",
+"expl": "La porte n’a pas de poignée : elle ne peut s’ouvrir que de l’intérieur. C’est l’âme humaine, qui doit choisir d’accueillir le Christ. Hunt peint la nuit, à la lumière d’une lanterne, pour être exact. Le tableau devient l’image religieuse la plus célèbre de l’Angleterre victorienne. Une grande version a fait le tour du monde au début du XXe siècle et a été vue par des millions de personnes ; elle est aujourd’hui dans la cathédrale Saint-Paul de Londres. La première est au Keble College d’Oxford.",
+"wiki": "The Light of the World (painting)"
+},
+"p254": {
+"year": "1854–1856",
+"story": "Une chèvre blanche, épuisée, se tient seule au bord d’une étendue salée, sous un ciel rose et violet ; des crânes blanchis jonchent le sol.",
+"expl": "Selon la Bible, le jour du Grand Pardon, on chassait dans le désert un bouc chargé des péchés du peuple. Hunt, très pieux, part en Terre sainte et peint sur place, au bord de la mer Morte, un fusil à la main pour se protéger. Le bouc devient une image du Christ, qui porte les péchés du monde. Le public de l’époque est déconcerté par ce sujet étrange. Le tableau est aujourd’hui célèbre pour sa lumière hallucinée. Il est à la Lady Lever Art Gallery, près de Liverpool.",
+"wiki": "The Scapegoat (painting)"
+},
+"p255": {
+"year": "1888",
+"story": "Au cours d’un banquet romain, des invités allongés sont submergés par une avalanche de pétales de roses, sous le regard de l’empereur.",
+"expl": "Selon une chronique antique, le jeune empereur Héliogabale aurait étouffé ses invités sous des pétales de roses lâchés du plafond. Alma-Tadema peint la scène avec une précision archéologique et une beauté trompeuse : la cruauté se cache sous la douceur. Il se fait envoyer chaque semaine, pendant quatre mois d’hiver, des roses fraîches de la Côte d’Azur pour les peindre. Ses reconstitutions de l’Antiquité ont profondément influencé l’imaginaire d’Hollywood. Le tableau appartient à une collection privée.",
+"wiki": "The Roses of Heliogabalus",
+"insp": "Ridley Scott a cité les tableaux d’Alma-Tadema parmi ses sources pour la Rome de « Gladiator » (2000)."
+},
+"p256": {
+"year": "1873",
+"story": "Quatre nymphes nues entraînent un satyre vers l’eau d’une rivière, en riant, dans un sous-bois.",
+"expl": "Bouguereau, maître de la peinture académique, inverse le mythe : ce sont les nymphes qui piègent le satyre. Le tableau, très sensuel, est acheté par un hôtel de luxe de New York, le Hoffman House, qui l’accroche dans son bar : il y attire les foules pendant près de vingt ans. Il devient ainsi l’un des tableaux les plus vus d’Amérique. Méprisé par les modernes, Bouguereau est aujourd’hui réhabilité pour sa virtuosité. Le tableau est au Clark Art Institute, aux États-Unis.",
+"wiki": "Nymphs and Satyr"
+},
+"p257": {
+"year": "1850",
+"story": "Dans un enfer sombre, deux damnés nus s’affrontent : l’un mord férocement le cou de l’autre, sous les yeux de Dante et Virgile.",
+"expl": "Bouguereau, 25 ans, illustre un épisode de « L’Enfer » de Dante, où des faussaires damnés se dévorent entre eux. Le peintre, qui deviendra le maître des nus lisses et sages, montre ici une violence et une tension musculaire extrêmes. Ce tableau de jeunesse impressionne par son énergie et sa maîtrise de l’anatomie. Longtemps oublié, il est redevenu célèbre et fascine par sa brutalité. Il est au musée d’Orsay.",
+"wiki": "Dante and Virgil (Bouguereau)"
+},
+"p258": {
+"year": "1863",
+"story": "Vénus nue est allongée sur la crête des vagues, un bras sur les yeux, tandis que des amours volent au-dessus d’elle.",
+"expl": "Ce tableau triomphe au Salon de 1863, celui-là même qui refuse « Le Déjeuner sur l’herbe » de Manet. Napoléon III l’achète pour sa collection personnelle. L’opposition est parfaite : d’un côté, une déesse lisse, sensuelle mais acceptable, car mythologique ; de l’autre, une femme réelle et moderne qui fait scandale. Émile Zola se moque de cette Vénus « en pâte d’amande ». Le tableau résume l’art officiel du Second Empire. Il est au musée d’Orsay.",
+"wiki": "The Birth of Venus (Cabanel)"
+},
+"p259": {
+"year": "1883–1885",
+"story": "Le tsar Ivan le Terrible, les yeux exorbités d’horreur, serre dans ses bras son fils mourant, la tempe ensanglantée.",
+"expl": "En 1581, Ivan le Terrible frappe son fils dans un accès de colère et le tue. Répine peint l’instant qui suit : la folie laisse place au remords. Le tableau bouleverse le public, au point que le tsar Alexandre III en interdit un temps l’exposition. Il a été attaqué deux fois : au couteau en 1913, puis avec un poteau métallique en 2018. C’est l’une des images les plus fortes de l’art russe sur la violence du pouvoir. Il est à la galerie Tretiakov de Moscou.",
+"wiki": "Ivan the Terrible and His Son Ivan"
+},
+"p260": {
+"year": "1871",
+"story": "Au début du printemps, des corbeaux freux construisent leurs nids dans des bouleaux, devant une église de village encore entourée de neige.",
+"expl": "Savrassov peint un paysage russe très simple : une fin d’hiver grise, le retour des oiseaux, l’annonce du printemps. Présenté à la première exposition des Ambulants en 1871, il connaît un succès immense. Il invente le « paysage d’humeur » russe, où la nature exprime un sentiment intime. Ce petit tableau est devenu l’un des plus aimés de Russie. Il est à la galerie Tretiakov de Moscou.",
+"wiki": "The Rooks Have Come Back"
+},
+"p261": {
+"year": "1837–1857",
+"story": "Au bord du Jourdain, Jean-Baptiste désigne à une foule le Christ qui s’avance au loin, seul, dans un paysage lumineux.",
+"expl": "Ivanov travaille vingt ans à Rome sur ce tableau immense, réalisant des centaines d’études. Chaque personnage réagit différemment à l’annonce : espoir, doute, indifférence. On dit que l’écrivain Nicolas Gogol, ami du peintre, a prêté ses traits à l’un d’eux. Présenté à Saint-Pétersbourg en 1858, le tableau déçoit ; Ivanov meurt peu après. Il est aujourd’hui considéré comme l’un des chefs-d’œuvre de l’art russe. Il est à la galerie Tretiakov de Moscou.",
+"wiki": "The Appearance of Christ Before the People"
+},
+"p262": {
+"year": "1881–1898",
+"story": "Trois chevaliers en armure, montés sur de puissants chevaux, scrutent l’horizon dans une plaine russe.",
+"expl": "Les bogatyrs sont les héros légendaires des épopées russes : Ilia Mouromets au centre, entouré de Dobrynia et d’Aliocha. Vasnetsov travaille près de vingt ans sur ce tableau. Les trois cavaliers gardent la frontière de la Russie ancienne contre ses ennemis. Le tableau est devenu une icône de l’identité nationale russe, reproduite partout, des manuels scolaires aux timbres. Il est à la galerie Tretiakov de Moscou.",
+"wiki": "Bogatyrs (painting)"
+},
+"p263": {
+"year": "1887",
+"story": "Sur un traîneau qui traverse une foule enneigée, une noble vêtue de noir, enchaînée, lève deux doigts vers le ciel.",
+"expl": "Contexte : au XVIIe siècle, le patriarche Nikon réforme les rites de l’Église orthodoxe russe ; les « vieux-croyants » refusent et sont persécutés. En 1671, la boyarine Morozova, l’une de leurs figures, est arrêtée. Elle lève deux doigts, l’ancien signe de croix interdit, en signe de défi. Sourikov peint la foule qui la regarde partir, entre moquerie et compassion. C’est l’un des plus grands tableaux d’histoire russes. Il est à la galerie Tretiakov de Moscou.",
+"wiki": "Boyarynya Morozova"
+},
+"p264": {
+"year": "1881",
+"story": "Sur la place Rouge, un matin brumeux, des soldats condamnés, une bougie à la main, font leurs adieux à leurs familles, sous le regard de Pierre le Grand à cheval.",
+"expl": "Contexte : en 1698, les streltsy, la garde du tsar, se révoltent contre Pierre le Grand, qui veut moderniser la Russie. Il les fait exécuter par centaines. Sourikov ne montre pas les exécutions, mais l’attente, le désespoir et le défi des condamnés face au tsar. C’est son premier grand tableau, présenté en 1881. Il pose la question du prix humain de la modernisation. Il est à la galerie Tretiakov de Moscou.",
+"wiki": "The Morning of the Streltsy Execution"
+},
+"p265": {
+"year": "1871",
+"story": "Une pyramide de crânes humains se dresse dans un désert brûlé, survolée par des corbeaux ; au loin, une ville en ruines.",
+"expl": "Verechtchaguine a accompagné l’armée russe en Asie centrale et vu la guerre de près. Sur le cadre, il écrit : « Dédié à tous les grands conquérants, passés, présents et futurs. » Le tableau est un réquisitoire contre la guerre, d’une modernité saisissante. Verechtchaguine meurt lui-même en 1904, dans le naufrage d’un cuirassé pendant la guerre russo-japonaise. Le tableau est à la galerie Tretiakov de Moscou.",
+"wiki": "The Apotheosis of War"
+},
+"p266": {
+"year": "1883",
+"story": "Une jeune femme élégante, en toque de velours et manteau garni de fourrure, assise dans une calèche, regarde le spectateur de haut.",
+"expl": "On ignore qui est cette femme, et Kramskoï ne l’a jamais dit. Son regard fier et mélancolique a fait naître d’innombrables hypothèses : on y a vu une courtisane, ou l’héroïne de Tolstoï, Anna Karénine. Ce mystère lui vaut le surnom de « Joconde russe ». Le tableau, qui choqua d’abord par son ambiguïté, est devenu l’un des plus populaires de Russie. Il est à la galerie Tretiakov de Moscou.",
+"wiki": "Portrait of an Unknown Woman"
+},
+"p267": {
+"year": "1887",
+"story": "Une fillette brune en blouse rose, assise à une table, tient une pêche, dans une salle à manger baignée de lumière.",
+"expl": "Le modèle est Véra, 11 ans, fille du grand mécène Savva Mamontov, dans sa propriété d’Abramtsevo près de Moscou. Serov, 22 ans, la fait poser pendant des semaines. Il veut peindre « quelque chose de joyeux ». La lumière, la fraîcheur et le naturel en font un manifeste de l’impressionnisme russe. Le tableau est devenu l’un des portraits les plus aimés de Russie. Il est à la galerie Tretiakov de Moscou.",
+"wiki": "Girl with Peaches"
+},
+"p268": {
+"year": "1890",
+"story": "Un jeune homme musclé, torse nu, est assis les mains jointes sur ses genoux, l’air triste, au milieu de fleurs qui semblent faites de cristaux.",
+"expl": "Vroubel s’inspire du poème de Lermontov « Le Démon » : un ange déchu, solitaire, qui rêve d’amour. Il peint en facettes colorées, comme une mosaïque ou des pierres précieuses, un style unique dans l’art russe. Le démon devient une obsession pour Vroubel, qui le peindra jusqu’à sa folie. Ce tableau est le chef-d’œuvre du symbolisme russe. Il est à la galerie Tretiakov de Moscou.",
+"wiki": "The Demon Seated"
+},
+"p269": {
+"year": "1900",
+"story": "Sur une plage, des femmes ramassent des algues au bord de l’eau, dans une lumière éclatante.",
+"expl": "Joaquín Sorolla, peintre de Valence, est surnommé le « peintre de la lumière ». Il peint en plein air, sur les plages méditerranéennes, les travailleurs de la mer et les baigneurs, avec des blancs éblouissants. En 1900, il reçoit le grand prix de l’Exposition universelle de Paris, qui le rend célèbre dans le monde entier. Son art, proche de l’impressionnisme mais plus solaire, a fait de lui le peintre espagnol le plus admiré de son temps.",
+"wiki": "Seaweed gatherers (Sorolla)"
+},
+"p270": {
+"year": "1909",
+"story": "Deux femmes en longues robes blanches se promènent au bord de la mer ; l’une tient une ombrelle, le vent soulève leurs voiles.",
+"expl": "Sorolla peint sa femme Clotilde et sa fille María sur la plage de Valence. Il saisit en quelques touches le vent, la lumière et les reflets du soleil sur les tissus blancs. C’est l’une de ses œuvres les plus célèbres, symbole de la Belle Époque au bord de la mer. Elle se trouve dans sa maison-atelier de Madrid, devenue le musée Sorolla.",
+"wiki": "Walk on the Beach"
+},
+"p271": {
+"year": "1892",
+"story": "Deux jeunes femmes aux cheveux courts sont couchées côte à côte sous une couverture, et se regardent tendrement.",
+"expl": "Toulouse-Lautrec vit plusieurs mois dans des maisons closes de Paris pour peindre les femmes qui y travaillent. Il ne montre ni scandale ni vulgarité, mais des moments de repos, de fatigue et de tendresse entre elles. Ce regard humain, sans jugement, était très nouveau. La série a choqué à l’époque, mais elle est aujourd’hui considérée comme l’une des plus touchantes de l’artiste. Le tableau est au musée d’Orsay.",
+"wiki": "In Bed (Toulouse-Lautrec)"
+},
+"p272": {
+"year": "1818",
+"story": "Trois personnages regardent la mer depuis des falaises de craie blanche, encadrées par des arbres qui forment comme un cœur.",
+"expl": "Friedrich peint ce tableau après son voyage de noces sur l’île de Rügen, en mer Baltique, en 1818. On y reconnaît peut-être sa femme Caroline, son frère et lui-même, à genoux au bord du vide. Le cadre formé par les falaises et les branches ouvre sur une mer infinie. On y voit une méditation sur la vie et la mort. C’est l’un des tableaux les plus célèbres du romantisme allemand. Il est à la fondation Oskar Reinhart, à Winterthour, en Suisse.",
+"wiki": "Chalk Cliffs on Rügen"
+},
+"p273": {
+"year": "1819–1820",
+"story": "Deux hommes vus de dos, dans la pénombre, regardent un croissant de lune à travers les branches d’un arbre mort.",
+"expl": "Friedrich se représente avec un élève, contemplant la lune en silence. Les silhouettes de dos, typiques du peintre, invitent le spectateur à partager leur méditation sur la nature et l’infini. Leur tenue ancienne était, à l’époque, un signe de résistance politique en Allemagne. Le tableau est l’un des sommets du romantisme. Il est à la Galerie Neue Meister de Dresde.",
+"wiki": "Two Men Contemplating the Moon",
+"insp": "Samuel Beckett, qui l’avait vu à Dresde, aurait dit qu’il était à l’origine d’« En attendant Godot » (1952)."
+},
+"p274": {
+"year": "1885–1886",
+"story": "Une adolescente pâle, aux cheveux roux, est allongée dans un lit ; une femme en noir, assise à côté d’elle, baisse la tête de désespoir.",
+"expl": "Munch revit la mort de sa sœur Sophie, emportée par la tuberculose à 15 ans. Il travaille la toile pendant un an, grattant et repeignant la surface jusqu’à la rendre presque rugueuse, comme une plaie. Exposée en 1886, elle est moquée par la critique, qui la trouve inachevée. Munch la considérait comme sa « percée » artistique, et il la repeindra plusieurs fois. Elle ouvre la voie à l’expressionnisme. La première version est à la Galerie nationale d’Oslo.",
+"wiki": "The Sick Child (Munch)"
+},
+"p275": {
+"year": "1894",
+"story": "Une femme aux longs cheveux noirs, nue, les yeux mi-clos, se cambre, couronnée d’une sorte d’auréole rouge.",
+"expl": "Munch transforme la Vierge en femme sensuelle, au moment de l’amour, entre extase et mort. L’auréole devient rouge. Une version gravée, encore plus provocante, est entourée de spermatozoïdes et d’un fœtus. Le tableau choque profondément à l’époque. En 2004, une version a été volée avec « Le Cri » au musée Munch d’Oslo, puis retrouvée en 2006. C’est l’une des images les plus fortes du symbolisme.",
+"wiki": "Madonna (Munch)"
+},
+"p276": {
+"year": "1895",
+"story": "Une femme aux longs cheveux roux enlace un homme et pose les lèvres sur sa nuque, dans une pénombre inquiétante.",
+"expl": "Munch avait d’abord appelé ce tableau « Amour et douleur ». C’est un critique qui lui donne le titre « Vampire ». On ne sait pas si la femme mord ou console : cette ambiguïté entre tendresse et menace résume la vision de l’amour chez Munch. Il en a réalisé plusieurs versions. Le tableau est devenu une image emblématique de la « femme fatale » de la fin du XIXe siècle.",
+"wiki": "Vampire (Munch)"
+},
+"p277": {
+"year": "1812",
+"story": "Un officier de cavalerie de la garde de Napoléon, sur un cheval cabré, se retourne en pleine charge, sabre à la main, dans la fumée du combat.",
+"expl": "Géricault n’a que 21 ans quand il expose ce tableau au Salon de 1812, où il reçoit une médaille d’or. En pleine épopée napoléonienne, il peint non pas une victoire, mais l’élan, le mouvement et le danger. La touche vigoureuse et la composition en diagonale rompent avec le calme néoclassique de David. C’est l’un des premiers manifestes du romantisme français. Le tableau est au Louvre.",
+"wiki": "The Charging Chasseur"
+},
+"p278": {
+"year": "1914",
+"story": "Sur un mur, une tête de statue antique, un énorme gant de caoutchouc rouge et une balle verte ; à l’arrière-plan, une locomotive.",
+"expl": "De Chirico assemble des objets qui n’ont rien à voir entre eux, dans un silence étrange. Ce rapprochement absurde crée un mystère poétique. En 1923, René Magritte découvre une reproduction de ce tableau et en a les larmes aux yeux : il décide de devenir peintre surréaliste. La « peinture métaphysique » de De Chirico ouvre ainsi la voie au surréalisme. Le tableau est au MoMA de New York.",
+"wiki": "The Song of Love"
+},
+"p279": {
+"year": "1916–1918",
+"story": "Sur une place déserte, deux mannequins sans visage, l’un debout et l’autre assis, se tiennent devant un château rouge.",
+"expl": "De Chirico peint ce tableau à Ferrare, où il est mobilisé pendant la Première Guerre mondiale ; on reconnaît le château d’Este. Les muses de l’Antiquité deviennent des mannequins de couturière, sans visage ni âme. L’atmosphère silencieuse et inquiétante est typique de la peinture métaphysique, qui a fasciné les surréalistes. Le tableau appartient à une collection privée.",
+"wiki": "The Disquieting Muses",
+"insp": "La poétesse Sylvia Plath s’en inspire pour son poème « The Disquieting Muses » (1957)."
+},
+"p280": {
+"year": "1918",
+"story": "Une jeune femme au long cou, aux yeux bleus sans pupilles, coiffée d’un grand chapeau, pose la tête inclinée.",
+"expl": "Jeanne Hébuterne, jeune peintre, est la compagne de Modigliani et la mère de sa fille. Il la peint plus de vingt fois, avec son style reconnaissable entre tous : visage ovale, cou allongé, yeux en amande. Leur histoire est l’une des plus tragiques de l’art : au lendemain de la mort de Modigliani, en 1920, Jeanne, enceinte de leur second enfant, met fin à ses jours. Ce portrait est devenu le symbole de leur amour. Il appartient à une collection privée.",
+"wiki": "Portrait of Jeanne Hébuterne in a Large Hat"
+},
+"p281": {
+"year": "1910",
+"story": "Un énorme cheval rouge tire des ouvriers sur un chantier ; tout se tord dans un tourbillon de couleurs et de mouvement.",
+"expl": "Boccioni, figure majeure du futurisme italien, veut peindre la ville moderne en construction, la vitesse et l’énergie du travail. Le futurisme, lancé en 1909 par le poète Marinetti, rejetait le passé et célébrait les machines et la vitesse. Les formes se dissolvent dans le mouvement. C’est la première grande œuvre futuriste. Boccioni meurt en 1916, pendant la Première Guerre mondiale. Le tableau est au MoMA de New York.",
+"wiki": "The City Rises"
+},
+"p282": {
+"year": "1912",
+"story": "Un petit teckel trotte à côté des pieds de sa maîtresse ; ses pattes, sa queue et la laisse sont démultipliées, comme dans un film accéléré.",
+"expl": "Balla, l’un des peintres futuristes, s’inspire des photographies de mouvement de l’époque, qui décomposent un geste en plusieurs images. Il veut montrer la vitesse sur une toile fixe. Le résultat, plein d’humour, est devenu l’une des images les plus célèbres du futurisme. Il est au Buffalo AKG Art Museum, aux États-Unis.",
+"wiki": "Dynamism of a Dog on a Leash"
+},
+"p283": {
+"year": "1897",
+"story": "Une jeune femme nue, aux longs cheveux roux, est assise sur un cheval blanc paré d’un tissu rouge, la tête baissée.",
+"expl": "Selon une légende du XIe siècle, Lady Godiva aurait traversé la ville de Coventry nue à cheval pour obtenir de son mari qu’il baisse les impôts. Tous les habitants auraient fermé leurs volets, sauf un, « Peeping Tom », qui fut frappé de cécité ; son nom désigne encore les voyeurs en anglais. Collier peint une Godiva digne et pudique. Le tableau est devenu l’image de référence de la légende. Il est au musée Herbert de Coventry.",
+"wiki": "Lady Godiva (Collier)"
+},
+"p284": {
+"year": "1648",
+"story": "Dans un paysage antique paisible, deux hommes transportent un corps couvert d’un drap hors d’une ville, sur un chemin.",
+"expl": "Phocion, homme d’État athénien vertueux, fut injustement condamné à mort et ses funérailles interdites dans la ville. Poussin fait de ce drame un paysage majestueux, où la nature reste calme et indifférente à l’injustice. Le tableau est un modèle du « paysage idéal » classique, construit avec rigueur. Il est au Musée national du pays de Galles, à Cardiff.",
+"wiki": "Landscape with the Funeral of Phocion"
+},
+"p285": {
+"year": "1634–1635",
+"story": "Sous le regard de Romulus, des soldats romains enlèvent des femmes sabines qui se débattent, dans une architecture antique.",
+"expl": "Selon la légende, Romulus, fondateur de Rome, manquant de femmes pour peupler sa ville, organise une fête et fait enlever les Sabines, leurs voisines. Poussin compose la scène comme un ballet de gestes et de corps, avec une rigueur de sculpteur. Il en a peint deux versions. C’est l’un des chefs-d’œuvre du classicisme français. Cette version est au Metropolitan Museum de New York.",
+"wiki": "The Abduction of the Sabine Women (Poussin)"
+},
+"p286": {
+"year": "1639",
+"story": "Dans un port bordé de palais antiques, le soleil couchant se reflète sur l’eau, tandis que des marins déchargent des marchandises.",
+"expl": "Claude Lorrain est l’un des premiers peintres à placer le soleil lui-même au centre du tableau, en face du spectateur. La lumière dorée qui baigne le port est le vrai sujet. Ses paysages idéaux, mêlant Antiquité et nature, ont été imités pendant deux siècles. Turner l’admirait tant qu’il demanda que deux de ses toiles soient accrochées à côté de celles de Claude à la National Gallery. Le tableau est au Louvre.",
+"wiki": "Seaport at Sunset (Claude Lorrain)"
+},
+"p287": {
+"year": "1645–1648",
+"story": "Une jeune mère tient sur ses genoux un nouveau-né emmailloté, éclairé par une bougie qu’une femme cache de sa main.",
+"expl": "Georges de La Tour peint une scène de nativité sans auréole ni ange : une mère, un bébé, une servante. La lumière de la bougie, masquée, illumine doucement le visage de l’enfant. Cette simplicité silencieuse, presque moderne, a frappé les visiteurs quand La Tour a été redécouvert au XXe siècle. Ce tableau est l’un des plus émouvants du XVIIe siècle. Il est au musée des Beaux-Arts de Rennes.",
+"wiki": "The Newborn (La Tour)"
+},
+"p288": {
+"year": "1642",
+"story": "Le vieux Joseph, penché, perce une poutre ; l’enfant Jésus tient une bougie dont la flamme éclaire son visage et traverse ses doigts.",
+"expl": "La Tour peint une scène quotidienne : un charpentier et son fils, la nuit. Mais la poutre et le foret forment une croix, annonce de la Passion. La lumière de la bougie qui traverse les doigts de l’enfant est une prouesse célèbre. Ce tableau, mélange de réalisme et de spiritualité, est l’un des chefs-d’œuvre des scènes nocturnes de La Tour. Il est au Louvre.",
+"wiki": "Saint Joseph the Carpenter"
+},
+"p289": {
+"year": "1748–1755",
+"story": "La marquise de Pompadour, en robe à fleurs, est assise à une table couverte de livres, une partition à la main.",
+"expl": "C’est l’un des plus grands pastels jamais réalisés. Maurice Quentin de La Tour y travaille plusieurs années. La favorite de Louis XV se fait représenter en protectrice des arts et des sciences : sur la table, on reconnaît « L’Encyclopédie » et « L’Esprit des lois » de Montesquieu. C’est un portrait politique : elle affiche son soutien aux Lumières. Il est au Louvre.",
+"wiki": "Portrait of Madame de Pompadour (La Tour)"
+},
+"p290": {
+"year": "1756",
+"story": "La marquise de Pompadour, en somptueuse robe de soie verte ornée de roses, est allongée sur un sofa, un livre à la main.",
+"expl": "François Boucher est le peintre préféré de Madame de Pompadour, qui lui confie de nombreuses commandes. Il la représente en femme cultivée, entourée de livres, de partitions et d’objets d’art. La soie verte et les fleurs sont peintes avec une virtuosité typique du style rococo. Ce portrait est l’image la plus célèbre de la favorite de Louis XV. Il est à l’Alte Pinakothek de Munich.",
+"wiki": "Madame de Pompadour (Boucher)"
+},
+"p291": {
+"year": "1742",
+"story": "La déesse Diane, nue, est assise au bord de l’eau avec une nymphe, entourée de ses armes de chasse et du gibier.",
+"expl": "Boucher peint la déesse de la chasse sous les traits d’une jeune femme gracieuse, à la peau nacrée, au repos. C’est l’essence du rococo : élégance, sensualité, couleurs douces. Renoir, qui le vit enfant au Louvre, disait que c’était le premier tableau qui l’avait « empoigné ». Il est au Louvre.",
+"wiki": "Diana Leaving Her Bath"
+},
+"p292": {
+"year": "1777",
+"story": "Dans une chambre, un homme en chemise pousse le verrou d’une porte tout en enlaçant une jeune femme qui semble le repousser.",
+"expl": "Fragonard peint une scène de séduction pleine de tension : le désordre du lit, le mouvement des corps, la pomme posée sur la table, symbole du péché. La jeune femme résiste-t-elle ou cède-t-elle ? L’ambiguïté fait débat, et le tableau est aujourd’hui relu à la lumière des questions de consentement. C’est l’une des œuvres les plus célèbres du libertinage du XVIIIe siècle. Le Louvre l’a acquis en 1974.",
+"wiki": "The Bolt (Fragonard)"
+},
+"p293": {
+"year": "1769",
+"story": "Une jeune fille en robe jaune, assise de profil contre un coussin, lit un petit livre.",
+"expl": "Fragonard peint cette scène intime avec une rapidité étonnante : on voit les coups de pinceau, notamment sur la collerette. Ces « figures de fantaisie » étaient peintes en très peu de temps. Le tableau montre aussi la place croissante de la lecture chez les femmes au XVIIIe siècle. C’est l’une des œuvres les plus aimées de Fragonard. Elle est à la National Gallery de Washington.",
+"wiki": "Young Girl Reading"
+},
+"p294": {
+"year": "1720",
+"story": "Dans une boutique d’art parisienne, des clients élégants examinent des tableaux ; à gauche, des employés emballent un portrait de Louis XIV dans une caisse.",
+"expl": "Watteau peint cette enseigne pour la boutique de son ami marchand d’art Gersaint, sur le pont Notre-Dame, en quelques jours. Le portrait de Louis XIV mis en caisse symbolise la fin d’une époque : après la mort du roi, l’art devient plus léger et intime. Watteau meurt l’année suivante, à 36 ans. Le tableau, acheté par le roi de Prusse Frédéric le Grand, est au château de Charlottenburg, à Berlin.",
+"wiki": "L'Enseigne de Gersaint"
+},
+"p295": {
+"year": "1728",
+"story": "Une raie éventrée est suspendue à un crochet au-dessus d’une table de cuisine ; un chat hérissé marche sur des huîtres.",
+"expl": "Chardin présente ce tableau pour entrer à l’Académie royale en 1728. La raie, avec sa « face » presque humaine et ses entrailles rouges, est à la fois belle et dérangeante. Diderot admirait la vérité de Chardin, qui donne de la dignité aux objets les plus humbles. Le tableau a fasciné les peintres modernes. Il est au Louvre.",
+"wiki": "The Ray (Chardin)",
+"insp": "Henri Matisse en a fait une copie, et Chaïm Soutine s’en est inspiré pour sa « Nature morte à la raie » (vers 1924)."
+},
+"p296": {
+"year": "1740",
+"story": "Dans une cuisine modeste, une mère sert la soupe et attend que sa petite fille récite le bénédicité avant le repas.",
+"expl": "Chardin peint une scène très simple de la vie bourgeoise : un moment de calme et d’éducation. Présenté au roi Louis XV en 1740, le tableau a un tel succès que Chardin en peint plusieurs copies. Sa douceur et sa sincérité en font une œuvre emblématique de la peinture de genre française. Il est au Louvre.",
+"wiki": "Saying Grace (Chardin)"
+},
+"p297": {
+"year": "1733–1734",
+"story": "Un jeune homme penché à une fenêtre souffle dans une paille pour faire une bulle de savon, sous le regard d’un enfant.",
+"expl": "La bulle, qui éclatera dans un instant, est un symbole de la fragilité de la vie : c’est une « vanité ». Chardin la peint avec une délicatesse étonnante, transparente et irisée. Il en a réalisé plusieurs versions, aujourd’hui dispersées entre New York, Washington et Los Angeles. Ce petit tableau est devenu une image célèbre de l’enfance et du temps qui passe.",
+"wiki": "Soap Bubbles (Chardin)"
+},
+"p298": {
+"year": "1787",
+"story": "La reine Marie-Antoinette, en robe de velours rouge, est assise avec ses trois enfants ; le dauphin montre un berceau vide.",
+"expl": "Contexte : en 1785, l’affaire du Collier ruine la réputation de Marie-Antoinette, accusée de dépenses folles. Ce tableau est commandé pour la montrer en bonne mère. Le berceau vide rappelle la mort récente de sa fille Sophie. Exposé au Salon de 1787, il est d’abord remplacé par un cadre vide, par peur des réactions du public. Il n’a pas suffi à sauver l’image de la reine, guillotinée en 1793. Il est au château de Versailles.",
+"wiki": "Marie Antoinette and her Children"
+},
+"p299": {
+"year": "1782",
+"story": "Élisabeth Vigée Le Brun, en robe légère, coiffée d’un chapeau de paille orné de fleurs, tient une palette et regarde le spectateur.",
+"expl": "Élisabeth Vigée Le Brun, portraitiste de Marie-Antoinette, rend hommage au « Chapeau de paille » de Rubens, qu’elle avait admiré lors d’un voyage en Flandre. Elle peint son visage en plein air, éclairé par une lumière douce. En 1783, elle est admise à l’Académie royale, rare privilège pour une femme. Cet autoportrait affirme sa place d’artiste. Il est à la National Gallery de Londres.",
+"wiki": "Self-portrait in a Straw Hat"
+},
+"p300": {
+"year": "1799",
+"story": "Au milieu d’une bataille, une femme en blanc, bras écartés, s’interpose entre deux guerriers nus, Romains et Sabins, entourée de mères et d’enfants.",
+"expl": "Selon la légende, les Sabines, enlevées par les Romains, s’interposent quelques années plus tard entre leurs maris romains et leurs pères sabins pour arrêter la guerre. David commence le tableau en prison, en 1795, après la chute de Robespierre, dont il était proche. Après la Terreur, c’est un appel à la réconciliation des Français. Il l’expose pendant cinq ans en faisant payer l’entrée, une première. La nudité des guerriers fait jaser. Le tableau est au Louvre.",
+"wiki": "The Intervention of the Sabine Women"
+},
+"p301": {
+"year": "1787",
+"story": "Le philosophe Socrate, assis sur son lit, tend la main vers la coupe de ciguë tout en continuant à parler, entouré de disciples effondrés.",
+"expl": "Condamné à mort par Athènes pour impiété, Socrate choisit de boire le poison plutôt que de renier ses idées. David montre le philosophe calme, le doigt levé, enseignant jusqu’au bout. Peint deux ans avant la Révolution, le tableau célèbre le courage moral et la fidélité à ses convictions. Sa composition claire et sévère en fait un manifeste du néoclassicisme. Il est au Metropolitan Museum de New York.",
+"wiki": "The Death of Socrates"
+},
+"p302": {
+"year": "1812",
+"story": "Napoléon, debout dans son bureau, en uniforme, la main glissée dans son gilet ; la pendule marque 4 h 13 et les bougies sont presque consumées.",
+"expl": "David glisse des détails pour raconter une légende : la pendule et les bougies montrent que l’empereur a travaillé toute la nuit ; sur le bureau, on lit « Code ». Napoléon est ainsi présenté comme un législateur infatigable, au service de la France. Il aurait dit au peintre : « Vous m’avez compris, mon cher David. » La main dans le gilet est devenue sa pose emblématique. Le tableau est à la National Gallery de Washington.",
+"wiki": "The Emperor Napoleon in His Study at the Tuileries"
+},
+"p303": {
+"year": "1806",
+"story": "Napoléon, de face, assis sur un trône monumental, porte le manteau d’hermine, une couronne de laurier d’or, le sceptre et la main de justice.",
+"expl": "Ingres a 26 ans. Il représente l’empereur comme une divinité immobile, inspirée des images du Dieu de l’art gothique et du Zeus antique. Au Salon de 1806, le tableau est critiqué : on le juge trop raide, « gothique », presque archaïque. Il est aujourd’hui célèbre comme l’image la plus impressionnante du pouvoir impérial. Il est au musée de l’Armée, aux Invalides.",
+"wiki": "Napoleon I on His Imperial Throne"
+},
+"p304": {
+"year": "1856",
+"story": "Une jeune femme nue, debout contre un rocher, tient une cruche d’où s’écoule de l’eau.",
+"expl": "Ingres commence ce tableau à Florence vers 1820 et ne le termine qu’en 1856, à 76 ans. C’est son idéal de la beauté féminine : un corps parfait, lisse, presque sans défaut, inspiré de la sculpture antique. Le tableau est acclamé et devient le modèle du nu académique. Les modernes le critiqueront pour sa froideur. Il est au musée d’Orsay.",
+"wiki": "La Source (Ingres)"
+},
+"p305": {
+"year": "1856",
+"story": "Une jeune femme en somptueuse robe à fleurs, assise sur un canapé, pose un doigt contre sa tempe et regarde le spectateur.",
+"expl": "Ingres, qui n’aimait pas peindre les portraits, met douze ans à achever celui-ci. Il emprunte la pose à une fresque antique d’Herculanum. La robe, les bijoux et le reflet de la nuque dans le miroir sont peints avec une précision fascinante. C’est l’un des plus beaux portraits du XIXe siècle. Il est à la National Gallery de Londres.",
+"wiki": "Madame Moitessier"
+},
+"p306": {
+"year": "1824",
+"story": "Au premier plan, des civils grecs blessés, épuisés ou mourants ; un cavalier turc enlève une femme nue, dans un paysage dévasté.",
+"expl": "Contexte : en 1822, pendant la guerre d’indépendance grecque, l’armée ottomane massacre ou réduit en esclavage une grande partie des habitants de l’île de Chios. L’Europe est bouleversée. Delacroix, 26 ans, peint l’horreur sans héros. Le peintre Gros parle de « massacre de la peinture ». L’État l’achète pourtant. Le tableau devient un manifeste du romantisme et du soutien des artistes à la cause grecque. Il est au Louvre.",
+"wiki": "The Massacre at Chios"
+},
+"p307": {
+"year": "1822",
+"story": "Dans une barque sur un fleuve infernal, Dante, coiffé de rouge, et Virgile traversent les flots, tandis que des damnés s’accrochent à l’embarcation.",
+"expl": "Delacroix, 24 ans, débute au Salon de 1822 avec cette scène de « L’Enfer » de Dante. Les corps musclés, les gouttes d’eau irisées sur la peau, inspirées de Rubens, et la tension dramatique impressionnent. L’État l’achète. C’est le début de la carrière de Delacroix et l’une des premières grandes œuvres du romantisme français. Le tableau est au Louvre.",
+"wiki": "The Barque of Dante"
+},
+"p308": {
+"year": "1804",
+"story": "Bonaparte, sous des arcades orientales, touche de la main la plaie d’un soldat malade de la peste, entouré de mourants.",
+"expl": "En 1799, pendant la campagne d’Égypte et de Syrie, la peste frappe l’armée française à Jaffa. Gros montre Bonaparte touchant un malade, comme les rois de France qui guérissaient les malades par le toucher. C’est de la propagande : le tableau fait oublier que l’armée avait massacré des prisonniers et que des malades auraient été empoisonnés pendant la retraite. Il est au Louvre.",
+"wiki": "Bonaparte Visiting the Plague Victims of Jaffa"
+},
+"p309": {
+"year": "1808",
+"story": "Napoléon, à cheval, lève les yeux au ciel devant un champ de bataille couvert de morts et de blessés dans la neige.",
+"expl": "En 1807, la bataille d’Eylau, en Prusse, est l’une des plus meurtrières de l’Empire. Gros montre un empereur compatissant face au carnage, plutôt qu’un vainqueur triomphant. Les corps gelés au premier plan, d’un réalisme saisissant, annoncent le romantisme. C’est une image paradoxale : une œuvre de propagande qui montre aussi l’horreur de la guerre. Elle est au Louvre.",
+"wiki": "Napoleon on the Battlefield of Eylau"
+},
+"p310": {
+"year": "1833",
+"story": "Une jeune femme en robe blanche, les yeux bandés, tâtonne pour trouver le billot, guidée par un homme ; deux suivantes s’effondrent.",
+"expl": "Lady Jane Grey, reine d’Angleterre pendant neuf jours, est exécutée en 1554 à l’âge de 16 ans. Delaroche peint la scène comme au théâtre, avec un réalisme bouleversant. Le tableau triomphe au Salon de 1834. On le croyait détruit lors d’une inondation de la Tate en 1928 ; il a été retrouvé roulé dans les réserves en 1973. Il est aujourd’hui l’un des plus populaires de la National Gallery de Londres.",
+"wiki": "The Execution of Lady Jane Grey"
+},
+"p311": {
+"year": "1840",
+"story": "Napoléon, assis sur une chaise, affaissé, en bottes boueuses et redingote grise, regarde dans le vide.",
+"expl": "En 1814, les alliés entrent à Paris ; Napoléon, réfugié à Fontainebleau, va devoir abdiquer. Delaroche peint non plus le héros, mais l’homme vaincu, seul et accablé. Ce portrait psychologique, presque intime, est très moderne. Il a connu un grand succès et existe en plusieurs versions. L’une d’elles est au musée de l’Armée, à Paris.",
+"wiki": "Napoleon at Fontainebleau, 31 March 1814"
+},
+"p312": {
+"year": "1856",
+"story": "Un jeune homme aux cheveux roux est étendu sans vie sur un lit, dans une mansarde, à côté de papiers déchirés.",
+"expl": "Thomas Chatterton, poète anglais, meurt à 17 ans en 1770, dans la misère, empoisonné à l’arsenic. Les romantiques font de lui le symbole du poète incompris, sacrifié par la société. Wallis peint la scène avec des couleurs éclatantes, typiques des préraphaélites. Le modèle est l’écrivain George Meredith. Exposé en 1856, le tableau connaît un immense succès. Il est à la Tate Britain.",
+"wiki": "The Death of Chatterton"
+},
+"p313": {
+"year": "1847",
+"story": "Dans un palais antique, des Romains ivres et à demi nus se livrent à une orgie, sous le regard des statues des ancêtres vertueux.",
+"expl": "Couture triomphe au Salon de 1847 avec cette orgie romaine. Derrière l’Antiquité, c’est une critique de la société de son temps, la monarchie de Juillet, jugée corrompue et avide de plaisirs. Un an plus tard éclate la révolution de 1848. Couture fut le professeur de Manet, qui rejettera son style académique. Le tableau est au musée d’Orsay.",
+"wiki": "Romans during the Decadence"
+},
+"p314": {
+"year": "1872",
+"story": "Dans une arène romaine, un gladiateur victorieux pose le pied sur son adversaire et lève les yeux vers les gradins, où des spectatrices tendent le pouce vers le bas.",
+"expl": "Gérôme reconstitue un combat de gladiateurs avec une précision archéologique. Le geste du pouce baissé, qu’il popularise, est devenu le symbole de la condamnation à mort, même si les historiens doutent de son sens exact. Le tableau a profondément marqué l’imaginaire de l’Antiquité. Il est au Phoenix Art Museum, aux États-Unis.",
+"wiki": "Pollice Verso",
+"insp": "Les producteurs de « Gladiator » (2000) ont montré ce tableau à Ridley Scott pour le convaincre de réaliser le film."
+},
+"p315": {
+"year": "1879",
+"story": "Dans une salle ornée de carreaux bleus, un jeune garçon nu, de dos, fait danser un python devant un groupe d’hommes assis.",
+"expl": "Gérôme peint un Orient imaginaire avec un réalisme photographique, au point que le public le prend pour un document. Le tableau est aujourd’hui célèbre pour une autre raison : il illustre la couverture du livre « L’Orientalisme » d’Edward Said (1978), qui critique la façon dont l’Occident a représenté l’Orient comme exotique, sensuel et inférieur. Il est au Clark Art Institute, aux États-Unis.",
+"wiki": "The Snake Charmer (Gérôme)"
+},
+"p316": {
+"year": "1890",
+"story": "Dans un atelier, un sculpteur embrasse une statue de femme qui prend vie, le haut du corps devenu chair, les jambes encore en marbre.",
+"expl": "Selon le mythe raconté par Ovide, le sculpteur Pygmalion tombe amoureux de sa statue, que Vénus anime. Gérôme, à la fois peintre et sculpteur, se passionne pour ce sujet. Il montre la transformation en cours, du marbre blanc à la peau rose. Le tableau illustre le rêve de l’artiste de donner vie à son œuvre. Il est au Metropolitan Museum de New York.",
+"wiki": "Pygmalion and Galatea (Gérôme painting)"
+},
+"p317": {
+"year": "1887",
+"story": "Dans un amphithéâtre, le neurologue Charcot présente à des médecins une patiente en crise d’hystérie, soutenue par un assistant.",
+"expl": "Le docteur Jean-Martin Charcot donnait à l’hôpital de la Salpêtrière des leçons spectaculaires sur l’hystérie, auxquelles assistait le Tout-Paris. Brouillet peint une de ces séances avec sa patiente vedette, Blanche Wittmann. Le jeune Sigmund Freud, qui avait suivi l’enseignement de Charcot, accrocha une reproduction de ce tableau dans son cabinet de consultation. Le tableau est à l’université Paris Cité.",
+"wiki": "A Clinical Lesson at the Salpêtrière"
+},
+"p318": {
+"year": "1859",
+"story": "Aux champs, des paysans s’arrêtent à la tombée du jour, dans une lumière dorée.",
+"expl": "Jules Breton fut l’un des peintres de la vie paysanne les plus célèbres du XIXe siècle, plus apprécié de son vivant que Millet. Ses paysannes idéalisées, belles et dignes dans la lumière dorée du soir, plaisent au public et à Napoléon III. Ce type de scène, qui rappelle « L’Angélus » de Millet, célèbre une campagne éternelle au moment même où l’exode rural vide les villages. Breton est aujourd’hui redécouvert, surtout aux États-Unis."
+},
+"p319": {
+"year": "1877",
+"story": "Une jeune paysanne épuisée est assise dans un champ fauché, le regard dans le vide ; à côté d’elle, un faucheur dort.",
+"expl": "Bastien-Lepage peint les paysans de son village de la Meuse sans les idéaliser : le regard perdu de la jeune femme dit la fatigue du travail. Exposé au Salon de 1878, le tableau connaît un grand succès et fait de son auteur le chef de file du naturalisme en peinture. Il meurt à 36 ans. Le tableau est au musée d’Orsay.",
+"wiki": "Les Foins"
+},
+"p320": {
+"year": "1876",
+"story": "Dans un palais oriental, Salomé, couverte de bijoux, voit apparaître devant elle la tête ensanglantée de saint Jean-Baptiste, entourée d’une auréole.",
+"expl": "Gustave Moreau, maître du symbolisme, peint la danseuse biblique qui a obtenu la tête du prophète. La tête flotte dans l’air, rayonnante, comme une hallucination. L’aquarelle fait sensation au Salon de 1876. Ce mélange d’érotisme, de mort et de luxe oriental fascine les écrivains décadents. L’aquarelle est au musée d’Orsay.",
+"wiki": "The Apparition (Gustave Moreau)",
+"insp": "Dans le roman « À rebours » de Joris-Karl Huysmans (1884), le héros, Des Esseintes, est obsédé par ce tableau."
+},
+"p321": {
+"year": "1864",
+"story": "Sur une route de montagne, le Sphinx, corps de lion et visage de femme, s’agrippe à la poitrine d’Œdipe, qui le fixe sans trembler.",
+"expl": "Œdipe doit résoudre l’énigme du Sphinx, qui dévore ceux qui échouent. Moreau représente le face-à-face comme un duel de regards. Exposé au Salon de 1864, le tableau fait sensation et lance la carrière du peintre. C’est l’un des premiers grands tableaux symbolistes. Il est au Metropolitan Museum de New York.",
+"wiki": "Oedipus and the Sphinx (Moreau)"
+},
+"p322": {
+"year": "1881",
+"story": "Un pêcheur maigre, debout dans une barque, les mains jointes, baisse la tête ; sur la rive, une femme cueille des fleurs près d’un bébé.",
+"expl": "Puvis de Chavannes peint la misère dans un paysage dépouillé, aux couleurs pâles et aux formes simplifiées. Au Salon de 1881, le tableau est critiqué pour sa maladresse apparente. Mais les jeunes peintres l’admirent : Seurat, Gauguin et le jeune Picasso de la période bleue s’en inspirent. Il est au musée d’Orsay.",
+"wiki": "The Poor Fisherman"
+},
+"p323": {
+"year": "1890",
+"story": "Un visage aux yeux clos, comme endormi ou en méditation, émerge d’une étendue d’eau, dans des couleurs douces.",
+"expl": "Odilon Redon, longtemps connu pour ses dessins au fusain, ses « noirs », passe ici à la couleur. Ce visage aux yeux fermés tourne le regard vers l’intérieur, vers le rêve et l’âme. En 1904, il est le premier tableau de Redon acheté par l’État français. C’est une œuvre phare du symbolisme. Il est au musée d’Orsay.",
+"wiki": "Closed Eyes"
+},
+"p324": {
+"year": "1880",
+"story": "Deux femmes élégantes prennent le thé dans un salon ; l’une boit dans une tasse qui cache son visage, devant un service à thé en argent.",
+"expl": "Mary Cassatt peint la vie des femmes de la bourgeoisie, dans ses rituels et ses intérieurs. Le cadrage audacieux, avec une tasse qui masque un visage, vient de l’influence de Degas et de la photographie. Le service à thé en argent, héritage familial, attire autant l’œil que les personnages. Le tableau est au musée des Beaux-Arts de Boston.",
+"wiki": "The Tea (Cassatt)"
+},
+"p325": {
+"year": "1878",
+"story": "Une petite fille, avachie dans un grand fauteuil bleu, s’ennuie, jambes écartées ; un petit chien dort dans un autre fauteuil.",
+"expl": "Mary Cassatt peint une enfant sans pose sage ni sourire, dans une attitude naturelle et un peu insolente. Degas, son ami et mentor, a retouché le fond. Le jury de l’Exposition universelle de 1878 le refuse, ce qui révolte Cassatt. C’est aujourd’hui l’un des portraits d’enfant les plus célèbres de l’impressionnisme. Il est à la National Gallery de Washington.",
+"wiki": "Little Girl in a Blue Armchair"
+},
+"p326": {
+"year": "1876",
+"story": "Une maison entourée par les eaux de la Seine en crue, sous un ciel gris et nuageux ; une barque est amarrée.",
+"expl": "Sisley peint plusieurs vues de l’inondation de 1876 à Port-Marly. Il ne montre pas la catastrophe, mais la beauté calme des reflets sur l’eau. Né en France de parents anglais, Sisley est l’impressionniste le plus fidèle au paysage. Il meurt pauvre, juste avant que ses tableaux ne prennent de la valeur. Celui-ci est au musée d’Orsay.",
+"wiki": "Flood at Port-Marly"
+},
+"p327": {
+"year": "1869",
+"story": "Des baigneurs et des promeneurs se pressent sur un petit îlot de la Seine, entouré de barques, dans des reflets scintillants.",
+"expl": "En 1869, Monet et Renoir peignent côte à côte La Grenouillère, un lieu de baignade populaire près de Bougival. Pour saisir les reflets mouvants de l’eau, ils posent des touches rapides et séparées de couleur pure. C’est l’une des naissances de la technique impressionniste, cinq ans avant la première exposition du groupe. La version de Monet est au Metropolitan Museum de New York.",
+"wiki": "Bathers at La Grenouillère"
+},
+"p328": {
+"year": "1869",
+"story": "Des baigneurs et des promeneurs élégants se retrouvent sur un îlot de la Seine, au milieu de reflets verts et dorés.",
+"expl": "Renoir peint ce lieu de baignade à côté de son ami Monet, en 1869. Sa version est plus douce, plus centrée sur les personnages et leur gaieté. Les deux peintres inventent ensemble une façon de peindre la lumière et l’eau par petites touches. Cette version est au Nationalmuseum de Stockholm.",
+"wiki": "La Grenouillère (Renoir)"
+},
+"p329": {
+"year": "1876",
+"story": "Sur un pont métallique au-dessus des voies de la gare Saint-Lazare, un homme élégant marche à côté d’une femme, tandis qu’un ouvrier regarde les trains.",
+"expl": "Caillebotte peint le Paris moderne d’Haussmann : un pont de fer, la fumée des locomotives, les rencontres anonymes de la ville. La perspective vertigineuse et le cadrage photographique sont très audacieux. Le chien qui trotte au premier plan ajoute une touche d’humour. Le tableau est au musée du Petit Palais de Genève.",
+"wiki": "Le Pont de l'Europe"
+},
+"p330": {
+"year": "1866–1868",
+"story": "Des jockeys en casaques colorées attendent sur leurs chevaux avant le départ d’une course, sur un champ de courses.",
+"expl": "Degas aimait les courses de chevaux, sujet moderne et élégant. Il étudie les photographies de mouvement de Muybridge pour peindre correctement le galop. Ses scènes de courses, cadrées comme des instantanés, montrent l’attente, la nervosité, plutôt que la course elle-même. Avec les danseuses, les chevaux sont l’un des grands sujets de Degas."
+},
+"p331": {
+"year": "1886",
+"story": "Une femme nue, accroupie dans un large bassin, se lave, vue d’en haut ; sur une étagère, une cruche et des brosses.",
+"expl": "Degas présente une série de femmes à leur toilette à la dernière exposition impressionniste, en 1886. Il disait vouloir les montrer « comme par le trou de la serrure », sans pose. La critique est choquée par ces corps sans idéalisation, dans des postures quotidiennes. Ce regard nouveau sur le nu a influencé Toulouse-Lautrec et Bonnard. Ce pastel est au musée d’Orsay.",
+"wiki": "The Tub (Degas)"
+},
+"p332": {
+"year": "1879",
+"story": "Le visage d’une jeune femme morte, enveloppé de voiles, émerge d’un tourbillon de touches bleues, grises et violettes.",
+"expl": "Monet peint sa femme Camille juste après sa mort, à 32 ans. Plus tard, il confia à Clemenceau son trouble : il s’était surpris, devant ce visage, à analyser machinalement les nuances de couleur. Ce tableau intime, à la frontière du portrait et de l’abstraction, est l’un des plus émouvants de l’impressionnisme. Il est au musée d’Orsay.",
+"wiki": "Camille on Her Deathbed"
+},
+"p333": {
+"year": "1901",
+"story": "Quatre crânes humains empilés en pyramide sur une nappe, peints en touches épaisses.",
+"expl": "À la fin de sa vie, après la mort de sa mère, Cézanne peint plusieurs natures mortes aux crânes. C’est une méditation sur la mort, comme les vanités anciennes. Mais Cézanne traite ces crânes comme des volumes, au même titre que ses pommes. Ce mélange de gravité et de recherche formelle fascine les peintres modernes. Le tableau appartient à une collection privée.",
+"wiki": "Pyramid of Skulls"
+},
+"p334": {
+"year": "1892",
+"story": "Deux Tahitiennes sont assises sous un arbre ; au premier plan, un chien rouge ; au fond, des femmes dansent devant une idole.",
+"expl": "Le titre signifie « Joyeusetés » en tahitien. Gauguin peint un paradis rêvé avec des couleurs arbitraires : un chien rouge, un sol rose. Exposé à Paris en 1893, le tableau fait rire le public, qui se moque du chien rouge. Gauguin le considérait comme l’un de ses meilleurs. Ces aplats de couleur pure annoncent le fauvisme. Le tableau est au musée d’Orsay.",
+"wiki": "Arearea"
+},
+"p335": {
+"year": "1892",
+"story": "Une jeune Tahitienne nue est allongée sur le ventre sur un lit, l’air effrayé ; derrière elle, une silhouette sombre la regarde.",
+"expl": "Le titre signifie « L’esprit des morts veille ». Gauguin raconte être rentré un soir et avoir trouvé sa compagne terrifiée dans le noir, craignant les esprits. Le tableau mêle croyances polynésiennes et regard occidental. Le modèle est Teha’amana, la très jeune compagne de Gauguin, ce qui fait aujourd’hui débat. Il est au Buffalo AKG Art Museum, aux États-Unis.",
+"wiki": "Spirit of the Dead Watching"
+},
+"p336": {
+"year": "1888",
+"story": "Un paysan sème dans un champ violet, sous un énorme soleil jaune qui forme comme une auréole derrière lui.",
+"expl": "Van Gogh admirait Millet, peintre des paysans, et reprend son célèbre « Semeur ». Mais il le transforme par la couleur : un soleil immense, un champ violet, un ciel vert-jaune. Le semeur devient un symbole du cycle de la vie et de l’espoir. Ce tableau d’Arles montre comment Van Gogh libère la couleur. Il est au musée Kröller-Müller, aux Pays-Bas.",
+"wiki": "The Sower (Van Gogh)"
+},
+"p337": {
+"year": "1888",
+"story": "Un fauteuil en bois, la nuit, éclairé par une bougie posée sur le siège à côté de deux livres ; une lampe à gaz brille au mur.",
+"expl": "Van Gogh peint le fauteuil de Gauguin pendant leur séjour commun à Arles, en décembre 1888, juste avant leur dispute. C’est un portrait sans personnage : la bougie et les romans évoquent l’imagination et la vie nocturne de Gauguin. Il fait pendant à « La Chaise de Vincent », simple et diurne. Le tableau est au musée Van Gogh d’Amsterdam.",
+"wiki": "Gauguin's Chair"
+},
+"p338": {
+"year": "1888",
+"story": "Une simple chaise en bois paillée, posée sur un carrelage, avec une pipe et du tabac sur le siège.",
+"expl": "Van Gogh peint sa propre chaise, modeste, en plein jour, en pendant au fauteuil plus élégant de Gauguin. C’est un autoportrait par les objets : la pipe et le tabac, la simplicité paysanne. Les deux chaises racontent l’amitié et les différences entre les deux peintres, juste avant leur rupture. Le tableau est à la National Gallery de Londres.",
+"wiki": "Van Gogh's Chair"
+},
+"p339": {
+"year": "1889",
+"story": "Des oliviers aux troncs tordus, sous un ciel tourmenté, devant les collines des Alpilles.",
+"expl": "À l’asile de Saint-Rémy, Van Gogh peint une quinzaine de toiles d’oliveraies. Il veut exprimer la force et l’énergie de la nature, par des touches ondulantes. Il les peint aussi en réponse aux scènes religieuses de Gauguin, préférant une spiritualité tirée de la nature. Ces tableaux sont parmi les plus dynamiques de son œuvre. L’un d’eux est au MoMA de New York.",
+"wiki": "Olive Trees (Van Gogh series)"
+},
+"p340": {
+"year": "1889",
+"story": "Un champ de blé doré, un grand cyprès sombre à droite, sous un ciel de nuages tourbillonnants, devant des collines bleues.",
+"expl": "À Saint-Rémy, Van Gogh se passionne pour les cyprès, qu’il trouve « beaux comme un obélisque égyptien ». Il peint plusieurs versions de ce paysage, l’une de ses plus abouties. Les nuages et les blés semblent onduler sous le vent du Midi. C’est une image emblématique de la Provence. Une version est à la National Gallery de Londres.",
+"wiki": "A Wheatfield, with Cypresses"
+},
+"p341": {
+"year": "1889",
+"story": "Van Gogh, en costume bleu, se tourne vers nous, le visage tendu, sur un fond de tourbillons bleu pâle.",
+"expl": "Peint à Saint-Rémy en septembre 1889, c’est l’un de ses derniers autoportraits. Le fond tourbillonnant semble prolonger son état intérieur. Le regard est intense, presque inquiet. Van Gogh a réalisé plus de trente autoportraits, souvent faute d’argent pour payer des modèles. Celui-ci est au musée d’Orsay.",
+"wiki": "Self-portrait (Van Gogh, 1889)"
+},
+"p342": {
+"year": "1889–1890",
+"story": "Un couple de paysans fait la sieste à l’ombre d’une meule de foin, sous un ciel bleu, dans un champ doré.",
+"expl": "Interné à Saint-Rémy, Van Gogh copie en couleurs des gravures de Millet, qu’il admirait. Il transforme cette scène en noir et blanc en harmonie de jaunes et de bleus. C’est un hommage au travail des paysans et un moment de calme dans une période difficile de sa vie. Le tableau est au musée d’Orsay.",
+"wiki": "Noon – Rest from Work"
+},
+"p343": {
+"year": "1889",
+"story": "Le facteur Joseph Roulin, barbu, en uniforme bleu, se détache sur un fond de fleurs colorées.",
+"expl": "Joseph Roulin, facteur à Arles, fut l’un des rares amis de Van Gogh, notamment après la crise de l’oreille coupée. Van Gogh peint toute sa famille plusieurs fois. Le fond fleuri fait de ce portrait une icône presque religieuse. Ces portraits sont parmi les plus chaleureux de l’artiste. Une version est au musée Kröller-Müller, aux Pays-Bas.",
+"wiki": "Portrait of Joseph Roulin"
+},
+"p344": {
+"year": "1887",
+"story": "Un pont de bois traversé par des passants sous une pluie fine, dans des couleurs vives, avec une bordure d’idéogrammes japonais.",
+"expl": "À Paris, Van Gogh collectionne les estampes japonaises et en copie certaines à l’huile. Il reprend ici une estampe d’Hiroshige, en accentuant les couleurs et en ajoutant un cadre d’idéogrammes. Le Japon devient pour lui un modèle de simplicité et de couleur pure, qui va transformer sa peinture. Le tableau est au musée Van Gogh d’Amsterdam.",
+"wiki": "Bridge in the Rain (after Hiroshige)"
+},
+"p345": {
+"year": "1887",
+"story": "Le marchand de couleurs Julien Tanguy, assis de face, les mains jointes, devant un mur couvert d’estampes japonaises.",
+"expl": "Le père Tanguy vendait des couleurs aux jeunes peintres de Montmartre et acceptait souvent des tableaux en paiement. Van Gogh le peint comme un sage, entouré d’estampes japonaises, reflet de leur passion commune. Sa boutique a été l’un des seuls lieux où l’on pouvait voir des Cézanne et des Van Gogh. Le tableau est au musée Rodin, à Paris.",
+"wiki": "Portrait of Père Tanguy"
+},
+"p346": {
+"year": "1889–1890",
+"story": "Des danseuses et un danseur lèvent la jambe sur scène dans un cancan endiablé, devant un musicien et un spectateur.",
+"expl": "Seurat peint une danse de music-hall avec sa technique de petits points. Il applique une théorie selon laquelle les lignes qui montent expriment la gaieté : tout pointe vers le haut. Les figures stylisées rappellent les affiches de l’époque. Le tableau a été admiré par les cubistes et les futuristes. Il est au musée Kröller-Müller, aux Pays-Bas.",
+"wiki": "Le Chahut"
+},
+"p347": {
+"year": "1514",
+"story": "Deux femmes se tiennent de chaque côté d’un sarcophage transformé en fontaine : l’une richement habillée, l’autre nue, tenant une lampe.",
+"expl": "Titien peint ce tableau pour le mariage d’un haut fonctionnaire vénitien. Le titre a été donné plus tard, et le sens exact reste débattu : deux visages de l’amour, terrestre et céleste ? En 1899, le banquier Rothschild aurait offert pour l’acheter une somme supérieure à la valeur de toute la villa Borghèse, mais l’offre fut refusée. Le tableau est à la galerie Borghèse, à Rome.",
+"wiki": "Sacred and Profane Love"
+},
+"p348": {
+"year": "1520–1523",
+"story": "Le dieu Bacchus saute de son char tiré par des guépards vers Ariane, abandonnée sur une plage, suivi d’un cortège bruyant.",
+"expl": "Titien peint ce tableau pour le cabinet d’un duc de Ferrare. Il capte le coup de foudre en plein mouvement : Bacchus est suspendu en l’air. Le ciel, peint avec un pigment très coûteux, le lapis-lazuli, est d’un bleu éclatant. C’est l’un des chefs-d’œuvre de la couleur vénitienne. Il est à la National Gallery de Londres.",
+"wiki": "Bacchus and Ariadne (Titian)"
+},
+"p349": {
+"year": "1516–1518",
+"story": "La Vierge, en robe rouge et manteau bleu, monte au ciel sur un nuage porté par des anges, sous le regard des apôtres.",
+"expl": "Titien, encore jeune, peint ce retable gigantesque de près de sept mètres de haut pour une église de Venise. Les moines doutent d’abord de ce style si audacieux et coloré. Le tableau est pourtant acclamé et fait de Titien le premier peintre de Venise. Il est toujours dans l’église des Frari, pour laquelle il a été conçu.",
+"wiki": "Assumption of the Virgin (Titian)"
+},
+"p350": {
+"year": "1548",
+"story": "L’empereur Charles Quint, en armure, une lance à la main, avance à cheval dans un paysage au soleil couchant.",
+"expl": "Titien peint l’empereur après sa victoire contre les princes protestants à Mühlberg, en 1547. L’homme, vieillissant et malade, apparaît comme un chevalier calme et invincible. Selon une légende, Charles Quint aurait ramassé un pinceau tombé des mains de Titien, preuve de son admiration. Ce portrait devient le modèle de tous les portraits équestres royaux, de Vélasquez à Van Dyck. Il est au Prado.",
+"wiki": "Equestrian Portrait of Charles V"
+},
+"p351": {
+"year": "1603",
+"story": "Abraham s’apprête à égorger son fils Isaac, qui hurle, quand un ange lui saisit le bras ; un bélier passe la tête dans le coin.",
+"expl": "Dieu demande à Abraham de sacrifier son fils pour éprouver sa foi, puis l’arrête au dernier moment. Le Caravage montre la scène avec une violence crue : le couteau, le cri de l’enfant plaqué contre la pierre. Ce réalisme brutal, loin des images pieuses, est la marque du peintre. Le tableau est à la galerie des Offices de Florence.",
+"wiki": "Sacrifice of Isaac (Caravaggio)"
+},
+"p352": {
+"year": "1603–1604",
+"story": "Des disciples descendent le corps du Christ dans le tombeau, au-dessus d’une dalle ; Marie-Madeleine et la Vierge pleurent, une femme lève les bras au ciel.",
+"expl": "Le Caravage peint une mise au tombeau monumentale, où le corps lourd du Christ semble tomber vers le spectateur. Les gestes et les visages sont d’une humanité bouleversante. Emporté à Paris par Napoléon, le tableau revient à Rome en 1815. Il a été copié par de nombreux peintres, à commencer par Rubens. Il est à la pinacothèque du Vatican.",
+"wiki": "The Entombment of Christ (Caravaggio)"
+},
+"p353": {
+"year": "1594",
+"story": "Un jeune homme naïf joue aux cartes ; derrière lui, un complice fait des signes à un tricheur qui cache des cartes dans sa ceinture.",
+"expl": "Le jeune Caravage peint une scène de rue romaine, avec un réalisme et un humour nouveaux. Le tableau séduit le cardinal del Monte, qui l’achète et devient son protecteur : c’est le début de sa carrière. Disparu pendant longtemps, il a été retrouvé en 1987. Ce sujet a inspiré de nombreux peintres, dont Georges de La Tour. Il est au Kimbell Art Museum, au Texas.",
+"wiki": "The Cardsharps"
+},
+"p354": {
+"year": "1594",
+"story": "Une jeune bohémienne lit les lignes de la main d’un jeune homme élégant tout en lui retirant discrètement sa bague.",
+"expl": "Le Caravage invente ici un nouveau type de tableau : une scène de la vie quotidienne, grandeur nature, avec une petite histoire morale. Le jeune homme, charmé, ne se rend pas compte qu’on le vole. Le succès est immédiat et le sujet sera copié dans toute l’Europe. Une version est au Louvre, l’autre aux musées du Capitole, à Rome.",
+"wiki": "The Fortune Teller (Caravaggio)"
+},
+"p355": {
+"year": "1597–1599",
+"story": "Un jeune homme, penché au-dessus de l’eau dans l’obscurité, contemple son reflet ; son bras et son reflet forment un cercle.",
+"expl": "Dans le mythe, Narcisse tombe amoureux de son propre reflet et meurt de ne pouvoir l’atteindre. Le tableau est construit comme une carte à jouer : le garçon et son reflet se répondent. Le genou éclairé au centre attire l’œil. L’attribution au Caravage a été discutée, mais le tableau est devenu l’image de référence du mythe. Il est au palais Barberini, à Rome.",
+"wiki": "Narcissus (Caravaggio)"
+},
+"p356": {
+"year": "1610",
+"story": "Le jeune David tient par les cheveux la tête coupée du géant Goliath, qui a la bouche ouverte et les yeux mi-clos.",
+"expl": "La tête de Goliath est un autoportrait du Caravage. En 1606, il a tué un homme dans une rixe et vit en fugitif, condamné à mort. Il envoie ce tableau à un puissant cardinal pour obtenir le pardon du pape : il se représente lui-même en coupable décapité. David, lui, regarde la tête avec plus de pitié que de triomphe. Le Caravage meurt peu après, en 1610. Le tableau est à la galerie Borghèse, à Rome.",
+"wiki": "David with the Head of Goliath (Caravaggio, Rome)"
+},
+"p357": {
+"year": "1601–1606",
+"story": "La Vierge, morte, est allongée sur un lit, le ventre gonflé et les pieds nus, entourée d’apôtres en pleurs, sous un grand drapé rouge.",
+"expl": "L’église qui avait commandé ce tableau le refuse : la Vierge ressemble à une femme du peuple, et on raconte que le modèle était une prostituée noyée. Le réalisme du Caravage choque. Sur les conseils de Rubens, le duc de Mantoue l’achète ; il entre ensuite dans les collections de Louis XIV. C’est l’une des œuvres les plus audacieuses de la peinture religieuse. Il est au Louvre.",
+"wiki": "Death of the Virgin (Caravaggio)"
+},
+"p358": {
+"year": "1601",
+"story": "Le Christ, jeune et imberbe, bénit le pain devant deux disciples stupéfaits ; une corbeille de fruits est au bord de la table.",
+"expl": "Après sa résurrection, le Christ se fait reconnaître par deux disciples au moment de rompre le pain. Le Caravage capte l’instant de la révélation : un disciple écarte les bras vers nous, l’autre se lève. La corbeille, au bord de la table, semble sur le point de tomber dans notre espace. Ce tableau spectaculaire est à la National Gallery de Londres.",
+"wiki": "Supper at Emmaus (Caravaggio, London)"
+},
+"p359": {
+"year": "1610",
+"story": "Une jeune femme nue, assise au bord d’un bain, se détourne avec dégoût de deux vieillards qui se penchent sur elle et la menacent.",
+"expl": "Artemisia Gentileschi a 17 ans quand elle peint ce tableau, sa première œuvre signée. L’histoire biblique de Suzanne, harcelée par deux vieillards, était un prétexte pour peindre un nu. Artemisia montre au contraire l’angoisse et le refus de la jeune femme, du point de vue de la victime. Ce regard féminin, rare à l’époque, fait de ce tableau une œuvre pionnière. Il est au château de Weissenstein, à Pommersfelden, en Allemagne.",
+"wiki": "Susanna and the Elders (Artemisia Gentileschi)"
+},
+"p360": {
+"year": "1612–1614",
+"story": "Des disciples descendent le corps blanc du Christ de la croix sur un grand linceul, avec l’aide de la Vierge et de Marie-Madeleine.",
+"expl": "Rubens peint ce triptyque monumental pour la cathédrale d’Anvers. Le corps du Christ glisse le long d’un drap blanc en diagonale, au centre d’une composition pleine d’énergie. De retour d’Italie, Rubens y mêle la puissance de Michel-Ange et les couleurs vénitiennes. C’est l’un des chefs-d’œuvre de la peinture baroque. Il est toujours dans la cathédrale Notre-Dame d’Anvers.",
+"wiki": "The Descent from the Cross (Rubens)",
+"insp": "Le roman « Un chien des Flandres » de Ouida (1872), très célèbre au Japon grâce à un dessin animé, s’achève devant les tableaux de Rubens de cette cathédrale."
+},
+"p361": {
+"year": "1610–1611",
+"story": "Des hommes musclés, dans un effort immense, dressent la croix où le Christ est cloué, en diagonale.",
+"expl": "Rubens, de retour d’Italie, peint ce triptyque pour une église d’Anvers. La croix qui se lève en diagonale, les corps tendus et la lumière dramatique donnent une énergie inédite à la scène. On sent l’influence de Michel-Ange et du Caravage. Ce tableau impose Rubens comme le plus grand peintre baroque du nord de l’Europe. Il est dans la cathédrale Notre-Dame d’Anvers.",
+"wiki": "The Elevation of the Cross"
+},
+"p362": {
+"year": "1635",
+"story": "Trois femmes nues aux formes généreuses s’enlacent dans un jardin, sous une guirlande de fleurs.",
+"expl": "Les trois Grâces de la mythologie symbolisent la beauté, la joie et l’abondance. Rubens leur donne les corps pleins et lumineux qui ont donné naissance à l’adjectif « rubénien ». On reconnaît peut-être sa jeune seconde épouse, Hélène Fourment. Il garda ce tableau jusqu’à sa mort. C’est l’une des images les plus célèbres de la sensualité baroque. Il est au Prado.",
+"wiki": "The Three Graces (Rubens)"
+},
+"p363": {
+"year": "1638–1639",
+"story": "Le berger Pâris, assis, tend une pomme d’or à Vénus, face à trois déesses nues ; Mercure se tient à côté de lui.",
+"expl": "Pâris doit désigner la plus belle déesse entre Junon, Minerve et Vénus. Il choisit Vénus, qui lui promet la plus belle femme du monde, Hélène : c’est le début de la guerre de Troie. Rubens peint ce sujet plusieurs fois. Cette version, l’une de ses dernières œuvres, est une célébration de la beauté et de la lumière. Elle est au Prado.",
+"wiki": "The Judgement of Paris (Rubens, Madrid)"
+},
+"p364": {
+"year": "1618",
+"story": "Deux cavaliers, Castor et Pollux, soulèvent deux jeunes femmes nues qui se débattent, au milieu de chevaux cabrés.",
+"expl": "Rubens peint un épisode de la mythologie où les jumeaux divins enlèvent deux princesses. La composition tourne en spirale, comme une sculpture qu’on pourrait regarder de tous côtés. Les corps, les chevaux et les drapés créent un mouvement tourbillonnant, typique du baroque. Le tableau est à l’Alte Pinakothek de Munich.",
+"wiki": "The Rape of the Daughters of Leucippus"
+},
+"p365": {
+"year": "1636–1638",
+"story": "Le vieux dieu Saturne, barbu, mord la poitrine d’un enfant qui hurle, en le tenant fermement.",
+"expl": "Rubens peint ce tableau pour un pavillon de chasse du roi d’Espagne Philippe IV, dans une série illustrant les « Métamorphoses » d’Ovide. Saturne, qui craint d’être détrôné, dévore ses enfants. La scène est d’une cruauté saisissante, mais reste maîtrisée. Près de deux siècles plus tard, Goya, qui le connaissait par les collections royales, en tirera une version bien plus terrifiante. Le tableau est au Prado.",
+"wiki": "Saturn Devouring His Son (Rubens)",
+"insp": "Goya s’en inspire pour son « Saturne dévorant un de ses fils » (1819-1823)."
+},
+"p366": {
+"year": "1635",
+"story": "Le roi Charles Ier d’Angleterre, en tenue de chasse, se tient debout, une main sur la hanche, à côté de son cheval et d’un page.",
+"expl": "Van Dyck, peintre de la cour d’Angleterre, montre le roi sans couronne ni armure, dans une pose décontractée et élégante. C’est une nouvelle image du pouvoir : l’autorité naturelle d’un gentilhomme. Ce type de portrait inspirera toute la peinture aristocratique anglaise, de Gainsborough à Reynolds. Charles Ier sera décapité en 1649. Le tableau est au Louvre.",
+"wiki": "Charles I at the Hunt"
+},
+"p367": {
+"year": "1647–1651",
+"story": "Vénus nue, allongée de dos sur un drap, regarde son visage dans un miroir tenu par Cupidon.",
+"expl": "C’est le seul nu féminin de Vélasquez qui nous soit parvenu : en Espagne, l’Inquisition interdisait ce genre d’image. Le visage dans le miroir est flou et ne correspond pas à l’angle réel, ce qui intrigue. En 1914, une militante pour le vote des femmes, Mary Richardson, lacère le tableau au couteau à la National Gallery de Londres pour protester contre l’arrestation d’Emmeline Pankhurst. Il a été restauré et est toujours à Londres.",
+"wiki": "Rokeby Venus"
+},
+"p368": {
+"year": "1650",
+"story": "Le pape Innocent X, assis, en camail rouge et calotte, fixe le spectateur d’un regard dur et méfiant.",
+"expl": "Vélasquez peint le pape lors de son séjour à Rome en 1650. Le portrait est si direct que le pape aurait dit : « Troppo vero ! » (« Trop vrai ! »). Le rouge éclatant et la psychologie aiguë en font l’un des plus grands portraits de l’histoire. Il est toujours dans la galerie Doria-Pamphilj, à Rome, propriété de la famille du pape.",
+"wiki": "Portrait of Innocent X",
+"insp": "Francis Bacon en a peint une quarantaine de variations, dont « Étude d’après le portrait du pape Innocent X par Vélasquez » (1953)."
+},
+"p369": {
+"year": "1634–1635",
+"story": "Devant une ville en feu, un général hollandais remet les clés de la ville au général espagnol, qui pose une main sur son épaule ; derrière, une forêt de lances.",
+"expl": "Contexte : en 1625, pendant la guerre entre l’Espagne et les Provinces-Unies, la ville de Breda capitule après un long siège. Vélasquez montre un vainqueur généreux, qui empêche son adversaire de s’agenouiller. Les lances dressées des Espagnols ont donné au tableau son surnom, « Les Lances ». C’est l’une des plus belles images de la noblesse dans la victoire. Il est au Prado.",
+"wiki": "The Surrender of Breda"
+},
+"p370": {
+"year": "1618",
+"story": "Une vieille femme fait cuire des œufs dans un pot en terre ; un garçon lui apporte un melon et une carafe d’huile.",
+"expl": "Vélasquez a 18 ou 19 ans quand il peint cette scène de cuisine, appelée « bodegón » en Espagne. Les objets, le cuivre, la terre cuite, les œufs qui blanchissent dans l’huile, sont rendus avec un réalisme époustouflant. Ce talent précoce lui ouvre les portes de la cour d’Espagne. Le tableau est à la Galerie nationale d’Écosse, à Édimbourg.",
+"wiki": "An Old Woman Cooking Eggs"
+},
+"p371": {
+"year": "1580",
+"story": "Un gentilhomme vêtu de noir, à la collerette blanche, pose la main droite sur sa poitrine ; une épée dépasse de son vêtement.",
+"expl": "On ignore qui est cet homme. Son geste, peut-être un serment, et son regard intense ont fait de lui l’image même du noble espagnol du Siècle d’or. Certains y ont vu un autoportrait du Greco. Le portrait est d’une grande sobriété, très différent des grandes toiles religieuses du peintre. Il est au Prado.",
+"wiki": "The Nobleman with his Hand on his Chest"
+},
+"p372": {
+"year": "1577–1579",
+"story": "Le Christ, vêtu d’une robe rouge éclatante, lève les yeux au ciel, entouré d’une foule de soldats ; un homme prépare la croix.",
+"expl": "Le Greco peint ce tableau pour la cathédrale de Tolède. Le rouge de la tunique attire tous les regards. Les commanditaires contestent le prix et critiquent certains détails, comme les têtes des soldats placées au-dessus de celle du Christ ; il s’ensuit un procès. Le tableau impose pourtant le Greco à Tolède. Il est toujours dans la sacristie de la cathédrale.",
+"wiki": "El Expolio"
+},
+"p373": {
+"year": "1645–1650",
+"story": "Un enfant pauvre, assis dans un coin, s’épouille au soleil, entouré de crevettes et d’une cruche.",
+"expl": "Murillo peint les enfants des rues de Séville avec tendresse et réalisme. La lumière qui tombe d’une fenêtre éclaire ce garçon comme un saint. C’est le premier tableau de Murillo entré dans les collections royales françaises, au XVIIIe siècle. Ces scènes d’enfance ont rendu Murillo très populaire dans toute l’Europe. Le tableau est au Louvre.",
+"wiki": "The Young Beggar"
+},
+"p374": {
+"year": "1814",
+"story": "À Madrid, des habitants armés de couteaux attaquent des cavaliers mamelouks de l’armée française, dans une mêlée confuse et sanglante.",
+"expl": "Contexte : le 2 mai 1808, les Madrilènes se soulèvent contre les troupes de Napoléon, qui occupent l’Espagne. La répression est terrible le lendemain. En 1814, Goya peint ce tableau et son pendant, « Tres de Mayo ». Il n’y a pas de héros, seulement le chaos et la violence d’une émeute populaire. C’est l’un des premiers tableaux à montrer le peuple comme acteur de l’histoire. Il est au Prado.",
+"wiki": "The Second of May 1808"
+},
+"p375": {
+"year": "1808–1812",
+"story": "Un géant nu, de dos, se dresse dans les nuages au-dessus d’une vallée où fuient des gens, des troupeaux et des chariots.",
+"expl": "Le géant est souvent vu comme une image de la guerre, ou de l’Espagne se dressant contre Napoléon. Le tableau a longtemps été attribué à Goya. En 2008, le Prado a annoncé qu’il était plutôt l’œuvre d’un de ses suiveurs, ce qui a déclenché une vive polémique. Quel que soit son auteur, il reste l’une des images les plus saisissantes de cette époque troublée. Il est au Prado.",
+"wiki": "The Colossus"
+},
+"p376": {
+"year": "1798",
+"story": "Un grand bouc noir, couronné de feuilles, est entouré de sorcières qui lui offrent des enfants, sous un ciel nocturne.",
+"expl": "Goya peint cette scène de sabbat pour des aristocrates éclairés, le duc et la duchesse d’Osuna. Il se moque des superstitions et de la crédulité populaire, comme les philosophes des Lumières. Plus tard, il reprendra ce sujet de façon bien plus sombre dans ses « peintures noires ». Le tableau est au musée Lázaro Galdiano, à Madrid.",
+"wiki": "Witches' Sabbath (1798)"
+},
+"p377": {
+"year": "1665–1669",
+"story": "Rembrandt âgé, en blouse et bonnet blanc, tient sa palette et ses pinceaux, devant un mur où sont tracés deux grands arcs de cercle.",
+"expl": "Rembrandt se peint vieux, ruiné, mais digne, en peintre au travail. Les deux cercles derrière lui restent un mystère : symbole de perfection, carte du monde, ou allusion à la légende du peintre Giotto, qui traçait un cercle parfait à main levée ? Ce portrait est l’un des sommets de ses autoportraits, qu’il a peints toute sa vie. Il est à Kenwood House, à Londres.",
+"wiki": "Self-Portrait with Two Circles"
+},
+"p378": {
+"year": "1665–1669",
+"story": "Un homme et une femme richement vêtus se tiennent tendrement ; il pose la main sur sa poitrine, elle pose la sienne sur la main de l’homme.",
+"expl": "On ne sait pas qui sont ces deux personnes, ni pourquoi le tableau porte ce titre, donné au XIXe siècle. Mais la tendresse du geste est universelle. La peinture, très épaisse, appliquée parfois au couteau, est d’une liberté étonnante. Van Gogh a écrit qu’il donnerait dix ans de sa vie pour pouvoir rester quinze jours devant ce tableau avec un croûton de pain. Il est au Rijksmuseum d’Amsterdam.",
+"wiki": "The Jewish Bride"
+},
+"p379": {
+"year": "1635–1638",
+"story": "Pendant un banquet, le roi Balthazar se retourne, effrayé, vers une main mystérieuse qui écrit en lettres de feu sur le mur.",
+"expl": "Dans la Bible, une main écrit un message que seul le prophète Daniel peut lire : le royaume de Balthazar va tomber. Rembrandt peint l’instant de la stupeur. L’épisode a donné naissance à l’expression anglaise « the writing on the wall », l’avertissement d’une catastrophe. Les lettres hébraïques sont disposées en colonnes, sur les conseils d’un savant juif d’Amsterdam. Le tableau est à la National Gallery de Londres.",
+"wiki": "Belshazzar's Feast (Rembrandt)"
+},
+"p380": {
+"year": "1654",
+"story": "Une femme nue, assise, tient une lettre et regarde dans le vide, pendant qu’une servante lui essuie les pieds.",
+"expl": "Bethsabée vient de recevoir la lettre du roi David qui la convoite. Rembrandt montre son trouble intérieur, partagée entre obéissance et fidélité à son mari. Le modèle est Hendrickje Stoffels, sa compagne, qui fut cette même année réprimandée par son Église pour vivre avec lui sans être mariée. Ce nu, réaliste et méditatif, est l’un des chefs-d’œuvre de Rembrandt. Il est au Louvre.",
+"wiki": "Bathsheba at Her Bath (Rembrandt)"
+},
+"p381": {
+"year": "1633",
+"story": "Une barque de pêcheurs est soulevée par une vague énorme ; les disciples, paniqués, réveillent Jésus, assis calmement à l’arrière.",
+"expl": "C’est la seule marine de Rembrandt. En 1990, le tableau est volé au musée Isabella Stewart Gardner de Boston, avec douze autres œuvres, par deux hommes déguisés en policiers. C’est le plus grand vol d’art de l’histoire, jamais résolu. Le cadre vide est toujours accroché au mur du musée, en attendant son retour.",
+"wiki": "The Storm on the Sea of Galilee"
+},
+"p382": {
+"year": "1653",
+"story": "Le philosophe Aristote, en vêtements somptueux et chaîne d’or, pose la main sur un buste d’Homère, l’air pensif.",
+"expl": "Rembrandt peint ce tableau pour un collectionneur sicilien. Aristote, riche et honoré, contemple le buste du poète aveugle et pauvre : une méditation sur la gloire, l’argent et la sagesse. En 1961, le Metropolitan Museum l’achète 2,3 millions de dollars, un record mondial à l’époque, qui fit la une des journaux. Il est au Metropolitan Museum de New York.",
+"wiki": "Aristotle with a Bust of Homer"
+},
+"p383": {
+"year": "1662",
+"story": "Une jeune femme en coiffe blanche ouvre une fenêtre d’une main et tient une aiguière de l’autre, près d’une table couverte d’un tapis.",
+"expl": "Vermeer saisit un geste suspendu, dans une lumière douce venue de la fenêtre. Le bleu et le blanc dominent, avec une sérénité parfaite. C’est l’un des premiers Vermeer à être entrés dans une collection américaine, à la fin du XIXe siècle. Il est au Metropolitan Museum de New York.",
+"wiki": "Young Woman with a Water Pitcher"
+},
+"p384": {
+"year": "1669–1670",
+"story": "Vue à travers une porte ouverte, une jeune femme tenant un luth reçoit une lettre de sa servante, qui sourit.",
+"expl": "Vermeer place le spectateur dans le couloir, comme un voyeur. Les tableaux accrochés au mur, une mer agitée notamment, évoquent les tourments de l’amour. En 1971, le tableau est volé lors d’une exposition à Bruxelles et découpé de son cadre par un voleur qui réclame de l’argent pour les réfugiés du Bangladesh. Retrouvé, il a été restauré. Il est au Rijksmuseum d’Amsterdam.",
+"wiki": "The Love Letter (Vermeer)"
+},
+"p385": {
+"year": "1669–1670",
+"story": "Une jeune femme penchée sur son ouvrage fait de la dentelle ; des fils rouges et blancs s’échappent d’un coussin.",
+"expl": "C’est l’un des plus petits tableaux de Vermeer, à peine plus grand qu’une feuille de papier. Les fils au premier plan sont flous, comme dans une photo, alors que les mains sont nettes. Renoir le considérait comme l’un des plus beaux tableaux du monde. Dalí en était obsédé : il en a peint une version « paranoïaque-critique » en 1955. Il est au Louvre.",
+"wiki": "The Lacemaker (Vermeer)",
+"insp": "Salvador Dalí s’en inspire pour sa « Étude paranoïaque-critique de La Dentellière de Vermeer » (1955)."
+},
+"p386": {
+"year": "1668",
+"story": "Un savant en robe, assis à sa table, pose la main sur un globe céleste, éclairé par une fenêtre.",
+"expl": "Vermeer peint un homme de science, au moment où la Hollande est à la pointe de l’astronomie et de la géographie. Le tableau a un pendant, « Le Géographe ». Pendant la Seconde Guerre mondiale, il est volé par les nazis à la famille Rothschild ; Hitler le voulait pour son futur musée. Rendu après la guerre, il est entré au Louvre en 1983.",
+"wiki": "The Astronomer (Vermeer)"
+},
+"p387": {
+"year": "1662–1663",
+"story": "Une femme en veste bleue tient une petite balance vide devant une table couverte de bijoux ; derrière elle, un tableau du Jugement dernier.",
+"expl": "La balance est vide : la femme ne pèse pas de l’or, mais semble méditer. Le tableau du Jugement dernier, où les âmes sont pesées, invite à réfléchir sur la vanité des richesses et l’équilibre de la vie. La lumière qui filtre par la fenêtre est d’une douceur exceptionnelle. Le tableau est à la National Gallery de Washington.",
+"wiki": "Woman Holding a Balance"
+},
+"p388": {
+"year": "1657–1659",
+"story": "Une jeune femme lit une lettre devant une fenêtre ouverte, dans laquelle se reflète son visage ; au mur, un grand tableau représentant Cupidon.",
+"expl": "Pendant des siècles, le mur derrière la jeune femme était vide. Une restauration, achevée en 2021, a révélé qu’un tableau de Cupidon y avait été recouvert après la mort de Vermeer. Ce dieu de l’amour révèle le sens de la scène : c’est une lettre d’amour. Cette découverte a fait le tour du monde. Le tableau est à la Gemäldegalerie de Dresde.",
+"wiki": "Girl Reading a Letter at an Open Window"
+},
+"p389": {
+"year": "1663",
+"story": "Une famille bruyante fait la fête autour d’une table : on boit, on chante, on fume, des enfants imitent les adultes.",
+"expl": "Jan Steen peint des intérieurs joyeux et désordonnés, pleins d’humour et de leçons de morale : les enfants reproduisent les vices de leurs parents. Ses scènes sont si célèbres qu’aux Pays-Bas, on dit encore « un ménage à la Jan Steen » pour parler d’une maison en désordre. Ses tableaux offrent un témoignage vivant sur la vie quotidienne au Siècle d’or hollandais.",
+"wiki": "Jan Steen merry company"
+},
+"p390": {
+"year": "1624",
+"story": "Un officier élégant, la main sur la hanche, porte un pourpoint richement brodé et un grand chapeau ; il a un léger sourire en coin.",
+"expl": "Le titre, donné au XIXe siècle, est trompeur : l’homme ne rit pas, il sourit à peine. Mais la vivacité de son regard et la virtuosité des broderies, peintes en touches rapides, fascinent. En 1865, une bataille d’enchères acharnée entre un lord anglais et un Rothschild le rend célèbre. Frans Hals, maître du portrait vivant, a influencé Manet et les impressionnistes. Le tableau est à la Wallace Collection de Londres.",
+"wiki": "The Laughing Cavalier"
+},
+"p391": {
+"year": "1568",
+"story": "Six aveugles se tenant les uns aux autres avancent en file sur un chemin ; le premier est déjà tombé dans un fossé et entraîne les autres.",
+"expl": "Brueghel illustre une phrase de l’Évangile : « Si un aveugle guide un aveugle, tous deux tomberont dans le fossé. » La chute progressive se lit de gauche à droite, comme un film. Les maladies des yeux sont peintes avec une telle précision que des médecins ont pu les identifier. C’est une méditation sur l’aveuglement humain. Le tableau est au musée de Capodimonte, à Naples.",
+"wiki": "The Parable of the Blind",
+"insp": "John Singer Sargent reprend la file d’aveugles dans « Gassed » (1919), sur les soldats aveuglés par le gaz."
+},
+"p392": {
+"year": "1562",
+"story": "Une armée de squelettes envahit un paysage dévasté et massacre les vivants, rois, paysans et amoureux, sans distinction.",
+"expl": "Brueghel peint une vision apocalyptique, inspirée de Jérôme Bosch et des grandes épidémies de peste. La mort frappe tout le monde, riches ou pauvres. Les détails macabres, innombrables, fascinent et terrifient. C’est l’une des images les plus saisissantes de la fin du Moyen Âge et de la Renaissance. Le tableau est au Prado.",
+"wiki": "The Triumph of Death"
+},
+"p393": {
+"year": "1565",
+"story": "Dans un champ de blé doré, des paysans fauchent et d’autres font la pause de midi à l’ombre d’un poirier, mangeant et dormant.",
+"expl": "Ce tableau fait partie de la série des saisons que Brueghel peint pour un riche marchand d’Anvers. C’est l’un des premiers paysages modernes : la campagne, avec ses travailleurs et sa chaleur d’été, devient le sujet principal. Le paysan endormi, jambes écartées, est devenu célèbre. Le tableau est au Metropolitan Museum de New York.",
+"wiki": "The Harvesters"
+},
+"p394": {
+"year": "1559",
+"story": "Sur une place de village, un gros homme assis sur un tonneau, le Carnaval, affronte une femme maigre, le Carême, entourés d’une foule.",
+"expl": "Brueghel oppose deux moments de l’année : le Carnaval, période de fête et d’excès, et le Carême, période de jeûne. On y a vu aussi une allusion aux tensions entre catholiques et protestants. La place fourmille de centaines de personnages et de saynètes. C’est l’un des tableaux les plus riches de Brueghel. Il est au Kunsthistorisches Museum de Vienne.",
+"wiki": "The Fight Between Carnival and Lent"
+},
+"p395": {
+"year": "1560",
+"story": "Une place de village est envahie par des centaines d’enfants qui jouent à des dizaines de jeux différents.",
+"expl": "Brueghel peint plus de 200 enfants et près de 80 jeux : cerceau, colin-maillard, saute-mouton, échasses… C’est une véritable encyclopédie des jeux de la Renaissance, que les historiens étudient encore. Derrière l’amusement, certains voient une allégorie de la folie humaine, les adultes étant aussi puérils que les enfants. Le tableau est au Kunsthistorisches Museum de Vienne.",
+"wiki": "Children's Games"
+},
+"p396": {
+"year": "1490–1500",
+"story": "Des moines, des religieuses et des paysans boivent, chantent et font la fête dans une petite barque sans gouvernail, sous un arbre servant de mât.",
+"expl": "Bosch dénonce la folie humaine et la corruption du clergé, montré en train de festoyer au lieu de prier. Le thème de la « nef des fous » est très populaire à l’époque, grâce à un livre satirique de Sébastien Brant publié en 1494. Le tableau est un fragment d’un triptyque démembré. Il est au Louvre.",
+"wiki": "Ship of Fools (painting)",
+"insp": "Le philosophe Michel Foucault ouvre son « Histoire de la folie » (1961) par une réflexion sur la nef des fous, citant Bosch."
+},
+"p397": {
+"year": "1510–1535",
+"story": "Le visage serein du Christ portant la croix est entouré d’une foule de visages grimaçants et monstrueux.",
+"expl": "Le tableau ne montre presque que des visages, serrés les uns contre les autres. Au milieu de la laideur et de la méchanceté, le Christ, les yeux fermés, reste calme. Cette galerie de caricatures fascine par son modernisme, presque expressionniste. L’attribution à Bosch est discutée. Le tableau est au musée des Beaux-Arts de Gand.",
+"wiki": "Christ Carrying the Cross (Ghent)"
+},
+"p398": {
+"year": "1501",
+"story": "Saint Antoine, agenouillé, résiste aux tentations au milieu d’un paysage peuplé de monstres, de démons et de créatures étranges.",
+"expl": "Ce triptyque est l’un des chefs-d’œuvre de Bosch. Il y déploie toute son imagination : poissons volants, oiseaux-navires, créatures hybrides. Le saint reste calme et regarde vers nous. Ces visions fascinantes ont fait de Bosch un ancêtre du surréalisme. Le tableau est au Musée national d’art ancien de Lisbonne.",
+"wiki": "The Temptation of St. Anthony (Bosch)"
+},
+"p399": {
+"year": "1443–1451",
+"story": "L’archange saint Michel pèse les âmes au centre ; à gauche, les élus montent au paradis, à droite, les damnés tombent en enfer.",
+"expl": "Le chancelier de Bourgogne Nicolas Rolin fonde l’Hôtel-Dieu de Beaune, un hôpital pour les pauvres, et commande ce grand retable à Rogier van der Weyden. Il était placé face aux lits des malades, pour qu’ils prient avant de mourir. C’est l’un des chefs-d’œuvre de la peinture flamande. Il est toujours exposé à l’Hôtel-Dieu de Beaune.",
+"wiki": "Beaune Altarpiece"
+},
+"p400": {
+"year": "1433",
+"story": "Un homme d’âge mûr, coiffé d’un turban rouge aux plis complexes, regarde le spectateur droit dans les yeux, sur fond noir.",
+"expl": "C’est probablement un autoportrait de Jan van Eyck. Le regard direct, tourné vers nous, est très rare à l’époque. Sur le cadre d’origine, il a écrit sa devise, « Als ich can » (« comme je peux »), avec une modestie ironique, et la date. La précision des rides, des poils de barbe et des plis du turban montre sa maîtrise de la peinture à l’huile. Il est à la National Gallery de Londres.",
+"wiki": "Portrait of a Man (Self Portrait?)"
+},
+"p401": {
+"year": "1514",
+"story": "Un changeur pèse des pièces d’or sur une balance ; sa femme, à côté de lui, feuillette un livre de prières mais regarde l’argent.",
+"expl": "Metsys peint une scène de la vie anversoise, au moment où la ville devient la capitale financière de l’Europe. La femme, distraite de sa prière par l’or, illustre la tentation de l’argent. Un petit miroir convexe, sur la table, reflète un homme à la fenêtre : un hommage à Van Eyck. C’est l’une des premières grandes scènes de genre flamandes. Le tableau est au Louvre.",
+"wiki": "The Moneylender and His Wife"
+},
+"p402": {
+"year": "1520–1522",
+"story": "Le corps du Christ mort, grandeur nature, est allongé dans une niche étroite, la bouche ouverte, les yeux vitreux et les plaies déjà verdâtres.",
+"expl": "Holbein peint le Christ comme un cadavre réel, sans aucune promesse de résurrection : c’est saisissant. Le tableau, très allongé, enferme le corps comme dans un cercueil. L’écrivain Dostoïevski le découvre à Bâle en 1867 et reste longtemps figé devant ; sa femme craint une crise d’épilepsie. Il est au Kunstmuseum de Bâle.",
+"wiki": "The Body of the Dead Christ in the Tomb",
+"insp": "Dostoïevski le met au cœur de « L’Idiot » (1869), où le prince Mychkine dit qu’un tel tableau pourrait faire perdre la foi."
+},
+"p403": {
+"year": "1537",
+"story": "Le roi Henri VIII, de face, jambes écartées, épaules immenses, en costume brodé d’or, fixe le spectateur avec assurance.",
+"expl": "Holbein, peintre de la cour d’Angleterre, crée une image de puissance absolue : le roi semble prendre toute la place. L’original, une grande fresque du palais de Whitehall, a brûlé en 1698. On le connaît par des copies, nombreuses, car tous les nobles voulaient ce portrait. C’est devenu l’image définitive d’Henri VIII, le roi aux six épouses.",
+"wiki": "Portrait of Henry VIII"
+},
+"p404": {
+"year": "1507",
+"story": "Sur deux panneaux séparés, Adam et Ève, nus et grandeur nature, se tiennent debout sur fond noir ; Ève tient la pomme.",
+"expl": "Après son second voyage en Italie, Dürer peint les premiers nus grandeur nature de la peinture allemande. Il cherche les proportions idéales du corps humain, inspirées de l’Antiquité. Les corps, légers et élégants, semblent presque danser. Ces deux panneaux marquent l’arrivée de la Renaissance italienne dans le Nord. Ils sont au Prado.",
+"wiki": "Adam and Eve (Dürer)"
+},
+"p405": {
+"year": "1529",
+"story": "Des milliers de soldats s’affrontent sous un ciel immense où le soleil et la lune se font face, au-dessus d’un paysage où l’on devine la courbure de la Terre.",
+"expl": "Altdorfer peint la victoire d’Alexandre le Grand sur le roi perse Darius, en 333 avant J.-C., pour le duc de Bavière. La bataille devient un événement cosmique, comme vue du ciel. Ce paysage vertigineux est l’un des premiers de l’art occidental. Napoléon, qui l’avait emporté à Paris, l’aurait accroché dans sa salle de bains à Saint-Cloud. Il est à l’Alte Pinakothek de Munich.",
+"wiki": "The Battle of Alexander at Issus"
+},
+"p406": {
+"year": "1526",
+"story": "Ève tend la pomme à Adam, qui se gratte la tête, perplexe, sous l’arbre de la connaissance ; des animaux les entourent.",
+"expl": "Cranach peint Adam et Ève une cinquantaine de fois. Ses corps élancés et pâles, son Ève malicieuse et Adam hésitant donnent une touche d’humour à la scène du péché originel. Les animaux, dont un lion et un cerf, sont peints avec précision. Ce tableau est l’un des plus célèbres de la Renaissance allemande. Il est à la Courtauld Gallery de Londres.",
+"wiki": "Adam and Eve (Cranach, Courtauld)"
+},
+"p407": {
+"year": "1512–1516",
+"story": "Le Christ en croix, le corps couvert de plaies et de pustules, les mains tordues de douleur, entouré de la Vierge, de saint Jean et de Marie-Madeleine.",
+"expl": "Grünewald peint ce retable pour un hôpital de moines qui soignaient le « mal des ardents », une maladie terrible causée par un champignon du seigle. Les malades voyaient un Christ qui souffrait comme eux. Le retable s’ouvrait selon les fêtes, révélant d’autres scènes, dont une Résurrection lumineuse. C’est l’une des œuvres les plus bouleversantes de l’art occidental. Il est au musée Unterlinden de Colmar.",
+"wiki": "Isenheim Altarpiece",
+"insp": "Le compositeur Paul Hindemith en tire son opéra « Mathis le peintre » (1938)."
+},
+"p408": {
+"year": "1455–1460",
+"story": "À gauche, au fond d’un palais, le Christ est fouetté ; au premier plan à droite, trois hommes discutent, indifférents.",
+"expl": "Piero della Francesca, mathématicien autant que peintre, construit l’espace avec une perspective parfaite. Mais le tableau est une énigme : qui sont les trois hommes au premier plan ? Les historiens proposent des dizaines d’interprétations. L’historien de l’art Kenneth Clark l’appelait « le plus grand petit tableau du monde ». Il est à la Galerie nationale des Marches, à Urbino.",
+"wiki": "The Flagellation of Christ (Piero della Francesca)"
+},
+"p409": {
+"year": "1465–1474",
+"story": "Sur les murs d’une salle, la famille Gonzague, ducs de Mantoue, est réunie ; au plafond, une ouverture peinte sur le ciel, où des anges et des femmes se penchent pour nous regarder.",
+"expl": "Mantegna peint pendant près de dix ans cette chambre du palais ducal de Mantoue. Au plafond, il invente un trompe-l’œil célèbre : un faux oculus ouvert sur le ciel, vu d’en bas. C’est le premier plafond illusionniste de la Renaissance, qui inspirera tout le baroque. Les portraits de la famille ducale sont d’un réalisme saisissant. La chambre se visite au palais ducal de Mantoue.",
+"wiki": "Camera degli Sposi"
+},
+"p410": {
+"year": "1475–1480",
+"story": "Saint François, sorti de sa cellule, ouvre les bras face à la lumière, dans un paysage rocheux plein d’animaux et de plantes.",
+"expl": "Bellini peint l’extase de saint François, ébloui par la présence divine, sans rayons ni anges : seule la lumière dorée dit le miracle. Le paysage, peint avec un soin extrême, devient un vrai sujet. Ce mélange de spiritualité et de nature annonce la peinture vénitienne. Le tableau est à la Frick Collection de New York.",
+"wiki": "St. Francis in the Desert (Bellini)"
+},
+"p411": {
+"year": "1425",
+"story": "Le Christ, entouré de ses apôtres, désigne à saint Pierre un lac ; à gauche, Pierre sort une pièce de la bouche d’un poisson.",
+"expl": "Masaccio peint dans la chapelle Brancacci de Florence une scène où la même histoire se lit en trois moments. Il donne aux personnages un volume et une gravité nouveaux, et utilise la perspective et la lumière naturelle. Il meurt à 26 ans, mais ses fresques deviennent une école pour les peintres de la Renaissance : le jeune Michel-Ange vient les copier. Elles sont dans l’église Santa Maria del Carmine, à Florence.",
+"wiki": "The Tribute Money (Masaccio)"
+},
+"p412": {
+"year": "1425",
+"story": "Adam, le visage dans les mains, et Ève, la bouche ouverte dans un cri, sont chassés du paradis par un ange armé d’une épée.",
+"expl": "Masaccio peint un désespoir humain d’une intensité inédite : Ève hurle de douleur, Adam se cache le visage. Des feuilles de vigne avaient été ajoutées plus tard pour cacher leur nudité ; la restauration des années 1980 les a retirées. Cette fresque est l’une des plus fortes images de la Renaissance naissante. Elle est dans la chapelle Brancacci, à Florence.",
+"wiki": "The Expulsion from the Garden of Eden"
+},
+"p413": {
+"year": "1308–1311",
+"story": "La Vierge et l’Enfant trônent au centre, entourés d’une foule de saints et d’anges, sur un fond d’or.",
+"expl": "En 1311, le grand retable de Duccio est porté en procession à travers Siène jusqu’à la cathédrale, au son des cloches, dans la liesse générale. Il était peint des deux côtés, avec des dizaines de petites scènes de la vie du Christ. Plus tard démembré, certains panneaux sont dispersés dans des musées du monde entier. C’est le chef-d’œuvre de la peinture siennoise. La partie principale est au musée de l’Œuvre de la cathédrale de Siène.",
+"wiki": "Maestà (Duccio)"
+},
+"p414": {
+"year": "1305",
+"story": "Autour du corps du Christ mort, la Vierge, Marie-Madeleine et les disciples pleurent ; dans le ciel, des anges se tordent de douleur.",
+"expl": "Giotto peint ce cycle de fresques dans la chapelle des Scrovegni, à Padoue. Pour la première fois, la peinture montre des émotions humaines intenses : désespoir, tendresse, cris. Une ligne de rocher en diagonale guide le regard vers le visage du Christ. Giotto rompt avec l’art byzantin figé et ouvre la voie à la Renaissance. La fresque est à Padoue.",
+"wiki": "Lamentation (The Mourning of Christ)"
+},
+"p415": {
+"year": "1304–1306",
+"story": "Judas, enveloppé dans un manteau jaune, embrasse Jésus, au milieu d’une foule de soldats brandissant torches et lances.",
+"expl": "Giotto concentre toute la scène sur le face-à-face entre Jésus, calme, et Judas, le traître au profil bestial. Autour, la violence de l’arrestation est rendue par les armes levées. C’est l’une des scènes les plus fortes de la chapelle des Scrovegni, à Padoue. Elle marque la naissance d’une peinture dramatique et humaine.",
+"wiki": "Kiss of Judas (Giotto)"
+},
+"p416": {
+"year": "1475",
+"story": "Les rois mages s’agenouillent devant la Vierge et l’Enfant, au milieu d’une foule de courtisans florentins élégants.",
+"expl": "Botticelli peint les mages sous les traits des membres de la famille Médicis, maîtres de Florence. À l’extrême droite, un jeune homme en manteau jaune regarde le spectateur : c’est un autoportrait de Botticelli. Le tableau est autant une scène religieuse qu’un portrait de groupe politique. Il est à la galerie des Offices de Florence.",
+"wiki": "Adoration of the Magi (Botticelli, 1475)"
+},
+"p417": {
+"year": "1483",
+"story": "Vénus, éveillée et habillée, observe Mars endormi, nu, tandis que de petits satyres jouent avec son armure et sa lance.",
+"expl": "Le dieu de la guerre dort profondément, vaincu par l’amour, sous le regard de Vénus. Les petits satyres espiègles soufflent dans une conque à son oreille sans le réveiller. Le message est clair : l’amour triomphe de la guerre. Le tableau était sans doute destiné à orner un mariage. Il est à la National Gallery de Londres.",
+"wiki": "Venus and Mars (Botticelli)"
+},
+"p418": {
+"year": "1503–1519",
+"story": "La Vierge, assise sur les genoux de sa mère sainte Anne, se penche vers l’enfant Jésus qui joue avec un agneau, dans un paysage montagneux.",
+"expl": "Léonard travaille près de vingt ans à ce tableau, qu’il emporte en France. La composition en pyramide et les visages souriants, baignés dans le sfumato, sont d’une douceur extrême. En 2011, sa restauration a provoqué une polémique au Louvre : des experts ont démissionné, jugeant le nettoyage trop agressif. Le tableau est au Louvre.",
+"wiki": "The Virgin and Child with Saint Anne (Leonardo)",
+"insp": "Sigmund Freud croit y voir la forme d’un vautour dans les plis du manteau, dans son essai « Un souvenir d’enfance de Léonard de Vinci » (1910)."
+},
+"p419": {
+"year": "1513–1516",
+"story": "Un jeune homme aux cheveux bouclés, souriant mystérieusement, lève l’index vers le ciel, sur un fond noir.",
+"expl": "C’est sans doute le dernier tableau de Léonard. Jean-Baptiste montre le ciel, annonçant la venue du Christ. Son sourire ambigu et son visage androgyne ont fait couler beaucoup d’encre, comme celui de la Joconde. Le sfumato, ici poussé à l’extrême, fait surgir le personnage de l’ombre. Le tableau est au Louvre.",
+"wiki": "St. John the Baptist (Leonardo)"
+},
+"p420": {
+"year": "1474–1478",
+"story": "Une jeune femme au teint pâle, au regard grave, se détache sur un buisson de genévrier sombre.",
+"expl": "Léonard, à peine 20 ans, peint une jeune Florentine. Le genévrier, « ginepro » en italien, est un jeu de mots sur son prénom, Ginevra. Au dos, une couronne de laurier et de palme porte la devise « La beauté orne la vertu ». En 1967, la National Gallery de Washington l’achète pour un prix record : c’est le seul Léonard du continent américain.",
+"wiki": "Ginevra de' Benci"
+},
+"p421": {
+"year": "1490–1497",
+"story": "Une jeune femme en robe rouge, de trois quarts, regarde de côté ; un bijou est posé sur son front, retenu par un ruban.",
+"expl": "Le modèle est sans doute Lucrezia Crivelli, une maîtresse du duc de Milan. Son nom vient du bijou sur son front, appelé « ferronnière ». Son regard qui évite le spectateur la rend énigmatique. Dans les années 1920, une copie a donné lieu à un procès retentissant aux États-Unis sur son authenticité. Le tableau original est au Louvre.",
+"wiki": "La Belle Ferronnière"
+},
+"p422": {
+"year": "1505–1507",
+"story": "Un tableau rond : la Vierge, assise au sol, se retourne pour prendre l’enfant Jésus des mains de Joseph ; au fond, des jeunes hommes nus.",
+"expl": "C’est la seule peinture sur panneau achevée de Michel-Ange qui nous soit parvenue. Il la peint pour le mariage d’un riche Florentin. La Vierge, musclée comme une sculpture, se tord dans un mouvement complexe. Les nus de l’arrière-plan restent mystérieux. Les couleurs vives et les poses tordues annoncent le maniérisme. Il est à la galerie des Offices de Florence.",
+"wiki": "Doni Tondo"
+},
+"p423": {
+"year": "1516–1520",
+"story": "En haut, le Christ s’élève dans la lumière entre deux prophètes ; en bas, dans l’ombre, les apôtres ne parviennent pas à guérir un enfant possédé.",
+"expl": "C’est le dernier tableau de Raphaël, mort en 1520 à 37 ans. Il est exposé au-dessus de son corps lors de ses funérailles, provoquant une immense émotion à Rome. Le tableau oppose deux mondes : la lumière divine et le chaos humain. Il a longtemps été considéré comme le plus beau tableau du monde. Il est à la pinacothèque du Vatican.",
+"wiki": "Transfiguration (Raphael)"
+},
+"p424": {
+"year": "1507",
+"story": "La Vierge, assise dans une prairie fleurie, tient l’enfant Jésus debout contre ses genoux ; le petit saint Jean est agenouillé.",
+"expl": "Raphaël peint ce tableau à Florence, sous l’influence de Léonard de Vinci : composition en pyramide, paysage brumeux, douceur des visages. La grâce et l’harmonie de la scène font de lui le modèle de la beauté classique pour des siècles. Le surnom de « Belle Jardinière » vient du paysage fleuri. Le tableau est au Louvre.",
+"wiki": "La Belle Jardinière"
+},
+"p425": {
+"year": "1534–1540",
+"story": "La Vierge, au cou très allongé, tient sur ses genoux un enfant Jésus immense et endormi, entourée d’anges ; à droite, une colonne.",
+"expl": "Parmigianino étire volontairement les proportions : le cou, les doigts, le corps de l’enfant. Cette élégance artificielle est typique du maniérisme, qui rompt avec l’harmonie de Raphaël. Le tableau est resté inachevé : la colonne et le petit prophète en bas à droite sont mystérieux. Il est à la galerie des Offices de Florence.",
+"wiki": "Madonna with the Long Neck"
+},
+"p426": {
+"year": "1545",
+"story": "Vénus et Cupidon s’enlacent dans une étreinte ambiguë, entourés de figures allégoriques : un vieillard ailé, un enfant jetant des roses, une figure qui s’arrache les cheveux.",
+"expl": "Bronzino peint cette allégorie érotique et énigmatique pour le duc de Florence, qui l’offre au roi de France François Ier. Les figures qui entourent le couple symboliseraient le Temps, la Folie, la Jalousie, et peut-être la syphilis. C’est le chef-d’œuvre du maniérisme, raffiné et troublant. Il est à la National Gallery de Londres.",
+"wiki": "Venus, Cupid, Folly and Time",
+"insp": "Le célèbre pied géant qui écrase tout dans le générique des Monty Python vient du pied de Cupidon dans ce tableau."
+},
+"p427": {
+"year": "1555–1556",
+"story": "Suzanne, nue, se regarde dans un miroir au bord d’un bain, dans un jardin, tandis que deux vieillards l’épient de chaque côté d’une haie.",
+"expl": "Le Tintoret transforme l’épisode biblique en scène de voyeurisme raffinée. Suzanne, absorbée par son reflet, ne voit pas les deux hommes. La lumière fait briller sa peau au milieu d’un jardin luxuriant. Ce tableau est l’un des plus beaux nus de la peinture vénitienne. Il est au Kunsthistorisches Museum de Vienne.",
+"wiki": "Susanna and the Elders (Tintoretto)"
+},
+"p428": {
+"year": "1953",
+"story": "De grands oiseaux noirs aux contours blancs volent sur un fond bleu, au plafond d’une salle du Louvre.",
+"expl": "En 1953, le Louvre demande à Georges Braque de décorer le plafond de la salle Henri II. C’est un honneur rare pour un artiste vivant. Braque, cofondateur du cubisme avec Picasso, peint de grands oiseaux simplifiés, thème qui l’obsède à la fin de sa vie : il y voit un symbole de liberté. Le plafond est toujours visible au Louvre."
+},
+"p429": {
+"year": "1911",
+"story": "Un guitariste portugais, décomposé en dizaines de facettes brunes et grises, se devine à peine ; des lettres et des chiffres sont peints au pochoir.",
+"expl": "Braque peint un musicien vu dans un bar de Marseille. Avec Picasso, il pousse le cubisme jusqu’à l’abstraction presque totale. Pour la première fois, il introduit des lettres peintes au pochoir, comme sur une affiche : un rappel du monde réel. Cette innovation ouvrira la voie aux collages. Le tableau est au Kunstmuseum de Bâle.",
+"wiki": "The Portuguese (Braque)"
+},
+"p430": {
+"year": "1908",
+"story": "Des maisons ocre aux formes géométriques simplifiées s’empilent entre des arbres verts, sans ciel ni horizon.",
+"expl": "Braque peint le village de l’Estaque, près de Marseille, sur les traces de Cézanne. Il réduit les maisons à des volumes simples. Refusé au Salon d’automne de 1908, le tableau est exposé dans une galerie ; le critique Louis Vauxcelles écrit que Braque réduit tout « à des cubes ». Le mot « cubisme » est né. Le tableau est au Kunstmuseum de Berne.",
+"wiki": "Houses at l'Estaque"
+},
+"p431": {
+"year": "1919",
+"story": "Un paysage urbain fait de formes géométriques, de couleurs vives, de lettres d’affiches, d’escaliers et de silhouettes mécaniques.",
+"expl": "Après la Première Guerre mondiale, Fernand Léger, marqué par les machines et la modernité, peint la ville comme un assemblage de panneaux, de poutres et de couleurs pures. Les hommes deviennent des robots. Le tableau est une célébration de la vie moderne et industrielle. Il est au musée d’art de Philadelphie.",
+"wiki": "The City (Léger)"
+},
+"p432": {
+"year": "1913",
+"story": "Un grand cercle divisé en anneaux et en secteurs de couleurs vives, sans aucun objet reconnaissable.",
+"expl": "Robert Delaunay peint l’un des tout premiers tableaux entièrement abstraits en France. Il veut exprimer le rythme de la lumière par le contraste des couleurs, comme une musique. Le poète Apollinaire baptise ce style « orphisme ». Avec sa femme Sonia, Delaunay a joué un rôle clé dans la naissance de l’abstraction.",
+"wiki": "The First Disk"
+},
+"p433": {
+"year": "1911",
+"story": "La tour Eiffel, rouge, semble se briser et se tordre entre des immeubles et des nuages qui l’écrasent.",
+"expl": "Delaunay peint la tour Eiffel une trentaine de fois. Symbole de la modernité, elle est vue de plusieurs points de vue à la fois, comme dans le cubisme. Le peintre veut rendre le dynamisme de la ville moderne. Ces toiles l’imposent comme une figure de l’avant-garde. Celle-ci est au musée Guggenheim de New York.",
+"wiki": "Red Eiffel Tower"
+},
+"p434": {
+"year": "1906",
+"story": "Le pont de Charing Cross et la Tamise, à Londres, peints en couleurs pures et vives : ciel jaune, eau verte et rose.",
+"expl": "Le marchand Ambroise Vollard envoie Derain à Londres pour peindre la ville, comme Monet l’avait fait. Derain, l’un des fondateurs du fauvisme avec Matisse, répond par une explosion de couleurs arbitraires. Le brouillard gris de Londres devient un feu d’artifice. Ces tableaux sont parmi les plus célèbres du fauvisme.",
+"wiki": "Charing Cross Bridge (Derain)"
+},
+"p435": {
+"year": "1936–1938",
+"story": "Une femme nue est allongée dans une baignoire, dans une salle de bains carrelée scintillant de couleurs.",
+"expl": "Bonnard a peint sa femme Marthe dans son bain pendant des décennies. Elle prenait plusieurs bains par jour. Il la représente toujours jeune, comme figée dans le souvenir, alors qu’elle vieillissait. Les couleurs vibrent comme des pierres précieuses. Ces nus au bain sont parmi les chefs-d’œuvre de Bonnard. Celui-ci est au musée d’Art moderne de Paris.",
+"wiki": "Nude in the Bath (Bonnard)"
+},
+"p436": {
+"year": "1889–1890",
+"story": "Des corps endormis sont allongés sur des draps ; au centre, un homme se réveille, terrifié par une silhouette noire voilée accroupie sur lui.",
+"expl": "Hodler se représente réveillé par la Mort, figure noire et voilée. Les autres dormeurs, dont ses compagnes, sont nus. En 1891, le tableau est interdit d’exposition à Genève pour indécence. Hodler l’expose alors à Paris, où il est remarqué. C’est l’un des chefs-d’œuvre du symbolisme suisse. Il est au Kunstmuseum de Berne.",
+"wiki": "The Night (Hodler)"
+},
+"p437": {
+"year": "1913–1914",
+"story": "Un homme et une femme, Kokoschka et Alma Mahler, sont allongés dans une sorte de coquille emportée par la tempête ; elle dort, lui reste éveillé.",
+"expl": "Kokoschka peint sa passion tumultueuse avec Alma Mahler, veuve du compositeur Gustav Mahler. Le poète Georg Trakl donne son titre au tableau. Après leur rupture, Kokoschka, inconsolable, fera fabriquer une poupée grandeur nature à son image. Le tableau est au Kunstmuseum de Bâle.",
+"wiki": "The Bride of the Wind"
+},
+"p438": {
+"year": "1917",
+"story": "Un homme et une femme nus s’enlacent passionnément sur un drap blanc froissé.",
+"expl": "Egon Schiele peint ce couple en 1917, avec des lignes nerveuses et tourmentées. Le désir et l’angoisse se mêlent. Un an plus tard, en 1918, Schiele meurt de la grippe espagnole à 28 ans, trois jours après sa femme Edith, enceinte. Ce tableau est l’un des plus célèbres de l’expressionnisme autrichien. Il est au Belvédère, à Vienne.",
+"wiki": "The Embrace (Schiele)"
+},
+"p439": {
+"year": "1915",
+"story": "Un homme en robe sombre, la Mort, étreint une jeune femme qui s’accroche à lui, sur un drap blanc, dans un paysage désolé.",
+"expl": "Schiele peint sa rupture avec son modèle et compagne Wally Neuzil, qu’il quitte pour épouser une autre femme. Il se représente en figure de la Mort. Wally, devenue infirmière pendant la guerre, meurt deux ans plus tard. Ce tableau est l’un des plus intimes et des plus tragiques de Schiele. Il est au Belvédère, à Vienne.",
+"wiki": "Death and the Maiden (Schiele)"
+},
+"p440": {
+"year": "1911",
+"story": "Des formes colorées, des lignes noires, des lances et des silhouettes de cavaliers se mêlent sur la toile, comme une bataille.",
+"expl": "En 1911, Kandinsky est en route vers l’abstraction. On devine encore des cosaques, des lances et des montagnes, mais les formes se dissolvent dans la couleur. C’est une étape décisive vers la peinture sans objet. Il est au Kunstsammlung de Düsseldorf.",
+"wiki": "Composition IV"
+},
+"p441": {
+"year": "1911",
+"story": "Un jeune cheval bleu se tient debout, tête baissée, devant des collines colorées.",
+"expl": "Franz Marc associe les couleurs à des sentiments : le bleu est pour lui la couleur du masculin et du spirituel. Il peint les animaux comme des êtres purs, plus proches de la nature que l’homme. En 1911, il fonde avec Kandinsky le groupe « Le Cavalier bleu ». Il meurt à Verdun en 1916. Ses chevaux bleus sont devenus le symbole de l’expressionnisme allemand.",
+"wiki": "Blue Horse I"
+},
+"p442": {
+"year": "1913",
+"story": "Des animaux, des cerfs, un cheval, des sangliers, sont pris dans un chaos de formes tranchantes et de couleurs rouges et sombres, comme une apocalypse.",
+"expl": "Franz Marc peint ce tableau en 1913, juste avant la Première Guerre mondiale. Du front, il écrira que c’était comme une prémonition de la guerre. Le tableau est endommagé par un incendie en 1916 ; son ami Paul Klee restaure la partie brûlée. Marc meurt à Verdun la même année. Le tableau est au Kunstmuseum de Bâle.",
+"wiki": "Fate of the Animals"
+},
+"p443": {
+"year": "1922",
+"story": "Un visage rond fait de carrés et de cercles colorés, dans des tons orange et rouges, avec deux yeux comme des points.",
+"expl": "Paul Klee, professeur au Bauhaus, peint un visage simple, presque enfantin, réduit à des formes géométriques. Le titre évoque à la fois une plante et le mot latin pour « vieillard ». Cette image joyeuse et mystérieuse est devenue l’une des plus célèbres de Klee. Elle est au Kunstmuseum de Bâle.",
+"wiki": "Senecio (Klee)"
+},
+"p444": {
+"year": "1920",
+"story": "Un ange aux yeux écarquillés, la bouche ouverte, les ailes déployées, semble surpris par ce qu’il voit.",
+"expl": "En 1921, le philosophe Walter Benjamin achète ce petit dessin de Paul Klee. Il ne s’en sépare jamais. En 1940, peu avant sa mort, il y voit « l’ange de l’histoire », qui regarde le passé comme un amas de ruines, poussé vers l’avenir par la tempête du progrès. Ce texte a rendu l’œuvre célèbre dans le monde entier. Elle est au musée d’Israël, à Jérusalem.",
+"wiki": "Angelus Novus",
+"insp": "Le philosophe Walter Benjamin lui consacre un célèbre passage de ses « Thèses sur le concept d’histoire » (1940)."
+},
+"p445": {
+"year": "1913",
+"story": "Dans une rue de Berlin, deux femmes élégantes aux chapeaux à plumes traversent une foule d’hommes en noir, peints en formes anguleuses.",
+"expl": "Kirchner, fondateur du groupe expressionniste Die Brücke, peint la grande ville moderne, nerveuse et dangereuse. Les couleurs acides et les formes étirées traduisent l’agitation et l’anonymat de Berlin à la veille de la guerre. Les nazis classeront son art comme « dégénéré ». En 2006, la restitution de ce tableau aux héritiers d’une famille juive spoliée a fait débat en Allemagne.",
+"wiki": "Berlin Street Scene"
+},
+"p446": {
+"year": "1916–1917",
+"story": "Une ville rouge en ébullition : des passants, des immeubles et des voitures se bousculent dans un chaos de lignes obliques.",
+"expl": "George Grosz peint la grande ville comme un enfer, pendant la Première Guerre mondiale. Tout bascule, tout est en mouvement. Grosz, figure du mouvement Dada de Berlin, dénonce la folie d’une société emportée par la guerre. Le tableau est au musée Thyssen-Bornemisza de Madrid.",
+"wiki": "Metropolis (Grosz)"
+},
+"p447": {
+"year": "1927–1928",
+"story": "Un triptyque : au centre, des bourgeois dansent dans un club de jazz ; sur les côtés, des prostituées et des invalides de guerre dans les rues.",
+"expl": "Otto Dix peint le Berlin des années 1920, entre fête effrénée et misère. Au centre, le luxe ; sur les côtés, les mutilés de la guerre ignorés. Il reprend la forme d’un retable religieux pour une critique sociale cinglante. C’est un chef-d’œuvre de la « Nouvelle Objectivité ». Le tableau est au Kunstmuseum de Stuttgart.",
+"wiki": "Metropolis (Dix triptych)"
+},
+"p448": {
+"year": "1926",
+"story": "Une femme aux cheveux courts, monocle à l’œil, cigarette à la main, est assise à une table de café, devant un cocktail.",
+"expl": "Otto Dix croise la journaliste Sylvia von Harden dans un café de Berlin et lui dit qu’il doit la peindre, car elle représente toute une époque. Elle incarne la « femme nouvelle » des années 1920 : indépendante, cheveux à la garçonne, qui fume et boit seule. Le tableau est au Centre Pompidou.",
+"wiki": "Portrait of the Journalist Sylvia von Harden",
+"insp": "Bob Fosse reconstitue ce portrait dans une scène de son film « Cabaret » (1972)."
+},
+"p449": {
+"year": "1929–1932",
+"story": "Un triptyque : à gauche, des soldats partent au front ; au centre, un champ de bataille dévasté jonché de cadavres ; à droite, un soldat sauve un camarade ; en bas, des soldats dorment dans un abri.",
+"expl": "Otto Dix a combattu pendant toute la Première Guerre mondiale. Quinze ans plus tard, il peint ce triptyque en forme de retable religieux, pour que personne n’oublie l’horreur. Les nazis le classent comme artiste « dégénéré ». C’est l’une des œuvres les plus terribles sur la guerre. Le tableau est à la Galerie Neue Meister de Dresde.",
+"wiki": "The War (Dix)"
+},
+"p450": {
+"year": "1924–1925",
+"story": "Une foule de petites créatures fantastiques, des chats, des poissons, des instruments de musique et un arlequin moustachu font la fête dans une pièce.",
+"expl": "Miró, jeune peintre catalan à Paris, vit dans la misère. Il racontait que ce tableau était né des hallucinations provoquées par la faim, en regardant les murs de son atelier. Il y invente un monde joyeux et onirique, fait de signes et de formes flottantes. Exposé en 1925 avec les surréalistes, il fait de Miró l’un des grands noms du mouvement. Le tableau est au Buffalo AKG Art Museum, aux États-Unis.",
+"wiki": "Harlequin's Carnival"
+},
+"p451": {
+"year": "1961",
+"story": "Un immense fond bleu, traversé par un trait rouge vertical et une ligne de points noirs.",
+"expl": "Miró peint un triptyque, « Bleu I, II, III », après une longue méditation. Il disait qu’il lui avait fallu beaucoup de temps pour atteindre ce vide et ce silence. Le geste est minimal, presque comme une calligraphie zen. À 68 ans, il montre qu’il peut se réinventer, en dialogue avec les jeunes peintres abstraits américains. Le tableau est au Centre Pompidou.",
+"wiki": "Blue II"
+},
+"p452": {
+"year": "1894",
+"story": "Une figure échevelée en robe blanche, une épée à la main, chevauche un cheval noir au-dessus d’un champ couvert de cadavres et de corbeaux.",
+"expl": "Henri Rousseau, le Douanier, présente ce tableau au Salon des indépendants en 1894. La guerre devient une furie qui galope sur les morts, dans un paysage dévasté. Les formes naïves, aplaties, rendent la vision encore plus saisissante. Longtemps oublié, le tableau est redécouvert au XXe siècle et admiré pour sa force visionnaire. Il est au musée d’Orsay.",
+"wiki": "War (Rousseau)"
+},
+"p453": {
+"year": "1905",
+"story": "La femme du peintre, Amélie, de face ; son visage est séparé en deux par une bande verte qui descend du front au menton.",
+"expl": "Matisse peint sa femme avec des couleurs totalement libres : une moitié du visage rosée, l’autre jaunâtre, et cette raie verte au milieu. Il ne cherche pas la ressemblance, mais l’équilibre des couleurs. Ce portrait, peint en 1905, année de naissance du fauvisme, a choqué par son audace. Il est au musée national d’art de Copenhague.",
+"wiki": "Portrait of Madame Matisse (The Green Line)"
+},
+"p454": {
+"year": "1911",
+"story": "L’atelier de Matisse, entièrement rouge : les murs, le sol et les meubles se confondent ; seuls ses propres tableaux et sculptures sont en couleurs.",
+"expl": "Matisse peint son atelier et ses œuvres, mais noie tout dans un rouge uniforme : les meubles ne sont plus que des contours. Le collectionneur Chtchoukine, qui l’avait commandé, le refuse. Le tableau reste des décennies sans acheteur. Entré au MoMA de New York en 1949, il fascine les peintres abstraits américains ; Mark Rothko passait des heures devant.",
+"wiki": "The Red Studio"
+},
+"p455": {
+"year": "1904",
+"story": "Des baigneuses nues se reposent au bord de la mer à Saint-Tropez, au coucher du soleil, peintes en petites touches de couleurs vives.",
+"expl": "Le titre vient d’un poème de Baudelaire, « L’Invitation au voyage ». Matisse passe l’été 1904 à Saint-Tropez chez le peintre Paul Signac et essaie sa technique de petits points colorés. Mais il libère déjà la couleur. Ce tableau est une étape vers le fauvisme, né l’année suivante. Signac l’achète. Il est au musée d’Orsay.",
+"wiki": "Luxe, Calme et Volupté",
+"insp": "Le titre reprend le refrain de « L’Invitation au voyage » de Baudelaire (« Là, tout n’est qu’ordre et beauté, / Luxe, calme et volupté »)."
+},
+"p456": {
+"year": "1952",
+"story": "Une figure noire assise joue de la guitare, entourée d’une danseuse verte et de feuilles jaunes qui volent, comme des notes de musique.",
+"expl": "Matisse, 82 ans, réalise cette grande œuvre en papiers découpés. Il s’inspire du roi David jouant de la harpe pour apaiser le roi Saül. On y voit souvent un autoportrait : le vieil artiste, cloué au fauteuil, qui se console avec la musique, la danse et la couleur. C’est l’une de ses dernières grandes œuvres. Elle est au Centre Pompidou.",
+"wiki": "The Sorrow of the King"
+},
+"p457": {
+"year": "1921",
+"story": "Une femme torse nu, vêtue d’un pantalon rouge bouffant, est allongée dans un décor oriental de tissus et de motifs.",
+"expl": "Installé à Nice, Matisse peint toute une série d’odalisques, inspirées de ses voyages au Maroc. Les motifs, les tissus et les couleurs comptent autant que le corps. En 1922, ce tableau est le premier Matisse acheté par l’État français. Une autre version, volée dans un musée de Caracas et remplacée par une copie, a été retrouvée en 2012 lors d’une opération du FBI. Ce tableau-ci est au Centre Pompidou.",
+"wiki": "Odalisque with Red Trousers"
+},
+"p458": {
+"year": "1905",
+"story": "Des arbres aux troncs rouges et violets se tordent devant des collines jaunes et vertes, peints en couleurs pures.",
+"expl": "En 1905, Derain rejoint Matisse à Collioure, un petit port catalan. Ensemble, ils inventent le fauvisme : des couleurs violentes, qui ne cherchent plus à imiter la réalité. Les troncs rouges et les ombres bleues de Derain choquent au Salon d’automne de la même année. Ce tableau est un manifeste de cette liberté nouvelle.",
+"wiki": "Trees at Collioure"
+},
+"p459": {
+"year": "1853",
+"story": "Des palefreniers mènent des chevaux puissants qui se cabrent et piaffent, sur le boulevard où se tenait le marché aux chevaux de Paris.",
+"expl": "Rosa Bonheur, la peintre animalière la plus célèbre du XIXe siècle, obtient de la police une autorisation spéciale pour porter un pantalon, afin de fréquenter les marchés aux bestiaux et les abattoirs sans être importunée. Ce tableau immense triomphe au Salon de 1853. La reine Victoria demande une présentation privée. Rosa Bonheur devient la première femme artiste à recevoir la Légion d’honneur. Le tableau est au Metropolitan Museum de New York.",
+"wiki": "The Horse Fair"
+},
+"p460": {
+"year": "1659",
+"story": "Rembrandt, la cinquantaine, regarde le spectateur avec gravité ; son visage creusé de rides émerge de l’ombre.",
+"expl": "Trois ans après sa faillite, Rembrandt se peint sans complaisance, marqué par l’âge et les épreuves. Il a peint près de quatre-vingts autoportraits, une sorte d’autobiographie en images, de la jeunesse triomphante à la vieillesse. Celui-ci est l’un des plus émouvants, d’une sincérité totale. Il est à la National Gallery de Washington.",
+"wiki": "Self-Portrait (Rembrandt, Washington)"
+},
+"p461": {
+"year": "1474–1475",
+"story": "Saint Jérôme lit dans un cabinet de travail en bois, posé au milieu d’une immense salle gothique ; un paon, une perdrix et un lion l’entourent.",
+"expl": "Antonello de Messine, peintre sicilien, est l’un des premiers Italiens à maîtriser la peinture à l’huile des Flamands. Il combine la précision des détails nordiques et la perspective italienne. Chaque objet, les livres, les pots, les animaux, a un sens symbolique. Ce petit tableau est un bijou de la Renaissance. Il est à la National Gallery de Londres.",
+"wiki": "St Jerome in His Study (Antonello da Messina)"
+},
+"p462": {
+"year": "1475",
+"story": "Un homme au regard dur, à la mâchoire carrée et à la cicatrice sur la lèvre, regarde le spectateur, sur fond noir.",
+"expl": "Antonello de Messine peint un homme inconnu, sans doute un chef de guerre, un « condottiere ». Le regard direct et la cicatrice donnent une présence saisissante. Le portrait à l’huile, d’un réalisme nouveau, influence les peintres de Venise. Il est au Louvre.",
+"wiki": "Portrait of a Man (Il Condottiero)",
+"insp": "L’écrivain Georges Perec en fait le centre de son premier roman, « Le Condottière », écrit en 1960 et publié en 2012, sur un faussaire qui n’arrive pas à le copier."
+},
+"p463": {
+"year": "1529",
+"story": "Le réformateur Martin Luther, en habit noir, fixe le spectateur avec assurance, sur un fond bleu.",
+"expl": "Lucas Cranach, ami de Luther et parrain de l’un de ses enfants, peint de nombreux portraits du réformateur. Son atelier les produit en série et les diffuse dans toute l’Europe : c’est l’une des premières grandes campagnes de communication de l’histoire. Ces images ont fait de Luther le visage de la Réforme protestante. Des versions sont conservées dans de nombreux musées.",
+"wiki": "Portrait of Martin Luther (Cranach)"
+},
+"p464": {
+"year": "1455",
+"story": "Sur un fond d’or, la Vierge tient sur ses genoux le corps du Christ mort, rigide ; à gauche, un chanoine agenouillé prie.",
+"expl": "Ce tableau provençal est resté anonyme pendant des siècles. Révélé au public lors d’une exposition des « Primitifs français » en 1904, il est attribué à Enguerrand Quarton. Sa simplicité, sa douleur contenue et le corps du Christ en arc en font l’un des sommets de la peinture française du XVe siècle. Il est au Louvre.",
+"wiki": "Pietà of Villeneuve-lès-Avignon"
+},
+"p465": {
+"year": "1452–1458",
+"story": "Sur un panneau, un homme agenouillé prie avec saint Étienne ; sur l’autre, la Vierge au sein dénudé, entourée d’anges rouges et bleus.",
+"expl": "Jean Fouquet peint ce diptyque pour Étienne Chevalier, trésorier du roi Charles VII. La Vierge aurait les traits d’Agnès Sorel, maîtresse du roi, morte peu avant. Les anges rouges et bleus et la peau très blanche donnent une étrangeté presque moderne à l’image. Les deux panneaux sont séparés, l’un à Berlin, l’autre à Anvers.",
+"wiki": "Melun Diptych"
+},
+"p466": {
+"year": "1594",
+"story": "Deux femmes nues dans une baignoire ; l’une pince délicatement le sein de l’autre ; au fond, une servante coud.",
+"expl": "Gabrielle d’Estrées est la maîtresse du roi Henri IV. Le geste de sa sœur, qui lui pince le sein, et la bague qu’elle tient, annonceraient sa grossesse et sa promesse de mariage. Au fond, la servante coudrait la layette. Ce tableau énigmatique de l’école de Fontainebleau est l’un des plus célèbres et des plus intrigants du Louvre.",
+"wiki": "Gabrielle d'Estrées and One of Her Sisters"
+},
+"p467": {
+"year": "1530",
+"story": "Le roi François Ier, de face, en somptueux pourpoint de satin rayé et brodé, porte un chapeau à plumes.",
+"expl": "Jean Clouet, peintre de la cour, crée l’image officielle du roi de la Renaissance française, ami de Léonard de Vinci. Le luxe du costume, rendu avec une précision extrême, affirme la puissance et le raffinement du monarque. Ce portrait est devenu l’image de référence de François Ier. Il est au Louvre.",
+"wiki": "Portrait of Francis I (Clouet)"
+},
+"p468": {
+"year": "1869",
+"story": "Une énorme vague verte et blanche s’écrase sur une plage où sont échouées des barques, sous un ciel lourd.",
+"expl": "Courbet peint à Étretat une série de vagues, en travaillant vite, parfois au couteau, avec une peinture épaisse. La mer devient une force brute, presque abstraite. Ces tableaux ont eu un immense succès et ont influencé Cézanne et les impressionnistes. Celui-ci est au musée d’Orsay.",
+"wiki": "The Stormy Sea"
+},
+"p469": {
+"year": "1869",
+"story": "Une vague verte se dresse au moment de se briser, sous un ciel d’orage gris et menaçant.",
+"expl": "Courbet peint plus de cinquante vagues à Étretat. Il cherche à saisir l’instant juste avant que la vague ne s’effondre. La matière épaisse, posée au couteau, donne l’impression de toucher la mer. Ces tableaux, très modernes, ont été vendus en grand nombre et ont fait la renommée tardive du peintre. Plusieurs versions sont conservées en France et en Allemagne.",
+"wiki": "The Wave (Courbet)"
+},
+"p470": {
+"year": "1849",
+"story": "Deux hommes, un vieux et un jeune, cassent des cailloux au bord d’une route, en vêtements usés, sans qu’on voie leurs visages.",
+"expl": "Courbet montre la dureté du travail le plus humble, à taille réelle, sans idéalisation. Le philosophe Proudhon y voit le premier tableau socialiste. Exposé en 1850, il fait scandale. Il a été détruit en 1945, pendant les bombardements de Dresde, lors de son transport. On ne le connaît plus que par des photographies.",
+"wiki": "The Stone Breakers"
+},
+"p471": {
+"year": "1868–1869",
+"story": "Un peloton de soldats en uniforme fusille à bout portant trois hommes, dont l’empereur Maximilien, coiffé d’un sombrero ; des spectateurs regardent par-dessus un mur.",
+"expl": "Contexte : Napoléon III avait placé l’archiduc autrichien Maximilien sur le trône du Mexique, puis l’abandonne en retirant ses troupes ; Maximilien est fusillé en 1867. Manet s’inspire de « Tres de Mayo » de Goya. En donnant aux soldats des uniformes proches de ceux de l’armée française, il accuse Napoléon III. Le tableau est interdit d’exposition. La version finale est à Mannheim, en Allemagne.",
+"wiki": "The Execution of Emperor Maximilian"
+},
+"p472": {
+"year": "1868",
+"story": "L’écrivain Émile Zola, assis à son bureau, tient un livre ; au mur, une reproduction d’« Olympia », une estampe japonaise et une gravure de Vélasquez.",
+"expl": "Manet peint ce portrait pour remercier le jeune Zola, qui l’avait défendu dans ses articles quand tout le monde se moquait de lui. Les images au mur sont une déclaration d’amour à ses sources : Vélasquez, le Japon, et son propre tableau le plus scandaleux. Ce portrait célèbre l’amitié entre deux révolutionnaires de l’art. Il est au musée d’Orsay.",
+"wiki": "Portrait of Émile Zola"
+},
+"p473": {
+"year": "1872",
+"story": "La peintre Berthe Morisot, vêtue de noir, coiffée d’un chapeau, regarde le spectateur ; un petit bouquet de violettes est accroché à son corsage.",
+"expl": "Manet peint son amie Berthe Morisot, elle-même grande peintre impressionniste, avec une liberté étonnante : le noir domine, les yeux brillent, la lumière vient de côté. Le poète Paul Valéry admirait ce portrait plus que tout. Berthe Morisot épousera plus tard Eugène, le frère de Manet. Le tableau est au musée d’Orsay.",
+"wiki": "Berthe Morisot with a Bouquet of Violets"
+},
+"p474": {
+"year": "1877",
+"story": "Une jeune femme en jupon et corset bleu se poudre devant un miroir ; un homme en habit, assis sur un canapé, l’observe.",
+"expl": "Manet peint une demi-mondaine, une femme entretenue, chez elle, avec son riche protecteur. Le Salon de 1877 le refuse pour indécence. Le nom « Nana » vient d’un personnage de Zola, qui lui consacrera un roman trois ans plus tard. Le tableau, exposé dans une vitrine de boulevard, attire les foules. Il est à la Kunsthalle de Hambourg.",
+"wiki": "Nana (Manet)"
+},
+"p475": {
+"year": "1873",
+"story": "Une jeune femme assise, un livre et un petit chien sur les genoux, regarde le spectateur ; à côté, une fillette, de dos, contemple la vapeur des trains derrière une grille.",
+"expl": "Le modèle est Victorine Meurent, déjà modèle d’« Olympia ». On ne voit presque pas de train : seule la fumée de la gare Saint-Lazare remplit le fond. Exposé au Salon de 1874, le tableau est moqué par les caricaturistes. C’est pourtant une image de la vie moderne, entre deux regards opposés. Il est à la National Gallery de Washington.",
+"wiki": "The Railway (Manet)"
+},
+"p476": {
+"year": "1886",
+"story": "Une paire de vieux souliers de cuir, usés et déformés, aux lacets défaits, posés sur un sol nu.",
+"expl": "Van Gogh achète ces chaussures au marché aux puces de Paris et les porte jusqu’à ce qu’elles soient usées. Il en fait le portrait comme d’une personne. Ce petit tableau est devenu célèbre grâce aux philosophes : Martin Heidegger y voit les chaussures d’une paysanne et toute sa vie de labeur, ce que l’historien Meyer Schapiro contestera. Il est au musée Van Gogh d’Amsterdam.",
+"wiki": "Shoes (Van Gogh)",
+"insp": "Le philosophe Martin Heidegger l’analyse dans « L’Origine de l’œuvre d’art » (1935-1936)."
+},
+"p477": {
+"year": "1886",
+"story": "Un squelette, de profil sur fond noir, tient une cigarette allumée entre ses dents.",
+"expl": "Van Gogh peint cette blague de potache alors qu’il suit les cours de l’Académie des beaux-arts d’Anvers, où il étudie l’anatomie avec des squelettes. C’est une moquerie des exercices académiques, mais aussi une vanité moderne : la mort fume. Ce tableau inattendu est devenu l’un des plus populaires du musée Van Gogh d’Amsterdam.",
+"wiki": "Skull of a Skeleton with Burning Cigarette"
+},
+"p478": {
+"year": "1937",
+"story": "Dora Maar, assise dans un fauteuil, en tenue colorée ; son visage est à la fois de face et de profil.",
+"expl": "Dora Maar, photographe surréaliste, est la compagne de Picasso et la seule à avoir photographié la création de « Guernica ». Picasso combine dans un même visage la face et le profil, ce qui permet de voir quelqu’un sous tous ses angles à la fois. Les couleurs vives et la pose sereine contrastent avec ses célèbres « Femmes qui pleurent ». Le tableau est au musée Picasso de Paris.",
+"wiki": "Portrait of Dora Maar (Picasso, 1937)"
+},
+"p479": {
+"year": "1951",
+"story": "À droite, des soldats aux allures de robots pointent leurs fusils vers des femmes et des enfants nus, à gauche, dans un paysage désolé.",
+"expl": "Picasso peint ce tableau pendant la guerre de Corée. Il s’inspire de « Tres de Mayo » de Goya et de « L’Exécution de Maximilien » de Manet. Le tableau déplaît à tout le monde : les Américains y voient une attaque contre eux, et les communistes le trouvent trop peu explicite. C’est aujourd’hui l’une des grandes œuvres anti-guerre de Picasso. Il est au musée Picasso de Paris.",
+"wiki": "Massacre in Korea"
+},
+"p480": {
+"year": "1906",
+"story": "Un jeune garçon nu, debout, mène un cheval gris sans bride, dans un paysage vide aux tons ocre.",
+"expl": "À la fin de sa période rose, Picasso s’inspire de la sculpture grecque antique. Le garçon et le cheval, monumentaux et calmes, semblent hors du temps. Ce classicisme précède de peu la révolution des « Demoiselles d’Avignon ». Le tableau est au MoMA de New York.",
+"wiki": "Boy Leading a Horse"
+},
+"p481": {
+"year": "1912",
+"story": "Une nature morte cubiste ovale, avec un verre, une pipe et un journal, collée sur une toile cirée imitant le cannage d’une chaise, et entourée d’une corde.",
+"expl": "C’est considéré comme le premier collage de l’art moderne. Picasso colle sur sa toile un morceau de toile cirée imprimée, qui imite le cannage d’une chaise, et entoure le tout d’une vraie corde, comme un cadre. Il mélange ainsi la peinture et des objets du quotidien. Cette idée va bouleverser l’art du XXe siècle. Le tableau est au musée Picasso de Paris.",
+"wiki": "Still Life with Chair Caning"
+},
+"p482": {
+"year": "1964",
+"story": "Une femme en robe blanche et chapeau, tenant une ombrelle, se tient devant la mer ; son visage est caché par un bouquet de violettes.",
+"expl": "Comme dans « Le Fils de l’homme », peint la même année, Magritte cache le visage par un objet. Le titre, « La Grande Guerre », renvoie à la lutte constante entre ce que l’on voit et ce qui est caché. C’est l’un des derniers tableaux célèbres de Magritte, qui meurt en 1967. Il appartient à une collection privée.",
+"wiki": "The Great War (Magritte)"
+},
+"p483": {
+"year": "1937",
+"story": "À gauche, Narcisse se contemple au bord de l’eau ; à droite, la même forme devient une main de pierre tenant un œuf d’où sort une fleur de narcisse.",
+"expl": "Dalí peint une « image double » : la même forme peut être vue comme un corps ou comme une main. Il l’accompagne d’un poème. En 1938, il apporte le tableau à Londres pour le montrer à Sigmund Freud, qu’il admirait. Freud, d’abord sceptique envers les surréalistes, est impressionné par sa technique. Le tableau est à la Tate Modern de Londres.",
+"wiki": "Metamorphosis of Narcissus"
+},
+"p484": {
+"year": "1952",
+"story": "Le visage de Gala, la femme de Dalí, est formé de dizaines de sphères qui flottent dans l’espace.",
+"expl": "Fasciné par la physique atomique après la Seconde Guerre mondiale, Dalí décompose le visage de sa muse en particules, comme des atomes. C’est sa période de « mysticisme nucléaire ». Le visage reste reconnaissable malgré la dispersion. Le tableau est au Théâtre-Musée Dalí, à Figueres, en Catalogne.",
+"wiki": "Galatea of the Spheres"
+},
+"p485": {
+"year": "1518",
+"story": "L’archange saint Michel, en armure, ailes déployées, terrasse le démon sous ses pieds avec sa lance.",
+"expl": "Le pape Léon X offre ce tableau au roi de France François Ier, grand amateur d’art italien. Raphaël peint un archange élégant et léger, qui triomphe sans effort du mal. C’est une image diplomatique, symbole de l’alliance entre la papauté et la France. Le tableau est au Louvre.",
+"wiki": "Saint Michael Vanquishing Satan (Raphael)"
+},
+"p486": {
+"year": "1470",
+"story": "Une jeune femme au visage pâle et au regard en coin, coiffée d’un haut chapeau noir, se tient devant un mur en bois.",
+"expl": "Petrus Christus est l’un des premiers peintres à placer son modèle dans un espace réel, au lieu d’un fond neutre. Le regard oblique de la jeune femme, un peu mélancolique, lui donne une présence étonnante. Ce petit tableau est l’un des chefs-d’œuvre de la peinture flamande. Il est à la Gemäldegalerie de Berlin.",
+"wiki": "Portrait of a Young Girl (Petrus Christus)"
+},
+"p487": {
+"year": "1868–1870",
+"story": "Une jeune femme en costume italien, les mains croisées, pose de trois quarts ; une petite feuille posée sur son front ressemble à une perle.",
+"expl": "Corot rend hommage à « La Joconde », dont il reprend la pose. La « perle » qui a donné son nom au tableau n’est en fait que l’ombre d’une feuille de sa couronne. Connu pour ses paysages, Corot peignait aussi des figures, qu’il gardait souvent pour lui. Le tableau est au Louvre.",
+"wiki": "Woman with a Pearl"
+},
+"p488": {
+"year": "1864",
+"story": "Une jeune femme et des enfants cueillent des fruits au bord d’un lac, sous de grands arbres argentés, dans une lumière brumeuse.",
+"expl": "Corot peint un paysage rêvé, de mémoire, d’où le titre « Souvenir ». La lumière vaporeuse et les feuillages argentés créent une atmosphère poétique. Exposé au Salon de 1864, il est acheté par Napoléon III. Ces paysages ont profondément influencé les impressionnistes. Le tableau est au Louvre.",
+"wiki": "Souvenir of Mortefontaine"
+},
+"p489": {
+"year": "1874",
+"story": "Une jeune femme élégante, en robe à rayures noires et blanches, est assise dans une loge de théâtre ; derrière elle, un homme regarde ailleurs avec des jumelles.",
+"expl": "Renoir présente ce tableau à la première exposition impressionniste, en 1874. Son frère Edmond pose pour l’homme, qui ne regarde pas la scène mais d’autres loges. Le théâtre devient un lieu où l’on vient voir et être vu. C’est l’une des plus belles images de la vie parisienne. Le tableau est à la Courtauld Gallery de Londres.",
+"wiki": "La Loge (Renoir)"
+},
+"p490": {
+"year": "1883",
+"story": "Un couple élégant danse dans une salle de bal ; la jeune femme, en robe de satin blanc, se laisse guider par son cavalier en habit.",
+"expl": "Renoir peint deux danses en pendant : à la ville et à la campagne. Ici, tout est raffinement : le satin, les gants, la retenue. La danseuse est Suzanne Valadon, qui deviendra peintre. Ce tableau illustre le retour de Renoir à un dessin plus net. Il est au musée d’Orsay.",
+"wiki": "Dance in the City"
+},
+"p491": {
+"year": "1883",
+"story": "Un couple danse joyeusement en plein air ; la jeune femme rit, un éventail à la main, son chapeau est tombé au sol.",
+"expl": "C’est le pendant de « Danse à la ville », plus populaire et plus joyeux. La danseuse est Aline Charigot, future épouse de Renoir. Le contraste entre les deux tableaux oppose deux mondes et deux humeurs. Ce couple heureux est l’une des images les plus aimées de Renoir. Il est au musée d’Orsay.",
+"wiki": "Dance in the Country"
+},
+"p492": {
+"year": "1867",
+"story": "Sur une terrasse fleurie au bord de la mer, près du Havre, des personnages se reposent, tandis que deux drapeaux claquent au vent ; des bateaux passent au large.",
+"expl": "Monet peint la propriété de sa famille, avec son père assis en panama. La composition en bandes horizontales et les couleurs franches s’inspirent des estampes japonaises, que Monet collectionnait. En 1967, le Metropolitan Museum l’achète pour un prix record. C’est l’un des chefs-d’œuvre de jeunesse de Monet.",
+"wiki": "Garden at Sainte-Adresse"
+},
+"p493": {
+"year": "1814",
+"story": "Un cavalier blessé, en cuirasse, descend d’un tertre en tenant son cheval effrayé par la bride, sous un ciel d’orage.",
+"expl": "Géricault expose ce tableau au Salon de 1814, juste après la chute de Napoléon. Il fait pendant à son « Chasseur » triomphant de 1812 : de la gloire à la défaite. Le soldat, inquiet, regarde derrière lui. Le tableau est mal reçu à l’époque, mais il est aujourd’hui vu comme une image puissante de la fin de l’épopée napoléonienne. Il est au Louvre.",
+"wiki": "The Wounded Cuirassier"
+},
+"p494": {
+"year": "1560–1562",
+"story": "La princesse Europe, à demi nue, est emportée sur la mer par un taureau blanc, Jupiter déguisé, tandis que des amours volent autour d’elle.",
+"expl": "Titien peint ce tableau pour le roi d’Espagne Philippe II, dans une série de scènes mythologiques qu’il appelle ses « poésies ». La touche libre et les couleurs fondues annoncent la peinture moderne. Rubens en fit une copie fidèle. Le tableau est au musée Isabella Stewart Gardner de Boston.",
+"wiki": "The Rape of Europa (Titian)",
+"insp": "Rubens en a peint une copie, aujourd’hui au Prado."
+},
+"p495": {
+"year": "1822",
+"story": "Une femme vue de dos, en robe verte, se penche à la fenêtre d’une pièce nue et regarde les mâts de bateaux sur l’Elbe.",
+"expl": "Friedrich peint sa femme Caroline à la fenêtre de son atelier de Dresde. La figure de dos, typique du peintre, nous invite à regarder avec elle. La pièce sombre et dépouillée contraste avec la lumière extérieure : c’est une image du désir d’ailleurs. Ce tableau intime est l’un des plus célèbres du romantisme allemand. Il est à l’Alte Nationalgalerie de Berlin.",
+"wiki": "Woman at a Window"
+},
+"l316": {
+"year": "1599",
+"story": "Bannie de la cour par son oncle usurpateur, Rosalinde se réfugie dans la forêt d’Arden, déguisée en jeune homme. Elle y retrouve Orlando, qui l’aime et couvre les arbres de poèmes pour elle. Sous son déguisement, elle lui donne des leçons d’amour. Cette comédie pastorale, pleine de quiproquos, contient la célèbre tirade « Le monde entier est un théâtre ».",
+"quotes": [
+"All the world’s a stage, and all the men and women merely players."
+],
+"wiki": "As You Like It"
+},
+"l317": {
+"year": "1592",
+"story": "Le duc de Gloucester, difforme et ambitieux, élimine un à un tous ceux qui le séparent du trône d’Angleterre : son frère, ses neveux, sa propre épouse. Devenu roi, il sombre dans la paranoïa et meurt à la bataille de Bosworth en criant « Mon royaume pour un cheval ! ». Un portrait fascinant du tyran manipulateur.",
+"quotes": [
+"Now is the winter of our discontent made glorious summer by this sun of York.",
+"A horse! a horse! my kingdom for a horse!"
+],
+"wiki": "Richard III (play)"
+},
+"l318": {
+"year": "1611",
+"story": "Prospero, duc de Milan détrôné, vit exilé sur une île avec sa fille Miranda, servi par l’esprit Ariel et le monstre Caliban. Grâce à sa magie, il provoque une tempête qui fait échouer ses ennemis sur l’île. Dernière pièce de Shakespeare, souvent lue comme son adieu au théâtre, elle mêle vengeance, pardon et rêve.",
+"quotes": [
+"We are such stuff as dreams are made on, and our little life is rounded with a sleep."
+],
+"wiki": "The Tempest"
+},
+"l319": {
+"year": "1595",
+"story": "Dans une forêt près d’Athènes, quatre jeunes amoureux se perdent pendant une nuit magique. Le roi des fées Obéron et le lutin Puck s’amusent avec une potion qui fait tomber amoureux du premier être aperçu. La reine Titania s’éprend ainsi d’un artisan à tête d’âne. La comédie la plus féerique de Shakespeare.",
+"quotes": [
+"The course of true love never did run smooth."
+],
+"wiki": "A Midsummer Night's Dream"
+},
+"l320": {
+"year": "1609",
+"story": "Un recueil de 154 sonnets adressés en partie à un « beau jeune homme », en partie à une mystérieuse « dame brune ». Shakespeare y médite sur l’amour, la beauté, le temps qui détruit tout et la poésie qui seule peut rendre immortel. Le sonnet 18, « Te comparerai-je à un jour d’été ? », est l’un des poèmes les plus célèbres de la langue anglaise.",
+"quotes": [
+"Shall I compare thee to a summer’s day?"
+],
+"wiki": "Shakespeare's sonnets"
+},
+"l321": {
+"year": "1637",
+"story": "Descartes raconte comment il a décidé de douter de tout ce qu’il avait appris, pour reconstruire le savoir sur des bases certaines. Il pose quatre règles de méthode et arrive à une première vérité indubitable : « Je pense, donc je suis ». Écrit en français et non en latin, pour être lu par tous, ce court livre fonde la philosophie moderne.",
+"quotes": [
+"Je pense, donc je suis.",
+"Le bon sens est la chose du monde la mieux partagée."
+],
+"wiki": "Discourse on the Method"
+},
+"l322": {
+"year": "1641",
+"story": "Cinna et Émilie complotent pour assassiner l’empereur Auguste, qui a fait tuer le père d’Émilie. Le complot est découvert. Au lieu de se venger, Auguste choisit la clémence et pardonne aux conjurés, triomphant ainsi de lui-même. Une tragédie sur le pouvoir et la grandeur d’âme, avec le célèbre « Soyons amis, Cinna ».",
+"quotes": [
+"Je suis maître de moi comme de l’univers."
+],
+"wiki": "Cinna (play)"
+},
+"l323": {
+"year": "1667",
+"story": "Après la guerre de Troie, Oreste aime Hermione, qui aime Pyrrhus, qui aime Andromaque, veuve d’Hector, fidèle au souvenir de son mari. Cette chaîne d’amours impossibles mène au meurtre et à la folie. Le premier grand succès de Racine, qui peint la passion comme une force destructrice.",
+"quotes": [
+"Pour qui sont ces serpents qui sifflent sur vos têtes ?",
+"Je l’aimais inconstant, qu’aurais-je fait fidèle ?"
+],
+"wiki": "Andromaque"
+},
+"l324": {
+"year": "1671",
+"story": "À Naples, deux jeunes gens se sont mariés ou fiancés en l’absence de leurs pères. Le valet Scapin, rusé et insolent, multiplie les mensonges pour leur soutirer de l’argent et arranger leurs amours. La scène de la galère, « Que diable allait-il faire dans cette galère ? », et celle du sac sont restées célèbres.",
+"quotes": [
+"Que diable allait-il faire dans cette galère ?"
+],
+"wiki": "Les Fourberies de Scapin"
+},
+"l325": {
+"year": "1668",
+"story": "Harpagon, vieux bourgeois obsédé par l’argent, tyrannise ses enfants et veut épouser la jeune femme qu’aime son fils. Quand on lui vole sa cassette pleine d’or, il sombre dans la folie. Molière fait de l’avarice un vice à la fois comique et effrayant. Le nom d’Harpagon est devenu un nom commun.",
+"quotes": [
+"Il faut manger pour vivre, et non pas vivre pour manger."
+],
+"wiki": "The Miser"
+},
+"l326": {
+"year": "1662",
+"story": "Arnolphe, obsédé par la peur d’être trompé, a fait élever Agnès dans l’ignorance totale pour en faire une épouse docile. Mais la jeune fille tombe amoureuse d’Horace, qui raconte naïvement ses progrès à Arnolphe lui-même. Cette comédie sur l’éducation des femmes fit scandale et lança une querelle célèbre.",
+"quotes": [
+"Le petit chat est mort."
+],
+"wiki": "The School for Wives"
+},
+"l327": {
+"year": "1670",
+"story": "Monsieur Jourdain, riche marchand, rêve de devenir un noble. Il prend des leçons de danse, d’escrime et de philosophie, et découvre qu’il fait de la prose sans le savoir. Ridiculisé par tous, il finit par être fait « Mamamouchi » lors d’une fausse cérémonie turque. Une comédie-ballet écrite avec Lully.",
+"quotes": [
+"Par ma foi, il y a plus de quarante ans que je dis de la prose sans que j’en susse rien."
+],
+"wiki": "Le Bourgeois gentilhomme"
+},
+"l328": {
+"year": "1674",
+"story": "En quatre chants en vers, Boileau fixe les règles de la littérature classique : clarté, bon sens, imitation des Anciens, respect des genres. Il y donne des conseils devenus proverbiaux, comme « Ce que l’on conçoit bien s’énonce clairement ». Ce traité a dominé la littérature française pendant plus d’un siècle.",
+"quotes": [
+"Ce que l’on conçoit bien s’énonce clairement, et les mots pour le dire arrivent aisément.",
+"Hâtez-vous lentement, et sans perdre courage, vingt fois sur le métier remettez votre ouvrage."
+],
+"wiki": "L'Art poétique"
+},
+"l329": {
+"year": "1665",
+"story": "Un recueil de plus de cinq cents pensées brèves et cinglantes. La Rochefoucauld y démasque l’amour-propre, l’intérêt personnel caché derrière les vertus apparentes. « Nos vertus ne sont, le plus souvent, que des vices déguisés. » Un chef-d’œuvre du moralisme classique, d’un pessimisme lucide.",
+"quotes": [
+"Nos vertus ne sont, le plus souvent, que des vices déguisés.",
+"Le soleil ni la mort ne se peuvent regarder fixement."
+],
+"wiki": "Maxims (La Rochefoucauld)"
+},
+"l330": {
+"year": "1762",
+"story": "Rousseau cherche ce qui rend un pouvoir légitime. Pour lui, seul un pacte librement accepté par tous, où chacun obéit à la « volonté générale », peut fonder une société juste. Le livre s’ouvre sur la phrase « L’homme est né libre, et partout il est dans les fers ». Il a inspiré les révolutionnaires de 1789.",
+"quotes": [
+"L’homme est né libre, et partout il est dans les fers."
+],
+"wiki": "The Social Contract"
+},
+"l331": {
+"year": "1762",
+"story": "Rousseau suit l’éducation d’un enfant imaginaire, Émile, de sa naissance à son mariage. Il défend une éducation proche de la nature, qui respecte les étapes de l’enfance et privilégie l’expérience plutôt que les livres. Condamné et brûlé à sa sortie pour ses idées religieuses, le livre a révolutionné la pédagogie.",
+"quotes": [
+"Tout est bien sortant des mains de l’Auteur des choses, tout dégénère entre les mains de l’homme."
+],
+"wiki": "Emile, or On Education"
+},
+"l332": {
+"year": "1532",
+"story": "Le géant Pantagruel, fils de Gargantua, fait ses études à Paris, rencontre le rusé Panurge et part en guerre contre les Dipsodes. Rabelais mêle aventures burlesques, jeux de mots, scatologie et grandes idées humanistes sur l’éducation et le savoir. Il signe d’abord sous le pseudonyme d’Alcofribas Nasier.",
+"quotes": [
+"Science sans conscience n’est que ruine de l’âme."
+],
+"wiki": "Pantagruel"
+},
+"l333": {
+"year": "1550",
+"story": "Ronsard, chef de la Pléiade, veut rivaliser avec les poètes antiques en imitant Pindare et Horace. Ses odes célèbrent la nature, l’amour et le temps qui passe. La plus célèbre, « Mignonne, allons voir si la rose », invite une jeune femme à profiter de sa jeunesse avant qu’elle ne fane comme une fleur.",
+"quotes": [
+"Mignonne, allons voir si la rose qui ce matin avait déclose sa robe de pourpre au soleil."
+]
+},
+"l334": {
+"year": "1578",
+"story": "Ronsard, vieillissant, adresse ces sonnets à Hélène de Surgères, jeune dame d’honneur de la reine. Amour mélancolique et un peu amer, car elle le repousse. Le plus célèbre, « Quand vous serez bien vieille », lui prédit qu’elle regrettera un jour d’avoir dédaigné le poète : « Cueillez dès aujourd’hui les roses de la vie ».",
+"quotes": [
+"Cueillez dès aujourd’hui les roses de la vie."
+],
+"wiki": "Sonnets pour Hélène"
+},
+"l335": {
+"year": "1558",
+"story": "Envoyé à Rome comme secrétaire de son oncle cardinal, Du Bellay s’y ennuie et souffre du mal du pays. Dans ces 191 sonnets, il exprime sa nostalgie de l’Anjou natal et se moque de la cour pontificale. Le sonnet « Heureux qui, comme Ulysse, a fait un beau voyage » est l’un des plus célèbres de la poésie française.",
+"quotes": [
+"Heureux qui, comme Ulysse, a fait un beau voyage."
+],
+"wiki": "Les Regrets"
+},
+"l336": {
+"year": "1461",
+"story": "Villon, poète voleur et vagabond, sorti de prison, rédige un faux testament plein d’humour et d’amertume. Il y lègue des objets dérisoires à ses amis et ennemis, et y insère des ballades sur la mort et le temps qui passe, dont la « Ballade des dames du temps jadis » : « Mais où sont les neiges d’antan ? ».",
+"quotes": [
+"Mais où sont les neiges d’antan ?"
+],
+"wiki": "Le Testament (Villon)"
+},
+"l337": {
+"year": "1462",
+"story": "Un ensemble de ballades de Villon écrites hors de ses grands recueils. La plus célèbre, la « Ballade des pendus », est écrite alors qu’il est condamné à la potence : les pendus y demandent aux vivants de prier pour eux. Elle contient aussi la « Ballade du concours de Blois », écrite pour un concours de poésie chez le duc Charles d’Orléans.",
+"quotes": [
+"Frères humains qui après nous vivez, n’ayez les cœurs contre nous endurcis.",
+"Je meurs de soif auprès de la fontaine."
+]
+},
+"l338": {
+"year": "1820",
+"story": "Ce recueil de vingt-quatre poèmes connaît un succès foudroyant et marque la naissance du romantisme en France. Lamartine y chante la nature, la foi et la douleur d’avoir perdu la femme aimée, Julie Charles. « Le Lac » et « L’Isolement », avec son vers « Un seul être vous manque, et tout est dépeuplé », sont devenus des classiques.",
+"quotes": [
+"Un seul être vous manque, et tout est dépeuplé.",
+"Ô temps, suspends ton vol !"
+],
+"wiki": "Méditations poétiques"
+},
+"l339": {
+"year": "1853",
+"story": "Exilé à Jersey après le coup d’État de Louis-Napoléon Bonaparte, Victor Hugo écrit ce recueil de poèmes vengeurs contre « Napoléon le Petit ». Satire, colère et épopée s’y mêlent. Interdit en France, le livre circule clandestinement. Il contient « L’Expiation », sur la retraite de Russie et Waterloo.",
+"quotes": [
+"Ceux qui vivent, ce sont ceux qui luttent.",
+"Waterloo ! Waterloo ! Waterloo ! morne plaine !"
+],
+"wiki": "Les Châtiments"
+},
+"l340": {
+"year": "1877",
+"story": "Victor Hugo raconte en témoin le coup d’État du 2 décembre 1851, par lequel Louis-Napoléon Bonaparte prend le pouvoir, et la résistance des députés républicains dont il faisait partie. Écrit pendant l’exil, publié vingt-cinq ans plus tard, c’est à la fois un document historique et un réquisitoire passionné.",
+"quotes": [
+"On résiste à l’invasion des armées ; on ne résiste pas à l’invasion des idées."
+],
+"wiki": "The History of a Crime"
+},
+"l343": {
+"year": "1822",
+"story": "Stendhal analyse les étapes de la naissance de l’amour, et invente la célèbre théorie de la « cristallisation » : comme un rameau plongé dans une mine de sel se couvre de cristaux, l’être aimé se pare dans notre esprit de toutes les perfections. Un essai inspiré par son amour malheureux pour Métilde Dembowski.",
+"quotes": [
+"La beauté n’est que la promesse du bonheur."
+],
+"wiki": "On Love"
+},
+"l344": {
+"year": "1833",
+"story": "Le seul recueil de Félix Arvers, poète oublié, est resté célèbre pour un unique poème, le « Sonnet d’Arvers » : « Mon âme a son secret, ma vie a son mystère, / Un amour éternel en un moment conçu ». Il y chante un amour secret et sans espoir. On s’interroge encore sur l’identité de la femme aimée.",
+"quotes": [
+"Mon âme a son secret, ma vie a son mystère."
+]
+},
+"l345": {
+"year": "1869",
+"story": "Cinquante petits poèmes en prose, publiés après la mort de Baudelaire. Le poète y décrit la grande ville moderne, ses foules, ses pauvres, ses fenêtres et ses rêveries, dans une prose « musicale sans rythme et sans rime ». Avec « Enivrez-vous », il invite à fuir l’ennui par le vin, la poésie ou la vertu.",
+"quotes": [
+"Il faut être toujours ivre. Tout est là."
+],
+"wiki": "Paris Spleen"
+},
+"l346": {
+"year": "1866",
+"story": "Le premier recueil de Verlaine, publié à 22 ans. Il se dit né sous le signe de Saturne, planète de la mélancolie. On y trouve « Chanson d’automne », dont les premiers vers, « Les sanglots longs des violons de l’automne », furent diffusés par la radio de Londres pour annoncer le Débarquement en 1944.",
+"quotes": [
+"Les sanglots longs des violons de l’automne blessent mon cœur d’une langueur monotone."
+],
+"wiki": "Poèmes saturniens"
+},
+"l347": {
+"year": "1874",
+"story": "Verlaine écrit ce recueil pendant sa liaison tumultueuse avec Rimbaud et le publie alors qu’il est en prison, après lui avoir tiré dessus. Des poèmes très musicaux, comme des chansons, pleins de nuances et de mélancolie. « Il pleure dans mon cœur comme il pleut sur la ville » en est le plus célèbre.",
+"quotes": [
+"Il pleure dans mon cœur comme il pleut sur la ville."
+],
+"wiki": "Romances sans paroles"
+},
+"l348": {
+"year": "1884",
+"story": "Recueil de poèmes anciens et récents de Verlaine. Il s’ouvre sur « Art poétique », véritable manifeste du symbolisme : « De la musique avant toute chose ». Verlaine y défend une poésie de la nuance, du rêve et de la musique, contre l’éloquence et la description.",
+"quotes": [
+"De la musique avant toute chose."
+],
+"wiki": "Jadis et naguère"
+},
+"l349": {
+"year": "1870",
+"story": "Les poèmes de jeunesse de Rimbaud, écrits entre 15 et 17 ans. On y trouve « Le Dormeur du val », sur un jeune soldat qui semble dormir dans la nature mais est mort, « Roman », qui commence par « On n’est pas sérieux, quand on a dix-sept ans », et « Le Bateau ivre ». Un génie précoce qui révolutionne la poésie avant de l’abandonner à 20 ans.",
+"quotes": [
+"On n’est pas sérieux, quand on a dix-sept ans.",
+"C’est un trou de verdure où chante une rivière."
+]
+},
+"l350": {
+"year": "1871",
+"story": "Dans deux lettres écrites à 16 ans à son professeur Georges Izambard et à l’écrivain Paul Demeny, Rimbaud expose sa conception de la poésie : le poète doit se faire « voyant » par un « long, immense et raisonné dérèglement de tous les sens ». Il y lance la formule « Je est un autre ». Un manifeste de la poésie moderne.",
+"quotes": [
+"Je est un autre."
+],
+"wiki": "Rimbaud's Lettre du Voyant"
+},
+"l351": {
+"year": "1873",
+"story": "Le seul livre que Rimbaud ait fait publier lui-même, à 19 ans. Dans cette prose poétique, il fait le bilan de sa révolte, de sa liaison avec Verlaine et de ses ambitions poétiques, qu’il juge un échec. On y trouve « L’Éternité » : « Elle est retrouvée. / Quoi ? L’Éternité. » Peu après, il abandonne la littérature.",
+"quotes": [
+"La vraie vie est absente.",
+"Elle est retrouvée. Quoi ? L’Éternité. C’est la mer allée avec le soleil."
+],
+"wiki": "A Season in Hell"
+},
+"l352": {
+"year": "1887",
+"story": "Les poèmes de Mallarmé, maître du symbolisme, réputés pour leur difficulté et leur musique. Il cherche à « donner un sens plus pur aux mots de la tribu ». « Brise marine », qui commence par « La chair est triste, hélas ! et j’ai lu tous les livres », exprime le désir de fuir l’ennui vers l’ailleurs.",
+"quotes": [
+"La chair est triste, hélas ! et j’ai lu tous les livres."
+]
+},
+"l353": {
+"year": "1897",
+"story": "Un long poème révolutionnaire, où les mots sont dispersés sur la double page dans des caractères de tailles différentes, comme une partition. Mallarmé y médite sur le hasard et la création. Cette mise en page inédite annonce la poésie visuelle et les avant-gardes du XXe siècle.",
+"quotes": [
+"Un coup de dés jamais n’abolira le hasard."
+],
+"wiki": "Un coup de dés jamais n'abolira le hasard"
+},
+"l354": {
+"year": "1913",
+"story": "Le grand recueil d’Apollinaire rassemble quinze ans de poèmes, sans aucune ponctuation. Il mêle tradition et modernité, souvenirs d’amours perdues et célébration de la ville moderne. « Le Pont Mirabeau », « Sous le pont Mirabeau coule la Seine », écrit après sa rupture avec la peintre Marie Laurencin, en est le poème le plus célèbre.",
+"quotes": [
+"Sous le pont Mirabeau coule la Seine et nos amours.",
+"Vienne la nuit sonne l’heure, les jours s’en vont je demeure."
+],
+"wiki": "Alcools"
+},
+"l355": {
+"year": "1920",
+"story": "Un long poème méditatif écrit devant le cimetière de Sète, ville natale de Valéry, qui domine la Méditerranée. Le poète médite sur la mort, le temps et la lumière immobile de midi, avant de choisir la vie : « Le vent se lève !… Il faut tenter de vivre ! ». Valéry y est enterré.",
+"quotes": [
+"Le vent se lève !… Il faut tenter de vivre !",
+"La mer, la mer, toujours recommencée !"
+],
+"wiki": "Le Cimetière marin"
+},
+"l356": {
+"year": "1898",
+"story": "Lettre ouverte au président de la République publiée à la une du journal L’Aurore. Zola y défend le capitaine Dreyfus, officier juif injustement condamné pour trahison, et accuse nommément les officiers qui ont couvert l’erreur judiciaire. Poursuivi en justice, Zola doit s’exiler à Londres. Le texte fait basculer l’affaire Dreyfus.",
+"quotes": [
+"J’accuse !",
+"La vérité est en marche, et rien ne l’arrêtera."
+],
+"wiki": "J'Accuse…!"
+},
+"l357": {
+"year": "23 av. J.-C.",
+"story": "Le poète latin Horace chante en quatre livres l’amour, l’amitié, le vin et la fuite du temps. Il y conseille de profiter du moment présent sans trop se soucier de l’avenir : « Carpe diem », « cueille le jour ». Ces poèmes, d’une grande perfection formelle, ont inspiré les poètes européens pendant des siècles.",
+"quotes": [
+"Il est doux et glorieux de mourir pour la patrie.",
+"Carpe diem."
+],
+"wiki": "Odes (Horace)"
+},
+"l358": {
+"year": "54 av. J.-C.",
+"story": "Le recueil du poète latin Catulle, mort jeune vers 30 ans. On y trouve des poèmes passionnés adressés à « Lesbie », la femme qu’il aime, entre extase et désespoir, mais aussi des épigrammes féroces contre ses ennemis. « Je hais et j’aime » résume cette passion contradictoire.",
+"quotes": [
+"Odi et amo."
+],
+"wiki": "Catullus"
+},
+"l359": {
+"year": "399 av. J.-C.",
+"story": "Platon reconstitue la défense de Socrate lors de son procès à Athènes, où il est accusé d’impiété et de corrompre la jeunesse. Socrate y explique sa mission : interroger les gens pour leur montrer qu’ils ne savent pas ce qu’ils croient savoir. Condamné à mort, il refuse de renoncer à la philosophie.",
+"quotes": [
+"Je sais que je ne sais rien.",
+"Une vie sans examen ne vaut pas la peine d’être vécue."
+],
+"wiki": "Apology (Plato)"
+},
+"l360": {
+"year": "335 av. J.-C.",
+"story": "Aristote étudie les différentes formes de gouvernement : monarchie, aristocratie, démocratie, et leurs déviations. Il y affirme que « l’homme est un animal politique », fait pour vivre en cité. L’ouvrage est l’un des fondements de la science politique occidentale.",
+"quotes": [
+"L’homme est un animal politique."
+],
+"wiki": "Politics (Aristotle)"
+},
+"l361": {
+"year": "340 av. J.-C.",
+"story": "Aristote cherche ce qu’est une vie bonne. Pour lui, tous les hommes visent le bonheur, qui s’obtient en exerçant la vertu, un juste milieu entre deux excès : le courage entre la lâcheté et la témérité. Il consacre aussi de belles pages à l’amitié. « Une hirondelle ne fait pas le printemps. »",
+"quotes": [
+"Une hirondelle ne fait pas le printemps."
+],
+"wiki": "Nicomachean Ethics"
+},
+"l362": {
+"year": "500 av. J.-C.",
+"story": "Il ne reste de l’œuvre du philosophe grec Héraclite d’Éphèse qu’une centaine de phrases citées par d’autres auteurs. Surnommé « l’Obscur », il pense que tout change sans cesse et que le monde naît du conflit des contraires. « On ne se baigne jamais deux fois dans le même fleuve » résume sa pensée.",
+"quotes": [
+"On ne se baigne jamais deux fois dans le même fleuve."
+],
+"wiki": "Heraclitus"
+},
+"l363": {
+"year": "212 av. J.-C.",
+"story": "Une comédie latine où un vieil homme dominé par sa femme s’allie avec ses esclaves pour voler de l’argent et aider son fils à acheter les faveurs d’une courtisane. On y trouve la célèbre formule « L’homme est un loup pour l’homme », reprise plus tard par le philosophe Thomas Hobbes.",
+"quotes": [
+"L’homme est un loup pour l’homme."
+],
+"wiki": "Asinaria"
+},
+"l364": {
+"year": "163 av. J.-C.",
+"story": "Un vieil homme se punit en travaillant durement aux champs, car il a poussé son fils à partir à la guerre par sa sévérité. Cette comédie latine sur les relations entre pères et fils contient la phrase célèbre « Je suis homme, et rien de ce qui est humain ne m’est étranger ».",
+"quotes": [
+"Je suis homme ; rien de ce qui est humain ne m’est étranger."
+],
+"wiki": "Heauton Timorumenos"
+},
+"l365": {
+"year": "vers 390",
+"story": "Un manuel romain sur l’organisation de l’armée, le recrutement, l’entraînement et la stratégie. Il a été lu par les chefs de guerre pendant tout le Moyen Âge et la Renaissance. On lui doit la maxime « Si tu veux la paix, prépare la guerre » (« Si vis pacem, para bellum »).",
+"quotes": [
+"Qui veut la paix prépare la guerre."
+],
+"wiki": "De re militari"
+},
+"l366": {
+"year": "29 av. J.-C.",
+"story": "Un long poème en quatre livres sur le travail des champs : les cultures, les arbres, l’élevage et les abeilles. Virgile y célèbre la vie paysanne et la beauté de la nature italienne, après des années de guerres civiles. Il se termine par le mythe d’Orphée et Eurydice.",
+"quotes": [
+"Le temps fuit sans retour."
+],
+"wiki": "Georgics"
+},
+"l367": {
+"year": "19 av. J.-C.",
+"story": "Après la chute de Troie, le prince troyen Énée fuit avec son père et son fils. Après sept ans d’errance et son amour tragique avec Didon, reine de Carthage, il arrive en Italie, où ses descendants fonderont Rome. Cette épopée nationale, commandée par l’empereur Auguste, est le grand poème de la littérature latine.",
+"quotes": [
+"Je crains les Grecs, même quand ils font des présents."
+],
+"wiki": "Aeneid"
+},
+"l368": {
+"year": "37 av. J.-C.",
+"story": "Dix poèmes où des bergers chantent l’amour et la vie champêtre dans une Arcadie idéale. Sous la douceur pastorale, Virgile évoque aussi les malheurs de son temps, comme les confiscations de terres après les guerres civiles. Le premier recueil du poète latin.",
+"quotes": [
+"L’amour triomphe de tout."
+],
+"wiki": "Eclogues"
+},
+"l369": {
+"year": "vers 100",
+"story": "Seize poèmes où Juvénal attaque avec férocité les vices de la Rome impériale : corruption, luxe, hypocrisie. On lui doit des formules restées célèbres, comme « Du pain et des jeux » pour dénoncer un peuple qu’on achète, ou « Un esprit sain dans un corps sain ».",
+"quotes": [
+"Du pain et des jeux.",
+"Un esprit sain dans un corps sain."
+],
+"wiki": "Juvenal"
+},
+"l370": {
+"year": "300 av. J.-C.",
+"story": "Livre de l’Ancien Testament, attribué au roi Salomon. Un sage, Qohélet, médite sur la vanité de toute chose : richesse, plaisirs et savoir passent comme du vent. « Vanité des vanités, tout est vanité. » Il conclut qu’il faut profiter simplement des joies de la vie. Il contient aussi « Il y a un temps pour tout ».",
+"quotes": [
+"Vanité des vanités, tout est vanité."
+],
+"wiki": "Ecclesiastes"
+},
+"l371": {
+"year": "1635",
+"story": "Le prince Sigismond a été enfermé dès sa naissance dans une tour, car une prophétie annonçait qu’il serait un tyran. Libéré pour un jour, il se montre violent, puis, de retour en prison, on lui fait croire que tout n’était qu’un rêve. Un drame philosophique sur la liberté et l’illusion : « Car la vie est un songe ».",
+"quotes": [
+"¿Qué es la vida? Un frenesí. ¿Qué es la vida? Una ilusión.",
+"Que toda la vida es sueño, y los sueños, sueños son."
+],
+"wiki": "Life Is a Dream"
+},
+"l372": {
+"year": "1912",
+"story": "Le grand recueil d’Antonio Machado chante les paysages austères de la Castille, son histoire et ses habitants, ainsi que la douleur après la mort de sa jeune épouse. Il contient les célèbres vers « Voyageur, il n’y a pas de chemin, le chemin se fait en marchant ».",
+"quotes": [
+"Caminante, no hay camino, se hace camino al andar."
+],
+"wiki": "Campos de Castilla"
+},
+"l373": {
+"year": "1871",
+"story": "Un recueil de courts poèmes d’amour, publié après la mort de Bécquer. D’une grande simplicité, ils évoquent l’amour, la déception et la poésie elle-même : « Qu’est-ce que la poésie ? Et tu me le demandes ? La poésie… c’est toi. » Ils sont parmi les poèmes les plus aimés d’Espagne.",
+"quotes": [
+"Volverán las oscuras golondrinas en tu balcón sus nidos a colgar.",
+"¿Qué es poesía? Poesía... eres tú."
+],
+"wiki": "Rimas"
+},
+"l374": {
+"year": "1928",
+"story": "Dix-huit romances qui chantent l’Andalousie et le monde gitan, avec ses passions, sa violence et ses mythes. Lorca y mêle tradition populaire et images surréalistes. Le livre connaît un succès immense et fait de lui le poète le plus célèbre d’Espagne, avant son assassinat en 1936.",
+"quotes": [
+"Verde que te quiero verde."
+],
+"wiki": "Gypsy Ballads"
+},
+"l375": {
+"year": "1924",
+"story": "Neruda, 19 ans, publie ce recueil de poèmes d’amour sensuels et mélancoliques. Il évoque des femmes aimées, le désir, l’absence et la nature chilienne. « J’aime quand tu te tais » en est l’un des plus célèbres. C’est l’un des livres de poésie les plus vendus du XXe siècle.",
+"quotes": [
+"Puedo escribir los versos más tristes esta noche."
+],
+"wiki": "Twenty Love Poems and a Song of Despair"
+},
+"l376": {
+"year": "1859",
+"story": "Entre Londres et Paris, pendant la Révolution française, l’aristocrate Charles Darnay, qui renie sa famille, et l’avocat désabusé Sydney Carton aiment la même femme. Arrêté à Paris, Darnay est condamné à la guillotine. Le roman s’ouvre sur la célèbre phrase « C’était le meilleur des temps, c’était le pire des temps ».",
+"quotes": [
+"It was the best of times, it was the worst of times."
+],
+"wiki": "A Tale of Two Cities"
+},
+"l377": {
+"year": "1853",
+"story": "À Wall Street, un avocat engage un copiste, Bartleby, d’abord efficace. Mais un jour, à chaque demande, il répond : « Je préférerais ne pas. » Il cesse peu à peu toute activité, sans jamais s’expliquer. Cette courte nouvelle énigmatique sur le refus a fasciné les philosophes.",
+"quotes": [
+"I would prefer not to."
+],
+"wiki": "Bartleby, the Scrivener"
+},
+"l378": {
+"year": "1892",
+"story": "Lady Windermere soupçonne son mari d’entretenir une liaison avec une femme au passé trouble, Mrs Erlynne, qui est en réalité sa propre mère. Cette comédie mondaine, pleine de répliques brillantes, est le premier grand succès théâtral de Wilde : « Nous sommes tous dans le caniveau, mais certains d’entre nous regardent les étoiles. »",
+"quotes": [
+"We are all in the gutter, but some of us are looking at the stars.",
+"I can resist everything except temptation."
+],
+"wiki": "Lady Windermere's Fan"
+},
+"l379": {
+"year": "1891",
+"story": "Dans cet essai surprenant, Oscar Wilde défend une forme de socialisme libertaire : libérée de la pauvreté et de la propriété privée, chaque personne pourrait développer pleinement son individualité. Il y défend aussi la liberté absolue de l’artiste face au public et au pouvoir.",
+"quotes": [
+"To live is the rarest thing in the world. Most people exist, that is all."
+],
+"wiki": "The Soul of Man Under Socialism"
+},
+"l380": {
+"year": "1890",
+"story": "Une jeune femme, Mary Morstan, demande l’aide de Sherlock Holmes : depuis des années, elle reçoit chaque année une perle d’un inconnu. L’enquête conduit à un trésor indien et à une poursuite sur la Tamise. Le docteur Watson y rencontre sa future femme. La deuxième aventure de Sherlock Holmes.",
+"quotes": [
+"When you have eliminated the impossible, whatever remains, however improbable, must be the truth."
+],
+"wiki": "The Sign of the Four"
+},
+"l381": {
+"year": "1916",
+"story": "Un poème court où le narrateur, arrivé à une bifurcation dans un bois, choisit le chemin le moins fréquenté, et dit que « cela a fait toute la différence ». Souvent lu comme un éloge de l’audace, il est en réalité plus ironique. C’est l’un des poèmes américains les plus connus.",
+"quotes": [
+"Two roads diverged in a wood, and I — I took the one less traveled by."
+],
+"wiki": "The Road Not Taken"
+},
+"l382": {
+"year": "1890",
+"story": "Emily Dickinson a écrit près de 1 800 poèmes, presque tous découverts après sa mort, dans sa chambre. Courts, mystérieux, pleins de tirets et d’images saisissantes, ils parlent de la mort, de la nature, de Dieu et de l’âme. Recluse dans sa maison du Massachusetts, elle est aujourd’hui considérée comme l’une des plus grandes poétesses américaines.",
+"quotes": [
+"Hope is the thing with feathers that perches in the soul.",
+"Because I could not stop for Death, he kindly stopped for me."
+],
+"wiki": "Emily Dickinson"
+},
+"l383": {
+"year": "1855",
+"story": "Whitman célèbre l’Amérique, la démocratie, le corps, la nature et lui-même dans de longs vers libres. Il a enrichi ce recueil toute sa vie, de douze poèmes à plus de quatre cents. « Je me célèbre moi-même » ouvre le livre. Jugé choquant pour sa sensualité, il est devenu le grand poème national américain.",
+"quotes": [
+"I celebrate myself, and sing myself.",
+"O Captain! my Captain! our fearful trip is done."
+],
+"wiki": "Leaves of Grass"
+},
+"l384": {
+"year": "1845",
+"story": "Par une nuit de décembre, un homme qui pleure sa bien-aimée morte, Lénore, reçoit la visite d’un corbeau qui ne répond à toutes ses questions que par un seul mot : « Jamais plus ». Le poème, d’une musicalité hypnotique, rend Poe célèbre. Baudelaire et Mallarmé l’ont traduit.",
+"quotes": [
+"Quoth the Raven, \"Nevermore.\""
+],
+"wiki": "The Raven"
+},
+"l385": {
+"year": "1849",
+"story": "Un court poème d’adieu où le narrateur, serrant du sable qui lui file entre les doigts, se demande si tout ce que nous voyons n’est qu’un rêve dans un rêve. Une méditation mélancolique sur la fuite du temps et l’impossibilité de retenir ce que l’on aime.",
+"quotes": [
+"All that we see or seem is but a dream within a dream."
+],
+"wiki": "A Dream Within a Dream"
+},
+"l386": {
+"year": "1818",
+"story": "Un long poème inspiré du mythe du berger Endymion, aimé de la déesse de la Lune. Keats, 22 ans, y célèbre la beauté et l’amour. Le premier vers est devenu proverbial : « Une chose belle est une joie pour toujours ». Le poème est d’abord éreinté par la critique.",
+"quotes": [
+"A thing of beauty is a joy for ever."
+],
+"wiki": "Endymion (poem)"
+},
+"l387": {
+"year": "1819",
+"story": "Keats contemple les scènes peintes sur un vase antique : des amoureux figés pour l’éternité, juste avant le baiser. L’art fixe la beauté que la vie emporte. Le poème se termine par la formule célèbre « La beauté est vérité, la vérité beauté ».",
+"quotes": [
+"Beauty is truth, truth beauty."
+],
+"wiki": "Ode on a Grecian Urn"
+},
+"l388": {
+"year": "1807",
+"story": "Le poète erre seul comme un nuage et découvre soudain un champ de jonquilles dorées dansant au bord d’un lac. Plus tard, allongé chez lui, leur souvenir revient et remplit son cœur de joie. C’est l’un des poèmes les plus célèbres du romantisme anglais.",
+"quotes": [
+"I wandered lonely as a cloud."
+],
+"wiki": "I Wandered Lonely as a Cloud"
+},
+"l389": {
+"year": "1794",
+"story": "Blake s’adresse à un tigre aux yeux de feu et se demande quel créateur a pu façonner une bête aussi terrible, et si c’est le même qui a créé l’agneau. Le poème, d’une musique envoûtante, interroge l’existence du mal dans la création. Il fait partie des « Chants d’expérience ».",
+"quotes": [
+"Tyger Tyger, burning bright, in the forests of the night."
+],
+"wiki": "The Tyger"
+},
+"l390": {
+"year": "1803",
+"story": "Un poème composé de proverbes et de visions, qui commence par les vers célèbres : « Voir un monde dans un grain de sable, et un ciel dans une fleur sauvage, tenir l’infini dans la paume de la main, et l’éternité dans une heure. » Il dénonce aussi la cruauté envers les animaux.",
+"quotes": [
+"To see a World in a Grain of Sand and a Heaven in a Wild Flower."
+],
+"wiki": "Auguries of Innocence"
+},
+"l391": {
+"year": "1798",
+"story": "Un vieux marin arrête un invité à une noce pour lui raconter son histoire : il a tué un albatros, oiseau porte-bonheur, et son navire a été maudit. Tout l’équipage meurt, sauf lui, condamné à errer et à raconter son récit. Un grand poème fantastique du romantisme anglais.",
+"quotes": [
+"Water, water, every where, nor any drop to drink."
+],
+"wiki": "The Rime of the Ancient Mariner"
+},
+"l392": {
+"year": "1818",
+"story": "Un voyageur raconte avoir vu dans le désert les ruines d’une statue colossale, avec l’inscription : « Je suis Ozymandias, roi des rois : contemplez mes œuvres, ô puissants, et désespérez ! ». Autour, il n’y a plus que le sable. Un sonnet sur la vanité du pouvoir.",
+"quotes": [
+"Look on my Works, ye Mighty, and despair!"
+],
+"wiki": "Ozymandias"
+},
+"l393": {
+"year": "1819",
+"story": "Le poète invoque le vent d’automne, destructeur et créateur, qui disperse les feuilles mortes et les graines. Il lui demande de répandre ses idées dans le monde. Le poème s’achève sur l’espoir : « Si l’hiver vient, le printemps peut-il être loin ? ».",
+"quotes": [
+"If Winter comes, can Spring be far behind?"
+],
+"wiki": "Ode to the West Wind"
+},
+"l394": {
+"year": "1815",
+"story": "Un recueil de poèmes écrits pour être mis en musique, sur des thèmes bibliques. Il s’ouvre sur « Elle marche dans sa beauté », inspiré par une jeune cousine en robe de deuil. Le recueil connaît un grand succès et confirme la gloire de Byron.",
+"quotes": [
+"She walks in beauty, like the night."
+],
+"wiki": "Hebrew Melodies"
+},
+"l395": {
+"year": "1850",
+"story": "Un long poème écrit pendant dix-sept ans après la mort subite de son meilleur ami, Arthur Hallam. Tennyson y traverse le deuil, le doute religieux et l’espoir. On lui doit le vers célèbre « Mieux vaut avoir aimé et perdu que de n’avoir jamais aimé ».",
+"quotes": [
+"’Tis better to have loved and lost than never to have loved at all."
+],
+"wiki": "In Memoriam A.H.H."
+},
+"l396": {
+"year": "1882",
+"story": "Un recueil d’aphorismes et de poèmes où Nietzsche célèbre une philosophie joyeuse et libérée. On y trouve l’annonce célèbre « Dieu est mort », et l’idée de l’éternel retour : et si nous devions revivre notre vie à l’infini ? Un livre central de sa pensée.",
+"quotes": [
+"Dieu est mort."
+],
+"wiki": "The Gay Science"
+},
+"l397": {
+"year": "1888",
+"story": "Sous-titré « Comment on philosophe à coups de marteau », ce court livre attaque les grandes idoles de la morale, de la religion et de la philosophie occidentale. On y trouve des aphorismes célèbres, comme « Ce qui ne me tue pas me rend plus fort ».",
+"quotes": [
+"Ce qui ne me tue pas me rend plus fort.",
+"Sans la musique, la vie serait une erreur."
+],
+"wiki": "Twilight of the Idols"
+},
+"l398": {
+"year": "1753",
+"story": "Le discours prononcé par le naturaliste Buffon lors de son entrée à l’Académie française. Il y défend l’idée que le style révèle la personnalité de l’écrivain : « Le style est l’homme même ». Un texte classique sur l’art d’écrire.",
+"quotes": [
+"Le style est l’homme même."
+],
+"wiki": "Discours sur le style"
+},
+"l399": {
+"year": "1789",
+"story": "Lavoisier y expose une chimie nouvelle, fondée sur des mesures précises. Il établit la conservation de la masse dans les réactions chimiques, d’où la formule qu’on lui prête : « Rien ne se perd, rien ne se crée, tout se transforme ». Ce livre fonde la chimie moderne.",
+"quotes": [
+"Rien ne se perd, rien ne se crée, tout se transforme."
+],
+"wiki": "Traité élémentaire de chimie"
+},
+"l400": {
+"year": "1825",
+"story": "Un traité gourmand et plein d’humour sur l’art de manger, la digestion, la gourmandise et les plaisirs de la table. Brillat-Savarin y écrit « Dis-moi ce que tu manges, je te dirai ce que tu es ». C’est l’un des livres fondateurs de la gastronomie.",
+"quotes": [
+"Dis-moi ce que tu manges, je te dirai ce que tu es."
+],
+"wiki": "The Physiology of Taste"
+},
+"l401": {
+"year": "1849",
+"story": "Une revue satirique mensuelle écrite seul par Alphonse Karr, journaliste et écrivain. Il y commente avec ironie la vie politique et sociale de son temps. On lui doit la célèbre formule « Plus ça change, plus c’est la même chose ».",
+"quotes": [
+"Plus ça change, plus c’est la même chose."
+],
+"wiki": "Alphonse Karr"
+},
+"l402": {
+"year": "1842",
+"story": "Julie d’Aiglemont, mariée jeune à un officier qu’elle n’aime pas, traverse déceptions, tentations et drames familiaux. Balzac peint la femme mûre, libre de ses sentiments, à une époque où l’on ne s’intéressait qu’aux jeunes filles. L’expression « femme de trente ans » est entrée dans la langue.",
+"quotes": [
+"Le cœur d’une mère est un abîme au fond duquel se trouve toujours un pardon."
+],
+"wiki": "A Woman of Thirty"
+},
+"l403": {
+"year": "1942",
+"story": "Saint-Exupéry raconte une mission de reconnaissance aérienne au-dessus d’Arras en mai 1940, pendant la débâcle française. Sous le feu ennemi, il médite sur la défaite, la responsabilité et la fraternité humaine. Publié aux États-Unis, le livre est un appel à l’espoir.",
+"quotes": [
+"Vivre, c’est naître lentement."
+],
+"wiki": "Flight to Arras"
+},
+"l404": {
+"year": "1850",
+"story": "Ce recueil rassemble les grands poèmes de Musset, dont « Les Nuits », dialogues entre le poète et sa muse, écrits après sa liaison douloureuse avec George Sand. « La Nuit d’octobre » et « Tristesse » expriment la souffrance amoureuse et la désillusion : « Le seul bien qui me reste au monde est d’avoir quelquefois pleuré ».",
+"quotes": [
+"L’homme est un apprenti, la douleur est son maître.",
+"Le seul bien qui me reste au monde est d’avoir quelquefois pleuré."
+]
+},
+"l405": {
+"year": "1664",
+"story": "Une comédie-ballet écrite pour les grandes fêtes de Versailles organisées par Louis XIV, « Les Plaisirs de l’île enchantée ». Une princesse qui refuse l’amour est conquise par un prince qui feint l’indifférence. Molière, pressé par le temps, n’écrit qu’une partie de la pièce en vers.",
+"quotes": [
+"Vivre sans aimer n’est pas proprement vivre."
+],
+"wiki": "La Princesse d'Élide"
+},
+"l406": {
+"year": "1946",
+"story": "Le texte d’une conférence donnée par Sartre en 1945. Il y défend l’existentialisme : l’homme n’a pas de nature fixe, il se définit par ses actes. « L’existence précède l’essence. » Il est donc entièrement libre et responsable. Un texte court, devenu l’introduction la plus célèbre à sa philosophie.",
+"quotes": [
+"L’homme est condamné à être libre."
+],
+"wiki": "Existentialism Is a Humanism"
+},
+"l341": {
+"year": "1923",
+"story": "Le cinquième volume d’« À la recherche du temps perdu ». Le narrateur vit avec Albertine à Paris et la garde presque prisonnière, rongé par la jalousie. On y trouve la mort de l’écrivain Bergotte devant « La Vue de Delft » de Vermeer et son « petit pan de mur jaune ». Publié après la mort de Proust.",
+"quotes": [
+"Le seul véritable voyage […] ce ne serait pas d’aller vers de nouveaux paysages, mais d’avoir d’autres yeux."
+],
+"wiki": "La Prisonnière"
+},
+"l342": {
+"year": "1927",
+"story": "Le dernier volume d’« À la recherche du temps perdu ». Pendant la Première Guerre mondiale, puis lors d’une matinée mondaine, le narrateur retrouve les personnages vieillis de sa vie. Une révélation, grâce à des souvenirs involontaires, lui fait comprendre qu’il doit écrire le livre que nous venons de lire.",
+"quotes": [
+"Les vrais paradis sont les paradis qu’on a perdus.",
+"Le bonheur seul est salutaire pour le corps, mais c’est le chagrin qui développe les forces de l’esprit."
+],
+"wiki": "Time Regained"
+}
+});
+/* Vidéos d’Artis → fiche de la bibliothèque. */
+window.artClipWork={"ar1-c-tb043":"p200","ar1-c-tb058":"p201","ar1-c-tb075":"p202","ar1-c-tb077":"p203","ar1-c-tb088":"p204","ar1-c-tb116":"p205","ar1-c-tb127":"p206","ar1-c-tb132":"p207","ar1-c-tb133":"p208","ar1-c-tb139":"p209","ar1-c-tb141":"p210","ar1-c-tb142":"p211","ar1-c-tb144":"p212","ar1-c-tb145":"p213","ar1-c-tb147":"p214","ar1-c-tb150":"p215","ar1-c-tb154":"p216","ar1-c-tb158":"p217","ar1-c-tb159":"p218","ar1-c-tb160":"p219","ar1-c-tb161":"p220","ar1-c-tb165":"p221","ar1-c-tb166":"p222","ar1-c-tb170":"p223","ar1-c-tb171":"p224","ar1-c-tb172":"p225","ar1-c-tb175":"p226","ar1-c-tb176":"p227","ar1-c-tb179":"p228","ar1-c-tb181":"p229","ar1-c-tb182":"p230","ar1-c-tb183":"p231","ar1-c-tb184":"p232","ar1-c-tb186":"p233","ar1-c-tb189":"p234","ar1-c-tb190":"p235","ar1-c-tb191":"p236","ar1-c-tb193":"p237","ar1-c-tb195":"p238","ar1-c-tb196":"p239","ar1-c-tb197":"p240","ar1-c-tb199":"p241","ar1-c-tb200":"p242","ar1-c-tb201":"p243","ar1-c-tb204":"p244","ar1-c-tb205":"p245","ar1-c-tb207":"p246","ar1-c-tb208":"p247","ar1-c-tb209":"p248","ar1-c-tb211":"p249","ar1-c-tb214":"p250","ar1-c-tb215":"p251","ar1-c-tb216":"p252","ar1-c-tb218":"p253","ar1-c-tb219":"p254","ar1-c-tb220":"p255","ar1-c-tb222":"p256","ar1-c-tb223":"p257","ar1-c-tb224":"p258","ar1-c-tb225":"p259","ar1-c-tb230":"p260","ar1-c-tb231":"p261","ar1-c-tb233":"p262","ar1-c-tb234":"p263","ar1-c-tb235":"p264","ar1-c-tb236":"p265","ar1-c-tb237":"p266","ar1-c-tb238":"p267","ar1-c-tb239":"p268","ar1-c-tb240":"p269","ar1-c-tb241":"p270","ar1-c-tb242":"p271","ar1-c-tb246":"p272","ar1-c-tb247":"p273","ar1-c-tb248":"p274","ar1-c-tb249":"p275","ar1-c-tb250":"p276","ar1-c-tb253":"p277","ar1-c-tb254":"p278","ar1-c-tb255":"p279","ar1-c-tb257":"p280","ar1-c-tb259":"p281","ar1-c-tb260":"p282","ar1-c-tb261":"p283","ar1-c-tb262":"p284","ar1-c-tb264":"p285","ar1-c-tb265":"p286","ar1-c-tb268":"p287","ar1-c-tb269":"p288","ar1-c-tb271":"p289","ar1-c-tb272":"p290","ar1-c-tb273":"p291","ar1-c-tb274":"p292","ar1-c-tb275":"p293","ar1-c-tb277":"p294","ar1-c-tb278":"p295","ar1-c-tb279":"p296","ar1-c-tb280":"p297","ar1-c-tb281":"p298","ar1-c-tb282":"p299","ar1-c-tb284":"p300","ar1-c-tb285":"p301","ar1-c-tb286":"p302","ar1-c-tb287":"p303","ar1-c-tb288":"p304","ar1-c-tb289":"p305","ar1-c-tb290":"p306","ar1-c-tb291":"p307","ar1-c-tb292":"p308","ar1-c-tb293":"p309","ar1-c-tb294":"p310","ar1-c-tb295":"p311","ar1-c-tb296":"p312","ar1-c-tb297":"p313","ar1-c-tb298":"p314","ar1-c-tb299":"p315","ar1-c-tb300":"p316","ar1-c-tb301":"p317","ar1-c-tb302":"p318","ar1-c-tb303":"p319","ar1-c-tb304":"p320","ar1-c-tb305":"p321","ar1-c-tb306":"p322","ar1-c-tb307":"p323","ar1-c-tb309":"p324","ar1-c-tb311":"p325","ar1-c-tb312":"p326","ar1-c-tb313":"p327","ar1-c-tb314":"p328","ar1-c-tb318":"p329","ar1-c-tb319":"p330","ar1-c-tb320":"p331","ar1-c-tb325":"p332","ar1-c-tb326":"p333","ar1-c-tb327":"p334","ar1-c-tb328":"p335","ar1-c-tb329":"p336","ar1-c-tb330":"p337","ar1-c-tb331":"p338","ar1-c-tb332":"p339","ar1-c-tb333":"p340","ar1-c-tb334":"p341","ar1-c-tb335":"p342","ar1-c-tb337":"p343","ar1-c-tb338":"p344","ar1-c-tb339":"p345","ar1-c-tb340":"p346","ar1-c-tb341":"p347","ar1-c-tb342":"p348","ar1-c-tb343":"p349","ar1-c-tb344":"p350","ar1-c-tb345":"p351","ar1-c-tb346":"p352","ar1-c-tb347":"p353","ar1-c-tb348":"p354","ar1-c-tb349":"p355","ar1-c-tb351":"p356","ar1-c-tb352":"p357","ar1-c-tb353":"p358","ar1-c-tb355":"p359","ar1-c-tb356":"p360","ar1-c-tb357":"p361","ar1-c-tb358":"p362","ar1-c-tb359":"p363","ar1-c-tb360":"p364","ar1-c-tb361":"p365","ar1-c-tb362":"p366","ar1-c-tb363":"p367","ar1-c-tb364":"p368","ar1-c-tb365":"p369","ar1-c-tb366":"p370","ar1-c-tb369":"p371","ar1-c-tb370":"p372","ar1-c-tb371":"p373","ar1-c-tb373":"p374","ar1-c-tb374":"p375","ar1-c-tb375":"p376","ar1-c-tb376":"p377","ar1-c-tb377":"p378","ar1-c-tb378":"p379","ar1-c-tb379":"p380","ar1-c-tb380":"p381","ar1-c-tb381":"p382","ar1-c-tb382":"p383","ar1-c-tb383":"p384","ar1-c-tb384":"p385","ar1-c-tb385":"p386","ar1-c-tb386":"p387","ar1-c-tb387":"p388","ar1-c-tb388":"p389","ar1-c-tb389":"p390","ar1-c-tb390":"p391","ar1-c-tb391":"p392","ar1-c-tb394":"p393","ar1-c-tb395":"p394","ar1-c-tb396":"p395","ar1-c-tb397":"p396","ar1-c-tb398":"p397","ar1-c-tb399":"p398","ar1-c-tb400":"p399","ar1-c-tb401":"p400","ar1-c-tb402":"p401","ar1-c-tb403":"p402","ar1-c-tb404":"p403","ar1-c-tb405":"p404","ar1-c-tb406":"p405","ar1-c-tb407":"p406","ar1-c-tb408":"p407","ar1-c-tb409":"p408","ar1-c-tb412":"p409","ar1-c-tb413":"p410","ar1-c-tb414":"p411","ar1-c-tb415":"p412","ar1-c-tb416":"p413","ar1-c-tb417":"p414","ar1-c-tb418":"p415","ar1-c-tb419":"p416","ar1-c-tb420":"p417","ar1-c-tb421":"p418","ar1-c-tb422":"p419","ar1-c-tb423":"p420","ar1-c-tb424":"p421","ar1-c-tb425":"p422","ar1-c-tb426":"p423","ar1-c-tb427":"p424","ar1-c-tb428":"p425","ar1-c-tb429":"p426","ar1-c-tb431":"p427","ar1-c-tb432":"p428","ar1-c-tb433":"p429","ar1-c-tb434":"p430","ar1-c-tb435":"p431","ar1-c-tb436":"p432","ar1-c-tb437":"p433","ar1-c-tb438":"p434","ar1-c-tb439":"p435","ar1-c-tb440":"p436","ar1-c-tb441":"p437","ar1-c-tb442":"p438","ar1-c-tb443":"p439","ar1-c-tb444":"p440","ar1-c-tb445":"p441","ar1-c-tb446":"p442","ar1-c-tb447":"p443","ar1-c-tb448":"p444","ar1-c-tb449":"p445","ar1-c-tb450":"p446","ar1-c-tb451":"p447","ar1-c-tb452":"p448","ar1-c-tb453":"p449","ar1-c-tb454":"p450","ar1-c-tb455":"p451","ar1-c-tb456":"p452","ar1-c-tb457":"p453","ar1-c-tb458":"p454","ar1-c-tb459":"p455","ar1-c-tb460":"p456","ar1-c-tb461":"p457","ar1-c-tb462":"p458","ar1-c-tb463":"p459","ar1-c-tb464":"p460","ar1-c-tb465":"p461","ar1-c-tb466":"p462","ar1-c-tb467":"p463","ar1-c-tb468":"p464","ar1-c-tb469":"p465","ar1-c-tb470":"p466","ar1-c-tb471":"p467","ar1-c-tb472":"p468","ar1-c-tb473":"p469","ar1-c-tb474":"p470","ar1-c-tb475":"p471","ar1-c-tb476":"p472","ar1-c-tb477":"p473","ar1-c-tb478":"p474","ar1-c-tb479":"p475","ar1-c-tb480":"p476","ar1-c-tb481":"p477","ar1-c-tb482":"p478","ar1-c-tb483":"p479","ar1-c-tb484":"p480","ar1-c-tb485":"p481","ar1-c-tb486":"p482","ar1-c-tb487":"p483","ar1-c-tb488":"p484","ar1-c-tb489":"p485","ar1-c-tb490":"p486","ar1-c-tb491":"p487","ar1-c-tb492":"p488","ar1-c-tb493":"p489","ar1-c-tb494":"p490","ar1-c-tb495":"p491","ar1-c-tb496":"p492","ar1-c-tb498":"p493","ar1-c-tb499":"p494","ar1-c-tb500":"p495","ar1-c-tb001":"p5","ar1-c-tb002":"p1","ar1-c-tb003":"p8","ar1-c-tb004":"p2","ar1-c-tb005":"p42","ar1-c-tb006":"p10","ar1-c-tb007":"p12","ar1-c-tb008":"p6","ar1-c-tb009":"p44","ar1-c-tb010":"p4","ar1-c-tb011":"p18","ar1-c-tb012":"p43","ar1-c-tb013":"p24","ar1-c-tb014":"p3","ar1-c-tb015":"p51","ar1-c-tb016":"p193","ar1-c-tb017":"p13","ar1-c-tb018":"p14","ar1-c-tb019":"p49","ar1-c-tb020":"p7","ar1-c-tb021":"p25","ar1-c-tb022":"p30","ar1-c-tb023":"p31","ar1-c-tb024":"p22","ar1-c-tb025":"p48","ar1-c-tb026":"p46","ar1-c-tb027":"p45","ar1-c-tb028":"p38","ar1-c-tb029":"p29","ar1-c-tb030":"p33","ar1-c-tb031":"p26","ar1-c-tb032":"p27","ar1-c-tb033":"p155","ar1-c-tb034":"p163","ar1-c-tb035":"p164","ar1-c-tb036":"p15","ar1-c-tb037":"p197","ar1-c-tb038":"p167","ar1-c-tb039":"p168","ar1-c-tb040":"p16","ar1-c-tb041":"p23","ar1-c-tb042":"p171","ar1-c-tb044":"p11","ar1-c-tb045":"p188","ar1-c-tb046":"p9","ar1-c-tb047":"p187","ar1-c-tb048":"p189","ar1-c-tb049":"p190","ar1-c-tb050":"p186","ar1-c-tb051":"p20","ar1-c-tb052":"p185","ar1-c-tb053":"p182","ar1-c-tb054":"p183","ar1-c-tb055":"p179","ar1-c-tb056":"p180","ar1-c-tb057":"p181","ar1-c-tb059":"p173","ar1-c-tb060":"p174","ar1-c-tb061":"p19","ar1-c-tb062":"p175","ar1-c-tb063":"p17","ar1-c-tb064":"p176","ar1-c-tb065":"p177","ar1-c-tb066":"p178","ar1-c-tb067":"p151","ar1-c-tb068":"p152","ar1-c-tb069":"p154","ar1-c-tb070":"p28","ar1-c-tb071":"p157","ar1-c-tb072":"p158","ar1-c-tb073":"p159","ar1-c-tb074":"p160","ar1-c-tb076":"p162","ar1-c-tb078":"p161","ar1-c-tb079":"p32","ar1-c-tb080":"p165","ar1-c-tb081":"p166","ar1-c-tb083":"p61","ar1-c-tb084":"p36","ar1-c-tb085":"p62","ar1-c-tb086":"p63","ar1-c-tb087":"p64","ar1-c-tb089":"p34","ar1-c-tb090":"p68","ar1-c-tb091":"p35","ar1-c-tb092":"p71","ar1-c-tb093":"p72","ar1-c-tb094":"p73","ar1-c-tb095":"p74","ar1-c-tb096":"p39","ar1-c-tb097":"p75","ar1-c-tb098":"p76","ar1-c-tb099":"p77","ar1-c-tb101":"p41","ar1-c-tb102":"p52","ar1-c-tb103":"p53","ar1-c-tb104":"p58","ar1-c-tb105":"p54","ar1-c-tb106":"p60","ar1-c-tb107":"p55","ar1-c-tb108":"p56","ar1-c-tb109":"p57","ar1-c-tb110":"p59","ar1-c-tb111":"p78","ar1-c-tb112":"p79","ar1-c-tb113":"p80","ar1-c-tb114":"p81","ar1-c-tb115":"p82","ar1-c-tb117":"p83","ar1-c-tb118":"p84","ar1-c-tb119":"p85","ar1-c-tb120":"p86","ar1-c-tb121":"p87","ar1-c-tb122":"p88","ar1-c-tb123":"p89","ar1-c-tb124":"p92","ar1-c-tb125":"p90","ar1-c-tb126":"p91","ar1-c-tb128":"p93","ar1-c-tb129":"p94","ar1-c-tb130":"p95","ar1-c-tb131":"p96","ar1-c-tb134":"p97","ar1-c-tb135":"p98","ar1-c-tb136":"p99","ar1-c-tb137":"p100","ar1-c-tb138":"p85","ar1-c-tb140":"p101","ar1-c-tb143":"p102","ar1-c-tb146":"p103","ar1-c-tb148":"p104","ar1-c-tb149":"p105","ar1-c-tb151":"p106","ar1-c-tb152":"p107","ar1-c-tb153":"p108","ar1-c-tb155":"p111","ar1-c-tb156":"p109","ar1-c-tb157":"p110","ar1-c-tb162":"p112","ar1-c-tb164":"p114","ar1-c-tb168":"p115","ar1-c-tb169":"p116","ar1-c-tb173":"p117","ar1-c-tb174":"p118","ar1-c-tb177":"p50","ar1-c-tb178":"p119","ar1-c-tb180":"p120","ar1-c-tb185":"p121","ar1-c-tb187":"p122","ar1-c-tb188":"p123","ar1-c-tb194":"p125","ar1-c-tb198":"p126","ar1-c-tb202":"p127","ar1-c-tb203":"p128","ar1-c-tb206":"p129","ar1-c-tb210":"p130","ar1-c-tb212":"p131","ar1-c-tb217":"p133","ar1-c-tb221":"p134","ar1-c-tb226":"p136","ar1-c-tb227":"p135","ar1-c-tb228":"p137","ar1-c-tb229":"p139","ar1-c-tb232":"p138","ar1-c-tb243":"p140","ar1-c-tb244":"p141","ar1-c-tb245":"p142","ar1-c-tb251":"p144","ar1-c-tb252":"p143","ar1-c-tb256":"p145","ar1-c-tb258":"p146","ar1-c-tb263":"p147","ar1-c-tb266":"p148","ar1-c-tb267":"p149","ar1-c-tb283":"p156","ar1-c-tb308":"p196","ar1-c-tb310":"p195","ar1-c-tb315":"p70","ar1-c-tb316":"p69","ar1-c-tb317":"p76","ar1-c-tb321":"p66","ar1-c-tb322":"p65","ar1-c-tb323":"p67","ar1-c-tb336":"p194","ar1-c-tb350":"p184","ar1-c-tb354":"p21","ar1-c-tb367":"p191","ar1-c-tb368":"p192","ar1-c-tb372":"p172","ar1-c-tb393":"p170","ar1-c-tb410":"p198","ar1-c-tb411":"p199","ar1-c-tb430":"p8","ar1-c-tb497":"p30","ar1-c-tb100":"p40","ar1-c-tb163":"p113","ar1-c-tb167":"p47","ar1-c-tb192":"p124","ar1-c-tb213":"p132","ar1-c-tb270":"p150","ar1-c-tb276":"p153","ar1-c-tb324":"p64","ar1-c-tb392":"p169","ar1-c-tb082":"p37","ar1-c-ct001":"l122","ar1-c-ct002":"l122","ar1-c-ct003":"l122","ar1-c-ct004":"l316","ar1-c-ct005":"l121","ar1-c-ct006":"l121","ar1-c-ct007":"l123","ar1-c-ct008":"l123","ar1-c-ct009":"l317","ar1-c-ct010":"l317","ar1-c-ct011":"l318","ar1-c-ct012":"l319","ar1-c-ct013":"l320","ar1-c-ct014":"l192","ar1-c-ct015":"l192","ar1-c-ct016":"l192","ar1-c-ct017":"l321","ar1-c-ct018":"l321","ar1-c-ct019":"l55","ar1-c-ct020":"l55","ar1-c-ct021":"l55","ar1-c-ct022":"l59","ar1-c-ct023":"l59","ar1-c-ct024":"l59","ar1-c-ct025":"l59","ar1-c-ct026":"l322","ar1-c-ct027":"l323","ar1-c-ct028":"l323","ar1-c-ct029":"l58","ar1-c-ct030":"l58","ar1-c-ct031":"l324","ar1-c-ct032":"l325","ar1-c-ct033":"l326","ar1-c-ct034":"l327","ar1-c-ct035":"l57","ar1-c-ct036":"l189","ar1-c-ct037":"l189","ar1-c-ct038":"l189","ar1-c-ct039":"l189","ar1-c-ct040":"l189","ar1-c-ct041":"l189","ar1-c-ct042":"l328","ar1-c-ct043":"l328","ar1-c-ct044":"l329","ar1-c-ct045":"l329","ar1-c-ct046":"l330","ar1-c-ct047":"l331","ar1-c-ct048":"l190","ar1-c-ct049":"l190","ar1-c-ct050":"l190","ar1-c-ct051":"l332","ar1-c-ct052":"l191","ar1-c-ct053":"l333","ar1-c-ct054":"l334","ar1-c-ct055":"l335","ar1-c-ct056":"l336","ar1-c-ct057":"l337","ar1-c-ct058":"l338","ar1-c-ct059":"l338","ar1-c-ct060":"l70","ar1-c-ct061":"l339","ar1-c-ct062":"l340","ar1-c-ct063":"l15","ar1-c-ct064":"l15","ar1-c-ct065":"l339","ar1-c-ct066":"l245","ar1-c-ct067":"l59","ar1-c-ct068":"l337","ar1-c-ct069":"l17","ar1-c-ct070":"l17","ar1-c-ct071":"l24","ar1-c-ct072":"l341","ar1-c-ct073":"l342","ar1-c-ct074":"l342","ar1-c-ct075":"l51","ar1-c-ct076":"l51","ar1-c-ct077":"l20","ar1-c-ct078":"l343","ar1-c-ct079":"l19","ar1-c-ct080":"l18","ar1-c-ct081":"l344","ar1-c-ct082":"l69","ar1-c-ct083":"l69","ar1-c-ct084":"l69","ar1-c-ct085":"l345","ar1-c-ct086":"l69","ar1-c-ct087":"l346","ar1-c-ct088":"l347","ar1-c-ct089":"l348","ar1-c-ct090":"l349","ar1-c-ct091":"l350","ar1-c-ct092":"l351","ar1-c-ct093":"l351","ar1-c-ct094":"l352","ar1-c-ct095":"l353","ar1-c-ct096":"l354","ar1-c-ct097":"l354","ar1-c-ct098":"l355","ar1-c-ct099":"l349","ar1-c-ct100":"l356","ar1-c-ct101":"l356","ar1-c-ct102":"l355","ar1-c-ct103":"l59","ar1-c-ct104":"l357","ar1-c-ct105":"l357","ar1-c-ct108":"l358","ar1-c-ct109":"l359","ar1-c-ct110":"l359","ar1-c-ct111":"l360","ar1-c-ct112":"l361","ar1-c-ct113":"l362","ar1-c-ct114":"l50","ar1-c-ct115":"l49","ar1-c-ct116":"l363","ar1-c-ct117":"l364","ar1-c-ct118":"l365","ar1-c-ct119":"l366","ar1-c-ct120":"l367","ar1-c-ct121":"l368","ar1-c-ct122":"l369","ar1-c-ct123":"l369","ar1-c-ct124":"l370","ar1-c-ct125":"l115","ar1-c-ct126":"l115","ar1-c-ct127":"l115","ar1-c-ct128":"l117","ar1-c-ct129":"l117","ar1-c-ct130":"l42","ar1-c-ct131":"l42","ar1-c-ct132":"l42","ar1-c-ct133":"l371","ar1-c-ct134":"l371","ar1-c-ct135":"l372","ar1-c-ct136":"l373","ar1-c-ct137":"l373","ar1-c-ct138":"l374","ar1-c-ct139":"l375","ar1-c-ct140":"l31","ar1-c-ct141":"l31","ar1-c-ct142":"l376","ar1-c-ct143":"l129","ar1-c-ct144":"l32","ar1-c-ct145":"l32","ar1-c-ct146":"l33","ar1-c-ct147":"l37","ar1-c-ct148":"l377","ar1-c-ct149":"l28","ar1-c-ct150":"l34","ar1-c-ct151":"l378","ar1-c-ct152":"l378","ar1-c-ct153":"l379","ar1-c-ct154":"l380","ar1-c-ct155":"l132","ar1-c-ct156":"l132","ar1-c-ct157":"l381","ar1-c-ct158":"l382","ar1-c-ct159":"l382","ar1-c-ct160":"l383","ar1-c-ct161":"l383","ar1-c-ct162":"l384","ar1-c-ct163":"l385","ar1-c-ct164":"l386","ar1-c-ct165":"l387","ar1-c-ct166":"l388","ar1-c-ct167":"l389","ar1-c-ct168":"l390","ar1-c-ct169":"l391","ar1-c-ct170":"l392","ar1-c-ct171":"l393","ar1-c-ct172":"l394","ar1-c-ct173":"l395","ar1-c-ct174":"l8","ar1-c-ct175":"l3","ar1-c-ct176":"l122","ar1-c-ct177":"l396","ar1-c-ct178":"l397","ar1-c-ct179":"l397","ar1-c-ct180":"l107","ar1-c-ct181":"l108","ar1-c-ct182":"l47","ar1-c-ct184":"l398","ar1-c-ct185":"l399","ar1-c-ct186":"l400","ar1-c-ct187":"l192","ar1-c-ct188":"l401","ar1-c-ct189":"l88","ar1-c-ct190":"l402","ar1-c-ct191":"l25","ar1-c-ct192":"l403","ar1-c-ct193":"l404","ar1-c-ct194":"l404","ar1-c-ct195":"l405","ar1-c-ct196":"l60","ar1-c-ct197":"l60","ar1-c-ct198":"l84","ar1-c-ct199":"l406","ar1-c-ct200":"l13"};
