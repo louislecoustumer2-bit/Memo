@@ -6,8 +6,8 @@
   "start_url": "./wikipedis/",
   "scope": "./wikipedis/",
   "display": "standalone",
-  "background_color": "#F7F7F5",
-  "theme_color": "#2E2E2C",
+  "background_color": "#FAF6EF",
+  "theme_color": "#4A3426",
   "icons": [
     {
       "src": "wikipedis-192.png",
