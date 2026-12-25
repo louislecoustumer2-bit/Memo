@@ -6112,7 +6112,10 @@ function artExactRef(id){const d=window.artCatalogue&&window.artCatalogue[id];if
   return d.wiki?{host:'en.wikipedia.org',t:d.wiki}:null}
 async function artWikiBatch(ids){const by=new Map(),out=new Map();
   for(const id of ids){const r=artExactRef(id);if(!r)continue;if(!by.has(r.host))by.set(r.host,[]);by.get(r.host).push([id,r.t])}
-  for(const [host,list] of by){const res=await wikiLeadImages(host,[...new Set(list.map(x=>x[1]))]);for(const [id,t] of list){const u=String(res.get(t)||'').replace(/'/g,'%27').replace(/"/g,'%22');if(u&&isUrl(u))out.set(id,u)}}
+  let fails=0;
+  for(const [host,list] of by){let res;try{res=await wikiLeadImages(host,[...new Set(list.map(x=>x[1]))])}catch(e){fails++;continue}
+    for(const [id,t] of list){const u=String(res.get(t)||'').replace(/'/g,'%27').replace(/"/g,'%22');if(u&&isUrl(u))out.set(id,u)}}
+  if(fails&&fails===by.size)throw new Error('wiki');
   return out}
 function artImgShow(id,u){const w=artWorks.get(id);
   document.querySelectorAll('[data-art-wiki="'+id+'"]').forEach(el=>{if(u){const big=!!el.dataset.large;el.outerHTML='<img class="art-cover" data-art-image="'+esc(id)+'" loading="'+(big?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(big?u:picSmall(u))+'" alt="'+(big&&w?esc(w.title):'')+'">'}else el.removeAttribute('data-art-wiki')})}
@@ -6139,6 +6142,7 @@ async function artFindImg(w,d){
     ()=>commonsPic(en,w.maker),
     ()=>en!==w.title?commonsPic(w.title,w.maker):''
   ];
+  const im=w.cat!=='cinema'&&String(d.imgw||'').match(/^(fr|en|es|it|de):(.+)$/);if(im)steps.unshift(()=>picExact(im[1]+'.wikipedia.org',im[2]));
   let failed=false;
   for(const step of steps){try{let u=await step();u=String(u||'').replace(/'/g,'%27').replace(/"/g,'%22');if(u&&isUrl(u))return {u}}catch{failed=true}}
   return {u:'',failed}}

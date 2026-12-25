@@ -74,6 +74,7 @@ async function artFindImg(w,d){
     ()=>commonsPic(en,w.maker),
     ()=>en!==w.title?commonsPic(w.title,w.maker):''
   ];
+  const im=w.cat!=='cinema'&&String(d.imgw||'').match(/^(fr|en|es|it|de):(.+)$/);if(im)steps.unshift(()=>picExact(im[1]+'.wikipedia.org',im[2]));
   let failed=false;
   for(const step of steps){try{let u=await step();u=String(u||'').replace(/'/g,'%27').replace(/"/g,'%22');if(u&&isUrl(u))return {u}}catch{failed=true}}
   return {u:'',failed}}
@@ -98,7 +99,10 @@ function artExactRef(id){const d=window.artCatalogue&&window.artCatalogue[id];if
   return d.wiki?{host:'en.wikipedia.org',t:d.wiki}:null}
 async function artWikiBatch(ids){const by=new Map(),out=new Map();
   for(const id of ids){const r=artExactRef(id);if(!r)continue;if(!by.has(r.host))by.set(r.host,[]);by.get(r.host).push([id,r.t])}
-  for(const [host,list] of by){const res=await wikiLeadImages(host,[...new Set(list.map(x=>x[1]))]);for(const [id,t] of list){const u=String(res.get(t)||'').replace(/'/g,'%27').replace(/"/g,'%22');if(u&&isUrl(u))out.set(id,u)}}
+  let fails=0;
+  for(const [host,list] of by){let res;try{res=await wikiLeadImages(host,[...new Set(list.map(x=>x[1]))])}catch(e){fails++;continue}
+    for(const [id,t] of list){const u=String(res.get(t)||'').replace(/'/g,'%27').replace(/"/g,'%22');if(u&&isUrl(u))out.set(id,u)}}
+  if(fails&&fails===by.size)throw new Error('wiki');
   return out}
 const P=new URLSearchParams(location.search),cat=P.get('cat')||'p',per=+P.get('per')||50,page=+P.get('page')||0,mode=P.get('mode')||'page';
 const size=mode==='sum'?120:500;
@@ -126,6 +130,8 @@ async function candidates(w){const d=(window.artCatalogue||{})[w.id]||{},out=[],
   const ol=async(t,a)=>{try{const q=new URLSearchParams({title:t,limit:'6',fields:'title,cover_i,first_publish_year,language'});if(a)q.set('author',a);
     const j=await getJSON('https://openlibrary.org/search.json?'+q);(j.docs||[]).forEach(x=>x.cover_i&&add('ol:'+x.cover_i+' '+x.title,'https://covers.openlibrary.org/b/id/'+x.cover_i+'-M.jpg'))}catch(e){}};
   const last=String(w.a||'').split(/[,&]| et /)[0].trim().split(' ').pop();
+  const olq=(P.get('olq')||'').split('|').map(x=>x.split('~').map(s=>s.trim())).filter(x=>x[0]);
+  if(olq.length&&w.cat==='livres'){for(const [t,a] of olq)await ol(t,a||'');return out.slice(0,14)}
   if(P.get('src')==='ol'&&w.cat==='livres'){await ol(w.t,last);if(out.length<4)await ol(w.t,'');if(d.wiki&&d.wiki!==w.t)await ol(d.wiki,last);return out.slice(0,14)}
   const extra=(P.get('q')||'').split('|').map(x=>x.trim()).filter(Boolean);
   if(extra.length){for(const q of extra){await srch('en.wikipedia.org',q);await srch('fr.wikipedia.org',q);await srch('es.wikipedia.org',q);if(w.cat==='peinture')await cms(q);else await ol(q,'')}return out}
