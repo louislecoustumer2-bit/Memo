@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ourodoris</title>
-<meta name="description" content="Ouvre Memoris, Languis, Artis ou Cookis.">
+<meta name="description" content="Ouvre Memoris, Languis, Artis, Cookis ou Wikipedis.">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-title" content="Ourodoris">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -43,7 +43,7 @@ main{
 h1{display:flex;align-items:center;gap:.22em;margin:0;font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1;font-weight:800;letter-spacing:-.05em;text-shadow:0 2px 18px #000c}
 h1 svg,h1 .logo{width:1em;height:1em;filter:drop-shadow(0 3px 6px #101e2438)}
 h1 .logo{min-height:0;border-radius:.22em;object-fit:contain}
-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(12px,1.5vw,20px);width:min(100%,960px)}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:clamp(12px,1.5vw,20px);width:min(100%,960px)}
 a{
   display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:10px;
   min-width:0;height:clamp(130px,21vh,176px);padding:14px clamp(14px,1.5vw,22px) 18px;
@@ -56,6 +56,14 @@ a{
 .languis{--ink:#653400;--tint:#ffebccef;--color:#ff9900;--arrow:#412500}
 .cookis{--ink:#71331e;--tint:#fae3d3ef;--color:#a74730;--arrow:white}
 .artis{--ink:#073c65;--tint:#ddf0fcef;--color:#00a8e1;--arrow:#032b47}
+.wikipedis{--ink:#2f1d79;--tint:#ece7ffef;--color:#5b3fd0;--arrow:white}
+/* Wikipedis : la base commune, en bandeau sous les quatre applis */
+nav a.wide{grid-column:1/-1;height:auto;grid-template-rows:none;grid-template-columns:auto minmax(0,1fr);justify-items:stretch;gap:16px;padding:12px 20px 12px 14px;border-radius:20px}
+nav a.wide img{width:58px;height:58px}
+nav a.wide span{flex-wrap:nowrap}
+nav a.wide b{font-weight:750}
+nav a.wide small{display:block;font-size:.58em;letter-spacing:-.01em;font-weight:600;opacity:.78;margin-top:2px}
+nav a.wide .wt{display:block;min-width:0;text-align:left}
 nav img{width:100%;height:78%;min-height:0;object-fit:contain;transition:transform .24s;filter:drop-shadow(0 4px 10px #0b141c33)}
 span{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:clamp(1.15rem,2.1vw,1.6rem);letter-spacing:-.045em;font-weight:750}
 span svg{background:var(--color);color:var(--arrow);width:1.22em;height:1.22em;padding:.28em;border-radius:50%;flex:none}
@@ -69,6 +77,10 @@ a:active{transform:scale(.97)}
   a{height:clamp(104px,15vh,150px);height:clamp(104px,15dvh,150px);border-radius:20px;padding:10px 12px 12px;gap:6px}
   span{justify-content:center;font-size:clamp(1rem,5vw,1.3rem)}
   span svg{display:none}
+  nav a.wide{padding:10px 14px 10px 10px;gap:12px}
+  nav a.wide img{width:46px;height:46px}
+  nav a.wide span{justify-content:flex-start}
+  nav a.wide small{font-size:.7em}
 }
 @media (orientation:landscape) and (max-height:540px){
   main{gap:12px;padding-block:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom))}
@@ -77,6 +89,9 @@ a:active{transform:scale(.97)}
   a{height:clamp(78px,26vh,120px);padding:6px 9px 9px;gap:4px;border-radius:16px}
   span{justify-content:center;font-size:clamp(.9rem,2.4vw,1.2rem)}
   span svg{display:none}
+  nav a.wide{padding:6px 12px 6px 8px}
+  nav a.wide img{width:38px;height:38px}
+  nav a.wide span{justify-content:flex-start}
   .inst-open{padding:.5rem .9rem;font-size:.85rem}
 }
 @media(prefers-reduced-motion:reduce){a,img{transition:none!important;transform:none!important}}
@@ -113,6 +128,7 @@ dialog#inst::backdrop{background:#000a}
   <a class="languis" href="./languis/"><img src="languis.svg" alt=""><span>Languis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="artis" href="./artis/"><img src="artis.svg" alt=""><span>Artis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="cookis" href="./cookis/"><img src="cookis.svg" alt=""><span>Cookis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="wikipedis wide" href="./wikipedis/"><img src="wikipedis.svg" alt=""><span><span class="wt"><b>Wikipedis</b><small>La base commune : personnes, livres, tableaux et films</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </nav>
 <button class="inst-open" type="button" id="inst-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>Installer les applis</button>
 </main>
@@ -126,7 +142,8 @@ dialog#inst::backdrop{background:#000a}
 <div class="irow"><img src="languis.svg" alt=""><div><b>Languis</b><small>Vidéos pour apprendre les langues</small></div><button type="button" data-go="./languis/">Ouvrir</button></div>
 <div class="irow"><img src="artis.svg" alt=""><div><b>Artis</b><small>Films, livres et tableaux</small></div><button type="button" data-go="./artis/">Ouvrir</button></div>
 <div class="irow"><img src="cookis.svg" alt=""><div><b>Cookis</b><small>Recettes et liste de courses</small></div><button type="button" data-go="./cookis/">Ouvrir</button></div>
-<div class="irow"><img src="icon.svg" alt=""><div><b>Ourodoris</b><small>Cette page d’accueil, qui ouvre les quatre applis</small></div><button type="button" data-go="./ourodoris/">Ouvrir</button><button type="button" class="primary" id="inst-hub" hidden>Installer</button></div>
+<div class="irow"><img src="wikipedis.svg" alt=""><div><b>Wikipedis</b><small>La base de fiches commune aux applis</small></div><button type="button" data-go="./wikipedis/">Ouvrir</button></div>
+<div class="irow"><img src="icon.svg" alt=""><div><b>Ourodoris</b><small>Cette page d’accueil, qui ouvre les applis et Wikipedis</small></div><button type="button" data-go="./ourodoris/">Ouvrir</button><button type="button" class="primary" id="inst-hub" hidden>Installer</button></div>
 </div>
 <p id="inst-note" hidden>Sur iPhone, chaque appli installée garde ses données à part : connecte-toi avec Google dans chacune pour tout retrouver.</p>
 <div class="row"><button type="button" class="primary" id="inst-close">Fermer</button></div>

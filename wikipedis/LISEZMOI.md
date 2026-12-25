@@ -4,13 +4,22 @@ Wikipedis est la base de fiches commune aux applications d’Ourodoris : des ré
 
 | Fichier | Contenu | Variable |
 | --- | --- | --- |
-| `oeuvres.js` | 414 livres, 495 tableaux et 319 films : résumé, citations et leur sens, biographie, explication du tableau, repères et enseignements de certains livres, image | `window.artCatalogue` (clé : `l13`, `p1`, `c20`…) |
+| `index.html` | La page Wikipedis (accueil d’Ourodoris → Wikipedis) : recherche, filtres, fiches, pages d’auteur | — |
+| `oeuvres.js` | 414 livres, 495 tableaux et 319 films : résumé, citations et leur sens, biographie, explication du tableau, repères et enseignements de certains livres, image | `window.artCatalogue` (clé : `l13`, `p1`, `c20`…) et `window.wkIndex` (titre et auteur de chaque œuvre) |
 | `personnes.js` | Fiches biographiques (pour l’instant 10 philosophes) : biographie, ouvrages, concepts clés, héritage | `window.wkPersons` (clé : `philo-camus`…) |
 
-Les titres et les auteurs des œuvres sont dans `artSeed`, dans `app.html`.
+Les titres et les auteurs des œuvres viennent d’`artSeed`, dans `app.html` ; `wkIndex` en est la copie générée pour la page Wikipedis.
+
+## Adresses
+
+- `wikipedis/#l13` : un livre, `#p1` : un tableau, `#c20` : un film
+- `wikipedis/#philo-camus` : une personne
+- `wikipedis/#auteur/Vincent van Gogh` : la page d’un auteur (sa fiche s’il en a une, sinon la liste de ses œuvres)
 
 ## Qui s’en sert
 
+- **La page Wikipedis** affiche toutes les fiches.
+- **Les vidéos d’Artis** : le bouton W ouvre la page Wikipedis de l’auteur.
 - **Artis** affiche les fiches des œuvres. Sous un livre dont l’auteur a une fiche dans `personnes.js`, la fiche de l’auteur suit celle du livre.
 - **Memoris** montre chaque fiche (personnes, livres, tableaux) dans « Mes articles », comme une copie.
   - Tant qu’elle n’est pas modifiée, la copie suit les mises à jour de Wikipedis, même si elle est en favori.

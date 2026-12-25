@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wikipedis</title>
+<meta name="description" content="La base de fiches d’Ourodoris : personnes, livres, tableaux et films, partagée par Artis et Memoris.">
+<meta name="theme-color" content="#5B3FD0">
+<meta name="apple-mobile-web-app-title" content="Wikipedis">
+<link rel="manifest" href="../wikipedis.webmanifest">
+<link rel="icon" href="../wikipedis.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../wikipedis-180.png">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#F6F4FB;--paper:#fff;--ink:#1D1830;--muted:#625C76;--line:#E2DDF0;--soft:#EFEBFA;--accent:#5B3FD0;--accent-2:#8467F2;--serif:Georgia,"Iowan Old Style","Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent)}
+button{font:inherit}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:#F6F4FBee;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.home{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--ink);flex:none}
+.home svg{width:21px;height:21px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand img{width:36px;height:36px;flex:none}
+.brand b{font:800 1.45rem/1 var(--sans);letter-spacing:-.04em}
+.brand small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:0;font-weight:500;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .q{margin-left:auto;width:min(360px,40vw);font:inherit;padding:10px 14px 10px 38px;border-radius:999px;border:1px solid var(--line);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23625C76' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") 12px 50%/18px no-repeat;color:var(--ink)}
+.top .q:focus{outline:2px solid var(--accent-2);outline-offset:1px}
+main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.hero h1{font:700 clamp(2.2rem,5vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:6px 0 8px}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem;cursor:pointer}
+.chip span{color:var(--muted);font-weight:600;margin-left:4px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed="true"] span{color:#D9D3EE}
+.status{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px 16px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 28px -20px #1d183080}
+.card:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.cv{aspect-ratio:3/4;background:var(--soft);position:relative;overflow:hidden}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.cv.pt img{object-fit:contain;background:#EDE9F6}
+.ph{position:absolute;inset:0;display:grid;place-items:center;padding:14px;text-align:center;color:#fff;font:700 1.05rem/1.2 var(--serif)}
+.ph.livres{background:linear-gradient(150deg,#7A5AF8,#3F2A9E)}.ph.peinture{background:linear-gradient(150deg,#C77B3C,#7C3B1E)}.ph.cinema{background:linear-gradient(150deg,#3C6E9F,#1B2F4D)}.ph.person{background:linear-gradient(150deg,#2F8F74,#155244)}
+.cb{padding:10px 12px 12px;display:grid;gap:3px}
+.ck{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.ct{font-weight:750;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cm{font-size:.86rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{display:flex;justify-content:center;margin:24px 0 0}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{padding:40px 10px;text-align:center;color:var(--muted)}
+/* Fiche */
+.crumb{margin:0 0 14px}
+.crumb a{color:var(--muted);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--accent)}
+.fiche{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px;align-items:start}
+.f-main{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px clamp(18px,3vw,38px) 32px}
+.f-kind{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0}
+.f-main h1{font:700 clamp(1.9rem,4.2vw,2.8rem)/1.1 var(--serif);letter-spacing:-.015em;margin:6px 0 8px;text-wrap:balance}
+.f-sub{margin:0 0 6px;color:var(--muted);font-size:1.05rem}
+.f-sub a{font-weight:700;text-decoration:none}
+.f-sub a:hover{text-decoration:underline}
+.lead{font:italic 1.14rem/1.55 var(--serif);margin:18px 0 0;padding-left:14px;border-left:3px solid var(--accent-2)}
+.f-main h2{font:700 1.42rem/1.25 var(--serif);margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.f-main p{margin:0 0 12px;white-space:pre-line}
+.f-main blockquote{margin:12px 0 0;border-left:3px solid var(--accent-2);padding:4px 0 4px 14px;font:italic 1.1rem/1.5 var(--serif)}
+.note{font-size:.86rem;color:var(--muted)}
+.teach{margin:12px 0 0;padding:0;list-style:none;counter-reset:t;display:grid;gap:14px}
+.teach li{counter-increment:t;position:relative;padding-left:40px}
+.teach li::before{content:counter(t);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font:800 .88rem/28px var(--sans);text-align:center}
+.teach b{display:block;margin-bottom:2px}
+.scenes{margin:0;padding-left:20px;display:grid;gap:10px}
+.fig{margin:10px auto 16px;display:grid;justify-items:center;gap:6px}
+.fig img{max-width:100%;max-height:420px;border-radius:10px}
+.fig figcaption{font-size:.84rem;color:var(--muted);text-align:center;max-width:60ch}
+.ilinks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.ilinks a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;font-weight:650;font-size:.92rem;background:var(--soft)}
+.ilinks a:hover{border-color:var(--accent-2)}
+.box{position:sticky;top:84px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.box .bimg{background:var(--soft);display:grid;place-items:center;max-height:420px;overflow:hidden}
+.box .bimg img{width:100%;max-height:420px;object-fit:contain;display:block;cursor:zoom-in}
+.box .bimg .ph{position:static;aspect-ratio:3/4;width:100%}
+.box dl{margin:0;padding:14px 16px 16px;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:.92rem}
+.box dt{color:var(--muted);font-weight:650}
+.box dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.box dd a{font-weight:700;text-decoration:none}
+.box .ext{border-top:1px solid var(--line);padding:12px 16px;display:grid;gap:6px;font-size:.9rem}
+.box .ext a{text-decoration:none;font-weight:650}
+.rel{margin-top:34px}
+.rel h2{font:700 1.35rem var(--serif);margin:0 0 14px}
+.zoom{position:fixed;inset:0;z-index:20;background:#0d0a18f2;display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;object-fit:contain}
+.foot{margin-top:40px;color:var(--muted);font-size:.84rem;text-align:center}
+@media(max-width:860px){
+  .fiche{grid-template-columns:1fr;gap:18px}
+  .box{position:static;order:-1;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);align-items:start}
+  .box .bimg{height:100%;max-height:300px}.box .bimg img{max-height:300px;height:100%;object-fit:cover}
+  .box .ext{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .top .q{display:none}
+  .brand small{display:none}
+  .hero .q2{display:block}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+  .f-main{padding:20px 16px 24px;border-radius:14px}
+  .box dl{padding:10px 12px;gap:6px 10px;font-size:.86rem}
+}
+.q2{display:none;width:100%;margin-top:16px;font:inherit;font-size:1rem;padding:12px 14px 12px 40px;border-radius:14px;border:1px solid var(--line);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23625C76' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") 13px 50%/18px no-repeat;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="home" href="../ourodoris/" aria-label="Retour à l’accueil d’Ourodoris" title="Ourodoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></a>
+  <a class="brand" href="#"><img src="../wikipedis.svg" alt=""><span><b>Wikipedis</b><small>La base commune d’Ourodoris</small></span></a>
+  <input class="q" id="q" type="search" placeholder="Chercher une personne, une œuvre…" aria-label="Chercher dans Wikipedis" autocomplete="off">
+</div></header>
+<main id="main"><p class="empty">Chargement de Wikipedis…</p></main>
+<script src="personnes.js"></script>
+<script src="oeuvres.js"></script>
+<script>
+(()=>{
+'use strict';
+/* Wikipedis : la base de fiches commune aux applis d'Ourodoris.
+   Données : oeuvres.js (window.artCatalogue + window.wkIndex : titres et auteurs) et personnes.js (window.wkPersons).
+   Adresses : #l13 (livre), #p1 (tableau), #c20 (film), #philo-camus (personne), #auteur/Nom (page d'un auteur). */
+const C=window.artCatalogue||{},IDX=window.wkIndex||[],P=window.wkPersons||{};
+const $=s=>document.querySelector(s),main=$('#main');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[’'`]/g,"'").replace(/[^\p{L}\p{N}']+/gu,' ').trim();
+const key=s=>norm(s).replace(/[^\p{L}\p{N}]/gu,'');
+const CAT={l:'livres',p:'peinture',c:'cinema'};
+const KIND={livres:'Livre',peinture:'Tableau',cinema:'Film',person:'Personne'};
+const WHO={livres:'Auteur',peinture:'Artiste',cinema:'Réalisation'};
+const fmt=n=>Number(n).toLocaleString('fr-FR');
+const pl=(n,a,b)=>fmt(n)+' '+(n>1?(b||a+'s'):a);
+const names=m=>String(m||'').split(/\s*(?:,|&|\set\s)\s*/).map(x=>x.trim()).filter(Boolean);
+
+/* ----- Entrées ----- */
+const works=IDX.map(([id,title,maker])=>({id,cat:CAT[id[0]],title,maker,d:C[id]||{}}));
+const byId=new Map(works.map(w=>[w.id,w]));
+const people=Object.keys(P).sort((a,b)=>(P[a].o||0)-(P[b].o||0)).map(id=>{const p=P[id],t=String(p.title||p.name||'').split(' · ');return {id,cat:'person',title:t[0],sub:t.slice(1).join(' · '),p}});
+const personOf=new Map();for(const x of people)for(const m of x.p.makers||[x.title])personOf.set(key(m),x);
+for(const x of people)byId.set(x.id,x);
+const byMaker=new Map();for(const w of works){for(const n of new Set([w.maker,...names(w.maker)])){const k=key(n);if(!k)continue;if(!byMaker.has(k))byMaker.set(k,[]);byMaker.get(k).push(w)}}
+const adapted=new Map();for(const w of works)if(w.cat==='cinema'&&w.d.srcId){if(!adapted.has(w.d.srcId))adapted.set(w.d.srcId,[]);adapted.get(w.d.srcId).push(w)}
+/* ordre de « Tout » : les personnes, puis livres, tableaux et films en alternance */
+const order=(()=>{const L=works.filter(w=>w.cat==='livres'),Pt=works.filter(w=>w.cat==='peinture'),F=works.filter(w=>w.cat==='cinema'),o=[...people];
+  for(let i=0;i<Math.max(L.length,Pt.length,F.length);i++){if(L[i])o.push(L[i]);if(Pt[i])o.push(Pt[i]);if(F[i])o.push(F[i])}return o})();
+const COUNT={all:order.length,person:people.length,livres:0,peinture:0,cinema:0};for(const w of works)COUNT[w.cat]++;
+
+/* ----- Images (mêmes sources qu'Artis, et même mémoire sur l'appareil) ----- */
+const isUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>\\`]+$/.test(u);
+const small=u=>u.replace(/\/(\d{3,4})px-/,'/480px-').replace(/\?width=1280$/,'?width=480').replace(/-L\.jpg$/,'-M.jpg');
+function imgOf(x){
+  if(x.cat==='person'){const b=(x.p.blocks||[]).find(b=>b.t==='img'&&isUrl(b.v));return b?{u:b.v}:null}
+  const id=x.id,d=x.d;
+  if(/^[lpc]([1-9]|[1-4]\d|50)$/.test(id))return {u:'../artis/images/'+id+'.webp',local:true};
+  if(d.noimg)return null;
+  if(d.imgf)return {u:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(d.imgf)+'?width=1280'};
+  if(d.olid)return {u:'https://covers.openlibrary.org/b/id/'+encodeURIComponent(d.olid)+'-L.jpg'};
+  let c='';try{c=localStorage.getItem('artimg2:'+id)||''}catch(e){}
+  if(isUrl(c))return {u:c};
+  if(c.startsWith('none'))return null;
+  return refOf(x)?{wait:true}:null}
+function refOf(x){const d=x.d,m=/^(fr|en|es|it|de):(.+)$/.exec(String(d.imgw||''));if(m)return {host:m[1]+'.wikipedia.org',t:m[2]};return d.wiki?{host:'en.wikipedia.org',t:d.wiki}:null}
+const asked=new Set();let lookT=0;
+function look(){clearTimeout(lookT);lookT=setTimeout(async()=>{
+  const ids=[...document.querySelectorAll('[data-wait]')].map(e=>e.dataset.wait).filter(id=>!asked.has(id)).slice(0,100);if(!ids.length||!navigator.onLine)return;
+  const by=new Map();for(const id of ids){asked.add(id);const r=refOf(byId.get(id));if(!r)continue;if(!by.has(r.host))by.set(r.host,[]);by.get(r.host).push([id,r.t])}
+  for(const [host,list] of by)for(let i=0;i<list.length;i+=50){const chunk=list.slice(i,i+50),titles=[...new Set(chunk.map(x=>x[1]))];
+    try{const r=await fetch('https://'+host+'/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages|pageprops&ppprop=disambiguation&piprop=thumbnail&pithumbsize=1280&pilimit=50&pilicense=any&titles='+encodeURIComponent(titles.join('|')));
+      if(!r.ok)continue;const j=await r.json(),q=j&&j.query||{},nm=new Map((q.normalized||[]).map(x=>[x.from,x.to])),rd=new Map((q.redirects||[]).map(x=>[x.from,x.to])),pg=new Map((q.pages||[]).map(x=>[x.title,x]));
+      for(const [id,t] of chunk){let k=nm.get(t)||t;k=rd.get(k)||k;const p=pg.get(k);
+        const u=p&&!p.missing&&!(p.pageprops&&'disambiguation' in p.pageprops)&&p.thumbnail?String(p.thumbnail.source||'').replace(/'/g,'%27').replace(/"/g,'%22'):'';
+        if(isUrl(u)){try{localStorage.setItem('artimg2:'+id,u)}catch(e){}}
+        document.querySelectorAll('[data-wait="'+id+'"]').forEach(el=>{if(u){const big=el.dataset.big==='1';el.innerHTML='<img src="'+esc(big?u:small(u))+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">';el.removeAttribute('data-wait')}})}}
+    catch(e){}}
+  if(document.querySelector('[data-wait]'))look()},150)}
+function ph(x){const t=x.cat==='person'?x.title:x.title;return '<span class="ph '+(x.cat==='person'?'person':x.cat)+'">'+esc(t.length>60?t.slice(0,57)+'…':t)+'</span>'}
+function coverHTML(x,big){const im=imgOf(x);
+  if(im&&im.u)return '<img src="'+esc(big||im.local?im.u:small(im.u))+'" alt="'+(big?esc(x.title):'')+'" loading="'+(big?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.ph" data-ph="'+esc(ph(x))+'">';
+  if(im&&im.wait)return '<span data-wait="'+esc(x.id)+'" data-big="'+(big?1:0)+'" style="display:contents">'+ph(x)+'</span>';
+  return ph(x)}
+
+/* ----- Liste ----- */
+const st={f:'all',q:'',lim:48,y:0};
+let textIdx=null;
+function fullText(x){if(x.cat==='person')return norm(x.title+' '+x.sub+' '+(x.p.blocks||[]).map(b=>b.x||b.cap||'').join(' '));
+  const d=x.d;return norm([x.title,x.maker,d.story,d.bio,d.expl,d.insp,d.anal,d.ctx,d.cast,d.idee,(d.teach||[]).map(t=>t.join(' ')).join(' '),(d.quotes||[]).join(' ')].filter(Boolean).join(' '))}
+function rows(){let list=order.filter(x=>st.f==='all'||x.cat===st.f);const q=norm(st.q);if(!q)return list;
+  if(!textIdx)textIdx=new Map(order.map(x=>[x.id,fullText(x)]));
+  const words=q.split(' ').filter(Boolean),head=x=>norm(x.title+' '+(x.maker||'')+' '+(x.sub||''));
+  const a=[],b=[];for(const x of list){const h=head(x);if(words.every(w=>h.includes(w)))a.push(x);else if(words.every(w=>textIdx.get(x.id).includes(w)))b.push(x)}return a.concat(b)}
+function cardHTML(x){const d=x.d||{},y=x.cat==='person'?'':String(d.year||'');
+  return '<a class="card" href="#'+esc(x.id)+'"><span class="cv'+(x.cat==='peinture'?' pt':'')+'">'+coverHTML(x)+'</span><span class="cb"><span class="ck">'+KIND[x.cat]+(y?' · '+esc(y):'')+'</span><span class="ct">'+esc(x.title)+'</span><span class="cm">'+esc(x.cat==='person'?x.sub:x.maker)+'</span></span></a>'}
+function chips(){const c=(f,l)=>'<button class="chip" type="button" data-f="'+f+'" aria-pressed="'+(st.f===f)+'">'+l+'<span>'+fmt(COUNT[f])+'</span></button>';
+  return '<div class="chips" role="group" aria-label="Type de fiche">'+c('all','Tout')+c('person','Personnes')+c('livres','Livres')+c('peinture','Tableaux')+c('cinema','Films')+'</div>'}
+function listBody(){const r=rows(),shown=r.slice(0,st.lim);
+  return (st.q?'<p class="status">'+(r.length?pl(r.length,'fiche trouvée','fiches trouvées'):'Aucune fiche')+' pour « '+esc(st.q)+' »</p>':'')
+    +(r.length?'<div class="grid">'+shown.map(cardHTML).join('')+'</div>':'<p class="empty">Rien trouvé. Essaie un autre mot : un titre, un nom, un thème.</p>')
+    +(r.length>st.lim?'<div class="more"><button class="btn" type="button" data-more>Afficher plus <span class="note">('+fmt(r.length-st.lim)+' restantes)</span></button></div>':'')}
+function viewList(){document.title='Wikipedis';
+  main.innerHTML='<section class="hero"><h1>Wikipedis</h1><p>'+fmt(order.length)+' fiches sur des personnes, des livres, des tableaux et des films. Artis et Memoris les affichent chacune à leur façon ; ici, tu les parcours toutes.</p>'
+    +'<input class="q2" id="q2" type="search" placeholder="Chercher une personne, une œuvre…" aria-label="Chercher dans Wikipedis" autocomplete="off" value="'+esc(st.q)+'"></section>'
+    +chips()+'<div id="res">'+listBody()+'</div><p class="foot">Visuels : Wikimedia Commons, Wikipédia, Open Library. Les fiches sont rédigées pour Ourodoris.</p>';
+  look()}
+function refreshList(){const r=$('#res');if(!r)return;r.innerHTML=listBody();document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===st.f)));look()}
+
+/* ----- Fiches ----- */
+const P_=t=>t?'<p>'+esc(t)+'</p>':'';
+const sec=(h,body)=>body?'<h2>'+esc(h)+'</h2>'+body:'';
+const authorLinks=m=>{const n=names(m);return (n.length?n:[m]).filter(Boolean).map(x=>'<a href="#auteur/'+encodeURIComponent(x)+'">'+esc(x)+'</a>').join(', ')};
+function runs(b){if(!Array.isArray(b.r))return esc(b.x);return b.r.map(([t,s])=>/b/.test(s)?'<strong>'+esc(t)+'</strong>':esc(t)).join('')}
+function relHTML(title,list){return list.length?'<section class="rel"><h2>'+esc(title)+'</h2><div class="grid">'+list.map(cardHTML).join('')+'</div></section>':''}
+function workMates(w){const seen=new Set([w.id]),out=[];for(const n of new Set([w.maker,...names(w.maker)]))for(const x of byMaker.get(key(n))||[])if(!seen.has(x.id)){seen.add(x.id);out.push(x)}return out}
+function viewWork(w){const d=w.d,cat=w.cat;let body='';
+  if(d.idee&&cat==='livres')body+='<p class="lead">'+esc(d.idee)+'</p>';
+  body+=sec({livres:'Résumé',peinture:'Ce que représente le tableau',cinema:'Synopsis'}[cat],P_(d.story));
+  if(cat==='livres'){
+    if(Array.isArray(d.teach)&&d.teach.length)body+=sec('Ce qu’il enseigne','<ol class="teach">'+d.teach.map(t=>'<li><b>'+esc(t[0])+'</b>'+esc(t[1])+'</li>').join('')+'</ol>'+(d.tsrc?'<p class="note" style="margin-top:12px">D’après « '+esc(d.tsrc.split(' · ').slice(1).join(' · '))+' », publié sur X par '+esc(d.tsrc.split(' · ')[0])+', reformulé en français.</p>':''));
+    const q=Array.isArray(d.quotes)?d.quotes:[];
+    if(q.length){body+=sec('Citations',q.map(x=>'<blockquote>« '+esc(x)+' »</blockquote>').join('')+(d.translated?'<p class="note" style="margin-top:10px">Traduction libre en français.</p>':''));
+      const s=Array.isArray(d.qsens)?d.qsens:[];if(s.some(Boolean))body+=sec('Le sens des citations',q.map((x,k)=>s[k]?'<p><strong>« '+esc(x.length>70?x.slice(0,66).replace(/\s+\S*$/,'')+'…':x)+' »</strong> '+esc(s[k])+'</p>':'').join(''))}
+    body+=sec('L’auteur et l’œuvre',P_(d.bio))}
+  if(cat==='peinture'){body+=sec('Explication',P_(d.expl));body+=sec('Ils s’en sont inspirés',P_(d.insp))}
+  if(cat==='cinema'){
+    if(d.src){const b=d.srcId&&byId.get(d.srcId);body+=sec('D’après','<p>'+esc(d.src)+(b?' · <a href="#'+esc(b.id)+'">Voir la fiche du livre</a>':'')+'</p>')}
+    body+=sec('Le contexte historique',P_(d.ctx));body+=sec('Analyse',P_(d.anal));
+    const sc=Array.isArray(d.scenes)?d.scenes.filter(Boolean):[];if(sc.length)body+=sec('Passages célèbres','<ul class="scenes">'+sc.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>')}
+  const pers=names(w.maker).map(n=>personOf.get(key(n))).filter(Boolean);
+  if(pers.length)body+='<h2>À lire aussi</h2><div class="ilinks">'+pers.map(x=>'<a href="#'+esc(x.id)+'">Fiche de '+esc(x.title)+'</a>').join('')+'</div>';
+  // encadré
+  const rowsI=[['Type',KIND[cat]],[WHO[cat],authorLinks(w.maker),1],['Année',esc(d.year||'')]];
+  if(cat==='livres'&&d.stats){const s=d.stats;rowsI.push(['Pages',fmt(s.p)],['Lecture','environ '+s.h+' h'],['Découpage',esc(s.u)],['Difficulté',s.d+'/5'])}
+  if(cat==='cinema'){if(d.cast)rowsI.push(['Avec',esc(d.cast)]);const oc=d.oscars?String(d.oscars).split(', ').filter(Boolean):[],n=Math.max(+d.oscN||0,oc.length);if(n)rowsI.push(['Oscars',esc(pl(n,'Oscar')+(oc.length?' : '+oc.join(', '):''))]);if(d.rating)rowsI.push(['Letterboxd',esc(String(d.rating).replace('.',','))+' / 5'])}
+  const ext=[];if(d.wiki)ext.push('<a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(String(d.wiki).replace(/ /g,'_'))+'" target="_blank" rel="noopener">Article Wikipédia (anglais) ↗</a>');
+  ext.push('<a href="https://fr.wikipedia.org/w/index.php?search='+encodeURIComponent(w.title+' '+names(w.maker)[0])+'" target="_blank" rel="noopener">Chercher sur Wikipédia en français ↗</a>');
+  if(d.credit)ext.push('<a href="'+esc(d.credit)+'" target="_blank" rel="noopener">Source du visuel ↗</a>');
+  const box='<aside class="box"><div class="bimg'+(cat==='peinture'?' pt':'')+'">'+coverHTML(w,true)+'</div><dl>'+rowsI.filter(r=>r[1]).map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl><div class="ext">'+ext.join('')+'</div></aside>';
+  document.title=w.title+' · Wikipedis';
+  const mates=workMates(w),ad=cat==='livres'?(adapted.get(w.id)||[]):[];
+  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche"><article class="f-main"><p class="f-kind">'+KIND[cat]+'</p><h1>'+esc(w.title)+'</h1><p class="f-sub">'+(w.maker?authorLinks(w.maker):'')+(d.year?' · '+esc(d.year):'')+'</p>'+body+'</article>'+box+'</div>'
+    +relHTML('Adapté au cinéma',ad)+relHTML(mates.length>1?'Du même auteur dans Wikipedis':'Du même auteur',mates.slice(0,24));
+  look()}
+function viewPerson(x){const B=x.p.blocks||[];let body='',img=null,first=true;
+  for(const b of B){
+    if(b.t==='img'){if(first&&!img){img=b;first=false;continue}body+='<figure class="fig"><img src="'+esc(b.v)+'" alt="'+esc(b.cap||'')+'" loading="lazy" referrerpolicy="no-referrer">'+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>';continue}
+    first=false;
+    if(b.t==='h')body+='<h2>'+esc(b.x)+'</h2>';
+    else if(b.t==='p')body+='<p>'+runs(b)+'</p>';
+    else if(b.t==='ln'){const href=b.k==='art'?'#'+b.v:b.v,ext=b.k!=='art';body+='<div class="ilinks"><a href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(b.x||b.v)+(ext?' ↗':'')+'</a></div>'}}
+  body=body.replace(/<\/div><div class="ilinks">/g,'');
+  const ws=[];const seen=new Set();for(const m of x.p.makers||[])for(const w of byMaker.get(key(m))||[])if(!seen.has(w.id)){seen.add(w.id);ws.push(w)}
+  const box='<aside class="box"><div class="bimg">'+(img?'<img src="'+esc(img.v)+'" alt="'+esc(img.cap||'')+'" referrerpolicy="no-referrer">':ph(x))+'</div>'+(img&&img.cap?'<dl><dd style="grid-column:1/-1" class="note">'+esc(img.cap)+'</dd></dl>':'')
+    +'<dl><dt>Type</dt><dd>Personne</dd>'+(ws.length?'<dt>Dans Wikipedis</dt><dd>'+pl(ws.length,'œuvre')+'</dd>':'')+'</dl></aside>';
+  document.title=x.title+' · Wikipedis';
+  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche"><article class="f-main"><p class="f-kind">Personne</p><h1>'+esc(x.title)+'</h1>'+(x.sub?'<p class="f-sub">'+esc(x.sub)+'</p>':'')+body+'</article>'+box+'</div>'
+    +relHTML(ws.length>1?'Ses œuvres dans Wikipedis':'Son œuvre dans Wikipedis',ws);
+  look()}
+function viewAuthor(name){const p=personOf.get(key(name));if(p){history.replaceState(null,'','#'+p.id);viewPerson(p);return}
+  const ws=byMaker.get(key(name))||[],cats=new Set(ws.map(w=>w.cat)),role=cats.size===1?{livres:'Auteur',peinture:'Artiste',cinema:'Réalisation'}[[...cats][0]]:'Auteur';
+  document.title=name+' · Wikipedis';
+  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="f-main"><p class="f-kind">'+esc(role)+'</p><h1>'+esc(name)+'</h1>'
+    +'<p class="f-sub">'+(ws.length?pl(ws.length,'œuvre')+' dans Wikipedis':'Aucune œuvre dans Wikipedis pour l’instant')+'</p>'
+    +'<p class="note" style="margin-top:14px">Il n’y a pas encore de fiche biographique pour '+esc(name)+'. Chaque fiche d’œuvre ci-dessous a une partie sur l’auteur et son époque.</p>'
+    +'<div class="ilinks"><a href="https://fr.wikipedia.org/w/index.php?search='+encodeURIComponent(name)+'&go=Go" target="_blank" rel="noopener">'+esc(name)+' sur Wikipédia ↗</a></div></div>'
+    +relHTML(ws.length>1?'Ses œuvres':'Son œuvre',ws);
+  look()}
+
+/* ----- Navigation ----- */
+let cur='';
+function route(){const h=decodeURIComponent(location.hash.slice(1));
+  if(cur===''&&h!=='')st.y=scrollY;
+  cur=h;
+  if(!h){viewList();requestAnimationFrame(()=>scrollTo(0,st.y));return}
+  if(h.startsWith('auteur/'))viewAuthor(h.slice(7));
+  else{const x=byId.get(h);if(!x){location.hash='';return}x.cat==='person'?viewPerson(x):viewWork(x)}
+  scrollTo(0,0)}
+addEventListener('hashchange',route);
+function setQ(v){st.q=v;st.lim=48;const a=$('#q'),b=$('#q2');if(a&&a.value!==v)a.value=v;if(b&&b.value!==v)b.value=v;
+  if(cur!==''){st.y=0;history.pushState(null,'',location.pathname);cur='';viewList()}else refreshList()}
+let qT=0;document.addEventListener('input',e=>{if(e.target.id==='q'||e.target.id==='q2'){const v=e.target.value;clearTimeout(qT);qT=setTimeout(()=>setQ(v),140)}});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(c){st.f=c.dataset.f;st.lim=48;refreshList();return}
+  if(e.target.closest('[data-more]')){st.lim+=48;const y=scrollY;refreshList();scrollTo(0,y);return}
+  const im=e.target.closest('.box .bimg img');if(im){const z=document.createElement('div');z.className='zoom';z.innerHTML='<img src="'+esc(im.currentSrc||im.src)+'" alt="">';z.onclick=()=>z.remove();document.body.append(z)}
+  if(e.target.closest('.brand')&&cur===''){e.preventDefault();st.q='';st.f='all';st.lim=48;const a=$('#q');if(a)a.value='';viewList();scrollTo(0,0)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){const z=$('.zoom');if(z)z.remove()}});
+if(!works.length&&!people.length){main.innerHTML='<p class="empty">Wikipedis n’a pas pu se charger. Vérifie ta connexion puis recharge la page.</p>';return}
+route();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

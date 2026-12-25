@@ -1,0 +1,35 @@
+{
+  "name": "Wikipedis",
+  "short_name": "Wikipedis",
+  "description": "La base de fiches d’Ourodoris : personnes, livres, tableaux et films",
+  "lang": "fr",
+  "start_url": "./wikipedis/",
+  "scope": "./wikipedis/",
+  "display": "standalone",
+  "background_color": "#F6F4FB",
+  "theme_color": "#5B3FD0",
+  "icons": [
+    {
+      "src": "wikipedis-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "wikipedis-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "wikipedis-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "wikipedis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "./wikipedis/"
+}
