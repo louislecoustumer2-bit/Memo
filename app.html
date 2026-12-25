@@ -4820,7 +4820,7 @@ cinema: [
   ["c54", "Vertigo", "Alfred Hitchcock"],
   ["c55", "La Mort aux trousses", "Alfred Hitchcock"],
   ["c56", "Les Oiseaux", "Alfred Hitchcock"],
-  ["c57", "Sueurs froides", "Henri-Georges Clouzot"],
+  ["c57", "Les Diaboliques", "Henri-Georges Clouzot"],
   ["c58", "Le Salaire de la peur", "Henri-Georges Clouzot"],
   ["c59", "Les Quatre Cents Coups", "François Truffaut"],
   ["c60", "À bout de souffle", "Jean-Luc Godard"],
@@ -6320,8 +6320,8 @@ function artDetails(id){
     if(d.src)info+='<section><h3>D’après</h3><p class="art-desc">'+esc(d.src)+'</p>'+(d.srcId&&artWorks.has(d.srcId)?'<button type="button" class="btn ghost sm" data-art-open="'+esc(d.srcId)+'">Voir la fiche du livre</button>':'')+'</section>';
     if(d.cast)info+='<section><h3>Acteurs principaux</h3><div class="art-cast">'+String(d.cast).split(/\s*,\s*/).filter(Boolean).map(n=>artLink('https://fr.wikipedia.org/w/index.php?search='+encodeURIComponent(n)+'&go=Go',esc(n)+' <span aria-hidden="true">↗</span>','art-actor')).join('')+'</div></section>';
     if(d.oscars!=null&&artBase.has(id)){
-      const count=d.oscars?d.oscars.split(', ').length:0;
-      if(count)info+=block('Palmarès',pl(count,'Oscar')+' · '+d.oscars);
+      const listed=d.oscars?d.oscars.split(', ').length:0,count=Math.max(+d.oscN||0,listed);
+      if(count)info+=block('Palmarès',pl(count,'Oscar')+(listed?(count>listed?' · dont ':' · ')+d.oscars:''));
       if(count)sources.push(artLink('https://www.oscars.org/oscars/ceremonies/'+(Number(d.year)+1),'Academy Awards ↗'));
     }else info+=block('Oscars',d.oscars);
     if(d.rating){
