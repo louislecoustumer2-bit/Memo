@@ -126,17 +126,19 @@ async function candidates(w){const d=(window.artCatalogue||{})[w.id]||{},out=[],
   const ol=async(t,a)=>{try{const q=new URLSearchParams({title:t,limit:'6',fields:'title,cover_i,first_publish_year,language'});if(a)q.set('author',a);
     const j=await getJSON('https://openlibrary.org/search.json?'+q);(j.docs||[]).forEach(x=>x.cover_i&&add('ol:'+x.cover_i+' '+x.title,'https://covers.openlibrary.org/b/id/'+x.cover_i+'-M.jpg'))}catch(e){}};
   const last=String(w.a||'').split(/[,&]| et /)[0].trim().split(' ').pop();
+  const extra=(P.get('q')||'').split('|').map(x=>x.trim()).filter(Boolean);
+  if(extra.length){for(const q of extra){await srch('en.wikipedia.org',q);await srch('fr.wikipedia.org',q);await srch('es.wikipedia.org',q);if(w.cat==='peinture')await cms(q);else await ol(q,'')}return out}
   for(const host of ['en.wikipedia.org','fr.wikipedia.org']){const t=host[0]==='e'?(d.wiki||w.t):w.t;try{const r=await wikiLeadImages(host,[t]);add((host.slice(0,2))+':'+t+' (exact)',r.get(t))}catch(e){}}
   await srch('en.wikipedia.org',(d.wiki||w.t)+' '+last);await srch('fr.wikipedia.org',w.t+' '+last);
   if(w.cat==='peinture'){await cms((d.wiki||w.t)+' '+last);if(out.length<6&&d.wiki&&d.wiki!==w.t)await cms(w.t+' '+last)}
   if(w.cat==='livres'){await ol(w.t,last);await ol(d.wiki||w.t,last)}
   return out}
-if(mode==='cand')(async()=>{const sum=document.getElementById('sum'),g=document.getElementById('g');document.documentElement.style.cssText='--cols:10;--h:105px';document.body.classList.add('cand');
+if(mode==='cand')(async()=>{const sum=document.getElementById('sum'),g=document.getElementById('g'),keys=[];document.documentElement.style.cssText='--cols:10;--h:105px';document.body.classList.add('cand');
   sum.textContent='Propositions pour '+list.length+' œuvres…';
   for(const w of list){const h=document.createElement('h3');h.textContent=w.id+' · '+w.t+' · '+w.a;h.style.cssText='grid-column:1/-1;margin:14px 0 0;font-size:15px';g.append(h);
     const cs=await candidates(w);if(!cs.length){const p=document.createElement('p');p.textContent='aucune proposition';p.style.gridColumn='1/-1';g.append(p)}
-    for(const c of cs){const f=document.createElement('figure');f.innerHTML='<div><img referrerpolicy="no-referrer" src="'+c.u.replace(/"/g,'%22')+'"></div><figcaption>'+c.k.replace(/</g,'&lt;')+'</figcaption>';g.append(f)}}
-  sum.textContent='TERMINÉ · propositions'})();
+    cs.forEach((c,n)=>{const f=document.createElement('figure');f.innerHTML='<div><img referrerpolicy="no-referrer" src="'+c.u.replace(/"/g,'%22')+'"></div><figcaption><b>#'+(n+1)+'</b> '+c.k.replace(/</g,'&lt;')+'</figcaption>';g.append(f);keys.push(w.id+' #'+(n+1)+' '+c.k)})}
+  sum.textContent='TERMINÉ · propositions\n'+keys.join('\n')})();
 else (async()=>{
   const sum=document.getElementById('sum'),g=document.getElementById('g');
   sum.textContent='Recherche des images de '+list.length+' œuvres…';
