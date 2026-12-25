@@ -156,7 +156,10 @@ const COUNT={all:order.length,person:people.length,livres:0,peinture:0,cinema:0}
 
 /* ----- Images (mêmes sources qu'Artis, et même mémoire sur l'appareil) ----- */
 const isUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>\\`]+$/.test(u);
-const small=u=>u.replace(/\/(\d{3,4})px-/,'/480px-').replace(/\?width=1280$/,'?width=480').replace(/-L\.jpg$/,'-M.jpg');
+/* Vignettes Wikimedia : seulement des largeurs standard (500 comme Artis), sinon l'image est refusée. */
+const small=u=>u.replace(/\/(\d{2,4})px-/,'/500px-').replace(/([?&]width=)\d+/,'$1500').replace(/(covers\.openlibrary\.org\/b\/id\/\d+)-L\.jpg$/,'$1-M.jpg');
+/* Image refusée : on essaie l'image en grand, puis on affiche l'illustration de la fiche. */
+window.wkImgErr=im=>{const f=im.dataset.full;if(f&&im.getAttribute('src')!==f){im.src=f;return}im.outerHTML=im.dataset.ph};
 function imgOf(x){
   if(x.cat==='person'){const b=(x.p.blocks||[]).find(b=>b.t==='img'&&isUrl(b.v));return b?{u:b.v}:null}
   const id=x.id,d=x.d;
@@ -179,12 +182,13 @@ function look(){clearTimeout(lookT);lookT=setTimeout(async()=>{
       for(const [id,t] of chunk){let k=nm.get(t)||t;k=rd.get(k)||k;const p=pg.get(k);
         const u=p&&!p.missing&&!(p.pageprops&&'disambiguation' in p.pageprops)&&p.thumbnail?String(p.thumbnail.source||'').replace(/'/g,'%27').replace(/"/g,'%22'):'';
         if(isUrl(u)){try{localStorage.setItem('artimg2:'+id,u)}catch(e){}}
-        document.querySelectorAll('[data-wait="'+id+'"]').forEach(el=>{if(u){const big=el.dataset.big==='1';el.innerHTML='<img src="'+esc(big?u:small(u))+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">';el.removeAttribute('data-wait')}})}}
+        document.querySelectorAll('[data-wait="'+id+'"]').forEach(el=>{if(u){const big=el.dataset.big==='1';el.innerHTML=imgTag(u,big,'',byId.get(id),big);el.removeAttribute('data-wait')}})}}
     catch(e){}}
   if(document.querySelector('[data-wait]'))look()},150)}
 function ph(x){const t=x.cat==='person'?x.title:x.title;return '<span class="ph '+(x.cat==='person'?'person':x.cat)+'">'+esc(t.length>60?t.slice(0,57)+'…':t)+'</span>'}
+function imgTag(u,full,alt,x,eager){return '<img src="'+esc(full?u:small(u))+'" data-full="'+esc(u)+'" alt="'+esc(alt)+'" loading="'+(eager?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer" onerror="wkImgErr(this)" data-ph="'+esc(ph(x))+'">'}
 function coverHTML(x,big){const im=imgOf(x);
-  if(im&&im.u)return '<img src="'+esc(big||im.local?im.u:small(im.u))+'" alt="'+(big?esc(x.title):'')+'" loading="'+(big?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.ph" data-ph="'+esc(ph(x))+'">';
+  if(im&&im.u)return imgTag(im.u,big||im.local,big?x.title:'',x,big);
   if(im&&im.wait)return '<span data-wait="'+esc(x.id)+'" data-big="'+(big?1:0)+'" style="display:contents">'+ph(x)+'</span>';
   return ph(x)}
 
