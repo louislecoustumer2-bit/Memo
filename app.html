@@ -69,9 +69,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .srow-open b{display:block;font-family:var(--fd);font-size:1.12rem;line-height:1.25}.srow-open small{color:#55635C;font-family:var(--fm,ui-monospace,monospace);font-size:.78rem}
 .srow-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .dblink{font-weight:700;color:var(--accent);text-decoration:none}.dblink:hover{text-decoration:underline}
-.wkrow{display:grid;gap:6px;padding:16px;border-radius:14px}.wkrow h2{margin:0;font-family:var(--fd);font-size:1.2rem}.wkrow p{margin:0}
-.wkrow .row-btns{margin-top:6px}
-.dbwk{margin:34px 0 10px}.dbwk-h{font-family:var(--fd);font-size:1.5rem;margin:0 0 4px}.dbwk>p{margin:0 0 14px}
 </style>
 <style>
 /* Menu du bas commun à Memoris, Languis et Artis : même dessin, visible partout (sauf en plein écran choisi). */
@@ -1985,7 +1982,7 @@ function render(o){o=o||{};clearTimeout(rq);rq=0;
   paintTop();
   if(ui.view==='aedit'&&!o.force&&document.getElementById('aedit')){paintNav();return}
   if(ui.view!=='feed'&&FV.on)feedTeardown();
-  let h;if(!sys.ready)h=vLoading();else if(isArtis&&ui.view==='art')h=artPage();else if(ui.view==='study'&&session)h=vStudy();else if(ui.view==='deck')h=vDeck();else if(ui.view==='vhome')h=vVHome();else if(ui.view==='vset')h=vVSet();else if(ui.view==='feed'&&(FV.ids.length||reels()))h=vFeed();else if(isLanguis&&ui.view==='ldata')h=vLData();else if(isDatabasis&&ui.view==='dbwk')h=vDbWk();else if(ui.view==='ahome')h=vAHome();else if(ui.view==='article'&&AM.byId.has(ui.artId))h=vArticle();else if(ui.view==='aedit'&&AE.on)h=vAEdit();else if(ui.view==='article'||ui.view==='aedit'){ui.view='ahome';h=vAHome()}else{ui.view='home';h=vHome()}
+  let h;if(!sys.ready)h=vLoading();else if(isArtis&&ui.view==='art')h=artPage();else if(ui.view==='study'&&session)h=vStudy();else if(ui.view==='deck')h=vDeck();else if(ui.view==='vhome')h=vVHome();else if(ui.view==='vset')h=vVSet();else if(ui.view==='feed'&&(FV.ids.length||reels()))h=vFeed();else if(isLanguis&&ui.view==='ldata')h=vLData();else if(ui.view==='ahome')h=vAHome();else if(ui.view==='article'&&AM.byId.has(ui.artId))h=vArticle();else if(ui.view==='aedit'&&AE.on)h=vAEdit();else if(ui.view==='article'||ui.view==='aedit'){ui.view='ahome';h=vAHome()}else{ui.view='home';h=vHome()}
   const row=app.querySelector('.card-reader .lr-sets'),offset=row?.scrollLeft||0;
   if(cardExpanded&&(ui.view!=='study'||!session||session.i>=session.queue.length))cardFullscreen(false);
   if(cardReader&&ui.view!=='study')hintIndex=null;
@@ -2700,8 +2697,6 @@ document.addEventListener('click',async e=>{
     case 'db-acc':dbAccDialog(el.dataset.k,el.dataset.id);break;
     case 'db-merge':dbMergeDialog(el.dataset.k);break;
     case 'db-for':ui.dbFor=el.dataset.v||'';try{localStorage.setItem(appKey('db-for'),ui.dbFor)}catch(e){}render();break;
-    case 'db-wk-acc':dbWkAccDialog(el.dataset.id);break;
-    case 'db-wk-copy':dbWkCopy(el.dataset.id);break;
     case 'sample':if(sys.writable)makeSample();break;
     case 'import':if(!isDatabasis){location.assign(dbUrl(appId));break}if(sys.writable)importDialog(ui.view==='deck'?ui.deckId:null);break;
     case 'edit-deck':if(d)deckDialog(d);break;
@@ -2780,7 +2775,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-25k';
+const MEMO_V='2026-12-25l';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -3310,7 +3305,7 @@ function vSetLibrary(){const sets=isDatabasis?VM.sets.filter(s=>dbForOk(vsetAcc(
       +'<div class="set-foot">'+(isDatabasis?(s.virt?'<span class="chip">Wikipedis</span>':'<span class="dbtile-acts"><button class="btn sm" type="button" data-act="db-acc" data-k="v" data-id="'+esc(s.id)+'">Accès</button></span>'):(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>'))
       +(isDatabasis&&!s.virt?'<button class="ibtn vtrash" type="button" data-act="vdel-set" data-id="'+esc(s.id)+'" aria-label="Supprimer le set « '+esc(s.title)+' »" title="Supprimer le set">'+ICV.trash+'</button>':'')+'</div></div></article>'}).join('');
   return '<section class="hero"><div><h1>'+(isDatabasis?'Sets vidéo':'Extraits vidéos')+'</h1><p class="sub">'+pl(sets.length,'set')+' · '+pl(nc,'extrait')+' · '+pl(nf,'favori')+'</p></div>'
-    +'<div class="row-btns">'+(isDatabasis?'<button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button>':dbLink())+'</div></section>'+(isDatabasis?dbBar('v'):'')+'<div class="'+(isDatabasis?'grid':'vgrid')+'">'+(tiles||'<p class="muted">Aucun set vidéo pour '+esc(ACC_NAME[ui.dbFor]||'')+'.</p>')+'</div>'+(isDatabasis?dbWkSection():'')+vFoot()}
+    +'<div class="row-btns">'+(isDatabasis?'<button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button>':dbLink())+'</div></section>'+(isDatabasis?dbBar('v'):'')+'<div class="'+(isDatabasis?'grid':'vgrid')+'">'+(tiles||'<p class="muted">Aucun set vidéo pour '+esc(ACC_NAME[ui.dbFor]||'')+'.</p>')+'</div>'+vFoot()}
 function vFoot(){let used=0,n=0;for(const c of VM.clip.values())if(c.src.k==='file'){used+=c.src.size||0;n++}
   const on=VSync.on();
   return '<p class="foot-note">'+(on?'Tes extraits sont synchronisés avec ton compte Google.':'Tes extraits sont enregistrés dans ce navigateur.'+(isMemoris?' Connecte-toi pour les retrouver sur tous tes appareils.':''))
@@ -7073,48 +7068,6 @@ function dbNav(){if(!isDatabasis)return;
   ui.dbFor=['memoris','languis','artis'].includes(f)?f:(['memoris','languis','artis'].includes(cur)?cur:'');
   if(f&&ACC_NAME[f]){const a=document.createElement('a');a.className='btn sm dbback';a.href=new URL(f+'/',document.baseURI).href;a.textContent='← '+ACC_NAME[f];const hd=document.querySelector('header .wrap')||document.querySelector('header');const tabs=document.querySelector('.tabs');if(tabs)tabs.before(a);else if(hd)hd.append(a)}}
 /* Les sets calculés depuis Wikipedis : accès et copie modifiable. */
-const DB_WK=[['wk-fiches','Fiches Wikipedis','Les fiches de personnes, de livres et de tableaux, lisibles dans les articles de Memoris.',[['memoris:articles','Memoris','Articles']]],
-  ['artv-tab','Tableaux','Une story par tableau de Wikipedis : l’image et ce qu’elle représente.',[['artis:instart','Artis','InstArt']]],
-  ['artv-cit','Citations','Les citations des livres de Wikipedis, avec leur sens.',[['artis:instart','Artis','InstArt']]],
-  ['artv-ext','Extraits de films','Les extraits YouTube des films : ceux de Wikipedis et ceux que tu ajoutes aux films dans Artis.',[['artis:instart','Artis','InstArt']]]];
-let dbWkReady=false;
-function dbWkLoad(){if(dbWkReady||window.__dbWkLoading)return;window.__dbWkLoading=true;
-  const get=src=>new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.append(s)});
-  (async()=>{if(!window.artCatalogue)await get('wikipedis/oeuvres.js');if(!window.wkPersons)await get('wikipedis/personnes.js');
-    // Les extraits ajoutés aux films dans Artis (lignes « ar1-r- » du compte).
-    try{if(Sync.sb&&Sync.user){const r=await Sync.sb.from('clips').select('id,data,deleted').eq('user_id',Sync.user.id).eq('vset','artis-v1').like('id','ar1-r-%').range(0,999);
-      if(!r.error)for(const x of r.data||[])if(!x.deleted&&isObj(x.data))dbArt[x.id.slice(6)]=x.data}}catch(e){}
-    dbWkReady=true;renderSoon()})()}
-const dbArt={};
-function dbWkItems(id){const C=window.artCatalogue||{},out=[];const seed=k=>(artSeed[k]||[]).filter(x=>C[x[0]]);
-  if(id==='artv-tab')for(const [wid,title,maker] of seed('peinture')){if(artNoImg(wid))continue;const d=C[wid],u=/^p([1-9]|[1-4]\d|50)$/.test(wid)?new URL('artis/images/'+wid+'.webp',document.baseURI).href:(artImgFixed(wid)||'');
-    out.push({src:{k:'pic',q:(title+' '+(maker||'')).trim(),u:isUrl(u)?u:''},title:title+(maker?' · '+maker:'')+(d.year?' · '+d.year:''),b:{t:String(d.story||'')}})}
-  if(id==='artv-cit')for(const [wid,title,maker] of seed('livres')){const d=C[wid],qs=d.quotes||(d.extracts?String(d.extracts).split('\n').filter(Boolean):[]);
-    qs.forEach((q,k)=>{if(q)out.push({src:{k:'txt',x:String(q).slice(0,700)},title:(maker?maker+' · ':'')+title+(d.year?' · '+d.year:''),b:{t:String(Array.isArray(d.qsens)&&d.qsens[k]||'')}})})}
-  if(id==='artv-ext'){const films=new Map(seed('cinema').map(x=>[x[0],x]));for(const k in dbArt)if(dbArt[k].cat==='cinema'&&!films.has(k)&&typeof dbArt[k].title==='string')films.set(k,[k,dbArt[k].title,String(dbArt[k].maker||'')]);
-    for(const [wid,title,maker] of films.values()){const d=C[wid]||{},seen=new Set(),yts=[...artYt(d.yt),...artYt(dbArt[wid]&&dbArt[wid].yt)].filter(x=>{const k=x.id+'-'+x.s;if(seen.has(k))return false;seen.add(k);return true});for(const x of yts)out.push({src:{k:'yt',id:x.id,s:x.s,e:x.e},title:(x.t?x.t+' · ':'')+title+(maker?' · '+maker:'')+(d.year?' · '+d.year:''),b:{t:String(d.story||'')}})}}
-  return out}
-function dbWkCount(id){if(!dbWkReady)return '…';if(id==='wk-fiches'){const P=window.wkPersons||{},C=window.artCatalogue||{};const w=(artSeed.livres||[]).concat(artSeed.peinture||[]).filter(x=>C[x[0]]).length;return pl(Object.keys(P).length+w,'fiche')}return pl(dbWkItems(id).length,'story','stories')}
-function dbWkRows(){dbWkLoad();
-  return DB_WK.map(([id,title,desc,secs])=>{const acc=WKA.get(id);
-    return '<article class="wkrow paper"><p class="mono">'+esc(dbWkCount(id))+'</p><h2>'+esc(title)+'</h2><p class="muted">'+esc(desc)+'</p>'+accChips(acc,secs)
-      +'<div class="row-btns"><button class="btn sm" type="button" data-act="db-wk-acc" data-id="'+id+'">Accès</button>'+(id==='wk-fiches'?'<a class="btn sm ghost" href="'+esc(new URL('wikipedis/',document.baseURI).href)+'">Ouvrir Wikipedis</a>':'<button class="btn sm" type="button" data-act="db-wk-copy" data-id="'+id+'"'+(dbWkReady?'':' disabled')+'>Copier dans Databasis</button>')+'</div></article>'}).join('')}
-function dbWkSection(){return '<section class="dbwk"><h2 class="dbwk-h">Sets venus de Wikipedis</h2><p class="muted">Ils se mettent à jour avec Wikipedis. Choisis les applis qui les montrent ; pour changer leur contenu, fais-en une copie modifiable.</p><div class="slist">'+dbWkRows()+'</div></section>'}
-function vDbWk(){dbWkLoad();
-  const rows=DB_WK.map(([id,title,desc,secs])=>{const acc=WKA.get(id);
-    return '<article class="wkrow paper"><p class="mono">'+esc(dbWkCount(id))+'</p><h2>'+esc(title)+'</h2><p class="muted">'+esc(desc)+'</p>'+accChips(acc,secs)
-      +'<div class="row-btns"><button class="btn sm" type="button" data-act="db-wk-acc" data-id="'+id+'">Accès</button>'+(id==='wk-fiches'?'<a class="btn sm ghost" href="'+esc(new URL('wikipedis/',document.baseURI).href)+'">Ouvrir Wikipedis ↗</a>':'<button class="btn sm" type="button" data-act="db-wk-copy" data-id="'+id+'"'+(dbWkReady?'':' disabled')+'>Copier dans Databasis</button>')+'</div></article>'}).join('');
-  return '<section class="hero"><div><h1>Wikipedis</h1><p class="sub">Ces sets viennent de Wikipedis et se mettent à jour avec lui. Choisis les applis qui les montrent ; pour changer leur contenu, fais-en une copie : elle devient un set vidéo de Databasis, modifiable.</p></div></section><div class="slist">'+rows+'</div>'}
-function dbWkAccDialog(id){const e=DB_WK.find(x=>x[0]===id);if(!e)return;
-  openDlg('<div class="dlg"><h2>Accès · '+esc(e[1])+'</h2><p class="muted">Ce set vient de Wikipedis.</p>'+accFields(e[3],WKA.get(id))+'<div class="actions"><button class="btn" type="button" data-close>Annuler</button><button class="btn primary" type="button" id="wa-ok">Enregistrer</button></div></div>',null,'Accès du set Wikipedis');
-  $('#wa-ok').onclick=async()=>{const a=readAcc(dlg);dlg.close();try{const sent=await WKA.set(id,a);toast(sent?'Accès enregistré.':'Accès enregistré sur cet appareil. Connecte-toi pour le partager avec tes autres appareils.')}catch(x){toast('Accès enregistré sur cet appareil, envoi impossible pour le moment.')}render()}}
-async function dbWkCopy(id){const e=DB_WK.find(x=>x[0]===id);if(!e||!dbWkReady)return;const items=dbWkItems(id);if(!items.length){toast('Rien à copier pour le moment.');return}
-  if(!await confirmBox('Copier « '+e[1]+' » ('+pl(items.length,'story','stories')+') dans un set vidéo de Databasis ? La copie remplace le set Wikipedis dans InstArt, et tu pourras la modifier.','Copier'))return;
-  const sid=VS.createSet(e[1]+' (copie de Wikipedis)','Copie du '+new Date().toLocaleDateString('fr-FR')+'.');
-  for(const x of items)VS.addClip(sid,x);
-  VS.updateSet(sid,{access:['artis:instart']});
-  try{await WKA.set(id,WKA.get(id).filter(a=>a!=='artis:instart'))}catch(x){}
-  toast('Copie créée : '+pl(items.length,'story','stories')+'.');vgo('vset',sid)}
 /* Ajouter une carte quand « Tous » est affiché : choisir le set. */
 function dbPickDeck(){if(!M.decks.length){location.assign(dbUrl(appId));return}
   openDlg('<div class="dlg"><h2>Ajouter une carte</h2><div class="field"><label class="f" for="pk-d">Dans quel set ?</label><select id="pk-d">'+M.decks.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.title)+'</option>').join('')+'</select></div><div class="actions"><button class="btn" type="button" data-close>Annuler</button><button class="btn primary" type="button" id="pk-ok">Continuer</button></div></div>',null,'Ajouter une carte');
