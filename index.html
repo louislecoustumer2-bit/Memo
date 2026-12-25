@@ -20,7 +20,7 @@ if (query.has('code') || query.has('error') || fragment.has('access_token') || f
     const parts=(sessionStorage.getItem('lr-oauth')||'').split('|');
     const started=Number(parts.pop());
     sessionStorage.removeItem('lr-oauth');
-    if(Date.now()-started<15*60*1000 && started<=Date.now()&&['memoris','languis','artis','cookis'].includes(parts[0]))target=parts[0];
+    if(Date.now()-started<15*60*1000 && started<=Date.now()&&['memoris','languis','artis','cookis','databasis'].includes(parts[0]))target=parts[0];
   }catch(e){}
   location.replace('./'+(target||'memoris')+'/'+location.search+location.hash);
 }
@@ -57,6 +57,8 @@ a{
 .cookis{--ink:#71331e;--tint:#fae3d3ef;--color:#a74730;--arrow:white}
 .artis{--ink:#073c65;--tint:#ddf0fcef;--color:#00a8e1;--arrow:#032b47}
 .wikipedis{--ink:#2f1d79;--tint:#ece7ffef;--color:#5b3fd0;--arrow:white}
+.databasis{--ink:#1f2a3b;--tint:#e6ebf2ef;--color:#3b4a61;--arrow:white}
+nav a.wide.half{grid-column:span 2}
 /* Wikipedis : la base commune, en bandeau sous les quatre applis */
 nav a.wide{grid-column:1/-1;height:auto;grid-template-rows:none;grid-template-columns:auto minmax(0,1fr);justify-items:stretch;gap:16px;padding:12px 20px 12px 14px;border-radius:20px}
 nav a.wide img{width:58px;height:58px}
@@ -128,7 +130,8 @@ dialog#inst::backdrop{background:#000a}
   <a class="languis" href="./languis/"><img src="languis.svg" alt=""><span>Languis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="artis" href="./artis/"><img src="artis.svg" alt=""><span>Artis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="cookis" href="./cookis/"><img src="cookis.svg" alt=""><span>Cookis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
-  <a class="wikipedis wide" href="./wikipedis/"><img src="wikipedis.svg" alt=""><span><span class="wt"><b>Wikipedis</b><small>La base commune : personnes, livres, tableaux et films</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="wikipedis wide half" href="./wikipedis/"><img src="wikipedis.svg" alt=""><span><span class="wt"><b>Wikipedis</b><small>La base commune : personnes, livres, tableaux et films</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="databasis wide half" href="./databasis/"><img src="databasis.svg" alt=""><span><span class="wt"><b>Databasis</b><small>Les sets de flashcards et de vidéos, et les applis qui les montrent</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </nav>
 <button class="inst-open" type="button" id="inst-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>Installer les applis</button>
 </main>
@@ -143,7 +146,8 @@ dialog#inst::backdrop{background:#000a}
 <div class="irow"><img src="artis.svg" alt=""><div><b>Artis</b><small>Films, livres et tableaux</small></div><button type="button" data-go="./artis/">Ouvrir</button></div>
 <div class="irow"><img src="cookis.svg" alt=""><div><b>Cookis</b><small>Recettes et liste de courses</small></div><button type="button" data-go="./cookis/">Ouvrir</button></div>
 <div class="irow"><img src="wikipedis.svg" alt=""><div><b>Wikipedis</b><small>La base de fiches commune aux applis</small></div><button type="button" data-go="./wikipedis/">Ouvrir</button></div>
-<div class="irow"><img src="icon.svg" alt=""><div><b>Ourodoris</b><small>Cette page d’accueil, qui ouvre les applis et Wikipedis</small></div><button type="button" data-go="./ourodoris/">Ouvrir</button><button type="button" class="primary" id="inst-hub" hidden>Installer</button></div>
+<div class="irow"><img src="databasis.svg" alt=""><div><b>Databasis</b><small>La base des sets de flashcards et de vidéos</small></div><button type="button" data-go="./databasis/">Ouvrir</button></div>
+<div class="irow"><img src="icon.svg" alt=""><div><b>Ourodoris</b><small>Cette page d’accueil, qui ouvre les applis, Wikipedis et Databasis</small></div><button type="button" data-go="./ourodoris/">Ouvrir</button><button type="button" class="primary" id="inst-hub" hidden>Installer</button></div>
 </div>
 <p id="inst-note" hidden>Sur iPhone, chaque appli installée garde ses données à part : connecte-toi avec Google dans chacune pour tout retrouver.</p>
 <div class="row"><button type="button" class="primary" id="inst-close">Fermer</button></div>

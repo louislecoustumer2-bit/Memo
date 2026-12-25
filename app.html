@@ -9,12 +9,13 @@
 <meta name="theme-color" content="#0B6B4F">
 <meta name="apple-mobile-web-app-title" content="">
 <script>
-const pathApp = (location.pathname.match(/\/(memoris|languis|artis)\/(?:index\.html)?$/)||[])[1];
+const pathApp = (location.pathname.match(/\/(memoris|languis|artis|databasis)\/(?:index\.html)?$/)||[])[1];
 const requestedApp = pathApp || new URLSearchParams(location.search).get('app');
-const appId = ['languis','artis'].includes(requestedApp) ? requestedApp : 'memoris';
+const appId = ['languis','artis','databasis'].includes(requestedApp) ? requestedApp : 'memoris';
 const appName = appId[0].toUpperCase()+appId.slice(1);
 const isArtis = appId === 'artis';
-const hasReels = appId !== 'memoris';
+const isDatabasis = appId === 'databasis';
+const hasReels = appId !== 'memoris' && !isDatabasis;
 const isMemoris = appId === 'memoris';
 const isLanguis = appId === 'languis', cardReader = isMemoris || isLanguis;
 // Memoris conserve la base et les préférences historiques, sans migration.
@@ -23,7 +24,7 @@ document.documentElement.dataset.app = appId;
 document.title = appName;
 document.querySelector('[name="apple-mobile-web-app-title"]').content = appName;
 document.querySelector('[name="theme-color"]').content =
-  {memoris:'#0B6B4F',languis:'#FF9900',artis:'#00A8E1'}[appId];
+  {memoris:'#0B6B4F',languis:'#FF9900',artis:'#00A8E1',databasis:'#3B4A61'}[appId];
 for (const [rel,suffix] of [['manifest','.webmanifest'],['icon','.svg'],['apple-touch-icon','-180.png']]) {
   const link=document.createElement('link');
   link.rel=rel;
@@ -50,6 +51,25 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding-left:16px;padding-right:16px}
 .mono{font:500 .74rem/1.3 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<style>
+/* Databasis : accès des sets, liste simple des applis */
+.acc{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px}
+.acc-c{font:600 .72rem/1.2 var(--fm,ui-monospace,monospace);padding:3px 7px;border-radius:999px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.acc-c[data-app=memoris]{background:#DFF0E8;color:#0B4F3A;border-color:#B9DCCB}.acc-c[data-app=languis]{background:#FFF0D9;color:#7A4300;border-color:#F3D3A2}.acc-c[data-app=artis]{background:#DDF3FB;color:#00546E;border-color:#B2E0F0}
+.acc-c.none{color:var(--muted);background:transparent;border-style:dashed}
+.accf{border:0;padding:0;margin:14px 0;display:grid;gap:8px}.accf .check{display:flex;gap:8px;align-items:center}
+.dbbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-6px 0 18px}.dbfor button{min-width:0}
+.dbtile-acts{display:flex;gap:6px;align-items:center;position:relative;z-index:3}.dbtile-acts .btn{padding:6px 10px}
+.mlist{max-height:46vh;overflow:auto;display:grid;gap:8px;margin:12px 0}
+.slist{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px}
+.srow-open{flex:1;min-width:0;text-align:left;background:none;border:0;padding:4px 0;color:var(--c-ink,inherit);font:inherit;cursor:pointer}
+.srow-open b{display:block;font-family:var(--fd);font-size:1.12rem;line-height:1.25}.srow-open small{color:#55635C;font-family:var(--fm,ui-monospace,monospace);font-size:.78rem}
+.srow-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.dblink{font-weight:700;color:var(--accent);text-decoration:none}.dblink:hover{text-decoration:underline}
+.wkrow{display:grid;gap:6px;padding:16px;border-radius:14px}.wkrow h2{margin:0;font-family:var(--fd);font-size:1.2rem}.wkrow p{margin:0}
+.wkrow .row-btns{margin-top:6px}
 </style>
 </head>
 <body>
@@ -842,6 +862,12 @@ body.vland .feed-top,body.vland .feed-nav,body.vland .shint{visibility:hidden}
   --bg:#fff8eb;--ink:#322511;--line:#ead9ba;--muted:#715d42;
   --accent:#ff9900;--on-accent:#301d00;--soft:#ffebc5;--accent-text:#854400;--bright:#ffba51
 }
+:root[data-app="databasis"]{--cap:#5D6E88}
+:root[data-app="databasis"]{
+  --bg:#EEF1F5;--ink:#18212F;--line:#D3DAE4;--muted:#56637A;
+  --accent:#3B4A61;--on-accent:#FFFFFF;--soft:#E1E7F0;--accent-text:#2C3A50;--bright:#8EA3C2
+}
+@media(prefers-color-scheme:dark){:root[data-app="databasis"]:not([data-theme="light"]){--bg:#0E131B;--ink:#E6ECF5;--surface:#161D28;--muted:#9AA8BD;--line:#2A3445;--soft:#1F2938;--accent:#9DB2D3;--on-accent:#0E131B;--accent-text:#BFD0EA}}
 :root[data-app="artis"],[data-app="artis"] .paper{
   --bg:#eff8ff;--ink:#102941;--line:#caddf0;--muted:#47657d;
   --accent:#00a8e1;--on-accent:#031d2d;--soft:#d9effc;--accent-text:#005e8a;--bright:#63d5fc
@@ -1376,6 +1402,26 @@ const IDB={db:null,
 };
 /* Langue d'un set (Languis) : en = anglais, es = espagnol, xx = autre ; vide = devinée d'après le titre. */
 const okLang=v=>typeof v==='string'&&/^(en|es|xx)$/.test(v)?v:'';
+/* ===== Databasis : chaque set indique les applis (et la section) qui le montrent ===== */
+const DB_SECTIONS={
+  d:[['memoris:flashcards','Memoris','Flashcards'],['languis:flashcards','Languis','Flashcards']],
+  v:[['memoris:videos','Memoris','Extraits vidéos'],['languis:videos','Languis','Vidéos'],['artis:instart','Artis','InstArt']],
+  w:[['artis:instart','Artis','InstArt'],['memoris:articles','Memoris','Articles']]};
+const DECK_SEC=appId+':flashcards',VSEC={memoris:'memoris:videos',languis:'languis:videos',artis:'artis:instart'}[appId]||'';
+const DEF_DECK_ACC=[isLanguis?'languis:flashcards':'memoris:flashcards'],DEF_VSET_ACC=[VSEC||'memoris:videos'];
+function okAccess(a,def){if(!Array.isArray(a))return def?def.slice():[];const ok=new Set();for(const x of a)if(typeof x==='string'&&/^(memoris|languis|artis):[a-z]{3,16}$/.test(x))ok.add(x);return [...ok].slice(0,12)}
+const dbUrl=f=>new URL('databasis/'+(f?'?for='+encodeURIComponent(f):''),document.baseURI).href;
+/* Sets de Wikipedis (fiches et stories calculées depuis Wikipedis) : leurs accès sont rangés dans app_state (« databasis »). */
+const WKA={def:{'artv-tab':['artis:instart'],'artv-cit':['artis:instart'],'artv-ext':['artis:instart'],'wk-fiches':['memoris:articles']},
+  map(){try{const m=JSON.parse(localStorage.getItem('databasis-wk')||'{}');return isObj(m)?m:{}}catch(e){return {}}},
+  get(id){const m=this.map();return okAccess(m[id],this.def[id]||[])},
+  has(id,sec){return this.get(id).includes(sec)},
+  keep(m){try{localStorage.setItem('databasis-wk',JSON.stringify(m))}catch(e){}},
+  async pull(){if(!Sync.sb||!Sync.user)return;const r=await Sync.sb.from('app_state').select('data').eq('user_id',Sync.user.id).eq('app','databasis').maybeSingle();if(r.error)throw r.error;
+    const wk=r.data&&isObj(r.data.data)&&isObj(r.data.data.wk)?r.data.data.wk:null;if(!wk)return;const before=JSON.stringify(this.map());if(JSON.stringify(wk)===before)return;this.keep(wk);this.changed()},
+  async set(id,acc){const m=this.map();m[id]=okAccess(acc);this.keep(m);this.changed();
+    if(!Sync.sb||!Sync.user)return false;const r=await Sync.sb.from('app_state').upsert([{user_id:Sync.user.id,app:'databasis',data:{wk:m}}],{onConflict:'user_id,app'});if(r.error)throw r.error;return true},
+  changed(){try{if(isArtis&&V.ready)V.model()}catch(e){}try{if(isMemoris&&typeof WK!=='undefined'&&WK.refresh)WK.refresh()}catch(e){}try{if(isDatabasis)renderSoon()}catch(e){}}};
 const LANGS={en:'Anglais',es:'Espagnol'},LANG_ORDER=['en','es'];
 const guessLang=t=>{t=String(t||'').toLowerCase();if(/🇪🇸|espa[ñn]|spanish|castell|\bes\b/.test(t))return 'es';if(/🇬🇧|🇺🇸|angl|english|\ben\b/.test(t))return 'en';return ''};
 const setLang=x=>!x?'':x.lang==='xx'?'':(x.lang||guessLang(x.title));
@@ -1386,12 +1432,12 @@ function upgrade(raw){
   const out={v:2,decks:[]};if(!raw||!Array.isArray(raw.decks))return out;
   raw.decks.forEach(d=>{if(!isObj(d))return;const id=okId(d.id)?d.id:rid();const created=typeof d.created==='number'?d.created:(Date.parse(d.created)||Date.now());
     const cards=(Array.isArray(d.cards)?d.cards:[]).filter(isObj).map((c,i)=>{const n=card(c,okId(c.id)?c.id:rid(),id,null,i);n.c=n.c||created;return Object.assign({id:n.id},body(n))});
-    out.decks.push({id,title:String(d.title||'Sans titre').slice(0,120),desc:String(d.desc||'').slice(0,400),created,touched:Number(d.touched)||created,lang:okLang(d.lang),cards})});
+    out.decks.push({id,title:String(d.title||'Sans titre').slice(0,120),desc:String(d.desc||'').slice(0,400),created,touched:Number(d.touched)||created,lang:okLang(d.lang),access:Array.isArray(d.access)?okAccess(d.access):undefined,cards})});
   return out;
 }
 const L={st:{v:2,decks:[]},t:0,
   async load(){let raw=null;try{IDB.db=await withTimeout(IDB.open(),4000);raw=await withTimeout(IDB.get('state'),4000)}catch(e){if(!IDB.db)sys.persist=false}this.st=upgrade(raw)},
-  model(){const decks=[],cards=[];for(const d of this.st.decks){decks.push({id:d.id,title:d.title,desc:d.desc,created:d.created,touched:d.touched,lang:d.lang||''});d.cards.forEach((c,i)=>cards.push(card(c,c.id,d.id,null,i)))}setModel(decks,cards)},
+  model(){const decks=[],cards=[];for(const d of this.st.decks){decks.push({id:d.id,title:d.title,desc:d.desc,created:d.created,touched:d.touched,lang:d.lang||'',access:d.access});d.cards.forEach((c,i)=>cards.push(card(c,c.id,d.id,null,i)))}setModel(decks,cards)},
   save(){if(this.t)return;this.t=setTimeout(()=>{this.t=0;this.flush()},0)},
   async flush(){if(this.t){clearTimeout(this.t);this.t=0}if(mode!=='local')return;if(!IDB.db){sys.persist=false;paintBanner();return}try{await IDB.set('state',this.st)}catch(e){sys.persist=false;paintBanner()}},
   d(id){return this.st.decks.find(x=>x.id===id)}
@@ -1572,34 +1618,83 @@ function vWelcome(){
   +'<div class="row-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button>'+impMenu()+'<button class="btn ghost" type="button" data-act="sample"'+dis()+'>Set d’exemple</button></div>'
   +'<p class="hint">'+(mode==='db'?'Tes sets sont privés et suivent ton compte Claude d’un appareil à l’autre.':'Tes sets sont enregistrés dans ce navigateur.')+'</p></div></section>';
 }
-function vHome(){
+/* ===== Databasis : gérer les sets (accès, fusion, import) ; les applis gardent Réviser, Modifier et + Ajouter ===== */
+const ACC_NAME={memoris:'Memoris',languis:'Languis',artis:'Artis'};
+function accChips(acc,secs){const on=secs.filter(s=>acc.includes(s[0]));
+  return '<span class="acc">'+(on.length?on.map(s=>'<span class="acc-c" data-app="'+s[0].split(':')[0]+'">'+esc(s[1])+' · '+esc(s[2])+'</span>').join(''):'<span class="acc-c none">Aucune appli</span>')+'</span>'}
+function accFields(secs,acc){return '<fieldset class="accf"><legend class="f">Applis qui y ont accès</legend>'+secs.map(([k,a,s])=>'<label class="check"><input type="checkbox" data-acc="'+k+'"'+(acc.includes(k)?' checked':'')+'> <span><b>'+esc(a)+'</b> · '+esc(s)+'</span></label>').join('')+'</fieldset>'}
+function readAcc(root){return [...(root||document).querySelectorAll('[data-acc]')].filter(x=>x.checked).map(x=>x.dataset.acc)}
+const deckAcc=d=>okAccess(d&&d.access,DEF_DECK_ACC),vsetAcc=s=>okAccess(s&&s.access,DEF_VSET_ACC);
+function dbForOk(acc){return !ui.dbFor||acc.some(a=>a.startsWith(ui.dbFor+':'))}
+function dbBar(kind){const apps=kind==='d'?['memoris','languis']:['memoris','languis','artis'];
+  return '<div class="dbbar"><div class="seg dbfor" role="group" aria-label="Filtrer par appli">'+[['','Toutes les applis']].concat(apps.map(a=>[a,ACC_NAME[a]])).map(([v,l])=>'<button type="button" data-act="db-for" data-v="'+v+'" aria-pressed="'+((ui.dbFor||'')===v)+'">'+l+'</button>').join('')+'</div>'
+    +'<button class="btn sm" type="button" data-act="db-merge" data-k="'+kind+'">Fusionner des sets</button></div>'}
+function langField(v){return '<div class="field"><label class="f" for="acc-lang">Langue (bulles 🇬🇧 🇪🇸 de Languis)</label><select id="acc-lang"><option value=""'+(v?'':' selected')+'>Aucune</option>'+LANG_ORDER.map(l=>'<option value="'+l+'"'+(v===l?' selected':'')+'>'+LANGS[l]+'</option>').join('')+'<option value="xx"'+(v==='xx'?' selected':'')+'>Autre langue</option></select></div>'}
+function dbAccDialog(kind,id){const x=kind==='d'?L.d(id):V.set(id);if(!x)return;const acc=kind==='d'?deckAcc(x):vsetAcc(x);
+  openDlg('<div class="dlg"><h2>Accès · '+esc(x.title)+'</h2><p class="muted">Coche les applis, et la section, qui montrent ce set. Les cartes modifiées ou ajoutées dans ces applis reviennent ici.</p>'+accFields(DB_SECTIONS[kind],acc)+langField(x.lang||'')
+    +'<div class="actions"><button class="btn" type="button" data-close>Annuler</button><button class="btn primary" type="button" id="acc-ok">Enregistrer</button></div></div>',null,'Accès du set');
+  $('#acc-ok').onclick=()=>{const a=readAcc(dlg),lang=okLang($('#acc-lang').value);if(kind==='d')S.updateDeck(id,{access:a,lang});else VS.updateSet(id,{access:a,lang});dlg.close();
+    toast(a.length?'Accès : '+DB_SECTIONS[kind].filter(s=>a.includes(s[0])).map(s=>s[1]).join(', ')+'.':'Ce set n’apparaît plus dans aucune appli.')}}
+/* Fusion : tout passe dans un seul set (les lignes sont déplacées, pas copiées), les sets vidés sont supprimés. */
+function dbMergeDialog(kind){const list=kind==='d'?M.decks.slice():VM.sets.filter(s=>!s.virt);if(list.length<2){toast('Il faut au moins deux sets pour fusionner.');return}
+  const n=x=>kind==='d'?pl((M.by.get(x.id)||[]).length,'carte'):pl((VM.by.get(x.id)||[]).length,'extrait');
+  openDlg('<div class="dlg"><h2>Fusionner des sets '+(kind==='d'?'de flashcards':'vidéo')+'</h2><p class="muted">Coche au moins deux sets. Leur contenu est réuni dans un seul set, qui garde les accès de tous ; les autres sets, vidés, sont supprimés.</p>'
+    +'<div class="mlist">'+list.map(x=>'<label class="check"><input type="checkbox" data-mid="'+esc(x.id)+'"> <span>'+esc(x.title)+' <span class="muted">· '+n(x)+'</span></span></label>').join('')+'</div>'
+    +'<div class="field"><label class="f" for="mg-to">Set qui reçoit tout</label><select id="mg-to"><option value="">Un nouveau set</option>'+list.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+'</option>').join('')+'</select></div>'
+    +'<div class="field" id="mg-nf"><label class="f" for="mg-t">Nom du nouveau set</label><input id="mg-t" type="text" maxlength="120" placeholder="Ex. : Anglais (tout)"></div><p class="err" id="mg-e" role="alert"></p>'
+    +'<div class="actions"><button class="btn" type="button" data-close>Annuler</button><button class="btn primary" type="button" id="mg-go">Fusionner</button></div></div>',null,'Fusionner des sets');
+  const to=$('#mg-to'),nf=$('#mg-nf');to.onchange=()=>{nf.hidden=!!to.value};
+  $('#mg-go').onclick=async()=>{const ids=[...dlg.querySelectorAll('[data-mid]')].filter(x=>x.checked).map(x=>x.dataset.mid);let target=to.value;if(target&&!ids.includes(target))ids.push(target);
+    if(ids.length<2){$('#mg-e').textContent='Coche au moins deux sets.';return}
+    const title=$('#mg-t').value.trim();if(!target&&!title){$('#mg-e').textContent='Donne un nom au nouveau set.';$('#mg-t').focus();return}
+    if(!await confirmBox('Réunir '+pl(ids.length,'set')+' dans « '+(target?(list.find(x=>x.id===target)||{}).title:title)+' » ? Les autres sets seront supprimés.','Fusionner'))return;
+    const accAll=[...new Set(ids.flatMap(id=>kind==='d'?deckAcc(L.d(id)):vsetAcc(V.set(id))))],langs=[...new Set(ids.map(id=>(kind==='d'?L.d(id):V.set(id))?.lang||'').filter(Boolean))];
+    const n2=dbMerge(kind,ids,target,title,accAll,langs.length===1?langs[0]:'');dlg.close();toast('Sets fusionnés : '+n2+'.');if(kind==='d')go('deck',dbMerged);else vgo('vset',dbMerged)}}
+let dbMerged=null;
+function dbMerge(kind,ids,target,title,acc,lang){
+  if(kind==='d'){if(!target)target=S.createDeck(title,'');const to=L.d(target);let o=to.cards.reduce((m,c)=>Math.max(m,c.o),-1),moved=0;
+    for(const id of ids){if(id===target)continue;const from=L.d(id);if(!from)continue;for(const c of from.cards){c.o=++o;to.cards.push(c);Sync.mark('c',c.id);moved++}from.cards=[]}
+    to.touched=Date.now();L.save();L.model();S.updateDeck(target,{access:acc,lang:lang||to.lang||''});for(const id of ids)if(id!==target)S.deleteDeck(id);dbMerged=target;return pl(to.cards.length,'carte')}
+  if(!target)target=VS.createSet(title,'');const to=V.set(target);const mine=V.st.clips.filter(c=>c.set===target);let o=mine.length?Math.max.apply(null,mine.map(c=>c.o)):-1;
+  for(const c of V.st.clips)if(c.set!==target&&ids.includes(c.set)){c.set=target;c.o=++o;VSync.mark('c',c.id)}
+  to.touched=Date.now();V.save();V.model();VS.updateSet(target,{access:acc,lang:lang||to.lang||''});for(const id of ids)if(id!==target)VS.deleteSet(id);dbMerged=target;return pl(V.st.clips.filter(c=>c.set===target).length,'extrait')}
+/* Les applis : une liste simple des sets à réviser, avec Modifier et + Ajouter. Créer, importer, supprimer : dans Databasis. */
+function dbLink(){return '<a class="dblink" href="'+esc(dbUrl(appId))+'">Gérer les sets dans Databasis ↗</a>'}
+function vSetList(){
+  if(!M.decks.length)return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">Aucun set de flashcards n’est ouvert à '+appName+'.</p></div></section><p class="note">Crée tes sets, importe-les et choisis les applis qui les montrent dans Databasis.</p><div class="row-btns"><a class="btn primary" href="'+esc(dbUrl(appId))+'">Ouvrir Databasis</a></div>';
+  let nf=0;for(const c of M.cards.values())if(c.fav)nf++;
+  const rows=M.decks.map(d=>{const cs=M.by.get(d.id)||[],fv=favs(d.id).length;
+    return '<li class="srow paper"><button class="srow-open" type="button" data-act="open" data-id="'+esc(d.id)+'"><b>'+esc(d.title)+'</b><small>'+pl(cs.length,'carte')+(fv?' · '+pl(fv,'favori'):'')+'</small></button>'
+      +'<span class="srow-acts"><button class="btn ghost sm" type="button" data-act="open-list" data-id="'+esc(d.id)+'">Modifier</button><button class="btn sm" type="button" data-act="add-to" data-id="'+esc(d.id)+'"'+dis()+'>+ Ajouter</button></span></li>'}).join('');
+  return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+' · '+pl(nf,'favori')+'</p></div><div class="row-btns">'+dbLink()+'</div></section><ol class="slist">'+rows+'</ol>'}
+function vHome(){if(!isDatabasis)return vSetList();
   if(!M.decks.length)return vWelcome();
   let nf=0;for(const c of M.cards.values())if(c.fav)nf++;
-  const tiles=M.decks.map(d=>{const cs=M.by.get(d.id)||[],fv=favs(d.id).length;
+  const tiles=M.decks.filter(d=>dbForOk(deckAcc(d))).map(d=>{const cs=M.by.get(d.id)||[],fv=favs(d.id).length;
     return '<article class="set"><div class="set-face paper"><button class="tile-edit always" type="button" data-act="open-list" data-id="'+esc(d.id)+'" aria-label="Modifier les cartes de « '+esc(d.title)+' »" title="Modifier les cartes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><p class="mono">'+pl(cs.length,'carte')+'</p>'
     +'<h2><button class="set-open" type="button" data-act="open" data-id="'+esc(d.id)+'">'+esc(d.title)+'</button></h2>'
-    +(d.desc?'<p class="set-desc">'+esc(d.desc)+'</p>':'')
-    +'<div class="set-foot">'+(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>')+'<button class="ibtn vtrash" type="button" data-act="del-deck-home" data-id="'+esc(d.id)+'" aria-label="Supprimer le set « '+esc(d.title)+' »" title="Supprimer le set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/></svg></button></div></div></article>'}).join('');
-  return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+' · '+pl(nf,'favori')+'</p></div>'
+    +(d.desc?'<p class="set-desc">'+esc(d.desc)+'</p>':'')+accChips(deckAcc(d),DB_SECTIONS.d)
+    +'<div class="set-foot">'+'<span class="dbtile-acts"><button class="btn sm" type="button" data-act="db-acc" data-k="d" data-id="'+esc(d.id)+'">Accès</button></span>'+'<button class="ibtn vtrash" type="button" data-act="del-deck-home" data-id="'+esc(d.id)+'" aria-label="Supprimer le set « '+esc(d.title)+' »" title="Supprimer le set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/></svg></button></div></div></article>'}).join('');
+  return '<section class="hero"><div><h1>'+(isDatabasis?'Sets de flashcards':'Mes sets')+'</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+' · '+pl(nf,'favori')+'</p></div>'
    +'<div class="row-btns home-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button>'
-   +(cardReader?'':'<button class="btn qtoggle" type="button" data-act="quiz-toggle" aria-pressed="'+prefs.quiz+'" title="Coché : toucher un set lance le Quiz. Décoché : les cartes."><svg class="qbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path class="qcheck" d="M8 12.5l3 3 5.5-6"/></svg>Quiz</button>')
+   +(cardReader||isDatabasis?'':'<button class="btn qtoggle" type="button" data-act="quiz-toggle" aria-pressed="'+prefs.quiz+'" title="Coché : toucher un set lance le Quiz. Décoché : les cartes."><svg class="qbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path class="qcheck" d="M8 12.5l3 3 5.5-6"/></svg>Quiz</button>')
    +impMenu()+'<button class="btn" type="button" data-act="export-pick">Exporter</button></div></section>'
-   +'<div class="grid">'+tiles+'</div>'
+   +dbBar('d')+'<div class="grid">'+(tiles||'<p class="muted">Aucun set de flashcards pour '+esc(ACC_NAME[ui.dbFor]||'')+'.</p>')+'</div>'
    +'<p class="foot-note">'+(mode==='db'?'Tes sets sont privés et suivent ton compte Claude d’un appareil à l’autre. Tu peux aussi glisser un fichier CSV n’importe où sur la page.':((()=>{try{return Sync.on()}catch(e){return false}})()?'Tes sets sont synchronisés avec ton compte Google sur tous tes appareils. Astuce : glisse un fichier CSV n’importe où sur la page pour l’importer.':'Tes sets sont enregistrés dans ce navigateur.'+(isMemoris?' Connecte-toi avec Google pour les retrouver sur tous tes appareils.':'')+' Astuce : glisse un fichier CSV n’importe où sur la page pour l’importer.'))+'</p>';
 }
 function avail(id){const cs=M.by.get(id)||[];const dist=k=>new Set(cs.map(c=>qAns(c[k])).filter(Boolean).map(t=>simp(t,true))).size;const ans=prefs.dir==='fb'?['b']:prefs.dir==='bf'?['f']:['b','f'];
   return {flip:cs.length>0,quiz:ans.some(k=>dist(k)>=2)}}
 function vDeck(){
   const d=M.deck.get(ui.deckId);if(!d){ui.view='home';return vHome()}
-  const cs=M.by.get(d.id)||[],n=cs.length,fv=favs(d.id).length,w=sys.writable;
+  const cs=M.by.get(d.id)||[],n=cs.length,fv=favs(d.id).length,w=sys.writable&&isDatabasis;
   const seg=(act,v,cur,label)=>'<button type="button" data-act="'+act+'" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+label+'</button>';
   const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
   return '<p class="crumb"><button class="btn ghost sm" type="button" data-act="home">← Mes sets</button></p>'
   +'<section class="deck-head"><div class="dh-t"><p class="mono">Set · '+pl(n,'carte')+'</p>'
   +'<h1>'+(w?'<button class="ttl" type="button" data-act="ttl-edit" title="Toucher pour renommer le set" aria-label="Renommer le set « '+esc(d.title)+' »">'+esc(d.title)+'<span class="pen" aria-hidden="true">'+PEN+'</span></button>':esc(d.title))+'</h1>'
-  +(w?'<p class="sub"><button class="dsc'+(d.desc?'':' ph')+'" type="button" data-act="desc-edit" title="Toucher pour modifier la description">'+(d.desc?esc(d.desc):'Ajouter une description')+'</button></p>':(d.desc?'<p class="sub">'+esc(d.desc)+'</p>':''))+'</div></section>'
+  +(w?'<p class="sub"><button class="dsc'+(d.desc?'':' ph')+'" type="button" data-act="desc-edit" title="Toucher pour modifier la description">'+(d.desc?esc(d.desc):'Ajouter une description')+'</button></p>':(d.desc?'<p class="sub">'+esc(d.desc)+'</p>':''))+(isDatabasis?accChips(deckAcc(d),DB_SECTIONS.d)+'<p><button class="btn sm" type="button" data-act="db-acc" data-k="d" data-id="'+esc(d.id)+'">Accès et langue</button></p>':'')+'</div></section>'
   +(ui.notice?'<p class="note" role="alert">'+esc(ui.notice)+'</p>':'')
-  +'<div class="add-row"><button class="btn primary add-big" type="button" data-act="add-card"'+dis()+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter une carte</button><button class="btn" type="button" data-act="import"'+dis()+'>Importer</button></div>'
+  +'<div class="add-row"><button class="btn primary add-big" type="button" data-act="add-card"'+dis()+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter une carte</button>'+(isDatabasis?'<button class="btn" type="button" data-act="import"'+dis()+'>Importer</button>':'')+'</div>'
   +(cardReader&&n?'<div class="row-btns"><button class="btn primary" type="button" data-act="start" data-mode="flip">'+(ui.scope==='fav'?'Réviser mes favoris':'Réviser ce set')+'</button></div>':'')
   +'<section aria-labelledby="cd-h"><div class="cards-tools"><h2 id="cd-h" class="cards-h">'+(ui.scope==='fav'?'Favoris':'Cartes')+'<span class="count-n">'+(ui.scope==='fav'?fv:n)+'</span></h2>'
   +(fv?'<div class="seg" role="group" aria-label="Cartes affichées">'+seg('scope','all',ui.scope,'Toutes')+seg('scope','fav',ui.scope,'Favoris ('+fv+')')+'</div>':'')+'</div>'
@@ -1653,9 +1748,9 @@ function cur(){const s=session;if(!s.cur||s.cur.i!==s.i)s.cur={i:s.i,on:false,re
 /* Memoris : une séance mélangée ou un seul set. Le bouton de cartes empilées ouvre la gestion des sets. */
 let cardExpanded=false,cardNative=false;
 /* ===== Languis : Data, la base de tes sets (flashcards et vidéos), avec la langue de chaque set ===== */
-function ldGo(){if(typeof FV!=='undefined'&&FV.on)feedTeardown();ui.view='ldata';ui.notice='';session=null;render({top:true})}
+function ldGo(){location.assign(dbUrl(appId))}
 /* Le + des sections Vidéos et Flashcards mène au + du set regardé, dans Data. */
-function ldTarget(k,id){ldGo();setTimeout(()=>{const b=(id&&document.querySelector('.ld-add[data-k="'+k+'"][data-id="'+CSS.escape(id)+'"]'))||document.querySelector('.ld-block[data-k="'+k+'"]');if(!b)return;
+function ldTarget(k,id){if(k==='v'){lrAdd(false);return}const d=id&&M.deck.get(id);if(d){if(sys.writable)cardDialog(id,null);return}ldGo();return;setTimeout(()=>{const b=(id&&document.querySelector('.ld-add[data-k="'+k+'"][data-id="'+CSS.escape(id)+'"]'))||document.querySelector('.ld-block[data-k="'+k+'"]');if(!b)return;
   b.scrollIntoView({block:'center',behavior:'smooth'});if(b.matches('.ld-add')){try{b.focus({preventScroll:true})}catch(e){}b.classList.remove('ping');void b.offsetWidth;b.classList.add('ping');setTimeout(()=>b.classList.remove('ping'),2600)}},60)}
 function ldLangSel(k,x){const v=x.lang||'';const g=guessLang(x.title);
   return '<label class="ld-lang" title="Langue du set"><i class="ld-flag">'+FLAG[setLang(x)||'xx']+'</i><span class="sr">Langue de « '+esc(x.title)+' »</span><select data-ld-lang data-k="'+k+'" data-id="'+esc(x.id)+'">'
@@ -1707,7 +1802,7 @@ document.addEventListener('fullscreenchange',()=>{
 function cardStories(s,c){
   const label=cardExpanded?'Quitter le plein écran':'Plein écran';
   let html='<div class="card-head">'+memoHome+
-    '<button type="button" class="lr-action" data-act="home" title="Mes sets · Ajouter ou importer" aria-label="Gérer et ajouter des sets">'+lrIcons.sets+'</button>'+
+    '<button type="button" class="lr-action" data-act="home" title="Mes sets · Modifier ou ajouter des cartes" aria-label="Mes sets">'+lrIcons.sets+'</button>'+
     '<h1>'+esc(M.deck.get(c.deck)?.title||'Flashcards')+'</h1>'+
     '<button type="button" class="lr-action" data-act="card-screen" aria-label="'+label+'" title="'+label+'">'+(cardExpanded?ICV.exitfs:lrIcons.grow)+'</button></div>'+
     '<nav class="lr-sets" aria-label="Sets de flashcards"><button class="lr-story" type="button" data-act="card-all" aria-pressed="'+(!s.deckId&&!s.lang)+'"><i>'+ICV.shuffle+'</i><span>Tous</span></button>'
@@ -1719,7 +1814,7 @@ function cardStories(s,c){
     const art='<span>'+esc(initials)+'</span>'+(src?'<img data-story loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(src)+'">':'');
     html+='<button type="button" class="lr-story" data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+art+'</i><span>'+esc(d.title)+'</span></button>';
   }
-  return html+'<button type="button" class="lr-story add" data-act="new-deck"'+dis()+'><i>'+ICV.plus+'</i><span>'+(isLanguis?'Ajouter':'Nouveau')+'</span></button></nav>';
+  return html+'<button type="button" class="lr-story add" data-act="add-cur"'+dis()+' title="Ajouter une carte au set regardé"><i>'+ICV.plus+'</i><span>Ajouter</span></button></nav>';
 }
 function cardActions(s,k){
   const arrow=(prev)=>'<button type="button" class="lr-action" data-act="'+(prev?'card-prev':'card-next')+'" aria-label="Carte '+(prev?'précédente':'suivante')+'"'+(prev&&!s.i?' disabled':'')+'>'+lrIcons.arrow+'</button>';
@@ -1830,7 +1925,7 @@ function render(o){o=o||{};clearTimeout(rq);rq=0;
   paintTop();
   if(ui.view==='aedit'&&!o.force&&document.getElementById('aedit')){paintNav();return}
   if(ui.view!=='feed'&&FV.on)feedTeardown();
-  let h;if(!sys.ready)h=vLoading();else if(isArtis&&ui.view==='art')h=artPage();else if(ui.view==='study'&&session)h=vStudy();else if(ui.view==='deck')h=vDeck();else if(ui.view==='vhome')h=vVHome();else if(ui.view==='vset')h=vVSet();else if(ui.view==='feed'&&(FV.ids.length||reels()))h=vFeed();else if(isLanguis&&ui.view==='ldata')h=vLData();else if(ui.view==='ahome')h=vAHome();else if(ui.view==='article'&&AM.byId.has(ui.artId))h=vArticle();else if(ui.view==='aedit'&&AE.on)h=vAEdit();else if(ui.view==='article'||ui.view==='aedit'){ui.view='ahome';h=vAHome()}else{ui.view='home';h=vHome()}
+  let h;if(!sys.ready)h=vLoading();else if(isArtis&&ui.view==='art')h=artPage();else if(ui.view==='study'&&session)h=vStudy();else if(ui.view==='deck')h=vDeck();else if(ui.view==='vhome')h=vVHome();else if(ui.view==='vset')h=vVSet();else if(ui.view==='feed'&&(FV.ids.length||reels()))h=vFeed();else if(isLanguis&&ui.view==='ldata')h=vLData();else if(isDatabasis&&ui.view==='dbwk')h=vDbWk();else if(ui.view==='ahome')h=vAHome();else if(ui.view==='article'&&AM.byId.has(ui.artId))h=vArticle();else if(ui.view==='aedit'&&AE.on)h=vAEdit();else if(ui.view==='article'||ui.view==='aedit'){ui.view='ahome';h=vAHome()}else{ui.view='home';h=vHome()}
   const row=app.querySelector('.card-reader .lr-sets'),offset=row?.scrollLeft||0;
   if(cardExpanded&&(ui.view!=='study'||!session||session.i>=session.queue.length))cardFullscreen(false);
   if(cardReader&&ui.view!=='study')hintIndex=null;
@@ -2051,10 +2146,11 @@ function deckDialog(d,draft){
   openDlg('<form class="dlg" id="deckf" novalidate><h2>'+(d?'Modifier le set':'Nouveau set')+'</h2>'
    +'<div class="field"><label class="f" for="dk-t">Titre</label><input id="dk-t" type="text" maxlength="120" value="'+esc(t)+'" placeholder="Ex. Verbes irréguliers anglais"></div>'
    +'<div class="field"><label class="f" for="dk-d">Description <span class="muted">(facultatif)</span></label><textarea id="dk-d" rows="3" maxlength="400">'+esc(ds)+'</textarea></div>'
+   +(isDatabasis&&!d?accFields(DB_SECTIONS.d,ui.dbFor==='languis'?['languis:flashcards']:['memoris:flashcards']):'')
    +'<p class="err" id="dk-e" role="alert"></p><div class="actions"><button class="btn" type="button" data-close>Annuler</button><button class="btn primary" type="submit">'+(d?'Enregistrer':'Créer le set')+'</button></div></form>',null,d?'Modifier le set':'Nouveau set');
   dlgState={type:'deck',id:d?d.id:null};$('#dk-t').focus();
   $('#deckf').onsubmit=e=>{e.preventDefault();const tt=$('#dk-t').value.trim(),dd=$('#dk-d').value.trim();if(!tt){$('#dk-e').textContent='Donne un titre à ton set.';$('#dk-t').focus();return}
-    if(d){S.updateDeck(d.id,{title:tt,desc:dd});dlg.close();toast('Set modifié.')}else{const id=S.createDeck(tt,dd);dlg.close();go('deck',id)}};
+    if(d){S.updateDeck(d.id,{title:tt,desc:dd});dlg.close();toast('Set modifié.')}else{const acc=isDatabasis?readAcc(dlg):null;const id=S.createDeck(tt,dd);if(acc)S.updateDeck(id,{access:acc});dlg.close();go('deck',id)}};
 }
 
 /* Panneau de recherche d'images (cartes et articles). o.add(v) ajoute l'image et renvoie true ; o.full() dit si la limite est atteinte. */
@@ -2527,7 +2623,7 @@ document.addEventListener('click',async e=>{
     case 'card-next':swipeTo(1);break;
     case 'card-hint':cardHint();break;
     case 'card-hide':cur().opts=null;render({focus:true});break;
-    case 'open':{const id=el.dataset.id,dk=M.deck.get(id);if(cardReader){openCards(id);break}if(!(M.by.get(id)||[]).length){go('deck',id);break}
+    case 'open':{const id=el.dataset.id,dk=M.deck.get(id);if(isDatabasis){go('deck',id);break}if(cardReader){openCards(id);break}if(!(M.by.get(id)||[]).length){go('deck',id);break}
       const qm=prefs.quiz;if(qm&&!avail(id).quiz){toast('Quiz impossible pour « '+(dk?dk.title:'ce set')+' » : il faut au moins 2 réponses différentes écrites en texte.');break}
       ui.deckId=id;ui.scope='all';ui.q='';ui.limit=200;ui.studyFrom='home';launch(qm?'quiz':'flip');if(ui.view!=='study'){ui.notice='';go('home')}}break;
     case 'quiz-toggle':prefs.quiz=!prefs.quiz;savePrefs();el.setAttribute('aria-pressed',String(prefs.quiz));toast(prefs.quiz?'Mode Quiz : touche un set pour lancer le quiz.':'Mode Cartes : touche un set pour réviser ses cartes.');break;
@@ -2536,9 +2632,16 @@ document.addEventListener('click',async e=>{
     case 'desc-edit':inlineEdit(el,'desc');break;
     case 'open-list':go('deck',el.dataset.id);break;
     case 'del-deck-home':{const x=M.deck.get(el.dataset.id);if(x&&await confirmBox('Supprimer « '+x.title+' » et ses '+pl((M.by.get(x.id)||[]).length,'carte')+' ? C’est définitif.')){if(await S.deleteDeck(x.id))toast('Set supprimé.')}}break;
-    case 'new-deck':if(isLanguis&&el.closest('.card-reader')){const it=session&&session.queue[session.i],c=it&&M.cards.get(it.c);ldTarget('d',c?c.deck:session?.deckId);break}if(sys.writable)deckDialog(null);break;
+    case 'new-deck':if(!isDatabasis){location.assign(dbUrl(appId));break}if(sys.writable)deckDialog(null);break;
+    case 'add-cur':{const it=session&&session.queue[session.i],c=it&&M.cards.get(it.c),id=session?.deckId||(c&&c.deck);if(id&&M.deck.get(id)){if(sys.writable)cardDialog(id,null)}else dbPickDeck()}break;
+    case 'add-to':if(M.deck.get(el.dataset.id)&&sys.writable)cardDialog(el.dataset.id,null);break;
+    case 'db-acc':dbAccDialog(el.dataset.k,el.dataset.id);break;
+    case 'db-merge':dbMergeDialog(el.dataset.k);break;
+    case 'db-for':ui.dbFor=el.dataset.v||'';try{localStorage.setItem(appKey('db-for'),ui.dbFor)}catch(e){}render();break;
+    case 'db-wk-acc':dbWkAccDialog(el.dataset.id);break;
+    case 'db-wk-copy':dbWkCopy(el.dataset.id);break;
     case 'sample':if(sys.writable)makeSample();break;
-    case 'import':if(sys.writable)importDialog(ui.view==='deck'?ui.deckId:null);break;
+    case 'import':if(!isDatabasis){location.assign(dbUrl(appId));break}if(sys.writable)importDialog(ui.view==='deck'?ui.deckId:null);break;
     case 'edit-deck':if(d)deckDialog(d);break;
     case 'export':if(d)exportDialog(d);break;
     case 'export-all':exportAll(el);break;
@@ -2580,7 +2683,7 @@ document.addEventListener('keydown',e=>{
 });
 const filesIn=e=>e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files');
 document.addEventListener('dragover',e=>{if(filesIn(e))e.preventDefault()});
-document.addEventListener('drop',e=>{if(!filesIn(e)||e.defaultPrevented)return;e.preventDefault();if(document.querySelector('dialog[open]')||!sys.writable||ui.view==='study'||ui.view==='aedit')return;const f=e.dataTransfer.files[0];if(!f)return;
+document.addEventListener('drop',e=>{if(!filesIn(e)||e.defaultPrevented)return;e.preventDefault();if(!isDatabasis&&ui.view!=='vset'){toast('Importe tes cartes dans Databasis.');return}if(document.querySelector('dialog[open]')||!sys.writable||ui.view==='study'||ui.view==='aedit')return;const f=e.dataTransfer.files[0];if(!f)return;
   if(ui.sec==='articles'){const fl=Array.from(e.dataTransfer.files).filter(x=>!isImgFile(x));if(fl.length)aImportFiles(fl);else toast('Pour ajouter une image, ouvre l’article avec le crayon, puis dépose-la dans le texte.');return}
   if(ui.sec==='videos'){toast('Ouvre un set de vidéos pour y déposer tes extraits.');return}
   if(/\.(csv|tsv|txt|zip)$/i.test(f.name)||/^text\//.test(f.type))importDialog(ui.view==='deck'?ui.deckId:null,f);else toast(isImgFile(f)?'Pour ajouter une image à une carte, ouvre la carte avec le crayon, puis dépose l’image dans la fenêtre.':'Dépose un fichier CSV ou ZIP pour l’importer.')});
@@ -2634,9 +2737,10 @@ addEventListener('focus',()=>Upd.check());setInterval(()=>{if(document.visibilit
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const DECK_APP=isLanguis?'languis':'memoris';
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
-  on(){return cardReader&&!!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
-  blank(){return {uid:null,cD:null,cC:null,dD:{},dC:{},tD:{},tC:{},ip:{},hp:{}}},
-  async loadMeta(){let m=null;try{if(IDB.db)m=await IDB.get('sync')}catch(e){}this.meta=Object.assign(this.blank(),isObj(m)?m:{})},
+  on(){return (cardReader||isDatabasis)&&!!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
+  blank(){return {v:2,uid:null,cD:null,cC:null,dD:{},dC:{},tD:{},tC:{},ip:{},hp:{}}},
+  // v:2 = sets lus selon leurs accès (Databasis) : une fois, tout relire depuis le début.
+  async loadMeta(){let m=null;try{if(IDB.db)m=await IDB.get('sync')}catch(e){}this.meta=Object.assign(this.blank(),isObj(m)?m:{});if(this.meta.v!==2){this.meta.cD=null;this.meta.cC=null;this.relink=true}},
   saveMeta(){clearTimeout(this.mt);this.mt=setTimeout(()=>{try{if(IDB.db)IDB.set('sync',this.meta)}catch(e){}},0)},
   mark(k,id){if(!this.on())return;const m=this.meta;if(k==='d'){m.dD[id]=++this.gen;delete m.tD[id]}else if(k==='c'){m.dC[id]=++this.gen;delete m.tC[id]}else if(k==='td'){m.tD[id]=++this.gen;delete m.dD[id]}else{m.tC[id]=++this.gen;delete m.dC[id]}this.saveMeta();this.soon(1200)},
   soon(ms){clearTimeout(this.t);this.t=setTimeout(()=>this.run(),ms||0)},
@@ -2679,13 +2783,13 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
       return;
     }
     this.busy=true;this.state='busy';this.paint();
-    try{if(hasReels){await lcSync();if(isLanguis)await this.cardsRun();this.state='ok';this.err='';this.last=Date.now();return}await this.cardsRun();for(const h of this.hooks)await h.run();this.state='ok';this.err='';this.last=Date.now()}
+    try{if(hasReels){await VSync.run();if(isArtis)await artStateSync();await WKA.pull().catch(()=>{});if(isLanguis)await this.cardsRun();lcRefresh();this.state='ok';this.err='';this.last=Date.now();return}await this.cardsRun();for(const h of this.hooks)await h.run();this.state='ok';this.err='';this.last=Date.now()}
     catch(e){this.state=navigator.onLine?'error':'offline';this.err=e&&(e.message||e.error_description)||String(e);
       if(e&&(e.status===401||/JWT|refresh token/i.test(this.err))){try{const r=await this.sb.auth.getSession();if(!r||!r.data||!r.data.session){this.user=null;this.state='out'}}catch(x){}}}
     finally{this.busy=false;this.saveMeta();this.paint();if(this.again){this.again=false;this.soon(200)}else if(this.state==='error')this.soon(30000)}},
   // Sets de flashcards : Memoris et Languis partagent les tables decks et cards, chaque ligne porte son appli.
   async cardsRun(){const m=this.meta;await L.flush();
-    if(this.linking||(isLanguis&&!m.dk)){await this.pull(true);if(isLanguis)await this.claim();this.linking=false;m.dk=1}
+    if(this.linking||this.relink||(isLanguis&&!m.dk)){await this.pull(true);this.linking=false;this.relink=false;m.dk=1;m.v=2}
     await this.push();await this.pull(false)},
   // Un set de Languis qui porterait l'identifiant d'un set de Memoris reçoit un nouvel identifiant avant l'envoi.
   async claim(){const m=this.meta,ids=Object.keys(m.dD),cids=Object.keys(m.dC),taken=new Set();
@@ -2702,7 +2806,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
   async downImg(path){const r=await this.sb.storage.from('images').download(path);if(r.error)throw r.error;return await blobToData(r.data)},
   async push(){const m=this.meta,uid=this.user.id,W=this.where();
     const snapD=Object.assign({},m.dD),snapTD=Object.assign({},m.tD),snapC=Object.assign({},m.dC),snapTC=Object.assign({},m.tC);
-    const dr=[];for(const id in snapD){const d=L.d(id);if(!d){delete m.dD[id];continue}dr.push({user_id:uid,id,app:DECK_APP,lang:okLang(d.lang),title:d.title,descr:d.desc||'',created:d.created||0,touched:d.touched||0,deleted:false})}
+    const dr=[];for(const id in snapD){const d=L.d(id);if(!d){delete m.dD[id];continue}dr.push({user_id:uid,id,app:DECK_APP,lang:okLang(d.lang),access:okAccess(d.access,DEF_DECK_ACC),title:d.title,descr:d.desc||'',created:d.created||0,touched:d.touched||0,deleted:false})}
     for(const id in snapTD)dr.push({user_id:uid,id,app:DECK_APP,title:'',descr:'',created:0,touched:0,deleted:true});
     for(let i=0;i<dr.length;i+=200){const r=await this.sb.from('decks').upsert(dr.slice(i,i+200),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in snapD)if(m.dD[id]===snapD[id])delete m.dD[id];for(const id in snapTD)if(m.tD[id]===snapTD[id])delete m.tD[id];
@@ -2714,20 +2818,24 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     for(let i=0;i<cr.length;i+=100){const r=await this.sb.from('cards').upsert(cr.slice(i,i+100),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in snapC)if(m.dC[id]===snapC[id])delete m.dC[id];for(const id in snapTC)if(m.tC[id]===snapTC[id])delete m.tC[id]},
   async fetchAll(table,cols,cur){const out=[];const since=cur?new Date(Date.parse(cur)-5000).toISOString():null;let from=0;
-    for(;;){let q=this.sb.from(table).select(cols).order('updated_at',{ascending:true}).order('id',{ascending:true}).range(from,from+499);if(table==='clips')q=q.neq('vset','languis-v1').neq('vset','artis-v1');if(isLanguis&&(table==='decks'||table==='cards'))q=q.eq('app','languis');if(since)q=q.gt('updated_at',since);
+    for(;;){let q=this.sb.from(table).select(cols).order('updated_at',{ascending:true}).order('id',{ascending:true}).range(from,from+499);if(table==='clips')q=q.neq('vset','languis-v1').neq('vset','artis-v1');if(since)q=q.gt('updated_at',since);
       const r=await q;if(r.error)throw r.error;out.push(...r.data);if(r.data.length<500)break;from+=500}
     return out},
-  async pull(link){const m=this.meta;let ch=false;const seenD=new Set(),seenC=new Set();
-    const ds=await this.fetchAll('decks','id,app,lang,title,descr,created,touched,deleted,updated_at',link?null:m.cD);
-    const cs=await this.fetchAll('cards','id,app,deck,data,deleted,updated_at',link?null:m.cC);
+  async fetchIn(table,cols,col,ids){const out=[];for(let i=0;i<ids.length;i+=40){const part=ids.slice(i,i+40);for(let from=0;;from+=500){const r=await this.sb.from(table).select(cols).in(col,part).order('updated_at',{ascending:true}).order('id',{ascending:true}).range(from,from+499);if(r.error)throw r.error;out.push(...r.data);if(r.data.length<500)break}}return out},
+  async pull(link){const m=this.meta;let ch=false;const seenD=new Set(),seenC=new Set(),fresh=[];
+    const ds=await this.fetchAll('decks','id,app,lang,access,title,descr,created,touched,deleted,updated_at',link?null:m.cD);
+    let cs=await this.fetchAll('cards','id,app,deck,data,deleted,updated_at',link?null:m.cC);
     let cD=m.cD,cC=m.cC;
     for(const r of ds){seenD.add(r.id);if(!cD||r.updated_at>cD)cD=r.updated_at;if(m.dD[r.id]||m.tD[r.id])continue;const d=L.d(r.id);
-      if(r.deleted||(r.app&&r.app!==DECK_APP)){if(d){L.st.decks=L.st.decks.filter(x=>x.id!==r.id);ch=true}continue}
-      const v={title:String(r.title||'Sans titre').slice(0,120),desc:String(r.descr||'').slice(0,400),created:Number(r.created)||0,touched:Number(r.touched)||0,lang:okLang(r.lang)};
-      if(!d){L.st.decks.push(Object.assign({id:r.id},v,{cards:[]}));ch=true}else if(d.title!==v.title||d.desc!==v.desc||d.created!==v.created||d.touched!==v.touched||okLang(d.lang)!==v.lang){Object.assign(d,v);ch=true}}
+      const acc=okAccess(r.access,[(r.app==='languis'?'languis':'memoris')+':flashcards']);
+      if(r.deleted||!(isDatabasis||acc.includes(DECK_SEC))){if(d){L.st.decks=L.st.decks.filter(x=>x.id!==r.id);ch=true}continue}
+      const v={title:String(r.title||'Sans titre').slice(0,120),desc:String(r.descr||'').slice(0,400),created:Number(r.created)||0,touched:Number(r.touched)||0,lang:okLang(r.lang),access:acc};
+      if(!d){L.st.decks.push(Object.assign({id:r.id},v,{cards:[]}));ch=true;if(!link)fresh.push(r.id)}else if(d.title!==v.title||d.desc!==v.desc||d.created!==v.created||d.touched!==v.touched||okLang(d.lang)!==v.lang||JSON.stringify(d.access||null)!==JSON.stringify(acc)){Object.assign(d,v);ch=true}}
+    // Un set qui vient d’être ouvert à cette appli : ses cartes ont pu être lues avant, quand il était masqué.
+    if(fresh.length){const more=await this.fetchIn('cards','id,app,deck,data,deleted,updated_at','deck',fresh);const ids=new Set(cs.map(r=>r.id));cs=cs.concat(more.filter(r=>!ids.has(r.id)))}
     let W=this.where();
     for(const r of cs){seenC.add(r.id);if(!cC||r.updated_at>cC)cC=r.updated_at;if(m.dC[r.id]||m.tC[r.id])continue;const w=W.get(r.id);
-      if(r.deleted||!isObj(r.data)||(r.app&&r.app!==DECK_APP)){if(w){w.d.cards=w.d.cards.filter(x=>x.id!==r.id);W.delete(r.id);ch=true}continue}
+      if(r.deleted||!isObj(r.data)){if(w){w.d.cards=w.d.cards.filter(x=>x.id!==r.id);W.delete(r.id);ch=true}continue}
       const d=L.d(r.deck);if(!d)continue;const data=clone(r.data);
       for(const k of ['f','b']){const s=isObj(data[k])?data[k]:(data[k]={});const p=typeof s.img==='string'&&s.img.startsWith('sb:')?s.img.slice(3):'';const key=r.id+'.'+k;
         if(!p){if(!isUrl(s.img)&&!isWikiImg(s.img))s.img='';delete m.ip[key];continue}
@@ -2749,7 +2857,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     }}
 };
 {const _cd=S.createDeck,_ud=S.updateDeck,_dd=S.deleteDeck,_ac=S.addCards,_uc=S.updateCard,_dc=S.deleteCard;
-  S.createDeck=function(t,ds){const id=_cd.call(S,t,ds);Sync.mark('d',id);return id};
+  S.createDeck=function(t,ds){const id=_cd.call(S,t,ds);if(isDatabasis){const d=L.d(id);if(d&&!d.access){d.access=[ui.dbFor==='languis'?'languis:flashcards':'memoris:flashcards'];L.save();L.model()}}Sync.mark('d',id);return id};
   S.updateDeck=function(id,p){const r=_ud.call(S,id,p);Sync.mark('d',id);return r};
   S.deleteDeck=async function(id){const ids=(M.by.get(id)||[]).map(c=>c.id);const r=await _dd.call(S,id);if(r){ids.forEach(c=>Sync.mark('tc',c));Sync.mark('td',id)}return r};
   S.addCards=function(deckId,list){const d=L.d(deckId),before=new Set(d?d.cards.map(c=>c.id):[]);const r=_ac.call(S,deckId,list);const d2=L.d(deckId);if(d2){for(const c of d2.cards)if(!before.has(c.id))Sync.mark('c',c.id);Sync.mark('d',deckId)}return r};
@@ -2875,7 +2983,7 @@ function vClip(x,id,set,i){x=isObj(x)?x:{};const src=vSrc(x.src);if(!src)return 
 function vData(c){const s=c.src,src=s.k==='pic'?{k:'pic',q:s.q,u:s.u}:s.k==='txt'?{k:'txt',x:s.x}:s.k==='yt'?Object.assign({k:'yt',id:s.id,s:s.s,e:s.e},s.w&&s.h?{w:s.w,h:s.h}:{}):{k:'file',path:s.path,mime:s.mime,size:s.size,dur:s.dur,w:s.w,h:s.h};const b={t:c.b.t};if(c.b.r)b.r=c.b.r;
   return {src,title:c.title,b,fav:!!c.fav,c:c.c,o:c.o,poster:c.poster}}
 function vUpgrade(raw){const out={v:1,sets:[],clips:[]};if(!isObj(raw))return out;const ids=new Set();
-  (Array.isArray(raw.sets)?raw.sets:[]).forEach(s=>{if(!isObj(s)||!okId(s.id)||ids.has(s.id))return;ids.add(s.id);const created=Number(s.created)||Date.now();out.sets.push({id:s.id,title:String(s.title||'Sans titre').slice(0,120),desc:String(s.desc||'').slice(0,400),created,touched:Number(s.touched)||created,lang:okLang(s.lang)})});
+  (Array.isArray(raw.sets)?raw.sets:[]).forEach(s=>{if(!isObj(s)||!okId(s.id)||ids.has(s.id))return;ids.add(s.id);const created=Number(s.created)||Date.now();out.sets.push({id:s.id,title:String(s.title||'Sans titre').slice(0,120),desc:String(s.desc||'').slice(0,400),created,touched:Number(s.touched)||created,lang:okLang(s.lang),...(Array.isArray(s.access)?{access:okAccess(s.access)}:{})})});
   const seen=new Set();(Array.isArray(raw.clips)?raw.clips:[]).forEach((c,i)=>{if(!isObj(c)||!okId(c.id)||seen.has(c.id)||!ids.has(c.set))return;const n=vClip(c,c.id,c.set,i);if(n){seen.add(c.id);out.clips.push(n)}});
   return out}
 
@@ -2895,7 +3003,7 @@ function vChanged(){if(ui.view==='feed')feedRefresh();else if(ui.view==='vhome'|
 function vForgetLocal(c){if(!c||c.src.k!=='file')return;vBlobDel('vblob:'+c.id);if(c.src.path)VC.del(c.src.path)}
 function vDropRemote(p){if(!p)return;if(VSync.on()&&!VSync.meta.rm.includes(p)){VSync.meta.rm.push(p);VSync.saveMeta()}VC.del(p)}
 var VS={
-  createSet(title,desc){const id=rid(),now=Date.now();V.st.sets.unshift({id,title,desc,created:now,touched:now});V.save();V.model();VSync.mark('s',id);return id},
+  createSet(title,desc){const id=rid(),now=Date.now();V.st.sets.unshift(Object.assign({id,title,desc,created:now,touched:now},isDatabasis?{access:[ui.dbFor==='languis'?'languis:videos':ui.dbFor==='artis'?'artis:instart':'memoris:videos']}:{}));V.save();V.model();VSync.mark('s',id);return id},
   updateSet(id,p){const s=V.set(id);if(!s)return;Object.assign(s,p);V.save();V.model();VSync.mark('s',id)},
   touchSet(id){const s=V.set(id);if(!s)return;s.touched=Date.now();V.save();V.model(true);VSync.mark('s',id)},
   deleteSet(id){const cs=V.st.clips.filter(c=>c.set===id);V.st.clips=V.st.clips.filter(c=>c.set!==id);V.st.sets=V.st.sets.filter(s=>s.id!==id);V.save();V.model();
@@ -2909,8 +3017,9 @@ var VS={
 };
 
 var VSync={meta:null,gen:0,up:null,
-  blank(){return {uid:null,cS:null,cC:null,dS:{},dC:{},tS:{},tC:{},rm:[]}},
-  async loadMeta(){let m=null;try{if(IDB.db)m=await IDB.get('vsync')}catch(e){}this.meta=Object.assign(this.blank(),isObj(m)?m:{});if(!Array.isArray(this.meta.rm))this.meta.rm=[]},
+  blank(){return {v:2,uid:null,cS:null,cC:null,dS:{},dC:{},tS:{},tC:{},rm:[]}},
+  // v:2 = Languis et Artis lisent aussi les tables vsets et clips, selon les accès de chaque set.
+  async loadMeta(){let m=null;try{if(IDB.db)m=await IDB.get('vsync')}catch(e){}this.meta=Object.assign(this.blank(),isObj(m)?m:{});if(!Array.isArray(this.meta.rm))this.meta.rm=[];if(this.meta.v!==2){this.meta.cS=null;this.meta.cC=null;this.relink=true}},
   saveMeta(){clearTimeout(this.mt);this.mt=setTimeout(()=>{try{if(IDB.db)IDB.set('vsync',this.meta)}catch(e){}},0)},
   on(){return !!(Sync.sb&&Sync.user&&this.meta&&this.meta.uid===Sync.user.id)},
   mark(k,id){if(!this.on()&&!(hasReels&&this.meta?.uid))return;const m=this.meta,g=++this.gen;
@@ -2918,13 +3027,13 @@ var VSync={meta:null,gen:0,up:null,
     this.saveMeta();if(hasReels)lcPaint();Sync.soon(1200)},
   reset(){if(!this.meta)return;Object.assign(this.meta,this.blank());this.saveMeta()},
   async run(){if(!Sync.user||!Sync.sb||!this.meta||!V.ready)return;let link=false;
-    if(this.meta.uid!==Sync.user.id){Object.assign(this.meta,this.blank(),{uid:Sync.user.id});link=true}
-    try{if(link)await this.pull(true);await this.push();await this.pull(false)}finally{this.saveMeta()}},
+    if(this.meta.uid!==Sync.user.id){Object.assign(this.meta,this.blank(),{uid:Sync.user.id});link=true}else if(this.relink)link=true;
+    try{if(link){await this.pull(true);this.relink=false;this.meta.v=2}await this.push();await this.pull(false)}finally{this.saveMeta()}},
   async push(){const m=this.meta,uid=Sync.user.id,sb=Sync.sb;
     if(m.rm.length){const ps=m.rm.slice(0,100);try{const r=await sb.storage.from('videos').remove(ps);if(!r.error)m.rm=m.rm.filter(p=>!ps.includes(p))}catch(e){}}
     const sD=Object.assign({},m.dS),sT=Object.assign({},m.tS),cD=Object.assign({},m.dC),cT=Object.assign({},m.tC);
-    const sr=[];for(const id in sD){const s=V.set(id);if(!s){delete m.dS[id];continue}sr.push({user_id:uid,id,title:s.title,descr:s.desc||'',created:s.created||0,touched:s.touched||0,deleted:false})}
-    for(const id in sT)sr.push({user_id:uid,id,title:'',descr:'',created:0,touched:0,deleted:true});
+    const sr=[];for(const id in sD){const s=V.set(id);if(!s){delete m.dS[id];continue}sr.push({user_id:uid,id,title:s.title,descr:s.desc||'',created:s.created||0,touched:s.touched||0,lang:okLang(s.lang),access:okAccess(s.access,DEF_VSET_ACC),deleted:false})}
+    for(const id in sT)sr.push({user_id:uid,id,title:'',descr:'',created:0,touched:0,lang:'',access:[],deleted:true});
     for(let i=0;i<sr.length;i+=200){const r=await sb.from('vsets').upsert(sr.slice(i,i+200),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in sD)if(m.dS[id]===sD[id])delete m.dS[id];for(const id in sT)if(m.tS[id]===sT[id])delete m.tS[id];
     const cr=[];let local=false;
@@ -2946,14 +3055,16 @@ var VSync={meta:null,gen:0,up:null,
     for(let i=0;i<cr.length;i+=40){const r=await sb.from('clips').upsert(cr.slice(i,i+40),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in cD)if(m.dC[id]===cD[id])delete m.dC[id];for(const id in cT)if(m.tC[id]===cT[id])delete m.tC[id];
     if(local)V.model()},
-  async pull(link){const m=this.meta;let ch=false;const seenS=new Set(),seenC=new Set();
-    const ss=await Sync.fetchAll('vsets','id,title,descr,created,touched,deleted,updated_at',link?null:m.cS);
-    const cs=await Sync.fetchAll('clips','id,vset,data,deleted,updated_at',link?null:m.cC);
+  async pull(link){const m=this.meta;let ch=false;const seenS=new Set(),seenC=new Set(),fresh=[];
+    const ss=await Sync.fetchAll('vsets','id,title,descr,created,touched,lang,access,deleted,updated_at',link?null:m.cS);
+    let cs=await Sync.fetchAll('clips','id,vset,data,deleted,updated_at',link?null:m.cC);
     let cS=m.cS,cC=m.cC;
     for(const r of ss){seenS.add(r.id);if(!cS||r.updated_at>cS)cS=r.updated_at;if(m.dS[r.id]||m.tS[r.id])continue;const s=V.set(r.id);
-      if(r.deleted){if(s){for(const c of V.st.clips.filter(c=>c.set===r.id))vForgetLocal(c);V.st.clips=V.st.clips.filter(c=>c.set!==r.id);V.st.sets=V.st.sets.filter(x=>x.id!==r.id);ch=true}continue}
-      const v={title:String(r.title||'Sans titre').slice(0,120),desc:String(r.descr||'').slice(0,400),created:Number(r.created)||0,touched:Number(r.touched)||0};
-      if(!s){V.st.sets.push(Object.assign({id:r.id},v));ch=true}else if(s.title!==v.title||s.desc!==v.desc||s.created!==v.created||s.touched!==v.touched){Object.assign(s,v);ch=true}}
+      const acc=okAccess(r.access,['memoris:videos']);
+      if(r.deleted||!(isDatabasis||acc.includes(VSEC))){if(s){for(const c of V.st.clips.filter(c=>c.set===r.id))vForgetLocal(c);V.st.clips=V.st.clips.filter(c=>c.set!==r.id);V.st.sets=V.st.sets.filter(x=>x.id!==r.id);ch=true}continue}
+      const v={title:String(r.title||'Sans titre').slice(0,120),desc:String(r.descr||'').slice(0,400),created:Number(r.created)||0,touched:Number(r.touched)||0,lang:okLang(r.lang),access:acc};
+      if(!s){V.st.sets.push(Object.assign({id:r.id},v));ch=true;if(!link)fresh.push(r.id)}else if(s.title!==v.title||s.desc!==v.desc||s.created!==v.created||s.touched!==v.touched||(s.lang||'')!==v.lang||JSON.stringify(s.access||null)!==JSON.stringify(acc)){Object.assign(s,v);ch=true}}
+    if(fresh.length){const more=await Sync.fetchIn('clips','id,vset,data,deleted,updated_at','vset',fresh);const ids=new Set(cs.map(r=>r.id));cs=cs.concat(more.filter(r=>!ids.has(r.id)))}
     for(const r of cs){seenC.add(r.id);if(!cC||r.updated_at>cC)cC=r.updated_at;if(m.dC[r.id]||m.tC[r.id])continue;const cur=V.clip(r.id);
       if(r.deleted||!isObj(r.data)){if(cur){V.st.clips=V.st.clips.filter(x=>x.id!==r.id);vForgetLocal(cur);ch=true}continue}
       if(!V.set(r.vset))continue;const n=vClip(r.data,r.id,r.vset,0);if(!n)continue;
@@ -2961,9 +3072,10 @@ var VSync={meta:null,gen:0,up:null,
       else{V.st.clips.push(n);ch=true}}
     m.cS=cS;m.cC=cC;
     if(link){for(const s of V.st.sets)if(!seenS.has(s.id))m.dS[s.id]=++this.gen;for(const c of V.st.clips)if(!seenC.has(c.id))m.dC[c.id]=++this.gen}
-    if(ch){V.save();V.model()}}
+    if(ch){V.save();V.model();if(hasReels)lcRefresh()}}
 };
 Sync.hooks.push({run:()=>VSync.run(),reset:()=>VSync.reset()});
+Sync.hooks.push({run:()=>WKA.pull().catch(()=>{}),reset:()=>{}});
 
 /* ===== Outils vidéo ===== */
 function ytParse(u){u=String(u||'').trim();if(!u)return null;if(/^[A-Za-z0-9_-]{11}$/.test(u))return {id:u,t:0};let x;
@@ -3093,27 +3205,28 @@ function vVHome(){
   const back=hasReels?'<button class="btn primary lr-start" data-act="lr-home" type="button">'+ICV.film+'Retour au fil</button>':'';
   return back+vSetLibrary();
 }
-function vSetLibrary(){const sets=VM.sets;
-  if(!sets.length)return '<section class="hero vhero"><div><p class="mono">Extraits vidéos</p><h1>Apprends avec de vraies scènes</h1><p class="sub">Crée un set (par exemple « Anglais »), ajoute des vidéos depuis ton téléphone ou des liens YouTube, puis fais-les défiler comme sur TikTok. Sur chaque vidéo, l’ampoule 💡 cache la traduction que tu as écrite.</p></div>'
+function vSetLibrary(){const sets=isDatabasis?VM.sets.filter(s=>dbForOk(vsetAcc(s))):VM.sets;
+  if(!VM.sets.length&&!isDatabasis)return '<section class="hero vhero"><div><p class="mono">Extraits vidéos</p><h1>Aucun set vidéo</h1><p class="sub">Aucun set vidéo n’est ouvert à '+appName+'. Crée-le ou ouvre-le à cette appli dans Databasis.</p></div><div class="row-btns"><a class="btn primary" href="'+esc(dbUrl(appId))+'">Ouvrir Databasis</a></div></section>'+vFoot();
+  if(!VM.sets.length)return '<section class="hero vhero"><div><p class="mono">Extraits vidéos</p><h1>Apprends avec de vraies scènes</h1><p class="sub">Crée un set (par exemple « Anglais »), ajoute des vidéos depuis ton téléphone ou des liens YouTube, puis fais-les défiler comme sur TikTok. Sur chaque vidéo, l’ampoule 💡 cache la traduction que tu as écrite.</p></div>'
     +'<div class="row-btns"><button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button></div></section>'+vFoot();
   let nc=0,nf=0;for(const c of VM.clip.values()){nc++;if(c.fav)nf++}
   const tiles=sets.map(s=>{const cs=VM.by.get(s.id)||[],fv=cs.filter(c=>c.fav).length,th=cs.map(vThumb).filter(Boolean).slice(0,3);
     return '<article class="set"><div class="set-face paper vtile"><button class="tile-edit" type="button" data-act="vlist" data-id="'+esc(s.id)+'" aria-label="Modifier « '+esc(s.title)+' » (liste des extraits)" title="Liste des extraits">'+ICV.edit+'</button><div class="vthumbs n'+th.length+'">'+(th.length?th.map(t=>'<img src="'+esc(t)+'" alt="" loading="lazy" referrerpolicy="no-referrer">').join(''):'<span class="vth-empty">'+ICV.film+'</span>')+'</div>'
       +'<p class="mono">'+pl(cs.length,'extrait')+'</p><h2><button class="set-open" type="button" data-act="vopen" data-id="'+esc(s.id)+'">'+esc(s.title)+'</button></h2>'
-      +(s.desc?'<p class="set-desc">'+esc(s.desc)+'</p>':'')
-      +'<div class="set-foot">'+(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>')
-      +'<button class="ibtn vtrash" type="button" data-act="vdel-set" data-id="'+esc(s.id)+'" aria-label="Supprimer le set « '+esc(s.title)+' »" title="Supprimer le set">'+ICV.trash+'</button></div></div></article>'}).join('');
-  return '<section class="hero"><div><h1>Extraits vidéos</h1><p class="sub">'+pl(sets.length,'set')+' · '+pl(nc,'extrait')+' · '+pl(nf,'favori')+'</p></div>'
-    +'<div class="row-btns"><button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button></div></section><div class="grid">'+tiles+'</div>'+vFoot()}
+      +(s.desc?'<p class="set-desc">'+esc(s.desc)+'</p>':'')+(isDatabasis&&!s.virt?accChips(vsetAcc(s),DB_SECTIONS.v):'')
+      +'<div class="set-foot">'+(isDatabasis?(s.virt?'<span class="chip">Wikipedis</span>':'<span class="dbtile-acts"><button class="btn sm" type="button" data-act="db-acc" data-k="v" data-id="'+esc(s.id)+'">Accès</button></span>'):(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>'))
+      +(isDatabasis&&!s.virt?'<button class="ibtn vtrash" type="button" data-act="vdel-set" data-id="'+esc(s.id)+'" aria-label="Supprimer le set « '+esc(s.title)+' »" title="Supprimer le set">'+ICV.trash+'</button>':'')+'</div></div></article>'}).join('');
+  return '<section class="hero"><div><h1>'+(isDatabasis?'Sets vidéo':'Extraits vidéos')+'</h1><p class="sub">'+pl(sets.length,'set')+' · '+pl(nc,'extrait')+' · '+pl(nf,'favori')+'</p></div>'
+    +'<div class="row-btns">'+(isDatabasis?'<button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button>':dbLink())+'</div></section>'+(isDatabasis?dbBar('v'):'')+'<div class="grid">'+(tiles||'<p class="muted">Aucun set vidéo pour '+esc(ACC_NAME[ui.dbFor]||'')+'.</p>')+'</div>'+vFoot()}
 function vFoot(){let used=0,n=0;for(const c of VM.clip.values())if(c.src.k==='file'){used+=c.src.size||0;n++}
   const on=VSync.on();
   return '<p class="foot-note">'+(on?'Tes extraits sont synchronisés avec ton compte Google.':'Tes extraits sont enregistrés dans ce navigateur.'+(isMemoris?' Connecte-toi pour les retrouver sur tous tes appareils.':''))
     +(n?' Vidéos importées : '+vMB(used)+(on?' sur environ 1 Go gratuit.':'.'):'')+' Une vidéo importée ne doit pas dépasser 50 Mo.</p>'}
 function vSetDialog(s){openDlg('<div class="dlg"><h2>'+(s?'Modifier le set':'Nouveau set vidéo')+'</h2><div class="field"><label class="f" for="vs-t">Nom</label><input id="vs-t" type="text" maxlength="120" placeholder="Ex. : Anglais" value="'+esc(s?s.title:'')+'"></div>'
-  +'<div class="field"><label class="f" for="vs-d">Description (facultatif)</label><input id="vs-d" type="text" maxlength="400" value="'+esc(s?s.desc:'')+'"></div><p class="err" id="vs-err" role="alert"></p>'
+  +'<div class="field"><label class="f" for="vs-d">Description (facultatif)</label><input id="vs-d" type="text" maxlength="400" value="'+esc(s?s.desc:'')+'"></div>'+(isDatabasis&&!s?accFields(DB_SECTIONS.v,[ui.dbFor==='languis'?'languis:videos':ui.dbFor==='artis'?'artis:instart':'memoris:videos']):'')+'<p class="err" id="vs-err" role="alert"></p>'
   +'<div class="actions"><button class="btn" type="button" data-close>Annuler</button><button class="btn primary" type="button" id="vs-ok">'+(s?'Enregistrer':'Créer')+'</button></div></div>',null,s?'Modifier le set':'Nouveau set vidéo');
   const go2=()=>{const t=$('#vs-t').value.trim(),d=$('#vs-d').value.trim();if(!t){$('#vs-err').textContent='Donne un nom au set.';return}
-    if(s){VS.updateSet(s.id,{title:t,desc:d});dlg.close()}else{const id=VS.createSet(t,d);dlg.close();vgo('vset',id)}};
+    if(s){VS.updateSet(s.id,{title:t,desc:d});dlg.close()}else{const acc=isDatabasis?readAcc(dlg):null;const id=VS.createSet(t,d);if(acc)VS.updateSet(id,{access:acc});dlg.close();vgo('vset',id)}};
   $('#vs-ok').onclick=go2;dlg.onkeydown=e=>{if(e.key==='Enter'&&e.target&&e.target.tagName==='INPUT'){e.preventDefault();go2()}};$('#vs-t').focus()}
 function vStar(c,act){const t=c.fav?'Retirer des favoris':'Ajouter aux favoris';return '<button class="star" type="button" data-act="'+(act||'vclip-fav')+'" data-id="'+esc(c.id)+'" aria-pressed="'+(!!c.fav)+'" aria-label="'+t+'" title="'+t+'">'+STAR+'</button>'}
 function clipCard(c){const th=vThumb(c),st=vStatus(c);
@@ -3168,9 +3281,9 @@ function vVSet(){const s=VM.set.get(ui.vsetId);if(!s){ui.view='vhome';return vVH
   return '<p class="crumb"><button class="btn ghost sm" type="button" data-act="vhome">← Extraits vidéos</button></p>'
    +'<section class="vset-head"><p class="mono" id="vinfo">'+esc(vInfo(s))+'</p>'
    +(ui.vedit==='title'?'<label class="sr" for="vset-ti">Nom du set</label><input class="vinl vinl-t" id="vset-ti" data-fk="vset-ti" type="text" maxlength="120" value="'+esc(ui.vdraft!=null?ui.vdraft:s.title)+'" enterkeyhint="done">'
-     :'<h1><button class="vedit vedit-t" type="button" data-act="vedit-title" title="Touche pour modifier le nom">'+esc(s.title)+'</button></h1>')
+     :isDatabasis?'<h1><button class="vedit vedit-t" type="button" data-act="vedit-title" title="Touche pour modifier le nom">'+esc(s.title)+'</button></h1>':'<h1>'+esc(s.title)+'</h1>')
    +(ui.vedit==='desc'?'<label class="sr" for="vset-de">Description du set</label><input class="vinl vinl-d" id="vset-de" data-fk="vset-de" type="text" maxlength="400" placeholder="Description (facultatif)" value="'+esc(ui.vdraft!=null?ui.vdraft:(s.desc||''))+'" enterkeyhint="done">'
-     :'<p class="sub"><button class="vedit vedit-d'+(s.desc?'':' ph')+'" type="button" data-act="vedit-desc" title="Touche pour modifier la description">'+(s.desc?esc(s.desc):'Ajouter une description')+'</button></p>')
+     :isDatabasis?'<p class="sub"><button class="vedit vedit-d'+(s.desc?'':' ph')+'" type="button" data-act="vedit-desc" title="Touche pour modifier la description">'+(s.desc?esc(s.desc):'Ajouter une description')+'</button></p>'+accChips(vsetAcc(s),DB_SECTIONS.v)+'<p><button class="btn sm" type="button" data-act="db-acc" data-k="v" data-id="'+esc(s.id)+'">Accès et langue</button></p>':(s.desc?'<p class="sub">'+esc(s.desc)+'</p>':''))
    +'<div class="vbar">'
    +tb('vfav-filter',fav,STAR,fav?'Afficher tous les extraits':'Afficher seulement les favoris')
    +tb('vrandom',rnd,ICV.shuffle,rnd?'Ordre aléatoire (activé)':'Ordre aléatoire (désactivé)')
@@ -3312,13 +3425,13 @@ const lrIcons={
 function lrStories(){
   let html='<button type="button" class="lr-story" data-act="lr-all" aria-pressed="'+(!lrSelected.length)+'"><i>'+ICV.shuffle+'</i><span>Tous</span></button>';
   if(isLanguis)html+=LANG_ORDER.map(l=>'<button type="button" class="lr-story lang" data-act="lr-lang" data-lang="'+l+'" aria-pressed="'+(lrLang===l&&!!lrSelected.length)+'"><i class="flag">'+FLAG[l]+'</i><span>'+LANGS[l]+'</span></button>').join('');
-  if(isArtis)html+='<button type="button" class="lr-story" data-act="lr-manage" aria-label="Gérer les sets vidéo"><i>'+lrIcons.sets+'</i><span>Mes sets</span></button>';
+  if(isArtis)html+='<button type="button" class="lr-story" data-act="lr-manage" aria-label="Gérer les sets dans Databasis"><i>'+lrIcons.sets+'</i><span>Databasis</span></button>';
   for(const s of VM.sets){
     const c=(VM.by.get(s.id)||[])[0],thumb=c&&vThumb(c);
     const art=thumb?'<img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(thumb)+'">':esc(Array.from(s.title).slice(0,2).join('').toUpperCase());
     html+='<button type="button" class="lr-story" data-act="lr-one" data-id="'+esc(s.id)+'" title="'+esc(s.title)+'" aria-label="'+esc(s.title)+'" aria-pressed="'+(!lrLang&&lrSelected.includes(s.id))+'"><i aria-hidden="true">'+art+'</i><span>'+esc(s.title)+'</span></button>';
   }
-  return html+'<button type="button" class="lr-story add" data-act="lr-new"><i>'+ICV.plus+'</i><span>'+(isLanguis?'Ajouter':'Nouveau')+'</span></button>';
+  return html+'<button type="button" class="lr-story add" data-act="lr-new" title="Ajouter une vidéo à un set"><i>'+ICV.plus+'</i><span>Ajouter</span></button>';
 }
 function lrEmpty(){
   const filtered=lrSelected.length>0;
@@ -3518,9 +3631,9 @@ function lrFrame(player){
 const DATA_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V5.5"/><path d="M4.5 12v6.5c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V12"/></svg>';
 function lgNavButtons(cur){const nb=document.querySelector('.bnav [data-v="videos"]'),cb=document.querySelector('.bnav [data-v="cards"]');
   const ic=(b,fb)=>b?(b.querySelector('svg')||{}).outerHTML||fb:fb;
-  return [['videos',ic(nb,ICV.film),'Vidéos'],['cards',ic(cb,ICV.cards),'Flashcards'],['data',DATA_ICON,'Data']].map(([v,svg,l])=>'<button type="button" data-act="sec" data-v="'+v+'" aria-current="'+(v===cur?'page':'false')+'">'+svg+'<span>'+l+'</span></button>').join('')}
+  return [['videos',ic(nb,ICV.film),'Vidéos'],['cards',ic(cb,ICV.cards),'Flashcards'],['data',DATA_ICON,'Databasis']].map(([v,svg,l])=>'<button type="button" data-act="sec" data-v="'+v+'" aria-current="'+(v===cur?'page':'false')+'">'+svg+'<span>'+l+'</span></button>').join('')}
 function lgBottom(cur){return '<nav class="lr-bottom lg-nav" aria-label="Sections">'+lgNavButtons(cur)+'</nav>'}
-function lgNav(){const b=document.querySelector('.bnav [data-v="articles"]');if(!b)return;b.dataset.v='data';b.innerHTML=DATA_ICON+'Data'}
+function lgNav(){for(const b of document.querySelectorAll('.bnav [data-v="articles"], .tabs [data-v="articles"]')){b.dataset.v='data';b.innerHTML=DATA_ICON+'Databasis';b.title='Gérer les sets dans Databasis'}}
 function lrTop(){
   return '<div class="feed-top"><button class="fbtn lr-shrink" type="button" data-act="lr-less" aria-label="Quitter le plein écran">'+ICV.exitfs+'</button>'+
     '<div class="feed-title"><b id="lr-name"></b><span id="fpos" class="mono"></span></div>'+
@@ -3544,10 +3657,11 @@ function lrFilter(){
   $('#lr-apply').onclick=()=>{lrSelect(inputs.filter(x=>x.checked).map(x=>x.value));dlg.close();lrOpen()};
 }
 function lrAdd(newSet=false){
-  const selected=newSet?'':curClip()?.set||lrSelected[0]||VM.sets[0]?.id||'';
+  const own=VM.sets.filter(s=>!s.virt);if(!own.length){if(dlg.open)dlg.close();toast('Aucun set vidéo ouvert à '+appName+' : crée-le dans Databasis.');setTimeout(()=>location.assign(dbUrl(appId)),900);return}
+  const cs=curClip()?.set,selected=own.some(s=>s.id===cs)?cs:(own.find(s=>lrSelected.includes(s.id))||own[0]).id;
   lrDialog('<div class="field"><label for="lr-target">Set de destination</label><select id="lr-target">'+
-    VM.sets.map(s=>'<option value="'+esc(s.id)+'" '+(s.id===selected?'selected':'')+'>'+esc(s.title)+'</option>').join('')+
-    '<option value="" '+(!selected?'selected':'')+'>Créer un set</option></select></div>'+
+    own.map(s=>'<option value="'+esc(s.id)+'" '+(s.id===selected?'selected':'')+'>'+esc(s.title)+'</option>').join('')+
+    '</select></div>'+
     '<div class="field" id="lr-title"><label for="lr-new-name">Nom du set</label><input type="text" maxlength="120" placeholder="'+(isArtis?'Cinéma, Musées…':'Anglais, Espagnol…')+'" id="lr-new-name"></div>'+
     '<div class="vadd-choices"><button type="button" class="mode" id="lr-file">'+ICV.upload+'<b>Importer des vidéos</b><span>Depuis cet appareil · 50 Mo par vidéo</span></button>'+
     '<button type="button" class="mode" id="lr-yt">'+ICV.yt+'<b>Lien YouTube</b><span>Vidéo, Short ou extrait</span></button></div>'+
@@ -3845,7 +3959,7 @@ function paintNav(){
     return;
   }
   if(isLanguis)lgNav();
-  const sec=ui.view==='ldata'?'data':['vhome','vset','feed'].includes(ui.view)?'videos':['ahome','article','aedit'].includes(ui.view)?'articles':'cards';ui.sec=sec;try{localStorage.setItem(appKey('memo-sec'),sec)}catch(e){}
+  const sec=ui.view==='dbwk'?'dbwk':ui.view==='ldata'?'data':['vhome','vset','feed'].includes(ui.view)?'videos':['ahome','article','aedit'].includes(ui.view)?'articles':'cards';ui.sec=sec;try{localStorage.setItem(appKey('memo-sec'),sec)}catch(e){}
   document.querySelectorAll('[data-act="sec"]').forEach(b=>{const on=b.dataset.v===sec;b.setAttribute('aria-current',on?'page':'false')})}
 
 /* ===== Clics et clavier propres aux vidéos ===== */
@@ -3854,9 +3968,9 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
   switch(a){
     case 'lr-cloud':lcAccount();break;
     case 'lr-home':lrOpen();break;
-    case 'lr-manage':vgo('vhome');break;
+    case 'lr-manage':location.assign(dbUrl(appId));break;
     case 'lr-add':lrAdd();break;
-    case 'lr-new':if(isLanguis){ldTarget('v',curClip()?.set||null);break}lrAdd(true);break;
+    case 'lr-new':if(!isDatabasis){lrAdd(false);break}if(isLanguis){ldTarget('v',curClip()?.set||null);break}lrAdd(true);break;
     case 'lr-filter':lrFilter();break;
     case 'lr-one':lrSelect([el.dataset.id]);lrOpen();break;
     case 'lr-all':lrSelect([]);lrOpen();break;
@@ -3864,10 +3978,10 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'lr-toggle':feedToggle();break;
     case 'lr-more':lrExpand(true);break;
     case 'lr-less':autoOff();lrExit();break;
-    case 'sec':if(el.dataset.v==='data'){ldGo()}else if(el.dataset.v==='videos'){if(hasReels)lrOpen();else if(ui.view!=='vhome')vgo('vhome')}else if(cardReader){openCards()}else if(ui.view!=='home'){if(FV.on)feedTeardown();go('home')}break;
+    case 'sec':if(el.dataset.v==='dbwk'){if(FV.on)feedTeardown();go('dbwk')}else if(el.dataset.v==='data'){ldGo()}else if(el.dataset.v==='videos'){if(hasReels)lrOpen();else if(ui.view!=='vhome')vgo('vhome')}else if(cardReader){openCards()}else if(ui.view!=='home'){if(FV.on)feedTeardown();go('home')}break;
     case 'brand':if(hasReels)lrOpen();else if(ui.sec==='videos')vgo('vhome');else go('home');break;
     case 'vhome':vgo('vhome');break;
-    case 'vopen':{const id=el.dataset.id;if(appMode()&&(VM.by.get(id)||[]).length){if(id!==ui.vsetId){ui.vscope='all';ui.vq='';ui.vsearch=false}ui.vsetId=id;vStart(id,null,'vhome');if(ui.view!=='feed')vgo('vset',id)}else vgo('vset',id)}break;
+    case 'vopen':{const id=el.dataset.id;if(isDatabasis){vgo('vset',id);break}if(appMode()&&(VM.by.get(id)||[]).length){if(id!==ui.vsetId){ui.vscope='all';ui.vq='';ui.vsearch=false}ui.vsetId=id;vStart(id,null,'vhome');if(ui.view!=='feed')vgo('vset',id)}else vgo('vset',id)}break;
     case 'vlist':vgo('vset',el.dataset.id);break;
     case 'vnew-set':vSetDialog(null);break;
     case 'vedit-set':if(s)vSetDialog(s);break;
@@ -3892,7 +4006,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'feed-next':feedStep(1);break;
     case 'feed-again':if(FV.setId){FV.start=0;FV.ids=shuffle(FV.ids);feedStop();closeSheet();FV.i=-1;render()}break;
     case 'vbulb':feedBulb();break;
-    case 'vplus':{const c=curClip();if(FV.land)landSet(false);if(isLanguis){ldTarget('v',c?c.set:null);break}
+    case 'vplus':{const c=curClip();if(FV.land)landSet(false);
       if(reels()){lrAdd(false);break}const x=c&&VM.set.get(c.set);if(x){vgo('vset',x.id);setTimeout(()=>vAddDialog(x),60)}break}
     case 'veye':{const c=curClip(),w=artClipWork(c);if(!w){toast('Pas de fiche pour cette vidéo dans la bibliothèque.');break}feedPause();artDetails(w.id);break}
     case 'vauthor':{const n=artClipAuthor(curClip());if(n)window.open(wkUrl('auteur/'+encodeURIComponent(n)),'_blank','noopener');break}
@@ -4251,7 +4365,7 @@ var A={st:{v:1,arts:[]},ready:false,draft:null,
   save(){clearTimeout(this.t);this.t=setTimeout(()=>{this.t=0;try{if(IDB.db)IDB.set('articles',this.st)}catch(e){}},0)},
   art(id){return this.st.arts.find(a=>a.id===id)||null},
   model(quiet){const own=this.st.arts.map(a=>WK.view(a)),ids=new Set(own.map(a=>a.id)),gone=new Set(this.st.gone||[]);
-    AM.list=own.concat(WK.list.filter(a=>!ids.has(a.id)&&!gone.has(a.id))).sort((a,b)=>(b.updated||0)-(a.updated||0));AM.byId=new Map(AM.list.map(a=>[a.id,a]));if(!quiet)aChanged()}
+    AM.list=own.concat((WKA.has('wk-fiches','memoris:articles')?WK.list:[]).filter(a=>!ids.has(a.id)&&!gone.has(a.id))).sort((a,b)=>(b.updated||0)-(a.updated||0));AM.byId=new Map(AM.list.map(a=>[a.id,a]));if(!quiet)aChanged()}
 };
 function aChanged(){if(ui.view==='ahome'||ui.view==='article')renderSoon()}
 var AS={
@@ -4304,7 +4418,8 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
       if(book&&d.bio){H('L’auteur et l’œuvre');P1(d.bio)}
       const pid=pOf.get(artNormalize(maker||''));if(pid)B.push({t:'ln',k:'art',v:pid,x:P[pid].name||maker});
       out.push({id:'wk-'+id,v:1,title:title+(maker?' · '+maker:''),blocks:B.filter(b=>b.t!=='p'||b.x.trim()),created:t,updated:t,wk:true})}
-    this.list=out;this.byId=new Map(out.map(a=>[a.id,a]))}
+    this.list=out;this.byId=new Map(out.map(a=>[a.id,a]))},
+  refresh(){try{A.model()}catch(e){}}
 };
 function aImport(list){let n=0;for(const x of list){if(!isObj(x)||!okId(x.id)||A.art(x.id))continue;const a=aArt(x,x.id);if(a){A.st.arts.push(a);ASync.mark('a',a.id);n++}}if(n){A.save();A.model()}return n}
 
@@ -4486,7 +4601,7 @@ var ASync={meta:null,gen:0,off:false,
     m.cA=cA;if(link)for(const a of A.st.arts)if(!seen.has(a.id))m.dA[a.id]=++this.gen;
     if(ch){A.save();A.model()}}
 };
-Sync.hooks.push({run:()=>ASync.run(),reset:()=>ASync.reset()});
+if(!isDatabasis)Sync.hooks.push({run:()=>ASync.run(),reset:()=>ASync.reset()});
 
 /* ===== Vues : liste, lecture ===== */
 const AIC={
@@ -4521,7 +4636,7 @@ function aGridHTML(rows,total){
 var ALIM=60;
 const aFavN=()=>AM.list.reduce((n,a)=>n+(a.fav?1:0),0);
 function aStar(a,cls){const t=a.fav?'Retirer « '+aTitle(a)+' » des favoris':'Ajouter « '+aTitle(a)+' » aux favoris';return '<button class="star'+(cls?' '+cls:'')+'" type="button" data-act="afav" data-id="'+esc(a.id)+'" aria-pressed="'+(!!a.fav)+'" aria-label="'+esc(t)+'" title="'+(a.fav?'Retirer des favoris':'Ajouter aux favoris')+'">'+STAR+'</button>'}
-function aFilterHTML(){const fv=aFavN(),wk=WK.list.length>0;if(!fv&&!wk)return '';const cur=['fav','mine','wk'].includes(ui.ascope)&&(ui.ascope!=='fav'||fv)?ui.ascope:'all',b=(v,l)=>'<button type="button" data-act="ascope" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+l+'</button>';
+function aFilterHTML(){const fv=aFavN(),wk=WK.list.length>0&&WKA.has('wk-fiches','memoris:articles');if(!fv&&!wk)return '';const cur=['fav','mine','wk'].includes(ui.ascope)&&(ui.ascope!=='fav'||fv)?ui.ascope:'all',b=(v,l)=>'<button type="button" data-act="ascope" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+l+'</button>';
   return '<div class="seg aseg" role="group" aria-label="Articles affichés">'+b('all','Tous')+(wk?b('mine','Les miens')+b('wk','Wikipedis'):'')+(fv?b('fav','Favoris ('+fv+')'):'')+'</div>'}
 /* Recherche : texte de chaque article préparé une fois (près d'un millier de fiches avec Wikipedis). */
 const aSearchC=new WeakMap();
@@ -6125,6 +6240,12 @@ function artStore(work,dirty){
 }
 const artDirty=()=>isArtis?[...artWorks.values()].filter(w=>w.dirty):[];
 const artHasData=()=>isArtis&&[...artWorks.values()].some(w=>w.order!==null||w.dirty||!artBase.has(w.id));
+/* Classements, avis et ajouts d’Artis : lignes « ar1-r- » du groupe artis-v1 (les sets vidéo sont dans vsets/clips). */
+async function artStateSync(){const m=VSync.meta,uid=Sync.user.id,sb=Sync.sb;const check=()=>{if(Sync.user?.id!==uid)throw Error('Connexion interrompue.')};
+  const rows=[];for(let i=0;;i+=200){let q=sb.from('clips').select('id,data,deleted,updated_at').eq('user_id',uid).eq('vset',LC_GROUP).like('id','ar1-r-%');
+    if(m.cR)q=q.gt('updated_at',new Date(Date.parse(m.cR)-5000).toISOString());const r=await q.order('updated_at').order('id').range(i,i+199);check();if(r.error)throw r.error;rows.push(...r.data);if(r.data.length<200)break}
+  if(rows.length){artReceive(rows);m.cR=rows[rows.length-1].updated_at;VSync.saveMeta()}
+  await artSend(sb,uid,check)}
 function artReceive(rows){
   let change=false;
   for(const row of rows){
@@ -6460,7 +6581,7 @@ function artVirtualAdd(){if(!isArtis)return;try{if(!artWorks.size)return}catch(e
     else if(w.cat==='cinema'){const seen=new Set();[...artYt(d.yt),...artYt(w.yt)].forEach(x=>{const id='artv-y-'+w.id+'-'+x.id+'-'+x.s;if(seen.has(id))return;seen.add(id);
       L['artv-ext'].push(mk(id,'artv-ext',{k:'yt',id:x.id,s:x.s,e:x.e},(x.t?x.t+' · ':'')+w.title+' · '+w.maker+yr,d.story,w.id))})}}
   [['artv-tab','Tableaux','Les tableaux de la section Peinture.'],['artv-cit','Citations','Les citations des livres de la section Littérature.'],['artv-ext','Extraits de films','Les extraits YouTube ajoutés aux films de la section Cinéma.']].forEach(([id,title,desc],i)=>{
-    const a=L[id];if(!a.length)return;a.forEach((c,j)=>{c.o=j});const st={id,title,desc,created:0,touched:0,virt:true};
+    const a=L[id];if(!a.length||!WKA.has(id,'artis:instart'))return;a.forEach((c,j)=>{c.o=j});const st={id,title,desc,created:0,touched:0,virt:true};
     VM.sets.splice(i,0,st);VM.set.set(id,st);VM.by.set(id,a);for(const c of a)VM.clip.set(c.id,c)})}
 function artVirtBlock(a,el){if(!isArtis)return false;const sid=el.dataset.id||ui.vsetId;
   const c=/^vclip-(edit|del)$/.test(a)?VM.clip.get(el.dataset.id):a==='vs-edit'?curClip():null;
@@ -6839,13 +6960,64 @@ async function connect(){
   goLocal();
   if(r===undefined)attempt().then(async x=>{if(x&&mode==='local'){await L.flush();goDb(C,x.db,x.uid)}}).catch(()=>{});
 }
-function start(h){h=h||{};
+/* Databasis : onglets Vidéos · Flashcards · Wikipedis, et lien de retour vers l'appli d'où l'on vient. */
+function dbNav(){if(!isDatabasis)return;
+  const lab={videos:'Sets vidéo',cards:'Flashcards'};
+  for(const nav of document.querySelectorAll('.tabs,.bnav'))for(const b of nav.querySelectorAll('[data-act="sec"]')){const v=b.dataset.v;
+    if(v==='articles'){b.dataset.v='dbwk';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l3.5 14L10 8l2 0 3.5 11L19 5"/></svg>Wikipedis'}
+    else if(lab[v]&&nav.classList.contains('tabs')){const svg=b.querySelector('svg');b.textContent='';if(svg)b.append(svg);b.append(lab[v])}}
+  const f=new URLSearchParams(location.search).get('for');let cur='';try{cur=localStorage.getItem(appKey('db-for'))||''}catch(e){}
+  ui.dbFor=['memoris','languis','artis'].includes(f)?f:(['memoris','languis','artis'].includes(cur)?cur:'');
+  if(f&&ACC_NAME[f]){const a=document.createElement('a');a.className='btn sm dbback';a.href=new URL(f+'/',document.baseURI).href;a.textContent='← '+ACC_NAME[f];const hd=document.querySelector('header .wrap')||document.querySelector('header');const tabs=document.querySelector('.tabs');if(tabs)tabs.before(a);else if(hd)hd.append(a)}}
+/* Les sets calculés depuis Wikipedis : accès et copie modifiable. */
+const DB_WK=[['wk-fiches','Fiches Wikipedis','Les fiches de personnes, de livres et de tableaux, lisibles dans les articles de Memoris.',[['memoris:articles','Memoris','Articles']]],
+  ['artv-tab','Tableaux','Une story par tableau de Wikipedis : l’image et ce qu’elle représente.',[['artis:instart','Artis','InstArt']]],
+  ['artv-cit','Citations','Les citations des livres de Wikipedis, avec leur sens.',[['artis:instart','Artis','InstArt']]],
+  ['artv-ext','Extraits de films','Les extraits YouTube des films : ceux de Wikipedis et ceux que tu ajoutes aux films dans Artis.',[['artis:instart','Artis','InstArt']]]];
+let dbWkReady=false;
+function dbWkLoad(){if(dbWkReady||window.__dbWkLoading)return;window.__dbWkLoading=true;
+  const get=src=>new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.append(s)});
+  (async()=>{if(!window.artCatalogue)await get('wikipedis/oeuvres.js');if(!window.wkPersons)await get('wikipedis/personnes.js');
+    // Les extraits ajoutés aux films dans Artis (lignes « ar1-r- » du compte).
+    try{if(Sync.sb&&Sync.user){const r=await Sync.sb.from('clips').select('id,data,deleted').eq('user_id',Sync.user.id).eq('vset','artis-v1').like('id','ar1-r-%').range(0,999);
+      if(!r.error)for(const x of r.data||[])if(!x.deleted&&isObj(x.data))dbArt[x.id.slice(6)]=x.data}}catch(e){}
+    dbWkReady=true;renderSoon()})()}
+const dbArt={};
+function dbWkItems(id){const C=window.artCatalogue||{},out=[];const seed=k=>(artSeed[k]||[]).filter(x=>C[x[0]]);
+  if(id==='artv-tab')for(const [wid,title,maker] of seed('peinture')){if(artNoImg(wid))continue;const d=C[wid],u=/^p([1-9]|[1-4]\d|50)$/.test(wid)?new URL('artis/images/'+wid+'.webp',document.baseURI).href:(artImgFixed(wid)||'');
+    out.push({src:{k:'pic',q:(title+' '+(maker||'')).trim(),u:isUrl(u)?u:''},title:title+(maker?' · '+maker:'')+(d.year?' · '+d.year:''),b:{t:String(d.story||'')}})}
+  if(id==='artv-cit')for(const [wid,title,maker] of seed('livres')){const d=C[wid],qs=d.quotes||(d.extracts?String(d.extracts).split('\n').filter(Boolean):[]);
+    qs.forEach((q,k)=>{if(q)out.push({src:{k:'txt',x:String(q).slice(0,700)},title:(maker?maker+' · ':'')+title+(d.year?' · '+d.year:''),b:{t:String(Array.isArray(d.qsens)&&d.qsens[k]||'')}})})}
+  if(id==='artv-ext'){const films=new Map(seed('cinema').map(x=>[x[0],x]));for(const k in dbArt)if(dbArt[k].cat==='cinema'&&!films.has(k)&&typeof dbArt[k].title==='string')films.set(k,[k,dbArt[k].title,String(dbArt[k].maker||'')]);
+    for(const [wid,title,maker] of films.values()){const d=C[wid]||{},seen=new Set(),yts=[...artYt(d.yt),...artYt(dbArt[wid]&&dbArt[wid].yt)].filter(x=>{const k=x.id+'-'+x.s;if(seen.has(k))return false;seen.add(k);return true});for(const x of yts)out.push({src:{k:'yt',id:x.id,s:x.s,e:x.e},title:(x.t?x.t+' · ':'')+title+(maker?' · '+maker:'')+(d.year?' · '+d.year:''),b:{t:String(d.story||'')}})}}
+  return out}
+function dbWkCount(id){if(!dbWkReady)return '…';if(id==='wk-fiches'){const P=window.wkPersons||{},C=window.artCatalogue||{};const w=(artSeed.livres||[]).concat(artSeed.peinture||[]).filter(x=>C[x[0]]).length;return pl(Object.keys(P).length+w,'fiche')}return pl(dbWkItems(id).length,'story','stories')}
+function vDbWk(){dbWkLoad();
+  const rows=DB_WK.map(([id,title,desc,secs])=>{const acc=WKA.get(id);
+    return '<article class="wkrow paper"><p class="mono">'+esc(dbWkCount(id))+'</p><h2>'+esc(title)+'</h2><p class="muted">'+esc(desc)+'</p>'+accChips(acc,secs)
+      +'<div class="row-btns"><button class="btn sm" type="button" data-act="db-wk-acc" data-id="'+id+'">Accès</button>'+(id==='wk-fiches'?'<a class="btn sm ghost" href="'+esc(new URL('wikipedis/',document.baseURI).href)+'">Ouvrir Wikipedis ↗</a>':'<button class="btn sm" type="button" data-act="db-wk-copy" data-id="'+id+'"'+(dbWkReady?'':' disabled')+'>Copier dans Databasis</button>')+'</div></article>'}).join('');
+  return '<section class="hero"><div><h1>Wikipedis</h1><p class="sub">Ces sets viennent de Wikipedis et se mettent à jour avec lui. Choisis les applis qui les montrent ; pour changer leur contenu, fais-en une copie : elle devient un set vidéo de Databasis, modifiable.</p></div></section><div class="slist">'+rows+'</div>'}
+function dbWkAccDialog(id){const e=DB_WK.find(x=>x[0]===id);if(!e)return;
+  openDlg('<div class="dlg"><h2>Accès · '+esc(e[1])+'</h2><p class="muted">Ce set vient de Wikipedis.</p>'+accFields(e[3],WKA.get(id))+'<div class="actions"><button class="btn" type="button" data-close>Annuler</button><button class="btn primary" type="button" id="wa-ok">Enregistrer</button></div></div>',null,'Accès du set Wikipedis');
+  $('#wa-ok').onclick=async()=>{const a=readAcc(dlg);dlg.close();try{const sent=await WKA.set(id,a);toast(sent?'Accès enregistré.':'Accès enregistré sur cet appareil. Connecte-toi pour le partager avec tes autres appareils.')}catch(x){toast('Accès enregistré sur cet appareil, envoi impossible pour le moment.')}render()}}
+async function dbWkCopy(id){const e=DB_WK.find(x=>x[0]===id);if(!e||!dbWkReady)return;const items=dbWkItems(id);if(!items.length){toast('Rien à copier pour le moment.');return}
+  if(!await confirmBox('Copier « '+e[1]+' » ('+pl(items.length,'story','stories')+') dans un set vidéo de Databasis ? La copie remplace le set Wikipedis dans InstArt, et tu pourras la modifier.','Copier'))return;
+  const sid=VS.createSet(e[1]+' (copie de Wikipedis)','Copie du '+new Date().toLocaleDateString('fr-FR')+'.');
+  for(const x of items)VS.addClip(sid,x);
+  VS.updateSet(sid,{access:['artis:instart']});
+  try{await WKA.set(id,WKA.get(id).filter(a=>a!=='artis:instart'))}catch(x){}
+  toast('Copie créée : '+pl(items.length,'story','stories')+'.');vgo('vset',sid)}
+/* Ajouter une carte quand « Tous » est affiché : choisir le set. */
+function dbPickDeck(){if(!M.decks.length){location.assign(dbUrl(appId));return}
+  openDlg('<div class="dlg"><h2>Ajouter une carte</h2><div class="field"><label class="f" for="pk-d">Dans quel set ?</label><select id="pk-d">'+M.decks.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.title)+'</option>').join('')+'</select></div><div class="actions"><button class="btn" type="button" data-close>Annuler</button><button class="btn primary" type="button" id="pk-ok">Continuer</button></div></div>',null,'Ajouter une carte');
+  $('#pk-ok').onclick=()=>{const id=$('#pk-d').value;dlg.close();setTimeout(()=>cardDialog(id,null),30)}}
+function start(h){h=h||{};dbNav();
   try{if(isObj(h.ui))ui=Object.assign(ui,only(h.ui,['view','deckId','scope','q','limit','artId','aq','ascope']));if(isObj(h.session)&&Array.isArray(h.session.queue))session=h.session;if(isObj(h.draft))pendingDraft=h.draft}catch(e){}
   if(session&&!['flip','quiz'].includes(session.mode))session=null;
   if(cardReader&&session?.mode==='quiz'){session.mode='flip';session.cur=null}
   if(!['all','fav'].includes(ui.scope))ui.scope='all';
   if(ui.view==='study'&&!session)ui.view='home';
-  try{const sec=localStorage.getItem(appKey('memo-sec'));if(isLanguis&&ui.view==='home'&&sec==='data')ui.view='ldata';else if(ui.view==='home'&&sec==='videos')ui.view='vhome';else if(ui.view==='home'&&sec==='articles')ui.view='ahome'}catch(e){}
+  try{const sec=localStorage.getItem(appKey('memo-sec'));if(isDatabasis&&ui.view==='home'&&sec==='dbwk')ui.view='dbwk';else if(ui.view==='home'&&sec==='videos')ui.view='vhome';else if(ui.view==='home'&&sec==='articles')ui.view='ahome'}catch(e){}
   if(ui.view==='aedit'){ui.view=ui.artId?'article':'ahome';AE.restore=true}
   render();connect();
 }
