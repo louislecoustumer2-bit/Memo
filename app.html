@@ -741,7 +741,7 @@ body.feeding #toast{z-index:80}
 .art-lightx{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:42px;height:42px;border:0;border-radius:50%;background:rgb(255 255 255/.16);color:#fff;font-size:1.1rem;cursor:pointer}
 .art-yt{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}.art-yt li{display:flex;align-items:center;gap:10px}.art-yt img{width:84px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}.art-yt span{flex:1;min-width:0;font-weight:600}
 .art-ytform{display:grid;gap:12px;padding:16px 18px}.art-ytform label{display:grid;gap:6px;font-weight:700}.art-ytform input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit}.art-ytrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.art-ytform .dlg-h{display:flex;justify-content:space-between;align-items:center}.art-ytform .dlg-actions{display:flex;justify-content:flex-end;gap:8px}.art-qsens{margin-bottom:10px}
-.vpair .vact.vauth{background:linear-gradient(135deg,#8467F2,#4A2DB0);color:#fff}
+.vpair .vact.vauth{background:linear-gradient(135deg,#5A5A58,#1F1F1E);color:#fff}
 .vpair .vact.vauth svg{width:27px;height:27px}
 .vpair .vact.bulb[aria-pressed="true"]{color:var(--on-accent);background:var(--accent);box-shadow:0 0 0 3px #fff,0 2px 12px rgb(0 0 0/.4)}
 .slide.is-yt .vpair{bottom:calc(72px + env(safe-area-inset-bottom))}
@@ -2775,7 +2775,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-25n';
+const MEMO_V='2026-12-25o';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;

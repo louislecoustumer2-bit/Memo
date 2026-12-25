@@ -11,7 +11,7 @@ const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
 const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
-let E={},page='',editing=false,open=null,redraw=()=>{},sb=null,user=null;
+let E={},open=null,redraw=()=>{},sb=null,user=null;
 
 /* ----- Rangement ----- */
 function clean(m){const o={};if(obj(m))for(const k in m){const e=m[k];if(!obj(e)||typeof e.u!=='number'||!/^[^|]+\|(n|s\|.+)$/.test(k))continue;
@@ -114,16 +114,11 @@ function sections(art){const out=[],first={key:'intro',h:null,els:[]};let cur=fi
     if(el.matches('p,ul,ol,blockquote'))cur.els.push(el)}
   return out.filter(s=>s.els.length)}
 function decorate(id){
-  if(page!==id){editing=false;page=id}
   const art=document.querySelector('.f-main');if(!art)return;const secs=sections(art);
   const last=art.querySelector('.f-sub')||art.querySelector('h1');
   // Sections modifiées
   for(const s of secs){s.k=id+'|s|'+s.key;s.orig={h:s.name||null,quotes:s.els.some(e=>e.tagName==='BLOCKQUOTE')};const v=get(s.k);
     if(v){const t=document.createElement('div');t.className='msec';t.innerHTML=html(v.x,s.orig.quotes);s.els[0].before(t);s.els.forEach(e=>e.remove());s.els=[t];if(s.h&&v.h)s.h.textContent=s.name=v.h;s.mod=true}}
-  // Bouton « Modifier » de la fiche
-  const bar=document.createElement('div');bar.className='mbar';
-  bar.innerHTML='<button class="mbtn" type="button" aria-pressed="'+editing+'">'+PEN+(editing?'Terminer':'Modifier')+'</button>';
-  bar.firstChild.onclick=()=>{commit();editing=!editing;redraw()};art.prepend(bar);
   // Note
   const nk=id+'|n',nv=get(nk),box=document.createElement('section');box.className='mnote';box.setAttribute('aria-label','Mes notes');
   const edNote=()=>{const e=editor({note:true,label:'Mes notes',ph:'Écris ta note ici…',text:nv?nv.x:'',reset:nv?'Effacer la note':'',sure:'Confirmer l’effacement',del:()=>put(nk,null),save:v=>{if(v.x)put(nk,{x:v.x});else if(nv)put(nk,null)}});
@@ -131,13 +126,13 @@ function decorate(id){
   if(nv){box.innerHTML='<div class="mnote-h"><b>Mes notes</b><button class="mbtn sm" type="button">'+PEN+'Modifier</button></div><div class="mnote-t">'+html(nv.x)+'</div>';box.querySelector('button').onclick=edNote}
   else{box.className='mnote add';box.innerHTML='<button class="mbtn" type="button">'+PLUS+'Ajouter une note</button>';box.querySelector('button').onclick=edNote}
   last.after(box);
-  // Un bouton par section
-  if(editing)for(const s of secs){const b=document.createElement('button');b.type='button';b.className='mbtn sm';b.innerHTML=PEN+'Modifier';b.setAttribute('aria-label','Modifier '+(s.name?'la section « '+s.name+' »':'l’introduction'));
-    if(s.h){s.h.classList.add('mh');s.h.append(b)}else{const w=document.createElement('div');w.className='mintro';w.innerHTML='<span>Introduction</span>';w.append(b);s.els[0].before(w);s.w=w}
+  // Un bouton discret par section
+  for(const s of secs){const b=document.createElement('button');b.type='button';b.className='msed';b.innerHTML=PEN+'Modifier';b.setAttribute('aria-label','Modifier '+(s.name?'la section « '+s.name+' »':'l’introduction'));
+    if(s.h){s.h.classList.add('mh');s.h.append(b)}else{b.classList.add('mi');s.els[0].before(b)}
     b.onclick=()=>{const text=s.els.map(e=>e.matches('p,blockquote')?read(e):read(e)).filter(Boolean).join('\n');
       const e=editor({label:'Texte de la section',title:s.h?s.name:null,text,reset:s.mod?'Revenir au texte d’origine':'',sure:'Confirmer : effacer ma version',del:()=>put(s.k,null),
         save:v=>put(s.k,Object.assign({x:v.x},v.h&&v.h!==s.orig.h?{h:v.h}:{}))});
-      s.els[0].before(e.f);s.els.forEach(x=>x.hidden=true);if(s.h)s.h.hidden=true;else s.w.hidden=true;e.focus()}}
+      s.els[0].before(e.f);s.els.forEach(x=>x.hidden=true);if(s.h)s.h.hidden=true;else b.hidden=true;e.focus()}}
 }
 addEventListener('pagehide',()=>commit());
 addEventListener('beforeunload',()=>commit());
