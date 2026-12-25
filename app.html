@@ -659,6 +659,10 @@ body.feeding #toast{z-index:80}
 .vpair{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(40px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:14px}
 .vpair .vact{background:var(--accent);color:var(--on-accent);opacity:1;box-shadow:0 2px 10px rgb(0 0 0/.35);backdrop-filter:none;-webkit-backdrop-filter:none}
 .vpair .vact svg{width:24px;height:24px}
+.art-cast{display:flex;flex-wrap:wrap;gap:8px}.art-actor{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem}.art-actor span{color:var(--accent-text);font-size:.8em}
+.art-scenes{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}.art-scenes li{border-bottom:1px solid var(--line);padding-bottom:4px}.art-scenes li:last-child{border-bottom:0}.art-scenes p{margin:0}.art-scenes div{display:flex;gap:18px;flex-wrap:wrap}
+.art-zoomable{cursor:zoom-in}.art-light{position:fixed;inset:0;z-index:2147483000;background:#000;display:grid;place-items:center;cursor:zoom-out;animation:zin .16s ease-out}.art-light img{max-width:100%;max-height:100%;object-fit:contain}
+.art-lightx{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:42px;height:42px;border:0;border-radius:50%;background:rgb(255 255 255/.16);color:#fff;font-size:1.1rem;cursor:pointer}
 .art-yt{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}.art-yt li{display:flex;align-items:center;gap:10px}.art-yt img{width:84px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}.art-yt span{flex:1;min-width:0;font-weight:600}
 .art-ytform{display:grid;gap:12px;padding:16px 18px}.art-ytform label{display:grid;gap:6px;font-weight:700}.art-ytform input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit}.art-ytrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.art-ytform .dlg-h{display:flex;justify-content:space-between;align-items:center}.art-ytform .dlg-actions{display:flex;justify-content:flex-end;gap:8px}.art-qsens{margin-bottom:10px}
 .vpair .vact.vauth{width:auto;min-width:48px;padding:0 18px;border-radius:999px;font:800 .95rem var(--fb,inherit);letter-spacing:.01em}
@@ -2589,7 +2593,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-25e';
+const MEMO_V='2026-12-25f';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -6258,10 +6262,20 @@ function artClipWork(c){if(!c)return null;if(c.work&&artWorks.get(c.work))return
   if(!list.length)return null;
   const last=artNormalize(String(who).split(/\s+/).pop()||'');
   return list.find(w=>last&&artNormalize(w.maker).includes(last))||(list.length===1?list[0]:null)}
-function artYtDialog(id){const w=artWorks.get(id);if(!w)return;
+function artScenes(d){return Array.isArray(d&&d.scenes)?d.scenes.filter(Boolean):[]}
+function artSceneTitle(x){return String(x||'').split(/[\u202f ]:\s/)[0].slice(0,120)}
+function artBigSrc(u){u=String(u||'');return u.replace(/\/(\d+)px-([^/]+)$/,(m,n,f)=>+n<1280?'/1280px-'+f:m).replace(/-[SM]\.jpg(\?.*)?$/,'-L.jpg')}
+function artLight(src){if(!src)return;const box=document.createElement('div');box.className='art-light';box.setAttribute('role','dialog');box.setAttribute('aria-label','Image en grand');
+  box.innerHTML='<img alt="" referrerpolicy="no-referrer"><button type="button" class="art-lightx" aria-label="Fermer">✕</button>';const im=box.querySelector('img');
+  im.onerror=()=>{if(im.src!==src){im.onerror=null;im.src=src}};im.src=artBigSrc(src);
+  const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}};
+  const close=()=>{document.removeEventListener('keydown',key,true);if(document.fullscreenElement===box)document.exitFullscreen().catch(()=>{});box.remove()};
+  box.onclick=close;document.addEventListener('keydown',key,true);(dlg.open?dlg:document.body).appendChild(box);
+  try{if(box.requestFullscreen&&matchMedia('(orientation: landscape) and (pointer: coarse)').matches)box.requestFullscreen().catch(()=>{})}catch(e){}}
+function artYtDialog(id,pre=''){const w=artWorks.get(id);if(!w)return;
   openDlg('<form class="art-ytform" method="dialog"><header class="dlg-h"><strong>Extrait YouTube · '+esc(w.title)+'</strong><button class="btn ghost" type="button" data-close aria-label="Fermer">✕</button></header>'+
     '<label>Lien YouTube<input id="aytu" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" required></label>'+
-    '<label>Titre de la scène (facultatif)<input id="aytt" type="text" maxlength="120" placeholder="Ex. : la scène de la douche"></label>'+
+    '<label>Titre de la scène (facultatif)<input id="aytt" type="text" maxlength="120" placeholder="Ex. : la scène de la douche" value="'+esc(pre)+'"></label>'+
     '<div class="art-ytrow"><label>Début<input id="ayts" type="text" inputmode="numeric" placeholder="0:00"></label><label>Fin (facultatif)<input id="ayte" type="text" inputmode="numeric" placeholder="2:30"></label></div>'+
     '<p class="art-ytmsg muted" role="status"></p><div class="dlg-actions"><button class="btn ghost" type="button" data-close>Annuler</button><button class="btn primary" type="submit">Ajouter</button></div></form>',null,'Ajouter un extrait');
   const f=$('.art-ytform',dlg),msg=$('.art-ytmsg',dlg);$('#aytu',dlg).focus();
@@ -6303,10 +6317,11 @@ function artDetails(id){
   let info=block(storyLabel,d.story),sources=[];
   if(w.cat==='peinture'){info+=block('Explication',d.expl);info+=block('Ils s’en sont inspirés',d.insp)}
   if(w.cat==='cinema'){
-    info+=block('Acteurs principaux',d.cast);
+    if(d.src)info+='<section><h3>D’après</h3><p class="art-desc">'+esc(d.src)+'</p>'+(d.srcId&&artWorks.has(d.srcId)?'<button type="button" class="btn ghost sm" data-art-open="'+esc(d.srcId)+'">Voir la fiche du livre</button>':'')+'</section>';
+    if(d.cast)info+='<section><h3>Acteurs principaux</h3><div class="art-cast">'+String(d.cast).split(/\s*,\s*/).filter(Boolean).map(n=>artLink('https://fr.wikipedia.org/w/index.php?search='+encodeURIComponent(n)+'&go=Go',esc(n)+' <span aria-hidden="true">↗</span>','art-actor')).join('')+'</div></section>';
     if(d.oscars!=null&&artBase.has(id)){
       const count=d.oscars?d.oscars.split(', ').length:0;
-      info+=block('Palmarès',count?pl(count,'Oscar')+' · '+d.oscars:'Aucun Oscar remporté');
+      if(count)info+=block('Palmarès',pl(count,'Oscar')+' · '+d.oscars);
       if(count)sources.push(artLink('https://www.oscars.org/oscars/ceremonies/'+(Number(d.year)+1),'Academy Awards ↗'));
     }else info+=block('Oscars',d.oscars);
     if(d.rating){
@@ -6323,9 +6338,13 @@ function artDetails(id){
     if(sens.some(Boolean))info+='<section><h3>Le sens des citations</h3>'+quotes.map((q,k)=>sens[k]?'<p class="art-desc art-qsens"><b>« '+esc(String(q).length>70?String(q).slice(0,66).replace(/\s+\S*$/,'')+'…':q)+' »</b> '+esc(sens[k])+'</p>':'').join('')+'</section>';
   }
   if(w.cat==='livres')info+=block('L’auteur et l’œuvre',d.bio);
-  if(w.cat==='cinema'){const ys=[...artYt(d.yt).map(x=>({...x,base:true})),...artYt(w.yt)];
-    info+='<section><h3>Extraits vidéo</h3>'+(ys.length?'<ul class="art-yt">'+ys.map((x,i)=>'<li><img src="'+ytThumb(x.id)+'" alt="" loading="lazy" referrerpolicy="no-referrer"><span>'+esc(x.t||'Extrait '+(i+1))+(x.s||x.e?' · '+tFmt(x.s)+(x.e?'–'+tFmt(x.e):''):'')+'</span>'+(x.base?'':'<button class="art-manual" type="button" data-art-ytdel="'+(i-artYt(d.yt).length)+'">Retirer</button>')+'</li>').join('')+'</ul>':'<p class="art-desc muted">Ajoute des scènes célèbres depuis YouTube : elles défileront dans InstArt.</p>')+
-      '<button type="button" class="btn ghost sm" data-art-ytadd>Ajouter un extrait YouTube</button></section>'}
+  if(w.cat==='cinema'){info+=block('Le contexte historique',d.ctx)+block('Analyse',d.anal);
+    const ys=[...artYt(d.yt).map(x=>({...x,base:true})),...artYt(w.yt)],sc=artScenes(d);
+    const yq=x=>'https://www.youtube.com/results?search_query='+encodeURIComponent(w.title+' '+artSceneTitle(x));
+    info+='<section><h3>Passages célèbres</h3>'+
+      (sc.length?'<ul class="art-scenes">'+sc.map((x,i)=>'<li><p class="art-desc">'+esc(x)+'</p><div>'+artLink(yq(x),'Chercher sur YouTube ↗','art-manual')+'<button class="art-manual" type="button" data-art-ytadd="'+i+'">Ajouter le lien</button></div></li>').join('')+'</ul>':'')+
+      (ys.length?'<ul class="art-yt">'+ys.map((x,i)=>'<li><img src="'+ytThumb(x.id)+'" alt="" loading="lazy" referrerpolicy="no-referrer"><span>'+esc(x.t||'Extrait '+(i+1))+(x.s||x.e?' · '+tFmt(x.s)+(x.e?'–'+tFmt(x.e):''):'')+'</span>'+(x.base?'':'<button class="art-manual" type="button" data-art-ytdel="'+(i-artYt(d.yt).length)+'">Retirer</button>')+'</li>').join('')+'</ul>':'<p class="art-desc muted">Ajoute le lien YouTube d’un passage : il défilera dans InstArt, story « Extraits de films ».</p>')+
+      '<button type="button" class="btn ghost sm" data-art-ytadd>Ajouter un lien YouTube</button></section>'}
   if(d.credit)sources.push(artLink(d.credit,'Source du visuel ↗'));
   if(w.wikiId)sources.push(artLink('https://www.wikidata.org/wiki/'+w.wikiId,'Wikidata ↗'));
   if(!info)info='<p class="muted">'+(artBase.has(id)?'Fiche indisponible. Réessaie après avoir rechargé Artis.':'Tu peux compléter cette fiche en modifiant les informations de l’œuvre.')+'</p>';
@@ -6336,7 +6355,9 @@ function artDetails(id){
     '<section class="art-personal"><h3>Mon avis<button class="art-manual" type="button" data-art-review>'+(rank?'Modifier':'Classer')+'</button></h3><p>'+esc(w.review||(rank?'Aucun avis pour le moment.':'Ajoute cette œuvre à ton classement pour écrire ton avis.'))+'</p></section></div></article>',null,w.title);
   dlg.scrollTop=0;
   for(const b of $$('[data-art-review]',dlg))b.onclick=()=>artEdit(id);
-  for(const b of $$('[data-art-ytadd]',dlg))b.onclick=()=>artYtDialog(id);
+  for(const b of $$('[data-art-ytadd]',dlg))b.onclick=()=>{const k=b.dataset.artYtadd;artYtDialog(id,k?artSceneTitle(artScenes(d)[+k]):'')};
+  for(const b of $$('[data-art-open]',dlg))b.onclick=()=>artDetails(b.dataset.artOpen);
+  const hero=$('.art-hero img',dlg);if(hero){hero.classList.add('art-zoomable');hero.title='Voir en grand';hero.onclick=()=>artLight(hero.currentSrc||hero.src)}
   for(const b of $$('[data-art-ytdel]',dlg))b.onclick=async()=>{const cur=artWorks.get(id);if(!cur)return;const list=artYt(cur.yt);const k=+b.dataset.artYtdel;if(!list[k]||!await confirmBox('Retirer cet extrait ?','Retirer'))return;list.splice(k,1);artStore({...cur,yt:list},true);lcPaint();Sync.soon(350);V.model();artDetails(id)};
 }
 function artEdit(id,wiki){
