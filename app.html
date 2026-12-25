@@ -5771,7 +5771,7 @@ peinture: [
   ["p266", "Portrait d’une inconnue", "Ivan Kramskoï"],
   ["p267", "La Fillette aux pêches", "Valentin Serov"],
   ["p268", "Le Démon assis", "Mikhaïl Vroubel"],
-  ["p269", "Les Ramasseuses de varech", "Joaquín Sorolla"],
+  ["p269", "Pêcheuses valenciennes", "Joaquín Sorolla"],
   ["p270", "Promenade au bord de la mer", "Joaquín Sorolla"],
   ["p271", "Le Lit", "Henri de Toulouse-Lautrec"],
   ["p272", "Les Falaises de craie de l’île de Rügen", "Caspar David Friedrich"],
@@ -5820,7 +5820,7 @@ peinture: [
   ["p315", "Le Charmeur de serpents", "Jean-Léon Gérôme"],
   ["p316", "Pygmalion et Galatée", "Jean-Léon Gérôme"],
   ["p317", "Une leçon clinique à la Salpêtrière", "André Brouillet"],
-  ["p318", "L’Angélus du soir", "Jules Breton"],
+  ["p318", "Le Rappel des glaneuses", "Jules Breton"],
   ["p319", "Les Foins", "Jules Bastien-Lepage"],
   ["p320", "L’Apparition", "Gustave Moreau"],
   ["p321", "Œdipe et le Sphinx", "Gustave Moreau"],
@@ -6108,7 +6108,7 @@ async function wikiLeadImages(host,titles){const out=new Map();
   return out}
 /* Tableaux et livres : titre exact de l'article (wiki, ou imgw « fr:Titre » / « en:Titre » pour une autre page). */
 function artExactRef(id){const d=window.artCatalogue&&window.artCatalogue[id];if(!d)return null;
-  const m=/^(fr|en):(.+)$/.exec(String(d.imgw||''));if(m)return {host:m[1]+'.wikipedia.org',t:m[2]};
+  const m=/^(fr|en|es|it|de):(.+)$/.exec(String(d.imgw||''));if(m)return {host:m[1]+'.wikipedia.org',t:m[2]};
   return d.wiki?{host:'en.wikipedia.org',t:d.wiki}:null}
 async function artWikiBatch(ids){const by=new Map(),out=new Map();
   for(const id of ids){const r=artExactRef(id);if(!r)continue;if(!by.has(r.host))by.set(r.host,[]);by.get(r.host).push([id,r.t])}
@@ -6462,7 +6462,7 @@ function artInit(){
   document.head.append(catalog);
   document.addEventListener('error',e=>{
     const w=artWorks.get(e.target.dataset?.artImage);
-    if(w&&e.target.matches('img.art-cover'))e.target.outerHTML=artFallback(w);
+    if(w&&e.target.matches('img.art-cover')&&(e.target.__n||0)>(e.target.__alt||[]).length)e.target.outerHTML=artFallback(w);
   },true);
   document.addEventListener('change',e=>{
     if(e.target.id!=='art-filter')return;
