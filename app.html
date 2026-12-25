@@ -2958,6 +2958,15 @@ const ytThumb=id=>'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
 /* Tableaux : l'image vient de l'article Wikipédia de l'œuvre, cherché une fois puis gardé dans l'extrait (synchronisé). */
 /* Vignettes : Wikimedia ne sert plus que des largeurs standard (20, 40, 60, 120, 250, 330, 500, 960, 1280…) ; une autre largeur peut être refusée (erreur 429). */
 const picSmall=u=>u?u.replace(/\/(\d{2,4})px-/,'/500px-').replace(/([?&]width=)\d+/,'$1500').replace(/(covers\.openlibrary\.org\/b\/id\/\d+)-L\.jpg$/,'$1-M.jpg'):'';
+/* Image refusée (trop de demandes d'un coup, vignette pas encore prête…) : autres largeurs standard, puis nouvel essai. */
+function artImgAlt(u){u=String(u||'');let m=/\/(\d{2,4})px-[^/]+$/.exec(u);
+  if(m&&/upload\.wikimedia\.org/.test(u))return [330,250,960].filter(x=>x!==+m[1]).map(x=>u.replace(/\/(\d{2,4})px-([^/]+)$/,'/'+x+'px-$2')).concat([u]);
+  if(/[?&]width=\d+/.test(u))return [330,250].map(x=>u.replace(/([?&]width=)\d+/,'$1'+x)).concat([u]);
+  if(/covers\.openlibrary\.org\/b\/id\/\d+-[SML]\.jpg$/.test(u))return ['L','S'].map(x=>u.replace(/-[SML]\.jpg$/,'-'+x+'.jpg')).filter(x=>x!==u).concat([u]);
+  return [u]}
+document.addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageElement)||!im.matches('img.art-cover,img.poster,img[data-pic]'))return;
+  const tries=im.__alt||(im.__alt=artImgAlt(im.getAttribute('src')));const n=im.__n=(im.__n||0)+1;
+  if(n<=tries.length)setTimeout(()=>{if(im.isConnected)im.src=tries[n-1]},n===tries.length?5000:400)},true);
 const PICW=['le','la','les','de','du','des','et','en','au','aux','un','une','the','of','a','l','d','sur','dans','avec','pour','par','à'];
 const picWords=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').filter(w=>w.length>1&&!PICW.includes(w));
 const picBusy=new Set();
@@ -6106,7 +6115,7 @@ async function artWikiBatch(ids){const by=new Map(),out=new Map();
   for(const [host,list] of by){const res=await wikiLeadImages(host,[...new Set(list.map(x=>x[1]))]);for(const [id,t] of list){const u=String(res.get(t)||'').replace(/'/g,'%27').replace(/"/g,'%22');if(u&&isUrl(u))out.set(id,u)}}
   return out}
 function artImgShow(id,u){const w=artWorks.get(id);
-  document.querySelectorAll('[data-art-wiki="'+id+'"]').forEach(el=>{if(u){const big=!!el.dataset.large;el.outerHTML='<img class="art-cover" data-art-image="'+esc(id)+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(big?u:picSmall(u))+'" alt="'+(big&&w?esc(w.title):'')+'">'}else el.removeAttribute('data-art-wiki')})}
+  document.querySelectorAll('[data-art-wiki="'+id+'"]').forEach(el=>{if(u){const big=!!el.dataset.large;el.outerHTML='<img class="art-cover" data-art-image="'+esc(id)+'" loading="'+(big?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(big?u:picSmall(u))+'" alt="'+(big&&w?esc(w.title):'')+'">'}else el.removeAttribute('data-art-wiki')})}
 async function artFindImg(w,d){
   const en=d.wiki||w.title,yr=String(d.year||'').match(/\d{3,4}/)?.[0]||'',last=String(w.maker||'').split(/[,&]| et /)[0].trim();
   const steps=w.cat==='cinema'?[

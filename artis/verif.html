@@ -80,6 +80,11 @@ function artImgFixed(id){const d=window.artCatalogue&&window.artCatalogue[id];if
   if(d.imgf)return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(d.imgf)+'?width=1280';
   if(d.olid)return 'https://covers.openlibrary.org/b/id/'+encodeURIComponent(d.olid)+'-L.jpg';
   return ''}
+function artImgAlt(u){u=String(u||'');let m=/\/(\d{2,4})px-[^/]+$/.exec(u);
+  if(m&&/upload\.wikimedia\.org/.test(u))return [330,250,960].filter(x=>x!==+m[1]).map(x=>u.replace(/\/(\d{2,4})px-([^/]+)$/,'/'+x+'px-$2')).concat([u]);
+  if(/[?&]width=\d+/.test(u))return [330,250].map(x=>u.replace(/([?&]width=)\d+/,'$1'+x)).concat([u]);
+  if(/covers\.openlibrary\.org\/b\/id\/\d+-[SML]\.jpg$/.test(u))return ['L','S'].map(x=>u.replace(/-[SML]\.jpg$/,'-'+x+'.jpg')).filter(x=>x!==u).concat([u]);
+  return [u]}
 async function wikiLeadImages(host,titles){const out=new Map();
   for(let i=0;i<titles.length;i+=50){const chunk=titles.slice(i,i+50);
     const j=await getJSON('https://'+host+'/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages|pageprops&ppprop=disambiguation&piprop=thumbnail&pithumbsize=1280&pilimit=50&pilicense=any&titles='+encodeURIComponent(chunk.join('|')),20000);
@@ -113,7 +118,7 @@ async function resolve(list){const res=new Map(),catl=window.artCatalogue||{};
 (async()=>{
   const sum=document.getElementById('sum'),g=document.getElementById('g');
   sum.textContent='Recherche des images de '+list.length+' œuvres…';
-  const res=await resolve(list);let pending=0;const st=new Map();
+  const res=await resolve(list);let pending=0;const st=new Map(),queue=[];
   const done=()=>{if(pending)return;const by=k=>list.filter(w=>st.get(w.id)===k).map(w=>w.id);
     const srch=list.filter(w=>res.get(w.id).src==='recherche').map(w=>w.id),fixe=list.filter(w=>res.get(w.id).src==='fixée').map(w=>w.id);
     sum.textContent='TERMINÉ · '+cat+' · '+list.length+' œuvres · images affichées : '+by('ok').length+
@@ -125,10 +130,14 @@ async function resolve(list){const res=new Map(),catl=window.artCatalogue||{};
     f.innerHTML='<div></div><figcaption><b>'+w.id+'</b> '+w.t.replace(/</g,'&lt;')+(mode==='sum'?'':' · <i>'+w.a.replace(/</g,'&lt;')+'</i> · '+r.src)+'</figcaption>';
     if(r.src==='recherche')f.classList.add('search');
     if(!r.u){f.classList.add('none');st.set(w.id,'none')}
-    else{pending++;f.classList.add('wait');const im=new Image();im.referrerPolicy='no-referrer';im.decoding='async';
-      const fin=(ok)=>{if(st.has(w.id))return;st.set(w.id,ok?'ok':'err');f.classList.remove('wait');f.classList.add(ok?'ok':'err');pending--;done()};
-      im.onload=()=>fin(im.naturalWidth>1);im.onerror=()=>fin(false);setTimeout(()=>fin(false),45000);
-      im.src=r.src==='locale'?r.u:small(r.u);f.firstChild.append(im)}
+    else{pending++;f.classList.add('wait');queue.push(()=>new Promise(go=>{const im=new Image();im.referrerPolicy='no-referrer';im.decoding='async';
+      const fin=(ok)=>{if(st.has(w.id))return;st.set(w.id,ok?'ok':'err');f.classList.remove('wait');f.classList.add(ok?'ok':'err');if(!ok)f.title=im.src;pending--;done();go()};
+      // Même repli que dans l'application : autres largeurs standard, puis nouvel essai un peu plus tard.
+      const tries=r.src==='locale'?[r.u]:[small(r.u),...artImgAlt(small(r.u))];let n=0;
+      im.onload=()=>fin(im.naturalWidth>1);im.onerror=()=>{n++;if(n<tries.length)setTimeout(()=>{im.src=tries[n]},n===tries.length-1?4000:600);else fin(false)};
+      setTimeout(()=>fin(false),60000);im.src=tries[0];f.firstChild.append(im)}))}
     g.append(f)}
+  const run=async()=>{while(queue.length){const job=queue.shift();await job()}};
+  await Promise.all([0,1,2,3].map(run));
   done()})();
 </script></body></html>
