@@ -131,7 +131,7 @@ async function candidates(w){const d=(window.artCatalogue||{})[w.id]||{},out=[],
   if(w.cat==='peinture'){await cms((d.wiki||w.t)+' '+last);if(out.length<6&&d.wiki&&d.wiki!==w.t)await cms(w.t+' '+last)}
   if(w.cat==='livres'){await ol(w.t,last);await ol(d.wiki||w.t,last)}
   return out}
-if(mode==='cand')(async()=>{const sum=document.getElementById('sum'),g=document.getElementById('g');document.documentElement.style.cssText='--cols:8;--h:150px';document.body.classList.add('cand');
+if(mode==='cand')(async()=>{const sum=document.getElementById('sum'),g=document.getElementById('g');document.documentElement.style.cssText='--cols:10;--h:105px';document.body.classList.add('cand');
   sum.textContent='Propositions pour '+list.length+' œuvres…';
   for(const w of list){const h=document.createElement('h3');h.textContent=w.id+' · '+w.t+' · '+w.a;h.style.cssText='grid-column:1/-1;margin:14px 0 0;font-size:15px';g.append(h);
     const cs=await candidates(w);if(!cs.length){const p=document.createElement('p');p.textContent='aucune proposition';p.style.gridColumn='1/-1';g.append(p)}
