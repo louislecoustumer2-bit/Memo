@@ -171,6 +171,36 @@ footer{padding:10px 16px calc(10px + var(--safe))}
 #account hr{border:0;border-top:1px solid var(--stroke);margin:2px 0}
 #account .err{color:#b3261e;font-size:14px;min-height:0}
 #account .err:empty{display:none}
+.order{width:100%;margin:12px 0 4px;gap:8px}
+#drive{width:min(520px,94vw);height:fit-content;max-height:92dvh;border-radius:22px;overflow:auto}
+#drive .in{padding:22px 22px 18px;display:grid;gap:12px}
+#drive h2{font-size:26px}
+#drive p{color:var(--sub);font-size:15px}
+#drive .shops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#drive .shop{border:2px solid var(--stroke);border-radius:16px;min-height:68px;padding:10px;font-weight:800;font-size:18px;display:grid;place-content:center;text-align:center;background:#fff;color:var(--ink)}
+#drive .shop small{display:block;font-weight:600;font-size:12px;color:var(--sub)}
+#drive .shop[aria-pressed=true]{border-color:var(--accent);background:var(--pale);color:var(--accent)}
+#drive .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:4px}
+#drive .pill{border:1px solid var(--stroke);border-radius:999px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;background:#fff;text-decoration:none;color:var(--ink)}
+#drive .pill.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+#drive .pill svg{width:16px;height:16px}
+#drive .store{font-size:13px;font-weight:650;color:var(--sub);display:grid;gap:5px}
+#drive input[type=url]{border:1px solid var(--stroke);border-radius:12px;min-height:44px;padding:0 12px;font-size:16px;background:#fff;width:100%}
+#drive .store-ok{color:var(--ink)}
+#drive .err{color:#b3261e;font-size:14px}
+#drive .err:empty,#dr-st:empty{display:none}
+#dr-st{color:var(--accent);font-weight:650}
+#drive .it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #efe9e2}
+#drive .it label{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+#drive .it label span{overflow-wrap:anywhere}
+#drive .it input{width:21px;height:21px;flex:none;margin:0}
+#drive .it small{color:var(--sub);white-space:nowrap}
+#drive .it a{flex:none;display:inline-flex;align-items:center;gap:2px;font-weight:650;font-size:14px;border:1px solid var(--stroke);border-radius:999px;padding:7px 10px 7px 13px;text-decoration:none;color:var(--accent);background:#fff}
+#drive .it a svg{width:15px;height:15px}
+#drive .it.seen a{background:var(--pale);border-color:var(--pale)}
+#drive .it.done label span{color:var(--sub);text-decoration:line-through}
+#drive details summary{cursor:pointer;color:var(--sub);font-weight:650;padding:10px 0}
+#drive .ok{color:var(--accent);font-weight:650;padding:8px 0}
 </style>
 </head>
 <body>
@@ -186,6 +216,7 @@ footer{padding:10px 16px calc(10px + var(--safe))}
 </main>
 <nav aria-label="Sections"></nav>
 <dialog id="account" aria-labelledby="ac-title"><div class="in" id="ac-body"></div></dialog>
+<dialog id="drive" aria-labelledby="dr-title"><div class="in" id="dr-body"></div></dialog>
 <dialog id="detail" aria-labelledby="name">
 <div class="bar"><button id="return"></button><button class="close" aria-label="Fermer la recette" autofocus></button></div>
 <div id="sheet"></div>
@@ -224,7 +255,7 @@ const sortText=['Ordre du catalogue','Préparation · plus courte','Préparation
 const queries={},dialog=$('#detail'),list=$('#grid'),cartView=$('#shopping'),query=$('#query'),settings=$('#settings'),sort=$('#sort')
 let tab='Plats',selected=null,items=[],meta={},state={}
 try{state=JSON.parse(localStorage.getItem('cookis-v1'))||{}}catch{}
-state.portions??={};state.cart??={};state.checked??={};state.orders??={}
+state.portions??={};state.cart??={};state.checked??={};state.orders??={};state.drive??={}
 function save(){
  try{localStorage.setItem('cookis-v1',JSON.stringify(state));Cloud.touch()}
  catch{$('#notice').textContent='Sauvegarde locale indisponible. Garde cette page ouverte pour conserver ta liste.'}
@@ -361,7 +392,7 @@ function renderCart(){
  if(!all.length){cartView.innerHTML=`<div class="empty">${icon('Courses')}<b>Ta liste est vide</b><p>Choisis le nombre de personnes sur une fiche puis appuie sur « Ajouter aux Courses ».</p><button class="primary pill" data-tab="Plats">Voir les plats</button></div>`;return}
  if(!filtered.length&&!rows.length){cartView.innerHTML='<div class="empty">Aucun résultat<button class="pill" data-clear>Effacer la recherche</button></div>';return}
  const listItems=filtered.map(x=>`<label class="line"><input type="checkbox" data-key="${esc(x.key)}" ${x.checked?'checked':''}>${ingredientImage(photoKey(x.name),true)}<span>${esc(x.name)}</span><b>${amount(x.value,x.u)||'Au goût'}</b></label>`).join('')
- cartView.innerHTML=`<section class="panel"><div class="row"><h3>Ingrédients</h3><button class="reset" id="reset">Tout vider</button></div><small id="progress">${all.filter(x=>x.checked).length} sur ${all.length} cochés</small>${listItems||'<p>Aucun ingrédient trouvé</p>'}</section>
+ cartView.innerHTML=`<section class="panel"><div class="row"><h3>Ingrédients</h3><button class="reset" id="reset">Tout vider</button></div><small id="progress">${all.filter(x=>x.checked).length} sur ${all.length} cochés</small><button class="pill primary order" id="order" type="button">${icon('Courses')}Commander au drive</button>${listItems||'<p>Aucun ingrédient trouvé</p>'}</section>
  <section class="panel"><h3>Recettes sélectionnées</h3>${rows.map(r=>`<div class="selection"><button data-open="${r.i}">${photo(r)}<span>${esc(r.name)}<br><small>${total(r)} ${r.unit?esc(r.unit):'pers.'} · Prépa. ${minutes(r.prep)} · Cuisson ${minutes(r.cook)}</small></span></button><button data-remove="${r.i}" aria-label="Retirer ${esc(r.name)} des courses" title="Retirer des courses">${icon('close')}</button></div>`).join('')}</section>`
 }
 function equipment(r){
@@ -419,6 +450,7 @@ document.addEventListener('change',e=>{
    setPortions(Math.max(1,Math.min(Number(el.max),Math.round(Number(el.value)||portion(selected)))))
    el.value=portion(selected)
  }
+ if(el.matches('[data-dkey]')){state.checked[el.dataset.dkey]=el.checked;save();driveItems()}
  if(el.matches('[data-key]')){
    state.checked[el.dataset.key]=el.checked;save()
    const all=totals(items.filter(inCart))
@@ -449,6 +481,7 @@ document.addEventListener('click',e=>{
  if(b.id==='reset'){
    state.checked={};state.cart={};save();queries.Courses='';changeTab('Courses')
  }
+ if(b.id==='order'){driveEdit=false;drivePaint();$('#drive').showModal()}
 })
 window.addEventListener('popstate',()=>{if(dialog.open)closeRecipe()})
 dialog.addEventListener('cancel',e=>{e.preventDefault();closeRecipe()})
@@ -481,7 +514,7 @@ async function init(){
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-'
 const GICON='<svg viewBox="0 0 48 48" aria-hidden="true" style="stroke:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
 const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v)
-const KEYS=['portions','cart','checked','orders']
+const KEYS=['portions','cart','checked','orders','drive']
 function cleanState(d){const o={};for(const k of KEYS)o[k]=isObj(d&&d[k])?d[k]:{};return o}
 const Cloud={sb:null,user:null,state:'off',err:'',busy:false,again:false,t:0,last:0,KEY:'cookis-cloud-v1',
  meta(){try{const m=JSON.parse(localStorage.getItem(this.KEY));return isObj(m)?m:{}}catch{return {}}},
@@ -537,7 +570,7 @@ const Cloud={sb:null,user:null,state:'off',err:'',busy:false,again:false,t:0,las
  label(){return this.state==='ok'?'à jour'+(this.last?' ('+new Date(this.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+')':''):this.state==='busy'?'en cours…':this.state==='offline'?'hors ligne, tes changements partiront au retour du réseau':this.state==='error'?'en pause ('+this.err+')':'—'}
 }
 function note(t){$('#notice').textContent=t}
-function refresh(){renderNav();if(dialog.open&&selected){const p=$('#portions');if(p)p.value=portion(selected)}renderList()}
+function refresh(){const dd=document.getElementById('drive');if(dd&&dd.open)driveItems();renderNav();if(dialog.open&&selected){const p=$('#portions');if(p)p.value=portion(selected)}renderList()}
 const acctDlg=$('#account')
 function acctPaint(){const b=$('#ac-body'),u=Cloud.user
  if(u){const md=u.user_metadata||{},nm=md.full_name||md.name||''
@@ -568,6 +601,79 @@ acctDlg.addEventListener('click',async e=>{const b=e.target.closest('button');if
  if(b.id==='ac-sync')Cloud.run()
  if(b.id==='ac-out'&&confirm('Te déconnecter sur cet appareil ? Ta liste reste ici et dans ton compte.')){await Cloud.signOut();$('#ac-body').dataset.mode='';acctPaint()}})
 init()
+/* ===== Commander au drive (Carrefour, E.Leclerc) =====
+   Ni Carrefour ni Leclerc n'offrent d'accès public pour remplir un panier depuis une autre appli.
+   Chaque ingrédient s'ouvre donc dans la recherche du drive choisi ; la case cochée suit la progression
+   et se synchronise comme le reste de la liste. Le choix d'enseigne et l'adresse du drive Leclerc
+   sont gardés dans state.drive. */
+let driveEdit=false
+const SHOPS={
+ carrefour:{name:'Carrefour',sub:'Drive et livraison',home:()=>'https://www.carrefour.fr/',find:q=>'https://www.carrefour.fr/s?q='+encodeURIComponent(q)},
+ leclerc:{name:'E.Leclerc',sub:'Drive',home:()=>state.drive.leclercHome||'https://www.leclercdrive.fr/',find:q=>state.drive.leclerc?state.drive.leclerc+'/recherche.aspx?TexteRecherche='+encodeURIComponent(q):''}
+}
+// Adresse d'un drive Leclerc : https://fdN-courses.leclercdrive.fr/magasin-NNNNNN-…  (seule la partie magasin est gardée)
+function leclercStore(v){
+ let u;try{u=new URL(String(v||'').trim())}catch{return null}
+ if(u.protocol!=='https:'||!/^fd\d+-courses\.leclercdrive\.fr$/i.test(u.hostname))return null
+ const seg=u.pathname.split('/')[1]||''
+ if(!/^magasin-\d{6}/i.test(seg))return null
+ const base=u.origin+'/'+seg.replace(/\.aspx$/i,'')
+ return {base,home:/\.aspx$/i.test(seg)?u.origin+'/'+seg:base+'/'}
+}
+function storeLabel(b){
+ const m=/magasin-(\d{6})(?:-\d{6})?-?([^/]*)$/.exec(b||'')
+ if(!m)return 'ton magasin'
+ let t=m[2];try{t=decodeURIComponent(t)}catch{}
+ t=t.replace(/-+/g,' ').trim()
+ return t||'Magasin '+m[1]
+}
+const plainAmount=(q,u)=>q==null?'':fmt(q)+(u?' '+u.replace(/^(cuillère|pincée|sachet|rouleau|carré)s?\b/,'$1'+(q>=2?'s':'')):'')
+const searchTerm=n=>String(n).replace(/\(.*?\)/g,' ').split(',')[0].replace(/\s+/g,' ').trim()
+function driveItems(){
+ const box=document.getElementById('dr-items');if(!box)return
+ const shop=SHOPS[state.drive.shop],all=totals(items.filter(inCart))
+ const todo=all.filter(x=>!x.checked),done=all.filter(x=>x.checked)
+ const row=x=>{const href=shop?shop.find(searchTerm(x.name)):''
+  return `<div class="it${x.checked?' done':''}"><label><input type="checkbox" data-dkey="${esc(x.key)}" ${x.checked?'checked':''}><span>${esc(x.name)} <small>${amount(x.value,x.u)||'au goût'}</small></span></label>${href?`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="Chercher ${esc(x.name)} chez ${esc(shop.name)}">Chercher${icon('next')}</a>`:''}</div>`}
+ box.innerHTML=(all.length?'':'<p>Ta liste est vide.</p>')+(todo.length?todo.map(row).join(''):all.length?'<p class="ok">Tout est coché : ton panier est prêt, il ne reste qu’à valider la commande sur le site du drive.</p>':'')+(done.length?`<details${todo.length?'':' open'}><summary>Déjà dans le panier (${done.length})</summary>${done.map(row).join('')}</details>`:'')
+ const c=document.getElementById('dr-count');if(c)c.textContent=todo.length?todo.length+' à ajouter sur '+all.length:'Tout est coché'
+}
+function drivePaint(){
+ const d=state.drive,shop=SHOPS[d.shop],b=$('#dr-body')
+ const askStore=d.shop==='leclerc'&&(!d.leclerc||driveEdit)
+ b.innerHTML=`<h2 id="dr-title">Commander au drive</h2>
+ <p>Carrefour et Leclerc ne permettent pas à une autre appli de remplir leur panier. Cookis ouvre donc chaque ingrédient dans la recherche de ton drive : tu choisis le produit, tu l’ajoutes au panier, puis tu le coches ici.</p>
+ <div class="shops" role="group" aria-label="Enseigne">${Object.entries(SHOPS).map(([k,v])=>`<button type="button" class="shop" data-shop="${k}" aria-pressed="${d.shop===k}">${v.name}<small>${v.sub}</small></button>`).join('')}</div>
+ ${d.shop==='leclerc'?(askStore?`<label class="store">Adresse de ton drive Leclerc<input id="dr-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://fd…-courses.leclercdrive.fr/magasin-…" value="${esc(d.leclercHome||'')}"></label><p>Ouvre <a href="https://www.leclercdrive.fr/" target="_blank" rel="noopener noreferrer">leclercdrive.fr</a>, choisis ton magasin, puis copie ici l’adresse de la page. Cookis s’en souviendra sur tous tes appareils.</p><p class="err" id="dr-x" role="alert"></p><div class="acts">${d.leclerc?'<button type="button" class="pill" id="dr-cancel">Annuler</button>':''}<button type="button" class="pill primary" id="dr-save">Enregistrer ce drive</button></div>`:`<p class="store-ok">Ton drive : <b>${esc(storeLabel(d.leclerc))}</b> <button type="button" class="reset" id="dr-edit">Changer</button></p>`):''}
+ ${shop&&!askStore?`<div class="row"><b id="dr-count"></b><a class="pill" href="${esc(shop.home())}" target="_blank" rel="noopener noreferrer">Ouvrir le drive${icon('next')}</a></div>${d.shop==='carrefour'?'<p>Au premier passage, le site Carrefour te demande de choisir ton magasin : il s’en souvient ensuite.</p>':''}<div id="dr-items"></div>`:''}
+ ${shop?'':'<p>Choisis ton enseigne pour commencer.</p>'}
+ <p id="dr-st" role="status"></p>
+ <div class="acts"><button type="button" class="pill" id="dr-copy">Copier la liste</button><button type="button" class="pill primary" id="dr-close">Fermer</button></div>`
+ driveItems()
+}
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);return true}catch{}
+ try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0;top:0';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch{return false}
+}
+const driveDlg=$('#drive')
+driveDlg.addEventListener('click',async e=>{
+ if(e.target===driveDlg){const r=driveDlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)driveDlg.close();return}
+ const a=e.target.closest('a');if(a&&a.closest('.it')){a.closest('.it').classList.add('seen');return}
+ const b=e.target.closest('button');if(!b)return
+ if(b.dataset.shop){state.drive.shop=b.dataset.shop;driveEdit=false;save();drivePaint()}
+ if(b.id==='dr-edit'){driveEdit=true;drivePaint();$('#dr-url').focus()}
+ if(b.id==='dr-cancel'){driveEdit=false;drivePaint()}
+ if(b.id==='dr-save'){const s=leclercStore($('#dr-url').value)
+  if(!s){$('#dr-x').textContent='Ce n’est pas l’adresse d’un drive Leclerc : elle doit commencer par « https://fd » et contenir « leclercdrive.fr/magasin- ».';return}
+  state.drive.leclerc=s.base;state.drive.leclercHome=s.home;driveEdit=false;save();drivePaint()}
+ if(b.id==='dr-copy'){const todo=totals(items.filter(inCart)).filter(x=>!x.checked)
+  if(!todo.length){$('#dr-st').textContent='Rien à copier : tout est coché.';return}
+  const ok=await copyText(todo.map(x=>'- '+x.name+(x.value==null?'':' : '+plainAmount(x.value,x.u))).join('\n'))
+  $('#dr-st').textContent=ok?todo.length+(todo.length>1?' ingrédients copiés.':' ingrédient copié.'):'Copie impossible sur cet appareil.'}
+ if(b.id==='dr-close')driveDlg.close()
+})
+driveDlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='dr-url'){e.preventDefault();$('#dr-save').click()}})
+driveDlg.addEventListener('close',()=>{driveEdit=false;if(tab==='Courses')renderCart()})
 Cloud.init()
 </script>
 </body></html>
