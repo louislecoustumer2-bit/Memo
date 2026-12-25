@@ -6,7 +6,8 @@ Wikipedis est la base de fiches commune aux applications d’Ourodoris : des ré
 | --- | --- | --- |
 | `index.html` | La page Wikipedis (accueil d’Ourodoris → Wikipedis) : recherche, filtres, fiches, pages d’auteur | — |
 | `oeuvres.js` | 414 livres, 495 tableaux et 319 films : résumé, citations et leur sens, biographie, explication du tableau, repères et enseignements de certains livres, image | `window.artCatalogue` (clé : `l13`, `p1`, `c20`…) et `window.wkIndex` (titre et auteur de chaque œuvre) |
-| `personnes.js` | Fiches biographiques (pour l’instant 75 philosophes, écrivains et peintres) : biographie, ouvrages, concepts clés, héritage | `window.wkPersons` (clé : `philo-camus`…) |
+| `personnes.js` | Fiches biographiques (228 philosophes, écrivains, peintres et personnages historiques) : biographie, ouvrages, concepts clés, héritage | `window.wkPersons` (clé : `philo-camus`…) |
+| `dates.js` | Les 50 grandes dates de l’histoire (France et monde) : contexte, suites, récit, dates clés, liens vers les personnes | `window.wkEvents` (clé : `ev-bastille`…) |
 
 Les titres et les auteurs des œuvres viennent d’`artSeed`, dans `app.html` ; `wkIndex` en est la copie générée pour la page Wikipedis.
 
@@ -14,6 +15,7 @@ Les titres et les auteurs des œuvres viennent d’`artSeed`, dans `app.html` ; 
 
 - `wikipedis/#l13` : un livre, `#p1` : un tableau, `#c20` : un film
 - `wikipedis/#philo-camus` : une personne
+- `wikipedis/#ev-bastille` : une date
 - `wikipedis/#auteur/Vincent van Gogh` : la page d’un auteur (sa fiche s’il en a une, sinon la liste de ses œuvres)
 
 ## Qui s’en sert
@@ -21,7 +23,7 @@ Les titres et les auteurs des œuvres viennent d’`artSeed`, dans `app.html` ; 
 - **La page Wikipedis** affiche toutes les fiches.
 - **Les vidéos d’Artis** : le bouton W ouvre la page Wikipedis de l’auteur.
 - **Artis** affiche les fiches des œuvres. Sous un livre dont l’auteur a une fiche dans `personnes.js`, la fiche de l’auteur suit celle du livre.
-- **Memoris** montre chaque fiche (personnes, livres, tableaux) dans « Mes articles », comme une copie.
+- **Memoris** montre chaque fiche (personnes, dates, livres, tableaux) dans « Mes articles », comme une copie.
   - Tant qu’elle n’est pas modifiée, la copie suit les mises à jour de Wikipedis, même si elle est en favori.
   - Modifiée dans l’éditeur, elle devient ton article et ne change plus.
   - Une fiche retirée ne revient pas, sur aucun appareil.
