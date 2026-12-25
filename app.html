@@ -2780,7 +2780,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-25g';
+const MEMO_V='2026-12-25h';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -3300,7 +3300,7 @@ function vSetCard(s){const cs=VM.by.get(s.id)||[],fv=cs.filter(c=>c.fav).length,
     +'<button class="vcard-edit" type="button" data-act="vlist" data-id="'+esc(s.id)+'" aria-label="Modifier « '+esc(s.title)+' »" title="Modifier ou ajouter des extraits">'+ICV.edit+'</button></article>'}
 function vSetLibrary(){const sets=isDatabasis?VM.sets.filter(s=>dbForOk(vsetAcc(s))):VM.sets;
   if(!VM.sets.length&&!isDatabasis)return '<section class="hero vhero"><div><p class="mono">Extraits vidéos</p><h1>Aucun set vidéo</h1><p class="sub">Aucun set vidéo n’est ouvert à '+appName+'. Crée-le ou ouvre-le à cette appli dans Databasis.</p></div><div class="row-btns"><a class="btn primary" href="'+esc(dbUrl(appId))+'">Ouvrir Databasis</a></div></section>'+vFoot();
-  if(!VM.sets.length)return '<section class="hero vhero"><div><p class="mono">Extraits vidéos</p><h1>Apprends avec de vraies scènes</h1><p class="sub">Crée un set (par exemple « Anglais »), ajoute des vidéos depuis ton téléphone ou des liens YouTube, puis fais-les défiler comme sur TikTok. Sur chaque vidéo, l’ampoule 💡 cache la traduction que tu as écrite.</p></div>'
+  if(!VM.sets.length)return '<section class="hero vhero"><div><p class="mono">Extraits vidéos</p><h1>Apprends avec de vraies scènes</h1><p class="sub">Crée un set (par exemple « Anglais »), ajoute des vidéos depuis ton téléphone ou des liens YouTube, puis fais-les défiler comme sur TikTok. Le titre et la description s’affichent sur chaque vidéo.</p></div>'
     +'<div class="row-btns"><button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button></div></section>'+vFoot();
   let nc=0,nf=0;for(const c of VM.clip.values()){nc++;if(c.fav)nf++}
   const tiles=!isDatabasis?sets.map(vSetCard).join(''):sets.map(s=>{const cs=VM.by.get(s.id)||[],fv=cs.filter(c=>c.fav).length,th=cs.map(vThumb).filter(Boolean).slice(0,3);
@@ -3440,7 +3440,7 @@ function vClipDialog(setId,c,kind){if(c&&(c.src.k==='pic'||c.src.k==='txt')){vSt
        +'<div class="vc-pv" id="vc-pv"></div><p class="hint">Colle le lien d’une vidéo ou d’un Short. Si le lien contient déjà un moment (« ?t=90 »), il sert de début. L’extrait tourne en boucle entre le début et la fin.</p>'
      :'<div class="vc-file"><div class="vc-pv" id="vc-pv"></div><div class="vc-fi"><p id="vc-info"></p><button class="btn sm" type="button" id="vc-rep">Remplacer la vidéo</button></div></div>')
    +'<div class="field"><label class="f" for="vc-t">Titre (facultatif)</label><input id="vc-t" type="text" maxlength="140" placeholder="Ex. : Friends, saison 1" value="'+esc(c?c.title:'')+'"></div>'
-   +'<fieldset class="facebox paper"><legend class="mono">'+(isLanguis?'💡 Dos · ce que montre l’ampoule':'Description')+'</legend>'+richBar()+'<div class="rte" id="vc-b" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Dos de l’extrait" data-ph="Traduction, transcription, notes…"></div></fieldset>'
+   +'<fieldset class="facebox paper"><legend class="mono">Description</legend>'+richBar()+'<div class="rte" id="vc-b" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Dos de l’extrait" data-ph="Traduction, transcription, notes…"></div></fieldset>'
    +'<p class="err" id="vc-err" role="alert"></p><div class="actions"><button class="btn" type="button" data-close>Fermer</button>'+(c?'<button class="btn" type="button" id="vc-del">Supprimer</button>':'')+'<button class="btn primary" type="button" id="vc-save">Enregistrer</button></div></div>',
    ()=>{if(offRich)offRich();if(ed.url)URL.revokeObjectURL(ed.url)},c?'Modifier l’extrait':'Nouvel extrait YouTube');
   const box=dlg.querySelector('.facebox'),rte=$('#vc-b');fillEditor(rte,c?c.b:{t:''});offRich=bindRich(box,rte);const err=$('#vc-err');
@@ -3851,7 +3851,7 @@ function vFeed(){const s=VM.set.get(FV.setId),n=FV.ids.length;
     return '<section class="slide is-file'+(c.src.k==='yt'?' is-ytv':'')+(still?' is-still is-'+c.src.k:'')+(capOpen?' capon':'')+'" data-i="'+i+'" data-id="'+esc(c.id)+'"><div class="vbox" style="--ar:'+ar+'"><div class="media">'+(c.src.k==='txt'?quoteHTML(c):'<img class="poster" alt="" referrerpolicy="no-referrer">'+(c.src.k==='pic'?'<span class="pic-wait">'+esc(c.virt?c.title.split(' · ')[0]:c.b.t||'Tableau')+'</span>':''))+'</div>'
       +'<div class="tap" aria-hidden="true"></div><span class="playic" aria-hidden="true">'+ICV.play+'</span><p class="vmsg" hidden></p>'
       +'<p class="cap"'+(capOpen&&(c.title||c.b.t)?'':' hidden')+'>'+capHTML(c)+'</p>'
-      +'<div class="vpair">'+(capOpen?(isMemoris?'<button class="vact vedt" type="button" data-act="vcur-edit" aria-label="Modifier le titre et la description" title="Modifier">'+ICV.edit+'</button>':''):'<button class="vact bulb'+(c.b.t||c.title?' has':'')+'" type="button" data-act="vbulb" aria-pressed="false" aria-label="Voir le titre et la description" title="Titre et description (B)">'+ICV.bulb+'</button>')+(isArtis?'<button class="vact veye" type="button" data-act="veye" aria-label="Voir la fiche de l’œuvre" title="Fiche de l’œuvre">'+ICV.eye+'</button>'+(artClipAuthor(c)?'<button class="vact vauth" type="button" data-act="vauthor" aria-label="Page Wikipedis de l’auteur : '+esc(artClipAuthor(c))+'" title="Wikipedis : '+esc(artClipAuthor(c))+'">'+ICV.wk+'</button>':''):'<button class="vact vplus" type="button" data-act="vplus" aria-label="Ajouter une vidéo à ce set" title="Ajouter une vidéo">'+ICV.plus+'</button>')+'</div>'
+      +'<div class="vpair">'+(capOpen?(!isArtis?'<button class="vact vedt" type="button" data-act="vcur-edit" aria-label="Modifier le titre et la description" title="Modifier">'+ICV.edit+'</button>':''):'<button class="vact bulb'+(c.b.t||c.title?' has':'')+'" type="button" data-act="vbulb" aria-pressed="false" aria-label="Voir le titre et la description" title="Titre et description (B)">'+ICV.bulb+'</button>')+(isArtis?'<button class="vact veye" type="button" data-act="veye" aria-label="Voir la fiche de l’œuvre" title="Fiche de l’œuvre">'+ICV.eye+'</button>'+(artClipAuthor(c)?'<button class="vact vauth" type="button" data-act="vauthor" aria-label="Page Wikipedis de l’auteur : '+esc(artClipAuthor(c))+'" title="Wikipedis : '+esc(artClipAuthor(c))+'">'+ICV.wk+'</button>':''):'<button class="vact vplus" type="button" data-act="vplus" aria-label="Ajouter une vidéo à ce set" title="Ajouter une vidéo">'+ICV.plus+'</button>')+'</div>'
       +'<div class="vacts">'
       +'<button class="vact vstar" type="button" data-act="vfav" aria-pressed="'+(!!c.fav)+'" aria-label="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'" title="Favori (F)">'+STAR+'</button>'
       +'<button class="vact snd" type="button" data-act="vsound" aria-pressed="'+(!FV.muted)+'" aria-label="'+(FV.muted?'Activer le son':'Couper le son')+'" title="Son (M)">'+(FV.muted?ICV.sndOff:ICV.sndOn)+'</button>'
@@ -3917,8 +3917,8 @@ function xUp(e){const s=FV.xs;FV.xs=null;if(!s||e.pointerId!==s.id||e.type!=='po
 addEventListener('pointerdown',xDown,true);addEventListener('pointerup',xUp,true);addEventListener('pointercancel',xUp,true);
 function landStep(d){const n=FV.ids.length,i=(FV.i<0?0:FV.i)+d;if(i<0){toast('C’est le premier extrait.');return}
   const sc=$('#fscroll');if(!sc)return;FV.landDir=d;const h=sc.clientHeight||innerHeight;sc.scrollTo({top:Math.min(n,i)*h,behavior:'instant'});feedSettle(true)}
-/* Memoris et Artis : titre et description toujours affichés. Languis garde l'ampoule (la traduction reste cachée). */
-const capOpen=isMemoris||isArtis;
+/* Lecteur vidéo des applis : titre et description toujours affichés, sans ampoule. */
+const capOpen=!isDatabasis;
 const curSlide=()=>FV.i>=0?document.querySelector('#fscroll .slide[data-i="'+FV.i+'"]'):null;
 const curClip=()=>FV.i>=0&&FV.i<FV.ids.length?VM.clip.get(FV.ids[FV.i])||null:null;
 function setPaused(sl,p){
