@@ -70,6 +70,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .dblink{font-weight:700;color:var(--accent);text-decoration:none}.dblink:hover{text-decoration:underline}
 .wkrow{display:grid;gap:6px;padding:16px;border-radius:14px}.wkrow h2{margin:0;font-family:var(--fd);font-size:1.2rem}.wkrow p{margin:0}
 .wkrow .row-btns{margin-top:6px}
+.dbwk{margin:34px 0 10px}.dbwk-h{font-family:var(--fd);font-size:1.5rem;margin:0 0 4px}.dbwk>p{margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -3228,7 +3229,7 @@ function vSetLibrary(){const sets=isDatabasis?VM.sets.filter(s=>dbForOk(vsetAcc(
       +'<div class="set-foot">'+(isDatabasis?(s.virt?'<span class="chip">Wikipedis</span>':'<span class="dbtile-acts"><button class="btn sm" type="button" data-act="db-acc" data-k="v" data-id="'+esc(s.id)+'">Accès</button></span>'):(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>'))
       +(isDatabasis&&!s.virt?'<button class="ibtn vtrash" type="button" data-act="vdel-set" data-id="'+esc(s.id)+'" aria-label="Supprimer le set « '+esc(s.title)+' »" title="Supprimer le set">'+ICV.trash+'</button>':'')+'</div></div></article>'}).join('');
   return '<section class="hero"><div><h1>'+(isDatabasis?'Sets vidéo':'Extraits vidéos')+'</h1><p class="sub">'+pl(sets.length,'set')+' · '+pl(nc,'extrait')+' · '+pl(nf,'favori')+'</p></div>'
-    +'<div class="row-btns">'+(isDatabasis?'<button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button>':dbLink())+'</div></section>'+(isDatabasis?dbBar('v'):'')+'<div class="grid">'+(tiles||'<p class="muted">Aucun set vidéo pour '+esc(ACC_NAME[ui.dbFor]||'')+'.</p>')+'</div>'+vFoot()}
+    +'<div class="row-btns">'+(isDatabasis?'<button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button>':dbLink())+'</div></section>'+(isDatabasis?dbBar('v'):'')+'<div class="grid">'+(tiles||'<p class="muted">Aucun set vidéo pour '+esc(ACC_NAME[ui.dbFor]||'')+'.</p>')+'</div>'+(isDatabasis?dbWkSection():'')+vFoot()}
 function vFoot(){let used=0,n=0;for(const c of VM.clip.values())if(c.src.k==='file'){used+=c.src.size||0;n++}
   const on=VSync.on();
   return '<p class="foot-note">'+(on?'Tes extraits sont synchronisés avec ton compte Google.':'Tes extraits sont enregistrés dans ce navigateur.'+(isMemoris?' Connecte-toi pour les retrouver sur tous tes appareils.':''))
@@ -3989,7 +3990,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'lr-toggle':feedToggle();break;
     case 'lr-more':lrExpand(true);break;
     case 'lr-less':autoOff();lrExit();break;
-    case 'sec':if(el.dataset.v==='dbwk'){if(FV.on)feedTeardown();go('dbwk')}else if(el.dataset.v==='data'){ldGo()}else if(el.dataset.v==='videos'){if(hasReels)lrOpen();else if(ui.view!=='vhome')vgo('vhome')}else if(cardReader){openCards()}else if(ui.view!=='home'){if(FV.on)feedTeardown();go('home')}break;
+    case 'sec':if(el.dataset.v==='dbwk'){location.assign(new URL('wikipedis/',document.baseURI).href)}else if(el.dataset.v==='data'){ldGo()}else if(el.dataset.v==='videos'){if(hasReels)lrOpen();else if(ui.view!=='vhome')vgo('vhome')}else if(cardReader){openCards()}else if(ui.view!=='home'){if(FV.on)feedTeardown();go('home')}break;
     case 'brand':if(hasReels)lrOpen();else if(ui.sec==='videos')vgo('vhome');else go('home');break;
     case 'vhome':vgo('vhome');break;
     case 'vopen':{const id=el.dataset.id;if(isDatabasis){vgo('vset',id);break}if(appMode()&&(VM.by.get(id)||[]).length){if(id!==ui.vsetId){ui.vscope='all';ui.vq='';ui.vsearch=false}ui.vsetId=id;vStart(id,null,'vhome');if(ui.view!=='feed')vgo('vset',id)}else vgo('vset',id)}break;
@@ -6975,7 +6976,7 @@ async function connect(){
 function dbNav(){if(!isDatabasis)return;
   const lab={videos:'Sets vidéo',cards:'Flashcards'};
   for(const nav of document.querySelectorAll('.tabs,.bnav'))for(const b of nav.querySelectorAll('[data-act="sec"]')){const v=b.dataset.v;
-    if(v==='articles'){b.dataset.v='dbwk';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l3.5 14L10 8l2 0 3.5 11L19 5"/></svg>Wikipedis'}
+    if(v==='articles'){b.dataset.v='dbwk';b.title='Ouvrir Wikipedis';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l3.5 14L10 8l2 0 3.5 11L19 5"/></svg>Wikipedis'}
     else if(lab[v]&&nav.classList.contains('tabs')){const svg=b.querySelector('svg');b.textContent='';if(svg)b.append(svg);b.append(lab[v])}}
   const f=new URLSearchParams(location.search).get('for');let cur='';try{cur=localStorage.getItem(appKey('db-for'))||''}catch(e){}
   ui.dbFor=['memoris','languis','artis'].includes(f)?f:(['memoris','languis','artis'].includes(cur)?cur:'');
@@ -7003,6 +7004,11 @@ function dbWkItems(id){const C=window.artCatalogue||{},out=[];const seed=k=>(art
     for(const [wid,title,maker] of films.values()){const d=C[wid]||{},seen=new Set(),yts=[...artYt(d.yt),...artYt(dbArt[wid]&&dbArt[wid].yt)].filter(x=>{const k=x.id+'-'+x.s;if(seen.has(k))return false;seen.add(k);return true});for(const x of yts)out.push({src:{k:'yt',id:x.id,s:x.s,e:x.e},title:(x.t?x.t+' · ':'')+title+(maker?' · '+maker:'')+(d.year?' · '+d.year:''),b:{t:String(d.story||'')}})}}
   return out}
 function dbWkCount(id){if(!dbWkReady)return '…';if(id==='wk-fiches'){const P=window.wkPersons||{},C=window.artCatalogue||{};const w=(artSeed.livres||[]).concat(artSeed.peinture||[]).filter(x=>C[x[0]]).length;return pl(Object.keys(P).length+w,'fiche')}return pl(dbWkItems(id).length,'story','stories')}
+function dbWkRows(){dbWkLoad();
+  return DB_WK.map(([id,title,desc,secs])=>{const acc=WKA.get(id);
+    return '<article class="wkrow paper"><p class="mono">'+esc(dbWkCount(id))+'</p><h2>'+esc(title)+'</h2><p class="muted">'+esc(desc)+'</p>'+accChips(acc,secs)
+      +'<div class="row-btns"><button class="btn sm" type="button" data-act="db-wk-acc" data-id="'+id+'">Accès</button>'+(id==='wk-fiches'?'<a class="btn sm ghost" href="'+esc(new URL('wikipedis/',document.baseURI).href)+'">Ouvrir Wikipedis</a>':'<button class="btn sm" type="button" data-act="db-wk-copy" data-id="'+id+'"'+(dbWkReady?'':' disabled')+'>Copier dans Databasis</button>')+'</div></article>'}).join('')}
+function dbWkSection(){return '<section class="dbwk"><h2 class="dbwk-h">Sets venus de Wikipedis</h2><p class="muted">Ils se mettent à jour avec Wikipedis. Choisis les applis qui les montrent ; pour changer leur contenu, fais-en une copie modifiable.</p><div class="slist">'+dbWkRows()+'</div></section>'}
 function vDbWk(){dbWkLoad();
   const rows=DB_WK.map(([id,title,desc,secs])=>{const acc=WKA.get(id);
     return '<article class="wkrow paper"><p class="mono">'+esc(dbWkCount(id))+'</p><h2>'+esc(title)+'</h2><p class="muted">'+esc(desc)+'</p>'+accChips(acc,secs)
@@ -7028,7 +7034,7 @@ function start(h){h=h||{};dbNav();
   if(cardReader&&session?.mode==='quiz'){session.mode='flip';session.cur=null}
   if(!['all','fav'].includes(ui.scope))ui.scope='all';
   if(ui.view==='study'&&!session)ui.view='home';
-  try{const sec=localStorage.getItem(appKey('memo-sec'));if(isDatabasis&&ui.view==='home'&&sec==='dbwk')ui.view='dbwk';else if(ui.view==='home'&&sec==='videos')ui.view='vhome';else if(ui.view==='home'&&sec==='articles')ui.view='ahome'}catch(e){}
+  try{const sec=localStorage.getItem(appKey('memo-sec'));if(isDatabasis&&ui.view==='home'&&sec==='dbwk')ui.view='vhome';else if(ui.view==='home'&&sec==='videos')ui.view='vhome';else if(ui.view==='home'&&sec==='articles')ui.view='ahome'}catch(e){}
   if(ui.view==='aedit'){ui.view=ui.artId?'article':'ahome';AE.restore=true}
   render();connect();
 }

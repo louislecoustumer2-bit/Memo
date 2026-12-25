@@ -28,6 +28,7 @@ button{font:inherit}
 .brand small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:0;font-weight:500;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .q{margin-left:auto;width:min(360px,40vw);font:inherit;padding:10px 14px 10px 38px;border-radius:999px;border:1px solid var(--line);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23625C76' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") 12px 50%/18px no-repeat;color:var(--ink)}
 .top .q:focus{outline:2px solid var(--accent-2);outline-offset:1px}
+.dbl{display:flex;align-items:center;gap:8px;flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:.95rem;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 14px 5px 6px}.dbl img{width:30px;height:30px;border-radius:8px}.dbl:hover{border-color:#3B4A61}
 main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem;cursor:pointer}
@@ -111,6 +112,7 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 }
 @media(max-width:600px){
   .top .q{display:none}
+  .dbl{margin-left:auto}
   .brand small{display:none}
   #q2{display:block}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
@@ -126,6 +128,7 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
   <a class="home" href="../ourodoris/" aria-label="Retour à l’accueil d’Ourodoris" title="Ourodoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></a>
   <a class="brand" href="#"><img src="../wikipedis.svg" alt=""><span><b>Wikipedis</b><small>La base commune d’Ourodoris</small></span></a>
   <input class="q" id="q" type="search" placeholder="Chercher une personne, une œuvre…" aria-label="Chercher dans Wikipedis" autocomplete="off">
+  <a class="dbl" href="../databasis/" title="Ouvrir Databasis, la base des sets de flashcards et de vidéos"><img src="../databasis.svg" alt=""><span>Databasis</span></a>
 </div></header>
 <main id="main"><p class="empty">Chargement de Wikipedis…</p></main>
 <script src="personnes.js"></script>
