@@ -215,7 +215,8 @@ function look(){clearTimeout(lookT);lookT=setTimeout(async()=>{
 function ph(x){const t=x.cat==='person'?x.title:x.title;return '<span class="ph '+(x.cat==='person'?'person':x.cat)+'">'+esc(t.length>60?t.slice(0,57)+'…':t)+'</span>'}
 function imgTag(u,full,alt,x,eager){return '<img src="'+esc(full?u:small(u))+'" data-full="'+esc(u)+'" alt="'+esc(alt)+'" loading="'+(eager?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer" onerror="wkImgErr(this)" data-ph="'+esc(ph(x))+'">'}
 function coverHTML(x,big){const im=imgOf(x);
-  if(im&&im.u)return imgTag(im.u,big||im.local,big?(x.cat==='person'?'Portrait de ':'')+x.title:'',x,big);
+  if(im&&im.u){const t=imgTag(im.u,big||im.local,big?(x.cat==='person'?'Portrait de ':'')+x.title:'',x,big),pos=x.cat==='person'&&!im.local?portraitOf(x).pos:'';
+    return pos&&/^\d{1,3}% \d{1,3}%$/.test(pos)?t.replace('<img ','<img style="object-position:'+pos+'" '):t}
   if(im&&im.wait)return '<span data-wait="'+esc(x.id)+'" data-big="'+(big?1:0)+'" style="display:contents">'+ph(x)+'</span>';
   return ph(x)}
 

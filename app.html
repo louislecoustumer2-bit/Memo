@@ -4393,6 +4393,7 @@ function aArt(a,id){if(!isObj(a)||!okId(id))return null;const created=Number(a.c
   return {id,v:1,title:String(a.title||'').replace(/\s+/g,' ').trim().slice(0,160),blocks:aNorm((Array.isArray(a.blocks)?a.blocks:[]).map(aBlock).filter(Boolean).slice(0,AMAX_BLK)),created,updated:Number(a.updated)||created,...(a.fav===true?{fav:true}:{}),...(a.wk===true?{wk:true}:{})}}
 const aText=(a,all)=>a.blocks.filter(b=>b.t==='p'||(all&&(b.t==='h'||(b.t==='img'&&b.cap)||(b.t==='ln'&&b.x)))).map(b=>b.t==='img'?b.cap:b.x).join('\n\n');
 const aCover=a=>{const b=a.blocks.find(b=>b.t==='img');return b?b.v:''};
+const aCoverPos=a=>{const b=a.blocks.find(b=>b.t==='img');return b&&/^\d{1,3}% \d{1,3}%$/.test(b.pos||'')?b.pos:''};
 const aTitle=a=>a.title||'Sans titre';
 const aDate=t=>{try{return new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
 var AM={list:[],byId:new Map()};
@@ -4440,7 +4441,7 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
     for(let i=0;i<Math.max(L.length,Pt.length);i++){if(L[i])works.push(['livres',...L[i]]);if(Pt[i])works.push(['peinture',...Pt[i]])}
     for(const w of works){const pid=pOf.get(artNormalize(w[3]||''));if(pid){if(!byP.has(pid))byP.set(pid,[]);byP.get(pid).push(w)}}
     for(const pid of Object.keys(P).sort((a,b)=>(P[a].o||0)-(P[b].o||0))){const p=P[pid],B=(p.blocks||[]).map(b=>Object.assign({},b)),ws=byP.get(pid)||[];
-      if(p.portrait&&isUrl(p.portrait.v)&&!B.some(b=>b.t==='img'))B.unshift({t:'img',v:p.portrait.v,cap:p.portrait.cap||'',w:45});
+      if(p.portrait&&isUrl(p.portrait.v)&&!B.some(b=>b.t==='img'))B.unshift(Object.assign({t:'img',v:p.portrait.v,cap:p.portrait.cap||'',w:45},p.portrait.pos?{pos:p.portrait.pos}:{}));
       if(ws.length){let k=B.findIndex(b=>b.t==='h'&&/^voir aussi/i.test(b.x));if(k<0)k=B.length;
         B.splice(k,0,{t:'h',x:ws.length>1?'Ses œuvres dans Wikipedis':'Son œuvre dans Wikipedis'},...ws.map(w=>({t:'ln',k:'art',v:'wk-'+w[1],x:w[2]})))}
       const t=stamp();out.push({id:pid,v:1,title:p.title,blocks:B,created:t,updated:t,wk:true})}
@@ -4671,7 +4672,7 @@ function aGridHTML(rows,total){
   const lim=Math.max(ALIM,ui.alim||0),more=rows.length-lim;
   return '<div class="agrid">'+rows.slice(0,lim).map(a=>{const cv=aCover(a),ex=aText(a).replace(/\s+/g,' ').trim().slice(0,180);
     return '<article class="atile paper"><button class="tile-edit always" type="button" data-act="aedit" data-id="'+esc(a.id)+'" aria-label="Modifier « '+esc(aTitle(a))+' »" title="Modifier">'+AIC.pen+'</button>'
-      +'<button class="aopen" type="button" data-act="aopen" data-id="'+esc(a.id)+'">'+(cv?'<span class="acov"><img src="'+esc(imgSrc(cv))+'" alt="" loading="lazy" referrerpolicy="no-referrer"></span>':'')
+      +'<button class="aopen" type="button" data-act="aopen" data-id="'+esc(a.id)+'">'+(cv?'<span class="acov"><img src="'+esc(imgSrc(cv))+'"'+(aCoverPos(a)?' style="object-position:'+aCoverPos(a)+'"':'')+' alt="" loading="lazy" referrerpolicy="no-referrer"></span>':'')
       +'<b class="at">'+esc(aTitle(a))+'</b>'+(ex?'<span class="aex">'+esc(ex)+'</span>':'')+'</button>'
       +'<div class="afoot"><span class="mono'+(a.wk?' awk':'')+'">'+(a.wk?'Wikipedis':esc(aDate(a.updated)))+'</span><span class="afoot-r">'+aStar(a)+'<button class="ibtn vtrash" type="button" data-act="adel" data-id="'+esc(a.id)+'" aria-label="Supprimer l’article « '+esc(aTitle(a))+' »" title="Supprimer">'+AIC.trash+'</button></span></div></article>'}).join('')+'</div>'
     +(more>0?'<p class="amore"><button class="btn" type="button" data-act="amore">Afficher plus <span class="muted">('+more.toLocaleString('fr-FR')+' restants)</span></button></p>':'')}
