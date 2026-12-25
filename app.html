@@ -1611,6 +1611,7 @@ document.addEventListener('keydown',e=>{const p=document.getElementById('imp-men
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();popClose(true)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=it.length;if(n)it[(i+(e.key==='ArrowDown'?1:-1)+n)%n].focus()}else if(e.key==='Tab')popClose()},true);
 function vLoading(){return '<div aria-busy="true"><p class="mono" style="margin-bottom:22px">'+(sys.stale?'Toujours en attente de ta sauvegarde…':'Chargement de tes sets…')+'</p><div class="grid">'+'<div class="set"><div class="set-face paper skel"></div></div>'.repeat(3)+'</div></div>'}
 function vWelcome(){
+  if(isDatabasis&&!(Sync.sb&&Sync.user))return '<section class="hero"><div><p class="mono">Bienvenue dans Databasis</p><h1>Tes sets t’attendent</h1><p class="sub">Connecte-toi avec Google, en haut à droite, pour retrouver les sets de Memoris, Languis et Artis, choisir les applis qui les montrent et les fusionner.</p></div></section>';
   return '<section class="welcome"><div class="demo"><div class="scene"><div class="flip" id="demo" role="button" tabindex="0" data-act="demo" aria-label="Carte d’exemple, cliquer pour la retourner">'
   +'<div class="face paper"><div class="face-body"><p>¿Cómo estás?</p></div></div>'
   +'<div class="face back paper"><div class="face-body"><p>Comment vas-tu ?</p></div></div></div></div><p class="hint center" style="display:flex">Clique sur la carte pour la retourner.</p></div>'
@@ -2744,7 +2745,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
   saveMeta(){clearTimeout(this.mt);this.mt=setTimeout(()=>{try{if(IDB.db)IDB.set('sync',this.meta)}catch(e){}},0)},
   mark(k,id){if(!this.on())return;const m=this.meta;if(k==='d'){m.dD[id]=++this.gen;delete m.tD[id]}else if(k==='c'){m.dC[id]=++this.gen;delete m.tC[id]}else if(k==='td'){m.tD[id]=++this.gen;delete m.dD[id]}else{m.tC[id]=++this.gen;delete m.dC[id]}this.saveMeta();this.soon(1200)},
   soon(ms){clearTimeout(this.t);this.t=setTimeout(()=>this.run(),ms||0)},
-  paint(){paintSync();paintAcct()},
+  paint(){paintSync();paintAcct();if(isDatabasis&&ui.view==='home')renderSoon()},
   async init(){
     if(/__SB_/.test(SB_URL+SB_KEY)||!window.supabase||typeof window.supabase.createClient!=='function'){this.state='off';this.paint();return}
     await this.loadMeta();
