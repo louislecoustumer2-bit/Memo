@@ -12,6 +12,7 @@ figure div{height:var(--h,128px);display:grid;place-items:center;background:#eee
 figure img{max-width:100%;max-height:var(--h,128px);display:block}
 figcaption{padding:3px 4px;font-size:11px;line-height:1.2;height:4.2em;overflow:hidden}
 b{font-weight:700}
+.cand figcaption{height:auto;word-break:break-all;font-size:11px}
 </style></head><body>
 <div id="sum">Chargement…</div><div id="g"></div>
 <script src="catalogue.js"></script>
@@ -115,7 +116,28 @@ async function resolve(list){const res=new Map(),catl=window.artCatalogue||{};
   await Promise.all([0,1].map(async()=>{while(k<rest.length){const w=rest[k++],d=catl[w.id]||{};
     try{const r=await artFindImg({id:w.id,title:w.t,maker:w.a,cat:w.cat},d);res.set(w.id,{u:r.u||'',src:r.u?'recherche':r.failed?'erreur réseau':'introuvable'})}catch(e){res.set(w.id,{u:'',src:'erreur réseau'})}}}));
   return res}
-(async()=>{
+/* Mode « cand » : propositions d'images (articles exacts, recherches, fichiers Commons, Open Library) pour choisir la bonne. */
+async function candidates(w){const d=(window.artCatalogue||{})[w.id]||{},out=[],seen=new Set();
+  const add=(k,u)=>{if(u&&!seen.has(k)){seen.add(k);out.push({k,u})}};
+  const srch=async(host,q)=>{try{const j=await getJSON('https://'+host+'/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=search&gsrlimit=6&gsrsearch='+encodeURIComponent(q)+'&prop=pageimages&piprop=thumbnail&pithumbsize=250&pilicense=any');
+    ((j.query||{}).pages||[]).sort((a,b)=>a.index-b.index).forEach(p=>p.thumbnail&&add(host.slice(0,2)+':'+p.title,p.thumbnail.source))}catch(e){}};
+  const cms=async(q)=>{try{const j=await getJSON('https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=250');
+    ((j.query||{}).pages||[]).sort((a,b)=>a.index-b.index).forEach(p=>{const ii=(p.imageinfo||[])[0]||{};if(ii.thumburl)add('file:'+p.title.replace(/^File:/,''),ii.thumburl)})}catch(e){}};
+  const ol=async(t,a)=>{try{const q=new URLSearchParams({title:t,limit:'8',fields:'title,cover_i,first_publish_year,language'});if(a)q.set('author',a);
+    const j=await getJSON('https://openlibrary.org/search.json?'+q);(j.docs||[]).forEach(x=>x.cover_i&&add('ol:'+x.cover_i+' '+x.title,'https://covers.openlibrary.org/b/id/'+x.cover_i+'-M.jpg'))}catch(e){}};
+  const last=String(w.a||'').split(/[,&]| et /)[0].trim().split(' ').pop();
+  for(const host of ['en.wikipedia.org','fr.wikipedia.org']){const t=host[0]==='e'?(d.wiki||w.t):w.t;try{const r=await wikiLeadImages(host,[t]);add((host.slice(0,2))+':'+t+' (exact)',r.get(t))}catch(e){}}
+  await srch('en.wikipedia.org',(d.wiki||w.t)+' '+last);await srch('fr.wikipedia.org',w.t+' '+last);
+  if(w.cat==='peinture'){await cms((d.wiki||w.t)+' '+last);if(d.wiki&&d.wiki!==w.t)await cms(w.t+' '+last)}
+  if(w.cat==='livres'){await ol(d.wiki||w.t,last);if(d.wiki&&d.wiki!==w.t)await ol(w.t,last)}
+  return out}
+if(mode==='cand')(async()=>{const sum=document.getElementById('sum'),g=document.getElementById('g');document.documentElement.style.cssText='--cols:8;--h:150px';document.body.classList.add('cand');
+  sum.textContent='Propositions pour '+list.length+' œuvres…';
+  for(const w of list){const h=document.createElement('h3');h.textContent=w.id+' · '+w.t+' · '+w.a;h.style.cssText='grid-column:1/-1;margin:14px 0 0;font-size:15px';g.append(h);
+    const cs=await candidates(w);if(!cs.length){const p=document.createElement('p');p.textContent='aucune proposition';p.style.gridColumn='1/-1';g.append(p)}
+    for(const c of cs){const f=document.createElement('figure');f.innerHTML='<div><img referrerpolicy="no-referrer" loading="lazy" src="'+c.u.replace(/"/g,'%22')+'"></div><figcaption>'+c.k.replace(/</g,'&lt;')+'</figcaption>';g.append(f)}}
+  sum.textContent='TERMINÉ · propositions'})();
+else (async()=>{
   const sum=document.getElementById('sum'),g=document.getElementById('g');
   sum.textContent='Recherche des images de '+list.length+' œuvres…';
   const res=await resolve(list);let pending=0;const st=new Map(),queue=[];
