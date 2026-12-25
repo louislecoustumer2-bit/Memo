@@ -6,7 +6,7 @@ Wikipedis est la base de fiches commune aux applications d’Ourodoris : des ré
 | --- | --- | --- |
 | `index.html` | La page Wikipedis (accueil d’Ourodoris → Wikipedis) : recherche, filtres, fiches, pages d’auteur | — |
 | `oeuvres.js` | 414 livres, 495 tableaux et 319 films : résumé, citations et leur sens, biographie, explication du tableau, repères et enseignements de certains livres, image | `window.artCatalogue` (clé : `l13`, `p1`, `c20`…) et `window.wkIndex` (titre et auteur de chaque œuvre) |
-| `personnes.js` | Fiches biographiques (pour l’instant 25 philosophes, écrivains et peintres) : biographie, ouvrages, concepts clés, héritage | `window.wkPersons` (clé : `philo-camus`…) |
+| `personnes.js` | Fiches biographiques (pour l’instant 75 philosophes, écrivains et peintres) : biographie, ouvrages, concepts clés, héritage | `window.wkPersons` (clé : `philo-camus`…) |
 
 Les titres et les auteurs des œuvres viennent d’`artSeed`, dans `app.html` ; `wkIndex` en est la copie générée pour la page Wikipedis.
 
