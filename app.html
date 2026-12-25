@@ -725,6 +725,8 @@ body.vland .feed-top,body.vland .feed-nav,body.vland .shint{visibility:hidden}
 .aex{font-size:.84rem;line-height:1.4;color:#5B6660;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .afoot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}
 .afoot .mono{font-size:.7rem;color:#5B6660}
+.awk{font-weight:800;letter-spacing:.03em;color:var(--accent-text,#2f5d50)}
+.amore{display:flex;justify-content:center;margin:18px 0 6px}
 .afoot .ibtn{width:34px;height:34px}
 .afoot-r{display:inline-flex;align-items:center;gap:2px}
 .afoot .star{width:34px;height:34px}
@@ -1122,6 +1124,24 @@ body:has(.ar-view) .top{display:none}
 .ar-edit details summary{cursor:pointer;color:var(--accent-text);font-weight:bold}
 .ar-edit details .field{margin-top:10px}
 .art-body .art-desc{white-space:pre-line}
+.art-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.art-facts li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem;background:var(--soft)}
+.art-facts b{font-weight:800}
+.art-idee{font:italic 1.08rem/1.5 Georgia,serif;margin:0 0 12px}
+.art-teach{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;gap:12px}
+.art-teach li{counter-increment:t;position:relative;padding-left:38px}
+.art-teach li::before{content:counter(t);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 .85rem/26px var(--fb);text-align:center}
+.art-teach b{display:block;margin-bottom:2px}
+.wk-person{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px}
+.wk-person h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0}
+.wk-person h4{font:800 1.02rem var(--fb);margin:8px 0 0}
+.wk-person .art-desc{margin:0}
+.wk-tag{display:inline-block;border-radius:999px;padding:2px 10px;font:800 .72rem var(--fb);letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:#fff}
+.wk-name{font:800 1.3rem var(--fd);letter-spacing:-.02em;margin:0}
+.wk-fig{margin:4px 0;display:grid;gap:6px;justify-items:center}
+.wk-fig img{max-width:100%;max-height:340px;width:auto;height:auto;border-radius:8px}
+.wk-fig figcaption{font-size:.82rem;color:var(--muted);text-align:center}
+.wk-links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem}
 @media(max-width:850px){.art-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.art-grid.frames{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){
  .art-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 11px}
@@ -4196,7 +4216,7 @@ function aBlock(b){if(!isObj(b))return null;
   if(b.t==='p'){const x=typeof b.x==='string'?b.x.slice(0,AMAX_TXT):'';if(!x.trim())return null;const o={t:'p',x};if(aRunsOK(b.r,x))o.r=b.r.map(y=>[y[0],y[1]]);return o}
   if(b.t==='h'){const x=typeof b.x==='string'?b.x.replace(/\s+/g,' ').trim().slice(0,AMAX_H):'';return x?{t:'h',x}:null}
   if(b.t==='ln'){const l=linkOK({k:b.k,v:b.v,s:b.s,t:b.x});if(!l)return null;const o={t:'ln',k:l.k,v:l.v};if(l.s)o.s=l.s;if(l.t)o.x=l.t;return o}
-  if(b.t==='img'){const v=typeof b.v==='string'&&(isUrl(b.v)||isData(b.v)||isAsset(b.v)||/^sb:/.test(b.v))?b.v:'';if(!v)return null;const o={t:'img',v};if(typeof b.cap==='string'&&b.cap.trim())o.cap=b.cap.trim().slice(0,300);
+  if(b.t==='img'){const v=typeof b.v==='string'&&(isUrl(b.v)||isData(b.v)||isAsset(b.v)||isWikiImg(b.v)||/^sb:/.test(b.v))?b.v:'';if(!v)return null;const o={t:'img',v};if(typeof b.cap==='string'&&b.cap.trim())o.cap=b.cap.trim().slice(0,300);
     const w=aW(b.w);if(w<100)o.w=w;if(b.nx===true)o.nx=true;return o}
   return null}
 /* Largeur d'image : un des crans de ASZ (100 = pleine largeur). */
@@ -4211,7 +4231,7 @@ function aNorm(B){let run=1;for(let k=0;k<B.length;k++){const b=B[k];if(b.t!=='i
 /* Découpe en morceaux à afficher : paragraphes, sous-titres et rangées d'images (une image seule = rangée de 1). */
 function aGroups(B){const out=[];for(let i=0;i<B.length;i++){const b=B[i];if(b.t!=='img'){out.push(b);continue}let j=i;while(B[j].nx&&B[j+1]&&B[j+1].t==='img'&&j-i<AROW-1)j++;out.push({t:'row',s:i,imgs:B.slice(i,j+1),w:aW(b.w)});i=j}return out}
 function aArt(a,id){if(!isObj(a)||!okId(id))return null;const created=Number(a.created)||Date.now();
-  return {id,v:1,title:String(a.title||'').replace(/\s+/g,' ').trim().slice(0,160),blocks:aNorm((Array.isArray(a.blocks)?a.blocks:[]).map(aBlock).filter(Boolean).slice(0,AMAX_BLK)),created,updated:Number(a.updated)||created,...(a.fav===true?{fav:true}:{})}}
+  return {id,v:1,title:String(a.title||'').replace(/\s+/g,' ').trim().slice(0,160),blocks:aNorm((Array.isArray(a.blocks)?a.blocks:[]).map(aBlock).filter(Boolean).slice(0,AMAX_BLK)),created,updated:Number(a.updated)||created,...(a.fav===true?{fav:true}:{}),...(a.wk===true?{wk:true}:{})}}
 const aText=(a,all)=>a.blocks.filter(b=>b.t==='p'||(all&&(b.t==='h'||(b.t==='img'&&b.cap)||(b.t==='ln'&&b.x)))).map(b=>b.t==='img'?b.cap:b.x).join('\n\n');
 const aCover=a=>{const b=a.blocks.find(b=>b.t==='img');return b?b.v:''};
 const aTitle=a=>a.title||'Sans titre';
@@ -4220,20 +4240,67 @@ var AM={list:[],byId:new Map()};
 var A={st:{v:1,arts:[]},ready:false,draft:null,
   async load(){let raw=null;try{if(IDB.db)raw=await withTimeout(IDB.get('articles'),4000)}catch(e){}const out=[],ids=new Set();
     if(isObj(raw)&&Array.isArray(raw.arts))for(const x of raw.arts){const n=isObj(x)&&!ids.has(x.id)?aArt(x,x.id):null;if(n){ids.add(n.id);out.push(n)}}
-    this.st={v:1,arts:out};await ASync.loadMeta();this.ready=true;this.model(true);
+    const gone=isObj(raw)&&Array.isArray(raw.gone)?raw.gone.filter(okId).slice(0,5000):[];
+    this.st={v:1,arts:out,gone};await ASync.loadMeta();this.ready=true;this.model(true);if(isMemoris)WK.load();
     try{const d=IDB.db?await IDB.get('adraft'):null;this.draft=isObj(d)&&Array.isArray(d.blocks)&&(d.title||d.blocks.length)?d:null}catch(e){this.draft=null}
     if(AE.restore&&this.draft){AE.restore=false;const d=this.draft;aeOpen(d.id&&this.art(d.id)?this.art(d.id):null,d);return}AE.restore=false;
     if(['ahome','article'].includes(ui.view))renderSoon()},
   save(){clearTimeout(this.t);this.t=setTimeout(()=>{this.t=0;try{if(IDB.db)IDB.set('articles',this.st)}catch(e){}},0)},
   art(id){return this.st.arts.find(a=>a.id===id)||null},
-  model(quiet){AM.list=this.st.arts.slice().sort((a,b)=>(b.updated||0)-(a.updated||0));AM.byId=new Map(AM.list.map(a=>[a.id,a]));if(!quiet)aChanged()}
+  model(quiet){const own=this.st.arts.map(a=>WK.view(a)),ids=new Set(own.map(a=>a.id)),gone=new Set(this.st.gone||[]);
+    AM.list=own.concat(WK.list.filter(a=>!ids.has(a.id)&&!gone.has(a.id))).sort((a,b)=>(b.updated||0)-(a.updated||0));AM.byId=new Map(AM.list.map(a=>[a.id,a]));if(!quiet)aChanged()}
 };
 function aChanged(){if(ui.view==='ahome'||ui.view==='article')renderSoon()}
 var AS={
   save(a){const n=aArt(a,a.id||rid());if(!n)return null;const i=A.st.arts.findIndex(x=>x.id===n.id);if(i>=0)A.st.arts[i]=n;else A.st.arts.push(n);A.save();A.model();ASync.mark('a',n.id);return n.id},
-  del(id){A.st.arts=A.st.arts.filter(a=>a.id!==id);A.save();A.model();ASync.mark('ta',id)},
+  del(id){A.st.arts=A.st.arts.filter(a=>a.id!==id);if(WK.known(id)&&!A.st.gone.includes(id))A.st.gone.push(id);A.save();A.model();ASync.mark('ta',id)},
   /* Favori : ne change pas la date de l'article, pour qu'il garde sa place dans la liste. */
-  fav(id){const a=A.art(id);if(!a)return null;if(a.fav)delete a.fav;else a.fav=true;A.save();A.model();ASync.mark('a',id);return !!a.fav}
+  fav(id){let a=A.art(id);if(!a){a=WK.copy(id);if(!a)return null;A.st.arts.push(a)}if(a.fav)delete a.fav;else a.fav=true;A.save();A.model();ASync.mark('a',id);return !!a.fav}
+};
+/* ===== Wikipedis : la base commune des applis (œuvres d'Artis, personnes) =====
+   Fichiers du site : wikipedis/oeuvres.js (window.artCatalogue, avec artSeed pour les titres) et wikipedis/personnes.js (window.wkPersons).
+   Dans Memoris, chaque fiche (livre, tableau, personne) figure dans « Mes articles » comme une copie : tant qu'elle n'est pas
+   modifiée, elle suit les mises à jour de la base (une copie mise en favori garde le drapeau wk et reste à jour) ;
+   modifiée dans l'éditeur, elle devient ton article ; supprimée, elle ne revient pas (liste A.st.gone, synchronisée par une pierre tombale). */
+var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
+  known(id){return /^wk-[lp]\d{1,4}$/.test(id)||this.byId.has(id)},
+  load(){if(this.on)return;this.on=true;const self=this;
+    const get=src=>new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.append(s)});
+    (async()=>{await get('wikipedis/personnes.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{self.build()}catch(e){console.warn('Wikipedis',e);return}A.model()})()},
+  /* Une copie gardée sans modification (favori, ou article importé jamais retouché) s'affiche avec le contenu à jour. */
+  view(a){const v=this.byId.get(a.id);if(!v)return a;const P=window.wkPersons&&window.wkPersons[a.id];
+    if(a.wk===true||(P&&!a.wk&&a.updated===P.u&&a.created===P.u))return Object.assign({},v,a.fav?{fav:true}:{});return a},
+  copy(id){const v=this.byId.get(id);if(!v)return null;const a=aArt(Object.assign({},v,{wk:true}),id);return a},
+  img(id){if(/^[lp]([1-9]|[1-4]\d|50)$/.test(id))return new URL('artis/images/'+id+'.webp',document.baseURI).href;
+    if(artNoImg(id))return '';const u=artImgFixed(id)||artImgGet(id);if(u&&!u.startsWith('none')&&isUrl(u))return u;
+    const r=artExactRef(id),lang=r&&r.host.slice(0,2);if(r&&/^(fr|en|es)$/.test(lang)){const v='wiki:'+lang+':'+encodeURIComponent(r.t.replace(/ /g,'_')).replace(/'/g,'%27');if(isWikiImg(v))return v}return ''},
+  build(){const C=window.artCatalogue||{},P=window.wkPersons||{},out=[],byP=new Map(),pOf=new Map();let n=0;
+    const stamp=()=>this.T0-(n++)*60000;
+    for(const pid in P)for(const m of P[pid].makers||[])pOf.set(artNormalize(m),pid);
+    const L=(artSeed.livres||[]).filter(x=>C[x[0]]),Pt=(artSeed.peinture||[]).filter(x=>C[x[0]]),works=[];
+    for(let i=0;i<Math.max(L.length,Pt.length);i++){if(L[i])works.push(['livres',...L[i]]);if(Pt[i])works.push(['peinture',...Pt[i]])}
+    for(const w of works){const pid=pOf.get(artNormalize(w[3]||''));if(pid){if(!byP.has(pid))byP.set(pid,[]);byP.get(pid).push(w)}}
+    for(const pid of Object.keys(P).sort((a,b)=>(P[a].o||0)-(P[b].o||0))){const p=P[pid],B=(p.blocks||[]).map(b=>Object.assign({},b)),ws=byP.get(pid)||[];
+      if(ws.length){let k=B.findIndex(b=>b.t==='h'&&/^voir aussi/i.test(b.x));if(k<0)k=B.length;
+        B.splice(k,0,{t:'h',x:ws.length>1?'Ses œuvres dans Wikipedis':'Son œuvre dans Wikipedis'},...ws.map(w=>({t:'ln',k:'art',v:'wk-'+w[1],x:w[2]})))}
+      const t=stamp();out.push({id:pid,v:1,title:p.title,blocks:B,created:t,updated:t,wk:true})}
+    for(const [cat,id,title,maker] of works){const d=C[id],B=[],book=cat==='livres',t=stamp();
+      const P1=x=>{if(x&&String(x).trim())B.push({t:'p',x:String(x)})},H=x=>B.push({t:'h',x});
+      const im=this.img(id);if(im)B.push(book?{t:'img',v:im,w:45}:{t:'img',v:im});
+      const kind=book?'Livre':'Tableau',meta=[maker,d.year].filter(Boolean).join(' · ');
+      B.push({t:'p',x:kind+(meta?' · '+meta:''),r:meta?[[kind,'b'],[' · '+meta,'']]:[[kind,'b']]});
+      if(d.story){H(book?'Résumé':'Ce que représente le tableau');P1(d.story)}
+      if(book&&d.stats){const s=d.stats;H('Repères');P1(s.p.toLocaleString('fr-FR')+' pages · environ '+s.h+' h de lecture · '+s.u+' · difficulté '+s.d+'/5')}
+      if(book&&Array.isArray(d.teach)&&d.teach.length){H('Ce qu’il enseigne');P1(d.idee);
+        for(const [k,[a,b]] of d.teach.entries()){const head=(k+1)+'. '+a+'.';B.push({t:'p',x:head+' '+b,r:[[head,'b'],[' '+b,'']]})}}
+      if(!book){if(d.expl){H('Explication');P1(d.expl)}if(d.insp){H('Ils s’en sont inspirés');P1(d.insp)}}
+      const q=book?(d.quotes||String(d.extracts||'').split('\n').filter(Boolean)):[];
+      if(q.length){H('Citations');for(const x of q)P1('« '+x+' »');const sens=Array.isArray(d.qsens)?d.qsens:[];
+        if(sens.some(Boolean)){H('Le sens des citations');q.forEach((x,k)=>{if(!sens[k])return;const head='« '+(x.length>70?x.slice(0,66).replace(/\s+\S*$/,'')+'…':x)+' »';B.push({t:'p',x:head+' '+sens[k],r:[[head,'b'],[' '+sens[k],'']]})})}}
+      if(book&&d.bio){H('L’auteur et l’œuvre');P1(d.bio)}
+      const pid=pOf.get(artNormalize(maker||''));if(pid)B.push({t:'ln',k:'art',v:pid,x:P[pid].name||maker});
+      out.push({id:'wk-'+id,v:1,title:title+(maker?' · '+maker:''),blocks:B.filter(b=>b.t!=='p'||b.x.trim()),created:t,updated:t,wk:true})}
+    this.list=out;this.byId=new Map(out.map(a=>[a.id,a]))}
 };
 function aImport(list){let n=0;for(const x of list){if(!isObj(x)||!okId(x.id)||A.art(x.id))continue;const a=aArt(x,x.id);if(a){A.st.arts.push(a);ASync.mark('a',a.id);n++}}if(n){A.save();A.model()}return n}
 
@@ -4406,7 +4473,7 @@ var ASync={meta:null,gen:0,off:false,
   async pull(link){const m=this.meta;let ch=false,cA=m.cA;const seen=new Set();
     const rs=await Sync.fetchAll('articles','id,data,deleted,updated_at',link?null:m.cA);
     for(const r of rs){seen.add(r.id);if(!cA||r.updated_at>cA)cA=r.updated_at;if(m.dA[r.id]||m.tA[r.id])continue;const cur=A.art(r.id);
-      if(r.deleted||!isObj(r.data)){if(cur){A.st.arts=A.st.arts.filter(x=>x.id!==r.id);ch=true}continue}
+      if(r.deleted||!isObj(r.data)){if(cur){A.st.arts=A.st.arts.filter(x=>x.id!==r.id);ch=true}if(WK.known(r.id)&&!A.st.gone.includes(r.id)){A.st.gone.push(r.id);ch=true}continue}
       const data=JSON.parse(JSON.stringify(r.data)),blocks=Array.isArray(data.blocks)?data.blocks:[];
       for(let i=0;i<blocks.length;i++){const b=blocks[i];if(!isObj(b)||b.t!=='img'||typeof b.v!=='string'||!b.v.startsWith('sb:'))continue;const p=b.v.slice(3),key=r.id+'.'+i,old=cur&&cur.blocks[i];
         if(old&&old.t==='img'&&isData(old.v)&&m.ip[key]===p)b.v=old.v;else{try{b.v=await Sync.downImg(p);m.ip[key]=p}catch(e){b.v=''}}}
@@ -4439,27 +4506,34 @@ const AIC={
 function ago(v,id){if(typeof FV!=='undefined'&&FV.on)feedTeardown();ui.view=v;ui.notice='';session=null;if(id)ui.artId=id;render({top:true,force:true})}
 function aGridHTML(rows,total){
   if(!total)return '<div class="aempty"><p><b>Aucun article pour l’instant.</b></p><p>Un titre, du texte, des images : écris ton premier article, ou importe un fichier (export ' + appName + ', Markdown, HTML ou JSON).</p><span class="row-btns" style="justify-content:center"><button class="btn primary" type="button" data-act="anew">'+AIC.plus+'Nouvel article</button><button class="btn" type="button" data-act="aimport">'+AIC.imp+'Importer</button></span></div>';
-  if(!rows.length)return '<div class="empty">'+(ui.aq?'Aucun article'+(ui.ascope==='fav'&&aFavN()?' favori':'')+' ne contient « '+esc(ui.aq||'')+' ».':'Aucun article favori.')+'</div>';
-  return '<div class="agrid">'+rows.map(a=>{const cv=aCover(a),ex=aText(a).replace(/\s+/g,' ').trim().slice(0,180);
+  if(!rows.length)return '<div class="empty">'+(ui.aq?'Aucun article'+(ui.ascope==='fav'&&aFavN()?' favori':'')+' ne contient « '+esc(ui.aq||'')+' ».':ui.ascope==='mine'?'Tu n’as pas encore écrit d’article.':'Aucun article favori.')+'</div>';
+  const lim=Math.max(ALIM,ui.alim||0),more=rows.length-lim;
+  return '<div class="agrid">'+rows.slice(0,lim).map(a=>{const cv=aCover(a),ex=aText(a).replace(/\s+/g,' ').trim().slice(0,180);
     return '<article class="atile paper"><button class="tile-edit always" type="button" data-act="aedit" data-id="'+esc(a.id)+'" aria-label="Modifier « '+esc(aTitle(a))+' »" title="Modifier">'+AIC.pen+'</button>'
       +'<button class="aopen" type="button" data-act="aopen" data-id="'+esc(a.id)+'">'+(cv?'<span class="acov"><img src="'+esc(imgSrc(cv))+'" alt="" loading="lazy" referrerpolicy="no-referrer"></span>':'')
       +'<b class="at">'+esc(aTitle(a))+'</b>'+(ex?'<span class="aex">'+esc(ex)+'</span>':'')+'</button>'
-      +'<div class="afoot"><span class="mono">'+esc(aDate(a.updated))+'</span><span class="afoot-r">'+aStar(a)+'<button class="ibtn vtrash" type="button" data-act="adel" data-id="'+esc(a.id)+'" aria-label="Supprimer l’article « '+esc(aTitle(a))+' »" title="Supprimer">'+AIC.trash+'</button></span></div></article>'}).join('')+'</div>'}
+      +'<div class="afoot"><span class="mono'+(a.wk?' awk':'')+'">'+(a.wk?'Wikipedis':esc(aDate(a.updated)))+'</span><span class="afoot-r">'+aStar(a)+'<button class="ibtn vtrash" type="button" data-act="adel" data-id="'+esc(a.id)+'" aria-label="Supprimer l’article « '+esc(aTitle(a))+' »" title="Supprimer">'+AIC.trash+'</button></span></div></article>'}).join('')+'</div>'
+    +(more>0?'<p class="amore"><button class="btn" type="button" data-act="amore">Afficher plus <span class="muted">('+more.toLocaleString('fr-FR')+' restants)</span></button></p>':'')}
+var ALIM=60;
 const aFavN=()=>AM.list.reduce((n,a)=>n+(a.fav?1:0),0);
 function aStar(a,cls){const t=a.fav?'Retirer « '+aTitle(a)+' » des favoris':'Ajouter « '+aTitle(a)+' » aux favoris';return '<button class="star'+(cls?' '+cls:'')+'" type="button" data-act="afav" data-id="'+esc(a.id)+'" aria-pressed="'+(!!a.fav)+'" aria-label="'+esc(t)+'" title="'+(a.fav?'Retirer des favoris':'Ajouter aux favoris')+'">'+STAR+'</button>'}
-function aFilterHTML(){const fv=aFavN();if(!fv)return '';const cur=ui.ascope==='fav'?'fav':'all',b=(v,l)=>'<button type="button" data-act="ascope" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+l+'</button>';
-  return '<div class="seg aseg" role="group" aria-label="Articles affichés">'+b('all','Tous')+b('fav','Favoris ('+fv+')')+'</div>'}
-function aRows(){const q=simp(ui.aq||'',false),fav=ui.ascope==='fav'&&aFavN()>0;return AM.list.filter(a=>(!fav||a.fav)&&(!q||simp(aTitle(a)+' '+aText(a,true),false).includes(q)))}
-function vAHome(){const n=AM.list.length;
-  return '<section class="hero"><div><h1>Mes articles</h1><p class="sub">'+(A.ready?pl(n,'article')+(n?' · '+pl(aFavN(),'favori'):''):'Chargement…')+'</p></div><div class="row-btns"><button class="btn primary" type="button" data-act="anew">'+AIC.plus+'Nouvel article</button><button class="btn" type="button" data-act="aimport" title="Importer des articles : export ' + appName + ' (ZIP ou JSON), Markdown, HTML ou JSON">'+AIC.imp+'Importer</button></div><input type="file" id="a-imp" accept=".json,.md,.markdown,.txt,.html,.htm,.zip,application/json,text/markdown,text/html,application/zip" multiple hidden></section>'
+function aFilterHTML(){const fv=aFavN(),wk=WK.list.length>0;if(!fv&&!wk)return '';const cur=['fav','mine','wk'].includes(ui.ascope)&&(ui.ascope!=='fav'||fv)?ui.ascope:'all',b=(v,l)=>'<button type="button" data-act="ascope" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+l+'</button>';
+  return '<div class="seg aseg" role="group" aria-label="Articles affichés">'+b('all','Tous')+(wk?b('mine','Les miens')+b('wk','Wikipedis'):'')+(fv?b('fav','Favoris ('+fv+')'):'')+'</div>'}
+/* Recherche : texte de chaque article préparé une fois (près d'un millier de fiches avec Wikipedis). */
+const aSearchC=new WeakMap();
+function aSearch(a){let s=aSearchC.get(a);if(s==null){s=simp(aTitle(a)+' '+aText(a,true),false);aSearchC.set(a,s)}return s}
+function aRows(){const q=simp(ui.aq||'',false),sc=ui.ascope,fav=sc==='fav'&&aFavN()>0;
+  return AM.list.filter(a=>(!fav||a.fav)&&(sc!=='mine'||!a.wk)&&(sc!=='wk'||a.wk)&&(!q||aSearch(a).includes(q)))}
+function vAHome(){const n=AM.list.length,nw=AM.list.reduce((k,a)=>k+(a.wk?1:0),0),fv=aFavN();
+  return '<section class="hero"><div><h1>Mes articles</h1><p class="sub">'+(A.ready?[n-nw||!nw?pl(n-nw,'article'):'',nw?nw.toLocaleString('fr-FR')+' fiches Wikipedis':'',fv?pl(fv,'favori'):''].filter(Boolean).join(' · '):'Chargement…')+'</p></div><div class="row-btns"><button class="btn primary" type="button" data-act="anew">'+AIC.plus+'Nouvel article</button><button class="btn" type="button" data-act="aimport" title="Importer des articles : export ' + appName + ' (ZIP ou JSON), Markdown, HTML ou JSON">'+AIC.imp+'Importer</button></div><input type="file" id="a-imp" accept=".json,.md,.markdown,.txt,.html,.htm,.zip,application/json,text/markdown,text/html,application/zip" multiple hidden></section>'
    +(A.draft&&!AE.on?'<div class="adraft" role="status"><span>Tu as un brouillon non enregistré'+(A.draft.title?' : « '+esc(A.draft.title)+' »':'')+'.</span><span class="row-btns"><button class="btn sm primary" type="button" data-act="adraft-go">Reprendre</button><button class="btn sm ghost" type="button" data-act="adraft-del">Supprimer</button></span></div>':'')
    +(n?'<div class="atools"><label class="sr" for="aq">Rechercher un article</label><input id="aq" class="q-big aq" data-fk="aq" type="search" placeholder="Rechercher un article" value="'+esc(ui.aq||'')+'">'+aFilterHTML()+'<button class="btn arnd" type="button" data-act="arand" title="Ouvrir un article au hasard parmi ceux affichés">'+AIC.shuffle+'Aléatoire</button></div>':'')
    +'<div id="agrid">'+(A.ready?aGridHTML(aRows(),n):'')+'</div>'
    +(ASync.off?'<p class="foot-note">La synchronisation des articles entre tes appareils n’est pas encore activée : tes articles restent sur cet appareil pour l’instant.</p>':'')}
-document.addEventListener('input',e=>{if(e.target.id==='aq'){ui.aq=e.target.value;const g=$('#agrid');if(g)g.innerHTML=aGridHTML(aRows(),AM.list.length)}});
+document.addEventListener('input',e=>{if(e.target.id==='aq'){ui.aq=e.target.value;ui.alim=0;const g=$('#agrid');if(g)g.innerHTML=aGridHTML(aRows(),AM.list.length)}});
 /* Titre et contenu d'un article (page de lecture, et panneau ouvert depuis un lien). */
 function aBodyHTML(a,tools){const words=aText(a,true).split(/\s+/).filter(Boolean).length,min=Math.max(1,Math.round(words/200));let k=0;
-  return '<header class="ar-head"><p class="mono">'+esc(aDate(a.updated))+' · '+min+' min de lecture</p><h1>'+esc(aTitle(a))+'</h1>'+(tools||'')+'</header>'
+  return '<header class="ar-head"><p class="mono">'+(a.wk?'<span class="awk">Wikipedis</span>':esc(aDate(a.updated)))+' · '+min+' min de lecture</p><h1>'+esc(aTitle(a))+'</h1>'+(tools||'')+'</header>'
    +(a.blocks.length?aGroups(a.blocks).map(g=>{if(g.t==='p')return '<p class="ap">'+richHTML({t:g.x,r:g.r})+'</p>';if(g.t==='h')return '<h2 class="ah">'+esc(g.x)+'</h2>';if(g.t==='ln')return aLnHTML(g);
       const fig=(b,st)=>'<figure class="afig"'+(st||'')+'><button type="button" class="afig-b" data-act="azoom" data-k="'+(k++)+'" aria-label="Agrandir l’image'+(b.cap?' : '+esc(b.cap):'')+'"><img src="'+esc(imgSrc(b.v))+'" alt="'+esc(b.cap||'')+'" loading="lazy" referrerpolicy="no-referrer"></button>'+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>';
       const st=g.w<100?' style="width:'+g.w+'%"':'';return g.imgs.length===1?fig(g.imgs[0],st):'<div class="arow"'+st+'>'+g.imgs.map(b=>fig(b)).join('')+'</div>'}).join(''):'<p class="muted">Cet article est vide. Touche le crayon pour l’écrire.</p>')}
@@ -4731,18 +4805,19 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'arand':arStart();break;
     case 'arnext':arNext(-1);break;
     case 'arprev':arPrev();break;
-    case 'adraft-go':{const d=A.draft;if(d)aeOpen(d.id&&A.art(d.id)?A.art(d.id):null,d)}break;
+    case 'adraft-go':{const d=A.draft;if(d)aeOpen(d.id&&AM.byId.get(d.id)||null,d)}break;
     case 'adraft-del':if(await confirmBox('Supprimer ce brouillon ?','Supprimer')){A.draft=null;try{if(IDB.db)IDB.set('adraft',null)}catch(err){}render({force:true})}break;
     case 'anew':{const d=A.draft&&!A.draft.id?A.draft:null;aeOpen(null,d)}break;
-    case 'afav':{const id=el.dataset.id,on=AS.fav(id);if(on===null)break;if(!on&&!aFavN())ui.ascope='all';toast(on?'Ajouté aux favoris.':'Retiré des favoris.');
+    case 'afav':{const id=el.dataset.id,on=AS.fav(id);if(on===null)break;if(!on&&!aFavN()&&ui.ascope==='fav')ui.ascope='all';toast(on?'Ajouté aux favoris.':'Retiré des favoris.');
       requestAnimationFrame(()=>{const b=document.querySelector('[data-act="afav"][data-id="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');if(b)b.focus({preventScroll:true})})}break;
-    case 'ascope':ui.ascope=el.dataset.v==='fav'?'fav':'all';{const g=$('#agrid');if(g)g.innerHTML=aGridHTML(aRows(),AM.list.length);document.querySelectorAll('[data-act=ascope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===ui.ascope)))}break;
+    case 'amore':{ui.alim=Math.max(ALIM,ui.alim||0)+ALIM;const g=$('#agrid');if(g){const y=scrollY;g.innerHTML=aGridHTML(aRows(),AM.list.length);scrollTo(0,y)}}break;
+    case 'ascope':ui.ascope=['fav','mine','wk'].includes(el.dataset.v)?el.dataset.v:'all';ui.alim=0;{const g=$('#agrid');if(g)g.innerHTML=aGridHTML(aRows(),AM.list.length);document.querySelectorAll('[data-act=ascope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===ui.ascope)))}break;
     case 'aimport':{const fi=$('#a-imp');if(!fi)break;fi.onchange=e=>{const fl=Array.from(e.target.files||[]);e.target.value='';if(fl.length)aImportFiles(fl)};fi.click()}break;
     case 'aopen':AR.on=false;ago('article',el.dataset.id);break;
-    case 'aedit':{const x=A.art(el.dataset.id);if(!x)break;const d=A.draft&&A.draft.id===x.id?A.draft:null;aeOpen(x,d)}break;
-    case 'adel':{const x=A.art(el.dataset.id);if(x&&await confirmBox('Supprimer l’article « '+aTitle(x)+' » ? C’est définitif.')){AS.del(x.id);toast('Article supprimé.');if(ui.view==='article')ago('ahome')}}break;
+    case 'aedit':{const x=AM.byId.get(el.dataset.id);if(!x)break;const d=A.draft&&A.draft.id===x.id?A.draft:null;aeOpen(x,d)}break;
+    case 'adel':{const x=AM.byId.get(el.dataset.id);if(x&&await confirmBox(x.wk?'Retirer la fiche « '+aTitle(x)+' » de tes articles ? Elle reste dans Wikipedis et dans Artis.':'Supprimer l’article « '+aTitle(x)+' » ? C’est définitif.',x.wk?'Retirer':undefined)){AS.del(x.id);toast(x.wk?'Fiche retirée de tes articles.':'Article supprimé.');if(ui.view==='article')ago('ahome')}}break;
     case 'azoom':{const ha=el.closest('[data-aid]'),x=AM.byId.get(ha?ha.dataset.aid:ui.artId);if(!x)break;const imgs=x.blocks.filter(b=>b.t==='img').map(b=>({src:imgSrc(b.v)}));zoomOpen(imgs,+el.dataset.k||0)}break;
-    case 'aexport':{const x=A.art(el.dataset.id);if(!x||!sys.dl)break;if(el._ready){const r=el._ready;el._ready=null;try{await sys.dl.save({filename:r.name,data:r.blob});toast('Article exporté'+(r.n?' avec '+pl(r.n,'image'):'')+'.')}catch(err){toast(err&&err.code==='declined'?'Enregistrement annulé.':'Enregistrement impossible ici.')}el.textContent='Exporter (Markdown + images)';break}
+    case 'aexport':{const x=AM.byId.get(el.dataset.id);if(!x||!sys.dl)break;if(el._ready){const r=el._ready;el._ready=null;try{await sys.dl.save({filename:r.name,data:r.blob});toast('Article exporté'+(r.n?' avec '+pl(r.n,'image'):'')+'.')}catch(err){toast(err&&err.code==='declined'?'Enregistrement annulé.':'Enregistrement impossible ici.')}el.textContent='Exporter (Markdown + images)';break}
       el.disabled=true;el.textContent='Préparation…';try{el._ready=await aExportZip(x,i=>{el.textContent='Images : '+i+'…'});el.textContent='Enregistrer le ZIP'}catch(err){el.textContent='Exporter (Markdown + images)';toast('Export impossible.')}finally{el.disabled=false}}break;
     case 'aed-save':aeSave();break;
     case 'aed-cancel':aeLeave(()=>{if(AE.id&&A.art(AE.id))ago('article',AE.id);else ago('ahome')});break;
@@ -5500,7 +5575,15 @@ livres: [
   ["l403", "Pilote de guerre", "Antoine de Saint-Exupéry"],
   ["l404", "Poésies nouvelles", "Alfred de Musset"],
   ["l405", "La Princesse d’Élide", "Molière"],
-  ["l406", "L’existentialisme est un humanisme", "Jean-Paul Sartre"]
+  ["l406", "L’existentialisme est un humanisme", "Jean-Paul Sartre"],
+  ["l407", "L’Art de la guerre", "Sun Tzu"],
+  ["l408", "La Psychologie de l’argent", "Morgan Housel"],
+  ["l409", "Pensées pour moi-même", "Marc Aurèle"],
+  ["l410", "Découvrir un sens à sa vie", "Viktor E. Frankl"],
+  ["l411", "Power : les 48 lois du pouvoir", "Robert Greene"],
+  ["l412", "Lettres à Lucilius", "Sénèque"],
+  ["l413", "Système 1 / Système 2", "Daniel Kahneman"],
+  ["l414", "Antifragile", "Nassim Nicholas Taleb"]
 ],
 peinture: [
   ["p1", "La Nuit étoilée", "Vincent van Gogh"],
@@ -6293,6 +6376,24 @@ function artPage(){
     (preview?'<div class="art-lib"><h3>À découvrir</h3><button class="art-manual" type="button" data-art-add>Tout voir →</button></div>'+preview:'')+'</section>';
 }
 function artData(w){return window.artCatalogue?.[w.id]||w}
+/* Repères (pages, temps de lecture, difficulté) et enseignements d'un livre, tirés des fiches publiées sur X. */
+function artTeachHTML(d){let h='';const s=d.stats;
+  if(s)h+='<section><h3>Repères</h3><ul class="art-facts"><li><b>'+esc(s.p.toLocaleString('fr-FR'))+'</b> pages</li><li>environ <b>'+esc(String(s.h))+' h</b> de lecture</li><li>'+esc(s.u)+'</li><li>difficulté <b>'+esc(String(s.d))+'/5</b></li></ul></section>';
+  if(Array.isArray(d.teach)&&d.teach.length)h+='<section><h3>Ce qu’il enseigne</h3>'+(d.idee?'<p class="art-idee">'+esc(d.idee)+'</p>':'')+
+    '<ol class="art-teach">'+d.teach.map(t=>'<li><b>'+esc(t[0])+'</b><span class="art-desc">'+esc(t[1])+'</span></li>').join('')+'</ol>'+
+    (d.tsrc?'<p class="art-source" style="margin-top:12px">D’après les fiches « '+esc(d.tsrc.split(' · ').slice(1).join(' · ')||d.tsrc)+' » publiées sur X par '+esc(d.tsrc.split(' · ')[0])+', reformulées en français</p>':'')+'</section>';
+  return h}
+/* Wikipedis : la fiche d'une personne d'après le nom de l'auteur (ou de l'artiste) d'une œuvre. */
+function wkPersonOf(maker){const P=window.wkPersons;if(!P||!maker)return null;const k=artNormalize(maker);
+  for(const id in P)if((P[id].makers||[]).some(m=>artNormalize(m)===k))return Object.assign({id},P[id]);return null}
+function wkPersonHTML(p){const parts=String(p.title||'').split(' · ');let h='<section class="wk-person"><h3>Fiche de l’auteur <span class="wk-tag">Wikipedis</span></h3><p class="wk-name">'+esc(parts[0])+'</p>'+(parts[1]?'<p class="art-idee" style="margin:0">'+esc(parts.slice(1).join(' · '))+'</p>':'');const wp=[];
+  for(const b of p.blocks||[]){
+    if(b.t==='h'){if(/^voir aussi/i.test(b.x))break;h+='<h4>'+esc(b.x)+'</h4>'}
+    else if(b.t==='p')h+='<p class="art-desc">'+richHTML({t:b.x,r:b.r})+'</p>';
+    else if(b.t==='img'&&isUrl(b.v))h+='<figure class="wk-fig"><img src="'+esc(b.v)+'" alt="'+esc(b.cap||'')+'" loading="lazy" referrerpolicy="no-referrer"'+(b.w?' style="max-width:'+Math.max(30,b.w)+'%"':'')+'>'+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>';
+    else if(b.t==='ln'&&b.k==='wp'&&isUrl(b.v))wp.push(artLink(b.v,esc(b.x||'Wikipédia')+' ↗'))}
+  for(const b of p.blocks||[])if(b.t==='ln'&&b.k==='wp'&&isUrl(b.v)&&!wp.length)wp.push(artLink(b.v,esc(b.x||'Wikipédia')+' ↗'));
+  return h+(wp.length?'<div class="wk-links">'+wp.join('')+'</div>':'')+'</section>'}
 function artLink(url,label,cls=''){
   return '<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
 }
@@ -6367,6 +6468,7 @@ function artDetails(id){
   const storyLabel={cinema:'Synopsis',livres:'Résumé',peinture:'Ce que représente le tableau'}[w.cat];
   let info=block(storyLabel,d.story),sources=[];
   if(w.cat==='peinture'){info+=block('Explication',d.expl);info+=block('Ils s’en sont inspirés',d.insp)}
+  if(w.cat==='livres')info+=artTeachHTML(d);
   if(w.cat==='cinema'){
     if(d.src)info+='<section><h3>D’après</h3><p class="art-desc">'+esc(d.src)+'</p>'+(d.srcId&&artWorks.has(d.srcId)?'<button type="button" class="btn ghost sm" data-art-open="'+esc(d.srcId)+'">Voir la fiche du livre</button>':'')+'</section>';
     if(d.cast)info+='<section><h3>Acteurs principaux</h3><div class="art-cast">'+String(d.cast).split(/\s*,\s*/).filter(Boolean).map(n=>artLink('https://fr.wikipedia.org/w/index.php?search='+encodeURIComponent(n)+'&go=Go',esc(n)+' <span aria-hidden="true">↗</span>','art-actor')).join('')+'</div></section>';
@@ -6388,7 +6490,7 @@ function artDetails(id){
     const sens=Array.isArray(d.qsens)?d.qsens:[];
     if(sens.some(Boolean))info+='<section><h3>Le sens des citations</h3>'+quotes.map((q,k)=>sens[k]?'<p class="art-desc art-qsens"><b>« '+esc(String(q).length>70?String(q).slice(0,66).replace(/\s+\S*$/,'')+'…':q)+' »</b> '+esc(sens[k])+'</p>':'').join('')+'</section>';
   }
-  if(w.cat==='livres')info+=block('L’auteur et l’œuvre',d.bio);
+  if(w.cat==='livres'){info+=block('L’auteur et l’œuvre',d.bio);const p=wkPersonOf(w.maker);if(p)info+=wkPersonHTML(p)}
   if(w.cat==='cinema'){info+=block('Le contexte historique',d.ctx)+block('Analyse',d.anal);
     const ys=[...artYt(d.yt).map(x=>({...x,base:true})),...artYt(w.yt)],sc=artScenes(d);
     const yq=x=>'https://www.youtube.com/results?search_query='+encodeURIComponent(w.title+' '+artSceneTitle(x));
@@ -6458,15 +6560,18 @@ function artEdit(id,wiki){
 }
 function artInit(){
   artLoad();
+  /* Base Wikipedis : fiches des œuvres (wikipedis/oeuvres.js) et des personnes (wikipedis/personnes.js). */
+  const refresh=()=>{const id=$('.art-details [data-art-image]')?.dataset.artImage;if(id&&dlg.open)artDetails(id)};
   const catalog=document.createElement('script');
-  catalog.src='artis/catalogue.js';
+  catalog.src='wikipedis/oeuvres.js';
   catalog.onload=()=>{
     if(V.ready)V.model();
     if(ui.view==='art')render();
-    const id=$('.art-details [data-art-image]')?.dataset.artImage;
-    if(id&&dlg.open)artDetails(id);
+    refresh();
   };
-  document.head.append(catalog);
+  const people=document.createElement('script');
+  people.src='wikipedis/personnes.js';people.onload=refresh;
+  document.head.append(catalog,people);
   document.addEventListener('error',e=>{
     const w=artWorks.get(e.target.dataset?.artImage);
     if(w&&e.target.matches('img.art-cover')&&(e.target.__n||0)>(e.target.__alt||[]).length)e.target.outerHTML=artFallback(w);
