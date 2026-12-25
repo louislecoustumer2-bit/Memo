@@ -3001,7 +3001,7 @@ async function olCover(title,author){
   for(const d of j.docs||[]){if(!d.cover_i)continue;const pw=new Set(picWords(d.title));if(tw.every(w=>pw.has(w)))return 'https://covers.openlibrary.org/b/id/'+d.cover_i+'-L.jpg'}
   return ''}
 async function picResolve(c){if(!c||c.src.k!=='pic'||c.src.u||picBusy.has(c.id)||!navigator.onLine)return;picBusy.add(c.id);
-  if(c.virt){try{const w=artWorks.get(c.work),d=w&&window.artCatalogue?.[w.id];if(!w||!d)return;let u=artImgFor(w);
+  if(c.virt){try{const w=artWorks.get(c.work),d=w&&window.artCatalogue?.[w.id];if(!w||!d||artNoImg(w.id))return;let u=artImgFor(w);
     if(!u){const r=await artFindImg(w,d);u=r.u;if(u||!r.failed)artImgSet(w.id,u||'none:'+Date.now())}
     if(u){c.src.u=u;document.querySelectorAll('#fscroll .slide[data-id="'+c.id+'"] img.poster').forEach(im=>{im.src=picSmall(u)})}}finally{picBusy.delete(c.id)}return}
   try{let u='';try{u=localStorage.getItem('pic:'+c.src.q)||''}catch(e){}
@@ -6346,7 +6346,7 @@ function artVirtualAdd(){if(!isArtis)return;try{if(!artWorks.size)return}catch(e
   const cat=window.artCatalogue||{},fav=artVFav(),L={'artv-tab':[],'artv-cit':[],'artv-ext':[]};
   const mk=(id,set,src,title,t,work)=>({id,set,src,title:title.slice(0,140),b:{t:String(t||'')},fav:fav.has(id),c:0,o:0,poster:'',virt:true,work});
   for(const w of artWorks.values()){if(!w)continue;const d=cat[w.id]||w,yr=d.year?' · '+d.year:'';
-    if(w.cat==='peinture')L['artv-tab'].push(mk('artv-p-'+w.id,'artv-tab',{k:'pic',q:w.title+' '+w.maker,u:artImgFor(w)},w.title+' · '+w.maker+yr,d.story,w.id));
+    if(w.cat==='peinture'&&!artNoImg(w.id))L['artv-tab'].push(mk('artv-p-'+w.id,'artv-tab',{k:'pic',q:w.title+' '+w.maker,u:artImgFor(w)},w.title+' · '+w.maker+yr,d.story,w.id));
     else if(w.cat==='livres'){const qs=d.quotes||(d.extracts?String(d.extracts).split('\n').filter(Boolean):[]);
       qs.forEach((q,k)=>{if(q)L['artv-cit'].push(mk('artv-q-'+w.id+'-'+k,'artv-cit',{k:'txt',x:String(q).slice(0,700)},w.maker+' · '+w.title+yr,Array.isArray(d.qsens)?d.qsens[k]:'',w.id))})}
     else if(w.cat==='cinema'){const seen=new Set();[...artYt(d.yt),...artYt(w.yt)].forEach(x=>{const id='artv-y-'+w.id+'-'+x.id+'-'+x.s;if(seen.has(id))return;seen.add(id);
