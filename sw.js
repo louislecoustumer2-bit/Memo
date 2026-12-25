@@ -1,5 +1,5 @@
 // Mémo : garde l'appli disponible hors connexion (les sets eux-mêmes sont dans le navigateur).
-const CACHE = 'memo-v68';
+const CACHE = 'memo-v69';
 // Images des cartes hébergées ailleurs (Cram, Wikimédia) : gardées pour l'usage hors connexion quand le site le permet.
 const IMG_CACHE = 'memo-img-v1';
 const IMG_HOST = /^(assets\.cram\.com|thumb\.wikimedia\.org|upload\.wikimedia\.org)$/;
@@ -9,6 +9,9 @@ for (const app of ['memoris', 'languis', 'artis', 'cookis', 'wikipedis']) {
   FILES.push(app+'.svg', app+'.webmanifest', app+'-192.png', app+'-512.png', app+'-180.png', app+'-maskable-512.png');
 }
 FILES.push('icon-180.png');
+for (const name of ["nietzsche","taleb","marc-aurele","seneque","schopenhauer","camus","jung","epictete","machiavel","kierkegaard"]) {
+  FILES.push('wikipedis/portraits/'+name+'.webp');
+}
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
