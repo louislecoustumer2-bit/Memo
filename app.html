@@ -78,7 +78,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 :root{--nav-h:calc(66px + env(safe-area-inset-bottom))}
 :root.unav .tabs{display:none}
 :root.unav .brand{margin-right:auto}
-:root.unav .bnav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:62;height:var(--nav-h);box-sizing:border-box;background:var(--bg);border-top:0;padding:6px max(10px,calc((100vw - 680px)/2)) calc(6px + env(safe-area-inset-bottom))}
+:root.unav .bnav{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:62;height:var(--nav-h);box-sizing:border-box;background:var(--bg);border-top:0;padding:6px max(10px,calc((100vw - 680px)/2)) calc(6px + env(safe-area-inset-bottom))}
 :root.unav .bnav button{display:grid;justify-items:center;align-content:center;gap:3px;border:0;background:transparent;color:var(--muted);font:700 .78rem/1.1 var(--fb);padding:6px 4px;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
 :root.unav .bnav button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 :root.unav .bnav button svg{width:26px;height:26px}
@@ -99,6 +99,35 @@ button,input,select,textarea{font:inherit;color:inherit}
 :root.unav #toast{bottom:calc(var(--nav-h) + 14px)}
 :root.unav #updbar{bottom:calc(var(--nav-h) + 12px)}
 :root[data-app=artis]{--bar-height:var(--nav-h)!important}
+/* Sets vidéo des applis : grille de couvertures */
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+@media(min-width:700px){.vgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 20px}}
+.vcard{position:relative;min-width:0}
+.vcard-play{display:grid;gap:3px;width:100%;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vcard-cover{position:relative;display:block;aspect-ratio:1;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,var(--accent),#101614);margin-bottom:6px;box-shadow:0 10px 22px -14px rgb(0 0 0/.6)}
+.vcard-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.vcard-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.12) 45%,rgb(0 0 0/.62))}
+.vcard-film{position:absolute;inset:0;display:grid;place-items:center;color:rgb(255 255 255/.4)}.vcard-film svg{width:44px;height:44px}
+.vcard-go{position:absolute;z-index:1;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.94);color:#0B3B2C;box-shadow:0 6px 18px rgb(0 0 0/.35);transition:transform .18s ease}
+.vcard-go svg{width:28px;height:28px;margin-left:3px}
+.vcard-n{position:absolute;z-index:1;left:12px;bottom:10px;color:#fff;font:700 .8rem/1.2 var(--fb)}
+.vcard-play b{font:800 1.08rem/1.2 var(--fd);letter-spacing:-.01em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vcard-play small{color:var(--muted);font-size:.84rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vcard-play .vcard-fav{display:flex;align-items:center;gap:5px}.vcard-fav svg{width:13px;height:13px;fill:currentColor}
+.vcard-edit{position:absolute;z-index:2;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;background:rgb(0 0 0/.45);color:#fff;cursor:pointer}
+.vcard-edit svg{width:19px;height:19px}
+.vcard-play:hover .vcard-go{transform:scale(1.07)}.vcard-play:hover img{transform:scale(1.03)}
+.vcard-play:focus-visible{outline:0}.vcard-play:focus-visible .vcard-cover,.vcard-edit:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* Lecteur : titre et description affichés d'office */
+.slide.capon .cap{display:block;color:#fff;font-weight:600;max-width:560px;margin-inline:auto}
+.feed:not(.lr-feed) .slide.capon .cap{left:66px;right:66px}
+.slide.capon .cap[hidden]{display:none}
+.slide.capon .cap-t{display:block;font:800 1.12rem/1.25 var(--fd)}
+.slide.capon .cap-b{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:.95rem;line-height:1.4;margin-top:3px}
+.slide.capon .cap.more{pointer-events:auto;cursor:pointer}
+.slide.capon .cap.full{z-index:5;max-height:55%;overflow:auto;background:rgb(0 0 0/.72);border-radius:14px;padding:12px}
+.slide.capon .cap.full .cap-b{display:block}
+.fbtn.fsets{width:auto;border-radius:99px;display:flex;align-items:center;gap:7px;padding:0 15px 0 12px;font:700 .92rem/1 var(--fb)}
 @media(max-height:475px){:root{--nav-h:calc(50px + env(safe-area-inset-bottom))}:root.unav .bnav button{grid-auto-flow:column;gap:6px}:root.unav .bnav button svg{width:21px;height:21px}}
 </style>
 </head>
@@ -693,7 +722,7 @@ body.feeding #toast{z-index:80}
 .tile-edit svg{width:19px;height:19px}
 @media (max-width:700px),(display-mode:standalone){.tile-edit{display:grid}.set-face:not(.vtile) .mono{padding-right:44px}.vtile .tile-edit{top:18px;right:18px}}
 .cap .cap-b{display:inline}
-.slide:not(.reveal) .cap{display:none}
+.slide:not(.reveal):not(.capon) .cap{display:none}
 .is-pic .media img.poster{object-fit:contain;background:#0d0c0a}
 .is-pic .media img.poster{display:block}
 .is-pic .pic-wait{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:rgb(255 255 255/.55);font:700 1rem/1.3 var(--fb)}
@@ -1774,7 +1803,7 @@ function listHTML(d){
 function renderList(){const d=M.deck.get(ui.deckId),box=$('#list');if(!d||!box){render();return}box.innerHTML=listHTML(d)}
 function faceHTML(sd,label,pk){const im=sd.img?'<span class="fimg"><img src="'+esc(imgSrc(sd.img))+'" alt="" referrerpolicy="no-referrer" data-img'+(pk&&sd.p&&sd.p.length>1?' data-pk="'+esc(pk)+'"':'')+'><span class="zb" aria-hidden="true">'+ZICON+'</span></span>':'';const t=sd.t?'<p'+(sd.t.length>120?' class="long"':'')+'>'+richHTML(sd)+'</p>':'';return (label==='Question'?'<span class="lbl mono">Question</span>':'')+'<div class="face-body">'+((t+im+linksHTML(sd.l))||'<p>—</p>')+'</div>'}
 function swapDir(){const s=session;if(!s||s.mode!=='flip'||s.i>=s.queue.length)return;for(let j=s.i;j<s.queue.length;j++)s.queue[j].r=s.queue[j].r?0:1;
-  if(prefs.dir!=='mix'){prefs.dir=prefs.dir==='bf'?'fb':'bf';savePrefs()}s.cur=null;render();toast(s.queue[s.i].r?'Le verso s’affiche en premier.':'Le recto s’affiche en premier.')}
+  if(prefs.dir!=='mix'){prefs.dir=prefs.dir==='bf'?'fb':'bf';savePrefs()}s.cur=null;render();toast(s.queue[s.i].r?'La réponse s’affiche en premier.':'La question s’affiche en premier.')}
 function cur(){const s=session;if(!s.cur||s.cur.i!==s.i)s.cur={i:s.i,on:false,rev:false,opts:null,pick:null,typed:'',res:null,over:false};return s.cur}
 /* Memoris : une séance mélangée ou un seul set. Le bouton de cartes empilées ouvre la gestion des sets. */
 let cardExpanded=false,cardNative=false;
@@ -1802,7 +1831,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matche
   render();const l=setLang(t.dataset.k==='d'?M.deck.get(id):VM.set.get(id));toast(l?'Langue : '+LANGS[l]+'.':'Langue : autre.')});
 /* Bulles de langue : réviser toutes les cartes des sets de cette langue. */
 function openCardsLang(l){const ds=M.decks.filter(d=>setLang(d)===l),cards=ds.flatMap(d=>M.by.get(d.id)||[]);
-  if(!cards.length){toast(ds.length?'Ces sets ne contiennent pas encore de cartes.':'Aucun set en '+LANGS[l].toLowerCase()+' : choisis la langue de tes sets dans Data.');return}
+  if(!cards.length){toast(ds.length?'Ces sets ne contiennent pas encore de cartes.':'Aucun set en '+LANGS[l].toLowerCase()+' : choisis la langue de tes sets dans Databasis.');return}
   ui.deckId=null;ui.scope='all';ui.studyFrom='home';session=null;startSession('flip',shuffle(buildItems(cards,'flip',null)),null);session.lang=l;render()}
 function openCards(id=null){
   if(!cardReader){go('home');return}
@@ -1909,7 +1938,7 @@ async function lgHint(c,k){
     toast('Traduction de « '+word+' »…');
     try{tr=lgPlain(await vTranslate(word,lgFrom(c)))}catch(e){tr=''}
     if(tr&&tr.toLowerCase()!==word.toLowerCase()){try{localStorage.setItem(lgCacheKey(c,word),tr)}catch(e){}}else tr=''}
-  if(!tr){toast(word?'Traduction introuvable pour le moment. Retourne la carte pour voir la solution.':'Mets le mot en gras au recto pour avoir sa traduction en indice.');return}
+  if(!tr){toast(word?'Traduction introuvable pour le moment. Retourne la carte pour voir la solution.':'Mets le mot en gras dans la question pour avoir sa traduction en indice.');return}
   const s=session;if(!s||s.cur!==k||k.pick!=null||(s.queue[s.i]||{}).c!==c.id)return;
   const good={t:tr,ok:true},bad=lgDecoy(c,tr,word);
   const pair={prompt:(word?'« '+word+' » en français :':'En français :'),options:bad?shuffle([good,{t:bad,ok:false}]):[good]};
@@ -1924,7 +1953,7 @@ function vStudy(){
   const pct=Math.round(100*(s.mode==='flip'?s.i+1:s.i)/Math.max(1,s.total));
   const lab=(s.mode==='flip'?'Carte ':'Question ')+(s.i+1)+' sur '+s.total,labS=(s.i+1)+'\u202f/\u202f'+s.total;
   let h=cardReader?'<div class="stage card-reader'+(cardExpanded?' expanded':'')+'">'+cardStories(s,c)+'<div class="study-top">':'<div class="stage"><div class="study-top">'+memoHome+'<button class="btn ghost sm" type="button" data-act="quit">✕ Quitter</button>';
-  h+='<div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="fill" style="--w:'+pct+'%"></div></div><span class="mono plab" aria-label="'+lab+'"><span class="pl-l" aria-hidden="true">'+lab+'</span><span class="pl-s" aria-hidden="true">'+labS+'</span></span>'+(s.mode==='flip'?'<button class="star swapbtn" type="button" data-act="swap-dir" aria-label="Inverser recto et verso" title="Inverser recto et verso (I)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></button>':'')+'<button class="star editbtn" type="button" data-act="edit-cur" aria-label="Modifier cette carte" title="Modifier cette carte (E)"'+(sys.writable?'':' disabled')+'><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>'+starBtn(c,'fav-cur')+'</div>';
+  h+='<div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="fill" style="--w:'+pct+'%"></div></div><span class="mono plab" aria-label="'+lab+'"><span class="pl-l" aria-hidden="true">'+lab+'</span><span class="pl-s" aria-hidden="true">'+labS+'</span></span>'+(s.mode==='flip'?'<button class="star swapbtn" type="button" data-act="swap-dir" aria-label="Inverser question et réponse" title="Inverser question et réponse (I)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></button>':'')+'<button class="star editbtn" type="button" data-act="edit-cur" aria-label="Modifier cette carte" title="Modifier cette carte (E)"'+(sys.writable?'':' disabled')+'><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>'+starBtn(c,'fav-cur')+'</div>';
   if(s.mode==='flip'){
     const ent=enterAnim;enterAnim=false;
     h+='<div class="scene">'+(s.i<s.total-1?'<div class="under" aria-hidden="true"></div>':'')+'<div class="swipe'+(ent?' enter':'')+'" id="sw"><div class="flip'+(k.on?' on still':'')+'" id="fc" role="button" tabindex="0"'+(isMemoris&&k.opts?'':' data-autofocus')+' aria-label="'+(k.on?'Revoir la question':'Retourner la carte')+'">'
@@ -2210,6 +2239,8 @@ async function finishSide(S){if(!S.dirty)return {img:S.orig.img,p:S.orig.p};cons
   for(const it of S.items){if(!it.val&&it.blob)it.val=await putImage(it.blob);if(it.val)vals.push(it.val)}
   if(!vals.length)return {img:''};if(vals.length===1)return {img:vals[0]};
   const urls=vals.map(v=>imgSrc(v)),mo=await montage(urls);return {img:mo&&mo.data?mo.data:vals[0],p:vals.slice(0,9)}}
+/* Les cartes des applis et de Databasis sont les mêmes lignes : on envoie dès l'enregistrement. */
+function dbSaved(){if(isDatabasis)return '.';if(!Sync.on())return ' sur cet appareil. Connecte-toi pour l’envoyer dans Databasis.';if(!navigator.onLine)return '. Elle partira dans Databasis au retour de la connexion.';Sync.soon(60);return ' dans Databasis.'}
 function cardDialog(deckId,c,draft){
   const mkS=sd=>{const img=sd&&sd.img||'',p=sd&&Array.isArray(sd.p)&&sd.p.length>1?sd.p.slice():null;return {items:img?(p?p.map(v=>({val:v})):[{val:img}]):[],orig:{img,p},dirty:false}};
   const ed={id:c?c.id:null,deckId,f:mkS(c&&c.f),b:mkS(c&&c.b)};ed.lk={f:linksOK(c&&c.f&&c.f.l),b:linksOK(c&&c.b&&c.b.l)};ed.links=ed.lk.b;ed.up=0;
@@ -2219,15 +2250,15 @@ function cardDialog(deckId,c,draft){
   if(draft){fs=side(draft.fs||{t:draft.ft||''});bs=side(draft.bs||{t:draft.bt||''});for(const k of ['f','b']){const l=draft[k+'imgs'];if(Array.isArray(l)&&draft[k+'dirty']){ed[k].items=l.filter(v=>typeof v==='string'&&(isUrl(v)||isData(v)||isAsset(v))).slice(0,9).map(v=>({val:v}));ed[k].dirty=true}else if(typeof draft[k+'img']==='string'&&draft[k+'img']!==ed[k].orig.img){ed[k].items=draft[k+'img']?[{val:draft[k+'img']}]:[];ed[k].dirty=true}}}
   const imgOK=mode==='local'||(mode==='db'&&!!D.assets);
   const tbBelow=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
-  const face=(k,lab,ph)=>'<fieldset class="facebox paper" data-face="'+k+'"><legend class="mono">'+lab+'</legend>'+(tbBelow?'':'<div class="tb" role="toolbar" aria-label="Mise en forme du '+lab.toLowerCase()+'"><button class="tbb" type="button" data-fmt="bold" data-for="'+k+'" aria-pressed="false" aria-label="Gras" title="Gras (Ctrl + B)">G</button><button class="tbb" type="button" data-fmt="g" data-for="'+k+'" aria-pressed="false" aria-label="Vert" title="Vert"><i class="sw g"></i></button><button class="tbb" type="button" data-fmt="r" data-for="'+k+'" aria-pressed="false" aria-label="Rouge" title="Rouge"><i class="sw r"></i></button><button class="tbb" type="button" data-fmt="u" data-for="'+k+'" aria-pressed="false" aria-label="Bleu" title="Bleu"><i class="sw u"></i></button><button class="tbb clr" type="button" data-fmt="clear" data-for="'+k+'" aria-label="Effacer la mise en forme" title="Effacer la mise en forme">Effacer</button></div>')+'<div class="rte" id="ed-'+k+'" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte du '+lab.toLowerCase()+'" data-side="'+k+'" data-ph="'+ph+'"></div>'+(tbBelow?'<div class="tb below" role="toolbar" aria-label="Mise en forme du '+lab.toLowerCase()+'"><button class="tbb" type="button" data-fmt="bold" data-for="'+k+'" aria-pressed="false" aria-label="Gras" title="Gras (Ctrl + B)">G</button><button class="tbb" type="button" data-fmt="g" data-for="'+k+'" aria-pressed="false" aria-label="Vert" title="Vert"><i class="sw g"></i></button><button class="tbb" type="button" data-fmt="r" data-for="'+k+'" aria-pressed="false" aria-label="Rouge" title="Rouge"><i class="sw r"></i></button><button class="tbb" type="button" data-fmt="u" data-for="'+k+'" aria-pressed="false" aria-label="Bleu" title="Bleu"><i class="sw u"></i></button><button class="tbb clr" type="button" data-fmt="clear" data-for="'+k+'" aria-label="Effacer la mise en forme" title="Effacer la mise en forme">Effacer</button></div>':'')
-    +(imgOK?'<div class="imgz" data-side="'+k+'"><div class="pvs" role="list" aria-label="Images du '+lab.toLowerCase()+'"></div><input type="file" id="fi-'+k+'" accept="image/*,video/*,.heic,.heif,.avif,.svg,.mov,.m4v" multiple hidden></div>':'')
-    +'<div class="lnkz"><div class="lks" data-lks="'+k+'" role="list" aria-label="Liens et vidéos du '+lab.toLowerCase()+'"></div></div>'
+  const face=(k,lab,ph)=>'<fieldset class="facebox paper" data-face="'+k+'" aria-label="'+lab+'">'+(tbBelow?'':'<div class="tb" role="toolbar" aria-label="Mise en forme : '+lab.toLowerCase()+'"><button class="tbb" type="button" data-fmt="bold" data-for="'+k+'" aria-pressed="false" aria-label="Gras" title="Gras (Ctrl + B)">G</button><button class="tbb" type="button" data-fmt="g" data-for="'+k+'" aria-pressed="false" aria-label="Vert" title="Vert"><i class="sw g"></i></button><button class="tbb" type="button" data-fmt="r" data-for="'+k+'" aria-pressed="false" aria-label="Rouge" title="Rouge"><i class="sw r"></i></button><button class="tbb" type="button" data-fmt="u" data-for="'+k+'" aria-pressed="false" aria-label="Bleu" title="Bleu"><i class="sw u"></i></button><button class="tbb clr" type="button" data-fmt="clear" data-for="'+k+'" aria-label="Effacer la mise en forme" title="Effacer la mise en forme">Effacer</button></div>')+'<div class="rte" id="ed-'+k+'" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texte : '+lab.toLowerCase()+'" data-side="'+k+'" data-ph="'+ph+'"></div>'+(tbBelow?'<div class="tb below" role="toolbar" aria-label="Mise en forme : '+lab.toLowerCase()+'"><button class="tbb" type="button" data-fmt="bold" data-for="'+k+'" aria-pressed="false" aria-label="Gras" title="Gras (Ctrl + B)">G</button><button class="tbb" type="button" data-fmt="g" data-for="'+k+'" aria-pressed="false" aria-label="Vert" title="Vert"><i class="sw g"></i></button><button class="tbb" type="button" data-fmt="r" data-for="'+k+'" aria-pressed="false" aria-label="Rouge" title="Rouge"><i class="sw r"></i></button><button class="tbb" type="button" data-fmt="u" data-for="'+k+'" aria-pressed="false" aria-label="Bleu" title="Bleu"><i class="sw u"></i></button><button class="tbb clr" type="button" data-fmt="clear" data-for="'+k+'" aria-label="Effacer la mise en forme" title="Effacer la mise en forme">Effacer</button></div>':'')
+    +(imgOK?'<div class="imgz" data-side="'+k+'"><div class="pvs" role="list" aria-label="Images : '+lab.toLowerCase()+'"></div><input type="file" id="fi-'+k+'" accept="image/*,video/*,.heic,.heif,.avif,.svg,.mov,.m4v" multiple hidden></div>':'')
+    +'<div class="lnkz"><div class="lks" data-lks="'+k+'" role="list" aria-label="Liens et vidéos : '+lab.toLowerCase()+'"></div></div>'
     +'<div class="addz"><button type="button" class="add-btn" data-add="'+k+'" aria-expanded="false">'+AOIC.plus+'Ajouter</button>'
-    +'<div class="add-menu" data-am="'+k+'" role="group" aria-label="Ajouter au '+lab.toLowerCase()+'" hidden>'
+    +'<div class="add-menu" data-am="'+k+'" role="group" aria-label="Ajouter : '+lab.toLowerCase()+'" hidden>'
     +[['imp','Importer','Photos et vidéos de ton appareil'],['wp','Wikipédia','Article Wikipédia ou un de tes articles'],['yt','YouTube','Chercher une vidéo YouTube'],['sp','Spotify','Chercher un morceau sur Spotify'],['img','Image','Chercher une image (Wikipédia, Commons, photos libres, nature, art)']].filter(o=>imgOK||(o[0]!=='imp'&&o[0]!=='img')).map(o=>'<button type="button" class="add-opt" data-ao="'+o[0]+'" data-for="'+k+'" aria-pressed="false" title="'+o[2]+'"><span class="ao-ic ao-'+o[0]+'">'+AOIC[o[0]]+'</span>'+o[1]+'</button>').join('')
     +'</div><p class="add-up" data-up="'+k+'" role="status"></p><div class="add-pane" data-ap="'+k+'" hidden></div></div></fieldset>';
   let offSel=null;const clean=()=>{if(offSel)offSel();for(const k of ['f','b'])for(const it of ed[k].items)if(it.url){URL.revokeObjectURL(it.url);it.url=''}};
-  openDlg('<div class="dlg"><h2>'+(c?'Modifier la carte':'Nouvelle carte')+'</h2><div class="faces">'+face('f','Recto','Terme ou question')+face('b','Verso','Définition ou réponse')+'</div>'
+  openDlg('<div class="dlg"><h2>'+(c?'Modifier la carte':'Nouvelle carte')+'</h2><div class="faces">'+face('f','Question','Terme ou question')+face('b','Réponse','Définition ou réponse')+'</div>'
    +'<p class="hint">Sélectionne un passage, puis G pour le mettre en gras ou une pastille pour le colorer.'+(imgOK?' « Ajouter » : photos et vidéos de ton appareil, Wikipédia, YouTube, Spotify ou une image trouvée en ligne (9 images au plus par face). Tu peux aussi glisser-déposer ou coller une image. La croix retire un élément.':' Les images ne sont pas disponibles ici.')+' Ctrl + Entrée pour enregistrer.</p>'
    +'<p class="err" id="ed-e" role="alert"></p><div class="actions"><button class="btn" type="button" data-close>Fermer</button>'+(c?'':'<button class="btn" type="button" id="ed-more">Enregistrer et ajouter une autre</button>')+'<button class="btn primary" type="button" id="ed-save">Enregistrer</button></div></div>',clean,c?'Modifier la carte':'Nouvelle carte');
   dlgState={type:'card',ed};
@@ -2296,13 +2327,13 @@ function cardDialog(deckId,c,draft){
   const setBusy=b=>{for(const id of ['ed-save','ed-more']){const el=$('#'+id);if(el){el.disabled=b}}const sv=$('#ed-save');if(sv)sv.textContent=b?'Enregistrement…':'Enregistrer'};
   const commit=async again=>{if(busy)return;if(ed.up){err.textContent='Attends la fin de l’envoi de la vidéo.';return}const FR=readEditor(eds.f),BR=readEditor(eds.b),fT=FR.t,bT=BR.t;
     const has=k=>(k==='f'?fT:bT)||ed[k].items.length||ed.lk[k].length;
-    if(!has('f')||!has('b')){err.textContent='Le recto et le verso doivent contenir un texte, une image, une vidéo ou un lien.';return}
+    if(!has('f')||!has('b')){err.textContent='Les deux côtés de la carte doivent contenir un texte, une image, une vidéo ou un lien.';return}
     busy=true;setBusy(true);
     try{const ref={};for(const k of ['f','b'])ref[k]=await finishSide(ed[k]);
       const f={t:fT,img:ref.f.img,r:FR.r,p:ref.f.p||undefined,l:ed.lk.f.length?ed.lk.f.slice():undefined},b={t:bT,img:ref.b.img,r:BR.r,p:ref.b.p||undefined,l:ed.lk.b.length?ed.lk.b.slice():undefined};
       if(c)S.updateCard(c.id,{f,b}).catch(()=>{});else S.addCards(deckId,[{f,b}]).catch(()=>{});
       const old=[];for(const k of ['f','b']){const keep=new Set([ref[k].img].concat(ref[k].p||[]));for(const v of [ed[k].orig.img].concat(ed[k].orig.p||[]))if(v&&isAsset(v)&&!keep.has(v))old.push(v)}dropImgs(old);
-      if(again){toast('Carte ajoutée.');cardDialog(deckId,null)}else{dlg.close();toast(c?'Carte modifiée.':'Carte ajoutée.')}
+      if(again){toast('Carte ajoutée.');cardDialog(deckId,null)}else{dlg.close();toast((c?'Carte modifiée':'Carte ajoutée')+dbSaved())}
     }catch(x){err.textContent=imgErr(x)||'Enregistrement impossible. Réessaie dans un instant.';busy=false;setBusy(false)}};
   $('#ed-save').onclick=()=>commit(false);const more=$('#ed-more');if(more)more.onclick=()=>commit(true);
   dlg.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();commit(!c&&!!more&&e.shiftKey)}};
@@ -2666,7 +2697,6 @@ document.addEventListener('click',async e=>{
     case 'new-deck':if(!isDatabasis){location.assign(dbUrl(appId));break}if(sys.writable)deckDialog(null);break;
     case 'add-cur':{const it=session&&session.queue[session.i],c=it&&M.cards.get(it.c),id=session?.deckId||(c&&c.deck);if(id&&M.deck.get(id)){if(sys.writable)cardDialog(id,null)}else dbPickDeck()}break;
     case 'add-to':if(M.deck.get(el.dataset.id)&&sys.writable)cardDialog(el.dataset.id,null);break;
-    case 'db-open':location.assign(dbUrl(appId));break;
     case 'db-acc':dbAccDialog(el.dataset.k,el.dataset.id);break;
     case 'db-merge':dbMergeDialog(el.dataset.k);break;
     case 'db-for':ui.dbFor=el.dataset.v||'';try{localStorage.setItem(appKey('db-for'),ui.dbFor)}catch(e){}render();break;
@@ -2750,7 +2780,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-25f';
+const MEMO_V='2026-12-25g';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -3263,19 +3293,24 @@ function vVHome(){
   const back=hasReels?'<button class="btn primary lr-start" data-act="lr-home" type="button">'+ICV.film+'Retour au fil</button>':'';
   return back+vSetLibrary();
 }
+/* Carte d'un set vidéo dans les applis : couverture, bouton lecture, deux par ligne sur téléphone. */
+function vSetCard(s){const cs=VM.by.get(s.id)||[],fv=cs.filter(c=>c.fav).length,th=cs.map(vThumb).filter(Boolean)[0];
+  return '<article class="vcard"><button class="vcard-play" type="button" data-act="vopen" data-id="'+esc(s.id)+'" aria-label="'+(cs.length?'Lancer':'Ouvrir')+' « '+esc(s.title)+' »"><span class="vcard-cover"><span class="vcard-film" aria-hidden="true">'+ICV.film+'</span>'+(th?'<img src="'+esc(th)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')
+    +(cs.length?'<span class="vcard-go" aria-hidden="true">'+lrIcons.play+'</span>':'')+'<span class="vcard-n">'+(cs.length?pl(cs.length,'extrait'):'Vide')+'</span></span><b>'+esc(s.title)+'</b>'+(s.desc?'<small>'+esc(s.desc)+'</small>':'')+(fv?'<small class="vcard-fav">'+STAR+pl(fv,'favori')+'</small>':'')+'</button>'
+    +'<button class="vcard-edit" type="button" data-act="vlist" data-id="'+esc(s.id)+'" aria-label="Modifier « '+esc(s.title)+' »" title="Modifier ou ajouter des extraits">'+ICV.edit+'</button></article>'}
 function vSetLibrary(){const sets=isDatabasis?VM.sets.filter(s=>dbForOk(vsetAcc(s))):VM.sets;
   if(!VM.sets.length&&!isDatabasis)return '<section class="hero vhero"><div><p class="mono">Extraits vidéos</p><h1>Aucun set vidéo</h1><p class="sub">Aucun set vidéo n’est ouvert à '+appName+'. Crée-le ou ouvre-le à cette appli dans Databasis.</p></div><div class="row-btns"><a class="btn primary" href="'+esc(dbUrl(appId))+'">Ouvrir Databasis</a></div></section>'+vFoot();
   if(!VM.sets.length)return '<section class="hero vhero"><div><p class="mono">Extraits vidéos</p><h1>Apprends avec de vraies scènes</h1><p class="sub">Crée un set (par exemple « Anglais »), ajoute des vidéos depuis ton téléphone ou des liens YouTube, puis fais-les défiler comme sur TikTok. Sur chaque vidéo, l’ampoule 💡 cache la traduction que tu as écrite.</p></div>'
     +'<div class="row-btns"><button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button></div></section>'+vFoot();
   let nc=0,nf=0;for(const c of VM.clip.values()){nc++;if(c.fav)nf++}
-  const tiles=sets.map(s=>{const cs=VM.by.get(s.id)||[],fv=cs.filter(c=>c.fav).length,th=cs.map(vThumb).filter(Boolean).slice(0,3);
+  const tiles=!isDatabasis?sets.map(vSetCard).join(''):sets.map(s=>{const cs=VM.by.get(s.id)||[],fv=cs.filter(c=>c.fav).length,th=cs.map(vThumb).filter(Boolean).slice(0,3);
     return '<article class="set"><div class="set-face paper vtile"><button class="tile-edit" type="button" data-act="vlist" data-id="'+esc(s.id)+'" aria-label="Modifier « '+esc(s.title)+' » (liste des extraits)" title="Liste des extraits">'+ICV.edit+'</button><div class="vthumbs n'+th.length+'">'+(th.length?th.map(t=>'<img src="'+esc(t)+'" alt="" loading="lazy" referrerpolicy="no-referrer">').join(''):'<span class="vth-empty">'+ICV.film+'</span>')+'</div>'
       +'<p class="mono">'+pl(cs.length,'extrait')+'</p><h2><button class="set-open" type="button" data-act="vopen" data-id="'+esc(s.id)+'">'+esc(s.title)+'</button></h2>'
       +(s.desc?'<p class="set-desc">'+esc(s.desc)+'</p>':'')+(isDatabasis&&!s.virt?accChips(vsetAcc(s),DB_SECTIONS.v):'')
       +'<div class="set-foot">'+(isDatabasis?(s.virt?'<span class="chip">Wikipedis</span>':'<span class="dbtile-acts"><button class="btn sm" type="button" data-act="db-acc" data-k="v" data-id="'+esc(s.id)+'">Accès</button></span>'):(fv?'<span class="chip fav">'+STAR+pl(fv,'favori')+'</span>':'<span class="chip">'+(cs.length?'Aucun favori':'Vide')+'</span>'))
       +(isDatabasis&&!s.virt?'<button class="ibtn vtrash" type="button" data-act="vdel-set" data-id="'+esc(s.id)+'" aria-label="Supprimer le set « '+esc(s.title)+' »" title="Supprimer le set">'+ICV.trash+'</button>':'')+'</div></div></article>'}).join('');
   return '<section class="hero"><div><h1>'+(isDatabasis?'Sets vidéo':'Extraits vidéos')+'</h1><p class="sub">'+pl(sets.length,'set')+' · '+pl(nc,'extrait')+' · '+pl(nf,'favori')+'</p></div>'
-    +'<div class="row-btns">'+(isDatabasis?'<button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button>':dbLink())+'</div></section>'+(isDatabasis?dbBar('v'):'')+'<div class="grid">'+(tiles||'<p class="muted">Aucun set vidéo pour '+esc(ACC_NAME[ui.dbFor]||'')+'.</p>')+'</div>'+(isDatabasis?dbWkSection():'')+vFoot()}
+    +'<div class="row-btns">'+(isDatabasis?'<button class="btn primary" type="button" data-act="vnew-set">Nouveau set</button>':dbLink())+'</div></section>'+(isDatabasis?dbBar('v'):'')+'<div class="'+(isDatabasis?'grid':'vgrid')+'">'+(tiles||'<p class="muted">Aucun set vidéo pour '+esc(ACC_NAME[ui.dbFor]||'')+'.</p>')+'</div>'+(isDatabasis?dbWkSection():'')+vFoot()}
 function vFoot(){let used=0,n=0;for(const c of VM.clip.values())if(c.src.k==='file'){used+=c.src.size||0;n++}
   const on=VSync.on();
   return '<p class="foot-note">'+(on?'Tes extraits sont synchronisés avec ton compte Google.':'Tes extraits sont enregistrés dans ce navigateur.'+(isMemoris?' Connecte-toi pour les retrouver sur tous tes appareils.':''))
@@ -3405,7 +3440,7 @@ function vClipDialog(setId,c,kind){if(c&&(c.src.k==='pic'||c.src.k==='txt')){vSt
        +'<div class="vc-pv" id="vc-pv"></div><p class="hint">Colle le lien d’une vidéo ou d’un Short. Si le lien contient déjà un moment (« ?t=90 »), il sert de début. L’extrait tourne en boucle entre le début et la fin.</p>'
      :'<div class="vc-file"><div class="vc-pv" id="vc-pv"></div><div class="vc-fi"><p id="vc-info"></p><button class="btn sm" type="button" id="vc-rep">Remplacer la vidéo</button></div></div>')
    +'<div class="field"><label class="f" for="vc-t">Titre (facultatif)</label><input id="vc-t" type="text" maxlength="140" placeholder="Ex. : Friends, saison 1" value="'+esc(c?c.title:'')+'"></div>'
-   +'<fieldset class="facebox paper"><legend class="mono">💡 Dos · ce que montre l’ampoule</legend>'+richBar()+'<div class="rte" id="vc-b" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Dos de l’extrait" data-ph="Traduction, transcription, notes…"></div></fieldset>'
+   +'<fieldset class="facebox paper"><legend class="mono">'+(isLanguis?'💡 Dos · ce que montre l’ampoule':'Description')+'</legend>'+richBar()+'<div class="rte" id="vc-b" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Dos de l’extrait" data-ph="Traduction, transcription, notes…"></div></fieldset>'
    +'<p class="err" id="vc-err" role="alert"></p><div class="actions"><button class="btn" type="button" data-close>Fermer</button>'+(c?'<button class="btn" type="button" id="vc-del">Supprimer</button>':'')+'<button class="btn primary" type="button" id="vc-save">Enregistrer</button></div></div>',
    ()=>{if(offRich)offRich();if(ed.url)URL.revokeObjectURL(ed.url)},c?'Modifier l’extrait':'Nouvel extrait YouTube');
   const box=dlg.querySelector('.facebox'),rte=$('#vc-b');fillEditor(rte,c?c.b:{t:''});offRich=bindRich(box,rte);const err=$('#vc-err');
@@ -3483,7 +3518,6 @@ const lrIcons={
 function lrStories(){
   let html='<button type="button" class="lr-story" data-act="lr-all" aria-pressed="'+(!lrSelected.length)+'"><i>'+ICV.shuffle+'</i><span>Tous</span></button>';
   if(isLanguis)html+=LANG_ORDER.map(l=>'<button type="button" class="lr-story lang" data-act="lr-lang" data-lang="'+l+'" aria-pressed="'+(lrLang===l&&!!lrSelected.length)+'"><i class="flag">'+FLAG[l]+'</i><span>'+LANGS[l]+'</span></button>').join('');
-  if(isArtis)html+='<button type="button" class="lr-story" data-act="lr-manage" aria-label="Gérer les sets dans Databasis"><i>'+lrIcons.sets+'</i><span>Databasis</span></button>';
   for(const s of VM.sets){
     const c=(VM.by.get(s.id)||[])[0],thumb=c&&vThumb(c);
     const art=thumb?'<img loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(thumb)+'">':esc(Array.from(s.title).slice(0,2).join('').toUpperCase());
@@ -3686,12 +3720,11 @@ function lrFrame(player){
     '<button class="lr-action lr-cards" type="button" data-act="sec" data-v="cards">'+ICV.cards+'Flashcards'+lrIcons.arrow+'</button>'+
     '<button class="lr-action" type="button" data-act="sec" data-v="articles" aria-label="Articles" title="Articles">'+lrIcons.article+'</button></nav>')+'</div>';
 }
-const DATA_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V5.5"/><path d="M4.5 12v6.5c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V12"/></svg>';
 function lgNavButtons(cur){const nb=document.querySelector('.bnav [data-v="videos"]'),cb=document.querySelector('.bnav [data-v="cards"]');
   const ic=(b,fb)=>b?(b.querySelector('svg')||{}).outerHTML||fb:fb;
-  return [['videos',ic(nb,ICV.film),'Vidéos'],['cards',ic(cb,ICV.cards),'Flashcards'],['data',DATA_ICON,'Databasis']].map(([v,svg,l])=>'<button type="button" data-act="sec" data-v="'+v+'" aria-current="'+(v===cur?'page':'false')+'">'+svg+'<span>'+l+'</span></button>').join('')}
+  return [['videos',ic(nb,ICV.film),'Vidéos'],['cards',ic(cb,ICV.cards),'Flashcards']].map(([v,svg,l])=>'<button type="button" data-act="sec" data-v="'+v+'" aria-current="'+(v===cur?'page':'false')+'">'+svg+'<span>'+l+'</span></button>').join('')}
 function lgBottom(cur){return '<nav class="lr-bottom lg-nav" aria-label="Sections">'+lgNavButtons(cur)+'</nav>'}
-function lgNav(){for(const b of document.querySelectorAll('.bnav [data-v="articles"], .tabs [data-v="articles"]')){b.dataset.v='data';b.innerHTML=DATA_ICON+'Databasis';b.title='Gérer les sets dans Databasis'}}
+function lgNav(){document.querySelectorAll('.bnav [data-v="articles"], .tabs [data-v="articles"]').forEach(b=>b.remove())}
 function lrTop(){
   return '<div class="feed-top"><button class="fbtn lr-shrink" type="button" data-act="lr-less" aria-label="Quitter le plein écran">'+ICV.exitfs+'</button>'+
     '<div class="feed-title"><b id="lr-name"></b><span id="fpos" class="mono"></span></div>'+
@@ -3807,21 +3840,26 @@ function vStart(setId,fromId,from){const all=VM.by.get(setId)||[];let cs=vList(s
   VS.touchSet(setId);ui.view='feed';ui.vsetId=setId;
   if(!FV.pushed){try{history.pushState({memo:'feed'},'');FV.pushed=true}catch(e){}}
   render({top:true})}
+/* Memoris, onglet Vidéos : lance le dernier set regardé ; depuis le lecteur, le même onglet montre tous les sets. */
+function memVideos(){if(ui.view==='feed'){FV.from='vhome';feedQuit(false);return}
+  const l=VM.sets.filter(s=>(VM.by.get(s.id)||[]).length).sort((a,b)=>(b.touched||0)-(a.touched||0))[0];
+  if(!l){vgo('vhome');return}vPlaySet(l.id)}
+function vPlaySet(id){ui.vscope='all';ui.vq='';ui.vsearch=false;vStart(id,null,'vhome')}
 function vFeed(){const s=VM.set.get(FV.setId),n=FV.ids.length;
   const slides=FV.ids.map((id,i)=>{const c=VM.clip.get(id);if(!c)return '<section class="slide" data-i="'+i+'"></section>';
     const ar=c.src.w&&c.src.h?c.src.w+'/'+c.src.h:(c.src.k==='yt'?'16/9':'9/16'),still=c.src.k==='pic'||c.src.k==='txt';
-    return '<section class="slide is-file'+(c.src.k==='yt'?' is-ytv':'')+(still?' is-still is-'+c.src.k:'')+'" data-i="'+i+'" data-id="'+esc(c.id)+'"><div class="vbox" style="--ar:'+ar+'"><div class="media">'+(c.src.k==='txt'?quoteHTML(c):'<img class="poster" alt="" referrerpolicy="no-referrer">'+(c.src.k==='pic'?'<span class="pic-wait">'+esc(c.virt?c.title.split(' · ')[0]:c.b.t||'Tableau')+'</span>':''))+'</div>'
+    return '<section class="slide is-file'+(c.src.k==='yt'?' is-ytv':'')+(still?' is-still is-'+c.src.k:'')+(capOpen?' capon':'')+'" data-i="'+i+'" data-id="'+esc(c.id)+'"><div class="vbox" style="--ar:'+ar+'"><div class="media">'+(c.src.k==='txt'?quoteHTML(c):'<img class="poster" alt="" referrerpolicy="no-referrer">'+(c.src.k==='pic'?'<span class="pic-wait">'+esc(c.virt?c.title.split(' · ')[0]:c.b.t||'Tableau')+'</span>':''))+'</div>'
       +'<div class="tap" aria-hidden="true"></div><span class="playic" aria-hidden="true">'+ICV.play+'</span><p class="vmsg" hidden></p>'
-      +'<p class="cap" hidden>'+capHTML(c)+'</p>'
-      +'<div class="vpair"><button class="vact bulb'+(c.b.t||c.title?' has':'')+'" type="button" data-act="vbulb" aria-pressed="false" aria-label="Voir le titre et la description" title="Titre et description (B)">'+ICV.bulb+'</button>'+(isArtis?'<button class="vact veye" type="button" data-act="veye" aria-label="Voir la fiche de l’œuvre" title="Fiche de l’œuvre">'+ICV.eye+'</button>'+(artClipAuthor(c)?'<button class="vact vauth" type="button" data-act="vauthor" aria-label="Page Wikipedis de l’auteur : '+esc(artClipAuthor(c))+'" title="Wikipedis : '+esc(artClipAuthor(c))+'">'+ICV.wk+'</button>':''):'<button class="vact vplus" type="button" data-act="vplus" aria-label="Ajouter une vidéo à ce set" title="Ajouter une vidéo">'+ICV.plus+'</button>')+'</div>'
+      +'<p class="cap"'+(capOpen&&(c.title||c.b.t)?'':' hidden')+'>'+capHTML(c)+'</p>'
+      +'<div class="vpair">'+(capOpen?(isMemoris?'<button class="vact vedt" type="button" data-act="vcur-edit" aria-label="Modifier le titre et la description" title="Modifier">'+ICV.edit+'</button>':''):'<button class="vact bulb'+(c.b.t||c.title?' has':'')+'" type="button" data-act="vbulb" aria-pressed="false" aria-label="Voir le titre et la description" title="Titre et description (B)">'+ICV.bulb+'</button>')+(isArtis?'<button class="vact veye" type="button" data-act="veye" aria-label="Voir la fiche de l’œuvre" title="Fiche de l’œuvre">'+ICV.eye+'</button>'+(artClipAuthor(c)?'<button class="vact vauth" type="button" data-act="vauthor" aria-label="Page Wikipedis de l’auteur : '+esc(artClipAuthor(c))+'" title="Wikipedis : '+esc(artClipAuthor(c))+'">'+ICV.wk+'</button>':''):'<button class="vact vplus" type="button" data-act="vplus" aria-label="Ajouter une vidéo à ce set" title="Ajouter une vidéo">'+ICV.plus+'</button>')+'</div>'
       +'<div class="vacts">'
       +'<button class="vact vstar" type="button" data-act="vfav" aria-pressed="'+(!!c.fav)+'" aria-label="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'" title="Favori (F)">'+STAR+'</button>'
       +'<button class="vact snd" type="button" data-act="vsound" aria-pressed="'+(!FV.muted)+'" aria-label="'+(FV.muted?'Activer le son':'Couper le son')+'" title="Son (M)">'+(FV.muted?ICV.sndOff:ICV.sndOn)+'</button>'
       +(landOK(c)?'<button class="vact vrot" type="button" data-act="vland" aria-pressed="'+FV.land+'" aria-label="'+(FV.land?'Revenir à la verticale':'Regarder à l’horizontale')+'" title="Horizontal (H)">'+(FV.land?ICV.unrot:ICV.rot)+'</button>':'')+'</div>'
       +(landOK(c)?'<button class="vexit" type="button" data-act="vland" aria-label="Quitter le plein écran" title="Quitter le plein écran (Échap)">'+ICV.exitfs+'</button>':'')
       +'</div></section>'}).join('');
-  const header=reels()?lrTop():'<div class="feed-top"><button class="fbtn" type="button" data-act="feed-quit" aria-label="Quitter">'+ICV.x+'</button><div class="feed-title"><b>'+esc(s?s.title:'')+'</b><span class="mono" id="fpos"></span></div></div>';
-  const ending=reels()?(n>1?'<section class="slide end" aria-hidden="true"></section>':''):'<section class="slide end" data-i="'+n+'"><div class="endbox"><p class="end-h">C’est tout pour ce set !</p><p>Tu as fait défiler '+pl(n,'extrait')+'.</p><div class="row-btns center"><button class="btn primary" type="button" data-act="feed-again">Revoir dans un nouvel ordre</button><button class="btn" type="button" data-act="feed-quit">Retour au set</button></div></div></section>';
+  const header=reels()?lrTop():'<div class="feed-top">'+(isMemoris&&FV.from==='vhome'?'<button class="fbtn fsets" type="button" data-act="feed-quit" aria-label="Tous les sets vidéo" title="Tous les sets vidéo">'+lrIcons.sets+'<span>Sets</span></button>':'<button class="fbtn" type="button" data-act="feed-quit" aria-label="Quitter">'+ICV.x+'</button>')+'<div class="feed-title"><b>'+esc(s?s.title:'')+'</b><span class="mono" id="fpos"></span></div></div>';
+  const ending=reels()?(n>1?'<section class="slide end" aria-hidden="true"></section>':''):'<section class="slide end" data-i="'+n+'"><div class="endbox"><p class="end-h">C’est tout pour ce set !</p><p>Tu as fait défiler '+pl(n,'extrait')+'.</p><div class="row-btns center"><button class="btn primary" type="button" data-act="feed-again">Revoir dans un nouvel ordre</button><button class="btn" type="button" data-act="feed-quit">'+(FV.from==='vhome'?'Tous les sets':'Retour au set')+'</button></div></div></section>';
   const player=header+'<div class="feed-scroll" id="fscroll">'+slides+ending+'</div>'
    +'<div class="feed-nav"><button class="fbtn" type="button" data-act="feed-prev" aria-label="Extrait précédent">'+ICV.up+'</button><button class="fbtn" type="button" data-act="feed-next" aria-label="Extrait suivant">'+ICV.down+'</button></div>'
    +'<button class="shint" type="button" data-act="vunmute" hidden>'+ICV.sndOff+'<span>Touche pour activer le son</span></button>'
@@ -3879,6 +3917,8 @@ function xUp(e){const s=FV.xs;FV.xs=null;if(!s||e.pointerId!==s.id||e.type!=='po
 addEventListener('pointerdown',xDown,true);addEventListener('pointerup',xUp,true);addEventListener('pointercancel',xUp,true);
 function landStep(d){const n=FV.ids.length,i=(FV.i<0?0:FV.i)+d;if(i<0){toast('C’est le premier extrait.');return}
   const sc=$('#fscroll');if(!sc)return;FV.landDir=d;const h=sc.clientHeight||innerHeight;sc.scrollTo({top:Math.min(n,i)*h,behavior:'instant'});feedSettle(true)}
+/* Memoris et Artis : titre et description toujours affichés. Languis garde l'ampoule (la traduction reste cachée). */
+const capOpen=isMemoris||isArtis;
 const curSlide=()=>FV.i>=0?document.querySelector('#fscroll .slide[data-i="'+FV.i+'"]'):null;
 const curClip=()=>FV.i>=0&&FV.i<FV.ids.length?VM.clip.get(FV.ids[FV.i])||null:null;
 function setPaused(sl,p){
@@ -3926,7 +3966,7 @@ async function vSrcURL(c,tok){if(c.src.k!=='file')return null;let b=null;
 async function feedActivate(i){setTimeout(autoLandApply,60);const n=FV.ids.length,tok=++FV.tok;document.querySelectorAll('#fscroll .slide.reveal').forEach(x=>{x.classList.remove('reveal');const cp=x.querySelector('.cap'),cc=VM.clip.get(x.dataset.id);if(cp&&cc)cp.hidden=true});FV.i=i;feedStop();closeSheet();const hint=$('.shint');if(hint)hint.hidden=true;if(FV.land){const nc=i<n?VM.clip.get(FV.ids[i]):null;if(nc&&landOK(nc))landPaint();else landSet(false)}
   const pos=$('#fpos');if(pos)pos.textContent=i<n?(i+1)+' / '+n:'Fin';
   feedPosters(i);if(i>=n)return;
-  const c=VM.clip.get(FV.ids[i]),sl=curSlide();if(!c||!sl)return;showMsg(sl,'');
+  const c=VM.clip.get(FV.ids[i]),sl=curSlide();if(!c||!sl)return;showMsg(sl,'');if(capOpen)capFit(sl);
   if(reels()){
     $('#lr-name').textContent=VM.set.get(c.set)?.title||'';
     setPaused(sl,false);
@@ -3979,8 +4019,11 @@ function feedUp(e){const p=FV.pd;clearTimeout(FV.lp);FV.pd=null;if(!p||e.pointer
 function feedCancel(){clearTimeout(FV.lp);FV.pd=null}
 function feedEdit(c){if(FV.land)landSet(false);feedPause();vClipDialog(c.set,c);dlg.addEventListener('close',()=>{if(ui.view==='feed')setTimeout(feedResume,60)},{once:true})}
 function paintBulb(){const sl=curSlide(),b=sl&&sl.querySelector('.vact.bulb');if(b)b.setAttribute('aria-pressed',String(FV.sheet||sl.classList.contains('reveal')))}
-function capHTML(c){const t=esc(c.title),d=esc(String(c.b.t||'').replace(/\s*\n+\s*/g,' ').trim());return (t?'<span class="cap-t">'+t+'</span>':'')+(d?'<span class="cap-b">'+(t?' : ':'')+d+'</span>':'')}
-function feedBulb(){const c=curClip(),sl=curSlide();if(!c||!sl)return;
+function capHTML(c){const t=esc(c.title),d=esc(String(c.b.t||'').replace(/\s*\n+\s*/g,' ').trim());return (t?'<span class="cap-t">'+t+'</span>':'')+(d?'<span class="cap-b">'+(t&&!capOpen?' : ':'')+d+'</span>':'')}
+/* Description longue : quatre lignes, puis tout le texte en la touchant. */
+function capFit(sl){const cap=sl&&sl.querySelector('.cap');if(!cap||cap.hidden)return;const d=cap.querySelector('.cap-b');cap.classList.toggle('more',!!d&&(cap.classList.contains('full')||d.scrollHeight>d.clientHeight+2))}
+document.addEventListener('click',e=>{const cap=e.target.closest&&e.target.closest('.capon .cap.more');if(cap)cap.classList.toggle('full')});
+function feedBulb(){if(capOpen)return;const c=curClip(),sl=curSlide();if(!c||!sl)return;
   if(FV.sheet){closeSheet();return}
   if(!c.b.t&&!c.title){if(FV.land)landSet(false);openSheet(true);return}
   const on=!sl.classList.contains('reveal');sl.classList.toggle('reveal',on);const cap=sl.querySelector('.cap');if(cap)cap.hidden=!on;paintBulb()}
@@ -4000,7 +4043,7 @@ function feedRefresh(){if(!FV.on)return;const gone=FV.ids.filter(id=>!VM.clip.ha
   if(gone.length){const keep=FV.ids[FV.i];FV.ids=FV.ids.filter(id=>VM.clip.has(id));if(!FV.ids.length){feedQuit();return}let ni=FV.ids.indexOf(keep);if(ni<0)ni=Math.min(FV.i,FV.ids.length-1);FV.start=Math.max(0,ni);feedStop();closeSheet();render();return}
   FV.ids.forEach((id,i)=>{const c=VM.clip.get(id),sl=document.querySelector('#fscroll .slide[data-i="'+i+'"]');if(!c||!sl)return;
     const st=sl.querySelector('.vstar');if(st){st.setAttribute('aria-pressed',String(!!c.fav));st.setAttribute('aria-label',c.fav?'Retirer des favoris':'Ajouter aux favoris')}
-    const bl=sl.querySelector('.vact.bulb');if(bl)bl.classList.toggle('has',!!(c.b.t||c.title));const cap=sl.querySelector('.cap');if(cap){cap.innerHTML=capHTML(c);cap.hidden=!(sl.classList.contains('reveal')&&(c.title||c.b.t))}});
+    const bl=sl.querySelector('.vact.bulb');if(bl)bl.classList.toggle('has',!!(c.b.t||c.title));const cap=sl.querySelector('.cap');if(cap){cap.innerHTML=capHTML(c);cap.hidden=!((capOpen||sl.classList.contains('reveal'))&&(c.title||c.b.t));if(capOpen)capFit(sl)}});
   if(FV.sheet&&!FV.editing)openSheet(false)}
 function feedTeardown(){if(FV.lrResize){FV.lrResize.disconnect();FV.lrResize=null}if(reels())lrExit();FV.tok++;FV.wasPlaying=false;feedCancel();lrTouch=null;if(FV.land)landSet(false);feedStop();closeSheet();FV.on=false;FV.i=-1;document.body.classList.remove('feeding')}
 function feedQuit(fromPop){if(reels()){lrOpen();return}const id=FV.setId;feedTeardown();ui.view=FV.from!=='vhome'&&VM.set.has(id)?'vset':'vhome';ui.vsetId=id;render({top:true});
@@ -4032,14 +4075,14 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'lr-filter':lrFilter();break;
     case 'lr-one':lrSelect([el.dataset.id]);lrOpen();break;
     case 'lr-all':lrSelect([]);lrOpen();break;
-    case 'lr-lang':{const l=el.dataset.lang,ids=VM.sets.filter(x=>setLang(x)===l).map(x=>x.id);if(!ids.length){toast('Aucun set vidéo en '+LANGS[l].toLowerCase()+' : choisis la langue de tes sets dans Data.');break}lrSelect(ids,l);lrOpen();break}
+    case 'lr-lang':{const l=el.dataset.lang,ids=VM.sets.filter(x=>setLang(x)===l).map(x=>x.id);if(!ids.length){toast('Aucun set vidéo en '+LANGS[l].toLowerCase()+' : choisis la langue de tes sets dans Databasis.');break}lrSelect(ids,l);lrOpen();break}
     case 'lr-toggle':feedToggle();break;
     case 'lr-more':lrExpand(true);break;
     case 'lr-less':autoOff();lrExit();break;
-    case 'sec':if(el.dataset.v==='dbwk'){location.assign(new URL('wikipedis/',document.baseURI).href)}else if(el.dataset.v==='data'){ldGo()}else if(el.dataset.v==='videos'){if(hasReels)lrOpen();else if(ui.view!=='vhome')vgo('vhome')}else if(cardReader){openCards()}else if(ui.view!=='home'){if(FV.on)feedTeardown();go('home')}break;
+    case 'sec':if(el.dataset.v==='dbwk'){location.assign(new URL('wikipedis/',document.baseURI).href)}else if(el.dataset.v==='data'){ldGo()}else if(el.dataset.v==='videos'){if(hasReels)lrOpen();else if(isDatabasis){if(ui.view!=='vhome')vgo('vhome')}else memVideos()}else if(cardReader){openCards()}else if(ui.view!=='home'){if(FV.on)feedTeardown();go('home')}break;
     case 'brand':if(hasReels)lrOpen();else if(ui.sec==='videos')vgo('vhome');else go('home');break;
     case 'vhome':vgo('vhome');break;
-    case 'vopen':{const id=el.dataset.id;if(isDatabasis){vgo('vset',id);break}if(appMode()&&(VM.by.get(id)||[]).length){if(id!==ui.vsetId){ui.vscope='all';ui.vq='';ui.vsearch=false}ui.vsetId=id;vStart(id,null,'vhome');if(ui.view!=='feed')vgo('vset',id)}else vgo('vset',id)}break;
+    case 'vopen':{const id=el.dataset.id;if(isDatabasis){vgo('vset',id);break}if((VM.by.get(id)||[]).length)vPlaySet(id);else vgo('vset',id)}break;
     case 'vlist':vgo('vset',el.dataset.id);break;
     case 'vnew-set':vSetDialog(null);break;
     case 'vedit-set':if(s)vSetDialog(s);break;
@@ -4064,6 +4107,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'feed-next':feedStep(1);break;
     case 'feed-again':if(FV.setId){FV.start=0;FV.ids=shuffle(FV.ids);feedStop();closeSheet();FV.i=-1;render()}break;
     case 'vbulb':feedBulb();break;
+    case 'vcur-edit':{const c=curClip();if(c)feedEdit(c)}break;
     case 'vplus':{const c=curClip();if(FV.land)landSet(false);
       if(reels()){lrAdd(false);break}const x=c&&VM.set.get(c.set);if(x){vgo('vset',x.id);setTimeout(()=>vAddDialog(x),60)}break}
     case 'veye':{const c=curClip(),w=artClipWork(c);if(!w){toast('Pas de fiche pour cette vidéo dans la bibliothèque.');break}feedPause();artDetails(w.id);break}
@@ -4090,7 +4134,7 @@ document.addEventListener('keydown',e=>{if(ui.view!=='feed'||!FV.on||dlg.open||d
   else if(k==='Escape'){e.preventDefault();if(FV.sheet)closeSheet();else if(reels()){autoOff();lrExit()}else if(FV.land)landSet(false);else feedQuit(false)}});
 document.addEventListener('dragover',e=>{if(ui.view==='vset'&&e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files'))e.preventDefault()},true);
 document.addEventListener('drop',e=>{if(ui.view!=='vset'||!ui.vsetId||document.querySelector('dialog[open]'))return;const fs=Array.from((e.dataTransfer&&e.dataTransfer.files)||[]);if(!fs.length)return;e.preventDefault();e.stopImmediatePropagation();vImportFiles(ui.vsetId,fs)},true);
-document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.clip-thumb,.vthumbs,.vc-pv,.feed'))t.style.visibility='hidden'},true);
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.clip-thumb,.vthumbs,.vcard-cover,.vc-pv,.feed'))t.style.visibility='hidden'},true);
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='vq'&&ui.view==='vset'){ui.vq=e.target.value;vRenderClips()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target&&e.target.id==='vq'){e.preventDefault();ui.vsearch=false;ui.vq='';render()}});
 function vInlineSave(){const f=$('#vset-ti')||$('#vset-de'),s=VM.set.get(ui.vsetId),what=ui.vedit,raw=f?f.value:ui.vdraft;ui.vedit=null;ui.vdraft=null;
@@ -6269,7 +6313,7 @@ const artTypes={
 };
 const artVideo='<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 9v6l5-3z" fill="currentColor"/>';
 const artNav=()=>'<nav class="bnav" aria-label="Sections">'+Object.entries({videos:{name:'InstArt',icon:artVideo},...artTypes}).map(([k,t])=>
-  '<button type="button" data-art-nav="'+k+'">'+lrIcon(t.icon)+'<span>'+t.name+'</span></button>').join('')+'<button type="button" data-act="db-open" title="Gérer les sets dans Databasis">'+DATA_ICON+'<span>Databasis</span></button></nav>';
+  '<button type="button" data-art-nav="'+k+'">'+lrIcon(t.icon)+'<span>'+t.name+'</span></button>').join('')+'</nav>';
 const artBase=new Map(),artWorks=new Map(),artStorage=appKey('reviews-v1-');
 let artTab='cinema',artQuery='',artBrowse=false,artFilter='all';
 const artNormalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^\p{L}\p{N}]/gu,'');
@@ -7020,7 +7064,6 @@ async function connect(){
   if(r===undefined)attempt().then(async x=>{if(x&&mode==='local'){await L.flush();goDb(C,x.db,x.uid)}}).catch(()=>{});
 }
 /* Databasis : onglets Vidéos · Flashcards · Wikipedis, et lien de retour vers l'appli d'où l'on vient. */
-function unavInit(){if(!isMemoris)return;const n=document.querySelector('.bnav');if(n&&!n.querySelector('[data-act="db-open"]'))n.insertAdjacentHTML('beforeend','<button type="button" data-act="db-open" title="Gérer les sets dans Databasis">'+DATA_ICON+'<span>Databasis</span></button>')}
 function dbNav(){if(!isDatabasis)return;
   const lab={videos:'Sets vidéo',cards:'Flashcards'};
   for(const nav of document.querySelectorAll('.tabs,.bnav'))for(const b of nav.querySelectorAll('[data-act="sec"]')){const v=b.dataset.v;
@@ -7076,7 +7119,7 @@ async function dbWkCopy(id){const e=DB_WK.find(x=>x[0]===id);if(!e||!dbWkReady)r
 function dbPickDeck(){if(!M.decks.length){location.assign(dbUrl(appId));return}
   openDlg('<div class="dlg"><h2>Ajouter une carte</h2><div class="field"><label class="f" for="pk-d">Dans quel set ?</label><select id="pk-d">'+M.decks.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.title)+'</option>').join('')+'</select></div><div class="actions"><button class="btn" type="button" data-close>Annuler</button><button class="btn primary" type="button" id="pk-ok">Continuer</button></div></div>',null,'Ajouter une carte');
   $('#pk-ok').onclick=()=>{const id=$('#pk-d').value;dlg.close();setTimeout(()=>cardDialog(id,null),30)}}
-function start(h){h=h||{};dbNav();unavInit();
+function start(h){h=h||{};dbNav();
   try{if(isObj(h.ui))ui=Object.assign(ui,only(h.ui,['view','deckId','scope','q','limit','artId','aq','ascope']));if(isObj(h.session)&&Array.isArray(h.session.queue))session=h.session;if(isObj(h.draft))pendingDraft=h.draft}catch(e){}
   if(session&&!['flip','quiz'].includes(session.mode))session=null;
   if(cardReader&&session?.mode==='quiz'){session.mode='flip';session.cur=null}
