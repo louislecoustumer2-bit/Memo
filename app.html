@@ -21,6 +21,7 @@ const isLanguis = appId === 'languis', cardReader = isMemoris || isLanguis;
 // Memoris conserve la base et les préférences historiques, sans migration.
 const appKey = key => isMemoris ? key : appId+'-'+key;
 document.documentElement.dataset.app = appId;
+if (['memoris','languis','artis'].includes(appId)) document.documentElement.classList.add('unav');
 document.title = appName;
 document.querySelector('[name="apple-mobile-web-app-title"]').content = appName;
 document.querySelector('[name="theme-color"]').content =
@@ -71,6 +72,34 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wkrow{display:grid;gap:6px;padding:16px;border-radius:14px}.wkrow h2{margin:0;font-family:var(--fd);font-size:1.2rem}.wkrow p{margin:0}
 .wkrow .row-btns{margin-top:6px}
 .dbwk{margin:34px 0 10px}.dbwk-h{font-family:var(--fd);font-size:1.5rem;margin:0 0 4px}.dbwk>p{margin:0 0 14px}
+</style>
+<style>
+/* Menu du bas commun à Memoris, Languis et Artis : même dessin, visible partout (sauf en plein écran choisi). */
+:root{--nav-h:calc(66px + env(safe-area-inset-bottom))}
+:root.unav .tabs{display:none}
+:root.unav .brand{margin-right:auto}
+:root.unav .bnav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:62;height:var(--nav-h);box-sizing:border-box;background:var(--bg);border-top:0;padding:6px max(10px,calc((100vw - 680px)/2)) calc(6px + env(safe-area-inset-bottom))}
+:root.unav .bnav button{display:grid;justify-items:center;align-content:center;gap:3px;border:0;background:transparent;color:var(--muted);font:700 .78rem/1.1 var(--fb);padding:6px 4px;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
+:root.unav .bnav button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+:root.unav .bnav button svg{width:26px;height:26px}
+:root.unav .bnav:has(>:nth-child(5)){gap:2px;padding-inline:max(6px,calc((100vw - 680px)/2))}
+:root.unav .bnav:has(>:nth-child(5)) button{font-size:.7rem;letter-spacing:-.015em;padding-inline:0}
+:root.unav .bnav button:hover{color:var(--ink)}
+:root.unav .bnav button[aria-current="page"]{color:var(--accent-text,var(--accent));background:var(--soft)}
+:root.unav body{padding-bottom:var(--nav-h)}
+:root.unav body.studying,:root.unav body.feeding{padding-bottom:0}
+:root.unav body.studying .bnav,:root.unav body.feeding .bnav{display:grid}
+:root.unav .studying #app{bottom:var(--nav-h)!important}
+:root.unav .studying .card-reader{padding-bottom:8px}
+:root.unav .feed:not(.lr-feed){bottom:var(--nav-h)}
+:root.unav .lr-feed:not(.expanded){padding-bottom:calc(var(--nav-h) + 8px)!important}
+:root.unav body.vland .bnav,:root.unav body:has(#feed.expanded) .bnav,:root.unav body:has(.card-reader.expanded) .bnav{display:none}
+:root.unav body:has(.card-reader.expanded) #app{bottom:0!important}
+:root.unav body.vland .feed,:root.unav .feed.expanded{bottom:0}
+:root.unav #toast{bottom:calc(var(--nav-h) + 14px)}
+:root.unav #updbar{bottom:calc(var(--nav-h) + 12px)}
+:root[data-app=artis]{--bar-height:var(--nav-h)!important}
+@media(max-height:475px){:root{--nav-h:calc(50px + env(safe-area-inset-bottom))}:root.unav .bnav button{grid-auto-flow:column;gap:6px}:root.unav .bnav button svg{width:21px;height:21px}}
 </style>
 </head>
 <body>
@@ -2637,6 +2666,7 @@ document.addEventListener('click',async e=>{
     case 'new-deck':if(!isDatabasis){location.assign(dbUrl(appId));break}if(sys.writable)deckDialog(null);break;
     case 'add-cur':{const it=session&&session.queue[session.i],c=it&&M.cards.get(it.c),id=session?.deckId||(c&&c.deck);if(id&&M.deck.get(id)){if(sys.writable)cardDialog(id,null)}else dbPickDeck()}break;
     case 'add-to':if(M.deck.get(el.dataset.id)&&sys.writable)cardDialog(el.dataset.id,null);break;
+    case 'db-open':location.assign(dbUrl(appId));break;
     case 'db-acc':dbAccDialog(el.dataset.k,el.dataset.id);break;
     case 'db-merge':dbMergeDialog(el.dataset.k);break;
     case 'db-for':ui.dbFor=el.dataset.v||'';try{localStorage.setItem(appKey('db-for'),ui.dbFor)}catch(e){}render();break;
@@ -3636,7 +3666,7 @@ function lrFrame(player){
     '<button type="button" class="lr-action hot" data-act="lr-add" aria-label="Ajouter des vidéos">'+ICV.plus+'</button></div>'+
     '<nav class="lr-sets" aria-label="Sets vidéo">'+lrStories()+'</nav>'+
     (FV.ids.length?'<div class="lr-main">'+player+'</div>':lrEmpty())+
-    (isArtis?'':isLanguis?lgBottom('videos'):'<nav class="lr-bottom" aria-label="Raccourcis"><button class="lr-action" type="button" data-act="lr-manage" title="Gérer les sets vidéo" aria-label="Gérer les sets vidéo">'+lrIcons.sets+'</button>'+
+    (isArtis||isLanguis?'':'<nav class="lr-bottom" aria-label="Raccourcis"><button class="lr-action" type="button" data-act="lr-manage" title="Gérer les sets vidéo" aria-label="Gérer les sets vidéo">'+lrIcons.sets+'</button>'+
     '<button class="lr-action lr-cards" type="button" data-act="sec" data-v="cards">'+ICV.cards+'Flashcards'+lrIcons.arrow+'</button>'+
     '<button class="lr-action" type="button" data-act="sec" data-v="articles" aria-label="Articles" title="Articles">'+lrIcons.article+'</button></nav>')+'</div>';
 }
@@ -6221,8 +6251,8 @@ const artTypes={
   peinture:{name:'Peinture',unit:'tableau',verb:'vu',who:'Artiste',icon:'<rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 3 3 5-6 6 7"/>'}
 };
 const artVideo='<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 9v6l5-3z" fill="currentColor"/>';
-const artNav=()=>'<nav class="artnav" aria-label="Sections">'+Object.entries({videos:{name:'InstArt',icon:artVideo},...artTypes}).map(([k,t])=>
-  '<button type="button" data-art-nav="'+k+'">'+lrIcon(t.icon)+'<span>'+t.name+'</span></button>').join('')+'</nav>';
+const artNav=()=>'<nav class="bnav" aria-label="Sections">'+Object.entries({videos:{name:'InstArt',icon:artVideo},...artTypes}).map(([k,t])=>
+  '<button type="button" data-art-nav="'+k+'">'+lrIcon(t.icon)+'<span>'+t.name+'</span></button>').join('')+'<button type="button" data-act="db-open" title="Gérer les sets dans Databasis">'+DATA_ICON+'<span>Databasis</span></button></nav>';
 const artBase=new Map(),artWorks=new Map(),artStorage=appKey('reviews-v1-');
 let artTab='cinema',artQuery='',artBrowse=false,artFilter='all';
 const artNormalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^\p{L}\p{N}]/gu,'');
@@ -6973,6 +7003,7 @@ async function connect(){
   if(r===undefined)attempt().then(async x=>{if(x&&mode==='local'){await L.flush();goDb(C,x.db,x.uid)}}).catch(()=>{});
 }
 /* Databasis : onglets Vidéos · Flashcards · Wikipedis, et lien de retour vers l'appli d'où l'on vient. */
+function unavInit(){if(!isMemoris)return;const n=document.querySelector('.bnav');if(n&&!n.querySelector('[data-act="db-open"]'))n.insertAdjacentHTML('beforeend','<button type="button" data-act="db-open" title="Gérer les sets dans Databasis">'+DATA_ICON+'<span>Databasis</span></button>')}
 function dbNav(){if(!isDatabasis)return;
   const lab={videos:'Sets vidéo',cards:'Flashcards'};
   for(const nav of document.querySelectorAll('.tabs,.bnav'))for(const b of nav.querySelectorAll('[data-act="sec"]')){const v=b.dataset.v;
@@ -7028,7 +7059,7 @@ async function dbWkCopy(id){const e=DB_WK.find(x=>x[0]===id);if(!e||!dbWkReady)r
 function dbPickDeck(){if(!M.decks.length){location.assign(dbUrl(appId));return}
   openDlg('<div class="dlg"><h2>Ajouter une carte</h2><div class="field"><label class="f" for="pk-d">Dans quel set ?</label><select id="pk-d">'+M.decks.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.title)+'</option>').join('')+'</select></div><div class="actions"><button class="btn" type="button" data-close>Annuler</button><button class="btn primary" type="button" id="pk-ok">Continuer</button></div></div>',null,'Ajouter une carte');
   $('#pk-ok').onclick=()=>{const id=$('#pk-d').value;dlg.close();setTimeout(()=>cardDialog(id,null),30)}}
-function start(h){h=h||{};dbNav();
+function start(h){h=h||{};dbNav();unavInit();
   try{if(isObj(h.ui))ui=Object.assign(ui,only(h.ui,['view','deckId','scope','q','limit','artId','aq','ascope']));if(isObj(h.session)&&Array.isArray(h.session.queue))session=h.session;if(isObj(h.draft))pendingDraft=h.draft}catch(e){}
   if(session&&!['flip','quiz'].includes(session.mode))session=null;
   if(cardReader&&session?.mode==='quiz'){session.mode='flip';session.cur=null}
