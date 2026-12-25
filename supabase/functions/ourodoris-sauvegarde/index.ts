@@ -27,6 +27,18 @@ async function lignes(table: keyof typeof TABLES, uid: string) {
   }
 }
 
+// Par pages de 1000 : Supabase coupe toute réponse plus longue sans le signaler.
+async function medias(uid: string) {
+  const out: unknown[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await sb.rpc("ourodoris_medias", { p_uid: uid })
+      .order("bucket").order("nom").range(from, from + 999);
+    if (error) throw new Error("medias : " + error.message);
+    out.push(...data);
+    if (data.length < 1000) return out;
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ erreur: "Utilise POST." }, 405);
   let body: Record<string, unknown>;
@@ -52,11 +64,8 @@ Deno.serve(async (req) => {
         if (e2) throw new Error("app_state : " + e2.message);
         return json({ exporte: new Date().toISOString(), decks, cards, articles, vsets, clips, applis: etats });
       }
-      case "medias": {
-        const { data, error } = await sb.rpc("ourodoris_medias", { p_uid: uid });
-        if (error) throw error;
-        return json({ medias: data });
-      }
+      case "medias":
+        return json({ medias: await medias(uid) });
       case "liens": {  // adresses de téléchargement valables 1 h, pour 50 fichiers au plus
         const demandes = Array.isArray(body.fichiers) ? body.fichiers.slice(0, 50) : [];
         const parSeau: Record<string, string[]> = { images: [], videos: [] };

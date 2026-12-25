@@ -124,7 +124,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .slide.capon .cap.more{pointer-events:auto;cursor:pointer}
 .slide.capon .cap.full{z-index:5;max-height:55%;overflow:auto;background:rgb(0 0 0/.72);border-radius:14px;padding:12px}
 .slide.capon .cap.full .cap-b{display:block}
-.fbtn.fsets{width:auto;border-radius:99px;display:flex;align-items:center;gap:7px;padding:0 15px 0 12px;font:700 .92rem/1 var(--fb)}
 @media(max-height:475px){:root{--nav-h:calc(50px + env(safe-area-inset-bottom))}:root.unav .bnav button{grid-auto-flow:column;gap:6px}:root.unav .bnav button svg{width:21px;height:21px}}
 </style>
 </head>
@@ -735,6 +734,10 @@ body.feeding #toast{z-index:80}
 .vpair{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(40px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:14px}
 .vpair .vact{background:var(--accent);color:var(--on-accent);opacity:1;box-shadow:0 2px 10px rgb(0 0 0/.35);backdrop-filter:none;-webkit-backdrop-filter:none}
 .vpair .vact svg{width:24px;height:24px}
+.vpair .vact.vsets{width:auto;border-radius:99px;display:flex;align-items:center;gap:8px;padding:0 18px 0 15px;font:700 1rem/1 var(--fb)}
+.wkm{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wkm>li>*{width:100%;min-height:52px;display:grid;gap:2px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+.wkm b{font-weight:700}.wkm small{color:var(--muted)}
 .art-cast{display:flex;flex-wrap:wrap;gap:8px}.art-actor{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem}.art-actor span{color:var(--accent-text);font-size:.8em}
 .art-scenes{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}.art-scenes li{border-bottom:1px solid var(--line);padding-bottom:4px}.art-scenes li:last-child{border-bottom:0}.art-scenes p{margin:0}.art-scenes div{display:flex;gap:18px;flex-wrap:wrap}
 .art-zoomable{cursor:zoom-in}.art-light{position:fixed;inset:0;z-index:2147483000;background:#000;display:grid;place-items:center;cursor:zoom-out;animation:zin .16s ease-out}.art-light img{max-width:100%;max-height:100%;object-fit:contain}
@@ -2775,7 +2778,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-25p';
+const MEMO_V='2026-12-25q';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -3846,14 +3849,14 @@ function vFeed(){const s=VM.set.get(FV.setId),n=FV.ids.length;
     return '<section class="slide is-file'+(c.src.k==='yt'?' is-ytv':'')+(still?' is-still is-'+c.src.k:'')+(capOpen?' capon':'')+'" data-i="'+i+'" data-id="'+esc(c.id)+'"><div class="vbox" style="--ar:'+ar+'"><div class="media">'+(c.src.k==='txt'?quoteHTML(c):'<img class="poster" alt="" referrerpolicy="no-referrer">'+(c.src.k==='pic'?'<span class="pic-wait">'+esc(c.virt?c.title.split(' · ')[0]:c.b.t||'Tableau')+'</span>':''))+'</div>'
       +'<div class="tap" aria-hidden="true"></div><span class="playic" aria-hidden="true">'+ICV.play+'</span><p class="vmsg" hidden></p>'
       +'<p class="cap"'+(capOpen&&(c.title||c.b.t)?'':' hidden')+'>'+capHTML(c)+'</p>'
-      +'<div class="vpair">'+(capOpen?(!isArtis?'<button class="vact vedt" type="button" data-act="vcur-edit" aria-label="Modifier le titre et la description" title="Modifier">'+ICV.edit+'</button>':''):'<button class="vact bulb'+(c.b.t||c.title?' has':'')+'" type="button" data-act="vbulb" aria-pressed="false" aria-label="Voir le titre et la description" title="Titre et description (B)">'+ICV.bulb+'</button>')+(isArtis?'<button class="vact veye" type="button" data-act="veye" aria-label="Voir la fiche de l’œuvre" title="Fiche de l’œuvre">'+ICV.eye+'</button>'+(artClipAuthor(c)?'<button class="vact vauth" type="button" data-act="vauthor" aria-label="Page Wikipedis de l’auteur : '+esc(artClipAuthor(c))+'" title="Wikipedis : '+esc(artClipAuthor(c))+'">'+ICV.wk+'</button>':''):'<button class="vact vplus" type="button" data-act="vplus" aria-label="Ajouter une vidéo à ce set" title="Ajouter une vidéo">'+ICV.plus+'</button>')+'</div>'
+      +'<div class="vpair">'+(isMemoris?'<button class="vact vsets" type="button" data-act="feed-sets" aria-label="Tous les sets vidéo" title="Tous les sets vidéo">'+lrIcons.sets+'<span>Sets</span></button>':capOpen?(!isArtis?'<button class="vact vedt" type="button" data-act="vcur-edit" aria-label="Modifier le titre et la description" title="Modifier">'+ICV.edit+'</button>':''):'<button class="vact bulb'+(c.b.t||c.title?' has':'')+'" type="button" data-act="vbulb" aria-pressed="false" aria-label="Voir le titre et la description" title="Titre et description (B)">'+ICV.bulb+'</button>')+(isArtis?'<button class="vact veye" type="button" data-act="veye" aria-label="Voir la fiche de l’œuvre" title="Fiche de l’œuvre">'+ICV.eye+'</button>'+(artClipAuthor(c)?'<button class="vact vauth" type="button" data-act="vauthor" aria-label="Page Wikipedis de l’auteur : '+esc(artClipAuthor(c))+'" title="Wikipedis : '+esc(artClipAuthor(c))+'">'+ICV.wk+'</button>':''):isMemoris?'<button class="vact veye" type="button" data-act="vwk" aria-label="Articles Wikipedis sur cette vidéo" title="Articles Wikipedis">'+ICV.eye+'</button>':'<button class="vact vplus" type="button" data-act="vplus" aria-label="Ajouter une vidéo à ce set" title="Ajouter une vidéo">'+ICV.plus+'</button>')+'</div>'
       +'<div class="vacts">'
       +'<button class="vact vstar" type="button" data-act="vfav" aria-pressed="'+(!!c.fav)+'" aria-label="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'" title="Favori (F)">'+STAR+'</button>'
       +'<button class="vact snd" type="button" data-act="vsound" aria-pressed="'+(!FV.muted)+'" aria-label="'+(FV.muted?'Activer le son':'Couper le son')+'" title="Son (M)">'+(FV.muted?ICV.sndOff:ICV.sndOn)+'</button>'
       +(landOK(c)?'<button class="vact vrot" type="button" data-act="vland" aria-pressed="'+FV.land+'" aria-label="'+(FV.land?'Revenir à la verticale':'Regarder à l’horizontale')+'" title="Horizontal (H)">'+(FV.land?ICV.unrot:ICV.rot)+'</button>':'')+'</div>'
       +(landOK(c)?'<button class="vexit" type="button" data-act="vland" aria-label="Quitter le plein écran" title="Quitter le plein écran (Échap)">'+ICV.exitfs+'</button>':'')
       +'</div></section>'}).join('');
-  const header=reels()?lrTop():'<div class="feed-top">'+(isMemoris&&FV.from==='vhome'?'<button class="fbtn fsets" type="button" data-act="feed-quit" aria-label="Tous les sets vidéo" title="Tous les sets vidéo">'+lrIcons.sets+'<span>Sets</span></button>':'<button class="fbtn" type="button" data-act="feed-quit" aria-label="Quitter">'+ICV.x+'</button>')+'<div class="feed-title"><b>'+esc(s?s.title:'')+'</b><span class="mono" id="fpos"></span></div></div>';
+  const header=reels()?lrTop():'<div class="feed-top">'+(isMemoris&&FV.from==='vhome'?'':'<button class="fbtn" type="button" data-act="feed-quit" aria-label="Quitter">'+ICV.x+'</button>')+'<div class="feed-title"><b>'+esc(s?s.title:'')+'</b><span class="mono" id="fpos"></span></div></div>';
   const ending=reels()?(n>1?'<section class="slide end" aria-hidden="true"></section>':''):'<section class="slide end" data-i="'+n+'"><div class="endbox"><p class="end-h">C’est tout pour ce set !</p><p>Tu as fait défiler '+pl(n,'extrait')+'.</p><div class="row-btns center"><button class="btn primary" type="button" data-act="feed-again">Revoir dans un nouvel ordre</button><button class="btn" type="button" data-act="feed-quit">'+(FV.from==='vhome'?'Tous les sets':'Retour au set')+'</button></div></div></section>';
   const player=header+'<div class="feed-scroll" id="fscroll">'+slides+ending+'</div>'
    +'<div class="feed-nav"><button class="fbtn" type="button" data-act="feed-prev" aria-label="Extrait précédent">'+ICV.up+'</button><button class="fbtn" type="button" data-act="feed-next" aria-label="Extrait suivant">'+ICV.down+'</button></div>'
@@ -4043,7 +4046,8 @@ function feedRefresh(){if(!FV.on)return;const gone=FV.ids.filter(id=>!VM.clip.ha
 function feedTeardown(){if(FV.lrResize){FV.lrResize.disconnect();FV.lrResize=null}if(reels())lrExit();FV.tok++;FV.wasPlaying=false;feedCancel();lrTouch=null;if(FV.land)landSet(false);feedStop();closeSheet();FV.on=false;FV.i=-1;document.body.classList.remove('feeding')}
 function feedQuit(fromPop){if(reels()){lrOpen();return}const id=FV.setId;feedTeardown();ui.view=FV.from!=='vhome'&&VM.set.has(id)?'vset':'vhome';ui.vsetId=id;render({top:true});
   if(!fromPop&&FV.pushed){FV.pushed=false;try{history.back()}catch(e){}}else FV.pushed=false}
-addEventListener('popstate',()=>{if(ui.view==='feed'&&!reels()){if(dlg.open)dlg.close();FV.pushed=false;feedQuit(true)}});
+/* Retour depuis un article ouvert par-dessus le lecteur : on retombe sur l'état du lecteur, on y reste. */
+addEventListener('popstate',e=>{if(e.state&&e.state.memo==='feed')return;if(ui.view==='feed'&&!reels()){if(dlg.open)dlg.close();FV.pushed=false;feedQuit(true)}});
 document.addEventListener('visibilitychange',()=>{if(ui.view!=='feed'||!FV.on)return;if(document.visibilityState==='hidden')feedPause();else if(!dlg.open&&!FV.editing)feedResume()});
 addEventListener('resize',()=>{if(ui.view!=='feed')return;const sc=$('#fscroll');if(sc&&FV.i>=0)sc.scrollTop=FV.i*(sc.clientHeight||innerHeight)});
 
@@ -4098,6 +4102,8 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'vcb':cOpen(el.dataset.id,'back');break;
     case 'vcb-ok':cDone(true);break;
     case 'feed-quit':feedQuit(false);break;
+    case 'feed-sets':FV.from='vhome';feedQuit(false);break;
+    case 'vwk':{const c=curClip();if(c)vWkDialog(c)}break;
     case 'feed-prev':feedStep(-1);break;
     case 'feed-next':feedStep(1);break;
     case 'feed-again':if(FV.setId){FV.start=0;FV.ids=shuffle(FV.ids);feedStop();closeSheet();FV.i=-1;render()}break;
@@ -4116,7 +4122,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'vland':if(FV.land)autoOff();if(reels()&&FV.land)lrExit();else landSet(!FV.land);break;
     case 'vunmute':feedSound(true);break;
   }});
-document.addEventListener('keydown',e=>{if(ui.view!=='feed'||!FV.on||dlg.open||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
+document.addEventListener('keydown',e=>{if(ui.view!=='feed'||!FV.on||dlg.open||lsOpen()||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
   const tg=e.target;if(tg&&tg.closest&&tg.closest('input,textarea,select,[contenteditable="true"]'))return;const k=e.key;
   if(FV.land&&(k==='ArrowRight'||k==='ArrowLeft')){e.preventDefault();landStep(k==='ArrowRight'?1:-1)}
   else if(k==='ArrowDown'||k==='j'||k==='PageDown'){e.preventDefault();FV.land?landStep(1):feedStep(1)}
@@ -4478,6 +4484,9 @@ var AS={
    Dans Memoris, chaque fiche (livre, tableau, personne, date) figure dans « Mes articles » comme une copie : tant qu'elle n'est pas
    modifiée, elle suit les mises à jour de la base (une copie mise en favori garde le drapeau wk et reste à jour) ;
    modifiée dans l'éditeur, elle devient ton article ; supprimée, elle ne revient pas (liste A.st.gone, synchronisée par une pierre tombale). */
+/* Portraits rangés dans wikipedis/portraits/ (légende vide : celle de personnes.js). */
+const WK_PORTRAITS={'philo-nietzsche':'','philo-marc-aurele':'','philo-seneque':'','philo-schopenhauer':'','philo-epictete':'','philo-machiavel':'','philo-kierkegaard':'',
+  'philo-taleb':'Nassim Nicholas Taleb en 2013. Photo de Joe Loong, recadrée, CC BY-SA 2.0.','philo-camus':'Albert Camus avant 1958. Photographe inconnu, archives du prix Nobel.','philo-jung':'Carl Gustav Jung à Zurich vers 1909. Photographe inconnu.'};
 var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
   known(id){return /^wk-[lp]\d{1,4}$/.test(id)||this.byId.has(id)},
   load(){if(this.on)return;this.on=true;const self=this;
@@ -4502,7 +4511,9 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
       if(e.img&&isUrl(e.img.v))B.unshift({t:'img',v:e.img.v,cap:e.img.cap||''});
       out.push({id,v:1,title:e.title+' · '+e.date,blocks:B,created:t,updated:t,wk:true})}
     for(const pid of Object.keys(P).sort((a,b)=>(P[a].o||0)-(P[b].o||0))){const p=P[pid],B=(p.blocks||[]).map(b=>Object.assign({},b)),ws=byP.get(pid)||[];
-      if(p.portrait&&isUrl(p.portrait.v)&&!B.some(b=>b.t==='img'))B.unshift(Object.assign({t:'img',v:p.portrait.v,cap:p.portrait.cap||'',w:45},p.portrait.pos?{pos:p.portrait.pos}:{}));
+      /* Une seule image par personne : son portrait, comme sur la page Wikipedis. */
+      const own=WK_PORTRAITS[pid],pt=own!=null?{v:new URL('wikipedis/portraits/'+pid.replace('philo-','')+'.webp',document.baseURI).href,cap:own||(p.portrait&&p.portrait.cap)||''}:p.portrait;
+      if(pt&&isUrl(pt.v)){for(let i=B.length;i--;)if(B[i].t==='img')B.splice(i,1);B.unshift(Object.assign({t:'img',v:pt.v,cap:pt.cap||'',w:45},pt.pos?{pos:pt.pos}:{}))}
       if(ws.length){let k=B.findIndex(b=>b.t==='h'&&/^voir aussi/i.test(b.x));if(k<0)k=B.length;
         B.splice(k,0,{t:'h',x:ws.length>1?'Ses œuvres dans Wikipedis':'Son œuvre dans Wikipedis'},...ws.map(w=>({t:'ln',k:'art',v:'wk-'+w[1],x:w[2]})))}
       const t=stamp();out.push({id:pid,v:1,title:p.title,blocks:B,created:t,updated:t,wk:true})}
@@ -4525,6 +4536,50 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
     this.list=out;this.byId=new Map(out.map(a=>[a.id,a]))},
   refresh(){try{A.model()}catch(e){}}
 };
+/* ===== Articles Wikipedis proposés pour une vidéo de Memoris, d'après son titre et sa description =====
+   1. le nom complet d'une personne ou le titre d'une œuvre figure dans le texte ; 2. un nom de famille ou le mot propre d'une grande date ;
+   3. à défaut, les fiches dont le texte cite un nom propre rare de la vidéo. */
+var WKM={idx:null,docs:null,
+  nz:s=>' '+String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ',
+  /* Mots propres du texte : majuscule initiale, au moins quatre lettres. */
+  caps(s){const o=new Set();for(const w of String(s||'').replace(/[’']/g,' ').match(/[\p{L}\p{N}]+/gu)||[])if(w.length>3&&/^\p{Lu}/u.test(w))o.add(this.nz(w).trim());return o},
+  COMMON:new Set('avec dans pour contre sans sous chez leur leurs cette mort roman film films livre histoire vraie grand grande france francais francaise paris rome berlin europe amerique monde etats unis inde chine algerie empire guerre bataille chute traite accords independance revolution republique naissance invention attentat attentats liberation prise appel edit angleterre allemagne italie espagne jean paul pierre louis charles marie anna henri philippe grand grande saint sainte premier premiere the from with this that what when best live official video music movie scene scenes clip trailer opera concert orchestre extrait partie episode version english anglais lesson lecon cours learn grammar vocabulary maths'.split(' ')),
+  build(){const X=[],P=window.wkPersons||{},E=window.wkEvents||{},C=window.artCatalogue||{},rom=/^(?:[ivx]+|er)$/;
+    for(const id in P){const n=P[id].name||String(P[id].title).split(' · ')[0],t=this.nz(n).trim().split(' '),l=t[t.length-1];
+      X.push({id,k:'Personne',t:n,s:String(P[id].title||'').split(' · ').slice(1).join(' · '),full:[n,...(P[id].makers||[])].map(x=>this.nz(x)),word:id==='hist-napoleon'?'napoleon':t.length>1&&l.length>3&&!rom.test(l)&&!this.COMMON.has(l)?l:''})}
+    for(const id in E)X.push({id,k:'Date',t:E[id].title,s:E[id].date,full:[this.nz(this.nz(E[id].title).replace(/^ (?:la|le|les|l) /,''))],words:[...this.caps(E[id].title)].filter(w=>!this.COMMON.has(w)&&w.length>4),who:(E[id].blocks||[]).filter(b=>b.k==='art').map(b=>b.v)});
+    for(const [id,t,m] of window.wkIndex||[]){const en=String((C[id]||{}).wiki||'').replace(/_/g,' ').replace(/\s*\(.*$/,'');
+      X.push({id:id[0]==='c'?id:'wk-'+id,film:id[0]==='c',src:(C[id]||{}).srcId?'wk-'+C[id].srcId:'',k:id[0]==='l'?'Livre':id[0]==='p'?'Tableau':'Film',t,s:m,by:this.nz(m),full:[t.replace(/\s*\(.*$/,''),en].map(x=>this.nz(x)).filter(x=>x.length>5)})}
+    this.idx=X},
+  find(title,desc){if(!window.wkPersons||!window.wkIndex)return null;if(!this.idx)this.build();
+    const raw=(title||'')+' \n '+(desc||''),T=this.nz(raw),C=this.caps(raw.replace(/Napol[ée]on III/gi,'')),out=new Map(),add=(x,n,w)=>{const o=out.get(x.id);if(!o||o.n<n)out.set(x.id,{x,n,w})};
+    const people=new Set(),names=new Set();
+    for(const x of this.idx){const multi=f=>f.trim().includes(' ');
+      const f=x.full.find(f=>f.length>5&&T.includes(f)&&(multi(f)||C.has(f.trim())&&!this.COMMON.has(f.trim())));
+      if(f)add(x,100+f.length,'Cité dans la vidéo');
+      else if(x.word&&C.has(x.word))add(x,70,'Nom cité dans la vidéo');
+      else if(x.words&&x.words.some(w=>C.has(w)))add(x,65,'Sujet cité dans la vidéo');
+      if(out.has(x.id)&&x.k==='Personne'){people.add(x.id);x.full.forEach(n=>names.add(n))}}
+    const books=new Set([...out.keys()].filter(i=>/^wk-l/.test(i)));let same=0;
+    for(const x of this.idx){if(x.src&&books.has(x.src))add(x,90,'Adaptation au cinéma');
+      if(x.by&&!out.has(x.id)&&same<4){const l=x.by.trim().split(' '),z=l[l.length-1];
+        if(names.has(x.by)||(l.length>1&&T.includes(x.by))){add(x,40,'Du même auteur');same++}else if(l.length>1&&z.length>4&&!this.COMMON.has(z)&&C.has(z)&&!people.size){add(x,35,'Du même auteur');same++}}
+      else if(x.who&&!out.has(x.id)&&x.who.some(p=>people.has(p)))add(x,45,'Événement lié')}
+    if(!out.size)this.cited(C,add);
+    return [...out.values()].sort((a,b)=>b.n-a.n).slice(0,8)},
+  cited(C,add){if(!this.docs){const A=window.artCatalogue||{},P=window.wkPersons,E=window.wkEvents||{};
+      this.docs=this.idx.map(x=>{const d=P[x.id]||E[x.id]||A[x.id.replace(/^wk-/,'')];return [x,d?this.nz(d.blocks?d.blocks.map(b=>b.x||'').join(' '):[d.story,d.bio,d.expl,d.ctx,d.anal].filter(Boolean).join(' ')):'']})}
+    for(const w of C){if(w.length<5||this.COMMON.has(w))continue;const h=this.docs.filter(d=>d[1].includes(' '+w+' '));if(h.length&&h.length<7)for(const [x] of h.slice(0,4))add(x,20-h.length,'Parle de « '+w[0].toUpperCase()+w.slice(1)+' »')}}
+};
+function vWkDialog(c){const l=WKM.find(c.title,c.b.t);if(!l){WK.load();toast('Wikipedis se charge encore. Réessaie dans un instant.');return}
+  if(FV.land)landSet(false);feedPause();let go=false;
+  const row=o=>{const x=o.x,tx='<b>'+esc(x.t)+'</b><small>'+esc([x.k,x.s].filter(Boolean).join(' · '))+'</small><small>'+esc(o.w)+'</small>';
+    return '<li>'+(AM.byId.has(x.id)?'<button type="button" data-wk="'+esc(x.id)+'">'+tx+'</button>':'<a href="'+esc(wkUrl(x.id.replace(/^wk-/,'')))+'" target="_blank" rel="noopener">'+tx+'</a>')+'</li>'};
+  const q=String(c.title||c.b.t||'').replace(/\s+/g,' ').trim().slice(0,120);
+  openDlg('<div class="dlg"><h2>Articles Wikipedis</h2>'+(l.length?'<ul class="wkm">'+l.map(row).join('')+'</ul>':'<p>Aucun article de Wikipedis ne correspond au titre ou à la description de cette vidéo.</p>')
+    +'<div class="actions">'+(q?'<a class="btn" href="https://fr.wikipedia.org/w/index.php?search='+encodeURIComponent(q)+'" target="_blank" rel="noopener">Chercher sur Wikipédia ↗</a>':'')+'<button class="btn primary" type="button" id="wkm-x">Fermer</button></div></div>',()=>{if(!go)feedResume()},'Articles Wikipedis');
+  $('#wkm-x',dlg).onclick=()=>dlg.close();
+  dlg.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{go=true;const id=b.dataset.wk;dlg.close();LS.done=()=>{if(ui.view==='feed')feedResume()};openLink({k:'art',v:id})})}
 function aImport(list){let n=0;for(const x of list){if(!isObj(x)||!okId(x.id)||A.art(x.id))continue;const a=aArt(x,x.id);if(a){A.st.arts.push(a);ASync.mark('a',a.id);n++}}if(n){A.save();A.model()}return n}
 
 /* ===== Import d'articles =====
@@ -6944,7 +6999,7 @@ function lsPush(l){const e=lsEl();if(l.k==='url'){window.open(l.v,'_blank','noop
   if(e.hidden){e.hidden=false;document.documentElement.classList.add('ls-on');LS.prevFocus=document.activeElement;try{history.pushState({memo:'lsheet'},'');LS.pushed=true}catch(x){LS.pushed=false}}
   lsPaint()}
 function lsBack(){if(LS.stack.length>1){LS.stack.pop();lsPaint()}else lsClose()}
-function lsClose(fromPop){const e=document.getElementById('lsheet');if(!e||e.hidden)return;e.hidden=true;document.documentElement.classList.remove('ls-on');e.querySelector('.ls-body').innerHTML='';LS.stack=[];
+function lsClose(fromPop){const e=document.getElementById('lsheet');if(!e||e.hidden)return;e.hidden=true;document.documentElement.classList.remove('ls-on');e.querySelector('.ls-body').innerHTML='';LS.stack=[];const dn=LS.done;LS.done=null;if(dn)dn();
   if(!fromPop&&LS.pushed){LS.pushed=false;try{history.back()}catch(x){}}LS.pushed=false;const f=LS.prevFocus;if(f&&document.contains(f))try{f.focus({preventScroll:true})}catch(x){}}
 addEventListener('popstate',()=>{if(lsOpen()){LS.pushed=false;lsClose(true)}});
 document.addEventListener('keydown',e=>{if(!lsOpen())return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();lsBack()}},true);
