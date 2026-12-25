@@ -2818,7 +2818,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     try{if(hasReels){await VSync.run();if(isArtis)await artStateSync();await WKA.pull().catch(()=>{});if(isLanguis)await this.cardsRun();lcRefresh();this.state='ok';this.err='';this.last=Date.now();return}if(isDatabasis){for(const h of this.hooks)await h.run();await this.cardsRun()}else{await this.cardsRun();for(const h of this.hooks)await h.run()}this.state='ok';this.err='';this.last=Date.now()}
     catch(e){this.state=navigator.onLine?'error':'offline';this.err=e&&(e.message||e.error_description)||String(e);
       if(e&&(e.status===401||/JWT|refresh token/i.test(this.err))){try{const r=await this.sb.auth.getSession();if(!r||!r.data||!r.data.session){this.user=null;this.state='out'}}catch(x){}}}
-    finally{this.busy=false;this.saveMeta();this.paint();if(this.again){this.again=false;this.soon(200)}else if(this.state==='error')this.soon(30000)}},
+    finally{this.busy=false;this.saveMeta();this.paint();if(this.state==='ok')setTimeout(()=>ImgFix.kick(),3000);if(this.again){this.again=false;this.soon(200)}else if(this.state==='error')this.soon(30000)}},
   // Sets de flashcards : Memoris et Languis partagent les tables decks et cards, chaque ligne porte son appli.
   async cardsRun(){const m=this.meta;await L.flush();
     if(this.linking||this.relink||(isLanguis&&!m.dk)){await this.pull(true);this.linking=false;this.relink=false;m.dk=1;m.v=2}
@@ -3058,6 +3058,22 @@ var VS={
   deleteClip(id){const c=V.clip(id);if(!c)return;V.st.clips=V.st.clips.filter(x=>x.id!==id);V.save();V.model();vForgetLocal(c);if(c.src.k==='file'&&c.src.path)vDropRemote(c.src.path);VSync.mark('tc',id)}
 };
 
+/* Réparation des images des cartes, une fois par compte et par appareil : le serveur (fonction ourodoris-images,
+   avec les droits de l'utilisateur connecté) range dans son stockage les images hébergées ailleurs, corrige les
+   adresses Wikimédia périmées et remplace les images disparues ; la synchronisation rapporte ensuite les cartes. */
+var ImgFix={busy:false,
+  async kick(){if(this.busy||!(cardReader||isDatabasis)||!Sync.sb||!Sync.user||!navigator.onLine)return;
+    if(!Sync.sb.functions||typeof Sync.sb.functions.invoke!=='function')return;
+    const k='imgfix-v1-'+Sync.user.id;try{if(localStorage.getItem(k)==='done')return}catch(e){}
+    this.busy=true;let said=false,fails=0;
+    try{for(let i=0;i<400&&Sync.user&&navigator.onLine;i++){
+      let r;try{r=await Sync.sb.functions.invoke('ourodoris-images',{body:{}})}catch(e){r={error:e}}
+      if(r.error){const st=r.error.context&&r.error.context.status;if(st===401||st===404||++fails>4)break;await new Promise(res=>setTimeout(res,15000));continue}
+      fails=0;const d=r.data||{};
+      if(!d.restant){try{localStorage.setItem(k,'done')}catch(e){}if(said||d.traites)toast((d.changees||0)>1?d.changees+' images de cartes réparées.':'Images des cartes vérifiées.');if(d.traites)Sync.soon(500);break}
+      if(!said){said=true;toast('Réparation des images des cartes en cours…')}
+      if(i%3===2)Sync.soon(0);
+    }}catch(e){}finally{this.busy=false}}};
 var VSync={meta:null,gen:0,up:null,
   blank(){return {v:2,uid:null,cS:null,cC:null,dS:{},dC:{},tS:{},tC:{},rm:[]}},
   // v:2 = Languis et Artis lisent aussi les tables vsets et clips, selon les accès de chaque set.
