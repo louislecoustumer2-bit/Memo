@@ -1448,7 +1448,7 @@ function wimgSrc(v){let u='';try{u=localStorage.getItem('wimg:'+v)||''}catch(e){
 async function wimgRun(){if(!navigator.onLine)return;const todo=[...wimgWait].filter(v=>!wimgBusy.has(v)).slice(0,4);if(!todo.length)return;
   await Promise.all(todo.map(async v=>{wimgBusy.add(v);wimgWait.delete(v);try{
     const [,lang,raw]=v.match(/^wiki:(\w+):(.+)$/);let title=raw;try{title=decodeURIComponent(raw)}catch(e){}title=title.replace(/_/g,' ');let u='';
-    try{const r=await fetch('https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=900&pilicense=any&titles='+encodeURIComponent(title));
+    try{const r=await fetch('https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=960&pilicense=any&titles='+encodeURIComponent(title));
       if(r.ok){const j=await r.json(),pg=Object.values(j&&j.query&&j.query.pages||{})[0];u=pg&&pg.thumbnail&&pg.thumbnail.source||''}}catch(e){}
     if(!u)u=await picFind(title,title,'',lang+'.wikipedia.org').catch(()=>'');
     try{localStorage.setItem('wimg:'+v,u||'none')}catch(e){}
@@ -2233,7 +2233,7 @@ async function wikiBig(x){try{const r=await fetchT('https://'+x.lang+'.wikipedia
 const getJSON=async(u,ms)=>{const r=await fetchT(u,{credentials:'omit'},ms||12000);if(!r.ok)throw new Error(String(r.status));return r.json()};
 async function commonsSearch(q){const j=await getJSON('https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=search&gsrnamespace=6&gsrlimit=18&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|mime&iiurlwidth=330');
   return ((((j&&j.query)||{}).pages)||[]).sort((a,b)=>(a.index||0)-(b.index||0)).map(p=>{const ii=(p.imageinfo||[])[0]||{};return ii.thumburl&&/^image\/(jpeg|png|webp|gif)/.test(ii.mime||'')?{src:'cm',title:p.title.replace(/^File:/,'').replace(/\.[a-z0-9]+$/i,'').replace(/_/g,' '),thumb:ii.thumburl,file:p.title}:null}).filter(Boolean)}
-async function commonsBig(x){try{const j=await getJSON('https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=imageinfo&iiprop=url&iiurlwidth=1200&titles='+encodeURIComponent(x.file));const ii=((((j.query||{}).pages)||[])[0]||{}).imageinfo;const u=ii&&ii[0]&&(ii[0].thumburl||ii[0].url);return isUrl(u)?u:''}catch(e){return ''}}
+async function commonsBig(x){try{const j=await getJSON('https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=imageinfo&iiprop=url&iiurlwidth=1280&titles='+encodeURIComponent(x.file));const ii=((((j.query||{}).pages)||[])[0]||{}).imageinfo;const u=ii&&ii[0]&&(ii[0].thumburl||ii[0].url);return isUrl(u)?u:''}catch(e){return ''}}
 async function openverseSearch(q){const j=await getJSON('https://api.openverse.org/v1/images/?page_size=18&mature=false&q='+encodeURIComponent(q));
   return ((j&&j.results)||[]).filter(r=>isUrl(r.thumbnail)||isUrl(r.url)).map(r=>({src:'ov',title:r.title||'Photo',thumb:isUrl(r.thumbnail)?r.thumbnail:r.url,big:isUrl(r.url)?r.url:r.thumbnail,thumb2:r.thumbnail}))}
 async function inatSearch(q){const j=await getJSON('https://api.inaturalist.org/v1/taxa?per_page=18&locale=fr&q='+encodeURIComponent(q));
@@ -2956,7 +2956,8 @@ function tParse(v){v=String(v==null?'':v).trim().toLowerCase().replace(/\s+/g,''
 function tFmt(s){s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
 const ytThumb=id=>'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
 /* Tableaux : l'image vient de l'article Wikipédia de l'œuvre, cherché une fois puis gardé dans l'extrait (synchronisé). */
-const picSmall=u=>u?u.replace(/\/(\d{2,4})px-/,'/400px-').replace(/(covers\.openlibrary\.org\/b\/id\/\d+)-L\.jpg$/,'$1-M.jpg'):'';
+/* Vignettes : Wikimedia ne sert plus que des largeurs standard (20, 40, 60, 120, 250, 330, 500, 960, 1280…) ; une autre largeur peut être refusée (erreur 429). */
+const picSmall=u=>u?u.replace(/\/(\d{2,4})px-/,'/500px-').replace(/([?&]width=)\d+/,'$1500').replace(/(covers\.openlibrary\.org\/b\/id\/\d+)-L\.jpg$/,'$1-M.jpg'):'';
 const PICW=['le','la','les','de','du','des','et','en','au','aux','un','une','the','of','a','l','d','sur','dans','avec','pour','par','à'];
 const picWords=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').filter(w=>w.length>1&&!PICW.includes(w));
 const picBusy=new Set();
@@ -2992,7 +2993,7 @@ async function olCover(title,author){
   return ''}
 async function picResolve(c){if(!c||c.src.k!=='pic'||c.src.u||picBusy.has(c.id)||!navigator.onLine)return;picBusy.add(c.id);
   if(c.virt){try{const w=artWorks.get(c.work),d=w&&window.artCatalogue?.[w.id];if(!w||!d)return;let u=artImgFor(w);
-    if(!u){const r=await artFindImg(w,d);u=r.u;if(u||!r.failed)try{localStorage.setItem('artimg:'+w.id,u||'none:'+Date.now())}catch(e){}}
+    if(!u){const r=await artFindImg(w,d);u=r.u;if(u||!r.failed)artImgSet(w.id,u||'none:'+Date.now())}
     if(u){c.src.u=u;document.querySelectorAll('#fscroll .slide[data-id="'+c.id+'"] img.poster').forEach(im=>{im.src=picSmall(u)})}}finally{picBusy.delete(c.id)}return}
   try{let u='';try{u=localStorage.getItem('pic:'+c.src.q)||''}catch(e){}
     if(!u){const title=c.b.t||'',artist=(c.title||'').split(' · ')[0]||'';
@@ -6066,7 +6067,7 @@ function artWrite(work,rank){
 }
 function artCover(w,large=false){
   const wk=artBase.has(w.id)&&!/^[clp]([1-9]|[1-4]\d|50)$/.test(w.id);
-  if(wk){let u='';try{u=localStorage.getItem('artimg:'+w.id)||''}catch{}
+  if(wk){let u=artImgFixed(w.id)||artImgGet(w.id);
     if(u==='none'||(u.startsWith('none:')&&Date.now()-(+u.slice(5)||0)>12096e5))u='';
     if(u&&!u.startsWith('none'))return '<img class="art-cover" data-art-image="'+esc(w.id)+'" loading="'+(large?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(large?u:picSmall(u))+'" alt="'+(large?esc(w.title):'')+'">';
     if(!u){artWikiQueue();return '<span class="art-wiki" data-art-wiki="'+esc(w.id)+'" data-large="'+(large?1:'')+'">'+artFallback(w)+'</span>'}
@@ -6076,9 +6077,36 @@ function artCover(w,large=false){
   return artFallback(w);
 }
 /* Fiches ajoutées sans image locale : affiche ou couverture trouvée sur Wikipédia, puis gardée sur l'appareil. */
-let artWikiT=0;const artWikiBusy=new Set();
+let artWikiT=0;const artWikiBusy=new Set(),artBatchDone=new Set();
 function artWikiQueue(){clearTimeout(artWikiT);artWikiT=setTimeout(artWikiRun,120)}
 const artWikiFail=new Map();
+/* Images trouvées, gardées sur l'appareil (clé « artimg2: » : les résultats de l'ancienne recherche sont oubliés). */
+function artImgGet(id){try{return localStorage.getItem('artimg2:'+id)||''}catch(e){return ''}}
+function artImgSet(id,u){try{localStorage.setItem('artimg2:'+id,u)}catch(e){}}
+try{if(!localStorage.getItem('artimg-clean2')){for(const k of Object.keys(localStorage))if(k.startsWith('artimg:'))localStorage.removeItem(k);localStorage.setItem('artimg-clean2','1')}}catch(e){}
+/* Image fixée dans le catalogue, sans recherche : fichier Wikimedia Commons (imgf) ou couverture Open Library (olid). */
+function artImgFixed(id){const d=window.artCatalogue&&window.artCatalogue[id];if(!d)return '';
+  if(d.imgf)return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(d.imgf)+'?width=1280';
+  if(d.olid)return 'https://covers.openlibrary.org/b/id/'+encodeURIComponent(d.olid)+'-L.jpg';
+  return ''}
+/* Article exact pour 50 titres à la fois : image principale de chaque article (sans page d'homonymie). */
+async function wikiLeadImages(host,titles){const out=new Map();
+  for(let i=0;i<titles.length;i+=50){const chunk=titles.slice(i,i+50);
+    const j=await getJSON('https://'+host+'/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages|pageprops&ppprop=disambiguation&piprop=thumbnail&pithumbsize=1280&pilimit=50&pilicense=any&titles='+encodeURIComponent(chunk.join('|')),20000);
+    const q=j&&j.query||{},nm=new Map((q.normalized||[]).map(x=>[x.from,x.to])),rd=new Map((q.redirects||[]).map(x=>[x.from,x.to])),pg=new Map((q.pages||[]).map(x=>[x.title,x]));
+    for(const t of chunk){let k=nm.get(t)||t;k=rd.get(k)||k;const p=pg.get(k);
+      out.set(t,!p||p.missing||p.invalid?'':p.pageprops&&'disambiguation' in p.pageprops?'':(p.thumbnail&&p.thumbnail.source)||'')}}
+  return out}
+/* Tableaux et livres : titre exact de l'article (wiki, ou imgw « fr:Titre » / « en:Titre » pour une autre page). */
+function artExactRef(id){const d=window.artCatalogue&&window.artCatalogue[id];if(!d)return null;
+  const m=/^(fr|en):(.+)$/.exec(String(d.imgw||''));if(m)return {host:m[1]+'.wikipedia.org',t:m[2]};
+  return d.wiki?{host:'en.wikipedia.org',t:d.wiki}:null}
+async function artWikiBatch(ids){const by=new Map(),out=new Map();
+  for(const id of ids){const r=artExactRef(id);if(!r)continue;if(!by.has(r.host))by.set(r.host,[]);by.get(r.host).push([id,r.t])}
+  for(const [host,list] of by){const res=await wikiLeadImages(host,[...new Set(list.map(x=>x[1]))]);for(const [id,t] of list){const u=String(res.get(t)||'').replace(/'/g,'%27').replace(/"/g,'%22');if(u&&isUrl(u))out.set(id,u)}}
+  return out}
+function artImgShow(id,u){const w=artWorks.get(id);
+  document.querySelectorAll('[data-art-wiki="'+id+'"]').forEach(el=>{if(u){const big=!!el.dataset.large;el.outerHTML='<img class="art-cover" data-art-image="'+esc(id)+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(big?u:picSmall(u))+'" alt="'+(big&&w?esc(w.title):'')+'">'}else el.removeAttribute('data-art-wiki')})}
 async function artFindImg(w,d){
   const en=d.wiki||w.title,yr=String(d.year||'').match(/\d{3,4}/)?.[0]||'',last=String(w.maker||'').split(/[,&]| et /)[0].trim();
   const steps=w.cat==='cinema'?[
@@ -6087,6 +6115,7 @@ async function artFindImg(w,d){
     ()=>picExact('en.wikipedia.org',en+' (film)'),
     ()=>picFind(w.title+' film '+yr,w.title,w.maker,'fr.wikipedia.org',/film/i)
   ]:w.cat==='livres'?[
+    ()=>d.wiki?picExact('en.wikipedia.org',d.wiki):'',
     ()=>picFind(en+' '+last,en,w.maker,'en.wikipedia.org',/novel|book|play|poem|collection|essay|memoir|story|novella|fable|tale|epic|tragedy|comedy|treatise|manga|comic/i),
     ()=>picExact('en.wikipedia.org',en+' (novel)'),
     ()=>picExact('fr.wikipedia.org',w.title),
@@ -6105,15 +6134,21 @@ async function artFindImg(w,d){
   for(const step of steps){try{let u=await step();u=String(u||'').replace(/'/g,'%27').replace(/"/g,'%22');if(u&&isUrl(u))return {u}}catch{failed=true}}
   return {u:'',failed}}
 async function artWikiRun(){if(!navigator.onLine||!window.artCatalogue)return;
-  const now=Date.now(),ids=[...new Set([...document.querySelectorAll('[data-art-wiki]')].map(e=>e.dataset.artWiki))].filter(id=>!artWikiBusy.has(id)&&!((artWikiFail.get(id)||{}).until>now)).slice(0,2);
+  const now=Date.now(),all=[...new Set([...document.querySelectorAll('[data-art-wiki]')].map(e=>e.dataset.artWiki))].filter(id=>!artWikiBusy.has(id)&&!((artWikiFail.get(id)||{}).until>now));
+  // D'abord par lots : l'article exact de 50 tableaux ou livres en une seule requête.
+  const lot=all.filter(id=>!artBatchDone.has(id)&&artWorks.get(id)?.cat!=='cinema'&&artExactRef(id)).slice(0,50);
+  if(lot.length){lot.forEach(id=>{artBatchDone.add(id);artWikiBusy.add(id)});
+    try{const res=await artWikiBatch(lot);for(const [id,u] of res){artImgSet(id,u);artImgShow(id,u)}}catch{}finally{lot.forEach(id=>artWikiBusy.delete(id))}
+    clearTimeout(artWikiT);artWikiT=setTimeout(artWikiRun,150);return}
+  const ids=all.slice(0,2);
   if(!ids.length){if(artWikiFail.size)setTimeout(artWikiQueue,30000);return}
   await Promise.all(ids.map(async id=>{artWikiBusy.add(id);try{
     const w=artWorks.get(id),d=window.artCatalogue?.[id];if(!w||!d)return;
     const {u,failed}=await artFindImg(w,d);
     if(!u&&failed){const f=artWikiFail.get(id)||{n:0};f.n++;f.until=Date.now()+(f.n>5?6e5:20000*f.n);artWikiFail.set(id,f);return}
     artWikiFail.delete(id);
-    try{localStorage.setItem('artimg:'+id,u||'none:'+Date.now())}catch{}
-    document.querySelectorAll('[data-art-wiki="'+id+'"]').forEach(el=>{if(u){const big=!!el.dataset.large;el.outerHTML='<img class="art-cover" data-art-image="'+esc(id)+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(big?u:picSmall(u))+'" alt="'+(big?esc(w.title):'')+'">'}else el.removeAttribute('data-art-wiki')});
+    artImgSet(id,u||'none:'+Date.now());
+    artImgShow(id,u);
   }catch{}finally{artWikiBusy.delete(id)}}));
   clearTimeout(artWikiT);artWikiT=setTimeout(artWikiRun,250)}
 function artFallback(w){
@@ -6191,7 +6226,7 @@ async function artFillWiki(qid,cat,inputs){
     const date=values(cat==='peinture'?'P571':'P577')[0]?.time;
     if(date)fill('year',date.split('-')[0].replace(/^\+/,''));
     const photo=values('P18')[0];
-    if(photo)fill('image','https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(photo)+'?width=750');
+    if(photo)fill('image','https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(photo)+'?width=960');
     const ids=p=>values(p).map(v=>v.id).filter(id=>/^Q\d+$/.test(id)).slice(0,5);
     const makers=ids({cinema:'P57',livres:'P50',peinture:'P170'}[cat]),cast=cat==='cinema'?ids('P161'):[];
     const people=[...makers,...cast];
@@ -6290,7 +6325,7 @@ const ART_HIDDEN=new Set(['tableaux0500','citations200']);
 function artVFav(){try{return new Set(JSON.parse(localStorage.getItem(appKey('artv-fav'))||'[]'))}catch(e){return new Set()}}
 function artVFavToggle(c){const f=artVFav();if(f.has(c.id))f.delete(c.id);else f.add(c.id);try{localStorage.setItem(appKey('artv-fav'),JSON.stringify([...f]))}catch(e){}c.fav=f.has(c.id);V.model();return c.fav}
 function artImgFor(w){if(!w)return '';if(!artBase.has(w.id))return w.image||'';if(/^[clp]([1-9]|[1-4]\d|50)$/.test(w.id))return 'artis/images/'+w.id+'.webp';
-  let u='';try{u=localStorage.getItem('artimg:'+w.id)||''}catch(e){}return u&&!u.startsWith('none')?u:''}
+  const fx=artImgFixed(w.id);if(fx)return fx;const u=artImgGet(w.id);return u&&!u.startsWith('none')?u:''}
 function artVirtualAdd(){if(!isArtis)return;try{if(!artWorks.size)return}catch(e){return}
   const cat=window.artCatalogue||{},fav=artVFav(),L={'artv-tab':[],'artv-cit':[],'artv-ext':[]};
   const mk=(id,set,src,title,t,work)=>({id,set,src,title:title.slice(0,140),b:{t:String(t||'')},fav:fav.has(id),c:0,o:0,poster:'',virt:true,work});
