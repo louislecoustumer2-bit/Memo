@@ -161,7 +161,7 @@ const small=u=>u.replace(/\/(\d{2,4})px-/,'/500px-').replace(/([?&]width=)\d+/,'
 /* Image refusée : on essaie l'image en grand, puis on affiche l'illustration de la fiche. */
 window.wkImgErr=im=>{const f=im.dataset.full;if(f&&im.getAttribute('src')!==f){im.src=f;return}im.outerHTML=im.dataset.ph};
 function imgOf(x){
-  if(x.cat==='person'){const b=(x.p.blocks||[]).find(b=>b.t==='img'&&isUrl(b.v));return b?{u:b.v}:null}
+  if(x.cat==='person'){const pt=x.p.portrait;if(pt&&isUrl(pt.v))return {u:pt.v};const b=(x.p.blocks||[]).find(b=>b.t==='img'&&isUrl(b.v));return b?{u:b.v}:null}
   const id=x.id,d=x.d;
   if(/^[lpc]([1-9]|[1-4]\d|50)$/.test(id))return {u:'../artis/images/'+id+'.webp',local:true};
   if(d.noimg)return null;
@@ -252,16 +252,16 @@ function viewWork(w){const d=w.d,cat=w.cat;let body='';
   main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche"><article class="f-main"><p class="f-kind">'+KIND[cat]+'</p><h1>'+esc(w.title)+'</h1><p class="f-sub">'+(w.maker?authorLinks(w.maker):'')+(d.year?' · '+esc(d.year):'')+'</p>'+body+'</article>'+box+'</div>'
     +relHTML('Adapté au cinéma',ad)+relHTML(mates.length>1?'Du même auteur dans Wikipedis':'Du même auteur',mates.slice(0,24));
   look()}
-function viewPerson(x){const B=x.p.blocks||[];let body='',img=null,first=true;
+function viewPerson(x){const B=x.p.blocks||[],pt=x.p.portrait&&isUrl(x.p.portrait.v)?x.p.portrait:null;let body='',img=pt,first=true;
   for(const b of B){
-    if(b.t==='img'){if(first&&!img){img=b;first=false;continue}body+='<figure class="fig"><img src="'+esc(b.v)+'" alt="'+esc(b.cap||'')+'" loading="lazy" referrerpolicy="no-referrer">'+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>';continue}
+    if(b.t==='img'){if(first&&!img){img=b;first=false;continue}first=false;body+='<figure class="fig"><img src="'+esc(b.v)+'" alt="'+esc(b.cap||'')+'" loading="lazy" referrerpolicy="no-referrer">'+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>';continue}
     first=false;
     if(b.t==='h')body+='<h2>'+esc(b.x)+'</h2>';
     else if(b.t==='p')body+='<p>'+runs(b)+'</p>';
     else if(b.t==='ln'){const href=b.k==='art'?'#'+b.v:b.v,ext=b.k!=='art';body+='<div class="ilinks"><a href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(b.x||b.v)+(ext?' ↗':'')+'</a></div>'}}
   body=body.replace(/<\/div><div class="ilinks">/g,'');
   const ws=[];const seen=new Set();for(const m of x.p.makers||[])for(const w of byMaker.get(key(m))||[])if(!seen.has(w.id)){seen.add(w.id);ws.push(w)}
-  const box='<aside class="box"><div class="bimg">'+(img?'<img src="'+esc(img.v)+'" alt="'+esc(img.cap||'')+'" referrerpolicy="no-referrer">':ph(x))+'</div>'+(img&&img.cap?'<dl><dd style="grid-column:1/-1" class="note">'+esc(img.cap)+'</dd></dl>':'')
+  const box='<aside class="box"><div class="bimg">'+(img?imgTag(img.v,true,pt?'Portrait de '+x.title:(img.cap||''),x,true):ph(x))+'</div>'+(img&&img.cap?'<dl><dd style="grid-column:1/-1" class="note">'+esc(img.cap)+(pt&&pt.src?' <a href="'+esc(pt.src)+'" target="_blank" rel="noopener">Source ↗</a>':'')+'</dd></dl>':'')
     +'<dl><dt>Type</dt><dd>Personne</dd>'+(ws.length?'<dt>Dans Wikipedis</dt><dd>'+pl(ws.length,'œuvre')+'</dd>':'')+'</dl></aside>';
   document.title=x.title+' · Wikipedis';
   main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche"><article class="f-main"><p class="f-kind">Personne</p><h1>'+esc(x.title)+'</h1>'+(x.sub?'<p class="f-sub">'+esc(x.sub)+'</p>':'')+body+'</article>'+box+'</div>'
