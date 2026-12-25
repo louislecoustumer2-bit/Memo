@@ -78,6 +78,7 @@ async function artFindImg(w,d){
   let failed=false;
   for(const step of steps){try{let u=await step();u=String(u||'').replace(/'/g,'%27').replace(/"/g,'%22');if(u&&isUrl(u))return {u}}catch{failed=true}}
   return {u:'',failed}}
+function artNoImg(id){const d=window.artCatalogue&&window.artCatalogue[id];return !!(d&&d.noimg)}
 function artImgFixed(id){const d=window.artCatalogue&&window.artCatalogue[id];if(!d)return '';
   if(d.imgf)return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(d.imgf)+'?width=1280';
   if(d.olid)return 'https://covers.openlibrary.org/b/id/'+encodeURIComponent(d.olid)+'-L.jpg';
@@ -113,6 +114,7 @@ else if(mode!=='sum')list=list.slice(page*per,(page+1)*per);
 if(mode==='sum')document.documentElement.style.cssText='--cols:24;--h:60px';
 async function resolve(list){const res=new Map(),catl=window.artCatalogue||{};
   for(const w of list){if(+w.id.slice(1)<=50){res.set(w.id,{u:'images/'+w.id+'.webp',src:'locale'});continue}
+    if(artNoImg(w.id)){res.set(w.id,{u:'',src:'sans image libre'});continue}
     const fx=artImgFixed(w.id);if(fx)res.set(w.id,{u:fx,src:'fixée'})}
   const lot=list.filter(w=>!res.has(w.id)&&w.cat!=='cinema'&&artExactRef(w.id));
   for(let i=0;i<lot.length;i+=50){try{const r=await artWikiBatch(lot.slice(i,i+50).map(w=>w.id));for(const [id,u] of r)res.set(id,{u,src:'article'})}catch(e){}}
@@ -157,7 +159,8 @@ else (async()=>{
   const done=()=>{if(pending)return;const by=k=>list.filter(w=>st.get(w.id)===k).map(w=>w.id);
     const srch=list.filter(w=>res.get(w.id).src==='recherche').map(w=>w.id),fixe=list.filter(w=>res.get(w.id).src==='fixée').map(w=>w.id);
     sum.textContent='TERMINÉ · '+cat+' · '+list.length+' œuvres · images affichées : '+by('ok').length+
-      '\nSANS IMAGE ('+by('none').length+') : '+by('none').join(' ')+
+      '\nSANS IMAGE ('+by('none').filter(i=>res.get(i).src!=='sans image libre').length+') : '+by('none').filter(i=>res.get(i).src!=='sans image libre').join(' ')+
+      '\nSANS IMAGE LIBRE, ŒUVRE SOUS DROITS ('+by('none').filter(i=>res.get(i).src==='sans image libre').length+') : '+by('none').filter(i=>res.get(i).src==='sans image libre').join(' ')+
       '\nIMAGE QUI NE SE CHARGE PAS ('+by('err').length+') : '+by('err').join(' ')+
       '\nTROUVÉES PAR RECHERCHE ('+srch.length+') : '+srch.join(' ')+
       '\nFIXÉES DANS LE CATALOGUE ('+fixe.length+') : '+fixe.join(' ')};

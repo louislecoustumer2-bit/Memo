@@ -6076,6 +6076,7 @@ function artWrite(work,rank){
 }
 function artCover(w,large=false){
   const wk=artBase.has(w.id)&&!/^[clp]([1-9]|[1-4]\d|50)$/.test(w.id);
+  if(wk&&artNoImg(w.id))return artFallback(w);
   if(wk){let u=artImgFixed(w.id)||artImgGet(w.id);
     if(u==='none'||(u.startsWith('none:')&&Date.now()-(+u.slice(5)||0)>12096e5))u='';
     if(u&&!u.startsWith('none'))return '<img class="art-cover" data-art-image="'+esc(w.id)+'" loading="'+(large?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(large?u:picSmall(u))+'" alt="'+(large?esc(w.title):'')+'">';
@@ -6094,6 +6095,8 @@ function artImgGet(id){try{return localStorage.getItem('artimg2:'+id)||''}catch(
 function artImgSet(id,u){try{localStorage.setItem('artimg2:'+id,u)}catch(e){}}
 try{if(!localStorage.getItem('artimg-clean2')){for(const k of Object.keys(localStorage))if(k.startsWith('artimg:'))localStorage.removeItem(k);localStorage.setItem('artimg-clean2','1')}}catch(e){}
 /* Image fixée dans le catalogue, sans recherche : fichier Wikimedia Commons (imgf) ou couverture Open Library (olid). */
+// Œuvres sans image libre (droits d'auteur) : on affiche l'illustration Artis plutôt qu'une image fausse.
+function artNoImg(id){const d=window.artCatalogue&&window.artCatalogue[id];return !!(d&&d.noimg)}
 function artImgFixed(id){const d=window.artCatalogue&&window.artCatalogue[id];if(!d)return '';
   if(d.imgf)return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(d.imgf)+'?width=1280';
   if(d.olid)return 'https://covers.openlibrary.org/b/id/'+encodeURIComponent(d.olid)+'-L.jpg';
@@ -6338,7 +6341,7 @@ const ART_HIDDEN=new Set(['tableaux0500','citations200']);
 function artVFav(){try{return new Set(JSON.parse(localStorage.getItem(appKey('artv-fav'))||'[]'))}catch(e){return new Set()}}
 function artVFavToggle(c){const f=artVFav();if(f.has(c.id))f.delete(c.id);else f.add(c.id);try{localStorage.setItem(appKey('artv-fav'),JSON.stringify([...f]))}catch(e){}c.fav=f.has(c.id);V.model();return c.fav}
 function artImgFor(w){if(!w)return '';if(!artBase.has(w.id))return w.image||'';if(/^[clp]([1-9]|[1-4]\d|50)$/.test(w.id))return 'artis/images/'+w.id+'.webp';
-  const fx=artImgFixed(w.id);if(fx)return fx;const u=artImgGet(w.id);return u&&!u.startsWith('none')?u:''}
+  if(artNoImg(w.id))return '';const fx=artImgFixed(w.id);if(fx)return fx;const u=artImgGet(w.id);return u&&!u.startsWith('none')?u:''}
 function artVirtualAdd(){if(!isArtis)return;try{if(!artWorks.size)return}catch(e){return}
   const cat=window.artCatalogue||{},fav=artVFav(),L={'artv-tab':[],'artv-cit':[],'artv-ext':[]};
   const mk=(id,set,src,title,t,work)=>({id,set,src,title:title.slice(0,140),b:{t:String(t||'')},fav:fav.has(id),c:0,o:0,poster:'',virt:true,work});
