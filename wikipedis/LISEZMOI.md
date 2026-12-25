@@ -27,6 +27,12 @@ Les titres et les auteurs des œuvres viennent d’`artSeed`, dans `app.html` ; 
   - Une fiche retirée ne revient pas, sur aucun appareil.
   - Le filtre « Wikipedis » n’affiche que les fiches.
 
+## Notes et modifications personnelles
+
+`notes.js` ajoute à chaque fiche une note (encadré en haut) et un bouton « Modifier » par section. Les fiches d’origine ne changent pas : les textes de l’utilisateur sont rangés à part, dans le navigateur (`wikipedis-mine-v1`) et dans son compte (table `app_state`, ligne `wikipedis`), puis posés par-dessus à l’affichage. Ils ne sont visibles que sur la page Wikipedis.
+
+Chaque section est retrouvée par son titre d’origine : renommer un titre dans une fiche générée détache les modifications de cette section.
+
 ## Champs ajoutés aux livres
 
 - `stats` : `{p: pages, h: heures de lecture, u: "117 chapitres", d: difficulté sur 5}`
