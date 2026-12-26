@@ -61,8 +61,10 @@ function wantFine(){if(fineAsked)return;fineAsked=true;
 let W=0,H=0,dpr=1,dirty=false;
 const cam={x:px(12),y:py(38),z:2};
 const S=(z=cam.z)=>TILE*Math.pow(2,z)/U;          // pixels par unité
-const MAXZ=12,minZ=()=>Math.max(0,Math.log2(Math.max(W/TILE*.98,Math.min(H,900)/TILE*.62)));
+const MAXZ=12,minZ=()=>Math.max(0,Math.log2(route?W/TILE*.5:Math.max(W/TILE*.98,Math.min(H,900)/TILE*.62)));
 function clamp(){cam.z=Math.max(minZ(),Math.min(MAXZ,cam.z));cam.x=((cam.x%U)+U)%U;
+  /* Trajet affiché : la carte peut monter plus haut, au-dessus du panneau. */
+  if(route){cam.y=Math.max(0,Math.min(U*1.25,cam.y));return}
   const h=H/2/S(),pad=h*.55;cam.y=2*(h-pad)>=U?U/2:Math.max(h-pad,Math.min(U-h+pad,cam.y))}
 function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(3,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);clamp();draw()}
 const toScreen=(x,y)=>[(x-cam.x)*S()+W/2,(y-cam.y)*S()+H/2];
@@ -133,9 +135,13 @@ function paint(){dirty=false;if(!base)return;
   /* Points visibles */
   shown=[];const cl=clusters();
   for(let n=from;n<=to;n++)for(const c of cl){const sx=(c.x+n*U-cam.x)*s+W/2,sy=(c.y-cam.y)*s+H/2;if(sx>-30&&sx<W+30&&sy>-30&&sy<H+30)shown.push({sx,sy,c})}
-  labels(from,to,s);
+  const rt=route?layRoute(s):null;
+  labels(from,to,s,rt?rt.boxes:[]);
+  if(rt)ctx.globalAlpha=.28;
   for(const p of shown)p.c.m.length>1?ring(p.sx,p.sy,p.c):point(p.sx,p.sy,p.c.m[0]);
-  if(pick)for(let n=from;n<=to;n++){const sx=(pick.x+n*U-cam.x)*s+W/2,sy=(pick.y-cam.y)*s+H/2;pin(sx,sy,pick)}
+  ctx.globalAlpha=1;
+  if(rt)drawRoute(rt);
+  else if(pick)for(let n=from;n<=to;n++){const sx=(pick.x+n*U-cam.x)*s+W/2,sy=(pick.y-cam.y)*s+H/2;pin(sx,sy,pick)}
 }
 function glyph(k,x,y,z,c){ctx.save();ctx.translate(x-z/2,y-z/2);ctx.scale(z/24,z/24);ctx.fillStyle=c;ctx.fill(ICON[k],'evenodd');ctx.restore()}
 function disc(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=c;ctx.fill()}
@@ -152,17 +158,66 @@ function text(t,x,y,font,fill,boxes,dy=0,left=false){const key=font+t;let w=wide
   for(const o of boxes)if(b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])return false;
   boxes.push(b);ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='#FBF6EAE6';ctx.strokeText(t,x0,y+dy);ctx.fillStyle=fill;ctx.fillText(t,x0,y+dy);return true}
 let names=null;
-function labels(from,to,s){const boxes=shown.map(p=>[p.sx-p.c.r,p.sy-p.c.r,p.sx+p.c.r,p.sy+p.c.r]);
+function labels(from,to,s,taken){const boxes=taken.concat(route?[]:shown.map(p=>[p.sx-p.c.r,p.sy-p.c.r,p.sx+p.c.r,p.sy+p.c.r]));
   if(!names)names=base.list.filter(c=>G.pays[c.id]).map(c=>{const p=G.pays[c.id];return {n:p[0],x:px(p[1]),y:py(p[2]),w:c.main[2]-c.main[0],h:c.main[3]-c.main[1]}}).sort((a,b)=>b.w*b.h-a.w*a.h);
   const sans='px system-ui,-apple-system,"Segoe UI",sans-serif';
   for(let n=from;n<=to;n++){
     if(cam.z<8)for(const c of names){const w=c.w*s;if(w<34)continue;const f=w>420?16:w>170?14:12;if(c.n.length*f*.5>w*1.15)continue;
       const x=(c.x+n*U-cam.x)*s+W/2,y=(c.y-cam.y)*s+H/2;if(x<-200||x>W+200||y<-40||y>H+40)continue;
       const font='650 '+f+sans;for(const d of [0,24,-24,40,-40])if(Math.abs(d)<c.h*s*.45+1&&text(c.n,x,y,font,'#40565A',boxes,d))break}
-    if(cam.z>=4.2)for(const v of cities){if(v.z>cam.z-1.1)break;const x=(v.x+n*U-cam.x)*s+W/2,y=(v.y-cam.y)*s+H/2;if(x<-60||x>W+60||y<0||y>H)continue;
+    if(cam.z>=4.2)for(const v of cities){if(v.z>cam.z-1.1)break;if(route&&route.p.some(q=>q.n===v.n))continue;const x=(v.x+n*U-cam.x)*s+W/2,y=(v.y-cam.y)*s+H/2;if(x<-60||x>W+60||y<0||y>H)continue;
       const free=!boxes.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]);
       if(text(v.n,free?x+7:x,y,(v.cap?'650 13':'500 12.5')+sans,'#5E6F72',boxes,free?0:32,free)&&free){disc(x,y,v.cap?3.2:2.4,'#fff');disc(x,y,v.cap?2.4:1.7,'#5E6F72')}}
   }}
+
+/* ----- Trajet d'une vie : des flèches de la naissance à chaque étape, dans l'ordre ----- */
+let route=null,stops=[];      // trajet affiché, étapes dessinées à l'écran : {sx,sy,r,i}
+const RC='#1D3F87',yr=y=>!y?'':y<0?-y+' av. J.-C.':String(y);
+/* La longitude avance d'une étape à l'autre par le chemin le plus court, quitte à passer la ligne des 180°. */
+function makeRoute(i){const t=G.trajets[i.id];if(!t)return null;let x=i.x;
+  const p=[{x,y:i.y,n:i.n}];for(const a of t){let u=px(a[2]);while(u-x>U/2)u-=U;while(u-x<-U/2)u+=U;x=u;p.push({x,y:py(a[1]),n:a[0],a:a[3],w:a[4]})}
+  return {p,t0:performance.now()+(calm.matches?-1e6:750),ms:Math.max(200,Math.min(480,3200/t.length))}}
+function routeBox(){const b=[1e9,1e9,-1e9,-1e9];for(const q of route.p){b[0]=Math.min(b[0],q.x);b[1]=Math.min(b[1],q.y);b[2]=Math.max(b[2],q.x);b[3]=Math.max(b[3],q.y)}return b}
+const RF='650 12.5px system-ui,-apple-system,"Segoe UI",sans-serif';
+/* Arrondie vers le haut quand on va vers l'est, vers le bas au retour : l'aller et le retour restent distincts. */
+function curve(a,b){const dx=b.sx-a.sx,dy=b.sy-a.sy,d=Math.hypot(dx,dy),bow=Math.min(.2*d,90),mx=(a.sx+b.sx)/2+dy/d*bow,my=(a.sy+b.sy)/2-dx/d*bow;
+  return {d,q:t=>[(1-t)*(1-t)*a.sx+2*t*(1-t)*mx+t*t*b.sx,(1-t)*(1-t)*a.sy+2*t*(1-t)*my+t*t*b.sy]}}
+/* Place les étapes à l'écran : celles qui se touchent partagent une pastille, et chaque nom prend un côté libre. */
+function layRoute(s){const out=[],boxes=[];ctx.font=RF;
+  for(const e of [panel,$('.zoom')])if(!e.hidden){const b=e.getBoundingClientRect();boxes.push([b.left,b.top,b.right,b.bottom])}
+  /* Quand le monde se répète à l'écran, le trajet n'est dessiné qu'une fois. */
+  const rb=routeBox(),n=Math.round((cam.x-(rb[0]+rb[2])/2)/U);{const g=[],at=[];
+    route.p.forEach((q,i)=>{const sx=(q.x+n*U-cam.x)*s+W/2,sy=(q.y-cam.y)*s+H/2;let c=g.find(c=>Math.hypot(c.sx-sx,c.sy-sy)<21);if(!c)g.push(c={sx,sy,l:[],n:q.n});c.l.push(i);at.push(c)});
+    for(const c of g){const k=c.l.filter(i=>i);c.home=c.l[0]===0;c.t=k.length>3?k[0]+'…'+k[k.length-1]:k.join(' · ');
+      c.w=k.length?Math.max(22,ctx.measureText(c.t).width+13):0;c.py=c.home?c.sy+15:c.sy;
+      if(c.home)boxes.push([c.sx-20,c.sy-51,c.sx+20,c.sy+2]);if(c.w)boxes.push([c.sx-c.w/2,c.py-11,c.sx+c.w/2,c.py+11])}
+    /* Un nom évite d'abord les flèches, puis se contente d'éviter les autres noms. */
+    const way=[];for(let i=1;i<at.length;i++)if(at[i]!==at[i-1]){const v=curve(at[i-1],at[i]),m=Math.min(60,Math.ceil(v.d/9));for(let j=1;j<m;j++)way.push(v.q(j/m))}
+    for(const c of g){const w=ctx.measureText(c.n).width,r=Math.max(c.w/2,c.home?6:0)+5,y=c.py,ok=[];
+      for(const [x0,y0] of [[c.sx+r,y],[c.sx-r-w,y],[c.sx-w/2,y+21],[c.sx-w/2,c.home?c.sy-60:y-21]]){const b=[x0-2,y0-8,x0+w+2,y0+8];
+        if(b[0]<2||b[2]>W-2||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
+        ok.push({b,x0,y0,n:way.filter(p=>p[0]>b[0]&&p[0]<b[2]&&p[1]>b[1]&&p[1]<b[3]).length})}
+      const best=ok.sort((a,b)=>a.n-b.n)[0];if(best){boxes.push(best.b);c.lx=best.x0;c.ly=best.y0}}
+    out.push({g,at})}
+  return {out,boxes}}
+function drawRoute(rt){const now=(performance.now()-route.t0)/route.ms,last=route.p.length-1;stops=[];ctx.lineCap=ctx.lineJoin='round';
+  for(const {g,at} of rt.out){
+    for(let i=1;i<=last;i++){const a=at[i-1],b=at[i],f=Math.max(0,Math.min(1,now-i+1));if(a===b||!f)continue;
+      const {d,q}=curve(a,b),end=b.home?(b.w?13:5):Math.max(13,b.w/2+2),tb=1-Math.min(.45,end/d);
+      const N=26,T=tb*f,pt=[];for(let j=0;j<=N;j++)pt.push(q(T*j/N));
+      const e=pt[N],h=pt[N-3],an=Math.atan2(e[1]-h[1],e[0]-h[0]),z=Math.min(12,Math.max(7,d*.28));
+      const line=()=>{ctx.beginPath();pt.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()};
+      const head=()=>{ctx.beginPath();ctx.moveTo(e[0]+Math.cos(an)*2,e[1]+Math.sin(an)*2);for(const o of [.46,-.46])ctx.lineTo(e[0]-Math.cos(an+o)*z,e[1]-Math.sin(an+o)*z);ctx.closePath()};
+      ctx.strokeStyle='#fff';ctx.lineWidth=5.5;line();ctx.lineWidth=3;head();ctx.stroke();
+      ctx.strokeStyle=ctx.fillStyle=RC;ctx.lineWidth=2.6;line();head();ctx.fill()}
+    for(const c of g){const show=c.l.some(i=>now>=i-.15);if(!show)continue;
+      if(c.w&&c.l.some(i=>i&&now>=i-.15)){const x=c.sx-c.w/2,y=c.py-11;ctx.beginPath();ctx.moveTo(x+11,y);ctx.arc(x+c.w-11,y+11,11,-Math.PI/2,Math.PI/2);ctx.arc(x+11,y+11,11,Math.PI/2,Math.PI*1.5);ctx.closePath();ctx.fillStyle=RC;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
+        ctx.font=RF;ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(c.t,c.sx,c.py+.5);stops.push({sx:c.sx,sy:c.py,r:c.w/2,i:c.l.find(i=>i)})}
+      if(c.home)pin(c.sx,c.sy,pick);
+      if(c.lx!=null){ctx.font=RF;ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle='#FFFFFFF2';ctx.strokeText(c.n,c.lx,c.ly);ctx.fillStyle='#16292D';ctx.fillText(c.n,c.lx,c.ly)}}}
+  if(now<last+.2)draw()}
+function goStop(i){const q=route.p[i];fit([q.x,q.y,q.x,q.y],Math.max(7,Math.min(9,cam.z)));markStop(i)}
+function markStop(i){for(const b of panel.querySelectorAll('.st'))b.classList.toggle('on',+b.dataset.st===i);const b=panel.querySelector('.st.on');if(b)b.scrollIntoView({block:'nearest'})}
 
 /* ----- Gestes ----- */
 const ptr=new Map();let moved=0,vel=[0,0],lastT=0,pinch=null,tap0=null;
@@ -189,6 +244,7 @@ function hitCountry(x,y){const w=toWorld(x,y),L=cam.z>=4&&fine?fine:base;if(!L)r
 function tapAt(x,y,t){hint();
   if(tap0&&t-tap0.t<320&&Math.hypot(x-tap0.x,y-tap0.y)<30&&!hitPoint(x,y,6)){tap0=null;const a=toWorld(x,y),z=cam.z+1.5;const k=S(z);fly(a[0]-(x-W/2)/k,a[1]-(y-H/2)/k,z,300);return}
   tap0={x,y,t};
+  if(route){const h=stops.find(h=>Math.abs(h.sx-x)<h.r+6&&Math.abs(h.sy-y)<17);if(h){tap0=null;markStop(h.i);return}}
   const p=hitPoint(x,y,matchMedia('(pointer:coarse)').matches?9:4);
   if(p){tap0=null;openGroup(p.c);return}
   const c=hitCountry(x,y);if(c)showCountry(c);else close()}
@@ -211,7 +267,7 @@ panel.addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;
   if(n&&n!==u){m.src=n;return}
   if(m.closest('.big'))m.closest('.big').remove();else m.outerHTML=svg(m.dataset.k)},true);
 const row=i=>'<button class="it" data-id="'+esc(i.id)+'">'+thumb(i)+'<span><b>'+esc(i.t)+'</b><small>'+esc(i.s)+'</small><small>'+esc(i.n)+'</small></span></button>';
-function open(title,sub,body){hint();panel.classList.remove('full');panel.hidden=false;panel.innerHTML='<button class="grab" aria-label="Agrandir ou réduire la liste"></button><div class="ph"><div><h2 id="pt" tabindex="-1">'+esc(title)+'</h2><p>'+sub+'</p></div><button class="x" aria-label="Fermer">'+X+'</button></div><div class="pb">'+body+'</div>';
+function open(title,sub,body){hint();route=null;stops=[];panel.classList.remove('full');panel.hidden=false;panel.innerHTML='<button class="grab" aria-label="Agrandir ou réduire la liste"></button><div class="ph"><div><h2 id="pt" tabindex="-1">'+esc(title)+'</h2><p>'+sub+'</p></div><button class="x" aria-label="Fermer">'+X+'</button></div><div class="pb">'+body+'</div>';
   sheet()}
 /* Hauteur du panneau sur téléphone, une fois son mouvement fini (mêmes valeurs que dans la feuille de style). */
 function sheetH(){return H*(panel.classList.contains('full')?.86:.48)}
@@ -228,14 +284,24 @@ function showCountry(c,keep){const p=G.pays[c];if(!p)return;sel=c;pick=null;cons
 function showPlace(m){sel=null;pick=null;const f={};for(const i of m)f[i.n]=(f[i.n]||0)+1;const top=Object.keys(f).sort((a,b)=>f[b]-f[a])[0].split(',')[0].split(' (')[0];
   view=null;more={};open(top,count(m.length)+(Object.keys(f).length>1?' ici et tout près':''),list(m));draw()}
 function showOne(i,go){pick=i;sel=null;view=null;const c=i.c.length===1&&G.pays[i.c[0]];
+  if(G.trajets[i.id]){showLife(i,c);return}
   open(i.t,'<span style="display:inline-flex;align-items:center;gap:7px;vertical-align:middle">'+dot(i.k)+KIND[i.k].un+'</span>','<div class="one">'+(i.im?'<div class="big"><img src="'+esc(img(i,500))+'" alt="" referrerpolicy="no-referrer"></div>':'')+(i.s?'<p style="margin:0 0 12px">'+esc(i.s)+'</p>':'')
     +'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 4.7 7 13 7 13s7-8.3 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg><span><small>'+KIND[i.k].ou+'</small>'+esc(i.n)+'</span></p><button class="go" data-read="'+esc(i.id)+'">Lire l’article</button>'+(c?'<button class="go2" data-pays="'+i.c[0]+'">Voir tous les articles : '+esc(c[0])+'</button>':'')+'</div>');
   if(go){const z=G.zones[i.id];if(z){const b=[1e9,1e9,-1e9,-1e9];for(const q of z)for(const p of q){const x=px(p[0]),y=py(p[1]);b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}fit(b,5)}else fit([i.x,i.y,i.x,i.y],5.4)}
   else{const p=toScreen(i.x,i.y),r=room();let x=p[0];const wd=U*S();while(x<0)x+=wd;while(x>W)x-=wd;if(p[1]>r.b-10||p[1]<r.t+50||x<r.l||x>r.r)fit([i.x,i.y,i.x,i.y],cam.z)}
   draw()}
-function close(){if(panel.hidden&&!sel&&!pick)return;panel.hidden=true;sel=pick=view=null;sheet();draw()}
+/* Une personne : son trajet sur la carte, et ses étapes dans le panneau. */
+function showLife(i,c){const r=makeRoute(i),st=(k,n,a,w)=>'<li><button class="st" data-st="'+k+'"><i>'+(k||svg('person'))+'</i><span><b>'+esc(n)+'</b><small>'+esc([a,w].filter(Boolean).join(' · '))+'</small></span></button></li>';
+  open(i.t,'<span class="kd">'+dot(i.k)+KIND[i.k].un+'</span>','<div class="one"><div class="who">'+thumb(i)+'<div>'+(i.s?'<p>'+esc(i.s)+'</p>':'')+'<button class="go" data-read="'+esc(i.id)+'">Lire l’article</button></div></div>'
+    +'<div class="lh"><h3>Les étapes de sa vie</h3><button data-st="all">Tout le trajet</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q.n,yr(q.a),k?q.w:'naissance')).join('')+'</ol>'
+    +(c?'<button class="go2" data-pays="'+i.c[0]+'">Voir tous les articles : '+esc(c[0])+'</button>':'')+'</div>');
+  route=r;fitRoute();draw()}
+function fitRoute(){const b=routeBox(),m=46/S(Math.max(minZ(),2));fit([b[0],b[1]-Math.min(m,(b[3]-b[1])*.12),b[2],b[3]],7)}
+function close(){if(panel.hidden&&!sel&&!pick)return;panel.hidden=true;sel=pick=view=route=null;stops=[];sheet();clamp();draw()}
 panel.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.classList.contains('x'))close();
+  else if(t.dataset.st==='all'){markStop(-1);fitRoute()}
+  else if(t.dataset.st)goStop(+t.dataset.st);
   else if(t.dataset.id)read(t.dataset.id);
   else if(t.dataset.read)read(t.dataset.read);
   else if(t.dataset.pays)showCountry(t.dataset.pays);
@@ -297,5 +363,5 @@ load('fond.json').then(j=>{lakes=shapes(j.lacs);base=shapes(j.pays);cam.z=Math.m
 .catch(()=>{$('#hint').hidden=true;document.body.insertAdjacentHTML('beforeend','<div class="err"><p>La carte n’a pas pu se charger. Vérifie ta connexion, puis recharge la page.</p></div>')});
 W=innerWidth;H=innerHeight;
 /* Pour les tests. */
-window.geoTest={cam,shown:()=>shown,items,draw};
+window.geoTest={cam,route:()=>route,stops:()=>stops,shown:()=>shown,items,draw};
 })();

@@ -25,3 +25,9 @@ La carte du monde des articles de Wikipedis. Chaque article est un point de coul
 ## Ajouter des articles
 
 Un nouvel article de Wikipedis n’apparaît sur la carte qu’après avoir régénéré `donnees.js`. Ne modifie pas les fichiers générés à la main.
+
+## Trajets de vie
+
+`geoData.trajets` : pour chaque personne, ses étapes marquantes après la naissance, dans l'ordre (`[lieu, latitude, longitude, année, ce qui s'y passe]`).
+Toucher une personne dézoome la carte sur tout son trajet, dessine les flèches et liste les étapes dans le panneau.
+Sources : `traj1.txt` à `traj3.txt` dans le dossier de fabrication (`id|Titre Wikipédia=Nom affiché:année:texte|…`), puis `traj.py` (coordonnées, contrôle de l'ordre et du lieu de décès avec Wikidata) et `gen.js`.

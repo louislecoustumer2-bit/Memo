@@ -86,6 +86,24 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .go:hover{background:#0B5660}
 .go2{width:100%;border:0;background:none;color:var(--accent);font-weight:650;padding:12px 6px 4px}
 .none{color:var(--muted);padding:6px 6px 10px;margin:0}
+/* Une personne : portrait, puis les étapes de sa vie */
+.kd{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}
+.who{display:flex;gap:13px;align-items:center;margin:0 0 12px}
+.who .th{width:84px;height:96px;border-radius:12px}
+.who>div{flex:1;min-width:0}.who p{margin:0 0 9px;line-height:1.35}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lh h3{margin:0;font-size:1rem;font-weight:750}
+.lh button{border:0;background:none;color:var(--accent);font-weight:650;min-height:42px;padding:0 4px;font-size:.94rem}
+.life{list-style:none;margin:0;padding:0}
+.life li{position:relative}
+.life li+li::before{content:"";position:absolute;left:18px;top:-9px;height:18px;width:2.5px;background:#1D3F87;opacity:.4}
+.st{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:6px 6px;min-height:46px}
+.st:hover,.st:focus-visible,.st.on{background:var(--soft)}
+.st i{position:relative;z-index:1;width:27px;height:27px;border-radius:50%;background:#1D3F87;color:#fff;display:grid;place-items:center;flex:none;font:700 .84rem/1 var(--sans)}
+.st i svg{width:16px;height:16px}
+.st span{min-width:0}.st b{display:block;font-weight:700;line-height:1.25}
+.st small{display:block;color:var(--muted);font-size:.88rem;line-height:1.35}
+.st small::first-letter{text-transform:uppercase}
 /* Lecture d'un article par-dessus la carte */
 .read{position:fixed;inset:0;z-index:20;background:#FAF6EF;display:flex;flex-direction:column}
 .rb{display:flex;align-items:center;gap:10px;background:var(--accent);color:#fff;padding:max(8px,var(--safe-t)) max(12px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}
