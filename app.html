@@ -2844,7 +2844,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-26zg';
+const MEMO_V='2026-12-26zi';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -4597,7 +4597,7 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
   known(id){return /^wk-[lp]\d{1,4}$/.test(id)||this.byId.has(id)},
   load(){if(this.on)return;this.on=true;const self=this;
     const get=src=>new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.append(s)});
-    (async()=>{await Promise.all([get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),get('wikipedis/lieux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{self.build()}catch(e){console.warn('Wikipedis',e);return}A.model()})()},
+    (async()=>{await Promise.all([get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),get('wikipedis/plats.js'),get('wikipedis/lieux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{self.build()}catch(e){console.warn('Wikipedis',e);return}A.model()})()},
   /* Une copie gardée sans modification (favori, ou article importé jamais retouché) s'affiche avec le contenu à jour. */
   view(a){const v=this.byId.get(a.id);if(!v)return a;const P=window.wkPersons&&window.wkPersons[a.id];
     if(a.wk===true||(P&&!a.wk&&a.updated===P.u&&a.created===P.u))return Object.assign({},v,a.fav?{fav:true}:{});return a},
@@ -4642,6 +4642,13 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
       if(e.img&&isUrl(e.img.v))B.push({t:'img',v:e.img.v,cap:e.img.cap||''});
       B.push(fact('Où',e.lieu+' · '+e.pays),fact('Type de lieu',e.type),fact('Dimensions',e.taille),fact('Âge',e.age),fact('Patrimoine mondial',e.unesco),...(e.blocks||[]).map(b=>Object.assign({},b)));
       const near=(e.near||[]).filter(i=>Q[i]);if(near.length)B.push({t:'h',x:'À découvrir aussi'},...near.map(i=>({t:'ln',k:'art',v:i,x:Q[i].title})));
+      out.push({id,v:1,title:e.title,blocks:B,created:t,updated:t,wk:true})}
+    /* La cuisine : grande photo, repères, puis le récit. */
+    const K=window.wkDishes||{};
+    for(const id in K){const e=K[id],t=stamp(),fact=(k,v)=>({t:'p',x:k+' : '+v,r:[[k+' : ','b'],[v,'']]}),B=[];
+      if(e.img&&isUrl(e.img.v))B.push({t:'img',v:e.img.v,cap:e.img.cap||''});
+      B.push(fact(e.classe,e.pays),fact('Berceau',e.lieu),fact('Ingrédients',e.menu),fact('Quand et comment',e.moment),...(e.blocks||[]).map(b=>Object.assign({},b)));
+      const near=(e.near||[]).filter(i=>K[i]);if(near.length)B.push({t:'h',x:'À découvrir aussi'},...near.map(i=>({t:'ln',k:'art',v:i,x:K[i].title})));
       out.push({id,v:1,title:e.title,blocks:B,created:t,updated:t,wk:true})}
     for(const pid of Object.keys(P).sort((a,b)=>(P[a].o||0)-(P[b].o||0))){const p=P[pid],B=(p.blocks||[]).map(b=>Object.assign({},b)),ws=byP.get(pid)||[];
       /* Une seule image par personne : son portrait, comme sur la page Wikipedis. */

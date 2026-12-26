@@ -50,4 +50,5 @@ Ces fiches sont reformulées en français à partir de publications sur X : « T
 Ces fichiers sont générés : ne les modifie pas à la main, demande plutôt une mise à jour de la fiche.
 
 - `lieux.js` : 40 lieux emblématiques du monde (`window.wkPlaces`, identifiants `lieu-*`), avec leur histoire ; affichés aussi dans Memoris et sur la carte Géographis.
+- `plats.js` : 247 plats, desserts, cocktails et alcools du monde (`window.wkDishes`, identifiants `plat-*`) ; affichés aussi dans Memoris et sur la carte Géographis.
 - `animaux.js` : les fiches d’animaux (`window.wkAnimals`, identifiants `an-*`), affichées aussi dans Memoris.
