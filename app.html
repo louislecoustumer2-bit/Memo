@@ -2844,7 +2844,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-26t';
+const MEMO_V='2026-12-26u';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -6576,14 +6576,15 @@ function artCover(w,large=false){
 let artWikiT=0;const artWikiBusy=new Set(),artBatchDone=new Set();
 function artWikiQueue(){clearTimeout(artWikiT);artWikiT=setTimeout(artWikiRun,120)}
 const artWikiFail=new Map();
-/* Images trouvées, gardées sur l'appareil (clé « artimg2: » : les résultats de l'ancienne recherche sont oubliés). */
-function artImgGet(id){try{return localStorage.getItem('artimg2:'+id)||''}catch(e){return ''}}
-function artImgSet(id,u){try{localStorage.setItem('artimg2:'+id,u)}catch(e){}}
-try{if(!localStorage.getItem('artimg-clean2')){for(const k of Object.keys(localStorage))if(k.startsWith('artimg:'))localStorage.removeItem(k);localStorage.setItem('artimg-clean2','1')}}catch(e){}
+/* Images trouvées, gardées sur l'appareil (clé « artimg3: » : les résultats de l'ancienne recherche sont oubliés). */
+function artImgGet(id){try{return localStorage.getItem('artimg3:'+id)||''}catch(e){return ''}}
+function artImgSet(id,u){try{localStorage.setItem('artimg3:'+id,u)}catch(e){}}
+try{if(!localStorage.getItem('artimg-clean3')){for(const k of Object.keys(localStorage))if(/^artimg2?:/.test(k))localStorage.removeItem(k);localStorage.setItem('artimg-clean3','1')}}catch(e){}
 /* Image fixée dans le catalogue, sans recherche : fichier Wikimedia Commons (imgf) ou couverture Open Library (olid). */
 // Œuvres sans image libre (droits d'auteur) : on affiche l'illustration Artis plutôt qu'une image fausse.
 function artNoImg(id){const d=window.artCatalogue&&window.artCatalogue[id];return !!(d&&d.noimg)}
 function artImgFixed(id){const d=window.artCatalogue&&window.artCatalogue[id];if(!d)return '';
+  if(d.affiche)return d.affiche;
   if(d.imgf)return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(d.imgf)+'?width=1280';
   if(d.olid)return 'https://covers.openlibrary.org/b/id/'+encodeURIComponent(d.olid)+'-L.jpg';
   return ''}

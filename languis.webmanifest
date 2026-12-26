@@ -4,7 +4,7 @@
   "description": "Flashcards, extraits vidéos et articles",
   "lang": "fr",
   "start_url": "./languis/",
-  "scope": "./languis/",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#FFF8EB",
   "theme_color": "#FF9900",

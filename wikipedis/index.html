@@ -81,6 +81,16 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 .scenes{margin:0;padding-left:20px;display:grid;gap:10px}
 .fig{margin:10px auto 16px;display:grid;justify-items:center;gap:6px}
 .fig img{max-width:100%;max-height:420px;border-radius:10px}
+/* Acteurs d'un film : une rangée qui défile, sous le titre */
+.cast{margin:20px 0 4px}
+.cast ul{list-style:none;margin:0 -20px;padding:2px 20px 10px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cast ul::-webkit-scrollbar{display:none}
+.cast li{flex:0 0 112px;scroll-snap-align:start}
+.cast a{display:block;height:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);color:var(--ink);text-decoration:none;font-size:.86rem;line-height:1.3;font-weight:600}
+.cast .ci{display:grid;place-items:center;aspect-ratio:4/5;background:#F3EBDD;color:#80654F;font:700 1.7rem Georgia,serif;overflow:hidden}
+.cast .ci img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.cast .cn{display:block;padding:8px 10px 10px}
+.cast a:hover .cn{text-decoration:underline}
 .faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin:12px 0 18px}
 .faces a{display:block;text-decoration:none;font-size:.86rem;line-height:1.35;font-weight:600}
 .faces .cv{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;margin-bottom:6px}
@@ -191,6 +201,7 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 <script src="inventions.js"></script>
 <script src="prix.js"></script>
 <script src="oeuvres.js"></script>
+<script src="acteurs.js"></script>
 <script src="notes.js"></script>
 <script>
 (()=>{
@@ -240,7 +251,7 @@ const COUNT={all:order.length,person:people.length,prix:laureates.length,date:ev
 /* ----- Images (mêmes sources qu'Artis, et même mémoire sur l'appareil) ----- */
 const isUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>\\`]+$/.test(u);
 /* Vignettes Wikimedia : seulement des largeurs standard (500 comme Artis), sinon l'image est refusée. */
-const small=u=>u.replace(/\/(\d{2,4})px-/,'/500px-').replace(/([?&]width=)\d+/,'$1500').replace(/(covers\.openlibrary\.org\/b\/id\/\d+)-L\.jpg$/,'$1-M.jpg');
+const small=u=>u.replace(/\/(\d{2,4})px-/,(m,n)=>n>500?'/500px-':m).replace(/([?&]width=)\d+/,'$1500').replace(/(covers\.openlibrary\.org\/b\/id\/\d+)-L\.jpg$/,'$1-M.jpg');
 /* Image refusée : on essaie l'image en grand, puis on affiche l'illustration de la fiche. */
 window.wkImgErr=im=>{const f=im.dataset.full;if(f&&im.getAttribute('src')!==f){im.src=f;return}if(originalPortrait(im)){im.dataset.full=im.src;return}im.outerHTML=im.dataset.ph};
 // Portraits : données et légendes dans portraits.js, partagé avec Artis.
@@ -261,9 +272,10 @@ function imgOf(x){
   const id=x.id,d=x.d;
   if(/^[lpc]([1-9]|[1-4]\d|50)$/.test(id))return {u:'../artis/images/'+id+'.webp',local:true};
   if(d.noimg)return null;
+  if(d.affiche)return {u:d.affiche};
   if(d.imgf)return {u:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(d.imgf)+'?width=1280'};
   if(d.olid)return {u:'https://covers.openlibrary.org/b/id/'+encodeURIComponent(d.olid)+'-L.jpg'};
-  let c='';try{c=localStorage.getItem('artimg2:'+id)||''}catch(e){}
+  let c='';try{c=localStorage.getItem('artimg3:'+id)||''}catch(e){}
   if(isUrl(c))return {u:c};
   if(c.startsWith('none'))return null;
   return refOf(x)?{wait:true}:null}
@@ -277,7 +289,7 @@ function look(){clearTimeout(lookT);lookT=setTimeout(async()=>{
       if(!r.ok)continue;const j=await r.json(),q=j&&j.query||{},nm=new Map((q.normalized||[]).map(x=>[x.from,x.to])),rd=new Map((q.redirects||[]).map(x=>[x.from,x.to])),pg=new Map((q.pages||[]).map(x=>[x.title,x]));
       for(const [id,t] of chunk){let k=nm.get(t)||t;k=rd.get(k)||k;const p=pg.get(k);
         const u=p&&!p.missing&&!(p.pageprops&&'disambiguation' in p.pageprops)&&p.thumbnail?String(p.thumbnail.source||'').replace(/'/g,'%27').replace(/"/g,'%22'):'';
-        if(isUrl(u)){try{localStorage.setItem('artimg2:'+id,u)}catch(e){}}
+        if(isUrl(u)){try{localStorage.setItem('artimg3:'+id,u)}catch(e){}}
         document.querySelectorAll('[data-wait="'+id+'"]').forEach(el=>{if(u){const big=el.dataset.big==='1';el.innerHTML=imgTag(u,big,'',byId.get(id),big);el.removeAttribute('data-wait')}})}}
     catch(e){}}
   if(document.querySelector('[data-wait]'))look()},150)}
@@ -320,9 +332,17 @@ const authorLinks=m=>{const n=names(m);return (n.length?n:[m]).filter(Boolean).m
 function runs(b){if(!Array.isArray(b.r))return esc(b.x);return b.r.map(([t,s])=>/b/.test(s)?'<strong>'+esc(t)+'</strong>':esc(t)).join('')}
 function relHTML(title,list){return list.length?'<section class="rel"><h2>'+esc(title)+'</h2><div class="grid">'+list.map(cardHTML).join('')+'</div></section>':''}
 function workMates(w){const seen=new Set([w.id]),out=[];for(const n of new Set([w.maker,...names(w.maker)]))for(const x of byMaker.get(key(n))||[])if(!seen.has(x.id)){seen.add(x.id);out.push(x)}return out}
-function viewWork(w){const d=w.d,cat=w.cat;let body='';
+/* Acteurs et photos des films : acteurs.js (page Wikipédia et portrait de chaque acteur, photos libres de chaque film). */
+const commonsImg=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f).replace(/'/g,'%27')+'?width='+w;
+const initials=n=>n.split(/[\s-]+/).filter(Boolean).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+function castHTML(cast){const A=window.wkActeurs||{};
+  const L=String(cast||'').split(',').map(x=>x.replace(/\s*\(.*?\)/g,'').trim()).filter(Boolean);if(!L.length)return '';
+  return '<section class="cast" aria-label="Acteurs"><ul>'+L.map(n=>{const a=A[n]||[],u=a[0]?'https://'+a[0]+'.wikipedia.org/wiki/'+encodeURIComponent(a[1].replace(/ /g,'_')):'https://fr.wikipedia.org/w/index.php?search='+encodeURIComponent(n),i=esc(initials(n));
+    return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener" title="'+esc(n+' sur Wikipédia')+'"><span class="ci">'+(a[2]?'<img src="'+esc(commonsImg(a[2],330))+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-i="'+i+'" onerror="this.replaceWith(this.dataset.i)">':i)+'</span><span class="cn">'+esc(n)+'</span></a></li>'}).join('')+'</ul></section>'}
+const filmPic=p=>p?blocksHTML([{t:'img',v:commonsImg(p[0],960),cap:p[1]}]):'';
+function viewWork(w){const d=w.d,cat=w.cat,pics=cat==='cinema'&&(window.wkFilmPhotos||{})[w.id]||[];let body=cat==='cinema'?castHTML(d.cast):'';
   if(d.idee&&cat==='livres')body+='<p class="lead">'+esc(d.idee)+'</p>';
-  body+=sec({livres:'Résumé',peinture:'Ce que représente le tableau',cinema:'Synopsis'}[cat],P_(d.story));
+  body+=sec({livres:'Résumé',peinture:'Ce que représente le tableau',cinema:'Synopsis'}[cat],P_(d.story))+filmPic(pics[0]);
   if(cat==='livres'){
     if(Array.isArray(d.teach)&&d.teach.length)body+=sec('Ce qu’il enseigne','<ol class="teach">'+d.teach.map(t=>'<li><b>'+esc(t[0])+'</b>'+esc(t[1])+'</li>').join('')+'</ol>'+(d.tsrc?'<p class="note" style="margin-top:12px">D’après « '+esc(d.tsrc.split(' · ').slice(1).join(' · '))+' », publié sur X par '+esc(d.tsrc.split(' · ')[0])+', reformulé en français.</p>':''));
     const q=Array.isArray(d.quotes)?d.quotes:[];
@@ -332,7 +352,7 @@ function viewWork(w){const d=w.d,cat=w.cat;let body='';
   if(cat==='peinture'){body+=sec('Explication',P_(d.expl));body+=sec('Ils s’en sont inspirés',P_(d.insp))}
   if(cat==='cinema'){
     if(d.src){const b=d.srcId&&byId.get(d.srcId);body+=sec('D’après','<p>'+esc(d.src)+(b?' · <a href="#'+esc(b.id)+'">Voir la fiche du livre</a>':'')+'</p>')}
-    body+=sec('Le contexte historique',P_(d.ctx));body+=sec('Analyse',P_(d.anal));
+    body+=sec('Le contexte historique',P_(d.ctx))+(d.ctx?filmPic(pics[1]):'');body+=sec('Analyse',P_(d.anal))+(d.ctx?pics.slice(2):pics.slice(1)).map(filmPic).join('');
     const sc=Array.isArray(d.scenes)?d.scenes.filter(Boolean):[];if(sc.length)body+=sec('Passages célèbres','<ul class="scenes">'+sc.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>')}
   const pers=names(w.maker).map(n=>personOf.get(key(n))).filter(Boolean);
   if(pers.length)body+='<h2>À lire aussi</h2><div class="ilinks">'+pers.map(x=>'<a href="#'+esc(x.id)+'">Fiche de '+esc(x.title)+'</a>').join('')+'</div>';

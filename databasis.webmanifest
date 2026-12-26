@@ -4,7 +4,7 @@
   "description": "La base des sets de flashcards et de vidéos des applis Ourodoris",
   "lang": "fr",
   "start_url": "./databasis/",
-  "scope": "./databasis/",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#EEF1F5",
   "theme_color": "#3B4A61",

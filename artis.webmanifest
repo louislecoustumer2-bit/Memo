@@ -4,7 +4,7 @@
   "description": "Vidéos, classements et avis sur les films, livres et tableaux",
   "lang": "fr",
   "start_url": "./artis/",
-  "scope": "./artis/",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#EFF8FF",
   "theme_color": "#00A8E1",

@@ -4,7 +4,7 @@
   "description": "La base de fiches d’Ourodoris : personnes, livres, tableaux et films",
   "lang": "fr",
   "start_url": "./wikipedis/",
-  "scope": "./wikipedis/",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#FAF6EF",
   "theme_color": "#4A3426",
