@@ -1456,8 +1456,17 @@ const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9
 /* ===== Stockage local (navigateur) ===== */
 const IDB={db:null,
   open(){return new Promise((res,rej)=>{try{const r=indexedDB.open(appKey('memo-flashcards'),1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'))}catch(e){rej(e)}})},
-  get(k){return new Promise((res,rej)=>{try{const q=this.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}})},
-  set(k,v){return new Promise((res,rej)=>{try{const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}catch(e){rej(e)}})}
+  raw(k){return new Promise((res,rej)=>{try{const q=this.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}})},
+  put(k,v){return new Promise((res,rej)=>{try{const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}catch(e){rej(e)}})},
+  /* Sur iPhone, le stockage d'une appli installée peut s'ouvrir sans jamais répondre. On le vérifie au départ, on le rouvre une fois,
+     puis on s'en passe : l'appli démarre quand même et relit tout depuis le compte. Rien n'est alors écrit par-dessus les données locales. */
+  async start(){for(let i=0;i<2;i++){let d=null;const p=this.open();
+      try{d=this.db=await withTimeout(p,3000);await withTimeout(this.raw('sync'),3000);return true}
+      catch(e){this.db=null;if(e&&e.message==='timeout')this.stuck=true;if(d)try{d.close()}catch(x){}else p.then(x=>x.close()).catch(()=>{})}}
+    return false},
+  // Une lecture restée sans réponse : le stockage est mis de côté jusqu'à la prochaine ouverture, pour ne pas mélanger données lues et données manquantes.
+  async get(k){try{return await withTimeout(this.raw(k),30000)}catch(e){if(e&&e.message==='timeout'){this.stuck=true;this.db=null;sys.persist=false}throw e}},
+  set(k,v){return withTimeout(this.put(k,v),30000)}
 };
 /* Langue d'un set (Languis) : en = anglais, es = espagnol, xx = autre ; vide = devinée d'après le titre. */
 const okLang=v=>typeof v==='string'&&/^(en|es|xx)$/.test(v)?v:'';
@@ -1495,7 +1504,7 @@ function upgrade(raw){
   return out;
 }
 const L={st:{v:2,decks:[]},t:0,
-  async load(){let raw=null;try{IDB.db=await withTimeout(IDB.open(),4000);raw=await withTimeout(IDB.get('state'),4000)}catch(e){if(!IDB.db)sys.persist=false}this.st=upgrade(raw)},
+  async load(){let raw=null;try{if(await IDB.start())raw=await IDB.get('state');else sys.persist=false}catch(e){if(!IDB.db)sys.persist=false}this.st=upgrade(raw)},
   model(){const decks=[],cards=[];for(const d of this.st.decks){decks.push({id:d.id,title:d.title,desc:d.desc,created:d.created,touched:d.touched,lang:d.lang||'',access:d.access});d.cards.forEach((c,i)=>cards.push(card(c,c.id,d.id,null,i)))}setModel(decks,cards)},
   save(){if(this.t)return;this.t=setTimeout(()=>{this.t=0;this.flush()},0)},
   async flush(){if(this.t){clearTimeout(this.t);this.t=0}if(mode!=='local')return;if(!IDB.db){sys.persist=false;paintBanner();return}try{await IDB.set('state',this.st)}catch(e){sys.persist=false;paintBanner()}},
@@ -1651,6 +1660,7 @@ function paintSync(){const s=$('#sync');let t='',c='',tip='';
 function paintBanner(){let h='';
   if(mode==='db'&&sys.dead)h='<p class="banner warn" role="alert">La sauvegarde de ton compte ne répond plus : tes prochaines modifications ne seront pas enregistrées. Exporte en CSV ce que tu veux garder.</p>';
   else if(mode==='db'&&sys.stale)h='<p class="banner" role="status">'+(sys.ready?'Ces sets ne sont peut-être pas à jour : ta sauvegarde tarde à répondre.':'Tes sets ne sont pas encore joignables. Ils s’afficheront dès que ta sauvegarde répondra.')+'</p>';
+  else if(mode==='local'&&!sys.persist&&IDB.stuck)h='<p class="banner warn" role="status">Le stockage de cet appareil ne répond pas pour le moment. Une fois connecté, tes sets se chargent depuis ton compte et tes changements y sont enregistrés. Pour réessayer, ferme complètement l’appli puis rouvre-la.</p>';
   else if(mode==='local'&&!sys.persist)h='<p class="banner warn" role="alert">Ce navigateur n’autorise pas l’enregistrement : tes sets disparaîtront à la fermeture de la page. Exporte-les en CSV avant de partir.</p>';
     $('#banner').innerHTML=h}
 const dis=()=>sys.writable?'':' disabled';
@@ -2778,7 +2788,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-25r';
+const MEMO_V='2026-12-25s';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -2828,7 +2838,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
   signIn(){if(!this.sb)return;
     try{sessionStorage.setItem('lr-oauth',appId+'|'+Date.now())}
     catch(e){if(hasReels){toast('Utilise le code par e-mail pour te connecter.');return}}
-    this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('./',document.baseURI).href,queryParams:{prompt:'select_account'}}}).then(r=>{if(r&&r.error)toast('Connexion Google impossible : '+r.error.message)}).catch(()=>toast('Connexion Google impossible pour le moment.'))},
+    this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('./'+appId+'/',document.baseURI).href,queryParams:{prompt:'select_account'}}}).then(r=>{if(r&&r.error)toast('Connexion Google impossible : '+r.error.message)}).catch(()=>toast('Connexion Google impossible pour le moment.'))},
   async signOut(){if(!this.sb)return;try{await this.sb.auth.signOut({scope:'local'})}catch(e){}this.user=null;this.lcApproved=false;this.lcAsked=false;Object.assign(this.meta,this.blank());this.saveMeta();if(!hasReels)for(const h of this.hooks)try{h.reset()}catch(e){}this.state='out';this.paint()},
   async run(){
     if(!this.user||!this.sb||!this.meta)return;if(this.busy){this.again=true;return}
@@ -2848,7 +2858,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
       if(e&&(e.status===401||/JWT|refresh token/i.test(this.err))){try{const r=await this.sb.auth.getSession();if(!r||!r.data||!r.data.session){this.user=null;this.state='out'}}catch(x){}}}
     finally{this.busy=false;this.saveMeta();this.paint();if(this.state==='ok')setTimeout(()=>ImgFix.kick(),3000);if(this.again){this.again=false;this.soon(200)}else if(this.state==='error')this.soon(30000)}},
   // Sets de flashcards : Memoris et Languis partagent les tables decks et cards, chaque ligne porte son appli.
-  async cardsRun(){const m=this.meta;await L.flush();
+  async cardsRun(){const m=this.meta;await withTimeout(L.flush(),5000).catch(()=>{});
     if(this.linking||this.relink||(isLanguis&&!m.dk)){await this.pull(true);this.linking=false;this.relink=false;m.dk=1;m.v=2}
     await this.push();await this.pull(false)},
   // Un set de Languis qui porterait l'identifiant d'un set de Memoris reçoit un nouvel identifiant avant l'envoi.
@@ -3058,7 +3068,7 @@ function vUpgrade(raw){const out={v:1,sets:[],clips:[]};if(!isObj(raw))return ou
   return out}
 
 var V={st:{v:1,sets:[],clips:[]},ready:false,
-  async load(){let raw=null;try{if(IDB.db)raw=await withTimeout(IDB.get('videos'),4000)}catch(e){}this.st=vUpgrade(raw);await VC.load();await VSync.loadMeta();this.ready=true;this.model(true)},
+  async load(){let raw=null;try{if(IDB.db)raw=await IDB.get('videos')}catch(e){}this.st=vUpgrade(raw);await VC.load();await VSync.loadMeta();this.ready=true;this.model(true)},
   save(){clearTimeout(this.t);this.t=setTimeout(()=>{this.t=0;try{if(IDB.db)IDB.set('videos',this.st)}catch(e){}},0)},
   set(id){return this.st.sets.find(s=>s.id===id)||null},
   clip(id){return this.st.clips.find(c=>c.id===id)||null},
@@ -4459,7 +4469,7 @@ const aTitle=a=>a.title||'Sans titre';
 const aDate=t=>{try{return new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
 var AM={list:[],byId:new Map()};
 var A={st:{v:1,arts:[]},ready:false,draft:null,
-  async load(){let raw=null;try{if(IDB.db)raw=await withTimeout(IDB.get('articles'),4000)}catch(e){}const out=[],ids=new Set();
+  async load(){let raw=null;try{if(IDB.db)raw=await IDB.get('articles')}catch(e){}const out=[],ids=new Set();
     if(isObj(raw)&&Array.isArray(raw.arts))for(const x of raw.arts){const n=isObj(x)&&!ids.has(x.id)?aArt(x,x.id):null;if(n){ids.add(n.id);out.push(n)}}
     const gone=isObj(raw)&&Array.isArray(raw.gone)?raw.gone.filter(okId).slice(0,5000):[];
     this.st={v:1,arts:out,gone};await ASync.loadMeta();this.ready=true;this.model(true);if(isMemoris)WK.load();

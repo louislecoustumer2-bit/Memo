@@ -563,7 +563,7 @@ const Cloud={sb:null,user:null,state:'off',err:'',busy:false,again:false,t:0,las
    if(e&&(e.status===401||/JWT|refresh token/i.test(this.err))){try{const r=await this.sb.auth.getSession();if(!r?.data?.session){this.user=null;this.state='out'}}catch{}}}
   finally{this.busy=false;this.paint();if(this.again){this.again=false;this.soon(300)}else if(this.state==='error')this.soon(30000)}},
  signIn(){if(!this.sb)return;try{sessionStorage.setItem('lr-oauth','cookis|'+Date.now())}catch{}
-  this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('./',document.baseURI).href,queryParams:{prompt:'select_account'}}}).then(r=>{if(r&&r.error)note('Connexion Google impossible : '+r.error.message)}).catch(()=>note('Connexion Google impossible pour le moment.'))},
+  this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('./cookis/',document.baseURI).href,queryParams:{prompt:'select_account'}}}).then(r=>{if(r&&r.error)note('Connexion Google impossible : '+r.error.message)}).catch(()=>note('Connexion Google impossible pour le moment.'))},
  async signOut(){if(!this.sb)return;try{await this.sb.auth.signOut({scope:'local'})}catch{}this.user=null;this.setMeta({});this.state='out';this.paint()},
  paint(){const b=$('#acct');if(b){b.dataset.s=this.user?this.state:'out';b.title=this.user?'Synchronisation : '+this.label():'Se connecter pour synchroniser';b.setAttribute('aria-label',b.title)}
   if($('#account').open)acctPaint()},
