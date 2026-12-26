@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Géographis</title>
+<meta name="description" content="La carte du monde des articles de Wikipedis : lieux de naissance, grandes dates, inventions, animaux, livres, tableaux et films.">
+<meta name="theme-color" content="#0E6A74">
+<meta name="apple-mobile-web-app-title" content="Géographis">
+<link rel="manifest" href="../geographis.webmanifest">
+<link rel="icon" href="../geographis.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../geographis-180.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#16292D;--muted:#53686C;--line:#D5DFDF;--paper:#fff;--soft:#EEF4F3;--accent:#0E6A74;--sea:#CFE2E6;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:Georgia,"Iowan Old Style","Times New Roman",serif;--safe-t:env(safe-area-inset-top);--safe-b:env(safe-area-inset-bottom)}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--sea);color:var(--ink);font:16px/1.45 var(--sans);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #0E8A94;outline-offset:2px}
+#map{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block;outline:0;-webkit-user-select:none;user-select:none}
+#map.drag{cursor:grabbing}#map.hit{cursor:pointer}
+/* Barre du haut */
+.top{position:fixed;z-index:5;left:0;right:0;top:0;padding:max(10px,var(--safe-t)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.top>*{pointer-events:auto}
+.bar{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:18px;padding:6px 8px;box-shadow:0 4px 18px #16292d26;width:min(100%,560px)}
+.home{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);flex:none}
+.home:hover{background:var(--soft)}
+.home svg{width:21px;height:21px}
+.brand{display:flex;align-items:center;gap:9px;flex:none}
+.brand img{width:34px;height:34px;display:block}
+.brand b{font-weight:800;font-size:1.25rem;letter-spacing:-.04em}
+.q{flex:1;min-width:0;border:0;border-radius:12px;background:var(--soft);padding:10px 12px;font-size:1rem}
+.q::placeholder{color:var(--muted)}
+.q:focus{outline:2px solid #0E8A94;outline-offset:0}
+.res{background:var(--paper);border-radius:16px;box-shadow:0 10px 30px #16292d33;width:min(100%,560px);max-height:min(60vh,460px);overflow:auto;padding:6px}
+.res button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:8px 10px;min-height:46px}
+.res button:hover,.res button:focus-visible{background:var(--soft)}
+.res b{display:block;font-weight:700;line-height:1.25}.res small{color:var(--muted)}
+.res p{margin:0;padding:12px;color:var(--muted)}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px 10px;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;border:0;background:var(--paper);border-radius:999px;padding:0 13px 0 9px;min-height:38px;font-weight:650;font-size:.92rem;box-shadow:0 2px 8px #16292d24;color:var(--muted)}
+.chip[aria-pressed="true"]{color:var(--ink)}
+.chip[aria-pressed="false"]{background:#F5F8F8;box-shadow:0 1px 4px #16292d1a}
+.chip[aria-pressed="false"] .dot{opacity:.35}
+.chip.all{padding:0 14px}.chip.all[aria-pressed="true"]{background:var(--ink);color:#fff}
+.dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--c);color:#fff}
+.dot svg{width:14px;height:14px}
+/* Boutons de zoom */
+.zoom{position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right));bottom:calc(max(16px,var(--safe-b)) + var(--sheet,0px));display:grid;border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 4px 16px #16292d2e;transition:bottom .25s}
+.zoom button{width:46px;height:46px;border:0;background:none;display:grid;place-items:center}
+.zoom button+button{border-top:1px solid var(--line)}
+.zoom button:hover{background:var(--soft)}.zoom svg{width:21px;height:21px}
+.hint{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:max(20px,var(--safe-b));background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.hint.off{opacity:0}
+/* Panneau : à gauche sur grand écran, en bas sur téléphone */
+.panel{position:fixed;z-index:6;left:max(12px,env(safe-area-inset-left));top:calc(max(10px,var(--safe-t)) + 112px);max-height:calc(100vh - 134px - var(--safe-t) - var(--safe-b));max-height:calc(100dvh - 134px - var(--safe-t) - var(--safe-b));width:388px;background:var(--paper);border-radius:20px;box-shadow:0 12px 40px #16292d38;display:flex;flex-direction:column;overflow:hidden}
+.ph{display:flex;align-items:flex-start;gap:10px;padding:16px 12px 10px 18px}
+.ph h2{margin:0;font:700 1.55rem/1.15 var(--serif);letter-spacing:-.01em;overflow-wrap:anywhere}
+.ph p{margin:3px 0 0;color:var(--muted);font-size:.92rem}
+.ph>div{flex:1;min-width:0}
+.x{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.x svg{width:19px;height:19px}
+.grab{display:none}
+.pb{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 12px 16px;flex:1}
+.sec{margin:12px 6px 4px;display:flex;align-items:center;gap:8px;font-size:1rem;font-weight:750}
+.sec span:last-child{color:var(--muted);font-weight:600}
+.it{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;border-radius:14px;padding:7px 6px}
+.it:hover,.it:focus-visible{background:var(--soft)}
+.th{width:58px;height:66px;border-radius:10px;overflow:hidden;flex:none;background:var(--c);color:#fff;display:grid;place-items:center}
+.th img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.th svg{width:26px;height:26px}
+.it b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;line-height:1.25}
+.it small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:.86rem;line-height:1.35}
+.it>span:last-child{min-width:0}
+.more{display:block;width:calc(100% - 12px);margin:4px 6px 8px;border:1px solid var(--line);background:none;border-radius:12px;padding:10px;font-weight:650;color:var(--accent)}
+.more:hover{background:var(--soft)}
+.one{padding:0 6px 4px}
+.one .big{width:100%;max-height:250px;border-radius:14px;overflow:hidden;background:var(--soft);display:grid;place-items:center;margin:0 0 12px}
+.one .big img{width:100%;max-height:250px;object-fit:contain;display:block}
+.one .where{display:flex;gap:9px;margin:0 0 14px;color:var(--ink)}
+.one .where svg{width:20px;height:20px;flex:none;color:var(--accent);margin-top:2px}
+.one .where small{display:block;color:var(--muted)}
+.go{width:100%;border:0;border-radius:14px;background:var(--accent);color:#fff;font-weight:700;font-size:1.03rem;padding:13px}
+.go:hover{background:#0B5660}
+.go2{width:100%;border:0;background:none;color:var(--accent);font-weight:650;padding:12px 6px 4px}
+.none{color:var(--muted);padding:6px 6px 10px;margin:0}
+/* Lecture d'un article par-dessus la carte */
+.read{position:fixed;inset:0;z-index:20;background:#FAF6EF;display:flex;flex-direction:column}
+.rb{display:flex;align-items:center;gap:10px;background:var(--accent);color:#fff;padding:max(8px,var(--safe-t)) max(12px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}
+.rb button{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:12px;background:#ffffff24;color:#fff;font-weight:700;padding:0 14px 0 10px;min-height:42px;flex:none}
+.rb button:hover{background:#ffffff3d}.rb svg{width:20px;height:20px}
+.rb button:focus-visible{outline-color:#fff}
+.rb span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.rf{position:relative;flex:1}
+.rf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rf p{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:#6F6055}
+.err{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:30px;z-index:3}
+@media(max-width:760px){
+  .brand b{display:none}
+  .panel{left:0;right:0;bottom:0;top:auto;width:auto;max-height:none;height:var(--h,48vh);height:var(--h,48dvh);border-radius:20px 20px 0 0;padding-bottom:var(--safe-b);transition:height .25s}
+  .panel.full{--h:86vh}
+  .grab{display:block;border:0;background:none;width:100%;height:24px;flex:none;padding:0;touch-action:none}
+  .grab::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:#B9C8C9;margin:0 auto}
+  .ph{padding:0 12px 8px 18px}
+  .one .big,.one .big img{max-height:120px}
+  .hint{font-size:.86rem}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .panel{left:max(12px,env(safe-area-inset-left));right:auto;width:340px;top:calc(max(6px,var(--safe-t)) + 60px);bottom:auto;max-height:calc(100dvh - 74px);height:auto;border-radius:18px}
+  .grab{display:none}.ph{padding-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.panel,.zoom,.hint{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="map" tabindex="0" role="application" aria-label="Carte du monde. Flèches pour se déplacer, plus et moins pour zoomer. La recherche donne accès à tous les pays et articles."></canvas>
+<header class="top">
+  <div class="bar">
+    <a class="home" href="../ourodoris/" aria-label="Retour à l’accueil d’Ourodoris" title="Ourodoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></a>
+    <div class="brand"><img src="../geographis.svg" alt=""><b>Géographis</b></div>
+    <input class="q" id="q" type="search" placeholder="Pays, personne, animal…" aria-label="Chercher un pays ou un article" autocomplete="off" enterkeyhint="search">
+  </div>
+  <div class="res" id="res" hidden></div>
+  <div class="chips" id="chips" role="group" aria-label="Sortes d’articles à montrer"></div>
+</header>
+<div class="zoom"><button id="zin" aria-label="Zoomer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" aria-label="Dézoomer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button id="zall" aria-label="Voir le monde entier" title="Voir le monde entier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg></button></div>
+<div class="hint" id="hint">Touche un pays ou un point</div>
+<section class="panel" id="panel" aria-labelledby="pt" hidden></section>
+<section class="read" id="read" role="dialog" aria-modal="true" aria-label="Article de Wikipedis" hidden><div class="rb"><button id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>Carte</button><span id="rt"></span></div><div class="rf" id="rf"><p>Ouverture de l’article…</p></div></section>
+<script src="donnees.js"></script>
+<script src="carte.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});</script>
+</body>
+</html>

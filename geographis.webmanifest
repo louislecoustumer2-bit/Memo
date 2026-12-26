@@ -1,0 +1,35 @@
+{
+  "name": "Géographis",
+  "short_name": "Géographis",
+  "description": "La carte du monde des articles de Wikipedis",
+  "lang": "fr",
+  "start_url": "./geographis/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#CFE2E6",
+  "theme_color": "#0E6A74",
+  "icons": [
+    {
+      "src": "geographis-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "geographis-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "geographis-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "geographis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "./geographis/"
+}

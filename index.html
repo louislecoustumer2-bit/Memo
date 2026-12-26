@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ourodoris</title>
-<meta name="description" content="Ouvre Memoris, Languis, Artis, Cookis ou Wikipedis.">
+<meta name="description" content="Ouvre Memoris, Languis, Artis, Cookis, Wikipedis ou Géographis.">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-title" content="Ourodoris">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -57,6 +57,7 @@ a{
 .cookis{--ink:#71331e;--tint:#fae3d3ef;--color:#a74730;--arrow:white}
 .artis{--ink:#073c65;--tint:#ddf0fcef;--color:#00a8e1;--arrow:#032b47}
 .wikipedis{--ink:#3a281d;--tint:#f5ecdfef;--color:#4a3426;--arrow:white}
+.geographis{--ink:#0b4b54;--tint:#d9eff0ef;--color:#0e6a74;--arrow:white}
 .databasis{--ink:#1f2a3b;--tint:#e6ebf2ef;--color:#3b4a61;--arrow:white}
 nav a.wide.half{grid-column:span 2}
 /* Wikipedis : la base commune, en bandeau sous les quatre applis */
@@ -131,7 +132,8 @@ dialog#inst::backdrop{background:#000a}
   <a class="artis" href="./artis/"><img src="artis.svg" alt=""><span>Artis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="cookis" href="./cookis/"><img src="cookis.svg" alt=""><span>Cookis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="wikipedis wide half" href="./wikipedis/"><img src="wikipedis.svg" alt=""><span><span class="wt"><b>Wikipedis</b><small>La base commune : personnes, livres, tableaux et films</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
-  <a class="databasis wide half" href="./databasis/"><img src="databasis.svg" alt=""><span><span class="wt"><b>Databasis</b><small>Les sets de flashcards et de vidéos, et les applis qui les montrent</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="geographis wide half" href="./geographis/"><img src="geographis.svg" alt=""><span><span class="wt"><b>Géographis</b><small>La carte du monde des articles de Wikipedis</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="databasis wide" href="./databasis/"><img src="databasis.svg" alt=""><span><span class="wt"><b>Databasis</b><small>Les sets de flashcards et de vidéos, et les applis qui les montrent</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </nav>
 <button class="inst-open" type="button" id="inst-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>Installer les applis</button>
 </main>
@@ -146,8 +148,9 @@ dialog#inst::backdrop{background:#000a}
 <div class="irow"><img src="artis.svg" alt=""><div><b>Artis</b><small>Films, livres et tableaux</small></div><button type="button" data-go="./artis/">Ouvrir</button></div>
 <div class="irow"><img src="cookis.svg" alt=""><div><b>Cookis</b><small>Recettes et liste de courses</small></div><button type="button" data-go="./cookis/">Ouvrir</button></div>
 <div class="irow"><img src="wikipedis.svg" alt=""><div><b>Wikipedis</b><small>La base de fiches commune aux applis</small></div><button type="button" data-go="./wikipedis/">Ouvrir</button></div>
+<div class="irow"><img src="geographis.svg" alt=""><div><b>Géographis</b><small>La carte du monde des articles</small></div><button type="button" data-go="./geographis/">Ouvrir</button></div>
 <div class="irow"><img src="databasis.svg" alt=""><div><b>Databasis</b><small>La base des sets de flashcards et de vidéos</small></div><button type="button" data-go="./databasis/">Ouvrir</button></div>
-<div class="irow"><img src="icon.svg" alt=""><div><b>Ourodoris</b><small>Cette page d’accueil, qui ouvre les applis, Wikipedis et Databasis</small></div><button type="button" data-go="./ourodoris/">Ouvrir</button><button type="button" class="primary" id="inst-hub" hidden>Installer</button></div>
+<div class="irow"><img src="icon.svg" alt=""><div><b>Ourodoris</b><small>Cette page d’accueil, qui ouvre les applis, Wikipedis, Géographis et Databasis</small></div><button type="button" data-go="./ourodoris/">Ouvrir</button><button type="button" class="primary" id="inst-hub" hidden>Installer</button></div>
 </div>
 <p id="inst-note" hidden>Sur iPhone, chaque appli installée garde ses données à part : connecte-toi avec Google dans chacune pour tout retrouver.</p>
 <div class="row"><button type="button" class="primary" id="inst-close">Fermer</button></div>
