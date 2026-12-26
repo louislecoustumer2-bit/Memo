@@ -43,7 +43,7 @@ main{
 h1{display:flex;align-items:center;gap:.22em;margin:0;font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1;font-weight:800;letter-spacing:-.05em;text-shadow:0 2px 18px #000c}
 h1 svg,h1 .logo{width:1em;height:1em;filter:drop-shadow(0 3px 6px #101e2438)}
 h1 .logo{min-height:0;border-radius:.22em;object-fit:contain}
-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:clamp(12px,1.5vw,20px);width:min(100%,960px)}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:clamp(12px,1.5vw,20px);width:min(100%,960px)}
 a{
   display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:10px;
   min-width:0;height:clamp(130px,21vh,176px);padding:14px clamp(14px,1.5vw,22px) 18px;
@@ -59,8 +59,7 @@ a{
 .wikipedis{--ink:#3a281d;--tint:#f5ecdfef;--color:#4a3426;--arrow:white}
 .geographis{--ink:#0b4b54;--tint:#d9eff0ef;--color:#0e6a74;--arrow:white}
 .databasis{--ink:#1f2a3b;--tint:#e6ebf2ef;--color:#3b4a61;--arrow:white}
-nav a.wide.half{grid-column:span 2}
-/* Wikipedis : la base commune, en bandeau sous les quatre applis */
+/* Databasis : la base des sets, en bandeau sous les six applis */
 nav a.wide{grid-column:1/-1;height:auto;grid-template-rows:none;grid-template-columns:auto minmax(0,1fr);justify-items:stretch;gap:16px;padding:12px 20px 12px 14px;border-radius:20px}
 nav a.wide img{width:58px;height:58px}
 nav a.wide span{flex-wrap:nowrap}
@@ -88,9 +87,9 @@ a:active{transform:scale(.97)}
 @media (orientation:landscape) and (max-height:540px){
   main{gap:12px;padding-block:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom))}
   h1{font-size:clamp(1.6rem,8vh,2.3rem)}
-  nav{grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px;gap:10px}
+  nav{grid-template-columns:repeat(6,minmax(0,1fr));max-width:860px;gap:10px}
   a{height:clamp(78px,26vh,120px);padding:6px 9px 9px;gap:4px;border-radius:16px}
-  span{justify-content:center;font-size:clamp(.9rem,2.4vw,1.2rem)}
+  span{justify-content:center;font-size:clamp(.8rem,2vw,1.1rem)}
   span svg{display:none}
   nav a.wide{padding:6px 12px 6px 8px}
   nav a.wide img{width:38px;height:38px}
@@ -131,8 +130,8 @@ dialog#inst::backdrop{background:#000a}
   <a class="languis" href="./languis/"><img src="languis.svg" alt=""><span>Languis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="artis" href="./artis/"><img src="artis.svg" alt=""><span>Artis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="cookis" href="./cookis/"><img src="cookis.svg" alt=""><span>Cookis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
-  <a class="wikipedis wide half" href="./wikipedis/"><img src="wikipedis.svg" alt=""><span><span class="wt"><b>Wikipedis</b><small>La base commune : personnes, livres, tableaux et films</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
-  <a class="geographis wide half" href="./geographis/"><img src="geographis.svg" alt=""><span><span class="wt"><b>Géographis</b><small>La carte du monde des articles de Wikipedis</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="geographis" href="./geographis/"><img src="geographis.svg" alt=""><span>Géographis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="wikipedis" href="./wikipedis/"><img src="wikipedis.svg" alt=""><span>Wikipedis<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="databasis wide" href="./databasis/"><img src="databasis.svg" alt=""><span><span class="wt"><b>Databasis</b><small>Les sets de flashcards et de vidéos, et les applis qui les montrent</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </nav>
 <button class="inst-open" type="button" id="inst-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>Installer les applis</button>
