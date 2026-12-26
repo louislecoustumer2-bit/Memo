@@ -167,6 +167,7 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 </div></header>
 <main id="main"><p class="empty">Chargement de Wikipedis…</p></main>
 <script src="personnes.js"></script>
+<script src="portraits.js"></script>
 <script src="dates.js"></script>
 <script src="oeuvres.js"></script>
 <script src="notes.js"></script>
@@ -210,137 +211,8 @@ const isUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>\\`]+$/.test(u);
 const small=u=>u.replace(/\/(\d{2,4})px-/,'/500px-').replace(/([?&]width=)\d+/,'$1500').replace(/(covers\.openlibrary\.org\/b\/id\/\d+)-L\.jpg$/,'$1-M.jpg');
 /* Image refusée : on essaie l'image en grand, puis on affiche l'illustration de la fiche. */
 window.wkImgErr=im=>{const f=im.dataset.full;if(f&&im.getAttribute('src')!==f){im.src=f;return}if(originalPortrait(im)){im.dataset.full=im.src;return}im.outerHTML=im.dataset.ph};
-// Les portraits sont distincts des illustrations des textes, y compris après régénération de personnes.js.
-const portraits={
-  'philo-nietzsche':{file:'nietzsche'},
-  'philo-taleb':{file:'taleb',cap:'Nassim Nicholas Taleb en 2013. Photo de Joe Loong, recadrée.',src:'https://commons.wikimedia.org/wiki/File:Nassim_Nicholas_Taleb_2013_(cropped).jpg',license:'2.0'},
-  'philo-marc-aurele':{file:'marc-aurele',license:'4.0'},
-  'philo-seneque':{file:'seneque',license:'3.0'},
-  'philo-schopenhauer':{file:'schopenhauer'},
-  'philo-camus':{file:'camus',cap:'Albert Camus avant 1958. Photographe inconnu, archives du prix Nobel.',src:'https://commons.wikimedia.org/wiki/File:Camus3.jpg'},
-  'philo-jung':{file:'jung',cap:'Carl Gustav Jung à Zurich vers 1909. Photographe inconnu.',src:'https://commons.wikimedia.org/wiki/File:Jung_1910-cropped.jpg'},
-  'philo-epictete':{file:'epictete'},
-  'philo-machiavel':{file:'machiavel'},
-  'philo-kierkegaard':{file:'kierkegaard'}
-};
-// Chemins des fichiers Wikimedia Commons, indexés par identifiant de fiche.
-const commonsPeople={
-  "pers-saint-exupery": "7/72/Antoine_de_Saint-Euxpery_%281920%29.jpg",
-  "pers-hemingway": "2/28/ErnestHemingway.jpg",
-  "pers-jules-verne": "7/77/F%C3%A9lix_Nadar_1820-1910_portraits_Jules_Verne.jpg",
-  "pers-sartre": "7/77/Flickr_-_Government_Press_Office_%28GPO%29_-_Jean_Paul_Sartre_and_Simone_De_Beauvoir_welcomed_by_Avraham_Shlonsky_and_Leah_Goldberg_%28cropped%29.jpg",
-  "pers-garcia-marquez": "0/0f/Gabriel_Garcia_Marquez.jpg",
-  "pers-wilde": "0/0e/Oscar_Wilde_%281854-1900%29_1889%2C_May_23._Picture_by_W._and_D._Downey.jpg",
-  "pers-kafka": "2/26/Franz_Kafka%2C_1923.jpg",
-  "pers-duras": "1/12/Identite-Duras-1960-Sacem.png",
-  "pers-conan-doyle": "b/bb/Conan_doyle.jpg",
-  "pers-steinbeck": "d/d7/John_Steinbeck_1939_%28cropped%29.jpg",
-  "pers-zweig": "4/4e/Stefan_Zweig2.png",
-  "pers-jack-london": "2/2d/Jack_London_young.jpg",
-  "pers-garcia-lorca": "2/22/Federico_Garc%C3%ADa_Lorca._Huerta_de_San_Vicente%2C_Granada.jpg",
-  "pers-joyce": "e/e3/James_Joyce_in_Paris.jpg",
-  "pers-twain": "8/89/Mark_Twain_Sarony.jpg",
-  "pers-orwell": "7/7e/George_Orwell_press_photo.jpg",
-  "pers-tolkien": "d/d4/J._R._R._Tolkien%2C_ca._1925.jpg",
-  "pers-beauvoir": "c/c1/Simone_de_Beauvoir2.png",
-  "pers-yourcenar": "1/15/Marguerite_Yourcenar-Bailleul-1982.10.04.Bernhard_De_Grendel_%2811%29.jpg",
-  "pers-woolf": "a/a6/Virginia_Woolf_1927.jpg",
-  "pers-christie": "f/f7/Agatha_Christie_in_Nederland_%28detectiveschrijfster%29%2C_bij_aankomst_op_Schiphol_me%2C_Bestanddeelnr_916-8898_%28cropped%29.jpg",
-  "pers-borges": "8/89/Jorge_Luis_Borges_1951%2C_by_Grete_Stern_%28full%29.jpg",
-  "pers-celine": "c/c0/L.-F._C%C3%A9line.jpg",
-  "pers-boris-vian": "f/fd/Boris_Vian.jpg",
-  "pers-huxley": "9/91/Aldous_Huxley_-_photo_Henri_Manuel.jpg",
-  "pers-fitzgerald": "8/85/Carl_van_Vechten_-_Francis_Scott_Fitzgerald_1937_Detail.jpg",
-  "pers-bram-stoker": "7/79/Bram_Stoker_photogravure_by_Downey_%28cropped%29.jpg",
-  "pers-hesse": "c/c1/Hermann_Hesse_1927_Photo_Gret_Widmann.jpg",
-  "pers-thomas-mann": "9/92/Thomas_Mann_1937.jpg",
-  "pers-kundera": "8/87/Milan_Kundera_redux.jpg",
-  "pers-murakami": "e/eb/Murakami_Haruki_%282009%29.jpg",
-  "pers-stephen-king": "2/24/Stephen_King_at_the_2024_Toronto_International_Film_Festival_2_%28cropped%29.jpg",
-  "pers-vargas-llosa": "b/bf/Mario_Vargas_Llosa_%28crop_2%29.jpg",
-  "pers-coelho": "3/3a/Paulo_Coelho_2013-10-01_001.jpg",
-  "pers-pagnol": "7/79/Pagnol_Harcourt_1948.jpg",
-  "pers-giono": "7/74/Jean_Giono.jpg",
-  "pers-lewis-carroll": "f/fb/LewisCarrollSelfPhoto.jpg",
-  "pers-picasso": "9/98/Pablo_picasso_1.jpg",
-  "pers-dali": "2/24/Salvador_Dal%C3%AD_1939.jpg",
-  "pers-magritte": "f/f4/Portrait_en_buste_du_peintre_surr%C3%A9aliste_Ren%C3%A9_Magritte_%281898-1967%29_le_18_octobre_1961_devant_une_de_ses_toiles%2C_PH19994.jpg",
-  "pers-klimt": "d/d8/Klimt.jpg",
-  "pers-frida-kahlo": "0/06/Frida_Kahlo%2C_by_Guillermo_Kahlo.jpg",
-  "pers-pollock": "6/6d/Jackson_Pollock_by_Hans_Namuth.jpg",
-  "pers-seurat": "7/76/Georges_Seurat_1888.jpg",
-  "pers-kandinsky": "a/af/Kandinsky_-_Vassily_Kandinsky_by_Adolf_Elnain_Photo_credits_-_Georges_Meguerditchian.jpg",
-  "pers-la-tour": "1/12/La_Tour.jpg",
-  "pers-warhol": "c/cf/Andy_Warhol_at_the_Jewish_Museum%2C_gtfy.00025.jpg",
-  "pers-chagall": "5/54/Shagal_Choumoff.jpg",
-  "pers-lichtenstein": "c/c3/Roy_Lichtenstein_%281967%29.jpg",
-  "pers-de-chirico": "e/e4/Giorgio_de_Chirico_%28portrait%29.jpg",
-  "hist-clisthene": "3/36/Cleisthenes.jpg",
-  "hist-jules-cesar": "6/62/Retrato_de_Julio_C%C3%A9sar_%2826724093101%29_%28cropped%29.jpg",
-  "hist-auguste": "0/04/Glyptothek_M%C3%BCnchen_%E2%80%93_18.04.2022_%E2%80%93_Augustus_Bevilacqua_%284%29.jpg",
-  "hist-cleopatre": "3/3e/Kleopatra-VII.-Altes-Museum-Berlin1.jpg",
-  "hist-constantin": "3/34/Constantine_I_the_Great.jpg",
-  "hist-attila": "1/14/Eugene_Ferdinand_Victor_Delacroix_Attila_fragment.jpg",
-  "hist-mahomet": "9/98/Mohammed.jpg",
-  "hist-charles-le-chauve": "7/79/%D0%9A%D0%B0%D1%80%D0%BB_%D0%9B%D1%8B%D1%81%D1%8B%D0%B9.jpg",
-  "hist-guillaume": "a/a8/Bayeux_Tapestry_William.jpg",
-  "hist-marco-polo": "3/3d/Marco_Polo_-_costume_tartare.jpg",
-  "hist-jean-sans-terre": "c/cc/BL_MS_Royal_14_C_VII_f.9_%28John%29.jpg",
-  "hist-clement-vi": "4/4a/01_Cl%C3%A9ment_VI_%28Fresque_de_la_chapelle_Saint-Martial_du_palais_des_papes%29.jpg",
-  "hist-schoelcher": "6/64/Victor_Sch%C5%93lcher_-_Galerie_contemporaine_-_%C3%89tienne_Carjat_%28cropped%29.jpg",
-  "hist-gambetta": "8/8e/Gambetta_par_%C3%89tienne_Carjat_%28photo_recadr%C3%A9e%29.jpg",
-  "hist-briand": "f/f6/Aristide_Briand_par_Marcel_Baschet.jpg",
-  "hist-jaures": "8/8e/Jean_Jaur%C3%A8s%2C_1904%2C_by_Nadar.jpg",
-  "hist-clemenceau": "c/c7/Georges_Clemenceau_par_Nadar.jpg",
-  "hist-francois-ferdinand": "d/d1/Ferdinand_Schmutzer_-_Franz_Ferdinand_von_%C3%96sterreich-Este%2C_um_1914.jpg",
-  "hist-princip": "9/95/Gavrilloprincip2.jpg",
-  "hist-lenine": "c/c0/Lenin_in_1920_%28cropped%29.jpg",
-  "hist-trotski": "1/1f/%D0%9B%D0%B5%D0%B2_%D0%94%D0%B0%D0%B2%D0%B8%D0%B4%D0%BE%D0%B2%D0%B8%D1%87_%D0%A2%D1%80%D0%BE%D1%86%D0%BA%D0%B8%D0%B9.jpg",
-  "hist-nicolas-ii": "b/b6/Nicholas_II%2C_Russian_Emperor_%28cropped_2%29.jpg",
-  "hist-staline": "f/f7/Joseph_Stalin_official_portrait_%283x4_cropped%29.jpg",
-  "hist-foch": "a/ad/Ferdinand_Foch_by_Melcy%2C_1921.png",
-  "hist-petain": "b/bc/P%C3%A9tain_-_Portrait_photographique_1941.jpg",
-  "hist-roosevelt": "8/86/1944_Official_Campaign_Portrait_session_%288145288140%29.jpg",
-  "hist-hitler": "a/ab/Bundesarchiv_Bild_183-H1216-0500-002%2C_Adolf_Hitler.jpg",
-  "hist-hindenburg": "c/cb/Bundesarchiv_Bild_183-C06886%2C_Paul_v._Hindenburg_%28cropped%29%282%29.jpg",
-  "hist-de-gaulle": "7/79/De_Gaulle-OWI_%283x4_cropped%29_%282%29.jpg",
-  "hist-churchill": "0/02/Sir_Winston_Churchill_-_19086236948_%28restored%29.jpg",
-  "hist-jean-moulin": "1/15/Moulin_Harcourt_1937.jpg",
-  "hist-eisenhower": "6/63/Dwight_D._Eisenhower%2C_official_photo_portrait%2C_May_29%2C_1959.jpg",
-  "hist-simone-veil": "f/fc/Official_portrait_of_Simone_Veil_%28cropped%29.jpg",
-  "hist-truman": "0/0b/TRUMAN_58-766-06_%28cropped%29.jpg",
-  "hist-oppenheimer": "8/85/Oppenheimer_%28cropped%29.jpg",
-  "hist-einstein": "2/28/Albert_Einstein_Head_cleaned.jpg",
-  "hist-gandhi": "7/7a/Mahatma-Gandhi%2C_studio%2C_1931.jpg",
-  "hist-nehru": "9/97/Nehru_in_the_Netherlands%2C_1957.jpg",
-  "hist-jinnah": "c/cc/Jinnah1945c.jpg",
-  "hist-mao": "e/e5/Wv-1-6b_%28page_1_crop%29_%28full_crop%29.jpg",
-  "hist-tchang": "2/27/%E8%94%A3%E4%B8%AD%E6%AD%A3%E7%B8%BD%E7%B5%B1%E7%8E%89%E7%85%A7.png",
-  "hist-monnet": "f/f5/Jean_Monnet.jpg",
-  "hist-schuman": "a/ae/Robert_Schuman_1958.jpg",
-  "hist-adenauer": "7/7b/Bundesarchiv_B_145_Bild-F005630-0005%2C_Konrad_Adenauer.jpg",
-  "hist-ben-bella": "0/03/Ahmed_Ben_Bella_aux_USA%2C_oct.1962_%28cropped%29.jpg",
-  "hist-armstrong": "0/0d/Neil_Armstrong_pose.jpg",
-  "hist-kennedy": "c/c3/John_F._Kennedy%2C_White_House_color_photo_portrait.jpg",
-  "hist-gagarine": "d/d8/Yuri_Gagarin_with_awards_%28cropped%29_2.jpg",
-  "hist-gorbatchev": "1/1b/GorbachevMS.jpg",
-  "hist-kohl": "5/5c/Helmut_Kohl_%281996%29_cropped_%282%29.jpg",
-  "hist-ben-laden": "c/ca/Osama_bin_Laden_portrait.jpg",
-  "hist-bush": "d/d4/George-W-Bush.jpeg"
-};
-function portraitOf(x){
-  const pt={...x.p.portrait,...portraits[x.id]},path=commonsPeople[x.id];
-  if(pt.v)pt.v=pt.v.replace(/'/g,'%27');
-  if(!path||pt.file||pt.v)return pt;
-  const file=path.split('/').pop();
-  const cap=({
-    'pers-la-tour':'Saint Joseph charpentier, œuvre de Georges de La Tour conservée au Louvre.',
-    'hist-mahomet':'Mahomet dans une miniature de Hérat, 1436.',
-    'hist-marco-polo':'Marco Polo en costume tartare, par Jan van Grevenbroeck, 1754.'
-  })[x.id]||(["hist-clisthene","hist-jules-cesar","hist-auguste","hist-cleopatre","hist-constantin","hist-attila","hist-mahomet","hist-charles-le-chauve","hist-guillaume","hist-marco-polo","hist-jean-sans-terre","hist-clement-vi","pers-la-tour"].includes(x.id)?'Représentation de '+x.title:x.title);
-  return {v:'https://upload.wikimedia.org/wikipedia/commons/thumb/'+path+'/960px-'+file,
-    cap,src:'https://commons.wikimedia.org/wiki/File:'+file};
-}
+// Portraits : données et légendes dans portraits.js, partagé avec Artis.
+const portraitOf=window.wkPortraitOf;
 function originalPortrait(im){
   const url=im.getAttribute('src');
   if(!url.includes('/commons/thumb/'))return false;
