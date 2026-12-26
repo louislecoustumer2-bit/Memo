@@ -771,10 +771,13 @@ body.feeding #toast{top:calc(72px + env(safe-area-inset-top));bottom:auto!import
 .plate.run>span{display:inline;white-space:normal}
 .plate.run .pl-b::before{content:"· "}
 .lr-feed.expanded .plate{--plt:calc(66px + env(safe-area-inset-top))}
-[data-app=artis] .is-pic .vbox:not(.land) .media{top:62px;bottom:68px;flex-direction:column;container-type:size;background:none}
-[data-app=artis] .lr-feed.expanded .is-pic .vbox:not(.land) .media{top:calc(64px + env(safe-area-inset-top));bottom:calc(70px + env(safe-area-inset-bottom))}
-[data-app=artis] .is-pic .vbox:not(.land) .plate{position:relative;top:auto;left:auto;transform:none;flex:none;margin-bottom:-13px}
-[data-app=artis] .is-pic .vbox:not(.land) img.poster{--fr:14px;position:static;flex:none;box-sizing:content-box;object-fit:cover;width:min(calc(100cqw - 2*var(--fr) - 16px),calc((100cqh - 2*var(--fr) - 52px)*var(--r,1)));height:auto;aspect-ratio:var(--r,1);
+[data-app=artis] .is-pic .vbox:not(.land) .media{top:54px;bottom:62px;background:none}
+[data-app=artis] .lr-feed.expanded .is-pic .vbox:not(.land) .media{top:calc(60px + env(safe-area-inset-top));bottom:calc(64px + env(safe-area-inset-bottom))}
+/* Dimensions calculées par picFit : tableau le plus grand possible, plaque jamais plus large que le cadre. */
+[data-app=artis] .is-pic .vbox:not(.land) .plate{top:var(--pt,0);max-width:none;width:max-content;padding:4px 18px 5px;overflow-wrap:anywhere}
+[data-app=artis] .is-pic .vbox:not(.land) .plate::before{left:6px}
+[data-app=artis] .is-pic .vbox:not(.land) .plate::after{right:6px}
+[data-app=artis] .is-pic .vbox:not(.land) img.poster{--fr:12px;inset:auto;left:var(--fx,8px);top:var(--fy,0);width:var(--fw,calc(100% - 16px));height:var(--fh,100%);box-sizing:border-box;object-fit:cover;
   padding:2px;background:#63d5fc;border:calc(var(--fr) - 2px) solid;border-color:#2b7899 #164f6c #0c3145 #1f6485;box-shadow:0 0 0 1px #00a8e1,0 10px 26px rgb(0 0 0/.75)}
 [data-app=artis] .is-pic .vbox .media img.poster:not([src]){display:none}
 [data-app=artis] .lr-main .qcard{padding-top:140px}
@@ -782,6 +785,11 @@ body.feeding #toast{top:calc(72px + env(safe-area-inset-top));bottom:auto!import
 /* Description : affichée par son bouton, à gauche de l'œil */
 [data-app=artis] .slide.capon .cap{display:none}
 [data-app=artis] .slide.capon.desc .cap:not([hidden]){display:block;z-index:5;left:14px;right:14px;max-height:46%;overflow:auto;pointer-events:auto;cursor:pointer;padding:14px 16px;border-radius:14px;background:rgb(7 28 41/.94);border:1px solid #1f6485;text-shadow:none;text-align:left;font-weight:400}
+/* En plein écran, le bouton Description montre aussi le titre, masqué par ailleurs. */
+.cap-f,.feed:not(.expanded) .vbox:not(.land) .vdesc.solo,.feed:not(.expanded) .slide.desc:not(:has(.cap-b)) .vbox:not(.land) .cap{display:none!important}
+.feed.expanded .slide.desc .cap-f,.slide.desc .vbox.land .cap-f{display:block!important;font:800 1.1rem/1.3 var(--fd);margin-bottom:6px}
+.cap-f small{display:block;font:600 .9rem/1.35 var(--fb);color:#9fd8f0}
+[data-app=artis] .slide.capon.desc .vbox.land .cap:not([hidden]){left:72px;right:84px;max-height:62%}
 [data-app=artis] .slide.desc .cap .cap-b{display:block;margin:0;font-size:1rem;line-height:1.5}
 [data-app=artis] .vpair .vact.vdesc{background:linear-gradient(135deg,#80654F,#3A281D);color:#fff}
 [data-app=artis] .vpair .vact.vdesc[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 2px 12px rgb(0 0 0/.4)}
@@ -818,6 +826,11 @@ body.vland .feed-top,body.vland .feed-nav,body.vland .shint{visibility:hidden}
 .vbox.land .media video,.vbox.land .media img{object-fit:cover}
 .vbox.land .media iframe,.vbox.land .media .ythost{position:absolute;left:50%;top:50%;width:max(100cqw,177.78cqh)!important;height:max(100cqh,56.25cqw)!important;transform:translate(-50%,-50%)}
 .vexit{display:none}
+/* Plein écran (fil agrandi ou horizontal) : ni titre, ni nom du set. La description reste accessible par son bouton (Artis). */
+.feed.expanded .slide:not(.desc) .cap,.slide:not(.desc) .vbox.land .cap,.feed.expanded .plate,.vbox.land .plate{display:none!important}
+.feed.expanded .feed-title{visibility:hidden}
+.feed.expanded:not(.lr-feed) .vbox:not(.land) .vexit{display:flex;position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:6;width:44px;height:44px;padding:0;border:0;border-radius:50%;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;cursor:pointer}
+.feed.expanded:not(.lr-feed) .vexit svg{width:22px;height:22px}
 .vbox.land .vexit{display:flex;position:absolute;top:14px;right:14px;z-index:6;width:40px;height:40px;padding:0;border:0;border-radius:50%;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .vbox.land .vexit svg{width:20px;height:20px}
 .vbox.land .vexit:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -2823,7 +2836,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-26a';
+const MEMO_V='2026-12-26b';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -3832,7 +3845,7 @@ function lrAlign(){
   platesFit();
 }
 function lrExpand(on){
-  if(!reels()||lrExpanded===on)return;
+  if(lrExpanded===on)return;
   lrExpanded=on;
   $('#feed')?.classList.toggle('expanded',on);
   lrAlign();
@@ -3896,12 +3909,12 @@ function vFeed(){const s=VM.set.get(FV.setId),n=FV.ids.length;
     return '<section class="slide is-file'+(c.src.k==='yt'?' is-ytv':'')+(still?' is-still is-'+c.src.k:'')+(capOpen?' capon':'')+'" data-i="'+i+'" data-id="'+esc(c.id)+'"><div class="vbox" style="--ar:'+ar+'"><div class="media">'+(c.src.k==='pic'?plateHTML(c):'')+(c.src.k==='txt'?quoteHTML(c):'<img class="poster" alt="" referrerpolicy="no-referrer">'+(c.src.k==='pic'?'<span class="pic-wait">'+esc(c.virt?c.title.split(' · ')[0]:c.b.t||'Tableau')+'</span>':''))+'</div>'
       +'<div class="tap" aria-hidden="true"></div><span class="playic" aria-hidden="true">'+ICV.play+'</span><p class="vmsg" hidden></p>'
       +(c.src.k==='pic'?'':plateHTML(c))+'<p class="cap"'+(capOpen&&(c.title||c.b.t)?'':' hidden')+'>'+capHTML(c)+'</p>'
-      +'<div class="vpair">'+(isMemoris?'<button class="vact vsets" type="button" data-act="feed-sets" aria-label="Tous les sets vidéo" title="Tous les sets vidéo">'+lrIcons.sets+'<span>Sets</span></button>':capOpen?(!isArtis?'<button class="vact vedt" type="button" data-act="vcur-edit" aria-label="Modifier le titre et la description" title="Modifier">'+ICV.edit+'</button>':''):'<button class="vact bulb'+(c.b.t||c.title?' has':'')+'" type="button" data-act="vbulb" aria-pressed="false" aria-label="Voir le titre et la description" title="Titre et description (B)">'+ICV.bulb+'</button>')+(isArtis?(capHTML(c)?'<button class="vact vdesc" type="button" data-act="vdesc" aria-pressed="false" aria-label="Description" title="Description">'+ICV.desc+'</button>':'')+'<button class="vact veye" type="button" data-act="veye" aria-label="Voir la fiche de l’œuvre" title="Fiche de l’œuvre">'+ICV.eye+'</button>'+(artClipAuthor(c)?'<button class="vact vauth" type="button" data-act="vauthor" aria-label="Page Wikipedis de l’auteur : '+esc(artClipAuthor(c))+'" title="Wikipedis : '+esc(artClipAuthor(c))+'">'+ICV.wk+'</button>':''):isMemoris?'<button class="vact veye" type="button" data-act="vwk" aria-label="Articles Wikipedis sur cette vidéo" title="Articles Wikipedis">'+ICV.eye+'</button>':'<button class="vact vplus" type="button" data-act="vplus" aria-label="Ajouter une vidéo à ce set" title="Ajouter une vidéo">'+ICV.plus+'</button>')+'</div>'
+      +'<div class="vpair">'+(isMemoris?'<button class="vact vsets" type="button" data-act="feed-sets" aria-label="Tous les sets vidéo" title="Tous les sets vidéo">'+lrIcons.sets+'<span>Sets</span></button>':capOpen?(!isArtis?'<button class="vact vedt" type="button" data-act="vcur-edit" aria-label="Modifier le titre et la description" title="Modifier">'+ICV.edit+'</button>':''):'<button class="vact bulb'+(c.b.t||c.title?' has':'')+'" type="button" data-act="vbulb" aria-pressed="false" aria-label="Voir le titre et la description" title="Titre et description (B)">'+ICV.bulb+'</button>')+(isArtis?(capHTML(c)?'<button class="vact vdesc'+(capHTML(c).includes('cap-b')?'':' solo')+'" type="button" data-act="vdesc" aria-pressed="false" aria-label="Description" title="Description">'+ICV.desc+'</button>':'')+'<button class="vact veye" type="button" data-act="veye" aria-label="Voir la fiche de l’œuvre" title="Fiche de l’œuvre">'+ICV.eye+'</button>'+(artClipAuthor(c)?'<button class="vact vauth" type="button" data-act="vauthor" aria-label="Page Wikipedis de l’auteur : '+esc(artClipAuthor(c))+'" title="Wikipedis : '+esc(artClipAuthor(c))+'">'+ICV.wk+'</button>':''):isMemoris?'<button class="vact veye" type="button" data-act="vwk" aria-label="Articles Wikipedis sur cette vidéo" title="Articles Wikipedis">'+ICV.eye+'</button>':'<button class="vact vplus" type="button" data-act="vplus" aria-label="Ajouter une vidéo à ce set" title="Ajouter une vidéo">'+ICV.plus+'</button>')+'</div>'
       +'<div class="vacts">'
       +'<button class="vact vstar" type="button" data-act="vfav" aria-pressed="'+(!!c.fav)+'" aria-label="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'" title="Favori (F)">'+STAR+'</button>'
       +'<button class="vact snd" type="button" data-act="vsound" aria-pressed="'+(!FV.muted)+'" aria-label="'+(FV.muted?'Activer le son':'Couper le son')+'" title="Son (M)">'+(FV.muted?ICV.sndOff:ICV.sndOn)+'</button>'
       +(landOK(c)?'<button class="vact vrot" type="button" data-act="vland" aria-pressed="'+FV.land+'" aria-label="'+(FV.land?'Revenir à la verticale':'Regarder à l’horizontale')+'" title="Horizontal (H)">'+(FV.land?ICV.unrot:ICV.rot)+'</button>':'')+'</div>'
-      +(landOK(c)?'<button class="vexit" type="button" data-act="vland" aria-label="Quitter le plein écran" title="Quitter le plein écran (Échap)">'+ICV.exitfs+'</button>':'')
+      +(landOK(c)||!reels()?'<button class="vexit" type="button" data-act="vland" aria-label="Quitter le plein écran" title="Quitter le plein écran (Échap)">'+ICV.exitfs+'</button>':'')
       +'</div></section>'}).join('');
   const header=reels()?lrTop():'<div class="feed-top">'+(isMemoris&&FV.from==='vhome'?'':'<button class="fbtn" type="button" data-act="feed-quit" aria-label="Quitter">'+ICV.x+'</button>')+'<div class="feed-title"><b>'+esc(s?s.title:'')+'</b><span class="mono" id="fpos"></span></div></div>';
   const ending=reels()?(n>1?'<section class="slide end" aria-hidden="true"></section>':''):'<section class="slide end" data-i="'+n+'"><div class="endbox"><p class="end-h">C’est tout pour ce set !</p><p>Tu as fait défiler '+pl(n,'extrait')+'.</p><div class="row-btns center"><button class="btn primary" type="button" data-act="feed-again">Revoir dans un nouvel ordre</button><button class="btn" type="button" data-act="feed-quit">'+(FV.from==='vhome'?'Tous les sets':'Retour au set')+'</button></div></div></section>';
@@ -3909,7 +3922,7 @@ function vFeed(){const s=VM.set.get(FV.setId),n=FV.ids.length;
    +'<div class="feed-nav"><button class="fbtn" type="button" data-act="feed-prev" aria-label="Extrait précédent">'+ICV.up+'</button><button class="fbtn" type="button" data-act="feed-next" aria-label="Extrait suivant">'+ICV.down+'</button></div>'
    +'<button class="shint" type="button" data-act="vunmute" hidden>'+ICV.sndOff+'<span>Touche pour activer le son</span></button>'
    +'<div class="vsheet paper" id="vsheet" role="dialog" aria-label="Dos de l’extrait" hidden></div>';
-  return reels()?lrFrame(player):'<div class="feed" id="feed" role="region" aria-label="Extraits vidéos">'+player+'</div>'}
+  return reels()?lrFrame(player):'<div class="feed'+(lrExpanded?' expanded':'')+'" id="feed" role="region" aria-label="Extraits vidéos">'+player+'</div>'}
 /* Mode horizontal : l'extrait occupe tout l'écran, tourné d'un quart de tour si le téléphone reste en portrait. */
 const landOK=c=>c.src.k==='txt'?false:reels()||c.src.k==='pic'||c.src.k==='yt'||(c.src.k==='file'&&!!c.src.w&&!!c.src.h&&c.src.w>c.src.h);
 function landPaint(){const on=FV.land;document.body.classList.toggle('vland',on);if(reels())lrAlign();
@@ -3923,7 +3936,7 @@ function landSet(on){on=!!on;const c=curClip();if(on&&(!c||!landOK(c)))return;if
     void de}
   else landExitFs()}
 /* Téléphone tourné à l'horizontale : plein écran automatique (vidéos, flux et cartes), sans appuyer sur le bouton. */
-function autoMQ(){return autoMQ.q||(autoMQ.q=matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 600px)'))}
+function autoMQ(){return matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 600px)')}
 function autoFsS(){return autoFsS.s||(autoFsS.s={land:false,expand:false,card:false,off:false})}
 function autoOff(){if(autoMQ().matches)autoFsS().off=true}
 function autoLandApply(){const A=autoFsS();if(!autoMQ().matches||A.off)return;
@@ -3937,7 +3950,12 @@ function autoLandChange(){const A=autoFsS();A.off=false;
   if(A.expand&&lrExpanded&&!FV.land)lrExpand(false);
   if(A.card&&cardExpanded)cardFullscreen(false);
   A.land=A.expand=A.card=false}
-try{const q=autoMQ();q.addEventListener?q.addEventListener('change',autoLandChange):q.addListener(autoLandChange)}catch(e){}
+/* Plusieurs signaux, relus après la rotation : dans une appli installée sur iPhone, un seul peut manquer ou arriver avant les nouvelles dimensions. */
+{let was=autoMQ().matches;const look=()=>{const on=autoMQ().matches;if(on===was)return;was=on;autoLandChange()},turn=()=>{look();for(const ms of [120,400,900])setTimeout(look,ms)};
+  try{const q=autoLandChange.q=autoMQ();q.addEventListener?q.addEventListener('change',turn):q.addListener(turn)}catch(e){}
+  addEventListener('resize',look);addEventListener('orientationchange',turn);
+  try{screen.orientation.addEventListener('change',turn)}catch(e){}
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')turn()})}
 function landExitFs(){try{const o=screen.orientation;if(o&&o.unlock)o.unlock()}catch(e){}
   if(FV.fs&&document.fullscreenElement&&document.exitFullscreen){try{document.exitFullscreen().catch(()=>{})}catch(e){}}FV.fs=false}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&FV.fs){FV.fs=false;if(FV.land){FV.land=false;landPaint()}}});
@@ -4058,7 +4076,7 @@ function feedDown(e){const t=e.target.closest('.tap');if(!t||(e.pointerType==='m
 function feedMove(e){const p=FV.pd;if(!p||e.pointerId!==p.id)return;if(Math.abs(e.clientX-p.x)>10||Math.abs(e.clientY-p.y)>10){clearTimeout(FV.lp);FV.pd=null}}
 function feedUp(e){const p=FV.pd;clearTimeout(FV.lp);FV.pd=null;if(!p||e.pointerId!==p.id||p.long)return;if((FV.land||reels())&&(Math.abs(e.clientX-p.x)>10||Math.abs(e.clientY-p.y)>10))return;if(FV.sheet&&!FV.editing){closeSheet();return}if(FV.editing)return;
   /* Double toucher : grand écran (mode horizontal), comme le bouton dédié. Un toucher simple attend un instant pour ne pas lire puis remettre en pause. */
-  const now=Date.now();if(FV.tapAt&&now-FV.tapAt<300&&Math.hypot(e.clientX-FV.tapX,e.clientY-FV.tapY)<60){clearTimeout(FV.tapT);FV.tapAt=0;const c=curClip();if(c&&landOK(c))landSet(!FV.land);return}
+  const now=Date.now();if(FV.tapAt&&now-FV.tapAt<300&&Math.hypot(e.clientX-FV.tapX,e.clientY-FV.tapY)<60){clearTimeout(FV.tapT);FV.tapAt=0;if(FV.land){if(!autoMQ().matches)landSet(false)}else lrExpand(!lrExpanded);return}
   FV.tapAt=now;FV.tapX=e.clientX;FV.tapY=e.clientY;clearTimeout(FV.tapT);
   FV.tapT=setTimeout(()=>{FV.tapAt=0;if(ui.view!=='feed')return;if(reels()&&!lrExpanded&&!FV.land)lrExpand(true);else feedToggle()},260)}
 function feedCancel(){clearTimeout(FV.lp);FV.pd=null}
@@ -4071,17 +4089,31 @@ function plateParts(c){const p=artClipParts(c),w=c.virt&&artClipWork(c);
   return [p[0]||'',p.slice(1).join(' · ')]}
 function plateHTML(c){if(!isArtis)return '';const [a,b]=plateParts(c);return a||b?'<p class="plate">'+(a?'<span class="pl-a">'+esc(a)+'</span> ':'')+(b?'<span class="pl-b">'+esc(b)+'</span>':'')+'</p>':''}
 /* Réduit un peu les lettres si besoin ; un titre très long se partage entre les deux lignes. */
-function plateFit(sl){const e=sl&&sl.querySelector('.plate');if(!e||!e.clientWidth)return;const s=[...e.children],set=v=>e.style.setProperty('--ps',v+'px');
+function plateFit(sl){if(sl&&sl.classList.contains('is-pic')&&!sl.querySelector('.vbox.land')){picFit(sl);return}const e=sl&&sl.querySelector('.plate');if(!e||!e.clientWidth)return;const s=[...e.children],set=v=>e.style.setProperty('--ps',v+'px');
   e.classList.remove('run');for(let v=18;v>=14;v--){set(v);if(s.every(x=>x.scrollWidth<=x.clientWidth+1))return}
   e.classList.add('run');for(let v=16;v>=10;v--){set(v);const cs=getComputedStyle(e);if(e.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)<v*1.25*2.35)return}}
+/* Tableaux : le cadre prend toute la place libre ; la plaque se pose sur son bord haut, sans dépasser sa largeur ni cacher l'image. */
+function picFit(sl){const m=sl.querySelector('.media'),im=m&&m.querySelector('img.poster'),e=m&&m.querySelector('.plate');if(!im||sl.querySelector('.vbox.land'))return;
+  const W=m.clientWidth,H=m.clientHeight,r=im.naturalWidth?im.naturalWidth/im.naturalHeight:0;if(!W||!H||!r){if(e){e.style.removeProperty('width');e.style.removeProperty('--pt')}if(e)e.style.maxWidth='calc(100% - 36px)';return}
+  const b=28,lap=9,shown=!!e&&getComputedStyle(e).display!=='none';let ph=shown?36:lap,w=0,h=0;
+  const size=()=>{const iw=Math.min(W-10-b,(H-(ph-lap)-b)*r);w=Math.round(iw+b);h=Math.round(iw/r+b)};
+  if(e)e.style.maxWidth='none';
+  size();
+  if(shown)for(let k=0;k<3;k++){const s=[...e.children],set=v=>e.style.setProperty('--ps',v+'px');e.classList.remove('run');e.style.width='max-content';let ok=false;
+    for(let v=17;v>=12&&!ok;v--){set(v);ok=e.offsetWidth<=w}
+    if(!ok){e.style.width=w+'px';e.classList.add('run');for(let v=14;v>=10;v--){set(v);const cs=getComputedStyle(e);if(e.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)<v*1.25*(w<200?3.4:2.4))break}}
+    const n=e.offsetHeight;if(n===ph)break;ph=n;size()}
+  const top=Math.max(0,Math.round((H-h-(ph-lap))/2)),st=im.style;
+  if(e)e.style.setProperty('--pt',top+'px');
+  st.setProperty('--fx',Math.round((W-w)/2)+'px');st.setProperty('--fy',top+ph-lap+'px');st.setProperty('--fw',w+'px');st.setProperty('--fh',h+'px')}
 function platesFit(){if(!isArtis||FV.i<0)return;for(let j=FV.i-1;j<=FV.i+3;j++)plateFit(document.querySelector('#fscroll .slide[data-i="'+j+'"]'))}
 if(isArtis&&document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>platesFit());
-function capHTML(c){const t=isArtis?'':esc(c.title),d=isArtis&&c.src.k==='pic'&&!c.virt&&c.b.t&&c.b.t.length<=120?'':esc(String(c.b.t||'').replace(/\s*\n+\s*/g,' ').trim());return (t?'<span class="cap-t">'+t+'</span>':'')+(d?'<span class="cap-b">'+(t&&!capOpen?' : ':'')+d+'</span>':'')}
+function capHTML(c){const t=isArtis?'':esc(c.title),d=isArtis&&c.src.k==='pic'&&!c.virt&&c.b.t&&c.b.t.length<=120?'':esc(String(c.b.t||'').replace(/\s*\n+\s*/g,' ').trim());const [fa,fb]=isArtis?plateParts(c):['',''];return (fa||fb?'<span class="cap-f"><b>'+esc(fa)+'</b>'+(fb?'<small>'+esc(fb)+'</small>':'')+'</span>':'')+(t?'<span class="cap-t">'+t+'</span>':'')+(d?'<span class="cap-b">'+(t&&!capOpen?' : ':'')+d+'</span>':'')}
 /* Description longue : quatre lignes, puis tout le texte en la touchant. */
 function artDesc(on){const sl=curSlide();if(!sl)return;on=sl.classList.toggle('desc',on);const b=sl.querySelector('.vdesc'),cap=sl.querySelector('.cap');if(b)b.setAttribute('aria-pressed',String(on));if(on&&cap)cap.scrollTop=0}
 if(isArtis){document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.slide.desc .cap'))artDesc(false)});
   /* Le cadre épouse les proportions du tableau. */
-  document.addEventListener('load',e=>{const im=e.target;if(im.matches&&im.matches('img.poster')&&im.naturalWidth)im.style.setProperty('--r',(im.naturalWidth/im.naturalHeight).toFixed(4))},true)}
+  document.addEventListener('load',e=>{const im=e.target;if(im.matches&&im.matches('img.poster')&&im.naturalWidth){im.style.setProperty('--r',(im.naturalWidth/im.naturalHeight).toFixed(4));plateFit(im.closest('.slide'))}},true)}
 function capFit(sl){if(isArtis)return;const cap=sl&&sl.querySelector('.cap');if(!cap||cap.hidden)return;const d=cap.querySelector('.cap-b');cap.classList.toggle('more',!!d&&(cap.classList.contains('full')||d.scrollHeight>d.clientHeight+2))}
 document.addEventListener('click',e=>{const cap=e.target.closest&&e.target.closest('.capon .cap.more');if(cap)cap.classList.toggle('full')});
 function feedBulb(){if(capOpen)return;const c=curClip(),sl=curSlide();if(!c||!sl)return;
@@ -4108,7 +4140,7 @@ function feedRefresh(){if(!FV.on)return;const gone=FV.ids.filter(id=>!VM.clip.ha
     const cap=sl.querySelector('.cap');if(cap){cap.innerHTML=capHTML(c);cap.hidden=!((capOpen||sl.classList.contains('reveal'))&&(c.title||c.b.t));if(capOpen)capFit(sl)}});
   platesFit();
   if(FV.sheet&&!FV.editing)openSheet(false)}
-function feedTeardown(){if(FV.lrResize){FV.lrResize.disconnect();FV.lrResize=null}if(reels())lrExit();FV.tok++;FV.wasPlaying=false;feedCancel();lrTouch=null;if(FV.land)landSet(false);feedStop();closeSheet();FV.on=false;FV.i=-1;document.body.classList.remove('feeding')}
+function feedTeardown(){if(FV.lrResize){FV.lrResize.disconnect();FV.lrResize=null}lrExit();FV.tok++;FV.wasPlaying=false;feedCancel();lrTouch=null;if(FV.land)landSet(false);feedStop();closeSheet();FV.on=false;FV.i=-1;document.body.classList.remove('feeding')}
 function feedQuit(fromPop){if(reels()){lrOpen();return}const id=FV.setId;feedTeardown();ui.view=FV.from!=='vhome'&&VM.set.has(id)?'vset':'vhome';ui.vsetId=id;render({top:true});
   if(!fromPop&&FV.pushed){FV.pushed=false;try{history.back()}catch(e){}}else FV.pushed=false}
 /* Retour depuis un article ouvert par-dessus le lecteur : on retombe sur l'état du lecteur, on y reste. */
@@ -4185,7 +4217,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('dialog'))return
     case 'vs-save':sheetSave();break;
     case 'vfav':{const c=curClip();if(c&&c.virt){toast(artVFavToggle(c)?'Ajouté aux favoris.':'Retiré des favoris.');break}if(c){VS.updateClip(c.id,{fav:!c.fav});const n=VM.clip.get(c.id);toast(n&&n.fav?'Ajouté aux favoris.':'Retiré des favoris.')}}break;
     case 'vsound':feedSound(FV.muted);break;
-    case 'vland':if(FV.land)autoOff();if(reels()&&FV.land)lrExit();else landSet(!FV.land);break;
+    case 'vland':if(!FV.land&&el.classList.contains('vexit')){lrExpand(false);break}if(FV.land)autoOff();if(reels()&&FV.land)lrExit();else landSet(!FV.land);break;
     case 'vunmute':feedSound(true);break;
   }});
 document.addEventListener('keydown',e=>{if(ui.view!=='feed'||!FV.on||dlg.open||lsOpen()||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -4198,7 +4230,7 @@ document.addEventListener('keydown',e=>{if(ui.view!=='feed'||!FV.on||dlg.open||l
   else if(k==='f'||k==='F'){e.preventDefault();const c=curClip();if(c)VS.updateClip(c.id,{fav:!c.fav})}
   else if(k==='m'||k==='M'){e.preventDefault();feedSound(FV.muted)}
   else if(k==='h'||k==='H'){e.preventDefault();if(FV.land)autoOff();if(reels()&&FV.land)lrExit();else landSet(!FV.land)}
-  else if(k==='Escape'){e.preventDefault();if(FV.sheet)closeSheet();else if(reels()){autoOff();lrExit()}else if(FV.land)landSet(false);else feedQuit(false)}});
+  else if(k==='Escape'){e.preventDefault();if(FV.sheet)closeSheet();else if(reels()){autoOff();lrExit()}else if(FV.land)landSet(false);else if(lrExpanded)lrExpand(false);else feedQuit(false)}});
 document.addEventListener('dragover',e=>{if(ui.view==='vset'&&e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files'))e.preventDefault()},true);
 document.addEventListener('drop',e=>{if(ui.view!=='vset'||!ui.vsetId||document.querySelector('dialog[open]'))return;const fs=Array.from((e.dataTransfer&&e.dataTransfer.files)||[]);if(!fs.length)return;e.preventDefault();e.stopImmediatePropagation();vImportFiles(ui.vsetId,fs)},true);
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.clip-thumb,.vthumbs,.vcard-cover,.vc-pv,.feed'))t.style.visibility='hidden'},true);
