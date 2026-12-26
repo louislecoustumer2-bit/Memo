@@ -68,6 +68,7 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 .prix{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px;padding:0;list-style:none}
 .prix li{display:inline-flex;align-items:center;gap:7px;background:#F8E9BC;border:1px solid #D9B65A;color:#5A4007;border-radius:999px;padding:6px 14px 6px 10px;font-weight:800;font-size:.98rem;line-height:1.2}
 .prix svg{width:18px;height:18px;flex:none}
+.cp{display:flex;align-items:center;gap:5px;color:#96690A;font-weight:800;font-size:.82rem;line-height:1.25}.cp svg{width:15px;height:15px;flex:none}
 .chips.sub{margin-top:-6px}.chips.sub .chip{padding:5px 12px;font-size:.86rem}
 .lead{font:italic 1.14rem/1.55 var(--serif);margin:18px 0 0;padding-left:14px;border-left:3px solid var(--accent-2)}
 .f-main h2{font:700 1.42rem/1.25 var(--serif);margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
@@ -240,7 +241,7 @@ const byMaker=new Map();for(const w of works){for(const n of new Set([w.maker,..
 const PZ=new Map();for(const n in window.wkPrix||{})PZ.set(key(n),window.wkPrix[n]);
 for(const x of people)if(x.p.prix)for(const m of x.p.makers||[x.title])PZ.set(key(m),x.p.prix);
 const laureates=people.filter(x=>x.p.prix),prixYear=x=>Number((/\d{4}/.exec(x.p.prix.join(' '))||[0])[0]);
-const PRIX=[['','Tous'],['Nobel Physique','Physique'],['Nobel Chimie','Chimie'],['Nobel Littérature','Littérature'],['Nobel Économie','Économie'],['Nobel Paix','Paix'],['Nobel Médecine','Médecine'],['Médaille Fields','Fields'],['Prix Pritzker','Pritzker']];
+const PRIX=[['','Tous les prix'],['Nobel Physique','Physique'],['Nobel Chimie','Chimie'],['Nobel Littérature','Littérature'],['Nobel Économie','Économie'],['Nobel Paix','Paix'],['Nobel Médecine','Médecine'],['Médaille Fields','Fields'],['Prix Pritzker','Pritzker']];
 const MEDAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.6L7 21l5-2.6L17 21l-1.6-7.4"/></svg>';
 const prixHTML=l=>l&&l.length?'<ul class="prix" aria-label="Prix reçus">'+l.map(t=>'<li>'+MEDAL+esc(t)+'</li>').join('')+'</ul>':'';
 const castOf=w=>String(w.d.cast||'').split(', ').map(n=>n.replace(/\s*\(.*$/,'').trim()).filter(Boolean);
@@ -313,10 +314,11 @@ function rows(){let list=st.f==='prix'?laureates.filter(x=>x.p.prix.some(t=>t.st
   if(!textIdx)textIdx=new Map(order.map(x=>[x.id,fullText(x)+' '+norm(MINE.text(x.id))]));
   const words=q.split(' ').filter(Boolean),head=x=>norm(x.title+' '+(x.maker||'')+' '+(x.sub||'')+' '+(x.p&&x.p.prix||[]).join(' '));
   const a=[],b=[];for(const x of list){const h=head(x);if(words.every(w=>h.includes(w)))a.push(x);else if(words.every(w=>textIdx.get(x.id).includes(w)))b.push(x)}return a.concat(b)}
-function cardHTML(x){const d=x.d||{},y=x.cat==='person'?(x.p.prix||[]).join(' · '):x.cat==='animal'?x.e.classe:x.e?x.sub:String(d.year||'');
-  return '<a class="card" href="#'+esc(x.id)+'"><span class="cv'+(x.cat==='peinture'?' pt':x.cat==='person'?' portrait':'')+'">'+coverHTML(x)+'</span><span class="cb"><span class="ck">'+KIND[x.cat]+(y?' · '+esc(y):'')+'</span><span class="ct">'+esc(x.title)+'</span><span class="cm">'+esc(x.cat==='person'?x.sub:x.cat==='date'?x.e.lieu:x.maker)+'</span></span></a>'}
-function chips(){const c=(f,l)=>'<button class="chip" type="button" data-f="'+f+'" aria-pressed="'+(st.f===f)+'">'+l+'<span>'+fmt(COUNT[f])+'</span></button>';
-  return '<div class="chips" role="group" aria-label="Type de fiche">'+c('all','Tout')+c('person','Personnes')+c('prix','Prix')+c('date','Dates')+c('invention','Inventions')+c('animal','Animaux')+c('livres','Livres')+c('peinture','Tableaux')+c('cinema','Films')+'</div>'
+function cardHTML(x){const d=x.d||{},y=x.cat==='animal'?x.e.classe:x.e?x.sub:String(d.year||'');
+  return '<a class="card" href="#'+esc(x.id)+'"><span class="cv'+(x.cat==='peinture'?' pt':x.cat==='person'?' portrait':'')+'">'+coverHTML(x)+'</span><span class="cb">'+(x.cat==='person'?(x.p.prix||[]).map(t=>'<span class="cp">'+MEDAL+esc(t)+'</span>').join(''):'<span class="ck">'+KIND[x.cat]+(y?' · '+esc(y):'')+'</span>')+'<span class="ct">'+esc(x.title)+'</span><span class="cm">'+esc(x.cat==='person'?x.sub:x.cat==='date'?x.e.lieu:x.maker)+'</span></span></a>'}
+function chips(){const c=(f,l)=>'<button class="chip" type="button" data-f="'+f+'" aria-pressed="'+(st.f===f||(f==='person'&&st.f==='prix'))+'">'+l+'<span>'+fmt(COUNT[f])+'</span></button>';
+  return '<div class="chips" role="group" aria-label="Type de fiche">'+c('all','Tout')+c('person','Personnes')+c('date','Dates')+c('invention','Inventions')+c('animal','Animaux')+c('livres','Livres')+c('peinture','Tableaux')+c('cinema','Films')+'</div>'
+  +(st.f==='person'?'<div class="chips sub" role="group" aria-label="Lauréats">'+c('prix','Prix')+'</div>':'')
   +(st.f==='prix'?'<div class="chips sub" role="group" aria-label="Quel prix">'+PRIX.map(([v,l])=>'<button class="chip" type="button" data-pz="'+esc(v)+'" aria-pressed="'+(st.pz===v)+'">'+l+'<span>'+laureates.filter(x=>x.p.prix.some(t=>t.startsWith(v))).length+'</span></button>').join('')+'</div>':'')}
 function listBody(){const r=rows(),shown=r.slice(0,st.lim);
   return (st.q?'<p class="status">'+(r.length?pl(r.length,'fiche trouvée','fiches trouvées'):'Aucune fiche')+' pour « '+esc(st.q)+' »</p>':'')
@@ -391,7 +393,7 @@ function viewPerson(x){const pt=portraitOf(x),im=imgOf(x),body=blocksHTML((x.p.b
   const caption=esc(pt.cap).replace(/, CC BY-SA [34]\.0\.$/,'.');
   const fig=im&&im.u?'<figure class="fig pfig"><img src="'+esc(im.u)+'" alt="'+esc('Portrait de '+x.title)+'" decoding="async" referrerpolicy="no-referrer" onerror="if(!originalPortrait(this))this.parentElement.hidden=true"><figcaption>'+[caption,source+license].filter(Boolean).join(' ')+'</figcaption></figure>':'';
   document.title=x.title+' · Wikipedis';
-  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche solo"><article class="f-main"><p class="f-kind">Personne</p>'+prixHTML(x.p.prix)+'<h1>'+esc(x.title)+'</h1>'+(x.sub?'<p class="f-sub">'+esc(x.sub)+'</p>':'')+fig+body+'</article></div>'
+  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche solo"><article class="f-main">'+prixHTML(x.p.prix)+'<h1>'+esc(x.title)+'</h1>'+(x.sub?'<p class="f-sub">'+esc(x.sub)+'</p>':'')+fig+body+'</article></div>'
     +relHTML(ws.length>1?'Ses œuvres dans Wikipedis':'Son œuvre dans Wikipedis',ws);
   look()}
 /* Personnes citées par une date : leur portrait et leur rôle, plutôt qu'une liste de liens. */
