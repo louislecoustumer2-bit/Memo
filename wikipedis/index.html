@@ -315,7 +315,7 @@ function rows(){let list=st.f==='prix'?laureates.filter(x=>x.p.prix.some(t=>t.st
   const words=q.split(' ').filter(Boolean),head=x=>norm(x.title+' '+(x.maker||'')+' '+(x.sub||'')+' '+(x.p&&x.p.prix||[]).join(' '));
   const a=[],b=[];for(const x of list){const h=head(x);if(words.every(w=>h.includes(w)))a.push(x);else if(words.every(w=>textIdx.get(x.id).includes(w)))b.push(x)}return a.concat(b)}
 function cardHTML(x){const d=x.d||{},y=x.cat==='animal'?x.e.classe:x.e?x.sub:String(d.year||'');
-  return '<a class="card" href="#'+esc(x.id)+'"><span class="cv'+(x.cat==='peinture'?' pt':x.cat==='person'?' portrait':'')+'">'+coverHTML(x)+'</span><span class="cb">'+(x.cat==='person'?(x.p.prix||[]).map(t=>'<span class="cp">'+MEDAL+esc(t)+'</span>').join(''):'<span class="ck">'+KIND[x.cat]+(y?' · '+esc(y):'')+'</span>')+'<span class="ct">'+esc(x.title)+'</span><span class="cm">'+esc(x.cat==='person'?x.sub:x.cat==='date'?x.e.lieu:x.maker)+'</span></span></a>'}
+  return '<a class="card" href="#'+esc(x.id)+'"><span class="cv'+(x.cat==='peinture'?' pt':x.cat==='person'?' portrait':'')+'">'+coverHTML(x)+'</span><span class="cb">'+(x.cat==='person'?'':'<span class="ck">'+KIND[x.cat]+(y?' · '+esc(y):'')+'</span>')+'<span class="ct">'+esc(x.title)+'</span>'+(x.cat==='person'?(x.p.prix||[]).map(t=>'<span class="cp">'+MEDAL+esc(t)+'</span>').join(''):'')+'<span class="cm">'+esc(x.cat==='person'?x.sub:x.cat==='date'?x.e.lieu:x.maker)+'</span></span></a>'}
 function chips(){const c=(f,l)=>'<button class="chip" type="button" data-f="'+f+'" aria-pressed="'+(st.f===f||(f==='person'&&st.f==='prix'))+'">'+l+'<span>'+fmt(COUNT[f])+'</span></button>';
   return '<div class="chips" role="group" aria-label="Type de fiche">'+c('all','Tout')+c('person','Personnes')+c('date','Dates')+c('invention','Inventions')+c('animal','Animaux')+c('livres','Livres')+c('peinture','Tableaux')+c('cinema','Films')+'</div>'
   +(st.f==='person'?'<div class="chips sub" role="group" aria-label="Lauréats">'+c('prix','Prix')+'</div>':'')
@@ -393,7 +393,7 @@ function viewPerson(x){const pt=portraitOf(x),im=imgOf(x),body=blocksHTML((x.p.b
   const caption=esc(pt.cap).replace(/, CC BY-SA [34]\.0\.$/,'.');
   const fig=im&&im.u?'<figure class="fig pfig"><img src="'+esc(im.u)+'" alt="'+esc('Portrait de '+x.title)+'" decoding="async" referrerpolicy="no-referrer" onerror="if(!originalPortrait(this))this.parentElement.hidden=true"><figcaption>'+[caption,source+license].filter(Boolean).join(' ')+'</figcaption></figure>':'';
   document.title=x.title+' · Wikipedis';
-  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche solo"><article class="f-main">'+prixHTML(x.p.prix)+'<h1>'+esc(x.title)+'</h1>'+(x.sub?'<p class="f-sub">'+esc(x.sub)+'</p>':'')+fig+body+'</article></div>'
+  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche solo"><article class="f-main">'+'<h1>'+esc(x.title)+'</h1>'+prixHTML(x.p.prix)+(x.sub?'<p class="f-sub">'+esc(x.sub)+'</p>':'')+fig+body+'</article></div>'
     +relHTML(ws.length>1?'Ses œuvres dans Wikipedis':'Son œuvre dans Wikipedis',ws);
   look()}
 /* Personnes citées par une date : leur portrait et leur rôle, plutôt qu'une liste de liens. */
@@ -434,7 +434,7 @@ function viewAnimal(x){const e=x.e,k=animals.indexOf(x),im=e.img,near=(y,l)=>y?'
 function viewAuthor(name){const p=personOf.get(key(name));if(p){history.replaceState(null,'','#'+p.id);cur=p.id;showCard(p);return}
   const made=byMaker.get(key(name))||[],played=(byCast.get(key(name))||[]).filter(w=>!made.includes(w)),ws=made.concat(played),cats=new Set(made.map(w=>w.cat)),role=!made.length&&played.length?'Cinéma':cats.size===1?{livres:'Auteur',peinture:'Artiste',cinema:'Réalisation'}[[...cats][0]]:'Auteur';
   document.title=name+' · Wikipedis';
-  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="f-main"><p class="f-kind">'+esc(role)+'</p>'+prixHTML(PZ.get(key(name)))+'<h1>'+esc(name)+'</h1>'
+  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="f-main"><p class="f-kind">'+esc(role)+'</p>'+'<h1>'+esc(name)+'</h1>'+prixHTML(PZ.get(key(name)))
     +'<p class="f-sub">'+(ws.length?pl(ws.length,'œuvre')+' dans Wikipedis':'Aucune œuvre dans Wikipedis pour l’instant')+'</p>'
     +'<p class="note" style="margin-top:14px">Il n’y a pas encore de fiche biographique pour '+esc(name)+'.'+(made.length&&cats.has('livres')?' Chaque fiche d’œuvre ci-dessous a une partie sur l’auteur et son époque.':'')+'</p>'
     +'<div class="ilinks"><a href="https://fr.wikipedia.org/w/index.php?search='+encodeURIComponent(name)+'&go=Go" target="_blank" rel="noopener">'+esc(name)+' sur Wikipédia ↗</a></div></div>'
