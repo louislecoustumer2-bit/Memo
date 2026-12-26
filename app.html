@@ -2844,7 +2844,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-26ze';
+const MEMO_V='2026-12-26zf';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -4586,7 +4586,7 @@ var AS={
 };
 /* ===== Wikipedis : la base commune des applis (œuvres d'Artis, personnes) =====
    Fichiers du site : wikipedis/oeuvres.js (window.artCatalogue, avec artSeed pour les titres) wikipedis/personnes.js (window.wkPersons)
-   wikipedis/dates.js (window.wkEvents, les grandes dates de l'histoire) wikipedis/inventions.js (window.wkInventions) wikipedis/animaux.js (window.wkAnimals) et wikipedis/prix.js (fiches et prix des lauréats, ajoutés à wkPersons).
+   wikipedis/dates.js (window.wkEvents, les grandes dates de l'histoire) wikipedis/inventions.js (window.wkInventions) wikipedis/animaux.js (window.wkAnimals) wikipedis/lieux.js (window.wkPlaces) et wikipedis/prix.js (fiches et prix des lauréats, ajoutés à wkPersons).
    Dans Memoris, chaque fiche (livre, tableau, personne, date) figure dans « Mes articles » comme une copie : tant qu'elle n'est pas
    modifiée, elle suit les mises à jour de la base (une copie mise en favori garde le drapeau wk et reste à jour) ;
    modifiée dans l'éditeur, elle devient ton article ; supprimée, elle ne revient pas (liste A.st.gone, synchronisée par une pierre tombale). */
@@ -4597,7 +4597,7 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
   known(id){return /^wk-[lp]\d{1,4}$/.test(id)||this.byId.has(id)},
   load(){if(this.on)return;this.on=true;const self=this;
     const get=src=>new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.append(s)});
-    (async()=>{await Promise.all([get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{self.build()}catch(e){console.warn('Wikipedis',e);return}A.model()})()},
+    (async()=>{await Promise.all([get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),get('wikipedis/lieux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{self.build()}catch(e){console.warn('Wikipedis',e);return}A.model()})()},
   /* Une copie gardée sans modification (favori, ou article importé jamais retouché) s'affiche avec le contenu à jour. */
   view(a){const v=this.byId.get(a.id);if(!v)return a;const P=window.wkPersons&&window.wkPersons[a.id];
     if(a.wk===true||(P&&!a.wk&&a.updated===P.u&&a.created===P.u))return Object.assign({},v,a.fav?{fav:true}:{});return a},
@@ -4635,6 +4635,13 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
       if(e.img&&isUrl(e.img.v))B.push({t:'img',v:e.img.v,cap:e.img.cap||''});
       B.push(...e.metier?[fact('Pays d’origine',e.pays),fact('Berceau',e.lieu),fact('Taille et poids',e.taille),fact('Métier d’autrefois',e.metier),fact('Caractère',e.car)]:[fact(e.classe,e.sci),fact('Famille',e.fam),fact('Où le trouver',e.lieu),fact('Taille et poids',e.taille),fact('Au menu',e.menu),fact('Statut de l’espèce',e.statut)],...(e.blocks||[]).map(b=>Object.assign({},b)));
       const near=(e.near||[]).filter(i=>N[i]);if(near.length)B.push({t:'h',x:'À découvrir aussi'},...near.map(i=>({t:'ln',k:'art',v:i,x:N[i].title})));
+      out.push({id,v:1,title:e.title,blocks:B,created:t,updated:t,wk:true})}
+    /* Les lieux emblématiques : grande photo, repères, puis le récit avec ses photos. */
+    const Q=window.wkPlaces||{};
+    for(const id in Q){const e=Q[id],t=stamp(),fact=(k,v)=>({t:'p',x:k+' : '+v,r:[[k+' : ','b'],[v,'']]}),B=[];
+      if(e.img&&isUrl(e.img.v))B.push({t:'img',v:e.img.v,cap:e.img.cap||''});
+      B.push(fact('Où',e.lieu+' · '+e.pays),fact('Type de lieu',e.type),fact('Dimensions',e.taille),fact('Âge',e.age),fact('Patrimoine mondial',e.unesco),...(e.blocks||[]).map(b=>Object.assign({},b)));
+      const near=(e.near||[]).filter(i=>Q[i]);if(near.length)B.push({t:'h',x:'À découvrir aussi'},...near.map(i=>({t:'ln',k:'art',v:i,x:Q[i].title})));
       out.push({id,v:1,title:e.title,blocks:B,created:t,updated:t,wk:true})}
     for(const pid of Object.keys(P).sort((a,b)=>(P[a].o||0)-(P[b].o||0))){const p=P[pid],B=(p.blocks||[]).map(b=>Object.assign({},b)),ws=byP.get(pid)||[];
       /* Une seule image par personne : son portrait, comme sur la page Wikipedis. */

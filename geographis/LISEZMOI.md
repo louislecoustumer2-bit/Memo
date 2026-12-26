@@ -14,6 +14,7 @@ La carte du monde des articles de Wikipedis. Chaque article est un point de coul
 - **Personne** : lieu de naissance (Wikidata). « Lieu incertain » ou « inconnu » est écrit quand c’est le cas.
 - **Date, invention** : là où l’événement a eu lieu.
 - **Animal** : centre de sa zone de vie, avec la zone dessinée ; région d’origine pour un chien.
+- **Lieu** : à ses coordonnées (`lat`, `lon` dans `wikipedis/lieux.js`).
 - **Livre, film** : là où se passe l’histoire ; sinon la ville natale de l’auteur, ou le lieu de tournage ou pays du film.
 - **Tableau** : le musée qui le conserve ; sinon là où il a été peint.
 
