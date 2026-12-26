@@ -8,6 +8,7 @@ Wikipedis est la base de fiches commune aux applications d’Ourodoris : des ré
 | `oeuvres.js` | 414 livres, 495 tableaux et 319 films : résumé, citations et leur sens, biographie, explication du tableau, repères et enseignements de certains livres, image | `window.artCatalogue` (clé : `l13`, `p1`, `c20`…) et `window.wkIndex` (titre et auteur de chaque œuvre) |
 | `personnes.js` | Fiches biographiques (528 philosophes, écrivains, peintres et personnages historiques) : biographie, ouvrages, concepts clés, héritage | `window.wkPersons` (clé : `philo-camus`…) |
 | `dates.js` | Les 250 grandes dates de l’histoire (France et monde) : contexte, suites, récit, dates clés, liens vers les personnes | `window.wkEvents` (clé : `ev-bastille`…) |
+| `inventions.js` | 50 inventions : grande photo, auteur, prix Nobel ou non, description, impact sur le futur, photos et vidéos YouTube lues sur place | `window.wkInventions` (clé : `inv-fusion`…) |
 
 Les titres et les auteurs des œuvres viennent d’`artSeed`, dans `app.html` ; `wkIndex` en est la copie générée pour la page Wikipedis.
 
@@ -16,6 +17,7 @@ Les titres et les auteurs des œuvres viennent d’`artSeed`, dans `app.html` ; 
 - `wikipedis/#l13` : un livre, `#p1` : un tableau, `#c20` : un film
 - `wikipedis/#philo-camus` : une personne
 - `wikipedis/#ev-bastille` : une date
+- `wikipedis/#inv-fusion` : une invention
 - `wikipedis/#auteur/Vincent van Gogh` : la page d’un auteur (sa fiche s’il en a une, sinon la liste de ses œuvres)
 
 ## Qui s’en sert

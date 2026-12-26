@@ -45,7 +45,7 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 .cv.portrait img{object-position:center 25%}
 .cv.pt img{object-fit:contain;background:#F3ECE1}
 .ph{position:absolute;inset:0;display:grid;place-items:center;padding:14px;text-align:center;color:#fff;font:700 1.05rem/1.2 var(--serif)}
-.ph.livres{background:linear-gradient(150deg,#8A6E56,#4A3426)}.ph.peinture{background:linear-gradient(150deg,#C77B3C,#7C3B1E)}.ph.cinema{background:linear-gradient(150deg,#3C6E9F,#1B2F4D)}.ph.date{background:linear-gradient(150deg,#A8483F,#5A1F2B)}.ph.person{background:linear-gradient(150deg,#2F8F74,#155244)}
+.ph.livres{background:linear-gradient(150deg,#8A6E56,#4A3426)}.ph.peinture{background:linear-gradient(150deg,#C77B3C,#7C3B1E)}.ph.cinema{background:linear-gradient(150deg,#3C6E9F,#1B2F4D)}.ph.date{background:linear-gradient(150deg,#A8483F,#5A1F2B)}.ph.invention{background:linear-gradient(150deg,#B07A2E,#5C3A14)}.ph.person{background:linear-gradient(150deg,#2F8F74,#155244)}
 .cb{padding:10px 12px 12px;display:grid;gap:3px}
 .ck{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .ct{font-weight:750;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -84,6 +84,17 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 .fig figcaption{font-size:.84rem;color:var(--muted);text-align:center;max-width:60ch}
 .fiche.solo{grid-template-columns:minmax(0,820px);justify-content:center}
 .pfig{margin:16px auto 22px;clear:both}.pfig img{cursor:zoom-in}
+.hero img{max-height:560px;width:auto}
+.inv{display:flex;gap:20px;align-items:flex-start;margin:0 0 8px;padding:16px;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.inv-p{display:grid;gap:14px;flex:0 0 190px}.inv-p figure{margin:0}
+.inv-p img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:10px;display:block;cursor:zoom-in}
+.inv-p figcaption{font-size:.8rem;line-height:1.35;color:var(--muted);margin-top:6px}
+.inv dl{margin:0;display:grid;gap:10px;min-width:0}.inv dt{color:var(--muted);font-weight:650;font-size:.84rem}.inv dd{margin:0;font-weight:600}
+.yt{margin:12px 0 20px}.yt-f{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#2A201A}
+.yt-f iframe,.yt-f button,.yt-f button img{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;object-fit:cover}
+.yt-f button{cursor:pointer}.yt-f svg{position:absolute;inset:0;margin:auto;width:68px;height:68px}.yt-f button:focus-visible{outline:3px solid var(--accent-2);outline-offset:-3px}
+.yt figcaption{font-size:.88rem;color:var(--muted);margin-top:6px}
+@media(max-width:600px){.inv{gap:12px;padding:12px}.inv-p{flex-basis:42%}.inv dl{font-size:.88rem}}
 .ilinks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .ilinks a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;font-weight:650;font-size:.92rem;background:var(--soft)}
 .ilinks a:hover{border-color:var(--accent-2)}
@@ -166,29 +177,30 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 <header class="top"><div class="top-in">
   <a class="home" href="../ourodoris/" aria-label="Retour à l’accueil d’Ourodoris" title="Ourodoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></a>
   <a class="brand" href="#"><img src="../wikipedis.svg" alt=""><span><b>Wikipedis</b><small>La base commune d’Ourodoris</small></span></a>
-  <input class="q" id="q" type="search" placeholder="Chercher une personne, une date, une œuvre…" aria-label="Chercher dans Wikipedis" autocomplete="off">
+  <input class="q" id="q" type="search" placeholder="Chercher une personne, une date, une invention…" aria-label="Chercher dans Wikipedis" autocomplete="off">
   <a class="dbl" href="../databasis/" title="Ouvrir Databasis, la base des sets de flashcards et de vidéos"><img src="../databasis.svg" alt=""><span>Databasis</span></a>
 </div></header>
 <main id="main"><p class="empty">Chargement de Wikipedis…</p></main>
 <script src="personnes.js"></script>
 <script src="portraits.js"></script>
 <script src="dates.js"></script>
+<script src="inventions.js"></script>
 <script src="oeuvres.js"></script>
 <script src="notes.js"></script>
 <script>
 (()=>{
 'use strict';
 /* Wikipedis : la base de fiches commune aux applis d'Ourodoris.
-   Données : oeuvres.js (window.artCatalogue + window.wkIndex : titres et auteurs) personnes.js (window.wkPersons) et dates.js (window.wkEvents : grandes dates de l’histoire).
-   Adresses : #l13 (livre), #p1 (tableau), #c20 (film), #philo-camus (personne), #ev-bastille (date), #auteur/Nom (page d'un auteur). */
-const C=window.artCatalogue||{},IDX=window.wkIndex||[],P=window.wkPersons||{},E=window.wkEvents||{};
+   Données : oeuvres.js (window.artCatalogue + window.wkIndex : titres et auteurs) personnes.js (window.wkPersons) dates.js (window.wkEvents : grandes dates de l’histoire) et inventions.js (window.wkInventions).
+   Adresses : #l13 (livre), #p1 (tableau), #c20 (film), #philo-camus (personne), #ev-bastille (date), #inv-fusion (invention), #auteur/Nom (page d'un auteur). */
+const C=window.artCatalogue||{},IDX=window.wkIndex||[],P=window.wkPersons||{},E=window.wkEvents||{},V=window.wkInventions||{};
 const $=s=>document.querySelector(s),main=$('#main');
 const MINE=window.wkMine||{decorate(){},commit(){},on(){},text:()=>''};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[’'`]/g,"'").replace(/[^\p{L}\p{N}']+/gu,' ').trim();
 const key=s=>norm(s).replace(/[^\p{L}\p{N}]/gu,'');
 const CAT={l:'livres',p:'peinture',c:'cinema'};
-const KIND={livres:'Livre',peinture:'Tableau',cinema:'Film',person:'Personne',date:'Date'};
+const KIND={livres:'Livre',peinture:'Tableau',cinema:'Film',person:'Personne',date:'Date',invention:'Invention'};
 const WHO={livres:'Auteur',peinture:'Artiste',cinema:'Réalisation'};
 const fmt=n=>Number(n).toLocaleString('fr-FR');
 const pl=(n,a,b)=>fmt(n)+' '+(n>1?(b||a+'s'):a);
@@ -202,12 +214,14 @@ const personOf=new Map();for(const x of people)for(const m of x.p.makers||[x.tit
 for(const x of people)byId.set(x.id,x);
 const events=Object.keys(E).sort((a,b)=>E[a].y-E[b].y).map(id=>({id,cat:'date',title:E[id].title,sub:E[id].date,e:E[id]}));
 for(const x of events)byId.set(x.id,x);
+const invents=Object.keys(V).sort((a,b)=>V[a].y-V[b].y).map(id=>({id,cat:'invention',title:V[id].title,sub:V[id].date,maker:V[id].who,e:V[id]}));
+for(const x of invents)byId.set(x.id,x);
 const byMaker=new Map();for(const w of works){for(const n of new Set([w.maker,...names(w.maker)])){const k=key(n);if(!k)continue;if(!byMaker.has(k))byMaker.set(k,[]);byMaker.get(k).push(w)}}
 const adapted=new Map();for(const w of works)if(w.cat==='cinema'&&w.d.srcId){if(!adapted.has(w.d.srcId))adapted.set(w.d.srcId,[]);adapted.get(w.d.srcId).push(w)}
-/* ordre de « Tout » : les personnes, les dates, puis livres, tableaux et films en alternance */
-const order=(()=>{const L=works.filter(w=>w.cat==='livres'),Pt=works.filter(w=>w.cat==='peinture'),F=works.filter(w=>w.cat==='cinema'),o=[...people,...events];
+/* ordre de « Tout » : les personnes, les dates, les inventions, puis livres, tableaux et films en alternance */
+const order=(()=>{const L=works.filter(w=>w.cat==='livres'),Pt=works.filter(w=>w.cat==='peinture'),F=works.filter(w=>w.cat==='cinema'),o=[...people,...events,...invents];
   for(let i=0;i<Math.max(L.length,Pt.length,F.length);i++){if(L[i])o.push(L[i]);if(Pt[i])o.push(Pt[i]);if(F[i])o.push(F[i])}return o})();
-const COUNT={all:order.length,person:people.length,date:events.length,livres:0,peinture:0,cinema:0};for(const w of works)COUNT[w.cat]++;
+const COUNT={all:order.length,person:people.length,date:events.length,invention:invents.length,livres:0,peinture:0,cinema:0};for(const w of works)COUNT[w.cat]++;
 
 /* ----- Images (mêmes sources qu'Artis, et même mémoire sur l'appareil) ----- */
 const isUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>\\`]+$/.test(u);
@@ -229,7 +243,7 @@ function imgOf(x){
     const pt=portraitOf(x);
     if(pt.file)return {u:'portraits/'+pt.file+'.webp',local:true};
     return isUrl(pt.v)?{u:pt.v}:null}
-  if(x.cat==='date')return x.e.img&&isUrl(x.e.img.v)?{u:x.e.img.v}:null;
+  if(x.e)return x.e.img&&isUrl(x.e.img.v)?{u:x.e.img.v}:null;
   const id=x.id,d=x.d;
   if(/^[lpc]([1-9]|[1-4]\d|50)$/.test(id))return {u:'../artis/images/'+id+'.webp',local:true};
   if(d.noimg)return null;
@@ -264,22 +278,22 @@ function coverHTML(x,big){const im=imgOf(x);
 /* ----- Liste ----- */
 const st={f:'all',q:'',lim:48,y:0};
 let textIdx=null;
-function fullText(x){const f=x.p||x.e;if(f)return norm(x.title+' '+x.sub+' '+(f.lieu||'')+' '+(f.blocks||[]).map(b=>b.x||b.cap||'').join(' '));
+function fullText(x){const f=x.p||x.e;if(f)return norm(x.title+' '+x.sub+' '+(f.lieu||'')+' '+(f.who||'')+' '+(f.nobel||'')+' '+(f.blocks||[]).map(b=>b.x||b.cap||'').join(' '));
   const d=x.d;return norm([x.title,x.maker,d.story,d.bio,d.expl,d.insp,d.anal,d.ctx,d.cast,d.idee,(d.teach||[]).map(t=>t.join(' ')).join(' '),(d.quotes||[]).join(' ')].filter(Boolean).join(' '))}
 function rows(){let list=order.filter(x=>st.f==='all'||x.cat===st.f);const q=norm(st.q);if(!q)return list;
   if(!textIdx)textIdx=new Map(order.map(x=>[x.id,fullText(x)+' '+norm(MINE.text(x.id))]));
   const words=q.split(' ').filter(Boolean),head=x=>norm(x.title+' '+(x.maker||'')+' '+(x.sub||''));
   const a=[],b=[];for(const x of list){const h=head(x);if(words.every(w=>h.includes(w)))a.push(x);else if(words.every(w=>textIdx.get(x.id).includes(w)))b.push(x)}return a.concat(b)}
-function cardHTML(x){const d=x.d||{},y=x.cat==='person'?'':x.cat==='date'?x.sub:String(d.year||'');
+function cardHTML(x){const d=x.d||{},y=x.cat==='person'?'':x.e?x.sub:String(d.year||'');
   return '<a class="card" href="#'+esc(x.id)+'"><span class="cv'+(x.cat==='peinture'?' pt':x.cat==='person'?' portrait':'')+'">'+coverHTML(x)+'</span><span class="cb"><span class="ck">'+KIND[x.cat]+(y?' · '+esc(y):'')+'</span><span class="ct">'+esc(x.title)+'</span><span class="cm">'+esc(x.cat==='person'?x.sub:x.cat==='date'?x.e.lieu:x.maker)+'</span></span></a>'}
 function chips(){const c=(f,l)=>'<button class="chip" type="button" data-f="'+f+'" aria-pressed="'+(st.f===f)+'">'+l+'<span>'+fmt(COUNT[f])+'</span></button>';
-  return '<div class="chips" role="group" aria-label="Type de fiche">'+c('all','Tout')+c('person','Personnes')+c('date','Dates')+c('livres','Livres')+c('peinture','Tableaux')+c('cinema','Films')+'</div>'}
+  return '<div class="chips" role="group" aria-label="Type de fiche">'+c('all','Tout')+c('person','Personnes')+c('date','Dates')+c('invention','Inventions')+c('livres','Livres')+c('peinture','Tableaux')+c('cinema','Films')+'</div>'}
 function listBody(){const r=rows(),shown=r.slice(0,st.lim);
   return (st.q?'<p class="status">'+(r.length?pl(r.length,'fiche trouvée','fiches trouvées'):'Aucune fiche')+' pour « '+esc(st.q)+' »</p>':'')
     +(r.length?'<div class="grid">'+shown.map(cardHTML).join('')+'</div>':'<p class="empty">Rien trouvé. Essaie un autre mot : un titre, un nom, un thème.</p>')
     +(r.length>st.lim?'<div class="more"><button class="btn" type="button" data-more>Afficher plus <span class="note">('+fmt(r.length-st.lim)+' restantes)</span></button></div>':'')}
 function viewList(){document.title='Wikipedis';
-  main.innerHTML='<input class="q2" id="q2" type="search" placeholder="Chercher une personne, une date, une œuvre…" aria-label="Chercher dans Wikipedis" autocomplete="off" value="'+esc(st.q)+'">'
+  main.innerHTML='<input class="q2" id="q2" type="search" placeholder="Chercher une personne, une date, une invention…" aria-label="Chercher dans Wikipedis" autocomplete="off" value="'+esc(st.q)+'">'
     +chips()+'<div id="res">'+listBody()+'</div><p class="foot">Visuels : Wikimedia Commons, Wikipédia, Open Library. Les fiches sont rédigées pour Ourodoris.</p>';
   look()}
 function refreshList(){const r=$('#res');if(!r)return;r.innerHTML=listBody();document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===st.f)));look()}
@@ -320,9 +334,13 @@ function viewWork(w){const d=w.d,cat=w.cat;let body='';
   main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche"><article class="f-main"><p class="f-kind">'+KIND[cat]+'</p><h1>'+esc(w.title)+'</h1><p class="f-sub">'+(w.maker?authorLinks(w.maker):'')+(d.year?' · '+esc(d.year):'')+'</p>'+body+'</article>'+box+'</div>'
     +relHTML('Adapté au cinéma',ad)+relHTML(mates.length>1?'Du même auteur dans Wikipedis':'Du même auteur',mates.slice(0,24));
   look()}
+/* Vidéo YouTube : l'affiche d'abord, puis la lecture sur place, sans quitter la fiche. */
+function ytHTML(b){if(!/^[\w-]{11}$/.test(b.v))return '';
+  return '<figure class="yt"><div class="yt-f"><button type="button" data-yt="'+b.v+'" aria-label="'+esc('Lire la vidéo : '+(b.x||''))+'"><img src="https://i.ytimg.com/vi/'+b.v+'/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#4A3426"/><path d="M29 23l21 13-21 13z" fill="#FAF6EF"/></svg></button></div>'+(b.x?'<figcaption>'+esc(b.x)+'</figcaption>':'')+'</figure>'}
 function blocksHTML(blocks){let body='';
   for(const b of blocks||[]){
     if(b.t==='img'){body+='<figure class="fig"><img src="'+esc(b.v)+'" alt="'+esc(b.cap||'')+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.hidden=true">'+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>';continue}
+    if(b.t==='ln'&&b.k==='yt'){body+=ytHTML(b);continue}
     if(b.t==='h')body+='<h2>'+esc(b.x)+'</h2>';
     else if(b.t==='p')body+='<p>'+runs(b)+'</p>';
     else if(b.t==='ln'){const href=b.k==='art'?'#'+b.v:b.v,ext=b.k!=='art';body+='<div class="ilinks"><a href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(b.x||b.v)+(ext?' ↗':'')+'</a></div>'}}
@@ -351,6 +369,18 @@ function viewEvent(x){const e=x.e,k=events.indexOf(x),im=e.img,near=(y,l)=>y?'<a
   main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche"><article class="f-main"><p class="f-kind">Date</p><h1>'+esc(x.title)+'</h1><p class="f-sub">'+esc(e.date+' · '+e.lieu)+'</p>'+eventHTML(e.blocks||[])+'</article>'+box+'</div>'
     +'<nav class="evnav" aria-label="Dates voisines">'+near(events[k-1],'← Avant')+near(events[k+1],'Après →')+'</nav>';
   look()}
+/* Invention : la grande photo, l'auteur et les repères, puis le récit, les photos et les vidéos. */
+function viewInvention(x){const e=x.e,k=invents.indexOf(x),im=e.img,near=(y,l)=>y?'<a href="#'+esc(y.id)+'"><small>'+l+' · '+esc(y.sub)+'</small>'+esc(y.title)+'</a>':'';
+  const src=g=>g.src?' <a href="'+esc(g.src)+'" target="_blank" rel="noopener">Source ↗</a>':'';
+  const face=g=>'<figure><img src="'+esc(small(g.v))+'" data-full="'+esc(g.v)+'" alt="'+esc(g.cap)+'" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.hidden=true"><figcaption>'+esc(g.cap)+src(g)+(g.id&&byId.has(g.id)?' <a href="#'+esc(g.id)+'">Sa fiche →</a>':'')+'</figcaption></figure>';
+  const facts=[['Inventé par',e.who],['Quand',e.date],['Où',e.lieu],['Prix Nobel',e.nobel],['Amélioration d’un produit existant',e.amel]];
+  document.title=x.title+' · Wikipedis';
+  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche solo"><article class="f-main"><p class="f-kind">Invention</p><h1>'+esc(x.title)+'</h1><p class="f-sub">'+esc(e.date+' · '+e.lieu)+'</p>'
+    +(im?'<figure class="fig pfig hero"><img src="'+esc(im.v)+'" alt="'+esc(im.cap||x.title)+'" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.hidden=true"><figcaption>'+esc(im.cap)+src(im)+'</figcaption></figure>':'')
+    +'<div class="inv">'+(e.faces.length?'<div class="inv-p">'+e.faces.map(face).join('')+'</div>':'')+'<dl>'+facts.map(f=>'<div><dt>'+f[0]+'</dt><dd>'+esc(f[1])+'</dd></div>').join('')+'</dl></div>'
+    +blocksHTML(e.blocks)+'</article></div>'
+    +'<nav class="evnav" aria-label="Inventions voisines">'+near(invents[k-1],'← Avant')+near(invents[k+1],'Après →')+'</nav>';
+  look()}
 function viewAuthor(name){const p=personOf.get(key(name));if(p){history.replaceState(null,'','#'+p.id);cur=p.id;showCard(p);return}
   const ws=byMaker.get(key(name))||[],cats=new Set(ws.map(w=>w.cat)),role=cats.size===1?{livres:'Auteur',peinture:'Artiste',cinema:'Réalisation'}[[...cats][0]]:'Auteur';
   document.title=name+' · Wikipedis';
@@ -370,7 +400,7 @@ function route(){MINE.commit();const h=decodeURIComponent(location.hash.slice(1)
   if(h.startsWith('auteur/'))viewAuthor(h.slice(7));
   else{const x=byId.get(h);if(!x){location.hash='';return}showCard(x)}
   scrollTo(0,0)}
-function showCard(x){x.cat==='person'?viewPerson(x):x.cat==='date'?viewEvent(x):viewWork(x);MINE.decorate(x.id)}
+function showCard(x){x.cat==='person'?viewPerson(x):x.cat==='date'?viewEvent(x):x.cat==='invention'?viewInvention(x):viewWork(x);MINE.decorate(x.id)}
 /* Après une note ou une modification : la même fiche, au même endroit. */
 MINE.on(()=>{textIdx=null;const x=byId.get(cur);if(!x)return;const y=scrollY;showCard(x);scrollTo(0,y)});
 addEventListener('hashchange',route);
@@ -378,9 +408,10 @@ function setQ(v){MINE.commit();st.q=v;st.lim=48;const a=$('#q'),b=$('#q2');if(a&
   if(cur!==''){st.y=0;history.pushState(null,'',location.pathname);cur='';viewList()}else refreshList()}
 let qT=0;document.addEventListener('input',e=>{if(e.target.id==='q'||e.target.id==='q2'){const v=e.target.value;clearTimeout(qT);qT=setTimeout(()=>setQ(v),140)}});
 document.addEventListener('click',e=>{
+  const yb=e.target.closest('[data-yt]');if(yb){yb.parentElement.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yb.dataset.yt+'?autoplay=1&playsinline=1&rel=0" title="Vidéo YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';return}
   const c=e.target.closest('.chip');if(c){st.f=c.dataset.f;st.lim=48;refreshList();return}
   if(e.target.closest('[data-more]')){st.lim+=48;const y=scrollY;refreshList();scrollTo(0,y);return}
-  const im=e.target.closest('.box .bimg img,.pfig img');if(im){const z=document.createElement('div');z.className='zoom';z.innerHTML='<img src="'+esc(im.currentSrc||im.src)+'" alt="">';z.onclick=()=>z.remove();document.body.append(z)}
+  const im=e.target.closest('.box .bimg img,.pfig img,.inv-p img');if(im){const z=document.createElement('div');z.className='zoom';z.innerHTML='<img src="'+esc(im.dataset.full||im.currentSrc||im.src)+'" alt="">';z.onclick=()=>z.remove();document.body.append(z)}
   if(e.target.closest('.brand')&&cur===''){e.preventDefault();st.q='';st.f='all';st.lim=48;const a=$('#q');if(a)a.value='';viewList();scrollTo(0,0)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){const z=$('.zoom');if(z)z.remove()}});
 if(!works.length&&!people.length){main.innerHTML='<p class="empty">Wikipedis n’a pas pu se charger. Vérifie ta connexion puis recharge la page.</p>';return}
