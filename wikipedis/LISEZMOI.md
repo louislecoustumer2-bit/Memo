@@ -8,6 +8,7 @@ Wikipedis est la base de fiches commune aux applications d’Ourodoris : des ré
 | `oeuvres.js` | 414 livres, 495 tableaux et 319 films : résumé, citations et leur sens, biographie, explication du tableau, repères et enseignements de certains livres, image | `window.artCatalogue` (clé : `l13`, `p1`, `c20`…) et `window.wkIndex` (titre et auteur de chaque œuvre) |
 | `personnes.js` | Fiches biographiques (528 philosophes, écrivains, peintres et personnages historiques) : biographie, ouvrages, concepts clés, héritage | `window.wkPersons` (clé : `philo-camus`…) |
 | `dates.js` | Les 250 grandes dates de l’histoire (France et monde) : contexte, suites, récit, dates clés, liens vers les personnes | `window.wkEvents` (clé : `ev-bastille`…) |
+| `prix.js` | Les lauréats : 126 fiches (Nobel, médaille Fields, prix Pritzker), la raison du prix ajoutée à 21 fiches de `personnes.js`, et les étiquettes des noms sans fiche (« 2 Oscars Réalisateur »). À charger après `personnes.js` et `inventions.js` | complète `window.wkPersons` ; `window.wkPrix` (clé : le nom) |
 | `inventions.js` | 50 inventions : grande photo, auteur, prix Nobel ou non, description, impact sur le futur, photos et vidéos YouTube lues sur place | `window.wkInventions` (clé : `inv-fusion`…) |
 
 Les titres et les auteurs des œuvres viennent d’`artSeed`, dans `app.html` ; `wkIndex` en est la copie générée pour la page Wikipedis.

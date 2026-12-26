@@ -65,6 +65,10 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 .f-sub{margin:0 0 6px;color:var(--muted);font-size:1.05rem}
 .f-sub a{font-weight:700;text-decoration:none}
 .f-sub a:hover{text-decoration:underline}
+.prix{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px;padding:0;list-style:none}
+.prix li{display:inline-flex;align-items:center;gap:7px;background:#F8E9BC;border:1px solid #D9B65A;color:#5A4007;border-radius:999px;padding:6px 14px 6px 10px;font-weight:800;font-size:.98rem;line-height:1.2}
+.prix svg{width:18px;height:18px;flex:none}
+.chips.sub{margin-top:-6px}.chips.sub .chip{padding:5px 12px;font-size:.86rem}
 .lead{font:italic 1.14rem/1.55 var(--serif);margin:18px 0 0;padding-left:14px;border-left:3px solid var(--accent-2)}
 .f-main h2{font:700 1.42rem/1.25 var(--serif);margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .f-main p{margin:0 0 12px;white-space:pre-line}
@@ -185,13 +189,14 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 <script src="portraits.js"></script>
 <script src="dates.js"></script>
 <script src="inventions.js"></script>
+<script src="prix.js"></script>
 <script src="oeuvres.js"></script>
 <script src="notes.js"></script>
 <script>
 (()=>{
 'use strict';
 /* Wikipedis : la base de fiches commune aux applis d'Ourodoris.
-   Données : oeuvres.js (window.artCatalogue + window.wkIndex : titres et auteurs) personnes.js (window.wkPersons) dates.js (window.wkEvents : grandes dates de l’histoire) et inventions.js (window.wkInventions).
+   Données : oeuvres.js (window.artCatalogue + window.wkIndex : titres et auteurs) personnes.js (window.wkPersons) dates.js (window.wkEvents : grandes dates de l’histoire) inventions.js (window.wkInventions) et prix.js (fiches et étiquettes des lauréats, window.wkPrix).
    Adresses : #l13 (livre), #p1 (tableau), #c20 (film), #philo-camus (personne), #ev-bastille (date), #inv-fusion (invention), #auteur/Nom (page d'un auteur). */
 const C=window.artCatalogue||{},IDX=window.wkIndex||[],P=window.wkPersons||{},E=window.wkEvents||{},V=window.wkInventions||{};
 const $=s=>document.querySelector(s),main=$('#main');
@@ -217,11 +222,20 @@ for(const x of events)byId.set(x.id,x);
 const invents=Object.keys(V).sort((a,b)=>V[a].y-V[b].y).map(id=>({id,cat:'invention',title:V[id].title,sub:V[id].date,maker:V[id].who,e:V[id]}));
 for(const x of invents)byId.set(x.id,x);
 const byMaker=new Map();for(const w of works){for(const n of new Set([w.maker,...names(w.maker)])){const k=key(n);if(!k)continue;if(!byMaker.has(k))byMaker.set(k,[]);byMaker.get(k).push(w)}}
+/* ----- Prix : Nobel, Oscars, Fields, Pritzker (prix.js) ----- */
+const PZ=new Map();for(const n in window.wkPrix||{})PZ.set(key(n),window.wkPrix[n]);
+for(const x of people)if(x.p.prix)for(const m of x.p.makers||[x.title])PZ.set(key(m),x.p.prix);
+const laureates=people.filter(x=>x.p.prix),prixYear=x=>Number((/\d{4}/.exec(x.p.prix.join(' '))||[0])[0]);
+const PRIX=[['','Tous'],['Nobel Physique','Physique'],['Nobel Chimie','Chimie'],['Nobel Littérature','Littérature'],['Nobel Économie','Économie'],['Nobel Paix','Paix'],['Nobel Médecine','Médecine'],['Médaille Fields','Fields'],['Prix Pritzker','Pritzker']];
+const MEDAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.6L7 21l5-2.6L17 21l-1.6-7.4"/></svg>';
+const prixHTML=l=>l&&l.length?'<ul class="prix" aria-label="Prix reçus">'+l.map(t=>'<li>'+MEDAL+esc(t)+'</li>').join('')+'</ul>':'';
+const castOf=w=>String(w.d.cast||'').split(', ').map(n=>n.replace(/\s*\(.*$/,'').trim()).filter(Boolean);
+const byCast=new Map();for(const w of works)if(w.cat==='cinema')for(const n of castOf(w)){const k=key(n);if(!byCast.has(k))byCast.set(k,[]);byCast.get(k).push(w)}
 const adapted=new Map();for(const w of works)if(w.cat==='cinema'&&w.d.srcId){if(!adapted.has(w.d.srcId))adapted.set(w.d.srcId,[]);adapted.get(w.d.srcId).push(w)}
 /* ordre de « Tout » : les personnes, les dates, les inventions, puis livres, tableaux et films en alternance */
 const order=(()=>{const L=works.filter(w=>w.cat==='livres'),Pt=works.filter(w=>w.cat==='peinture'),F=works.filter(w=>w.cat==='cinema'),o=[...people,...events,...invents];
   for(let i=0;i<Math.max(L.length,Pt.length,F.length);i++){if(L[i])o.push(L[i]);if(Pt[i])o.push(Pt[i]);if(F[i])o.push(F[i])}return o})();
-const COUNT={all:order.length,person:people.length,date:events.length,invention:invents.length,livres:0,peinture:0,cinema:0};for(const w of works)COUNT[w.cat]++;
+const COUNT={all:order.length,person:people.length,prix:laureates.length,date:events.length,invention:invents.length,livres:0,peinture:0,cinema:0};for(const w of works)COUNT[w.cat]++;
 
 /* ----- Images (mêmes sources qu'Artis, et même mémoire sur l'appareil) ----- */
 const isUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>\\`]+$/.test(u);
@@ -276,27 +290,28 @@ function coverHTML(x,big){const im=imgOf(x);
   return ph(x)}
 
 /* ----- Liste ----- */
-const st={f:'all',q:'',lim:48,y:0};
+const st={f:'all',pz:'',q:'',lim:48,y:0};
 let textIdx=null;
 function fullText(x){const f=x.p||x.e;if(f)return norm(x.title+' '+x.sub+' '+(f.lieu||'')+' '+(f.who||'')+' '+(f.nobel||'')+' '+(f.blocks||[]).map(b=>b.x||b.cap||'').join(' '));
   const d=x.d;return norm([x.title,x.maker,d.story,d.bio,d.expl,d.insp,d.anal,d.ctx,d.cast,d.idee,(d.teach||[]).map(t=>t.join(' ')).join(' '),(d.quotes||[]).join(' ')].filter(Boolean).join(' '))}
-function rows(){let list=order.filter(x=>st.f==='all'||x.cat===st.f);const q=norm(st.q);if(!q)return list;
+function rows(){let list=st.f==='prix'?laureates.filter(x=>x.p.prix.some(t=>t.startsWith(st.pz))).sort((a,b)=>prixYear(a)-prixYear(b)):order.filter(x=>st.f==='all'||x.cat===st.f);const q=norm(st.q);if(!q)return list;
   if(!textIdx)textIdx=new Map(order.map(x=>[x.id,fullText(x)+' '+norm(MINE.text(x.id))]));
-  const words=q.split(' ').filter(Boolean),head=x=>norm(x.title+' '+(x.maker||'')+' '+(x.sub||''));
+  const words=q.split(' ').filter(Boolean),head=x=>norm(x.title+' '+(x.maker||'')+' '+(x.sub||'')+' '+(x.p&&x.p.prix||[]).join(' '));
   const a=[],b=[];for(const x of list){const h=head(x);if(words.every(w=>h.includes(w)))a.push(x);else if(words.every(w=>textIdx.get(x.id).includes(w)))b.push(x)}return a.concat(b)}
-function cardHTML(x){const d=x.d||{},y=x.cat==='person'?'':x.e?x.sub:String(d.year||'');
+function cardHTML(x){const d=x.d||{},y=x.cat==='person'?(x.p.prix||[]).join(' · '):x.e?x.sub:String(d.year||'');
   return '<a class="card" href="#'+esc(x.id)+'"><span class="cv'+(x.cat==='peinture'?' pt':x.cat==='person'?' portrait':'')+'">'+coverHTML(x)+'</span><span class="cb"><span class="ck">'+KIND[x.cat]+(y?' · '+esc(y):'')+'</span><span class="ct">'+esc(x.title)+'</span><span class="cm">'+esc(x.cat==='person'?x.sub:x.cat==='date'?x.e.lieu:x.maker)+'</span></span></a>'}
 function chips(){const c=(f,l)=>'<button class="chip" type="button" data-f="'+f+'" aria-pressed="'+(st.f===f)+'">'+l+'<span>'+fmt(COUNT[f])+'</span></button>';
-  return '<div class="chips" role="group" aria-label="Type de fiche">'+c('all','Tout')+c('person','Personnes')+c('date','Dates')+c('invention','Inventions')+c('livres','Livres')+c('peinture','Tableaux')+c('cinema','Films')+'</div>'}
+  return '<div class="chips" role="group" aria-label="Type de fiche">'+c('all','Tout')+c('person','Personnes')+c('prix','Prix')+c('date','Dates')+c('invention','Inventions')+c('livres','Livres')+c('peinture','Tableaux')+c('cinema','Films')+'</div>'
+  +(st.f==='prix'?'<div class="chips sub" role="group" aria-label="Quel prix">'+PRIX.map(([v,l])=>'<button class="chip" type="button" data-pz="'+esc(v)+'" aria-pressed="'+(st.pz===v)+'">'+l+'<span>'+laureates.filter(x=>x.p.prix.some(t=>t.startsWith(v))).length+'</span></button>').join('')+'</div>':'')}
 function listBody(){const r=rows(),shown=r.slice(0,st.lim);
   return (st.q?'<p class="status">'+(r.length?pl(r.length,'fiche trouvée','fiches trouvées'):'Aucune fiche')+' pour « '+esc(st.q)+' »</p>':'')
     +(r.length?'<div class="grid">'+shown.map(cardHTML).join('')+'</div>':'<p class="empty">Rien trouvé. Essaie un autre mot : un titre, un nom, un thème.</p>')
     +(r.length>st.lim?'<div class="more"><button class="btn" type="button" data-more>Afficher plus <span class="note">('+fmt(r.length-st.lim)+' restantes)</span></button></div>':'')}
 function viewList(){document.title='Wikipedis';
   main.innerHTML='<input class="q2" id="q2" type="search" placeholder="Chercher une personne, une date, une invention…" aria-label="Chercher dans Wikipedis" autocomplete="off" value="'+esc(st.q)+'">'
-    +chips()+'<div id="res">'+listBody()+'</div><p class="foot">Visuels : Wikimedia Commons, Wikipédia, Open Library. Les fiches sont rédigées pour Ourodoris.</p>';
+    +'<div id="chips">'+chips()+'</div><div id="res">'+listBody()+'</div><p class="foot">Visuels : Wikimedia Commons, Wikipédia, Open Library. Les fiches sont rédigées pour Ourodoris.</p>';
   look()}
-function refreshList(){const r=$('#res');if(!r)return;r.innerHTML=listBody();document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===st.f)));look()}
+function refreshList(){const r=$('#res');if(!r)return;r.innerHTML=listBody();$('#chips').innerHTML=chips();look()}
 
 /* ----- Fiches ----- */
 const P_=t=>t?'<p>'+esc(t)+'</p>':'';
@@ -324,7 +339,7 @@ function viewWork(w){const d=w.d,cat=w.cat;let body='';
   // encadré
   const rowsI=[['Type',KIND[cat]],[WHO[cat],authorLinks(w.maker),1],['Année',esc(d.year||'')]];
   if(cat==='livres'&&d.stats){const s=d.stats;rowsI.push(['Pages',fmt(s.p)],['Lecture','environ '+s.h+' h'],['Découpage',esc(s.u)],['Difficulté',s.d+'/5'])}
-  if(cat==='cinema'){if(d.cast)rowsI.push(['Avec',esc(d.cast)]);const oc=d.oscars?String(d.oscars).split(', ').filter(Boolean):[],n=Math.max(+d.oscN||0,oc.length);if(n)rowsI.push(['Oscars',esc(pl(n,'Oscar')+(oc.length?' : '+oc.join(', '):''))]);if(d.rating)rowsI.push(['Letterboxd',esc(String(d.rating).replace('.',','))+' / 5'])}
+  if(cat==='cinema'){if(d.cast)rowsI.push(['Avec',castOf(w).map(n=>'<a href="#auteur/'+encodeURIComponent(n)+'">'+esc(n)+'</a>').join(', ')]);const oc=d.oscars?String(d.oscars).split(', ').filter(Boolean):[],n=Math.max(+d.oscN||0,oc.length);if(n)rowsI.push(['Oscars',esc(pl(n,'Oscar')+(oc.length?' : '+oc.join(', '):''))]);if(d.rating)rowsI.push(['Letterboxd',esc(String(d.rating).replace('.',','))+' / 5'])}
   const ext=[];if(d.wiki)ext.push('<a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(String(d.wiki).replace(/ /g,'_'))+'" target="_blank" rel="noopener">Article Wikipédia (anglais) ↗</a>');
   ext.push('<a href="https://fr.wikipedia.org/w/index.php?search='+encodeURIComponent(w.title+' '+names(w.maker)[0])+'" target="_blank" rel="noopener">Chercher sur Wikipédia en français ↗</a>');
   if(d.credit)ext.push('<a href="'+esc(d.credit)+'" target="_blank" rel="noopener">Source du visuel ↗</a>');
@@ -346,14 +361,14 @@ function blocksHTML(blocks){let body='';
     else if(b.t==='ln'){const href=b.k==='art'?'#'+b.v:b.v,ext=b.k!=='art';body+='<div class="ilinks"><a href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(b.x||b.v)+(ext?' ↗':'')+'</a></div>'}}
   return body.replace(/<\/div><div class="ilinks">/g,'')}
 /* Une seule image par personne : son portrait, sous le titre. Les autres illustrations des données ne sont pas affichées ici. */
-function viewPerson(x){const pt=portraitOf(x),im=imgOf(x),body=blocksHTML((x.p.blocks||[]).filter(b=>b.t!=='img'));
+function viewPerson(x){const pt=portraitOf(x),im=imgOf(x),body=blocksHTML((x.p.blocks||[]).filter(b=>b.t!=='img'&&!b.pz));
   const ws=[];const seen=new Set();for(const m of x.p.makers||[])for(const w of byMaker.get(key(m))||[])if(!seen.has(w.id)){seen.add(w.id);ws.push(w)}
   const source=pt.src?'<a href="'+esc(pt.src)+'" target="_blank" rel="noopener">Source ↗</a>':'';
   const license=pt.license?' · <a href="https://creativecommons.org/licenses/by-sa/'+pt.license+'/" target="_blank" rel="noopener">CC BY-SA '+pt.license+'</a>':'';
   const caption=esc(pt.cap).replace(/, CC BY-SA [34]\.0\.$/,'.');
   const fig=im&&im.u?'<figure class="fig pfig"><img src="'+esc(im.u)+'" alt="'+esc('Portrait de '+x.title)+'" decoding="async" referrerpolicy="no-referrer" onerror="if(!originalPortrait(this))this.parentElement.hidden=true"><figcaption>'+[caption,source+license].filter(Boolean).join(' ')+'</figcaption></figure>':'';
   document.title=x.title+' · Wikipedis';
-  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche solo"><article class="f-main"><p class="f-kind">Personne</p><h1>'+esc(x.title)+'</h1>'+(x.sub?'<p class="f-sub">'+esc(x.sub)+'</p>':'')+fig+body+'</article></div>'
+  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche solo"><article class="f-main"><p class="f-kind">Personne</p>'+prixHTML(x.p.prix)+'<h1>'+esc(x.title)+'</h1>'+(x.sub?'<p class="f-sub">'+esc(x.sub)+'</p>':'')+fig+body+'</article></div>'
     +relHTML(ws.length>1?'Ses œuvres dans Wikipedis':'Son œuvre dans Wikipedis',ws);
   look()}
 /* Personnes citées par une date : leur portrait et leur rôle, plutôt qu'une liste de liens. */
@@ -382,13 +397,13 @@ function viewInvention(x){const e=x.e,k=invents.indexOf(x),im=e.img,near=(y,l)=>
     +'<nav class="evnav" aria-label="Inventions voisines">'+near(invents[k-1],'← Avant')+near(invents[k+1],'Après →')+'</nav>';
   look()}
 function viewAuthor(name){const p=personOf.get(key(name));if(p){history.replaceState(null,'','#'+p.id);cur=p.id;showCard(p);return}
-  const ws=byMaker.get(key(name))||[],cats=new Set(ws.map(w=>w.cat)),role=cats.size===1?{livres:'Auteur',peinture:'Artiste',cinema:'Réalisation'}[[...cats][0]]:'Auteur';
+  const made=byMaker.get(key(name))||[],played=(byCast.get(key(name))||[]).filter(w=>!made.includes(w)),ws=made.concat(played),cats=new Set(made.map(w=>w.cat)),role=!made.length&&played.length?'Cinéma':cats.size===1?{livres:'Auteur',peinture:'Artiste',cinema:'Réalisation'}[[...cats][0]]:'Auteur';
   document.title=name+' · Wikipedis';
-  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="f-main"><p class="f-kind">'+esc(role)+'</p><h1>'+esc(name)+'</h1>'
+  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="f-main"><p class="f-kind">'+esc(role)+'</p>'+prixHTML(PZ.get(key(name)))+'<h1>'+esc(name)+'</h1>'
     +'<p class="f-sub">'+(ws.length?pl(ws.length,'œuvre')+' dans Wikipedis':'Aucune œuvre dans Wikipedis pour l’instant')+'</p>'
-    +'<p class="note" style="margin-top:14px">Il n’y a pas encore de fiche biographique pour '+esc(name)+'. Chaque fiche d’œuvre ci-dessous a une partie sur l’auteur et son époque.</p>'
+    +'<p class="note" style="margin-top:14px">Il n’y a pas encore de fiche biographique pour '+esc(name)+'.'+(made.length&&cats.has('livres')?' Chaque fiche d’œuvre ci-dessous a une partie sur l’auteur et son époque.':'')+'</p>'
     +'<div class="ilinks"><a href="https://fr.wikipedia.org/w/index.php?search='+encodeURIComponent(name)+'&go=Go" target="_blank" rel="noopener">'+esc(name)+' sur Wikipédia ↗</a></div></div>'
-    +relHTML(ws.length>1?'Ses œuvres':'Son œuvre',ws);
+    +relHTML(made.length>1?'Ses œuvres':'Son œuvre',made)+relHTML('À l’affiche de',played);
   look()}
 
 /* ----- Navigation ----- */
@@ -409,7 +424,7 @@ function setQ(v){MINE.commit();st.q=v;st.lim=48;const a=$('#q'),b=$('#q2');if(a&
 let qT=0;document.addEventListener('input',e=>{if(e.target.id==='q'||e.target.id==='q2'){const v=e.target.value;clearTimeout(qT);qT=setTimeout(()=>setQ(v),140)}});
 document.addEventListener('click',e=>{
   const yb=e.target.closest('[data-yt]');if(yb){yb.parentElement.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yb.dataset.yt+'?autoplay=1&playsinline=1&rel=0" title="Vidéo YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';return}
-  const c=e.target.closest('.chip');if(c){st.f=c.dataset.f;st.lim=48;refreshList();return}
+  const c=e.target.closest('.chip');if(c){const sel=c.dataset.f?'[data-f="'+c.dataset.f+'"]':'[data-pz="'+c.dataset.pz+'"]';if(c.dataset.f){st.f=c.dataset.f;st.pz=''}else st.pz=c.dataset.pz;st.lim=48;refreshList();const b=$('.chip'+sel);if(b)b.focus({preventScroll:true});return}
   if(e.target.closest('[data-more]')){st.lim+=48;const y=scrollY;refreshList();scrollTo(0,y);return}
   const im=e.target.closest('.box .bimg img,.pfig img,.inv-p img');if(im){const z=document.createElement('div');z.className='zoom';z.innerHTML='<img src="'+esc(im.dataset.full||im.currentSrc||im.src)+'" alt="">';z.onclick=()=>z.remove();document.body.append(z)}
   if(e.target.closest('.brand')&&cur===''){e.preventDefault();st.q='';st.f='all';st.lim=48;const a=$('#q');if(a)a.value='';viewList();scrollTo(0,0)}});

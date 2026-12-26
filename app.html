@@ -2844,7 +2844,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-26r';
+const MEMO_V='2026-12-26s';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -4586,7 +4586,7 @@ var AS={
 };
 /* ===== Wikipedis : la base commune des applis (œuvres d'Artis, personnes) =====
    Fichiers du site : wikipedis/oeuvres.js (window.artCatalogue, avec artSeed pour les titres) wikipedis/personnes.js (window.wkPersons)
-   wikipedis/dates.js (window.wkEvents, les grandes dates de l'histoire) et wikipedis/inventions.js (window.wkInventions).
+   wikipedis/dates.js (window.wkEvents, les grandes dates de l'histoire) wikipedis/inventions.js (window.wkInventions) et wikipedis/prix.js (fiches et prix des lauréats, ajoutés à wkPersons).
    Dans Memoris, chaque fiche (livre, tableau, personne, date) figure dans « Mes articles » comme une copie : tant qu'elle n'est pas
    modifiée, elle suit les mises à jour de la base (une copie mise en favori garde le drapeau wk et reste à jour) ;
    modifiée dans l'éditeur, elle devient ton article ; supprimée, elle ne revient pas (liste A.st.gone, synchronisée par une pierre tombale). */
@@ -4597,7 +4597,7 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
   known(id){return /^wk-[lp]\d{1,4}$/.test(id)||this.byId.has(id)},
   load(){if(this.on)return;this.on=true;const self=this;
     const get=src=>new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.append(s)});
-    (async()=>{await Promise.all([get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{self.build()}catch(e){console.warn('Wikipedis',e);return}A.model()})()},
+    (async()=>{await Promise.all([get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{self.build()}catch(e){console.warn('Wikipedis',e);return}A.model()})()},
   /* Une copie gardée sans modification (favori, ou article importé jamais retouché) s'affiche avec le contenu à jour. */
   view(a){const v=this.byId.get(a.id);if(!v)return a;const P=window.wkPersons&&window.wkPersons[a.id];
     if(a.wk===true||(P&&!a.wk&&a.updated===P.u&&a.created===P.u))return Object.assign({},v,a.fav?{fav:true}:{});return a},
@@ -4665,7 +4665,7 @@ var WKM={idx:null,docs:null,
   COMMON:new Set('avec dans pour contre sans sous chez leur leurs cette mort roman film films livre histoire vraie grand grande france francais francaise paris rome berlin europe amerique monde etats unis inde chine algerie empire guerre bataille chute traite accords independance revolution republique naissance invention attentat attentats liberation prise appel edit angleterre allemagne italie espagne jean paul pierre louis charles marie anna henri philippe grand grande saint sainte premier premiere the from with this that what when best live official video music movie scene scenes clip trailer opera concert orchestre extrait partie episode version english anglais lesson lecon cours learn grammar vocabulary maths'.split(' ')),
   build(){const X=[],P=window.wkPersons||{},E=window.wkEvents||{},C=window.artCatalogue||{},rom=/^(?:[ivx]+|er)$/;
     for(const id in P){const n=P[id].name||String(P[id].title).split(' · ')[0],t=this.nz(n).trim().split(' '),l=t[t.length-1];
-      X.push({id,k:'Personne',t:n,s:String(P[id].title||'').split(' · ').slice(1).join(' · '),full:[n,...(P[id].makers||[])].map(x=>this.nz(x)),word:id==='hist-napoleon'?'napoleon':t.length>1&&l.length>3&&!rom.test(l)&&!this.COMMON.has(l)?l:''})}
+      X.push({id,k:'Personne',t:n,s:String(P[id].title||'').split(' · ').slice(1).join(' · '),full:[n,...(P[id].makers||[])].map(x=>this.nz(x)),word:id==='hist-napoleon'?'napoleon':t.length>1&&l.length>3&&!P[id].seul&&!rom.test(l)&&!this.COMMON.has(l)?l:''})}
     for(const id in E)X.push({id,k:'Date',t:E[id].title,s:E[id].date,full:[this.nz(this.nz(E[id].title).replace(/^ (?:la|le|les|l) /,''))],words:[...this.caps(E[id].title)].filter(w=>!this.COMMON.has(w)&&w.length>4),who:(E[id].blocks||[]).filter(b=>b.k==='art').map(b=>b.v)});
     for(const [id,t,m] of window.wkIndex||[]){const en=String((C[id]||{}).wiki||'').replace(/_/g,' ').replace(/\s*\(.*$/,'');
       X.push({id:id[0]==='c'?id:'wk-'+id,film:id[0]==='c',src:(C[id]||{}).srcId?'wk-'+C[id].srcId:'',k:id[0]==='l'?'Livre':id[0]==='p'?'Tableau':'Film',t,s:m,by:this.nz(m),full:[t.replace(/\s*\(.*$/,''),en].map(x=>this.nz(x)).filter(x=>x.length>5)})}
@@ -6994,7 +6994,9 @@ function artInit(){
     refresh();
   };
   const people=document.createElement('script');
-  people.src='wikipedis/personnes.js';people.onload=refresh;
+  people.src='wikipedis/personnes.js';
+  /* Les prix (Nobel, Fields, Pritzker) complètent les fiches : à charger après elles. */
+  people.onload=()=>{refresh();const prix=document.createElement('script');prix.src='wikipedis/prix.js';prix.onload=refresh;document.head.append(prix)};
   const faces=document.createElement('script');faces.src='wikipedis/portraits.js';faces.onload=refresh;document.head.appendChild(faces);
   document.head.append(catalog,people);
   document.addEventListener('error',e=>{

@@ -109,7 +109,7 @@ let tT=0;function toast(t){let d=document.querySelector('.mtoast');if(!d){d=docu
 
 /* ----- Fiche ----- */
 function sections(art){const out=[],first={key:'intro',h:null,els:[]};let cur=first;out.push(first);
-  for(const el of [...art.children]){if(el.matches('.f-kind,h1,.f-sub'))continue;
+  for(const el of [...art.children]){if(el.matches('.f-kind,h1,.f-sub,.prix'))continue;
     if(el.tagName==='H2'){const n=el.textContent.trim();let key=n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'section';while(out.some(s=>s.key===key))key+='-2';cur={key,h:el,name:n,els:[]};out.push(cur);continue}
     if(el.matches('p,ul,ol,blockquote'))cur.els.push(el)}
   return out.filter(s=>s.els.length)}
