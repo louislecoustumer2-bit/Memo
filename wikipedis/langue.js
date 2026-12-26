@@ -15,7 +15,7 @@ function visit(W,f){
   const s=(o,k)=>{if(o&&typeof o[k]==='string'&&/\p{L}/u.test(o[k])&&!/^https?:/.test(o[k]))o[k]=f(o[k],k)};
   const blocks=B=>{for(const b of B||[]){if(Array.isArray(b.r)){const h=html(b.r),t=f(h,'r');if(t!==h){b.r=t.split(/(<b>[\s\S]*?<\/b>)/).filter(Boolean).map(x=>/^<b>/.test(x)?[plain(x.slice(3,-4)),'b']:[plain(x.replace(/<\/?b>/g,'')),'']);b.x=b.r.map(x=>x[0]).join('')}}else s(b,'x');s(b,'cap')}};
   for(const d of Object.values(W.artCatalogue||{})){for(const k of ['anal','bio','ctx','expl','idee','insp','oscars','src','story','year'])s(d,k);for(const k of ['qsens','quotes','scenes'])if(Array.isArray(d[k]))d[k].forEach((_,i)=>s(d[k],i));for(const t of d.teach||[]){s(t,0);s(t,1)}if(d.stats)s(d.stats,'u')}
-  for(const g of [W.wkEvents,W.wkInventions,W.wkAnimals,W.wkPlaces])for(const e of Object.values(g||{})){for(const k of ['title','date','lieu','fam','classe','menu','statut','taille','metier','pays','car','amel','nobel','who','type','age','unesco'])s(e,k);s(e.img,'cap');for(const x of e.faces||[])s(x,'cap');blocks(e.blocks)}
+  for(const g of [W.wkEvents,W.wkInventions,W.wkAnimals,W.wkPlaces])for(const e of Object.values(g||{})){for(const k of ['title','date','lieu','fam','classe','menu','statut','taille','metier','pays','symb','car','amel','nobel','who','type','age','unesco'])s(e,k);s(e.img,'cap');for(const x of e.faces||[])s(x,'cap');blocks(e.blocks)}
   for(const p of Object.values(W.wkPersons||{})){const t=String(p.title||p.name||'').split(' · ');if(t[1]){const o={x:t.slice(1).join(' · ')};s(o,'x');p.title=t[0]+' · '+o.x}s(p.portrait,'cap');blocks(p.blocks)}
   for(const p of Object.values(W.wkPortraits||{}))s(p,'cap');
   for(const l of Object.values(W.wkFilmPhotos||{}))for(const x of l)s(x,1);
