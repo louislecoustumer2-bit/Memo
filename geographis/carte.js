@@ -15,11 +15,12 @@ const KIND={
   date:{un:'Date',n:'Dates',c:'#C4302B',ou:'Lieu',d:'M5 3h2.2v1.2C12 1.8 14 6.4 20 4.2v9.6c-6 2.2-8-2.4-12.8 0V21H5z'},
   invention:{un:'Invention',n:'Inventions',c:'#C77700',ou:'Lieu',d:'M12 2.5a6.7 6.7 0 0 0-3.8 12.2c.7.6 1 1.3 1 2.3h5.6c0-1 .3-1.7 1-2.3A6.7 6.7 0 0 0 12 2.5zM9.2 18.3h5.6v1.4c0 1-1.2 1.9-2.8 1.9s-2.8-.9-2.8-1.9z'},
   animal:{un:'Animal',n:'Animaux',c:'#2F8436',ou:'Où il vit, ou d’où il vient',d:'M12 11c3 0 6 3.2 6 6.2 0 2-1.5 3-3.2 3-1.1 0-1.8-.5-2.8-.5s-1.7.5-2.8.5C7.5 20.2 6 19.2 6 17.2 6 14.2 9 11 12 11zM5 8.2a1.9 2.5 0 1 1 0 5 1.9 2.5 0 0 1 0-5zM19 8.2a1.9 2.5 0 1 1 0 5 1.9 2.5 0 0 1 0-5zM9 3.3a1.9 2.7 0 1 1 0 5.4 1.9 2.7 0 0 1 0-5.4zM15 3.3a1.9 2.7 0 1 1 0 5.4 1.9 2.7 0 0 1 0-5.4z'},
+  plante:{un:'Plante',n:'Plantes',c:'#8A7D00',ou:'Où elle pousse',d:'M20.5 3.5C11 3 4.5 7 4.5 13.5c0 1.6.4 3 1.1 4.1L3 20.3l1.6 1.4 2.6-2.8c1.1.6 2.4 1 3.8 1C17.500 19.900 21 13.500 20.500 3.500zM16.500 8c-3 2-6 4.900-8.200 8.300l-1.300-1.200C9.300 11.900 12.700 9.300 16.500 8z'},
   livre:{un:'Livre',n:'Livres',c:'#7A4B2A',ou:'Lieu',d:'M11.2 6C9 4.4 6 4 3 4.4v13.8c3-.4 6 0 8.2 1.6zM12.8 6C15 4.4 18 4 21 4.4v13.8c-3-.4-6 0-8.2 1.6z'},
   tableau:{un:'Tableau',n:'Tableaux',c:'#8A3FA6',ou:'Lieu',d:'M3 4h18v16H3zM5.5 6.5v11h13v-11zM7 16l3.5-5 2.5 3 1.8-2L17.5 16z'},
   film:{un:'Film',n:'Films',c:'#2E3A44',ou:'Lieu',d:'M3 5h18v14H3zM5 7v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zM17 7v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zM10 8.8v6.4l5-3.2z'}
 };
-const ORDER=Object.keys(KIND),ICON={};
+const ORDER=Object.keys(KIND).filter(k=>G.articles.some(a=>a[1]===k)),ICON={};
 for(const k of ORDER)ICON[k]=new Path2D(KIND[k].d);
 const svg=k=>'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+KIND[k].d+'"/></svg>';
 const dot=k=>'<span class="dot" style="--c:'+KIND[k].c+'">'+svg(k)+'</span>';
@@ -272,21 +273,24 @@ function open(title,sub,body){hint();route=null;stops=[];panel.classList.remove(
 /* Hauteur du panneau sur téléphone, une fois son mouvement fini (mêmes valeurs que dans la feuille de style). */
 function sheetH(){return H*(panel.classList.contains('full')?.86:.48)}
 function sheet(){document.documentElement.style.setProperty('--sheet',!panel.hidden&&panel.offsetWidth>W*.8&&!panel.classList.contains('full')?Math.round(sheetH())+'px':'0px')}
-function list(all){const l=all.filter(i=>on.has(i.k)),g=ORDER.map(k=>[k,l.filter(i=>i.k===k)]).filter(x=>x[1].length);
-  if(!l.length)return '<p class="none">'+(all.length?'Aucun article de cette sorte ici. Touche « Tout » pour voir les '+fmt(all.length)+' articles.':'Aucun article de Wikipedis ici pour l’instant.')+'</p>';
+/* Dans un pays, ses symboles (le quetzal au Guatemala) viennent en premier. */
+const symb=(i,c)=>(G.symboles[i.id]||[]).includes(c);
+function list(all,pays){let l=all.filter(i=>on.has(i.k));const sy=l.filter(i=>symb(i,pays));if(sy.length)l=l.filter(i=>!sy.includes(i));const g=ORDER.map(k=>[k,l.filter(i=>i.k===k)]).filter(x=>x[1].length);
+  const top=sy.length?'<h3 class="sec"><span class="dot" style="--c:#B8860B"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg></span><span>'+(sy.length>1?'Symboles du pays':'Symbole du pays')+'</span></h3>'+sy.map(row).join(''):'';
+  if(!l.length&&!top)return '<p class="none">'+(all.length?'Aucun article de cette sorte ici. Touche « Tout » pour voir les '+fmt(all.length)+' articles.':'Aucun article de Wikipedis ici pour l’instant.')+'</p>';
   const cut=g.length>1?6:30;
-  return g.map(([k,a])=>{const n=a.length<=cut+2?a.length:cut;more[k]=a;return '<h3 class="sec">'+dot(k)+'<span>'+KIND[k].n+'</span><span>'+fmt(a.length)+'</span></h3>'+a.slice(0,n).map(row).join('')+(n<a.length?'<button class="more" data-more="'+k+'" data-n="'+n+'">Voir les '+fmt(a.length-n)+' suivants</button>':'')}).join('')}
+  return top+g.map(([k,a])=>{const n=a.length<=cut+2?a.length:cut;more[k]=a;return '<h3 class="sec">'+dot(k)+'<span>'+KIND[k].n+'</span><span>'+fmt(a.length)+'</span></h3>'+a.slice(0,n).map(row).join('')+(n<a.length?'<button class="more" data-more="'+k+'" data-n="'+n+'">Voir les '+fmt(a.length-n)+' suivants</button>':'')}).join('')}
 const count=n=>n?fmt(n)+(n>1?' articles':' article'):'Aucun article pour l’instant';
 let view=null;
 function showCountry(c,keep){const p=G.pays[c];if(!p)return;sel=c;pick=null;const all=byCountry.get(c)||[],l=all.filter(i=>on.has(i.k));
-  view=()=>showCountry(c,true);more={};open(p[0],count(l.length)+(l.length<all.length?' sur '+fmt(all.length):''),list(all));
+  view=()=>showCountry(c,true);more={};open(p[0],count(l.length)+(l.length<all.length?' sur '+fmt(all.length):''),list(all,c));
   if(!keep){const s=(fine||base).by.get(c);if(s)fit(s.main,6.5)}draw()}
 function showPlace(m){sel=null;pick=null;const f={};for(const i of m)f[i.n]=(f[i.n]||0)+1;const top=Object.keys(f).sort((a,b)=>f[b]-f[a])[0].split(',')[0].split(' (')[0];
   view=null;more={};open(top,count(m.length)+(Object.keys(f).length>1?' ici et tout près':''),list(m));draw()}
 function showOne(i,go){pick=i;sel=null;view=null;const c=i.c.length===1&&G.pays[i.c[0]];
   if(G.trajets[i.id]){showLife(i,c);return}
   open(i.t,'<span style="display:inline-flex;align-items:center;gap:7px;vertical-align:middle">'+dot(i.k)+KIND[i.k].un+'</span>','<div class="one">'+(i.im?'<div class="big"><img src="'+esc(img(i,500))+'" alt="" referrerpolicy="no-referrer"></div>':'')+(i.s?'<p style="margin:0 0 12px">'+esc(i.s)+'</p>':'')
-    +'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 4.7 7 13 7 13s7-8.3 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg><span><small>'+KIND[i.k].ou+'</small>'+esc(i.n)+'</span></p><button class="go" data-read="'+esc(i.id)+'">Lire l’article</button>'+(c?'<button class="go2" data-pays="'+i.c[0]+'">Voir tous les articles : '+esc(c[0])+'</button>':'')+'</div>');
+    +'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 4.7 7 13 7 13s7-8.3 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg><span><small>'+KIND[i.k].ou+'</small>'+esc(i.n)+'</span></p>'+(G.symboles[i.id]?'<p class="where sy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg><span><small>Symbole de</small>'+G.symboles[i.id].map(c=>esc(G.pays[c][0])).join(', ')+'</span></p>':'')+'<button class="go" data-read="'+esc(i.id)+'">Lire l’article</button>'+(c?'<button class="go2" data-pays="'+i.c[0]+'">Voir tous les articles : '+esc(c[0])+'</button>':'')+'</div>');
   if(go){const z=G.zones[i.id];if(z){const b=[1e9,1e9,-1e9,-1e9];for(const q of z)for(const p of q){const x=px(p[0]),y=py(p[1]);b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}fit(b,5)}else fit([i.x,i.y,i.x,i.y],5.4)}
   else{const p=toScreen(i.x,i.y),r=room();let x=p[0];const wd=U*S();while(x<0)x+=wd;while(x>W)x-=wd;if(p[1]>r.b-10||p[1]<r.t+50||x<r.l||x>r.r)fit([i.x,i.y,i.x,i.y],cam.z)}
   draw()}
