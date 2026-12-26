@@ -77,6 +77,10 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 .scenes{margin:0;padding-left:20px;display:grid;gap:10px}
 .fig{margin:10px auto 16px;display:grid;justify-items:center;gap:6px}
 .fig img{max-width:100%;max-height:420px;border-radius:10px}
+.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin:12px 0 18px}
+.faces a{display:block;text-decoration:none;font-size:.86rem;line-height:1.35;font-weight:600}
+.faces .cv{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;margin-bottom:6px}
+.faces .cv img{width:100%;height:100%;object-fit:cover}
 .fig figcaption{font-size:.84rem;color:var(--muted);text-align:center;max-width:60ch}
 .fiche.solo{grid-template-columns:minmax(0,820px);justify-content:center}
 .pfig{margin:16px auto 22px;clear:both}.pfig img{cursor:zoom-in}
@@ -219,6 +223,7 @@ function originalPortrait(im){
   im.src=url.replace('/commons/thumb/','/commons/').replace(/\/[^/]+$/,'');
   return true;
 }
+window.originalPortrait=originalPortrait; // appelée depuis les attributs onerror
 function imgOf(x){
   if(x.cat==='person'){
     const pt=portraitOf(x);
@@ -333,12 +338,17 @@ function viewPerson(x){const pt=portraitOf(x),im=imgOf(x),body=blocksHTML((x.p.b
   main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche solo"><article class="f-main"><p class="f-kind">Personne</p><h1>'+esc(x.title)+'</h1>'+(x.sub?'<p class="f-sub">'+esc(x.sub)+'</p>':'')+fig+body+'</article></div>'
     +relHTML(ws.length>1?'Ses œuvres dans Wikipedis':'Son œuvre dans Wikipedis',ws);
   look()}
+/* Personnes citées par une date : leur portrait et leur rôle, plutôt qu'une liste de liens. */
+function facesHTML(blocks){return '<div class="faces">'+blocks.map(b=>{const y=byId.get(b.v);return y?'<a href="#'+esc(y.id)+'"><span class="cv portrait">'+coverHTML(y)+'</span><span>'+esc(b.x||y.title)+'</span></a>':''}).join('')+'</div>'}
+function eventHTML(blocks){const isP=b=>b.t==='ln'&&b.k==='art'&&/^(hist|pers|philo)-/.test(b.v);let h='';
+  for(let i=0;i<blocks.length;){let j=i;const f=isP(blocks[i]);while(j<blocks.length&&isP(blocks[j])===f)j++;h+=f?facesHTML(blocks.slice(i,j)):blocksHTML(blocks.slice(i,j));i=j}
+  return h}
 function viewEvent(x){const e=x.e,k=events.indexOf(x),im=e.img,near=(y,l)=>y?'<a href="#'+esc(y.id)+'"><small>'+l+' · '+esc(y.sub)+'</small>'+esc(y.title)+'</a>':'';
   const box='<aside class="box person"><div class="bimg">'+coverHTML(x,true)+'</div>'
     +(im?'<div class="portrait-info note">'+(im.cap?'<p>'+esc(im.cap)+'</p>':'')+(im.src?'<a href="'+esc(im.src)+'" target="_blank" rel="noopener">Source ↗</a>':'')+'</div>':'')
     +'<dl><dt>Type</dt><dd>Date</dd><dt>Quand</dt><dd>'+esc(e.date)+'</dd><dt>Où</dt><dd>'+esc(e.lieu)+'</dd></dl></aside>';
   document.title=x.title+' · Wikipedis';
-  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche"><article class="f-main"><p class="f-kind">Date</p><h1>'+esc(x.title)+'</h1><p class="f-sub">'+esc(e.date+' · '+e.lieu)+'</p>'+blocksHTML(e.blocks)+'</article>'+box+'</div>'
+  main.innerHTML='<p class="crumb"><a href="#">← Wikipedis</a></p><div class="fiche"><article class="f-main"><p class="f-kind">Date</p><h1>'+esc(x.title)+'</h1><p class="f-sub">'+esc(e.date+' · '+e.lieu)+'</p>'+eventHTML(e.blocks||[])+'</article>'+box+'</div>'
     +'<nav class="evnav" aria-label="Dates voisines">'+near(events[k-1],'← Avant')+near(events[k+1],'Après →')+'</nav>';
   look()}
 function viewAuthor(name){const p=personOf.get(key(name));if(p){history.replaceState(null,'','#'+p.id);cur=p.id;showCard(p);return}

@@ -2836,7 +2836,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-26b';
+const MEMO_V='2026-12-26c';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -4589,7 +4589,7 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
   known(id){return /^wk-[lp]\d{1,4}$/.test(id)||this.byId.has(id)},
   load(){if(this.on)return;this.on=true;const self=this;
     const get=src=>new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.append(s)});
-    (async()=>{await Promise.all([get('wikipedis/personnes.js'),get('wikipedis/dates.js')]);if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{self.build()}catch(e){console.warn('Wikipedis',e);return}A.model()})()},
+    (async()=>{await Promise.all([get('wikipedis/personnes.js'),get('wikipedis/dates.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{self.build()}catch(e){console.warn('Wikipedis',e);return}A.model()})()},
   /* Une copie gardée sans modification (favori, ou article importé jamais retouché) s'affiche avec le contenu à jour. */
   view(a){const v=this.byId.get(a.id);if(!v)return a;const P=window.wkPersons&&window.wkPersons[a.id];
     if(a.wk===true||(P&&!a.wk&&a.updated===P.u&&a.created===P.u))return Object.assign({},v,a.fav?{fav:true}:{});return a},
@@ -4603,14 +4603,19 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
     const L=(artSeed.livres||[]).filter(x=>C[x[0]]),Pt=(artSeed.peinture||[]).filter(x=>C[x[0]]),works=[];
     for(let i=0;i<Math.max(L.length,Pt.length);i++){if(L[i])works.push(['livres',...L[i]]);if(Pt[i])works.push(['peinture',...Pt[i]])}
     for(const w of works){const pid=pOf.get(artNormalize(w[3]||''));if(pid){if(!byP.has(pid))byP.set(pid,[]);byP.get(pid).push(w)}}
+    const face=pid=>{const p=P[pid];return p&&window.wkPortraitOf?window.wkPortraitOf({id:pid,title:p.name||p.title,p}):p&&p.portrait};
     const E=window.wkEvents||{};
     for(const id of Object.keys(E).sort((a,b)=>E[a].y-E[b].y)){const e=E[id],B=(e.blocks||[]).map(b=>Object.assign({},b)),t=stamp();
       B.unshift({t:'p',x:e.date+' · '+e.lieu,r:[[e.date,'b'],[' · '+e.lieu,'']]});
       if(e.img&&isUrl(e.img.v))B.unshift({t:'img',v:e.img.v,cap:e.img.cap||''});
+      /* Les portraits des personnes de la date, côte à côte au-dessus de leurs liens. */
+      const k=B.findIndex(b=>b.t==='ln'&&b.k==='art'&&P[b.v]);
+      if(k>=0){const F=B.filter(b=>b.t==='ln'&&b.k==='art'&&P[b.v]).map(b=>[b.v,face(b.v)]).filter(f=>f[1]&&isUrl(f[1].v)).slice(0,AROW);
+        B.splice(k,0,...F.map((f,i)=>Object.assign({t:'img',v:f[1].v,cap:P[f[0]].name||'',w:45},i<F.length-1?{nx:true}:{})))}
       out.push({id,v:1,title:e.title+' · '+e.date,blocks:B,created:t,updated:t,wk:true})}
     for(const pid of Object.keys(P).sort((a,b)=>(P[a].o||0)-(P[b].o||0))){const p=P[pid],B=(p.blocks||[]).map(b=>Object.assign({},b)),ws=byP.get(pid)||[];
       /* Une seule image par personne : son portrait, comme sur la page Wikipedis. */
-      const own=WK_PORTRAITS[pid],pt=own!=null?{v:new URL('wikipedis/portraits/'+pid.replace('philo-','')+'.webp',document.baseURI).href,cap:own||(p.portrait&&p.portrait.cap)||''}:p.portrait;
+      const own=WK_PORTRAITS[pid],pt=own!=null?{v:new URL('wikipedis/portraits/'+pid.replace('philo-','')+'.webp',document.baseURI).href,cap:own||(p.portrait&&p.portrait.cap)||''}:face(pid);
       if(pt&&isUrl(pt.v)){for(let i=B.length;i--;)if(B[i].t==='img')B.splice(i,1);B.unshift(Object.assign({t:'img',v:pt.v,cap:pt.cap||'',w:45},pt.pos?{pos:pt.pos}:{}))}
       if(ws.length){let k=B.findIndex(b=>b.t==='h'&&/^voir aussi/i.test(b.x));if(k<0)k=B.length;
         B.splice(k,0,{t:'h',x:ws.length>1?'Ses œuvres dans Wikipedis':'Son œuvre dans Wikipedis'},...ws.map(w=>({t:'ln',k:'art',v:'wk-'+w[1],x:w[2]})))}
