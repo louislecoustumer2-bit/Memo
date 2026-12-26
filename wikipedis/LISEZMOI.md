@@ -48,3 +48,5 @@ Chaque section est retrouvée par son titre d’origine : renommer un titre dans
 Ces fiches sont reformulées en français à partir de publications sur X : « The intellectual codex » (ML_Philosophy) et « lessons from history’s greatest novels » (BookNote).
 
 Ces fichiers sont générés : ne les modifie pas à la main, demande plutôt une mise à jour de la fiche.
+
+- `animaux.js` : les fiches d’animaux (`window.wkAnimals`, identifiants `an-*`), affichées aussi dans Memoris.
