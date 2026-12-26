@@ -7,6 +7,7 @@ window.wkMine=(()=>{
 'use strict';
 const LS='wikipedis-mine-v1',URL_='https://hybxysgsfdrcslooyynk.supabase.co',KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const AUTH=['sb-hybxysgsfdrcslooyynk-auth-token','languis-sb-auth-v1','artis-sb-auth-v1'];
+const {T,lang:LG}=window.wkL||{T:s=>s,lang:'fr'};
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
@@ -81,9 +82,9 @@ function editor(o){
   if(open)commit();
   const f=document.createElement('div');f.className='med'+(o.note?' med-n':'');
   f.innerHTML=(o.title!=null?'<input class="med-h" type="text" aria-label="Titre de la section" maxlength="120">':'')
-    +'<div class="med-bar"><button type="button" data-b aria-label="Mettre en gras" aria-pressed="false"><b>G</b> Gras</button><button type="button" data-l aria-label="Ajouter ou enlever une puce">• Puce</button></div>'
+    +'<div class="med-bar"><button type="button" data-b aria-label="Mettre en gras" aria-pressed="false"><b>'+T('Gras')[0]+'</b> '+T('Gras')+'</button><button type="button" data-l aria-label="Ajouter ou enlever une puce">• '+T('Puce')+'</button></div>'
     +'<div class="med-t" contenteditable="true" role="textbox" aria-multiline="true" aria-label="'+esc(o.label)+'" data-ph="'+esc(o.ph||'')+'"></div>'
-    +'<div class="med-f"><button class="btn primary" type="button" data-ok>Enregistrer</button><button class="btn" type="button" data-no>Annuler</button>'+(o.reset?'<button class="btn med-r" type="button" data-reset>'+esc(o.reset)+'</button>':'')+'</div>';
+    +'<div class="med-f"><button class="btn primary" type="button" data-ok>'+T('Enregistrer')+'</button><button class="btn" type="button" data-no>'+T('Annuler')+'</button>'+(o.reset?'<button class="btn med-r" type="button" data-reset>'+esc(o.reset)+'</button>':'')+'</div>';
   const ed=f.querySelector('.med-t'),hi=f.querySelector('.med-h'),bb=f.querySelector('[data-b]');if(hi)hi.value=o.title;
   ed.innerHTML=o.text?o.text.split('\n').map(l=>'<div>'+(inline(l)||'<br>')+'</div>').join(''):'<div><br></div>';
   const me=open={o,f,start:ed.innerHTML,value:()=>({x:read(ed),h:hi?hi.value.trim():null}),dirty:()=>ed.innerHTML!==me.start||(hi&&hi.value!==o.title)};
@@ -114,17 +115,18 @@ function sections(art){const out=[],first={key:'intro',h:null,els:[]};let cur=fi
     if(el.matches('p,ul,ol,blockquote'))cur.els.push(el)}
   return out.filter(s=>s.els.length)}
 function decorate(id){
-  const art=document.querySelector('.f-main');if(!art)return;const secs=sections(art);
+  const art=document.querySelector('.f-main');if(!art)return;/* Les textes modifiés sont en français : dans une autre langue, on montre la fiche d'origine traduite, avec la note seulement. */
+  const secs=LG==='fr'?sections(art):[];
   const last=art.querySelector('.f-sub')||art.querySelector('h1');
   // Sections modifiées
   for(const s of secs){s.k=id+'|s|'+s.key;s.orig={h:s.name||null,quotes:s.els.some(e=>e.tagName==='BLOCKQUOTE')};const v=get(s.k);
     if(v){const t=document.createElement('div');t.className='msec';t.innerHTML=html(v.x,s.orig.quotes);s.els[0].before(t);s.els.forEach(e=>e.remove());s.els=[t];if(s.h&&v.h)s.h.textContent=s.name=v.h;s.mod=true}}
   // Note
-  const nk=id+'|n',nv=get(nk),box=document.createElement('section');box.className='mnote';box.setAttribute('aria-label','Mes notes');
-  const edNote=()=>{const e=editor({note:true,label:'Mes notes',ph:'Écris ta note ici…',text:nv?nv.x:'',reset:nv?'Effacer la note':'',sure:'Confirmer l’effacement',del:()=>put(nk,null),save:v=>{if(v.x)put(nk,{x:v.x});else if(nv)put(nk,null)}});
-    box.className='mnote';box.innerHTML='<div class="mnote-h"><b>Mes notes</b></div>';box.append(e.f);e.focus()};
-  if(nv){box.innerHTML='<div class="mnote-h"><b>Mes notes</b><button class="mbtn sm" type="button">'+PEN+'Modifier</button></div><div class="mnote-t">'+html(nv.x)+'</div>';box.querySelector('button').onclick=edNote}
-  else{box.className='mnote add';box.innerHTML='<button class="mbtn" type="button">'+PLUS+'Ajouter une note</button>';box.querySelector('button').onclick=edNote}
+  const nk=id+'|n',nv=get(nk),box=document.createElement('section');box.className='mnote';box.setAttribute('aria-label',T('Mes notes'));
+  const edNote=()=>{const e=editor({note:true,label:T('Mes notes'),ph:T('Écris ta note ici…'),text:nv?nv.x:'',reset:nv?T('Effacer la note'):'',sure:T('Confirmer l’effacement'),del:()=>put(nk,null),save:v=>{if(v.x)put(nk,{x:v.x});else if(nv)put(nk,null)}});
+    box.className='mnote';box.innerHTML='<div class="mnote-h"><b>'+T('Mes notes')+'</b></div>';box.append(e.f);e.focus()};
+  if(nv){box.innerHTML='<div class="mnote-h"><b>'+T('Mes notes')+'</b><button class="mbtn sm" type="button">'+PEN+T('Modifier')+'</button></div><div class="mnote-t">'+html(nv.x)+'</div>';box.querySelector('button').onclick=edNote}
+  else{box.className='mnote add';box.innerHTML='<button class="mbtn" type="button">'+PLUS+T('Ajouter une note')+'</button>';box.querySelector('button').onclick=edNote}
   last.after(box);
   // Un bouton discret par section
   for(const s of secs){const b=document.createElement('button');b.type='button';b.className='msed';b.innerHTML=PEN+'Modifier';b.setAttribute('aria-label','Modifier '+(s.name?'la section « '+s.name+' »':'l’introduction'));

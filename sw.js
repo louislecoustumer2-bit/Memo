@@ -4,7 +4,7 @@ const CACHE = 'memo-v120';
 const IMG_CACHE = 'memo-img-v1';
 const IMG_HOST = /^(assets\.cram\.com|thumb\.wikimedia\.org|upload\.wikimedia\.org)$/;
 const noCors = new Set();
-const FILES = ['./', 'index.html', 'ourodoris-fond.webp', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'supabase.js', 'app.html', 'cookis.html', 'wikipedis/', 'wikipedis/oeuvres.js', 'wikipedis/personnes.js', 'wikipedis/portraits.js', 'wikipedis/dates.js', 'wikipedis/inventions.js', 'wikipedis/animaux.js', 'wikipedis/prix.js', 'wikipedis/notes.js', 'wikipedis/polices/eb-garamond.woff2', 'databasis/', 'memoris/', 'languis/', 'artis/', 'cookis/', 'ourodoris/'];
+const FILES = ['./', 'index.html', 'ourodoris-fond.webp', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'supabase.js', 'app.html', 'cookis.html', 'wikipedis/', 'wikipedis/oeuvres.js', 'wikipedis/personnes.js', 'wikipedis/portraits.js', 'wikipedis/dates.js', 'wikipedis/inventions.js', 'wikipedis/animaux.js', 'wikipedis/prix.js', 'wikipedis/notes.js', 'wikipedis/langue.js', 'wikipedis/carte.js', 'wikipedis/polices/eb-garamond.woff2', 'databasis/', 'memoris/', 'languis/', 'artis/', 'cookis/', 'ourodoris/'];
 for (const app of ['memoris', 'languis', 'artis', 'cookis', 'wikipedis', 'databasis']) {
   FILES.push(app+'.svg', app+'.webmanifest', app+'-192.png', app+'-512.png', app+'-180.png', app+'-maskable-512.png');
 }

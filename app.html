@@ -4633,7 +4633,7 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
     const N=window.wkAnimals||{};
     for(const id in N){const e=N[id],t=stamp(),fact=(k,v)=>({t:'p',x:k+' : '+v,r:[[k+' : ','b'],[v,'']]}),B=[];
       if(e.img&&isUrl(e.img.v))B.push({t:'img',v:e.img.v,cap:e.img.cap||''});
-      B.push(fact(e.classe,e.sci),fact('Famille',e.fam),fact('Où le trouver',e.lieu),fact('Taille et poids',e.taille),fact('Au menu',e.menu),fact('Statut de l’espèce',e.statut),...(e.blocks||[]).map(b=>Object.assign({},b)));
+      B.push(...e.metier?[fact('Pays d’origine',e.pays),fact('Berceau',e.lieu),fact('Taille et poids',e.taille),fact('Métier d’autrefois',e.metier),fact('Caractère',e.car)]:[fact(e.classe,e.sci),fact('Famille',e.fam),fact('Où le trouver',e.lieu),fact('Taille et poids',e.taille),fact('Au menu',e.menu),fact('Statut de l’espèce',e.statut)],...(e.blocks||[]).map(b=>Object.assign({},b)));
       const near=(e.near||[]).filter(i=>N[i]);if(near.length)B.push({t:'h',x:'À découvrir aussi'},...near.map(i=>({t:'ln',k:'art',v:i,x:N[i].title})));
       out.push({id,v:1,title:e.title,blocks:B,created:t,updated:t,wk:true})}
     for(const pid of Object.keys(P).sort((a,b)=>(P[a].o||0)-(P[b].o||0))){const p=P[pid],B=(p.blocks||[]).map(b=>Object.assign({},b)),ws=byP.get(pid)||[];

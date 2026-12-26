@@ -1,0 +1,35 @@
+/* Wikipedis : lecture en français, en anglais ou en espagnol.
+   Les fiches restent écrites en français (dates.js, personnes.js…). traductions/en.js et traductions/es.js, chargés seulement si l'on choisit
+   la langue, donnent la traduction de chaque texte français ; un texte sans traduction reste en français.
+   Fichiers de traduction générés par wikipedis-langues/build.mjs (fichiers du projet) : ne pas les modifier à la main. */
+(()=>{
+'use strict';
+const LS='wikipedis-langue',L=window.wkLang==='en'||window.wkLang==='es'?window.wkLang:'fr',TR=L!=='fr'&&window.wkTr||null;
+/* Repère d'un texte français : cyrb53, en base 36. */
+const hash=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+  a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),plain=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&nbsp;/g,'\u00a0').replace(/&amp;/g,'&');
+const html=r=>r.map(([t,s])=>/b/.test(s)?'<b>'+esc(t)+'</b>':esc(t)).join('');
+/* Visite tous les textes à traduire ; f(texte) rend le remplacement. */
+function visit(W,f){
+  const s=(o,k)=>{if(o&&typeof o[k]==='string'&&/\p{L}/u.test(o[k])&&!/^https?:/.test(o[k]))o[k]=f(o[k],k)};
+  const blocks=B=>{for(const b of B||[]){if(Array.isArray(b.r)){const h=html(b.r),t=f(h,'r');if(t!==h){b.r=t.split(/(<b>[\s\S]*?<\/b>)/).filter(Boolean).map(x=>/^<b>/.test(x)?[plain(x.slice(3,-4)),'b']:[plain(x.replace(/<\/?b>/g,'')),'']);b.x=b.r.map(x=>x[0]).join('')}}else s(b,'x');s(b,'cap')}};
+  for(const d of Object.values(W.artCatalogue||{})){for(const k of ['anal','bio','ctx','expl','idee','insp','oscars','src','story','year'])s(d,k);for(const k of ['qsens','quotes','scenes'])if(Array.isArray(d[k]))d[k].forEach((_,i)=>s(d[k],i));for(const t of d.teach||[]){s(t,0);s(t,1)}if(d.stats)s(d.stats,'u')}
+  for(const g of [W.wkEvents,W.wkInventions,W.wkAnimals])for(const e of Object.values(g||{})){for(const k of ['title','date','lieu','fam','classe','menu','statut','taille','metier','pays','car','amel','nobel','who'])s(e,k);s(e.img,'cap');for(const x of e.faces||[])s(x,'cap');blocks(e.blocks)}
+  for(const p of Object.values(W.wkPersons||{})){const t=String(p.title||p.name||'').split(' · ');if(t[1]){const o={x:t.slice(1).join(' · ')};s(o,'x');p.title=t[0]+' · '+o.x}s(p.portrait,'cap');blocks(p.blocks)}
+  for(const p of Object.values(W.wkPortraits||{}))s(p,'cap');
+  for(const l of Object.values(W.wkFilmPhotos||{}))for(const x of l)s(x,1);
+}
+if(TR){
+  visit(window,s=>{const t=TR.t[hash(s)];return t===undefined?s:t});
+  for(const w of window.wkIndex||[])if(TR.w[w[0]])w[1]=TR.w[w[0]];
+  document.documentElement.lang=L}
+/* Textes de l'interface. */
+const UI=TR&&TR.ui||{},T=s=>UI[s]===undefined?s:UI[s];
+/* Prix : « Nobel Physique 1903 », « 2 Oscars Acteur », « Médaille Fields 1966 (refusée) ». */
+const prix=s=>{if(!TR)return s;const m=/^(?:(\d+) )?(.*?)( \d{4})?( \(.*\))?$/.exec(s);return T(m[2])===m[2]?s:(m[1]?m[1]+' ':'')+T(m[2])+(m[3]||'')+(m[4]?' '+T(m[4].trim()):'')};
+const pick=()=>'<div class="lang" role="group" aria-label="'+T('Langue')+'">'+[['fr','Français'],['en','English'],['es','Español']].map(([l,n])=>'<button type="button" lang="'+l+'" data-lang="'+l+'" aria-pressed="'+(l===L)+'">'+n+'</button>').join('')+'</div>';
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(!b||b.dataset.lang===L)return;try{localStorage.setItem(LS,b.dataset.lang)}catch(x){}
+  const u=new URL(location.href);u.searchParams.delete('l');history.replaceState(null,'',u);location.reload()});
+window.wkL={lang:L,T,prix,pick,visit,hash,note:()=>TR?'<p class="note auto">'+T('Traduction automatique du français : il peut rester des erreurs.')+'</p>':''};
+})();
