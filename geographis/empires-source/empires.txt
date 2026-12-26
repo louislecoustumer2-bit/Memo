@@ -1,0 +1,312 @@
+# id|début|fin|français|anglais|espagnol|formes : « années:regex sur NAME » ou « années:>regex sur SUBJECTO », d:dessin, c:pays actuels. « a-b=… » limite la forme à une période
+sumer|-3000|-2334|Cités de Sumer|Sumerian city-states|Ciudades de Sumer|-3000:Ur
+egypte|-3000|-1550|Égypte des pharaons|Egypt of the pharaohs|Egipto de los faraones|-3000,-2000:Egypt
+indus|-2600|-1900|Civilisation de l’Indus|Indus Valley Civilisation|Civilización del Indo|-2000:Indus valley civilization
+elam|-2700|-539|Élam|Elam|Elam|-2000,-1500,-1000,-700:Elam
+minoens|-2700|-1450|Crète minoenne|Minoan Crete|Creta minoica|d:minoens
+akkad|-2334|-2154|Empire d’Akkad|Akkadian Empire|Imperio acadio|d:akkad
+xia|-2070|-1600|Dynastie Xia|Xia dynasty|Dinastía Xia|-2000:Xia
+hammurabi|-1894|-1595|Babylone d’Hammurabi|Babylon of Hammurabi|Babilonia de Hammurabi|d:hammurabi
+hittites|-1650|-1180|Empire hittite|Hittite Empire|Imperio hitita|-1500:Hittites
+shang|-1600|-1046|Dynastie Shang|Shang dynasty|Dinastía Shang|-1500:Zhoa
+myceniens|-1600|-1100|Grèce mycénienne|Mycenaean Greece|Grecia micénica|d:myceniens
+nouvelempire|-1550|-1070|Égypte, Nouvel Empire|Egypt, New Kingdom|Egipto, Imperio Nuevo|d:nouvelempire
+olmeques|-1400|-400|Olmèques|Olmecs|Olmecas|-1500,-1000,-500:Olmec
+koush|-1070|350|Royaume de Koush|Kingdom of Kush|Reino de Kush|-1000,-700,-400:Kush;-500,-323,-100,100,200,300:Meroe
+egypte3|-1070|-525|Égypte, derniers pharaons|Egypt, the last pharaohs|Egipto, últimos faraones|-1000,-700:Egypt
+zhou|-1046|-221|Dynastie Zhou|Zhou dynasty|Dinastía Zhou|-1000,-700:Zhoa;-500,-400,-323,-300:Zhou states
+david|-1000|-930|Royaume de David et Salomon|Kingdom of David and Solomon|Reino de David y Salomón|-1000:Kingdom of David and Solomon
+assyrie|-911|-609|Empire assyrien|Assyrian Empire|Imperio asirio|-911--750=-1000:Assyria;-750--609=d:assyrie
+urartu|-860|-590|Royaume d’Ourartou|Kingdom of Urartu|Reino de Urartu|-1000,-700:Urartu
+grece|-800|-338|Cités grecques|Greek city-states|Ciudades griegas|-1000,-500:Greek city-states;-400:Greek city-states/Greek colonies
+scythes|-700|-250|Scythes|Scythians|Escitas|-400:Scythians
+medes|-678|-550|Empire mède|Median Empire|Imperio medo|d:medes
+carthage|-650|-146|Carthage|Carthage|Cartago|-500,-400,-300:Carthaginian Empire;-200:Carthage
+neobabylone|-626|-539|Empire néo-babylonien|Neo-Babylonian Empire|Imperio neobabilónico|d:neobabylone
+perse|-550|-330|Empire perse achéménide|Achaemenid Persian Empire|Imperio persa aqueménida|-500,-400:Achaemenid Empire
+magadha|-545|-321|Royaume de Magadha|Kingdom of Magadha|Reino de Magadha|-500,-400,-323:Magadha
+romerep|-509|-27|République romaine|Roman Republic|República romana|-300,-100:Roman Republic;-200:Rome
+macedoine|-359|-336|Royaume de Macédoine|Kingdom of Macedon|Reino de Macedonia|d:macedoine
+alexandre|-336|-312|Empire d’Alexandre le Grand|Empire of Alexander the Great|Imperio de Alejandro Magno|-336--332=d:macedoine;-332--312=-323:Empire of Alexander
+maurya|-321|-185|Empire maurya|Maurya Empire|Imperio maurya|-300,-200:Mauryan Empire
+seleucides|-312|-63|Empire séleucide|Seleucid Empire|Imperio seléucida|-300,-200:Seleucid Kingdom
+ptolemees|-305|-30|Égypte des Ptolémées|Ptolemaic Egypt|Egipto ptolemaico|-300,-200,-100:Ptolemaic Kingdom
+antigonides|-276|-168|Royaume de Macédoine|Kingdom of Macedon|Reino de Macedonia|-200:Macedon and Hellenic League
+parthes|-247|224|Empire parthe|Parthian Empire|Imperio parto|-200,-100:Parthia;-1,100,200:Parthian Empire
+qin|-221|-206|Empire Qin|Qin Empire|Imperio Qin|-200:Han Empire
+xiongnu|-209|93|Empire xiongnu|Xiongnu Empire|Imperio xiongnu|-200,-100,-1:Xiongnu
+han|-206|220|Empire Han|Han Empire|Imperio Han|-200,-100:Han Empire;-1,100,200:Han
+koguryo|-37|668|Royaume de Koguryo|Goguryeo|Goguryeo|100,300,400,500,600:Koguryo
+rome|-27|395|Empire romain|Roman Empire|Imperio romano|-1,100,200:Roman Empire/>Roman Empire;300:Rome \(.*
+kouchans|30|375|Empire kouchan|Kushan Empire|Imperio kushán|100:Kushan Empire/>Kushan Empire
+axoum|100|940|Royaume d’Aksoum|Kingdom of Aksum|Reino de Aksum|100,300,600,800:Axum
+moche|100|700|Civilisation moche|Moche civilisation|Cultura moche|200,400:Moche
+sassanides|224|651|Empire sassanide|Sasanian Empire|Imperio sasánida|300:Parthian Empire;400:Persia;500,600:Sasanian Empire
+mayas|250|900|Cités mayas|Maya city-states|Ciudades mayas|300,500,600,800:Maya .*
+jin|266|420|Dynastie Jin|Jin dynasty|Dinastía Jin|300,400:Jin
+ghana|300|1200|Empire du Ghana|Ghana Empire|Imperio de Ghana|300,500,700:Empire of Ghana;1100:Ghana
+yamato|300|794|Japon ancien (Yamato)|Early Japan (Yamato)|Japón antiguo (Yamato)|500,600,700:Yamato
+gupta|320|550|Empire gupta|Gupta Empire|Imperio gupta|300,400,500:Gupta Empire
+huns|375|454|Empire des Huns|Hunnic Empire|Imperio huno|400:Hunnic Empire/>Hunnic Empire
+romeocc|395|476|Empire romain d’Occident|Western Roman Empire|Imperio romano de Occidente|395-440=400:Western Roman Empire;440-476=d:romeocc
+byzance|395|1453|Empire byzantin|Byzantine Empire|Imperio bizantino|400,500,600:Eastern Roman Empire;700:Eastern Roman Empire;800,900,1000,1100,1200,1279,1300,1400:Byzantine Empire
+wisigoths|418|711|Royaume wisigoth|Visigothic Kingdom|Reino visigodo|500:Visigoths;600:Visigothic Kingdom
+vandales|439|534|Royaume vandale|Vandal Kingdom|Reino vándalo|500:Vandals
+anglosaxons|450|927|Royaumes anglo-saxons|Anglo-Saxon kingdoms|Reinos anglosajones|500:Anglo-Saxons;800:Mercia/Wessex/Northumbria/East Anglia/Kent/Sussex/Essex
+francs|481|751|Royaume des Francs|Frankish Kingdom|Reino de los francos|500:Franks;600,700:Frankish Kingdom/>Frankish Kingdom
+ostrogoths|493|553|Royaume ostrogoth|Ostrogothic Kingdom|Reino ostrogodo|500:Ostrogoths
+tiwanaku|550|1000|Tiwanaku|Tiwanaku|Tiahuanaco|600,800:Tiahuanaco Empire
+gokturks|552|744|Empire des Göktürks|Göktürk Khaganate|Imperio de los köktürks|600,700:Göktürks/Western Gokturk Khaganate
+avars|567|796|Royaume des Avars|Avar Khaganate|Reino de los ávaros|600,700:Avars
+lombards|568|774|Royaume lombard|Lombard Kingdom|Reino lombardo|600,700:Lombard principalities
+sui|581|618|Dynastie Sui|Sui dynasty|Dinastía Sui|600:Sui Empire
+huari|600|1000|Empire huari|Wari Empire|Imperio huari|600,800:Huari Empire
+tang|618|907|Empire Tang|Tang Empire|Imperio Tang|700:Sui Empire;800,900:Tang Empire
+tibet|618|842|Empire du Tibet|Tibetan Empire|Imperio tibetano|700:Tufan Empire;800:Tibetan Empire
+rashidun|632|661|Premiers califes|Rashidun Caliphate|Califato ortodoxo|632-640=d:arabie;640-661=d:rashidun
+khazars|650|969|Empire khazar|Khazar Khaganate|Imperio jázaro|700,800,900:Khazars/>Khazars
+srivijaya|650|1377|Empire de Srivijaya|Srivijaya Empire|Imperio Srivijaya|800,900,1100,1300:Srivijaya Empire
+omeyyades|661|750|Califat omeyyade|Umayyad Caliphate|Califato omeya|661-705=d:rashidun;705-750=d:omeyyades
+kanem|700|1893|Kanem-Bornou|Kanem-Bornu|Kanem-Bornu|800,1000:Kanem;1300,1530,1700,1880:Kanem-Bornu
+abbassides|750|1258|Califat abbasside|Abbasid Caliphate|Califato abasí|750-945=800,900:Abbasid Caliphate;945-1258=d:irak
+carolingiens|751|843|Empire carolingien|Carolingian Empire|Imperio carolingio|800:Carolingian Empire
+cordoue|756|1031|Califat de Cordoue|Caliphate of Córdoba|Califato de Córdoba|800,900:Emirate of Córdoba;1000:Caliphate of Córdoba
+heian|794|1185|Japon de Heian|Heian Japan|Japón Heian|800:Japan;1000,1100:Imperial Japan.*
+khmer|802|1431|Empire khmer|Khmer Empire|Imperio jemer|900,1000,1100,1200,1300,1400:Khmer Empire
+france|843|1792|Royaume de France|Kingdom of France|Reino de Francia|900:West Francia;1000,1100,1200:Kingdom of France;1279,1300,1400,1492,1530,1600,1650,1700,1715,1783:France
+francieorient|843|962|Francie orientale|East Francia|Francia Oriental|900:East Francia
+chola|848|1279|Empire chola|Chola Empire|Imperio chola|1000,1200:Chola Empire;1100:Cholas
+pagan|849|1297|Royaume de Pagan|Pagan Kingdom|Reino de Pagan|1000:Kingdom of Pagan;1200:Bagan;1279:Pagan
+kiev|882|1240|Rus de Kiev|Kievan Rus’|Rus de Kiev|900,1000:Kyivan Rus;1100:Kievan Rus;1200:Principality of.*/Other Rus Principalities
+fatimides|909|1171|Califat fatimide|Fatimid Caliphate|Califato fatimí|1000,1100:Fatimid Caliphate
+liao|916|1125|Empire Liao|Liao Empire|Imperio Liao|1000,1100:Liao
+goryeo|918|1392|Royaume de Goryeo|Goryeo|Goryeo|1000:Korea;1200:Goryeo
+angleterre|927|1707|Royaume d’Angleterre|Kingdom of England|Reino de Inglaterra|1000,1100:England;1200:Angevin Empire/England;1279,1300,1400:English territory/England;1492:England.*;1530,1600,1650,1700:England.*/>England.*
+song|960|1279|Empire Song|Song Empire|Imperio Song|1000,1100,1200:Song Empire
+saintempire|962|1806|Saint Empire romain germanique|Holy Roman Empire|Sacro Imperio Romano Germánico|1000,1100,1200,1300,1400,1492,1530,1600,1650,1700:Holy Roman Empire
+pologne|966|1385|Royaume de Pologne|Kingdom of Poland|Reino de Polonia|1000,1100,1200,1300:Poland
+daiviet|968|1804|Dai Viet|Dai Viet|Dai Viet|1279,1400,1530,1700,1783:Đại Việt
+ghaznevides|977|1186|Empire ghaznévide|Ghaznavid Empire|Imperio gaznávida|1000,1100:Ghaznavid Emirate
+hongrie|1000|1526|Royaume de Hongrie|Kingdom of Hungary|Reino de Hungría|1100,1200,1300:Hungary;1400:Kingdom of Hungary;1492:Imperial Hungary
+castille|1065|1479|Royaume de Castille|Kingdom of Castile|Reino de Castilla|1279,1400:Castile.*
+seldjoukides|1037|1194|Empire seldjoukide|Seljuk Empire|Imperio selyúcida|1100:Seljuk Empire
+xixia|1038|1227|Empire tangoute (Xia occidentaux)|Tangut Empire (Western Xia)|Imperio tangut (Xia occidental)|1100,1200:Xixia
+almoravides|1050|1147|Empire almoravide|Almoravid Empire|Imperio almorávide|1100:Almoravid dynasty
+croises|1099|1291|États latins d’Orient|Crusader states|Estados cruzados|1099-1187=d:croises;1187-1291=d:croises2
+zimbabwe|1100|1450|Grand Zimbabwe|Great Zimbabwe|Gran Zimbabue|1100,1300:Great Zimbabwe
+jurchen|1115|1234|Empire Jin (Jurchen)|Jin Empire (Jurchen)|Imperio Jin (yurchen)|d:jurchen
+aragon|1137|1479|Couronne d’Aragon|Crown of Aragon|Corona de Aragón|1200,1279,1400:Aragón
+portugal|1143|1415|Royaume de Portugal|Kingdom of Portugal|Reino de Portugal|1200,1300,1400:Portugal
+almohades|1147|1269|Empire almohade|Almohad Caliphate|Imperio almohade|1200:Almohad Caliphate
+ayyoubides|1171|1250|Sultanat ayyoubide|Ayyubid Sultanate|Sultanato ayubí|d:ayyoubides
+kamakura|1185|1603|Japon des shoguns|Japan of the shoguns|Japón de los sogunes|1279,1400:Shogun Japan.*;1530,1600:Japan.*
+delhi|1206|1526|Sultanat de Delhi|Delhi Sultanate|Sultanato de Delhi|1279,1300,1400,1492:Sultanate of Delhi
+mongols|1206|1271|Empire mongol|Mongol Empire|Imperio mongol|1206-1219=1200:Mongol Empire;1219-1241=d:mongols;1241-1271=1279:>Mongol Empire
+mali|1235|1600|Empire du Mali|Mali Empire|Imperio de Malí|1279,1400,1492:Mali
+mamelouks|1250|1517|Sultanat mamelouk|Mamluk Sultanate|Sultanato mameluco|1279,1300,1400,1492:Mamluke Sultanate
+ethiopie|1270|1974|Empire d’Éthiopie|Ethiopian Empire|Imperio etíope|1300,1492,1530,1700,1783,1880,1960:Ethiopia;1914:Abyssinia
+yuan|1271|1368|Empire Yuan (Mongols)|Yuan Empire (Mongols)|Imperio Yuan (mongoles)|1300:Great Khanate/Tibet
+hordedor|1271|1502|Horde d’Or|Golden Horde|Horda de Oro|1300:Khanate of the Golden Horde/>Khanate of the Golden Horde;1400:White Horde/Blue Horde;1492:Golden Horde
+ilkhans|1271|1335|Ilkhanat (Mongols de Perse)|Ilkhanate (Mongols of Persia)|Ilkanato (mongoles de Persia)|1300:Ilkhanate
+djaghatai|1271|1500|Khanat de Djaghataï|Chagatai Khanate|Kanato de Chagatai|1300,1400:Chagatai Khanate
+ottoman|1299|1922|Empire ottoman|Ottoman Empire|Imperio otomano|1400,1492,1530,1600,1650,1700,1715,1783,1800,1815,1880,1900,1914:Ottoman Empire/>Ottoman Empire
+vijayanagara|1336|1646|Empire de Vijayanagara|Vijayanagara Empire|Imperio Vijayanagara|1530,1600:Vijayanagara
+ayutthaya|1351|1767|Royaume d’Ayutthaya (Siam)|Ayutthaya Kingdom (Siam)|Reino de Ayutthaya (Siam)|1400,1492,1530,1600,1700:Ayutthaya
+ming|1368|1644|Empire Ming|Ming Empire|Imperio Ming|1492:Ming Empire
+timour|1370|1507|Empire timouride|Timurid Empire|Imperio timúrida|1400:Timurid Empire;1492:Timurid Emirates
+polognelituanie|1386|1795|Pologne-Lituanie|Poland-Lithuania|Polonia-Lituania|1400,1492,1530,1600:Poland-Lithuania;1650,1700,1715:Polish.Lithuanian Commonwealth;1783:Poland
+joseon|1392|1897|Corée de Joseon|Joseon Korea|Corea de Joseon|1600,1700,1783,1880:Korea
+kalmar|1397|1523|Union de Kalmar|Kalmar Union|Unión de Kalmar|1492:Denmark-Norway/Sweden/Iceland
+empireportugais|1415|1975|Empire portugais|Portuguese Empire|Imperio portugués|1492:Portugal;1530,1600,1650,1700,1715,1783,1800:>Portugal.*/Portugal/Angola/Mozambique/Portuguese.*;1807-1822=1815:>Portugal.*/Portugal/Angola/Mozambique/Portuguese.*;1822-1907=1880:>Portugal.*/Portugal/Angola/Mozambique/Portuguese.*;1907-1926=1914:>Portugal.*/Portugal/Angola/Mozambique/Portuguese.*;1926-1949=1938:>Portugal.*/Portugal/Angola/Mozambique/Portuguese.*;1949-1975=1960:>Portugal.*/Portugal/Angola/Mozambique/Portuguese.*
+azteques|1428|1521|Empire aztèque|Aztec Empire|Imperio azteca|d:azteques
+mutapa|1430|1760|Royaume du Monomotapa|Kingdom of Mutapa|Reino de Mutapa|1492:Mwenemutapa
+incas|1438|1533|Empire inca|Inca Empire|Imperio inca|1438-1470=d:incas;1470-1533=1530:Inca Empire
+songhai|1464|1591|Empire songhaï|Songhai Empire|Imperio songhay|1492,1530:Songhai
+espagne|1479|1898|Empire espagnol|Spanish Empire|Imperio español|1492:Castil.*/Arag.*/Spain/Castile.*;1530,1600,1650,1700:Spain/>Spanish Habsburg;1715,1783,1800:Spain/>Spain/Viceroyalty of (New|Peru|the).*;1807-1825=1815:Spain/>Spain/Viceroyalty of (New|Peru|the).*;1825-1898=1880:Spain/Cuba.*/Puerto.*/Philippines
+moscou|1480|1721|Tsarat de Russie|Tsardom of Russia|Zarato ruso|1492:Grand Duchy of Moscow;1530,1600,1650,1700,1715:Tsardom of Muscovy
+safavides|1501|1736|Empire safavide|Safavid Empire|Imperio safávida|1530,1600,1650,1700:Safavid Empire
+danemark|1524|1814|Danemark-Norvège|Denmark-Norway|Dinamarca-Noruega|1530,1600,1650,1700:Denmark-Norway
+suede|1523|1814|Royaume de Suède|Kingdom of Sweden|Reino de Suecia|1530,1600,1650,1700,1715,1783:Sweden
+habsbourg|1526|1867|Empire des Habsbourg (Autriche)|Habsburg Empire (Austria)|Imperio de los Habsburgo (Austria)|1700,1715,1783,1815:Austrian Empire
+moghol|1526|1857|Empire moghol|Mughal Empire|Imperio mogol|1526-1757=1530,1600,1650,1700,1715:Mughal Empire;1757-1857=d:delhi
+paysbas|1581|1949|Pays-Bas et leurs colonies|Netherlands and colonies|Países Bajos y sus colonias|1600:Netherlands/Dutch.*;1650,1700,1715,1815:Netherlands/>Net?herlands/Dutch.*;1783,1800:Netherlands/Dutch.*;1880,1900,1914,1938:Netherlands.*/>Netherlands
+tokugawa|1603|1868|Japon des Tokugawa|Tokugawa Japan|Japón Tokugawa|1650,1715:Tokugawa shogunate;1783,1815:Japan
+qing|1644|1912|Empire Qing|Qing Empire|Imperio Qing|1650,1700,1715:Manchu Empire;1783,1800:Qing Empire
+marathes|1674|1818|Empire marathe|Maratha Empire|Imperio maratha|1674-1720=d:marathes;1720-1818=1783,1800:Ma(ra|hra)t[ht]a.*
+ashanti|1701|1901|Empire ashanti|Ashanti Empire|Imperio ashanti|1815:Asante
+prusse|1701|1871|Royaume de Prusse|Kingdom of Prussia|Reino de Prusia|1715,1783,1800,1815:Prussia
+britannique|1707|1997|Empire britannique|British Empire|Imperio británico|1715:United Kingdom.*/>United Kingdom.*;1783,1800:United Kingdom.*/>UK/Rupert's Land/Quebec/>British East.*;1815:United Kingdom.*/>United Kingdom.*/Canada/British.*;1880,1900:United Kingdom.*/>United Kingdom.*/Canada/.*\(UK\)/Cape Colony/New Zealand/Māori;1914,1920,1938:United Kingdom.*/>United Kingdom.*/Canada/Australia/Union of South Africa/New Zealand/Sudan;1945:United Kingdom.*/>United Kingdom.*/India/Pakistan/Burma;1949-1965=c:GBR KEN UGA TZA ZMB ZWE MWI BWA GUY;1965-1997=c:GBR HKG FLK
+russie|1721|1917|Empire russe|Russian Empire|Imperio ruso|1783,1800,1815,1880,1914:Russian Empire/>Russia
+usa|1776||États-Unis|United States|Estados Unidos|1783,1800,1815:United States.*;1880,1900:United States.*;1959-=c:USA
+siam|1782|1939|Royaume de Siam|Kingdom of Siam|Reino de Siam|1783,1815,1880,1900,1914:Rattanakosin Kingdom
+qajar|1789|1979|Perse, puis Iran|Persia, then Iran|Persia, luego Irán|1800,1815,1880,1914:Persia;1938,1960:Iran
+revolution|1792|1804|République française|French Republic|República Francesa|1800:France
+sokoto|1804|1903|Califat de Sokoto|Sokoto Caliphate|Califato de Sokoto|1815:Fulani Empire;1880:Sokoto Caliphate
+haiti|1804||Haïti|Haiti|Haití|c:HTI
+napoleon|1804|1815|Empire de Napoléon|Napoleonic Empire|Imperio napoleónico|1804-1814=d:napoleon;1814-1815=1815:France
+argentine|1816||Argentine|Argentina|Argentina|1880:Argentina;1900-=c:ARG
+francecol|1815|1962|France et son empire colonial|France and its colonial empire|Francia y su imperio colonial|1815,1880:France/>France;1900:France/>France.*/Algeria/Madagascar/French.*/Tunisia;1914:France/>France;1920,1938:France/>France.*/French.*/Algeria/Morocco.*/Madagascar.*;1945:France/>France;1954-1962=c:FRA DZA SEN MLI NER TCD CAF GAB COG CIV BEN BFA GIN MRT CMR MDG
+grandecolombie|1819|1831|Grande Colombie|Gran Colombia|Gran Colombia|c:COL VEN ECU PAN
+mexique|1821||Mexique|Mexico|México|1821-1848=d:mexique;1848-=c:MEX
+bresil|1822||Brésil|Brazil|Brasil|1880:Kingdom of Brazil;1889-=c:BRA
+grecemod|1830||Grèce|Greece|Grecia|1830-1912=d:grece1830;1912-=c:GRC
+belgique|1830||Belgique|Belgium|Bélgica|1830-1908=c:BEL;1908-1960=c:BEL COD;1960-=c:BEL
+italie|1861|1946|Royaume d’Italie|Kingdom of Italy|Reino de Italia|1880:Italy;1914:Italy/Kingdom of Italy/>Italy;1920,1938:Italy/>Italy/Libya
+autrichehongrie|1867|1918|Autriche-Hongrie|Austria-Hungary|Austria-Hungría|1880,1900:Austria Hungary;1914:Austro-Hungarian Empire
+canada|1867||Canada|Canada|Canadá|1931-=c:CAN
+japon|1868|1947|Empire du Japon|Empire of Japan|Imperio del Japón|1880:Imperial Japan;1914,1920,1938:Empire of Japan
+allemagne|1871|1918|Empire allemand|German Empire|Imperio alemán|1880:Germany;1914:German Empire/>German Empire
+australie|1901||Australie|Australia|Australia|1931-=c:AUS
+afriquesud|1910||Afrique du Sud|South Africa|Sudáfrica|1931-=c:ZAF
+chinerep|1912|1949|République de Chine|Republic of China|República de China|1920,1938:Chinese [Ww]arlords/Xinjiang;1945:China/Xinjiang/Manchuria
+finlande|1917||Finlande|Finland|Finlandia|c:FIN
+weimar|1918|1933|République de Weimar|Weimar Republic|República de Weimar|1920:Germany
+polognemod|1918||Pologne|Poland|Polonia|1918-1939=1938:Poland;1945-=c:POL
+urss|1922|1991|URSS|USSR|URSS|1938,1945,1960:USSR
+turquie|1923||Turquie|Turkey|Turquía|c:TUR
+irlande|1922||Irlande|Ireland|Irlanda|c:IRL
+espagnemod|1898||Espagne|Spain|España|c:ESP
+egyptemod|1922||Égypte|Egypt|Egipto|c:EGY
+arabie|1932||Arabie saoudite|Saudi Arabia|Arabia Saudita|c:SAU
+reich|1933|1945|Allemagne nazie|Nazi Germany|Alemania nazi|1933-1940=1938:Germany;1940-1944=d:reich;1944-1945=1938:Germany
+coree|1948||Corée du Sud|South Korea|Corea del Sur|c:KOR
+coreenord|1948||Corée du Nord|North Korea|Corea del Norte|c:PRK
+inde|1947||Inde|India|India|c:IND
+pakistan|1947||Pakistan|Pakistan|Pakistán|1947-1971=c:PAK BGD;1971-=c:PAK
+israel|1948||Israël|Israel|Israel|c:ISR
+rfa|1949||Allemagne|Germany|Alemania|1949-1990=1960:West Germany;1990-=c:DEU
+rda|1949|1990|Allemagne de l’Est (RDA)|East Germany (GDR)|Alemania Oriental (RDA)|1960:East Germany
+rpc|1949||Chine|China|China|c:CHN
+indonesie|1949||Indonésie|Indonesia|Indonesia|c:IDN
+italiemod|1946||Italie|Italy|Italia|c:ITA
+japonmod|1947||Japon|Japan|Japón|c:JPN
+cuba|1902||Cuba|Cuba|Cuba|c:CUB
+vietnam|1945||Viêt Nam|Vietnam|Vietnam|c:VNM
+algerie|1962||Algérie|Algeria|Argelia|c:DZA
+francemod|1962||France|France|Francia|c:FRA NCL
+russiemod|1991||Russie|Russia|Rusia|c:RUS
+ukraine|1991||Ukraine|Ukraine|Ucrania|c:UKR
+kazakhstan|1991||Kazakhstan|Kazakhstan|Kazajistán|c:KAZ
+royaumeuni|1997||Royaume-Uni|United Kingdom|Reino Unido|c:GBR
+iran|1979||Iran|Iran|Irán|c:IRN
+nigeria|1960||Nigeria|Nigeria|Nigeria|c:NGA
+congo|1960||Congo (RDC)|Congo (DRC)|Congo (RDC)|c:COD
+pCHL|1818|||||c:CHL
+pPER|1821|||||c:PER
+pCOL|1831|||||c:COL
+pVEN|1831|||||c:VEN
+pECU|1831|||||c:ECU
+pBOL|1825|||||c:BOL
+pPRY|1811|||||c:PRY
+pURY|1828|||||c:URY
+pGTM|1839|||||c:GTM
+pHND|1838|||||c:HND
+pNIC|1838|||||c:NIC
+pCRI|1838|||||c:CRI
+pSLV|1841|||||c:SLV
+pPAN|1903|||||c:PAN
+pDOM|1844|||||c:DOM
+pJAM|1962|||||c:JAM
+pSWE|1814|||||c:SWE
+pNOR|1905|||||c:NOR
+pDNK|1814|||||c:DNK
+pISL|1944|||||c:ISL
+pCHE|1815|||||c:CHE
+pPRT|1975|||||c:PRT
+pNLD|1949|||||c:NLD
+pLUX|1839|||||c:LUX
+pAUT|1918|||||c:AUT
+pHUN|1918|||||c:HUN
+pROU|1877|||||c:ROU
+pBGR|1908|||||c:BGR
+pALB|1912|||||c:ALB
+pMNG|1924|||||c:MNG
+pMAR|1956|||||c:MAR
+pTUN|1956|||||c:TUN
+pLBY|1951|||||c:LBY
+pSDN|1956|||||1956-2011=c:SDN SDS;2011-=c:SDN
+pETH|1974|||||c:ETH
+pGHA|1957|||||c:GHA
+pGIN|1958|||||c:GIN
+pSEN|1960|||||c:SEN
+pMLI|1960|||||c:MLI
+pNER|1960|||||c:NER
+pTCD|1960|||||c:TCD
+pCAF|1960|||||c:CAF
+pCMR|1960|||||c:CMR
+pGAB|1960|||||c:GAB
+pCOG|1960|||||c:COG
+pCIV|1960|||||c:CIV
+pBEN|1960|||||c:BEN
+pTGO|1960|||||c:TGO
+pBFA|1960|||||c:BFA
+pMRT|1960|||||c:MRT
+pMDG|1960|||||c:MDG
+pSOM|1960|||||c:SOM
+pSLE|1961|||||c:SLE
+pTZA|1961|||||c:TZA
+pUGA|1962|||||c:UGA
+pRWA|1962|||||c:RWA
+pBDI|1962|||||c:BDI
+pKEN|1963|||||c:KEN
+pMWI|1964|||||c:MWI
+pZMB|1964|||||c:ZMB
+pBWA|1966|||||c:BWA
+pAGO|1975|||||c:AGO
+pMOZ|1975|||||c:MOZ
+pZWE|1980|||||c:ZWE
+pNAM|1990|||||c:NAM
+pLBR|1847|||||c:LBR
+pTHA|1939|||||c:THA
+pMMR|1948|||||c:MMR
+pLAO|1953|||||c:LAO
+pKHM|1953|||||c:KHM
+pMYS|1957|||||c:MYS
+pSGP|1965|||||c:SGP
+pPHL|1946|||||c:PHL
+pLKA|1948|||||c:LKA
+pNPL|1768|||||c:NPL
+pBTN|1907|||||c:BTN
+pBGD|1971|||||c:BGD
+pAFG|1747|||||c:AFG
+pIRQ|1932|||||c:IRQ
+pSYR|1946|||||c:SYR
+pLBN|1943|||||c:LBN
+pJOR|1946|||||c:JOR
+pKWT|1961|||||c:KWT
+pOMN|1970|||||c:OMN
+pYEM|1918|||||c:YEM
+pARE|1971|||||c:ARE
+pQAT|1971|||||c:QAT
+pTWN|1949|||||c:TWN
+pPNG|1975|||||c:PNG
+pFJI|1970|||||c:FJI
+pNZL|1931|||||c:NZL
+pCZE|1993|||||c:CZE
+pSVK|1993|||||c:SVK
+pSVN|1991|||||c:SVN
+pHRV|1991|||||c:HRV
+pBIH|1992|||||c:BIH
+pSRB|1992|||||c:SRB
+pMNE|2006|||||c:MNE
+pMKD|1991|||||c:MKD
+pBLR|1991|||||c:BLR
+pLTU|1990|||||c:LTU
+pLVA|1991|||||c:LVA
+pEST|1991|||||c:EST
+pMDA|1991|||||c:MDA
+pGEO|1991|||||c:GEO
+pARM|1991|||||c:ARM
+pAZE|1991|||||c:AZE
+pUZB|1991|||||c:UZB
+pTKM|1991|||||c:TKM
+pKGZ|1991|||||c:KGZ
+pTJK|1991|||||c:TJK
+pGUY|1966|||||c:GUY
+pSUR|1975|||||c:SUR
+pERI|1993|||||c:ERI
+pDJI|1977|||||c:DJI
+tchecoslovaquie|1918|1993|Tchécoslovaquie|Czechoslovakia|Checoslovaquia|1918-1939=c:CZE SVK;1945-1993=c:CZE SVK
+yougoslavie|1918|1992|Yougoslavie|Yugoslavia|Yugoslavia|1918-1941=c:SVN HRV BIH SRB MNE MKD KOS;1945-1992=c:SVN HRV BIH SRB MNE MKD KOS
+pSDS|2011|||||c:SDS
+nordsud|420|581|Dynasties du Nord et du Sud (Chine)|Northern and Southern dynasties (China)|Dinastías del Norte y del Sur (China)|500:Toba Wei/Jin Empire

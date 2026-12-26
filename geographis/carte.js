@@ -1,31 +1,61 @@
 /* Géographis : la carte du monde des articles de Wikipedis.
    Données : donnees.js (window.geoData, fichier généré), fond.json (monde) et fond-fin.json (contours précis, chargés en zoomant).
-   Adresses : #hist-mao (un article), #pays-CHN (un pays). Les articles s'ouvrent dans la page Wikipedis, par-dessus la carte. */
+   Quatre cartes (histoire, arts, nature, culture) et le monde entier. La carte Histoire a un curseur : les empires viennent de empires.json.
+   Langues : textes-en.js ou textes-es.js (window.geoTr, texte français -> traduction), chargés seulement si la langue est choisie.
+   Adresses : #hist-mao (un article), #pays-CHN (un pays), #arts (une carte), #histoire-1812 (une année). Les articles s'ouvrent dans la page Wikipedis, par-dessus la carte. */
 (()=>{
 'use strict';
 const G=window.geoData,$=s=>document.querySelector(s),cv=$('#map'),ctx=cv.getContext('2d');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const fmt=n=>Number(n).toLocaleString('fr-FR');
+/* Langue : le même choix que dans Wikipedis. */
+const LANG=window.geoLang||'fr',TR=window.geoTr||{},T=(s,v)=>{let t=TR[s]===undefined?s:TR[s];if(v)for(const k in v)t=t.replace('{'+k+'}',()=>v[k]);return t};
+const fmt=n=>Number(n).toLocaleString({fr:'fr-FR',en:'en-GB',es:'es-ES'}[LANG]);
+document.documentElement.lang=LANG;
+if(LANG!=='fr'){
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=T(e.textContent);
+  for(const a of ['aria-label','title','placeholder'])for(const e of document.querySelectorAll('['+a+']'))e.setAttribute(a,T(e.getAttribute(a)));
+  for(const a of G.articles)for(const k of [2,3,6])a[k]=T(a[k]);
+  for(const c in G.pays)G.pays[c][0]=T(G.pays[c][0]);
+  for(const v of G.villes)v[0]=T(v[0]);
+  for(const i in G.trajets)for(const e of G.trajets[i]){e[0]=T(e[0]);e[4]=T(e[4])}
+  for(const i in G.musees)G.musees[i]=T(G.musees[i]);
+  for(const i in G.regnes){G.regnes[i][2]=T(G.regnes[i][2]);if(G.regnes[i][4])G.regnes[i][4]=T(G.regnes[i][4])}}
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 
 /* ----- Sortes d'articles : une couleur et un signe chacune ----- */
 const KIND={
-  person:{un:'Personne',n:'Personnes',c:'#2563B8',ou:'Lieu de naissance',d:'M12 12.2a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4zM4 20.5c0-4 3.6-6.6 8-6.6s8 2.6 8 6.6z'},
+  person:{un:'Personnage historique',n:'Personnages',c:'#2563B8',ou:'Lieu de naissance',d:'M12 12.2a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4zM4 20.5c0-4 3.6-6.6 8-6.6s8 2.6 8 6.6z'},
+  monument:{un:'Lieu construit par l’homme',n:'Monuments',c:'#6B5B45',ou:'Où il se trouve',d:'M12 2.500L22 8v2H2V8zM4.500 11.500H7v6H4.500zM10.700 11.500h2.600v6h-2.600zM17 11.500h2.500v6H17zM3 18.800h18v2.700H3z'},
   date:{un:'Date',n:'Dates',c:'#C4302B',ou:'Lieu',d:'M5 3h2.2v1.2C12 1.8 14 6.4 20 4.2v9.6c-6 2.2-8-2.4-12.8 0V21H5z'},
   invention:{un:'Invention',n:'Inventions',c:'#C77700',ou:'Lieu',d:'M12 2.5a6.7 6.7 0 0 0-3.8 12.2c.7.6 1 1.3 1 2.3h5.6c0-1 .3-1.7 1-2.3A6.7 6.7 0 0 0 12 2.5zM9.2 18.3h5.6v1.4c0 1-1.2 1.9-2.8 1.9s-2.8-.9-2.8-1.9z'},
+  tableau:{un:'Tableau',n:'Tableaux',c:'#8A3FA6',ou:'Où il a été peint',d:'M3 4h18v16H3zM5.5 6.5v11h13v-11zM7 16l3.5-5 2.5 3 1.8-2L17.5 16z'},
+  artiste:{un:'Artiste',n:'Artistes',c:'#C2347F',ou:'Lieu de naissance',d:'M12 3C6.500 3 2.500 6.800 2.500 11.500S6.500 20 11 20c1.500 0 2-.9 1.700-2-.5-1.600.3-2.800 2-2.800h2.800c2.400 0 4-1.500 4-4C21.500 6.500 17.500 3 12 3zM7 9.200a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3zM10.500 5.800a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3zM15.500 6.500a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3z'},
+  musicien:{un:'Musicien',n:'Musiciens',c:'#5B4BD6',ou:'Lieu de naissance',d:'M9 4.500l11-2v13.300a3.200 2.600 0 1 1-2-2.400V7l-7 1.300v9.500a3.200 2.600 0 1 1-2-2.400z'},
+  ecrivain:{un:'Écrivain',n:'Écrivains',c:'#A0522D',ou:'Lieu de naissance',d:'M20.500 3C13 3.500 7.500 8 6 15l-2.500 6h2l1.700-4c6.300.2 11.300-4.500 13.300-14z'},
+  livre:{un:'Livre',n:'Livres',c:'#7A4B2A',ou:'Lieu',d:'M11.2 6C9 4.4 6 4 3 4.4v13.8c3-.4 6 0 8.2 1.6zM12.8 6C15 4.4 18 4 21 4.4v13.8c-3-.4-6 0-8.2 1.6z'},
+  film:{un:'Film',n:'Films',c:'#2E3A44',ou:'Lieu',d:'M3 5h18v14H3zM5 7v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zM17 7v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zM10 8.8v6.4l5-3.2z'},
+  lieu:{un:'Lieu naturel',n:'Lieux naturels',c:'#0E8C99',ou:'Où il se trouve',d:'M2 20L9 7l4 7.2L15.4 10 22 20zM17.6 3.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6z'},
   animal:{un:'Animal',n:'Animaux',c:'#2F8436',ou:'Où il vit, ou d’où il vient',d:'M12 11c3 0 6 3.2 6 6.2 0 2-1.5 3-3.2 3-1.1 0-1.8-.5-2.8-.5s-1.7.5-2.8.5C7.5 20.2 6 19.2 6 17.2 6 14.2 9 11 12 11zM5 8.2a1.9 2.5 0 1 1 0 5 1.9 2.5 0 0 1 0-5zM19 8.2a1.9 2.5 0 1 1 0 5 1.9 2.5 0 0 1 0-5zM9 3.3a1.9 2.7 0 1 1 0 5.4 1.9 2.7 0 0 1 0-5.4zM15 3.3a1.9 2.7 0 1 1 0 5.4 1.9 2.7 0 0 1 0-5.4z'},
   plante:{un:'Plante',n:'Plantes',c:'#8A7D00',ou:'Où elle pousse',d:'M20.5 3.5C11 3 4.5 7 4.5 13.5c0 1.6.4 3 1.1 4.1L3 20.3l1.6 1.4 2.6-2.8c1.1.6 2.4 1 3.8 1C17.500 19.900 21 13.500 20.500 3.500zM16.500 8c-3 2-6 4.900-8.200 8.300l-1.300-1.200C9.300 11.900 12.700 9.300 16.500 8z'},
-  lieu:{un:'Lieu',n:'Lieux',c:'#0E8C99',ou:'Où il se trouve',d:'M2 20L9 7l4 7.2L15.4 10 22 20zM17.6 3.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6z'},
-  plat:{un:'Cuisine',n:'Cuisine',c:'#D1495B',ou:'Berceau',d:'M6 2.500h1.300v6h1v-6h1.400v6h1v-6H12v7.200c0 1.500-.9 2.500-2.100 2.900V21.500H8.100V12.600C6.900 12.200 6 11.200 6 9.700zM17.800 2.500v19h-1.900v-7h-2.100V8c0-3 1.600-5.200 4-5.500z'},
-  livre:{un:'Livre',n:'Livres',c:'#7A4B2A',ou:'Lieu',d:'M11.2 6C9 4.4 6 4 3 4.4v13.8c3-.4 6 0 8.2 1.6zM12.8 6C15 4.4 18 4 21 4.4v13.8c-3-.4-6 0-8.2 1.6z'},
-  tableau:{un:'Tableau',n:'Tableaux',c:'#8A3FA6',ou:'Lieu',d:'M3 4h18v16H3zM5.5 6.5v11h13v-11zM7 16l3.5-5 2.5 3 1.8-2L17.5 16z'},
-  film:{un:'Film',n:'Films',c:'#2E3A44',ou:'Lieu',d:'M3 5h18v14H3zM5 7v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zM17 7v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zM10 8.8v6.4l5-3.2z'}
+  plat:{un:'Plat ou boisson',n:'Plats',c:'#D1495B',ou:'Berceau',d:'M6 2.500h1.300v6h1v-6h1.400v6h1v-6H12v7.200c0 1.500-.9 2.500-2.100 2.900V21.500H8.100V12.600C6.900 12.200 6 11.200 6 9.700zM17.800 2.500v19h-1.900v-7h-2.100V8c0-3 1.600-5.200 4-5.500z'},
+  danse:{un:'Danse',n:'Danses',c:'#7B4FC9',ou:'Berceau',d:'M13 2.200a2.100 2.100 0 1 1 0 4.200 2.100 2.100 0 0 1 0-4.200zM4 6.500l1.500-1.300 4.300 2.600 4.700-.2 4.800-3.200 1.200 1.500-5.200 4-1 4.600 3.200 6.800-2 1-3.700-6.600-4.600 5.600-1.600-1.500 3.700-5.400.7-4.500z'},
+  tradition:{un:'Tradition',n:'Traditions',c:'#B87A00',ou:'Où la vivre',d:'M3 5c3 1 6 1 9-.5C15 6 18 6 21 5c.5 7-2 14-9 15.500C5 19 2.500 12 3 5zM6 9.500c1 1.800 3 2 4.300.8C9.300 8.800 7.300 8.500 6 9.500zM18 9.500c-1.300-1-3.300-.7-4.300.8 1.300 1.200 3.300 1 4.300-.8zM8 14c1 2.500 2.500 3.300 4 3.300s3-.8 4-3.300c-2.500 1-5.500 1-8 0z'}
 };
+for(const k in KIND)for(const a of ['un','n','ou'])KIND[k][a]=T(KIND[k][a]);
 const ORDER=Object.keys(KIND).filter(k=>G.articles.some(a=>a[1]===k)),ICON={};
 for(const k of ORDER)ICON[k]=new Path2D(KIND[k].d);
 const svg=k=>'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+KIND[k].d+'"/></svg>';
 const dot=k=>'<span class="dot" style="--c:'+KIND[k].c+'">'+svg(k)+'</span>';
+
+/* ----- Les cartes : chacune ses sortes d'articles ----- */
+const MAPS={monde:['Monde',ORDER],histoire:['Histoire',['person','monument','date','invention']],arts:['Arts',['tableau','artiste','musicien','ecrivain','livre','film']],nature:['Nature',['lieu','animal','plante']],culture:['Culture',['plat','danse','tradition']]};
+for(const m in MAPS)MAPS[m][1]=MAPS[m][1].filter(k=>ORDER.includes(k)||k==='person');
+let map='monde';
+const PERS=new Set(['person','artiste','musicien','ecrivain']);
+/* Voltaire est à la fois sur la carte Arts et sur la carte Histoire (G.aussi) ; il y prend la couleur de la carte. */
+const inMap=(i,m=map)=>MAPS[m][1].includes(i.k)||!!G.aussi[i.id]&&G.aussi[i.id]===m[0];
+const kk=i=>map==='histoire'&&PERS.has(i.k)?'person':map==='arts'&&i.k==='person'?'ecrivain':i.k;
 
 /* ----- Projection (Mercator) : le monde fait U unités de côté ----- */
 const U=4096,TILE=256,rad=Math.PI/180,MAXLAT=84.5;
@@ -86,7 +116,7 @@ function fly(x,y,z,ms=650){cancelAnimationFrame(anim);z=Math.max(minZ(),Math.min
     cam.x=f.x+dx*p;cam.y=f.y+(y-f.y)*p;clamp();draw();if(k<1)anim=requestAnimationFrame(step)};
   step()}
 /* Place libre à l'écran, une fois retirés la barre et le panneau. */
-function room(){const p=$('#panel'),r={l:20,t:$('.top').getBoundingClientRect().bottom+6,r:W-20,b:H-24};
+function room(){const p=$('#panel'),r={l:20,t:$('.top').getBoundingClientRect().bottom+6,r:W-20,b:H-Math.max(24,tlH()+8)};
   if(!p.hidden){const b=p.getBoundingClientRect();if(b.width>W*.8)r.b=H-sheetH()-14;else r.l=b.right+14}
   if(r.b-r.t<90)r.b=r.t+90;return r}
 function fit(b,max=8){const r=room(),w=Math.max(b[2]-b[0],.01),h=Math.max(b[3]-b[1],.01);
@@ -97,19 +127,19 @@ function fit(b,max=8){const r=room(),w=Math.max(b[2]-b[0],.01),h=Math.max(b[3]-b
 const on=new Set(ORDER);
 let cache=new Map();
 function clusters(){const zi=Math.round(cam.z*2)/2;if(cache.has(zi))return cache.get(zi);
-  const s=S(zi),R=(W<700?44:48)/s,cell=new Map(),list=items.filter(i=>on.has(i.k)),key=(a,b)=>a*100003+b;
+  const s=S(zi),R=(W<700?44:48)/s,cell=new Map(),list=visible(),key=(a,b)=>a*100003+b;
   for(const i of list){const k=key(Math.floor(i.x/R),Math.floor(i.y/R));let c=cell.get(k);if(!c)cell.set(k,c=[]);c.push(i)}
   const used=new Set(),out=[];
-  for(const i of list){if(used.has(i))continue;const gx=Math.floor(i.x/R),gy=Math.floor(i.y/R),m=[];
+  for(const i of list){if(used.has(i))continue;/* les personnes au pouvoir d'abord */const gx=Math.floor(i.x/R),gy=Math.floor(i.y/R),m=[];
     for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const j of cell.get(key(gx+a,gy+b))||[])if(!used.has(j)&&(j.x-i.x)**2+(j.y-i.y)**2<=R*R){m.push(j);used.add(j)}
     let x=0,y=0;for(const j of m){x+=j.x;y+=j.y}
     out.push({x:x/m.length,y:y/m.length,m})}
-  for(const c of out)if(c.m.length>1){c.k={};for(const j of c.m)c.k[j.k]=(c.k[j.k]||0)+1;c.r=c.m.length<10?15:c.m.length<100?19:24}else c.r=12;
+  for(const c of out)if(c.m.length>1){c.k={};for(const j of c.m)c.k[kk(j)]=(c.k[kk(j)]||0)+1;c.r=c.m.length<10?15:c.m.length<100?19:24}else c.r=12;
   /* Deux groupes qui se chevauchent encore n'en font qu'un. */
   out.sort((a,b)=>b.m.length-a.m.length);
   const keep=[];for(const c of out){const h=keep.find(k=>Math.hypot(k.x-c.x,k.y-c.y)*s<k.r+c.r-2);
     if(!h){keep.push(c);continue}
-    const n=h.m.length+c.m.length;h.x=(h.x*h.m.length+c.x*c.m.length)/n;h.y=(h.y*h.m.length+c.y*c.m.length)/n;h.m=h.m.concat(c.m);h.k={};for(const j of h.m)h.k[j.k]=(h.k[j.k]||0)+1;h.r=n<10?15:n<100?19:24}
+    const n=h.m.length+c.m.length;h.x=(h.x*h.m.length+c.x*c.m.length)/n;h.y=(h.y*h.m.length+c.y*c.m.length)/n;h.m=h.m.concat(c.m);h.k={};for(const j of h.m)h.k[kk(j)]=(h.k[kk(j)]||0)+1;h.r=n<10?15:n<100?19:24}
   if(cache.size>12)cache.clear();cache.set(zi,keep);return keep}
 
 /* ----- Dessin ----- */
@@ -120,19 +150,25 @@ const seen=(b,v)=>b[2]>=v[0]&&b[0]<=v[2]&&b[3]>=v[1]&&b[1]<=v[3];
 function paint(){dirty=false;if(!base)return;
   const s=S(),k=dpr*s;if(cam.z>=4)wantFine();
   const L=cam.z>=4&&fine?fine:base;
-  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#CFE2E6';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
   const hw=W/2/s,hh=H/2/s,from=Math.floor((cam.x-hw)/U),to=Math.floor((cam.x+hw)/U);
-  for(let n=from;n<=to;n++){
-    const v=[cam.x-hw-n*U,cam.y-hh,cam.x+hw-n*U,cam.y+hh];
-    ctx.setTransform(k,0,0,k,(W/2-(cam.x-n*U)*s)*dpr,(H/2-cam.y*s)*dpr);
-    for(const c of L.list)if(seen(c.box,v)){ctx.fillStyle=c.id===sel?'#FFE9A8':byCountry.has(c.id)?'#FBF6EA':'#EEEDE6';ctx.fill(c.path,'evenodd')}
+  const place=n=>{ctx.setTransform(k,0,0,k,(W/2-(cam.x-n*U)*s)*dpr,(H/2-cam.y*s)*dpr);return [cam.x-hw-n*U,cam.y-hh,cam.x+hw-n*U,cam.y+hh]};
+  const old=an!=null&&reigns;
+  for(let n=from;n<=to;n++){const v=place(n);
+    for(const c of L.list)if(seen(c.box,v)){ctx.fillStyle=old?'#F6F2E8':c.id===sel?'#FFE9A8':byCountry.has(c.id)?'#FBF6EA':'#EEEDE6';ctx.fill(c.path,'evenodd')}
+    /* Les empires se peignent seulement sur la terre déjà dessinée ; la mer vient dessous, après. */
+    if(old){ctx.globalCompositeOperation='source-atop';ctx.lineJoin='round';
+      for(const e of empires())for(const p of e.paths(L))if(seen(p.box,v)){ctx.globalAlpha=e===emp?.8:.55;ctx.fillStyle=e.c;ctx.fill(p.path,'evenodd');ctx.globalAlpha=.9;ctx.lineWidth=(e===emp?5:2.4)/s;ctx.strokeStyle=e.c;ctx.stroke(p.path)}
+      ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}}
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#CFE2E6';ctx.fillRect(0,0,cv.width,cv.height);ctx.globalCompositeOperation='source-over';
+  for(let n=from;n<=to;n++){const v=place(n);
     if(pick&&G.zones[pick.id]){ctx.save();const land=new Path2D();for(const c of L.list)if(seen(c.box,v))land.addPath(c.path);
       const zp=new Path2D();for(const z of G.zones[pick.id]){z.forEach((p,i)=>i?zp.lineTo(px(p[0]),py(p[1])):zp.moveTo(px(p[0]),py(p[1])));zp.closePath()}
       if(!G.mer.includes(pick.id))ctx.clip(land,'evenodd');ctx.fillStyle='#2F84364D';ctx.fill(zp);ctx.lineWidth=1.5/s;ctx.strokeStyle='#2F8436';ctx.stroke(zp);ctx.restore()}
     if(cam.z>2.6){ctx.fillStyle='#CFE2E6';for(const c of lakes.list)if(seen(c.box,v))ctx.fill(c.path,'evenodd')}
-    ctx.lineJoin='round';ctx.lineWidth=(cam.z<3?.7:1)/s;ctx.strokeStyle='#A9B7B4';
+    ctx.lineJoin='round';ctx.lineWidth=(cam.z<3?.7:1)/s;ctx.strokeStyle=old?'#8C9A973D':'#A9B7B4';
     for(const c of L.cells)if(seen(c.box,v))ctx.stroke(c.path);
-    const c=sel&&L.by.get(sel);if(c&&seen(c.box,v)){ctx.lineWidth=2.2/s;ctx.strokeStyle='#0E6A74';ctx.stroke(c.path)}
+    const c=!old&&sel&&L.by.get(sel);if(c&&seen(c.box,v)){ctx.lineWidth=2.2/s;ctx.strokeStyle='#0E6A74';ctx.stroke(c.path)}
   }
   ctx.setTransform(dpr,0,0,dpr,0,0);
   /* Points visibles */
@@ -148,11 +184,11 @@ function paint(){dirty=false;if(!base)return;
 }
 function glyph(k,x,y,z,c){ctx.save();ctx.translate(x-z/2,y-z/2);ctx.scale(z/24,z/24);ctx.fillStyle=c;ctx.fill(ICON[k],'evenodd');ctx.restore()}
 function disc(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=c;ctx.fill()}
-function point(x,y,i){ctx.shadowColor='#16292d59';ctx.shadowBlur=4;ctx.shadowOffsetY=1;disc(x,y,12.5,'#fff');ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;disc(x,y,11,KIND[i.k].c);glyph(i.k,x,y,13.5,'#fff')}
-function ring(x,y,c){const r=c.r;ctx.shadowColor='#16292d59';ctx.shadowBlur=5;ctx.shadowOffsetY=1;disc(x,y,r+1,'#fff');ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+function point(x,y,i){ctx.shadowColor='#16292d59';ctx.shadowBlur=4;ctx.shadowOffsetY=1;disc(x,y,12.5,'#fff');ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;if(ruler(i))disc(x,y,14,'#E8A900');disc(x,y,11,KIND[kk(i)].c);glyph(kk(i),x,y,13.5,'#fff')}
+function ring(x,y,c){const r=c.r;ctx.shadowColor='#16292d59';ctx.shadowBlur=5;ctx.shadowOffsetY=1;disc(x,y,r+1,'#fff');if(c.m.some(ruler))disc(x,y,r+3,'#E8A900');ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
   let a=-Math.PI/2;for(const k of ORDER)if(c.k[k]){const b=a+c.k[k]/c.m.length*Math.PI*2;ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,r,a,b);ctx.closePath();ctx.fillStyle=KIND[k].c;ctx.fill();a=b}
   disc(x,y,r-4.5,'#fff');ctx.fillStyle='#16292D';ctx.font='700 '+(r<17?12:r<22?13:14)+'px system-ui,-apple-system,"Segoe UI",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(c.m.length,x,y+.5)}
-function pin(x,y,i){ctx.save();ctx.shadowColor='#16292d73';ctx.shadowBlur=8;ctx.shadowOffsetY=2;ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-6,y-12,x-18,y-18,x-18,y-31);ctx.arc(x,y-31,18,Math.PI,0);ctx.bezierCurveTo(x+18,y-18,x+6,y-12,x,y);ctx.fillStyle=KIND[i.k].c;ctx.fill();ctx.restore();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();glyph(i.k,x,y-31,21,'#fff')}
+function pin(x,y,i){ctx.save();ctx.shadowColor='#16292d73';ctx.shadowBlur=8;ctx.shadowOffsetY=2;ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-6,y-12,x-18,y-18,x-18,y-31);ctx.arc(x,y-31,18,Math.PI,0);ctx.bezierCurveTo(x+18,y-18,x+6,y-12,x,y);ctx.fillStyle=KIND[kk(i)].c;ctx.fill();ctx.restore();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();glyph(kk(i),x,y-31,21,'#fff')}
 /* Noms des pays et des villes : seulement là où il y a la place. */
 const wide=new Map();
 function text(t,x,y,font,fill,boxes,dy=0,left=false){const key=font+t;let w=wide.get(key);ctx.font=font;if(w==null)wide.set(key,w=ctx.measureText(t).width);
@@ -163,19 +199,25 @@ function text(t,x,y,font,fill,boxes,dy=0,left=false){const key=font+t;let w=wide
 let names=null;
 function labels(from,to,s,taken){const boxes=taken.concat(route?[]:shown.map(p=>[p.sx-p.c.r,p.sy-p.c.r,p.sx+p.c.r,p.sy+p.c.r]));
   if(!names)names=base.list.filter(c=>G.pays[c.id]).map(c=>{const p=G.pays[c.id];return {n:p[0],x:px(p[1]),y:py(p[2]),w:c.main[2]-c.main[0],h:c.main[3]-c.main[1]}}).sort((a,b)=>b.w*b.h-a.w*a.h);
-  const sans='px system-ui,-apple-system,"Segoe UI",sans-serif';
+  const sans='px system-ui,-apple-system,"Segoe UI",sans-serif',old=an!=null&&reigns;
+  /* À une date : les noms des dirigeants, puis ceux des empires, à la place des pays d'aujourd'hui. */
+  if(old){
+    if(!route)for(const p of shown){const m=p.c.m.filter(ruler);if(m.length)text(m[0].t+(m.length>1?' +'+(m.length-1):''),p.sx,p.sy,'700 12.5'+sans,'#5A4100',boxes,p.c.r+13)}
+    for(let n=from;n<=to;n++)for(const e of empires()){const q=e.spot(L=>L,fine||base);if(!q)continue;const w=q.w*s,f=w>420?17:w>170?14:12.5;if(w<30||e.n.length*f*.46>Math.max(w*1.5,60))continue;
+      const x=(q.x+n*U-cam.x)*s+W/2,y=(q.y-cam.y)*s+H/2;if(x<-200||x>W+200||y<-40||y>H+40)continue;
+      for(const d of [0,24,-24,42,-42])if(Math.abs(d)<q.h*s*.5+14&&text(e.n,x,y,'750 '+f+sans,'#2B3A3D',boxes,d))break}}
   for(let n=from;n<=to;n++){
-    if(cam.z<8)for(const c of names){const w=c.w*s;if(w<34)continue;const f=w>420?16:w>170?14:12;if(c.n.length*f*.5>w*1.15)continue;
+    if(!old&&cam.z<8)for(const c of names){const w=c.w*s;if(w<34)continue;const f=w>420?16:w>170?14:12;if(c.n.length*f*.5>w*1.15)continue;
       const x=(c.x+n*U-cam.x)*s+W/2,y=(c.y-cam.y)*s+H/2;if(x<-200||x>W+200||y<-40||y>H+40)continue;
       const font='650 '+f+sans;for(const d of [0,24,-24,40,-40])if(Math.abs(d)<c.h*s*.45+1&&text(c.n,x,y,font,'#40565A',boxes,d))break}
-    if(cam.z>=4.2)for(const v of cities){if(v.z>cam.z-1.1)break;if(route&&route.p.some(q=>q.n===v.n))continue;const x=(v.x+n*U-cam.x)*s+W/2,y=(v.y-cam.y)*s+H/2;if(x<-60||x>W+60||y<0||y>H)continue;
+    if(cam.z>=(old?5.4:4.2))for(const v of cities){if(v.z>cam.z-1.1)break;if(route&&route.p.some(q=>q.n===v.n))continue;const x=(v.x+n*U-cam.x)*s+W/2,y=(v.y-cam.y)*s+H/2;if(x<-60||x>W+60||y<0||y>H)continue;
       const free=!boxes.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]);
       if(text(v.n,free?x+7:x,y,(v.cap?'650 13':'500 12.5')+sans,'#5E6F72',boxes,free?0:32,free)&&free){disc(x,y,v.cap?3.2:2.4,'#fff');disc(x,y,v.cap?2.4:1.7,'#5E6F72')}}
   }}
 
 /* ----- Trajet d'une vie : des flèches de la naissance à chaque étape, dans l'ordre ----- */
 let route=null,stops=[];      // trajet affiché, étapes dessinées à l'écran : {sx,sy,r,i}
-const RC='#1D3F87',yr=y=>!y?'':y<0?-y+' av. J.-C.':String(y);
+const RC='#1D3F87',yr=y=>!y?'':y<0?-y+' '+T('av. J.-C.'):String(y);
 /* La longitude avance d'une étape à l'autre par le chemin le plus court, quitte à passer la ligne des 180°. */
 function makeRoute(i){const t=G.trajets[i.id];if(!t)return null;let x=i.x;
   const p=[{x,y:i.y,n:i.n}];for(const a of t){let u=px(a[2]);while(u-x>U/2)u-=U;while(u-x<-U/2)u+=U;x=u;p.push({x,y:py(a[1]),n:a[0],a:a[3],w:a[4]})}
@@ -250,6 +292,7 @@ function tapAt(x,y,t){hint();
   if(route){const h=stops.find(h=>Math.abs(h.sx-x)<h.r+6&&Math.abs(h.sy-y)<17);if(h){tap0=null;markStop(h.i);return}}
   const p=hitPoint(x,y,matchMedia('(pointer:coarse)').matches?9:4);
   if(p){tap0=null;openGroup(p.c);return}
+  if(an!=null&&reigns){const e=hitEmpire(x,y);if(e)showEmpire(e);else close();return}
   const c=hitCountry(x,y);if(c)showCountry(c);else close()}
 function openGroup(c){if(c.m.length===1){showOne(c.m[0]);return}
   const b=[1e9,1e9,-1e9,-1e9];for(const i of c.m){b[0]=Math.min(b[0],i.x);b[1]=Math.min(b[1],i.y);b[2]=Math.max(b[2],i.x);b[3]=Math.max(b[3],i.y)}
@@ -263,55 +306,58 @@ $('#zin').onclick=()=>zoomBy(1);$('#zout').onclick=()=>zoomBy(-1);$('#zall').onc
 const panel=$('#panel');let more={};
 const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const img=(i,w)=>{const u=i.im;if(!u)return '';return u[0]==='~'?'https://commons.wikimedia.org/wiki/Special:FilePath/'+u.slice(1).replace(/width=\d+/,'width='+w):w>250?u.replace(/\/250px-/,'/500px-'):u};
-const thumb=i=>'<span class="th" style="--c:'+KIND[i.k].c+'">'+(i.im?'<img src="'+esc(img(i,250))+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-k="'+i.k+'">':svg(i.k))+'</span>';
+const thumb=i=>'<span class="th" style="--c:'+KIND[kk(i)].c+'">'+(i.im?'<img src="'+esc(img(i,250))+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-k="'+kk(i)+'">':svg(kk(i)))+'</span>';
 panel.addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;
   /* Vignette refusée : la taille au-dessus, puis l'image d'origine, puis le signe de la sorte. */
   const u=m.getAttribute('src'),n=/([?&]width=|\/)250(px-)?/.test(u)?u.replace(/([?&]width=)250/,'$1500').replace(/\/250px-/,'/500px-'):/\/thumb\/.*\/\d+px-[^/]+$/.test(u)?u.replace('thumb.wikimedia.org','upload.wikimedia.org').replace('/thumb/','/').replace(/\/[^/]+$/,''):'';
   if(n&&n!==u){m.src=n;return}
   if(m.closest('.big'))m.closest('.big').remove();else m.outerHTML=svg(m.dataset.k)},true);
 const row=i=>'<button class="it" data-id="'+esc(i.id)+'">'+thumb(i)+'<span><b>'+esc(i.t)+'</b><small>'+esc(i.s)+'</small><small>'+esc(i.n)+'</small></span></button>';
-function open(title,sub,body){hint();route=null;stops=[];panel.classList.remove('full');panel.hidden=false;panel.innerHTML='<button class="grab" aria-label="Agrandir ou réduire la liste"></button><div class="ph"><div><h2 id="pt" tabindex="-1">'+esc(title)+'</h2><p>'+sub+'</p></div><button class="x" aria-label="Fermer">'+X+'</button></div><div class="pb">'+body+'</div>';
+function open(title,sub,body){hint();route=null;emp=null;stops=[];panel.classList.remove('full');panel.hidden=false;panel.innerHTML='<button class="grab" aria-label="'+T('Agrandir ou réduire la liste')+'"></button><div class="ph"><div><h2 id="pt" tabindex="-1">'+esc(title)+'</h2><p>'+sub+'</p></div><button class="x" aria-label="'+T('Fermer')+'">'+X+'</button></div><div class="pb">'+body+'</div>';
   sheet()}
 /* Hauteur du panneau sur téléphone, une fois son mouvement fini (mêmes valeurs que dans la feuille de style). */
 function sheetH(){return H*(panel.classList.contains('full')?.86:.48)}
 function sheet(){document.documentElement.style.setProperty('--sheet',!panel.hidden&&panel.offsetWidth>W*.8&&!panel.classList.contains('full')?Math.round(sheetH())+'px':'0px')}
 /* Dans un pays, ses symboles (le quetzal au Guatemala) viennent en premier. */
 const symb=(i,c)=>(G.symboles[i.id]||[]).includes(c);
-function list(all,pays){let l=all.filter(i=>on.has(i.k));const sy=l.filter(i=>symb(i,pays));if(sy.length)l=l.filter(i=>!sy.includes(i));const g=ORDER.map(k=>[k,l.filter(i=>i.k===k)]).filter(x=>x[1].length);
-  const top=sy.length?'<h3 class="sec"><span class="dot" style="--c:#B8860B"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg></span><span>'+(sy.length>1?'Symboles du pays':'Symbole du pays')+'</span></h3>'+sy.map(row).join(''):'';
-  if(!l.length&&!top)return '<p class="none">'+(all.length?'Aucun article de cette sorte ici. Touche « Tout » pour voir les '+fmt(all.length)+' articles.':'Aucun article de Wikipedis ici pour l’instant.')+'</p>';
+function list(all,pays){let l=all.filter(i=>inMap(i)&&on.has(kk(i)));const sy=l.filter(i=>symb(i,pays));if(sy.length)l=l.filter(i=>!sy.includes(i));const g=ORDER.map(k=>[k,l.filter(i=>kk(i)===k)]).filter(x=>x[1].length);
+  const top=sy.length?'<h3 class="sec"><span class="dot" style="--c:#B8860B"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg></span><span>'+T(sy.length>1?'Symboles du pays':'Symbole du pays')+'</span></h3>'+sy.map(row).join(''):'';
+  if(!l.length&&!top)return '<p class="none">'+(all.length?T('Rien ici sur cette carte. Touche « Monde », puis « Tout », pour voir les {n} articles du pays.',{n:fmt(all.length)}):T('Aucun article de Wikipedis ici pour l’instant.'))+'</p>';
   const cut=g.length>1?6:30;
-  return top+g.map(([k,a])=>{const n=a.length<=cut+2?a.length:cut;more[k]=a;return '<h3 class="sec">'+dot(k)+'<span>'+KIND[k].n+'</span><span>'+fmt(a.length)+'</span></h3>'+a.slice(0,n).map(row).join('')+(n<a.length?'<button class="more" data-more="'+k+'" data-n="'+n+'">Voir les '+fmt(a.length-n)+' suivants</button>':'')}).join('')}
-const count=n=>n?fmt(n)+(n>1?' articles':' article'):'Aucun article pour l’instant';
+  return top+g.map(([k,a])=>{const n=a.length<=cut+2?a.length:cut;more[k]=a;return '<h3 class="sec">'+dot(k)+'<span>'+KIND[k].n+'</span><span>'+fmt(a.length)+'</span></h3>'+a.slice(0,n).map(row).join('')+(n<a.length?'<button class="more" data-more="'+k+'" data-n="'+n+'">'+T('Voir les {n} suivants',{n:fmt(a.length-n)})+'</button>':'')}).join('')}
+const count=n=>n?T(n>1?'{n} articles':'{n} article',{n:fmt(n)}):T('Aucun article pour l’instant');
 let view=null;
-function showCountry(c,keep){const p=G.pays[c];if(!p)return;sel=c;pick=null;const all=byCountry.get(c)||[],l=all.filter(i=>on.has(i.k));
-  view=()=>showCountry(c,true);more={};open(p[0],count(l.length)+(l.length<all.length?' sur '+fmt(all.length):''),list(all,c));
+function showCountry(c,keep){const p=G.pays[c];if(!p)return;sel=c;pick=null;const all=byCountry.get(c)||[],l=all.filter(i=>inMap(i)&&on.has(kk(i)));
+  view=()=>showCountry(c,true);more={};open(p[0],count(l.length)+(l.length<all.length&&l.length?' '+T('sur {n}',{n:fmt(all.length)}):''),list(all,c));
   if(!keep){const s=(fine||base).by.get(c);if(s)fit(s.main,6.5)}draw()}
 function showPlace(m){sel=null;pick=null;const f={};for(const i of m)f[i.n]=(f[i.n]||0)+1;const top=Object.keys(f).sort((a,b)=>f[b]-f[a])[0].split(',')[0].split(' (')[0];
-  view=null;more={};open(top,count(m.length)+(Object.keys(f).length>1?' ici et tout près':''),list(m));draw()}
-function showOne(i,go){pick=i;sel=null;view=null;const c=i.c.length===1&&G.pays[i.c[0]];
+  view=null;more={};open(top,count(m.length)+(Object.keys(f).length>1?' '+T('ici et tout près'):''),list(m));draw()}
+function showOne(i,go){i=byId.get(i.id);pick=i;sel=null;view=null;const c=i.c.length===1&&G.pays[i.c[0]];
   if(G.trajets[i.id]){showLife(i,c);return}
-  open(i.t,'<span style="display:inline-flex;align-items:center;gap:7px;vertical-align:middle">'+dot(i.k)+KIND[i.k].un+'</span>','<div class="one">'+(i.im?'<div class="big"><img src="'+esc(img(i,500))+'" alt="" referrerpolicy="no-referrer"></div>':'')+(i.s?'<p style="margin:0 0 12px">'+esc(i.s)+'</p>':'')
-    +'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 4.7 7 13 7 13s7-8.3 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg><span><small>'+KIND[i.k].ou+'</small>'+esc(i.n)+'</span></p>'+(G.symboles[i.id]?'<p class="where sy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg><span><small>Symbole de</small>'+G.symboles[i.id].map(c=>esc(G.pays[c][0])).join(', ')+'</span></p>':'')+'<button class="go" data-read="'+esc(i.id)+'">Lire l’article</button>'+(c?'<button class="go2" data-pays="'+i.c[0]+'">Voir tous les articles : '+esc(c[0])+'</button>':'')+'</div>');
+  open(i.t,'<span style="display:inline-flex;align-items:center;gap:7px;vertical-align:middle">'+dot(kk(i))+KIND[kk(i)].un+'</span>','<div class="one">'+(i.im?'<div class="big"><img src="'+esc(img(i,500))+'" alt="" referrerpolicy="no-referrer"></div>':'')+(i.s?'<p style="margin:0 0 12px">'+esc(i.s)+'</p>':'')
+    +'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 4.7 7 13 7 13s7-8.3 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg><span><small>'+KIND[i.k].ou+'</small>'+esc(i.n)+'</span></p>'+(G.musees[i.id]?'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+KIND.monument.d+'"/></svg><span><small>'+T('Où le voir aujourd’hui')+'</small>'+esc(G.musees[i.id])+'</span></p>':'')+(G.symboles[i.id]?'<p class="where sy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg><span><small>'+T('Symbole de')+'</small>'+G.symboles[i.id].map(c=>esc(G.pays[c][0])).join(', ')+'</span></p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button>'+(c?'<button class="go2" data-pays="'+i.c[0]+'">'+T('Voir tous les articles : {p}',{p:esc(c[0])})+'</button>':'')+'</div>');
   if(go){const z=G.zones[i.id];if(z){const b=[1e9,1e9,-1e9,-1e9];for(const q of z)for(const p of q){const x=px(p[0]),y=py(p[1]);b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}fit(b,5)}else fit([i.x,i.y,i.x,i.y],5.4)}
   else{const p=toScreen(i.x,i.y),r=room();let x=p[0];const wd=U*S();while(x<0)x+=wd;while(x>W)x-=wd;if(p[1]>r.b-10||p[1]<r.t+50||x<r.l||x>r.r)fit([i.x,i.y,i.x,i.y],cam.z)}
   draw()}
 /* Une personne : son trajet sur la carte, et ses étapes dans le panneau. */
 function showLife(i,c){const r=makeRoute(i),st=(k,n,a,w)=>'<li><button class="st" data-st="'+k+'"><i>'+(k||svg('person'))+'</i><span><b>'+esc(n)+'</b><small>'+esc([a,w].filter(Boolean).join(' · '))+'</small></span></button></li>';
-  open(i.t,'<span class="kd">'+dot(i.k)+KIND[i.k].un+'</span>','<div class="one"><div class="who">'+thumb(i)+'<div>'+(i.s?'<p>'+esc(i.s)+'</p>':'')+'<button class="go" data-read="'+esc(i.id)+'">Lire l’article</button></div></div>'
-    +'<div class="lh"><h3>Les étapes de sa vie</h3><button data-st="all">Tout le trajet</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q.n,yr(q.a),k?q.w:'naissance')).join('')+'</ol>'
-    +(c?'<button class="go2" data-pays="'+i.c[0]+'">Voir tous les articles : '+esc(c[0])+'</button>':'')+'</div>');
+  open(i.t,'<span class="kd">'+dot(kk(i))+KIND[kk(i)].un+'</span>','<div class="one"><div class="who">'+thumb(i)+'<div>'+(i.s?'<p>'+esc(i.s)+'</p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button></div></div>'+(G.regnes[i.id]?'<p class="rg"><span class="cr"></span><span><b>'+esc(G.regnes[i.id][2])+'</b><small>'+span(G.regnes[i.id])+'</small></span></p>':'')
+    +'<div class="lh"><h3>'+T('Les étapes de sa vie')+'</h3><button data-st="all">'+T('Tout le trajet')+'</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q.n,yr(q.a),k?q.w:T('naissance'))).join('')+'</ol>'
+    +(c?'<button class="go2" data-pays="'+i.c[0]+'">'+T('Voir tous les articles : {p}',{p:esc(c[0])})+'</button>':'')+'</div>');
   route=r;fitRoute();draw()}
 function fitRoute(){const b=routeBox(),m=46/S(Math.max(minZ(),2));fit([b[0],b[1]-Math.min(m,(b[3]-b[1])*.12),b[2],b[3]],7)}
-function close(){if(panel.hidden&&!sel&&!pick)return;panel.hidden=true;sel=pick=view=route=null;stops=[];sheet();clamp();draw()}
+function close(){if(panel.hidden&&!sel&&!pick&&!emp)return;panel.hidden=true;sel=pick=view=route=emp=null;stops=[];sheet();clamp();draw()}
 panel.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.classList.contains('x'))close();
   else if(t.dataset.st==='all'){markStop(-1);fitRoute()}
   else if(t.dataset.st)goStop(+t.dataset.st);
   else if(t.dataset.id)read(t.dataset.id);
   else if(t.dataset.read)read(t.dataset.read);
-  else if(t.dataset.pays)showCountry(t.dataset.pays);
-  else if(t.dataset.more){const a=more[t.dataset.more],n=+t.dataset.n,m=Math.min(a.length,n+40),h=a.slice(n,m).map(row).join('');t.insertAdjacentHTML('beforebegin',h);if(m<a.length){t.dataset.n=m;t.textContent='Voir les '+fmt(a.length-m)+' suivants'}else t.remove()}});
+  else if(t.dataset.one)showOne({id:t.dataset.one},true);
+  else if(t.dataset.emp)showEmpire(reigns.by.get(t.dataset.emp),true);
+  else if(t.dataset.an)showYear();
+  else if(t.dataset.pays){if(an!=null)setYear(null);showCountry(t.dataset.pays)}
+  else if(t.dataset.more){const a=more[t.dataset.more],n=+t.dataset.n,m=Math.min(a.length,n+40),h=a.slice(n,m).map(t.dataset.more==='e'?swatch:t.dataset.more==='o'?who:row).join('');t.insertAdjacentHTML('beforebegin',h);if(m<a.length){t.dataset.n=m;t.textContent=T('Voir les {n} suivants',{n:fmt(a.length-m)})}else t.remove()}});
 /* Téléphone : tirer la poignée agrandit, réduit ou ferme la liste. */
 {let y0=null,h0=0;
   panel.addEventListener('pointerdown',e=>{if(!e.target.closest('.grab,.ph')||e.target.closest('.x')||panel.offsetWidth<W*.8)return;y0=e.clientY;h0=panel.offsetHeight;e.target.setPointerCapture(e.pointerId);panel.style.transition='none'});
@@ -324,7 +370,7 @@ panel.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)retu
 /* ----- Lecture : la page Wikipedis, par-dessus la carte ----- */
 const rd=$('#read');let fr=null,ret=null;
 function read(id){const i=byId.get(id);if(!i)return;ret=document.activeElement;$('#rt').textContent=i.t;rd.hidden=false;
-  if(!fr){fr=document.createElement('iframe');fr.title='Article de Wikipedis';fr.src='../wikipedis/#'+id;
+  if(!fr){fr=document.createElement('iframe');fr.title=T('Article de Wikipedis');fr.src='../wikipedis/#'+id;
     fr.onload=()=>{try{const d=fr.contentDocument,s=d.createElement('style');s.textContent='.top .home,.top .dbl{display:none!important}.top{padding-top:10px!important}';d.head.append(s);
       fr.contentWindow.addEventListener('hashchange',()=>{const j=byId.get(decodeURIComponent(fr.contentWindow.location.hash.slice(1)));$('#rt').textContent=j?j.t:'Wikipedis'});
       d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&!e.target.isContentEditable)leave()})}catch(x){}};
@@ -339,35 +385,125 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!rd.hidden)leave();
 
 /* ----- Filtres ----- */
 const chips=$('#chips');
-function drawChips(){const all=on.size===ORDER.length;
-  chips.innerHTML='<button class="chip all" data-f="" aria-pressed="'+all+'">Tout</button>'+ORDER.map(k=>'<button class="chip" data-f="'+k+'" aria-pressed="'+on.has(k)+'">'+dot(k)+KIND[k].n+'</button>').join('')}
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.f,x=chips.scrollLeft;
-  if(!k)ORDER.forEach(i=>on.add(i));else if(on.size===ORDER.length){on.clear();on.add(k)}else{on.has(k)?on.delete(k):on.add(k);if(!on.size)ORDER.forEach(i=>on.add(i))}
+const kinds=()=>MAPS[map][1],full=()=>kinds().every(k=>on.has(k));
+function drawChips(){const all=full();
+  chips.innerHTML='<button class="chip all" data-f="" aria-pressed="'+all+'">'+T('Tout')+'</button>'+kinds().map(k=>'<button class="chip" data-f="'+k+'" aria-pressed="'+on.has(k)+'">'+dot(k)+KIND[k].n+'</button>').join('')}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.f,x=chips.scrollLeft,K=kinds();
+  if(!k)K.forEach(i=>on.add(i));else if(full()){K.forEach(i=>on.delete(i));on.add(k)}else{on.has(k)?on.delete(k):on.add(k);if(!K.some(i=>on.has(i)))K.forEach(i=>on.add(i))}
   cache.clear();drawChips();chips.scrollLeft=x;const n=chips.querySelector('[data-f="'+k+'"]');if(n)n.focus({preventScroll:true});if(view)view();draw()});
+
+/* ----- Choix de la carte ----- */
+const maps=$('#maps');
+function drawMaps(){maps.innerHTML=Object.keys(MAPS).map(m=>'<button data-m="'+m+'" aria-pressed="'+(m===map)+'">'+T(MAPS[m][0])+'</button>').join('')}
+function setMap(m,keep){if(!MAPS[m])return;map=m;ORDER.forEach(k=>on.add(k));cache.clear();if(m!=='histoire')an=null;else wantEmpires();
+  $('#tl').hidden=m!=='histoire';drawTime();drawMaps();drawChips();chips.scrollLeft=0;top_();if(!keep)close();address();draw()}
+maps.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hint();const m=b.dataset.m;setMap(m);const n=maps.querySelector('[data-m="'+m+'"]');if(n)n.focus({preventScroll:true})});
+let wait=0;
+function address(){clearTimeout(wait);wait=setTimeout(()=>{try{history.replaceState(history.state,'',map==='monde'?location.pathname+location.search:'#'+map+(an!=null?'-'+an:''))}catch(e){}},300)}
+function top_(){document.documentElement.style.setProperty('--top',Math.round($('.top').getBoundingClientRect().bottom)+'px');document.documentElement.style.setProperty('--tl',tlH()+'px')}
+
+/* ----- Le temps : carte Histoire ----- */
+let an=null,reigns=null,emp=null,asked=false,playing=0;
+const NOW=new Date().getFullYear(),SCALE=[[-3000,0],[-1000,.13],[0,.28],[500,.36],[1000,.45],[1500,.6],[1800,.77],[1900,.88],[NOW,1]];
+const toYear=f=>{let i=1;while(i<SCALE.length-1&&f>SCALE[i][1])i++;const [a,u]=SCALE[i-1],[b,v]=SCALE[i];return Math.round(a+(b-a)*(f-u)/(v-u))};
+const toPos=y=>{let i=1;while(i<SCALE.length-1&&y>SCALE[i][0])i++;const [a,u]=SCALE[i-1],[b,v]=SCALE[i];return u+(v-u)*(y-a)/(b-a)};
+const yy=y=>y<0?T('{y} av. J.-C.',{y:-y}):y===0?T('an {y}',{y:1}):y<1000?T('an {y}',{y}):String(y);
+const span=r=>r[0]===r[1]?yy(r[0]):r[1]>=2100?T('depuis {a}',{a:yy(r[0])}):(r[0]<0&&r[1]<0?-r[0]+' – '+yy(r[1]):yy(r[0])+' – '+yy(r[1]));
+function tlH(){const t=$('#tl');return t.hidden?0:t.offsetHeight}
+const ruler=i=>{const r=an!=null&&G.regnes[i.id];return !!r&&r[0]<=an&&an<=r[1]};
+/* Où se trouve quelqu'un à une date : la dernière étape connue de sa vie. Les étapes sans année suivent celle d'avant. */
+function whereAt(i,y){const t=G.temps[i.id];let p={x:i.x,y:i.y,n:i.n};const st=G.trajets[i.id]||[];let k=-1;
+  for(let j=0;j<st.length;j++){if(st[j][3]&&st[j][3]>y)break;if(st[j][3]||y>=t[0]+25)k=j}
+  if(k>=0)p={x:px(((st[k][2]+540)%360)-180),y:py(st[k][1]),n:st[k][0]};return p}
+/* Une date ou une invention reste affichée quelques années autour de la sienne. */
+const near=y=>y<0?50:y<1000?25:y<1500?12:y<1800?6:y<1900?4:2;
+function atYear(y){const o=[],w=near(y);
+  for(const i of items){if(!inMap(i,'histoire'))continue;const t=G.temps[i.id];if(!t)continue;
+    if(PERS.has(i.k)){const r=G.regnes[i.id],top=r&&r[0]<=y&&y<=r[1];if(top||t[0]+16<=y&&y<=(t[1]||NOW)){const p=top&&r[4]?{x:px(r[6]),y:py(r[5]),n:r[4]}:whereAt(i,y),c=Object.create(i);c.x=p.x;c.y=p.y;c.n=p.n;c.top=!!top;o.push(c)}}
+    else if(i.k==='monument'?t[0]<=y:Math.abs(t[0]-y)<=w)o.push(i)}
+  return o.sort((a,b)=>(b.top?1:0)-(a.top?1:0))}
+let people=null;
+function visible(){if(an==null)return items.filter(i=>inMap(i)&&on.has(kk(i)));if(!people)people=atYear(an);return people.filter(i=>on.has(kk(i)))}
+/* Empires : contours dessinés à la demande. */
+const HUE=['#4E8FD0','#E08A3C','#5FAE5B','#C95B6B','#9A73C9','#3FA9A0','#D3B12F','#8B7355','#D877A8','#7C9A3A','#5C6FC0','#C46A3A'];
+function wantEmpires(){if(asked)return;asked=true;load('empires.json').then(j=>{
+  const F=j.f.map(f=>{let o=null;return ()=>{if(o)return o;const path=new Path2D(),box=[1e9,1e9,-1e9,-1e9],rs=[];let area=0;
+    for(const r of f){const q=[];for(let k=0;k<r.length;k+=2){const x=px(r[k]/10),y=py(r[k+1]/10);q.push([x,y]);k?path.lineTo(x,y):path.moveTo(x,y);box[0]=Math.min(box[0],x);box[1]=Math.min(box[1],y);box[2]=Math.max(box[2],x);box[3]=Math.max(box[3],y)}path.closePath();rs.push(q)}
+    /* Place du nom : le plus large passage du plus grand morceau. */
+    const size=q=>Math.abs(q.reduce((s,p,k)=>{const n=q[(k+1)%q.length];return s+p[0]*n[1]-n[0]*p[1]},0))/2,big=rs.reduce((m,q)=>size(q)>size(m)?q:m,rs[0]);for(const q of rs)area+=size(q);
+    let y0=1e9,y1=-1e9;for(const p of big){y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
+    let best={w:0};for(let k=2;k<=8;k++){const y=y0+(y1-y0)*k/10,xs=[];big.forEach((p,n)=>{const m=big[(n+1)%big.length];if((p[1]>y)!==(m[1]>y))xs.push(p[0]+(m[0]-p[0])*(y-p[1])/(m[1]-p[1]))});xs.sort((a,b)=>a-b);
+      for(let n=0;n+1<xs.length;n+=2){const w=(xs[n+1]-xs[n])*(1-Math.abs(k-5)*.04);if(w>best.w)best={w,x:(xs[n]+xs[n+1])/2,y,h:y1-y0}}}
+    return o={path,box,area,spot:best}}});
+  const n=LANG==='en'?4:LANG==='es'?5:3;
+  const list=j.e.map(e=>({id:e[0],a:e[1],b:e[2],n:e[n]||(G.pays[e[6][0][2].split(' ')[0]]||[''])[0],c:HUE[e[7]],t:e[6]}));
+  reigns={list,by:new Map(list.map(e=>[e.id,e])),F};emps=null;drawTime();if(view)view();draw()}).catch(()=>{setTimeout(()=>{asked=false},15000)})}
+let emps=null;
+function empires(){if(emps)return emps;emps=[];
+  for(const e of reigns.list){if(an<e.a||an>=e.b)continue;const t=e.t.find(t=>an>=t[0]&&an<t[1]);if(!t)continue;
+    const ids=typeof t[2]==='string'?t[2].split(' '):null,f=ids?null:reigns.F[t[2]]();
+    e.paths=L=>ids?ids.map(c=>L.by.get(c)).filter(Boolean):[f];
+    e.spot=(_,L)=>{if(!ids)return f.spot;const c=L.by.get(ids[0]),p=G.pays[ids[0]];return c&&p?{x:px(p[1]),y:py(p[2]),w:c.main[2]-c.main[0],h:c.main[3]-c.main[1]}:null};
+    e.area=ids?ids.reduce((s,c)=>{const g=base.by.get(c);return s+(g?(g.main[2]-g.main[0])*(g.main[3]-g.main[1])*.5:0)},0):f.area;emps.push(e)}
+  return emps.sort((a,b)=>b.area-a.area)}
+const inEmpire=(e,x,y)=>e.paths(base).some(p=>x>=p.box[0]&&x<=p.box[2]&&y>=p.box[1]&&y<=p.box[3]&&(ctx.setTransform(1,0,0,1,0,0),ctx.isPointInPath(p.path,x,y,'evenodd')));
+function hitEmpire(x,y){if(!hitCountry(x,y))return null;const w=toWorld(x,y),wx=((w[0]%U)+U)%U;return empires().slice().reverse().find(e=>inEmpire(e,wx,w[1]))||null}
+const tl=$('#tl'),rg=$('#yr');
+function drawTime(){const o=an==null;tl.classList.toggle('off',o);$('#ya').textContent=o?T('Toutes les dates'):yy(an);
+  $('#yb').textContent=o?T('Fais glisser pour remonter le temps'):!reigns?T('Chargement des empires…'):T('{e} États · {p} au pouvoir',{e:empires().length,p:(people=people||atYear(an)).filter(i=>i.top).length});
+  $('#yx').hidden=o;rg.value=o?1000:Math.round(toPos(an)*1000);rg.setAttribute('aria-valuetext',$('#ya').textContent);rg.style.setProperty('--f',rg.value/10+'%')}
+function setYear(y,keep){if(y!=null)y=Math.max(-3000,Math.min(NOW,y));if(y!=null&&map!=='histoire')setMap('histoire',true);
+  an=y;people=emps=null;cache.clear();wantEmpires();const old=emp;if(!panel.hidden&&!keep&&view!==showYear&&!old)close();
+  drawTime();if(old&&y!=null&&y>=old.a&&y<old.b)showEmpire(old);else if(old)close();else if(view===showYear&&y!=null)showYear();else if(view===showYear)close();
+  address();draw()}
+const stop=()=>{clearInterval(playing);playing=0;tl.classList.remove('play');$('#yp').setAttribute('aria-label',T('Faire défiler le temps'))};
+rg.addEventListener('input',()=>{stop();hint();setYear(toYear(rg.value/1000))});
+const step=d=>{const y=an==null?NOW:an,w=y<-1000?50:y<0?25:y<1000?10:y<1500?5:1;return d>0?(Math.floor(y/w)+1)*w:(Math.ceil(y/w)-1)*w};
+$('#ym').onclick=()=>{stop();hint();setYear(step(-1))};$('#yn').onclick=()=>{stop();hint();setYear(step(1))};
+$('#yx').onclick=()=>{stop();setYear(null)};$('#yt').onclick=()=>{stop();hint();if(an==null)setYear(NOW);showYear()};
+$('#yp').onclick=()=>{hint();if(playing){stop();return}if(an==null||an>=NOW)setYear(-3000);tl.classList.add('play');$('#yp').setAttribute('aria-label',T('Arrêter'));
+  playing=setInterval(()=>{if(an==null||an>=NOW){stop();return}setYear(Math.max(an+1,toYear(toPos(an)+.0035)))},160)};
+const who=i=>{const r=G.regnes[i.id];return '<button class="it" data-one="'+esc(i.id)+'">'+thumb(i)+'<span><b>'+esc(i.t)+'</b><small>'+esc(r?r[2]:i.s)+'</small><small>'+(r?span(r):esc(i.n))+'</small></span></button>'};
+const sec=(t,h,n)=>h?'<h3 class="sec"><span>'+t+'</span>'+(n?'<span></span><span>'+fmt(n)+'</span>':'')+'</h3>'+h:'';
+const some=(k,a,f=row)=>{more[k]=a;const n=a.length<=10?a.length:8;return a.slice(0,n).map(f).join('')+(n<a.length?'<button class="more" data-more="'+k+'" data-n="'+n+'">'+T('Voir les {n} suivants',{n:fmt(a.length-n)})+'</button>':'')};
+const swatch=e=>'<button class="it em" data-emp="'+e.id+'"><span class="sw" style="--c:'+e.c+'"></span><span><b>'+esc(e.n)+'</b><small>'+span([e.a,e.b])+'</small></span></button>';
+const note=()=>'<p class="src">'+T('Frontières approximatives, surtout avant 1800. Contours : historical-basemaps (A. Ourednik, licence GPL-3), simplifiés et complétés.')+'</p>';
+function showYear(){if(an==null)return;sel=pick=null;more={};const l=people=people||atYear(an),t=l.filter(i=>i.top),v=l.filter(i=>PERS.has(i.k)&&!i.top),d=l.filter(i=>!PERS.has(i.k)&&i.k!=='monument').sort((a,b)=>G.temps[a.id][0]-G.temps[b.id][0]);
+  open(yy(an),T('Le monde à cette date'),sec(T('Au pouvoir'),t.map(who).join(''),t.length)+(reigns?sec(T('Empires et États'),some('e',empires(),swatch),empires().length):'')+sec(T('Autour de cette date'),some('d',d),d.length)+sec(T('Ils vivent à cette époque'),some('v',v),v.length)+note());view=showYear;draw()}
+function showEmpire(e,go){if(!e)return;sel=pick=null;more={};if(an==null||an<e.a||an>=e.b)setYear(e.a);empires();
+  const l=people=people||atYear(an),mine=i=>(G.regnes[i.id]||['','','',''])[3].split(' ').includes(e.id),t=l.filter(i=>i.top&&mine(i)),others=items.filter(i=>mine(i)&&!t.some(x=>x.id===i.id)).sort((a,b)=>G.regnes[a.id][0]-G.regnes[b.id][0]);
+  const v=l.filter(i=>PERS.has(i.k)&&!t.includes(i)&&inEmpire(e,i.x,i.y)),d=items.filter(i=>(i.k==='date'||i.k==='invention')&&G.temps[i.id][0]>=e.a&&G.temps[i.id][0]<e.b&&inEmpire(e,i.x,i.y)).sort((a,b)=>Math.abs(G.temps[a.id][0]-an)-Math.abs(G.temps[b.id][0]-an));
+  open(e.n,span([e.a,e.b])+' · '+T('ici en {y}',{y:yy(an)}),sec(T('Au pouvoir à cette date'),t.map(who).join(''))+sec(T('Ses autres dirigeants'),some('o',others,who),others.length)+sec(T('Ils y vivent à cette date'),some('v',v),v.length)+sec(T('Ce qui s’y est passé'),some('d',d),d.length)
+    +(t.length+others.length+v.length+d.length?'':'<p class="none">'+T('Wikipedis n’a pas encore d’article sur cet empire.')+'</p>')+'<button class="go2" data-an="1">'+T('Voir tout le monde en {y}',{y:yy(an)})+'</button>'+note());
+  emp=e;view=null;if(go){const b=[1e9,1e9,-1e9,-1e9];for(const p of e.paths(base)){const x=p.main||p.box;b[0]=Math.min(b[0],x[0]);b[1]=Math.min(b[1],x[1]);b[2]=Math.max(b[2],x[2]);b[3]=Math.max(b[3],x[3])}fit(b,6)}draw()}
 
 /* ----- Recherche ----- */
 const q=$('#q'),res=$('#res');
-const bare=s=>norm(s).replace(/^(l|le|la|les|un|une) /,'');
+const bare=s=>norm(s).replace(/^(l|le|la|les|un|une|the|el|los|las) /,'');
 const index=[...Object.keys(G.pays).map(c=>({c,h:bare(G.pays[c][0]),t:G.pays[c][0]})),...items.map(i=>({i,h:bare(i.t),f:norm(i.t+' '+i.s+' '+i.n)}))];
 function hideRes(){res.hidden=true}
 function search(){const s=bare(q.value);if(!s){hideRes();return}const w=s.split(' '),a=[];
   for(const e of index){const p=e.h===s?-1:(e.h+' ').startsWith(s+' ')?0:e.h.startsWith(s)?.6:(' '+e.h).includes(' '+s)?1:w.every(x=>e.h.includes(x))?2:e.f&&w.every(x=>e.f.includes(x))?3:9;if(p<9)a.push([p+(e.c?-.5:0),e])}
   a.sort((x,y)=>x[0]-y[0]);
-  res.innerHTML=a.length?a.slice(0,30).map(([,e])=>e.c?'<button data-c="'+e.c+'"><span class="dot" style="--c:#0E6A74"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg></span><span><b>'+esc(e.t)+'</b><small>Pays · '+count((byCountry.get(e.c)||[]).length)+'</small></span></button>':'<button data-i="'+esc(e.i.id)+'">'+dot(e.i.k)+'<span><b>'+esc(e.i.t)+'</b><small>'+esc(e.i.n)+'</small></span></button>').join(''):'<p>Aucun pays ni article ne correspond.</p>';
+  res.innerHTML=a.length?a.slice(0,30).map(([,e])=>e.c?'<button data-c="'+e.c+'"><span class="dot" style="--c:#0E6A74"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg></span><span><b>'+esc(e.t)+'</b><small>'+T('Pays')+' · '+count((byCountry.get(e.c)||[]).length)+'</small></span></button>':'<button data-i="'+esc(e.i.id)+'">'+dot(kk(e.i))+'<span><b>'+esc(e.i.t)+'</b><small>'+esc(e.i.n)+'</small></span></button>').join(''):'<p>'+T('Aucun pays ni article ne correspond.')+'</p>';
   res.hidden=false;res.scrollTop=0}
 q.addEventListener('input',search);q.addEventListener('focus',search);
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=res.querySelector('button');if(b&&!res.hidden)b.click()}else if(e.key==='ArrowDown'){const b=res.querySelector('button');if(b){b.focus();e.preventDefault()}}});
 res.addEventListener('keydown',e=>{const b=document.activeElement;if(e.key==='ArrowDown'&&b.nextElementSibling){b.nextElementSibling.focus();e.preventDefault()}if(e.key==='ArrowUp'){(b.previousElementSibling||q).focus();e.preventDefault()}});
 res.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hideRes();q.value='';q.blur();hint();goTo(b.dataset.c?'pays-'+b.dataset.c:b.dataset.i)});
-function goTo(h){if(h.startsWith('pays-'))showCountry(h.slice(5));else{const i=byId.get(h);if(!i)return;if(!on.has(i.k)){on.add(i.k);cache.clear();drawChips()}showOne(i,true)}}
+function goTo(h){const m=/^(monde|histoire|arts|nature|culture)(?:-(-?\d+))?$/.exec(h);
+  if(m){setMap(m[1]);if(m[1]==='histoire'&&m[2]!=null)setYear(+m[2]);return}
+  if(h.startsWith('pays-')){if(an!=null)setYear(null);showCountry(h.slice(5));return}
+  const i=byId.get(h);if(!i)return;if(!inMap(i))setMap('monde',true);if(!on.has(kk(i))){on.add(kk(i));cache.clear();drawChips()}showOne(i,true)}
 
 /* ----- Démarrage ----- */
-drawChips();addEventListener('resize',()=>{cache.clear();resize();sheet()});
+{const l=$('#lang');l.value=LANG;l.onchange=()=>{try{localStorage.setItem('wikipedis-langue',l.value)}catch(e){}location.reload()}}
+drawMaps();drawChips();drawTime();top_();addEventListener('resize',()=>{cache.clear();resize();sheet();top_()});
 load('fond.json').then(j=>{lakes=shapes(j.lacs);base=shapes(j.pays);cam.z=Math.max(minZ(),W<760?1.9:2.3);resize();
   const h=decodeURIComponent(location.hash.slice(1));if(h)goTo(h);
   addEventListener('hashchange',()=>{const n=decodeURIComponent(location.hash.slice(1));if(n)goTo(n)})})
-.catch(()=>{$('#hint').hidden=true;document.body.insertAdjacentHTML('beforeend','<div class="err"><p>La carte n’a pas pu se charger. Vérifie ta connexion, puis recharge la page.</p></div>')});
+.catch(()=>{$('#hint').hidden=true;document.body.insertAdjacentHTML('beforeend','<div class="err"><p>'+T('La carte n’a pas pu se charger. Vérifie ta connexion, puis recharge la page.')+'</p></div>')});
 W=innerWidth;H=innerHeight;
 /* Pour les tests. */
-window.geoTest={cam,route:()=>route,stops:()=>stops,shown:()=>shown,items,draw};
+window.geoTest={cam,route:()=>route,stops:()=>stops,shown:()=>shown,items,draw,setMap,setYear,showYear,year:()=>an,empires:()=>reigns&&an!=null?empires():[],visible,map:()=>map,emp:()=>emp};
 })();
