@@ -401,6 +401,22 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
 .card-reader .face-body img{max-height:38vh;max-height:38dvh}
 .card-reader.expanded{max-width:1100px}
 .card-reader.expanded .lr-sets{display:none}
+/* Memoris : les deux rangées de sets défilent ensemble. */
+.card-reader .set-chips{display:flex;flex-direction:column;align-items:flex-start;gap:7px;overflow-x:auto;overflow-y:hidden;padding:5px;scroll-padding-inline:5px}
+.set-chip-row{display:flex;gap:7px;width:max-content}
+.set-chip{--tone:#0b6b4f;display:inline-flex;align-items:center;gap:7px;cursor:pointer;border:0;border-radius:999px;min-height:38px;max-width:min(65vw,260px);padding:0 13px 0 9px;font:650 .92rem/1.2 var(--fb);white-space:nowrap;color:var(--ink);background:var(--surface);background:color-mix(in srgb,var(--tone) 10%,var(--surface));box-shadow:0 2px 6px #16292d1a}
+.set-chip span{overflow:hidden;text-overflow:ellipsis}
+.set-chip i{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--tone);color:white;font:750 .78rem/1 var(--fb)}
+.set-chip svg{width:14px;height:14px}
+.set-chip[data-act=add-cur]{--tone:#475569}
+.set-chip:disabled{opacity:.5;cursor:default}
+.set-chip:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--tone)}
+.set-chip[aria-pressed=true]{background:var(--tone);color:white;box-shadow:0 2px 6px #16292d35}
+.set-chip[aria-pressed=true] i{background:white;color:var(--tone)}
+@media(max-height:560px){
+  .card-reader .set-chips{gap:4px}
+  .set-chip{min-height:31px;font-size:.84rem}
+}
 .card-controls{display:grid;gap:12px;flex:none}
 .card-buttons{justify-content:center;gap:clamp(12px,4vw,28px)}
 .card-buttons [data-act="card-prev"] svg{transform:rotate(180deg)}
@@ -1946,12 +1962,39 @@ function cardFullscreen(on){
 document.addEventListener('fullscreenchange',()=>{
   if(cardNative&&!document.fullscreenElement)cardFullscreen(false);
 });
+function memorisSetChips(s){
+  const rows=[
+    '<button type="button" class="set-chip" data-act="card-all" aria-pressed="'+(!s.deckId&&!s.lang)+'"><i aria-hidden="true">'+ICV.shuffle+'</i><span>Tous</span></button>',
+    '<button type="button" class="set-chip" data-act="add-cur"'+dis()+' title="Ajouter une carte au set regardé"><i aria-hidden="true">'+ICV.plus+'</i><span>Ajouter</span></button>'
+  ];
+  // Réserver d'abord les couleurs des anciens sets, indépendamment du dernier set ouvert.
+  const decks=M.decks.slice().sort((a,b)=>b.created-a.created||b.id.localeCompare(a.id));
+  const colors=['#255bb6','#ae3a57','#087679','#7444b0','#aa4b11','#416c23','#a83285','#176b96','#9a6207','#5149b5','#b3392c','#25704e'];
+  const tones=new Map(),used=new Set();
+  for(let i=decks.length-1;i>=0;i--){
+    const id=decks[i].id;
+    let seed=0;
+    for(const ch of id)seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0;
+    let n=seed%colors.length;
+    while(used.size<colors.length&&used.has(n))n=(n+1)%colors.length;
+    if(used.size<colors.length){used.add(n);tones.set(id,colors[n])}
+    else tones.set(id,'oklch(49% 0.14 '+(seed*137.508%360).toFixed(2)+')');
+  }
+  decks.forEach((d,i)=>{
+    const tone=tones.get(d.id);
+    const initial=Array.from(d.title.trim())[0]||'•';
+    rows[i%2]+='<button type="button" class="set-chip" style="--tone:'+tone+'" data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+esc(initial.toUpperCase())+'</i><span>'+esc(d.title)+'</span></button>';
+  });
+  return '<nav class="lr-sets set-chips" aria-label="Sets de flashcards">'+rows.map(row=>'<div class="set-chip-row">'+row+'</div>').join('')+'</nav>';
+}
 function cardStories(s,c){
   const label=cardExpanded?'Quitter le plein écran':'Plein écran';
   let html='<div class="card-head">'+memoHome+
     '<button type="button" class="lr-action" data-act="home" title="Mes sets · Modifier ou ajouter des cartes" aria-label="Mes sets">'+lrIcons.sets+'</button>'+
     '<h1>'+esc(M.deck.get(c.deck)?.title||'Flashcards')+'</h1>'+
-    '<button type="button" class="lr-action" data-act="card-screen" aria-label="'+label+'" title="'+label+'">'+(cardExpanded?ICV.exitfs:lrIcons.grow)+'</button></div>'+
+    '<button type="button" class="lr-action" data-act="card-screen" aria-label="'+label+'" title="'+label+'">'+(cardExpanded?ICV.exitfs:lrIcons.grow)+'</button></div>';
+  if(isMemoris)return html+memorisSetChips(s);
+  html+=
     '<nav class="lr-sets" aria-label="Sets de flashcards"><button class="lr-story" type="button" data-act="card-all" aria-pressed="'+(!s.deckId&&!s.lang)+'"><i>'+ICV.shuffle+'</i><span>Tous</span></button>'
     +(isLanguis?LANG_ORDER.map(l=>'<button class="lr-story lang" type="button" data-act="card-lang" data-lang="'+l+'" aria-pressed="'+(s.lang===l)+'"><i class="flag">'+FLAG[l]+'</i><span>'+LANGS[l]+'</span></button>').join(''):'');
   for(const d of M.decks.slice().sort((a,b)=>b.created-a.created)){
@@ -2867,7 +2910,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-27c';
+const MEMO_V='2026-12-27d';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
