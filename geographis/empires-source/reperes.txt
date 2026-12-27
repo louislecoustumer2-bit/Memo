@@ -1,0 +1,284 @@
+# v = ville ou site : v|français|anglais|espagnol|lat|lon|de|à|importance (1 = visible de loin)
+# r = route ou migration : r|français|anglais|espagnol|de|à|lon lat,lon lat…  z = zone : z|glace ou terre|français|anglais|espagnol|de|à|lon lat,… ; plusieurs contours séparés par « ; »
+v|Jebel Irhoud (premiers Homo sapiens)|Jebel Irhoud (first Homo sapiens)|Jebel Irhoud (primeros Homo sapiens)|31.85|-8.87|-300000|-250000|1
+v|Omo Kibish|Omo Kibish|Omo Kibish|4.8|35.97|-230000|-100000|1
+v|Misliya|Misliya|Misliya|32.7|34.97|-190000|-150000|2
+v|Skhul et Qafzeh|Skhul and Qafzeh|Skhul y Qafzeh|32.69|35.3|-130000|-80000|1
+v|Grotte de Blombos (premiers dessins)|Blombos Cave (first drawings)|Cueva de Blombos (primeros dibujos)|-34.41|21.22|-100000|-70000|1
+v|Shanidar (Néandertaliens)|Shanidar (Neanderthals)|Shanidar (neandertales)|36.83|44.22|-70000|-45000|2
+v|Denisova|Denisova Cave|Denísova|51.4|84.68|-200000|-50000|1
+v|Liang Bua (homme de Florès)|Liang Bua (Flores Man)|Liang Bua (hombre de Flores)|-8.53|120.44|-190000|-50000|1
+v|La Chapelle-aux-Saints|La Chapelle-aux-Saints|La Chapelle-aux-Saints|44.98|1.72|-60000|-45000|2
+v|Lac Mungo|Lake Mungo|Lago Mungo|-33.75|143.13|-45000|-35000|1
+v|Madjedbebe|Madjedbebe|Madjedbebe|-12.5|132.88|-65000|-45000|2
+v|Leang Tedongnge (sanglier peint)|Leang Tedongnge (painted pig)|Leang Tedongnge (jabalí pintado)|-4.95|119.6|-48000|-30000|1
+v|Grotte Chauvet|Chauvet Cave|Cueva de Chauvet|44.39|4.42|-36000|-26000|1
+v|Willendorf (Vénus)|Willendorf (Venus)|Willendorf (Venus)|48.32|15.4|-29500|-24000|1
+v|Dolní Věstonice|Dolní Věstonice|Dolní Věstonice|48.88|16.64|-29000|-24000|2
+v|Sungir|Sungir|Sungir|56.18|40.5|-34000|-28000|1
+v|Grotte Cosquer|Cosquer Cave|Cueva de Cosquer|43.2|5.45|-31000|-17000|2
+v|Lascaux|Lascaux|Lascaux|45.05|1.17|-21000|-15000|1
+v|Altamira|Altamira|Altamira|43.38|-4.12|-20000|-13000|1
+v|Yana|Yana|Yana|70.72|135.42|-31000|-25000|1
+v|Mal’ta|Mal’ta|Mal’ta|52.85|103.54|-24000|-15000|2
+v|White Sands (traces de pas)|White Sands (footprints)|White Sands (huellas)|32.78|-106.3|-22000|-19000|1
+v|Monte Verde|Monte Verde|Monte Verde|-41.5|-73.2|-14500|-12000|1
+v|Clovis|Clovis|Clovis|34.28|-103.33|-11500|-10500|1
+v|Cueva de las Manos|Cueva de las Manos|Cueva de las Manos|-47.15|-70.67|-9500|-3000|1
+v|Göbekli Tepe (premier temple)|Göbekli Tepe (first temple)|Göbekli Tepe (primer templo)|37.22|38.92|-9600|-8000|1
+v|Jéricho|Jericho|Jericó|31.87|35.44|-9500|-3000|1
+v|Çatalhöyük|Çatalhöyük|Çatalhöyük|37.67|32.83|-7400|-5600|1
+v|Jiahu|Jiahu|Jiahu|33.61|113.67|-7000|-5700|1
+v|Lepenski Vir|Lepenski Vir|Lepenski Vir|44.56|22.03|-7000|-5500|2
+v|Mehrgarh|Mehrgarh|Mehrgarh|29.38|67.61|-7000|-3000|1
+v|Varna (premier or)|Varna (first gold)|Varna (primer oro)|43.21|27.86|-4600|-4200|1
+v|Carnac|Carnac|Carnac|47.59|-3.08|-4500|-3000|1
+v|Newgrange|Newgrange|Newgrange|53.69|-6.48|-3200|-2500|1
+v|Uruk (première écriture)|Uruk (first writing)|Uruk (primera escritura)|31.32|45.64|-4000|-3000|1
+v|Eridu|Eridu|Eridu|30.82|45.99|-5400|-3500|2
+v|Tassili n’Ajjer|Tassili n’Ajjer|Tassili n’Ajjer|25.5|9|-8000|-2000|1
+v|Botaï (premiers chevaux)|Botai (first horses)|Botai (primeros caballos)|53.3|67.65|-3700|-3000|1
+v|Hemudu (riz)|Hemudu (rice)|Hemudu (arroz)|29.96|121.35|-5500|-3300|1
+v|Bouqras|Bouqras|Bouqras|35.08|40.4|-7400|-6200|3
+r|Hors d’Afrique, par l’Arabie|Out of Africa, through Arabia|Fuera de África, por Arabia|-75000|-48000|37 5,43 12,48 15,57 21,67 25,75 14,80 13,92 23,99 14,103 3,112 -6,124 -9,131 -13
+r|Vers le Levant|Towards the Levant|Hacia el Levante|-130000|-80000|36 6,33 17,32 26,35 32
+r|Vers l’Europe|Into Europe|Hacia Europa|-47000|-38000|36 33,33 38,28 42,20 46,11 48,2 46
+r|Vers l’Asie du Nord|Into North Asia|Hacia el norte de Asia|-48000|-30000|48 33,60 38,72 45,88 51,105 53,122 60,135 69
+r|Vers la Chine et le Japon|Into China and Japan|Hacia China y Japón|-48000|-32000|99 17,106 26,114 34,121 39,128 36,137 36
+r|Vers l’Amérique|Into the Americas|Hacia América|-24000|-14000|135 69,160 67,180 65,200 64,216 58,230 50,237 42,243 34,254 32
+r|Vers l’Amérique du Sud|Into South America|Hacia Sudamérica|-16000|-12000|-106 32,-98 19,-84 10,-78 0,-77 -10,-71 -25,-73 -41
+r|Premiers paysans, par le Danube|First farmers, along the Danube|Primeros agricultores, por el Danubio|-7000|-5000|33 38,27 40,22 44,18 47,11 49,5 50
+r|Premiers paysans, par la Méditerranée|First farmers, across the Mediterranean|Primeros agricultores, por el Mediterráneo|-7000|-5000|31 36.5,23 37,17 40,10 43,3 42,-3 38,-8.500 39
+r|Cavaliers des steppes (Yamnas)|Steppe herders (Yamnaya)|Pastores de las estepas (yamnas)|-3300|-2500|46 48,36 48,28 46,20 47,12 50,4 50
+z|glace|Calottes glaciaires|Ice sheets|Casquetes glaciares|-30000|-15000|-11 51.500,-5 52,1 53,8 54,14 52.500,22 53.500,30 55.500,38 60,46 64,60 68,75 70,92 73,95 78,70 81,30 81,10 79,3 70,-3 62,-11 58,-11 52;-125 47,-114 48.500,-104 47,-97 43,-90 41,-84 39.500,-76 41,-71 40.800,-62 44,-52 46.500,-54 53,-60 60,-64 68,-60 76,-70 83,-95 82,-122 76,-133 69.500,-138 62,-150 59.500,-160 56,-152 57.500,-138 58,-130 53;-25 63,-14 63,-13 67,-24 67;-73 78,-60 83,-30 83.700,-18 81,-20 70,-32 67,-42 59.500,-54 65,-58 75;6 44.300,10 46,14 46.500,14 47.800,8 47.800,5.500 45.800;-75 -52,-71 -55,-68 -55,-70 -48,-71 -42,-73 -42
+z|glace|Calottes glaciaires|Ice sheets|Casquetes glaciares|-15000|-9500|5 58,12 58,20 60,28 61.500,32 65,24 70.500,15 69,6 62.500;-112 58,-98 50,-88 48,-76 47,-66 50,-60 55,-64 65,-70 75,-90 74,-110 68;-73 78,-60 83,-30 83.700,-18 81,-20 70,-32 67,-42 59.500,-54 65,-58 75;-22 63.700,-15 64,-15 66,-22 66
+z|glace|Calottes glaciaires|Ice sheets|Casquetes glaciares|-90000|-30000|5 59,10 60,16 62,24 66,26 70.500,15 69,6 62.500;-112 62,-95 56,-86 51,-74 50,-62 54,-64 65,-72 76,-90 76,-110 70;-73 78,-60 83,-30 83.700,-18 81,-20 70,-32 67,-42 59.500,-54 65,-58 75;-22 63.700,-15 64,-15 66,-22 66
+z|terre|Béringie, terre émergée|Beringia, dry land|Beringia, tierra emergida|-70000|-10000|164 70,172 71.500,180 72,180 60,177 61.500,171 60;-180 72,-168 72.500,-158 71.500,-157 58.500,-164 55,-170 56.500,-176 59.500,-180 60
+z|terre|Doggerland|Doggerland|Doggerland|-30000|-6500|-6 48.500,-2 50,1.500 51.200,4 53,8 54.200,8 57,3 57,-1 57,0 54,-2 50.800,-5 50
+z|terre|Sunda, terre émergée|Sunda, dry land|Sonda, tierra emergida|-70000|-8000|97 5,100 7,100 13,105 9,109 11,110 5,117 7,119 5,117 -1,116 -4,115 -8.500,108 -7,105 -6,101 -4
+z|terre|Sahul, terre émergée|Sahul, dry land|Sahul, tierra emergida|-70000|-8000|123 -16,126 -11.500,131 -9,133 -5,138 -6,141 -8.500,146 -9,146 -17,142 -11,139 -17,135 -12,130 -13;144 -39,148 -38,148.500 -41,145 -41
+r|Route de la soie|Silk Road|Ruta de la seda|-120|1450|108.900 34.300,103 36,94.700 40.100,85 42,76 39.500,67 39.700,59 37.600,51 35.700,44.400 33.300,38 36.200,36.200 36.200
+r|Route de l’encens|Incense Route|Ruta del incienso|-700|300|54 17,48.500 15.500,45.300 15.400,44 18,40 22.500,37.900 26.600,35.450 30.330,34.500 31.500
+r|Alexandre le Grand|Alexander the Great|Alejandro Magno|-334|-323|22.500 40.800,27 40,30 37,35.500 36.600,35.200 33.300,29.900 31.200,35 33,43.300 36.300,44.400 32.500,52.900 29.900,54 36,62 34.300,66 36.700,67 39.700,71 34,73.500 32.700,68 25.500,62 26,52.900 29.900,44.400 32.500
+r|Hannibal|Hannibal|Aníbal|-218|-202|-1 37.600,2 42,4.800 44,6.900 45.100,9.500 45,11.500 43.500,12.100 43.200,16.100 41.300,17 39.100,10.300 36.800
+r|Expansion bantoue|Bantu expansion|Expansión bantú|-1000|500|11 6,15 3,20 -1,27 -4,32 -9,33 -17,30 -26
+r|Peuplement du Pacifique|Settling of the Pacific|Poblamiento del Pacífico|-1500|-700|150 -5,160 -10,167 -16,178 -18,188 -14
+r|Peuplement de la Polynésie|Settling of Polynesia|Poblamiento de la Polinesia|900|1300|188 -14,200 -19,210.500 -17,220 -9,204.500 20
+r|Vers la Nouvelle-Zélande|To New Zealand|Hacia Nueva Zelanda|1200|1350|210 -17,195 -24,176 -38
+r|Vers l’île de Pâques|To Easter Island|Hacia la isla de Pascua|1100|1300|221 -9,236 -22,250.600 -27
+r|Vikings vers l’Amérique|Vikings to America|Vikingos hacia América|860|1030|5 60.400,-7 62,-21.900 64.100,-45 61,-55.500 51.600
+r|Vikings vers Constantinople|Vikings to Constantinople|Vikingos hacia Constantinopla|860|1050|17.600 59.600,30 60,31.300 58.500,30.500 50.450,33 46.500,29 41
+r|Première croisade|First Crusade|Primera cruzada|1096|1099|3.100 45.800,9 47,16 47.500,20.500 44.800,23.300 42.700,29 41,31 38.500,36.200 36.200,35.200 31.800
+r|Marco Polo|Marco Polo|Marco Polo|1271|1295|12.300 45.400,35 33,42 38,56.500 27.100,67 36.700,76 39.500,94.700 40.100,116.400 40.200,118.600 24.900,104 1,80 8,56.500 27.100,39.700 41,29 41,12.300 45.400
+r|Ibn Battûta|Ibn Battuta|Ibn Battuta|1325|1354|-5.800 35.800,10 36.800,31 30,39.800 21.400,45 13,39.500 -9,54 17,48 40,67 39.700,77.200 28.600,75 11,73.500 4,91 23,98 4,118.600 24.900
+r|Zheng He|Zheng He|Zheng He|1405|1433|118.800 32,119.500 26,109 13,104 1,97 5,80 7,75.800 11.200,56.500 26,45 12,45.300 2,40.100 -3.200
+r|Christophe Colomb|Christopher Columbus|Cristóbal Colón|1492|1493|-6.900 37.200,-17 28.100,-45 26,-74.500 24,-76 21,-72 19.900
+r|Vasco de Gama|Vasco da Gama|Vasco da Gama|1497|1499|-9.100 38.700,-23 15,-20 -15,0 -32,18.500 -34.400,36 -20,40.100 -3.200,60 8,75.800 11.200
+r|Magellan et Elcano|Magellan and Elcano|Magallanes y Elcano|1519|1522|-6.300 36.800,-20 15,-35 -8,-58 -35,-69 -52.500,-85 -40,-120 -18,-160 2,-215 13.400,-236 10,-232.500 .8,-255 -12,-300 -37,-341.500 -35,-375 0,-366.300 36.800
+r|Commerce triangulaire (traite des esclaves)|Triangular trade (slave trade)|Comercio triangular (trata de esclavos)|1600|1850|-1.500 47.200,-14 32,-17 15,-1 5,-28 6,-61 14.600,-50 32,-20 44,-1.500 47.200
+r|Traite vers le Brésil|Slave trade to Brazil|Trata hacia Brasil|1570|1850|13.200 -8.800,-10 -12,-38.500 -13
+r|Galion de Manille|Manila galleon|Galeón de Manila|1565|1815|121 14.600,140 30,180 40,220 38,240 30,260 16.900
+r|Jacques Cartier|Jacques Cartier|Jacques Cartier|1534|1536|-2 48.600,-30 50,-55 51.500,-64 49,-71.200 46.800,-73.600 45.500
+r|Premier voyage de Cook|Cook’s first voyage|Primer viaje de Cook|1768|1771|-4.100 50.400,-20 20,-43 -23,-67 -56,-149.500 -17.500,-184 -40,-208.800 -34,-215 -11,-253 -6,-341.500 -35,-370 10,-364.100 50.400
+r|Napoléon en Russie|Napoleon in Russia|Napoleón en Rusia|1812|1812|21 54,25.300 54.700,30.200 55.200,32 54.800,35.800 55.500,37.600 55.750
+r|Émigrants vers l’Amérique|Emigrants to America|Emigrantes hacia América|1840|1924|10 53.500,-3 53.400,-8.300 51.850,-40 47,-74 40.700
+r|Émigrants vers l’Argentine|Emigrants to Argentina|Emigrantes hacia Argentina|1870|1930|8.900 44.400,-5.600 36,-25 10,-34 -10,-45 -26,-58.400 -34.600
+r|Route des Indes par Suez|Route to India via Suez|Ruta de la India por Suez|1869|1947|-.500 51,-9.500 45,-5.600 36,14.500 36,32.300 31.200,43 13,60 14,72.800 18.900
+r|Transsibérien|Trans-Siberian Railway|Transiberiano|1904|2100|37.600 55.750,60.600 56.800,73.400 55,92.900 56,104.300 52.300,113.500 52,127.500 50.300,135 48.500,131.900 43.100
+r|Longue Marche|Long March|Larga Marcha|1934|1935|116 25.900,111 25.700,106.900 27.700,102.500 25.500,102 29,103.500 33.500,107 36.700
+r|Débarquement et libération|D-Day and liberation|Desembarco y liberación|1944|1945|-1.200 50.700,-.500 49.400,2.300 48.900,6 50.800,11 51.500
+r|Armée rouge vers Berlin|Red Army to Berlin|Ejército Rojo hacia Berlín|1943|1945|44.500 48.700,36.200 51.700,30.500 50.450,21 52.200,13.400 52.500
+v|Memphis|Memphis|Menfis|29.85|31.25|-3000|600|1
+v|Thèbes|Thebes|Tebas|25.72|32.61|-2050|-30|1
+v|Alexandrie|Alexandria|Alejandría|31.2|29.9|-331|2100|1
+v|Amarna|Amarna|Amarna|27.65|30.9|-1346|-1332|2
+v|Ur|Ur|Ur|30.96|46.1|-3000|-500|1
+v|Uruk|Uruk|Uruk|31.32|45.64|-3000|200|2
+v|Babylone|Babylon|Babilonia|32.54|44.42|-1894|100|1
+v|Assur|Assur|Asur|35.46|43.26|-2500|-614|2
+v|Ninive|Nineveh|Nínive|36.36|43.15|-2000|-612|1
+v|Mari|Mari|Mari|34.55|40.89|-2900|-1760|2
+v|Hattusa|Hattusa|Hattusa|40.02|34.62|-1650|-1180|1
+v|Troie|Troy|Troya|39.96|26.24|-3000|-500|2
+v|Cnossos|Knossos|Cnosos|35.3|25.16|-2000|-1100|1
+v|Mycènes|Mycenae|Micenas|37.73|22.76|-1600|-1100|2
+v|Ougarit|Ugarit|Ugarit|35.6|35.78|-1800|-1185|2
+v|Tyr|Tyre|Tiro|33.27|35.2|-1500|636|1
+v|Jérusalem|Jerusalem|Jerusalén|31.78|35.23|-1000|2100|1
+v|Suse|Susa|Susa|32.19|48.26|-3000|600|2
+v|Persépolis|Persepolis|Persépolis|29.93|52.89|-515|-330|1
+v|Ecbatane|Ecbatana|Ecbatana|34.8|48.52|-700|300|3
+v|Ctésiphon|Ctesiphon|Ctesifonte|33.09|44.58|-120|637|1
+v|Athènes|Athens|Atenas|37.98|23.73|-1000|2100|1
+v|Sparte|Sparta|Esparta|37.08|22.43|-900|396|2
+v|Corinthe|Corinth|Corinto|37.91|22.88|-800|500|3
+v|Delphes|Delphi|Delfos|38.48|22.5|-800|390|3
+v|Olympie|Olympia|Olimpia|37.64|21.63|-776|393|3
+v|Éphèse|Ephesus|Éfeso|37.94|27.34|-1000|614|2
+v|Milet|Miletus|Mileto|37.53|27.28|-1000|300|3
+v|Pella|Pella|Pela|40.76|22.52|-400|-168|3
+v|Pergame|Pergamon|Pérgamo|39.13|27.18|-300|300|3
+v|Antioche|Antioch|Antioquía|36.2|36.16|-300|1268|1
+v|Palmyre|Palmyra|Palmira|34.55|38.27|-100|700|2
+v|Pétra|Petra|Petra|30.33|35.44|-300|600|2
+v|Rome|Rome|Roma|41.9|12.5|-753|2100|1
+v|Syracuse|Syracuse|Siracusa|37.07|15.29|-733|900|2
+v|Pompéi|Pompeii|Pompeya|40.75|14.49|-600|79|3
+v|Carthage|Carthage|Cartago|36.85|10.32|-814|698|1
+v|Marseille (Massalia)|Marseille (Massalia)|Marsella (Massalia)|43.3|5.37|-600|2100|2
+v|Lyon (Lugdunum)|Lyon (Lugdunum)|Lyon (Lugdunum)|45.76|4.84|-43|600|2
+v|Lutèce|Lutetia (Paris)|Lutecia (París)|48.85|2.35|-52|400|2
+v|Alésia|Alesia|Alesia|47.54|4.5|-100|300|3
+v|Londres (Londinium)|London (Londinium)|Londres (Londinium)|51.51|-.09|47|500|2
+v|Trèves|Trier|Tréveris|49.76|6.64|-16|500|3
+v|Cadix (Gadès)|Cádiz (Gades)|Cádiz (Gades)|36.53|-6.29|-800|500|2
+v|Mérida (Emerita Augusta)|Mérida (Emerita Augusta)|Mérida (Emerita Augusta)|38.92|-6.34|-25|500|3
+v|Leptis Magna|Leptis Magna|Leptis Magna|32.64|14.29|-300|600|2
+v|Byzance|Byzantium|Bizancio|41.01|28.96|-660|330|1
+v|Constantinople|Constantinople|Constantinopla|41.01|28.96|330|1930|1
+v|Ravenne|Ravenna|Rávena|44.42|12.2|402|800|2
+v|Stonehenge|Stonehenge|Stonehenge|51.18|-1.83|-2900|-1500|1
+v|Hallstatt|Hallstatt|Hallstatt|47.56|13.65|-800|-400|2
+v|Harappa|Harappa|Harappa|30.63|72.86|-2600|-1700|1
+v|Mohenjo-Daro|Mohenjo-daro|Mohenjo-Daro|27.33|68.14|-2600|-1900|1
+v|Pataliputra (Patna)|Pataliputra (Patna)|Pataliputra (Patna)|25.6|85.13|-490|600|1
+v|Taxila|Taxila|Taxila|33.75|72.8|-600|500|2
+v|Samarcande|Samarkand|Samarcanda|39.65|66.97|-700|2100|1
+v|Merv|Merv|Merv|37.66|62.19|-500|1221|2
+v|Bactres|Bactra|Bactra|36.76|66.9|-500|600|2
+v|Anyang (Yin)|Anyang (Yin)|Anyang (Yin)|36.13|114.32|-1300|-1046|1
+v|Xianyang|Xianyang|Xianyang|34.35|108.72|-350|-206|1
+v|Chang’an (Xi’an)|Chang’an (Xi’an)|Chang’an (Xi’an)|34.27|108.95|-202|907|1
+v|Luoyang|Luoyang|Luoyang|34.62|112.45|-770|1100|1
+v|Méroé|Meroë|Meroe|16.94|33.75|-600|350|1
+v|Aksoum|Aksum|Aksum|14.13|38.72|100|940|1
+v|Marib|Marib|Marib|15.43|45.34|-800|600|2
+v|Caral|Caral|Caral|-10.89|-77.52|-3000|-1800|1
+v|Chavín de Huántar|Chavín de Huántar|Chavín de Huántar|-9.59|-77.18|-900|-200|1
+v|San Lorenzo (Olmèques)|San Lorenzo (Olmecs)|San Lorenzo (olmecas)|17.75|-94.76|-1400|-900|1
+v|La Venta|La Venta|La Venta|18.1|-94.03|-900|-400|2
+v|Teotihuacan|Teotihuacan|Teotihuacán|19.69|-98.84|-100|650|1
+v|Tikal|Tikal|Tikal|17.22|-89.62|200|900|1
+v|Nazca|Nazca|Nazca|-14.83|-74.94|-100|700|1
+v|Monte Albán|Monte Albán|Monte Albán|17.04|-96.77|-500|850|2
+v|Palenque|Palenque|Palenque|17.48|-92.05|400|800|2
+v|Chichén Itzá|Chichén Itzá|Chichén Itzá|20.68|-88.57|750|1200|1
+v|Tula (Toltèques)|Tula (Toltecs)|Tula (toltecas)|20.06|-99.34|950|1150|2
+v|Tenochtitlan|Tenochtitlan|Tenochtitlán|19.43|-99.13|1325|1521|1
+v|Mexico|Mexico City|Ciudad de México|19.43|-99.13|1521|2100|1
+v|Tiwanaku|Tiwanaku|Tiahuanaco|-16.55|-68.67|500|1100|1
+v|Chan Chan|Chan Chan|Chan Chan|-8.11|-79.07|900|1470|2
+v|Cuzco|Cusco|Cuzco|-13.52|-71.97|1200|1789|1
+v|Cahokia|Cahokia|Cahokia|38.66|-90.06|1000|1350|1
+v|La Mecque|Mecca|La Meca|21.42|39.83|400|2100|1
+v|Médine|Medina|Medina|24.47|39.61|600|2100|2
+v|Damas|Damascus|Damasco|33.51|36.29|-1000|2100|1
+v|Bagdad|Baghdad|Bagdad|33.32|44.37|762|2100|1
+v|Le Caire|Cairo|El Cairo|30.04|31.24|969|2100|1
+v|Kairouan|Kairouan|Kairuán|35.68|10.1|670|1100|2
+v|Cordoue|Córdoba|Córdoba|37.89|-4.78|711|1300|1
+v|Grenade|Granada|Granada|37.18|-3.6|1013|1600|2
+v|Tolède|Toledo|Toledo|39.86|-4.03|540|1600|2
+v|Saint-Jacques-de-Compostelle|Santiago de Compostela|Santiago de Compostela|42.88|-8.54|830|1700|2
+v|Fès|Fez|Fez|34.06|-4.97|790|1900|2
+v|Marrakech|Marrakesh|Marrakech|31.63|-7.99|1070|1900|2
+v|Tombouctou|Timbuktu|Tombuctú|16.77|-3|1100|1900|1
+v|Gao|Gao|Gao|16.27|-.04|900|1600|2
+v|Koumbi Saleh|Koumbi Saleh|Kumbi Saleh|15.77|-7.97|500|1240|2
+v|Grand Zimbabwe|Great Zimbabwe|Gran Zimbabue|-20.27|30.93|1100|1450|1
+v|Kilwa|Kilwa|Kilwa|-8.96|39.52|900|1600|2
+v|Lalibela|Lalibela|Lalibela|12.03|39.04|1180|1600|2
+v|Paris|Paris|París|48.85|2.35|500|2100|1
+v|Reims|Reims|Reims|49.25|4.03|496|1825|3
+v|Aix-la-Chapelle|Aachen|Aquisgrán|50.78|6.08|790|1500|2
+v|Londres|London|Londres|51.51|-.09|850|2100|1
+v|Canterbury|Canterbury|Canterbury|51.28|1.08|600|1600|3
+v|Venise|Venice|Venecia|45.44|12.33|700|2100|1
+v|Gênes|Genoa|Génova|44.41|8.93|1000|1800|2
+v|Florence|Florence|Florencia|43.77|11.25|1100|1870|1
+v|Palerme|Palermo|Palermo|38.12|13.36|830|1700|2
+v|Bruges|Bruges|Brujas|51.21|3.22|1150|1550|3
+v|Cologne|Cologne|Colonia|50.94|6.96|300|1700|3
+v|Lübeck|Lübeck|Lubeca|53.87|10.69|1160|1700|2
+v|Prague|Prague|Praga|50.08|14.44|900|2100|2
+v|Cracovie|Kraków|Cracovia|50.06|19.94|1000|1800|2
+v|Kiev|Kyiv|Kiev|50.45|30.52|880|2100|1
+v|Novgorod|Novgorod|Nóvgorod|58.52|31.27|860|1600|2
+v|Moscou|Moscow|Moscú|55.75|37.62|1147|2100|1
+v|Birka|Birka|Birka|59.34|17.54|750|970|3
+v|Jelling|Jelling|Jelling|55.76|9.42|930|1100|3
+v|Trébizonde|Trebizond|Trebisonda|41|39.72|600|1461|2
+v|Itil (Khazars)|Itil (Khazars)|Itil (jázaros)|46.3|48.1|750|969|2
+v|Saraï (Horde d’Or)|Sarai (Golden Horde)|Sarái (Horda de Oro)|47.2|47.4|1250|1480|1
+v|Karakorum|Karakorum|Karakórum|47.2|102.83|1220|1400|1
+v|Khanbalik (Pékin)|Khanbaliq (Beijing)|Janbalic (Pekín)|39.9|116.4|1271|1368|1
+v|Pékin|Beijing|Pekín|39.9|116.4|1403|2100|1
+v|Kaifeng|Kaifeng|Kaifeng|34.8|114.3|907|1234|1
+v|Hangzhou|Hangzhou|Hangzhou|30.27|120.15|1127|1400|1
+v|Nankin|Nanjing|Nankín|32.06|118.8|300|2100|2
+v|Dunhuang|Dunhuang|Dunhuang|40.14|94.66|-100|1300|2
+v|Kachgar|Kashgar|Kasgar|39.47|75.99|-100|1900|2
+v|Lhassa|Lhasa|Lhasa|29.65|91.12|640|2100|1
+v|Nara|Nara|Nara|34.69|135.8|710|794|1
+v|Kyoto (Heian)|Kyoto (Heian)|Kioto (Heian)|35.01|135.77|794|1868|1
+v|Kamakura|Kamakura|Kamakura|35.32|139.55|1185|1333|2
+v|Edo|Edo (Tokyo)|Edo (Tokio)|35.68|139.76|1603|1868|1
+v|Angkor|Angkor|Angkor|13.41|103.87|802|1431|1
+v|Pagan|Bagan|Bagan|21.17|94.86|850|1297|2
+v|Palembang (Srivijaya)|Palembang (Srivijaya)|Palembang (Srivijaya)|-2.99|104.76|670|1200|2
+v|Borobudur|Borobudur|Borobudur|-7.61|110.2|800|1000|2
+v|Majapahit|Majapahit|Majapahit|-7.56|112.38|1293|1500|2
+v|Delhi|Delhi|Delhi|28.61|77.21|1000|2100|1
+v|Thanjavur (Chola)|Thanjavur (Chola)|Thanjavur (Chola)|10.79|79.14|850|1279|2
+v|Ayutthaya|Ayutthaya|Ayutthaya|14.35|100.57|1351|1767|1
+v|Malacca|Malacca|Malaca|2.19|102.25|1400|1800|1
+v|Hampi (Vijayanagara)|Hampi (Vijayanagara)|Hampi (Vijayanagara)|15.34|76.46|1336|1565|1
+v|Agra|Agra|Agra|27.18|78.02|1504|1789|2
+v|Goa|Goa|Goa|15.5|73.91|1510|1789|2
+v|Calcutta|Calcutta|Calcuta|22.57|88.36|1690|1911|1
+v|Ispahan|Isfahan|Isfahán|32.65|51.67|700|2100|2
+v|Boukhara|Bukhara|Bujará|39.77|64.42|700|1920|2
+v|Lisbonne|Lisbon|Lisboa|38.72|-9.14|1147|2100|1
+v|Séville|Seville|Sevilla|37.39|-5.99|712|1789|2
+v|Madrid|Madrid|Madrid|40.42|-3.7|1561|2100|1
+v|Amsterdam|Amsterdam|Ámsterdam|52.37|4.9|1300|2100|1
+v|Anvers|Antwerp|Amberes|51.22|4.4|1400|1789|3
+v|Versailles|Versailles|Versalles|48.8|2.12|1682|1789|3
+v|Vienne|Vienna|Viena|48.21|16.37|1150|2100|1
+v|Wittenberg|Wittenberg|Wittenberg|51.87|12.65|1500|1600|3
+v|Genève|Geneva|Ginebra|46.2|6.14|1500|1789|3
+v|Berlin|Berlin|Berlín|52.52|13.4|1700|2100|1
+v|Stockholm|Stockholm|Estocolmo|59.33|18.07|1400|2100|2
+v|Copenhague|Copenhagen|Copenhague|55.68|12.57|1400|2100|2
+v|Saint-Pétersbourg|Saint Petersburg|San Petersburgo|59.93|30.32|1703|1789|1
+v|Varsovie|Warsaw|Varsovia|52.23|21.01|1596|2100|2
+v|Alger|Algiers|Argel|36.75|3.06|1500|2100|2
+v|Lima|Lima|Lima|-12.05|-77.04|1535|2100|1
+v|Potosí (argent)|Potosí (silver)|Potosí (plata)|-19.58|-65.75|1545|1789|1
+v|Carthagène des Indes|Cartagena de Indias|Cartagena de Indias|10.39|-75.51|1533|1789|2
+v|La Havane|Havana|La Habana|23.11|-82.37|1519|2100|1
+v|Saint-Domingue|Santo Domingo|Santo Domingo|18.47|-69.89|1496|1789|2
+v|Salvador de Bahia|Salvador da Bahia|Salvador de Bahía|-12.97|-38.5|1549|1789|1
+v|Rio de Janeiro|Rio de Janeiro|Río de Janeiro|-22.91|-43.17|1565|2100|1
+v|Buenos Aires|Buenos Aires|Buenos Aires|-34.6|-58.38|1580|2100|1
+v|Québec|Quebec City|Quebec|46.81|-71.21|1608|2100|1
+v|Jamestown|Jamestown|Jamestown|37.21|-76.78|1607|1699|2
+v|Boston|Boston|Boston|42.36|-71.06|1630|2100|2
+v|New York|New York|Nueva York|40.71|-74.01|1664|2100|1
+v|Philadelphie|Philadelphia|Filadelfia|39.95|-75.17|1682|1789|2
+v|La Nouvelle-Orléans|New Orleans|Nueva Orleans|29.95|-90.07|1718|1789|2
+v|Santa Fe|Santa Fe|Santa Fe|35.69|-105.94|1610|1789|2
+v|Manille|Manila|Manila|14.6|120.98|1571|2100|1
+v|Batavia|Batavia (Jakarta)|Batavia (Yakarta)|-6.13|106.81|1619|1942|1
+v|Macao|Macau|Macao|22.19|113.54|1557|1789|2
+v|Nagasaki|Nagasaki|Nagasaki|32.75|129.88|1571|1789|2
+v|Le Cap|Cape Town|Ciudad del Cabo|-33.92|18.42|1652|2100|1
+v|Gorée|Gorée|Gorea|14.67|-17.4|1500|1848|1
+v|Elmina|Elmina|Elmina|5.08|-1.35|1482|1789|2
+v|Luanda|Luanda|Luanda|-8.84|13.23|1576|2100|2
+v|Abomey|Abomey|Abomey|7.19|1.99|1645|1789|3
+v|Gondar|Gondar|Gondar|12.6|37.47|1636|1789|2
+v|Zanzibar|Zanzibar|Zanzíbar|-6.16|39.19|1500|1789|2
+v|Botany Bay|Botany Bay|Botany Bay|-34|151.2|1770|1789|1
+v|Hanoï|Hanoi|Hanói|21.03|105.85|1010|2100|2
+v|Séoul (Hanyang)|Seoul (Hanyang)|Seúl (Hanyang)|37.57|126.98|1394|1789|1

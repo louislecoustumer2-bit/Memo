@@ -1,0 +1,971 @@
+# NOM d'origine|français|anglais|espagnol|c = peuple ou culture, s = État ou royaume, - = ignoré (une case vide reprend la précédente)
+Homo erectus|Homo erectus|||c
+Homo heidelbergensis|Homo heidelbergensis|||c
+Neanderthal|Néandertaliens|Neanderthals|Neandertales|c
+Aboriginal Tasmanians|Tasmaniens|Aboriginal Tasmanians|Tasmanos|c
+Tasmanian hunter-gatherers|Tasmaniens|Aboriginal Tasmanians|Tasmanos|c
+Aboriginal tribes|Aborigènes d’Australie|Aboriginal Australians|Aborígenes australianos|c
+Australian aboriginal hunter-gatherers|Aborigènes d’Australie|Aboriginal Australians|Aborígenes australianos|c
+Alluvial Lowland Mesolithic Hunter-Foragers|Chasseurs-cueilleurs des plaines|Lowland hunter-gatherers|Cazadores-recolectores de las llanuras|c
+Coastal and Woodland Mesolithic Hunter-Foragers|Chasseurs-cueilleurs des forêts et des côtes|Woodland and coastal hunter-gatherers|Cazadores-recolectores de bosques y costas|c
+Highland Mesolithic Hunter-Foragers|Chasseurs-cueilleurs des montagnes|Highland hunter-gatherers|Cazadores-recolectores de las montañas|c
+Steppe Mesolithic Hunter-Foragers|Chasseurs-cueilleurs des steppes|Steppe hunter-gatherers|Cazadores-recolectores de las estepas|c
+Hunters-gatherers|Chasseurs-cueilleurs|Hunter-gatherers|Cazadores-recolectores|c
+Levantine Corridor (Neolithic Farmers)|Premiers agriculteurs du Levant|First farmers of the Levant|Primeros agricultores del Levante|c
+Neolithic Farmers|Agriculteurs du Néolithique|Neolithic farmers|Agricultores del Neolítico|c
+Austronesians|Austronésiens|Austronesians|Austronesios|c
+Jōmon|Culture Jomon|Jomon culture|Cultura Jomon|c
+Late Jomon culture|Culture Jomon|Jomon culture|Cultura Jomon|c
+Khoisan|Khoïsan|Khoisan|Joisán|c
+Okhotsk culture|Peuples d’Okhotsk|Okhotsk peoples|Pueblos de Ojotsk|c
+Bantu|Bantous|Bantu|Bantúes|c
+Bantu peoples|Bantous|Bantu|Bantúes|c
+Ainu|Aïnous|Ainu|Ainus|c
+Ainus|Aïnous|Ainu|Ainus|c
+Amuq D|Culture d’Amouq|Amuq culture|Cultura de Amuq|c
+Dapenkeng culture|Culture de Dapenkeng (Taïwan)|Dapenkeng culture (Taiwan)|Cultura Dapenkeng (Taiwán)|c
+Dakapeng culture|Culture de Dapenkeng (Taïwan)|Dapenkeng culture (Taiwan)|Cultura Dapenkeng (Taiwán)|c
+Dimini|Culture de Dimini|Dimini culture|Cultura de Dimini|c
+Dravidians|Dravidiens|Dravidians|Drávidas|c
+Early combware|Céramique au peigne|Comb Ceramic culture|Cerámica de peine|c
+Elam|Élam|Elam|Elam|s
+Funnel-Beaker|Culture des vases à entonnoir|Funnelbeaker culture|Cultura de los vasos de embudo|c
+Ghassul|Culture de Ghassoul|Ghassulian culture|Cultura gasuliense|c
+Hurrian Kingdoms|Hourrites|Hurrians|Hurritas|c
+Kelteminar|Culture de Kelteminar|Kelteminar culture|Cultura de Kelteminar|c
+Kelteminar culture|Culture de Kelteminar|Kelteminar culture|Cultura de Kelteminar|c
+La Almagra culture|Culture de La Almagra|La Almagra culture|Cultura de la Almagra|c
+Namazga|Culture de Namazga|Namazga culture|Cultura de Namazga|c
+Naquada I|Culture de Nagada (Égypte)|Naqada culture (Egypt)|Cultura de Nagada (Egipto)|c
+Narva|Culture de Narva|Narva culture|Cultura de Narva|c
+Nemay|Peuple du Niémen|Neman culture|Cultura del Niemen|c
+Norte Chico|Civilisation de Caral|Caral civilisation|Civilización de Caral|c
+Stentinello culture|Culture de Stentinello (Sicile)|Stentinello culture (Sicily)|Cultura de Stentinello (Sicilia)|c
+Ubaid|Culture d’Obeïd (Mésopotamie)|Ubaid culture (Mesopotamia)|Cultura de El Obeid (Mesopotamia)|c
+Valdivia|Culture de Valdivia|Valdivia culture|Cultura Valdivia|c
+Volga-Kamm|Culture de la Volga et de la Kama|Volga-Kama culture|Cultura del Volga y el Kama|c
+Cycladic|Civilisation des Cyclades|Cycladic civilisation|Civilización cicládica|c
+Egypt|Égypte|Egypt|Egipto|s
+Indus valley civilization|Civilisation de l’Indus|Indus Valley Civilisation|Civilización del Indo|s
+Kerma|Royaume de Kerma|Kerma|Reino de Kerma|s
+Minoan|Crète minoenne|Minoan Crete|Creta minoica|c
+Semites|Peuples sémitiques|Semitic peoples|Pueblos semíticos|c
+Ur|Cités de Sumer|Sumerian city-states|Ciudades de Sumer|s
+city-states|Cités-États|City-states|Ciudades-Estado|s
+Afanasevo|Culture d’Afanassievo|Afanasievo culture|Cultura de Afanasievo|c
+Yamnaya culture|Culture Yamna|Yamnaya culture|Cultura yamna|c
+?||||-
+Adena Culture|Culture Adena|Adena culture|Cultura Adena|c
+Akatziri|Akatzires|Akatziri|Acatziros|c
+Alamans|Alamans|Alemanni|Alamanes|c
+Alans|Alains|Alans|Alanos|c
+Caucasian Alans|Alains du Caucase|Caucasian Alans|Alanos del Cáucaso|c
+Amazon hunter-gatherers|Peuples d’Amazonie|Peoples of the Amazon|Pueblos de la Amazonia|c
+Anatolian tribes|Peuples d’Anatolie|Peoples of Anatolia|Pueblos de Anatolia|c
+Andean hunter-gatherers|Peuples des Andes|Peoples of the Andes|Pueblos de los Andes|c
+Andronovo|Culture d’Andronovo|Andronovo culture|Cultura de Andrónovo|c
+Arabian pastoral nomads|Nomades d’Arabie|Arabian nomads|Nómadas de Arabia|c
+Arabs|Arabes|Arabs|Árabes|c
+Arakan|Royaume d’Arakan|Arakan|Reino de Arakán|s
+Arameans|Araméens|Arameans|Arameos|c
+Archaic Amerindian hunter-gatherers|Chasseurs-cueilleurs d’Amérique|American hunter-gatherers|Cazadores-recolectores de América|c
+Arctic marine mammal hunters|Chasseurs de l’Arctique|Arctic hunters|Cazadores del Ártico|c
+Armenia|Arménie|Armenia|Armenia|s
+Assyria|Assyrie|Assyria|Asiria|s
+Atropatene|Atropatène|Atropatene|Atropatene|s
+Austro-Asiatic rice cultures|Riziculteurs d’Asie du Sud-Est|Rice farmers of Southeast Asia|Arroceros del Sudeste Asiático|c
+Avanti|Avanti|||s
+Axum|Royaume d’Aksoum|Kingdom of Aksum|Reino de Aksum|s
+Babylonia|Babylonie|Babylonia|Babilonia|s
+Bactria|Bactriane|Bactria|Bactriana|s
+Beaker|Culture campaniforme|Bell Beaker culture|Cultura del vaso campaniforme|c
+Bell-shaped burials culture|Culture des tombes en cloche|Bell-shaped burials culture|Cultura de las tumbas en campana|c
+Berbers|Berbères|Berbers|Bereberes|c
+Berber Tribes|Berbères|Berbers|Bereberes|c
+Bithynia|Bithynie|Bithynia|Bitinia|s
+Blemmyes|Blemmyes|Blemmyes|Blemios|c
+Boihaenum|Boïens|Boii|Boyos|c
+Boii|Boïens|Boii|Boyos|c
+Bosporan Kingdom|Royaume du Bosphore|Bosporan Kingdom|Reino del Bósforo|s
+Bosporian Kingdom|Royaume du Bosphore|Bosporan Kingdom|Reino del Bósforo|s
+Brushed Pottery culture|Culture de la céramique brossée|Brushed Pottery culture|Cultura de la cerámica cepillada|c
+Burgundians|Burgondes|Burgundians|Burgundios|c
+Burmese|Birmans|Burmese|Birmanos|c
+Canaan|Canaan|Canaan|Canaán|s
+Cappadocia|Cappadoce|Cappadocia|Capadocia|s
+Caribbean hunter-gatherers|Peuples des Caraïbes|Peoples of the Caribbean|Pueblos del Caribe|c
+Carthage|Carthage|Carthage|Cartago|s
+Catacomb culture|Culture des catacombes|Catacomb culture|Cultura de las catacumbas|c
+Celtiberians|Celtibères|Celtiberians|Celtíberos|c
+Celts|Celtes|Celts|Celtas|c
+Celtic kingdoms|Royaumes celtes|Celtic kingdoms|Reinos celtas|s
+Chavin|Culture de Chavín|Chavín culture|Cultura chavín|c
+Chernoles culture|Culture de Tchernoles|Chernoles culture|Cultura de Chernoles|c
+Chinchoros|Culture de Chinchorro|Chinchorro culture|Cultura chinchorro|c
+Chinchorro culture|Culture de Chinchorro|Chinchorro culture|Cultura chinchorro|c
+Chola|Chola|Chola|Chola|s
+Chorrera|Culture de Chorrera|Chorrera culture|Cultura Chorrera|c
+Cimerians|Cimmériens|Cimmerians|Cimerios|c
+Colchis|Colchide|Colchis|Cólquida|s
+Copena|Culture Copena|Copena culture|Cultura Copena|c
+Couture Complex|Culture Couture|Couture culture|Cultura Couture|c
+Crete|Crète|Crete|Creta|s
+Curonians|Coures|Curonians|Curonios|c
+Kurs|Coures|Curonians|Curonios|c
+Dacia|Dacie|Dacia|Dacia|s
+Dacians|Daces|Dacians|Dacios|c
+Damot|Royaume de Damot|Damot|Reino de Damot|s
+Dardania|Dardanie|Dardania|Dardania|s
+Desert hunter-gatherers|Chasseurs-cueilleurs du désert|Desert hunter-gatherers|Cazadores-recolectores del desierto|c
+Donghu tribes|Donghu|||c
+Dumonii|Dumnonii|||c
+Eastern Masurian culture|Baltes de Mazurie|Masurian Balts|Baltos de Masuria|c
+Western Masurian culture|Baltes de Mazurie|Masurian Balts|Baltos de Masuria|c
+Eastern North American hunter-gatherers|Chasseurs-cueilleurs de l’est de l’Amérique|Eastern American hunter-gatherers|Cazadores-recolectores del este de América|c
+Eastern Roman Empire|Empire romain d’Orient|Eastern Roman Empire|Imperio romano de Oriente|s
+El Paraiso|El Paraíso|||c
+Empire of Ghana|Empire du Ghana|Ghana Empire|Imperio de Ghana|s
+Ethiopian highland farmers|Agriculteurs d’Éthiopie|Ethiopian highland farmers|Agricultores de Etiopía|c
+Ethiopian Highland Peoples|Peuples des hauts plateaux d’Éthiopie|Ethiopian highland peoples|Pueblos de las tierras altas de Etiopía|c
+Etrurians|Étrusques|Etruscans|Etruscos|s
+Finno-Ugric taiga hunter-gatherers|Peuples finno-ougriens|Finno-Ugric peoples|Pueblos ugrofineses|c
+Fourche Maline Culture|Culture Fourche Maline|Fourche Maline culture|Cultura Fourche Maline|c
+Franks|Francs|Franks|Francos|c
+Gandhara grave culture|Culture du Gandhara|Gandhara grave culture|Cultura de Gandhara|c
+Gandhāra|Gandhara|||s
+Gaya|Confédération de Gaya|Gaya confederacy|Confederación de Gaya|s
+Geats|Goths de Suède (Götar)|Geats|Gautas|c
+Gepids|Gépides|Gepids|Gépidos|c
+Germanic tribes|Peuples germaniques|Germanic peoples|Pueblos germánicos|c
+Glades Culture|Culture des Glades|Glades culture|Cultura Glades|c
+Gojoseon|Gojoseon (Corée)|Gojoseon (Korea)|Gojoseon (Corea)|s
+Goodall Focus|Culture Goodall|Goodall culture|Cultura Goodall|c
+Greek city-states|Cités grecques|Greek city-states|Ciudades griegas|s
+Greek colonies|Colonies grecques|Greek colonies|Colonias griegas|s
+Guanches|Guanches|||c
+Hadramaut|Hadramaout|Hadhramaut|Hadramaut|s
+Hainan|Hainan|||c
+Hallstatt culture|Culture de Hallstatt|Hallstatt culture|Cultura de Hallstatt|c
+Han Zhao|Han-Zhao|||s
+Heruli|Hérules|Heruli|Hérulos|c
+Himyarite Kingdom|Royaume himyarite|Himyarite Kingdom|Reino himyarita|s
+Hindu kingdoms|Royaumes de l’Inde|Indian kingdoms|Reinos de la India|s
+Hindu kingdoms and republics|Royaumes et républiques de l’Inde|Indian kingdoms and republics|Reinos y repúblicas de la India|s
+Hindu states|Royaumes de l’Inde|Indian kingdoms|Reinos de la India|s
+Hopewell Culture|Culture Hopewell|Hopewell culture|Cultura Hopewell|c
+Hövsgöl Nuur|Peuples du lac Khövsgöl|Lake Khövsgöl peoples|Pueblos del lago Hövsgöl|c
+Illyrians|Illyriens|Illyrians|Ilirios|c
+Iranian pastoralists|Éleveurs iraniens|Iranian herders|Pastores iranios|c
+Iron Age chieftainships|Chefferies de l’âge du fer|Iron Age chiefdoms|Jefaturas de la Edad del Hierro|c
+Iron Age megalith cultures|Cultures mégalithiques de l’Inde|Megalithic cultures of India|Culturas megalíticas de la India|c
+Italy|Italie|Italy|Italia|s
+Judea|Judée|Judea|Judea|s
+Kalinga|Kalinga|||s
+Karasuk culture|Culture de Karassouk|Karasuk culture|Cultura de Karasuk|c
+Kasi|Kashi|||s
+Kingdom of Antigonus|Royaume d’Antigone|Kingdom of Antigonus|Reino de Antígono|s
+Kingdom of Gala|Royaume numide de Gaïa|Numidian kingdom of Gaia|Reino númida de Gaia|s
+Kingdom of Kassander|Royaume de Cassandre|Kingdom of Cassander|Reino de Casandro|s
+Kingdom of Lysimachus|Royaume de Lysimaque|Kingdom of Lysimachus|Reino de Lisímaco|s
+Kingdom of Syphax|Royaume numide de Syphax|Numidian kingdom of Syphax|Reino númida de Sífax|s
+Koreans|Coréens|Koreans|Coreanos|c
+Paleo-Koreans|Coréens|Koreans|Coreanos|c
+Kosala|Kosala|||s
+Kuru|Kuru|||s
+La Tène culture|Celtes de La Tène|La Tène Celts|Celtas de La Tène|c
+Laurel complex|Culture Laurel|Laurel culture|Cultura Laurel|c
+Lusatian culture|Culture lusacienne|Lusatian culture|Cultura lusaciana|c
+Maan|Royaume de Ma’in|Ma’in|Reino de Main|s
+Maize farmers|Cultivateurs de maïs|Maize farmers|Cultivadores de maíz|c
+Mesoamerican hunter-gatherers and maïze farmers|Premiers cultivateurs de maïs|First maize farmers|Primeros cultivadores de maíz|c
+Malays|Malais|Malays|Malayos|c
+Malay|Malais|Malays|Malayos|c
+Malaya|Sultanats malais|Malay sultanates|Sultanatos malayos|s
+Malla|Malla|||s
+Manioc farmers|Cultivateurs de manioc|Cassava farmers|Cultivadores de yuca|c
+Marksville Culture|Culture Marksville|Marksville culture|Cultura Marksville|c
+Mascat|Mascate (Oman)|Muscat (Oman)|Mascate (Omán)|s
+Maskat|Mascate (Oman)|Muscat (Oman)|Mascate (Omán)|s
+Muscat|Mascate (Oman)|Muscat (Oman)|Mascate (Omán)|s
+Mazun|Mazoun (Oman)|Mazun (Oman)|Mazún (Omán)|s
+Mauretania|Maurétanie|Mauretania|Mauritania|s
+Mauri|Maures|Mauri|Mauros|c
+Maya chiefdoms and states|Cités mayas|Maya city-states|Ciudades mayas|s
+Maya city-states|Cités mayas|Maya city-states|Ciudades mayas|s
+Maya states|Cités mayas|Maya city-states|Ciudades mayas|s
+Mayas|Mayas|Maya|Mayas|c
+Mill Creek Culture|Culture de Mill Creek|Mill Creek culture|Cultura Mill Creek|c
+Miller|Culture Miller|Miller culture|Cultura Miller|c
+Milograd culture|Culture de Milograd|Milograd culture|Cultura de Milograd|c
+Min-Yue|Minyue|||s
+Mon-Khmer|Môn-Khmers|Mon-Khmer|Mon-jemeres|c
+Monte Albán|Monte Albán (Zapotèques)|Monte Albán (Zapotecs)|Monte Albán (zapotecas)|s
+Zapotec|Zapotèques|Zapotecs|Zapotecas|c
+Zapotec Empire|Zapotèques|Zapotecs|Zapotecas|c
+N. European Bronze Age cultures|Âge du bronze nordique|Nordic Bronze Age|Edad del Bronce nórdica|c
+Nabatean Kingdom|Royaume nabatéen (Pétra)|Nabataean Kingdom (Petra)|Reino nabateo (Petra)|s
+Nan-Yue|Nanyue|||s
+Yue|Yue|||s
+Nazca|Culture Nazca|Nazca culture|Cultura nazca|c
+Norsemen|Peuples du Nord|Norse|Nórdicos|c
+Northmen|Vikings|Vikings|Vikingos|c
+North American Pacific foraging, hunting and fishing peoples|Pêcheurs du Pacifique nord-américain|Pacific Northwest fishing peoples|Pescadores del Pacífico norteamericano|c
+Northern Liang|Liang du Nord|Northern Liang|Liang del Norte|s
+Numidia|Numidie|Numidia|Numidia|s
+Odrysian Kingdom|Royaume odryse (Thraces)|Odrysian Kingdom (Thracians)|Reino odrisio (tracios)|s
+Thrace|Thraces|Thracians|Tracios|c
+Ostrogoths|Ostrogoths|Ostrogoths|Ostrogodos|c
+Visigoths|Wisigoths|Visigoths|Visigodos|c
+Oxus|Civilisation de l’Oxus|Oxus civilisation|Civilización del Oxus|c
+Paekche|Royaume de Paekche|Baekje|Reino de Baekje|s
+Silla|Royaume de Silla|Silla|Reino de Silla|s
+Silia|Royaume de Silla|Silla|Reino de Silla|s
+Paleo-Inuit|Paléo-Inuits|Paleo-Inuit|Paleoinuit|c
+Dorset|Culture de Dorset|Dorset culture|Cultura Dorset|c
+Thule|Culture de Thulé (Inuits)|Thule culture (Inuit)|Cultura Thule (inuit)|c
+Paleo-Siberian hunter-gatherers|Peuples de Sibérie|Siberian peoples|Pueblos de Siberia|c
+Siberians|Peuples de Sibérie|Siberian peoples|Pueblos de Siberia|c
+Pampas cultures|Peuples de la Pampa|Peoples of the Pampas|Pueblos de la Pampa|c
+Pancala|Panchala|||s
+Papuan|Papous|Papuans|Papúes|c
+Papuans|Papous|Papuans|Papúes|c
+Papuan neolithic farmers|Agriculteurs papous|Papuan farmers|Agricultores papúes|c
+Paracas|Culture de Paracas|Paracas culture|Cultura Paracas|c
+Patagonian shellfish and marine mammal hunters|Peuples de Patagonie|Peoples of Patagonia|Pueblos de la Patagonia|c
+Pergamon|Royaume de Pergame|Pergamon|Reino de Pérgamo|s
+Persia|Perse|Persia|Persia|s
+Phrygians|Phrygiens|Phrygians|Frigios|s
+Plain bison hunters|Chasseurs de bisons|Bison hunters|Cazadores de bisontes|c
+Plain-Pottery culture|Culture de la céramique lisse|Plain Pottery culture|Cultura de la cerámica lisa|c
+Plateau fichers and hunter gatherers|Pêcheurs du plateau de Colombie|Plateau fishing peoples|Pescadores de la meseta del Columbia|c
+Point Peninsula|Culture de Point Peninsula|Point Peninsula culture|Cultura Point Peninsula|c
+Pomeranian culture|Culture poméranienne|Pomeranian culture|Cultura pomerania|c
+Porter|Culture Porter|Porter culture|Cultura Porter|c
+Poverty point culture|Culture de Poverty Point|Poverty Point culture|Cultura de Poverty Point|c
+Proto-Altaic pastoralists|Éleveurs de Mongolie|Herders of Mongolia|Pastores de Mongolia|c
+Proto-Scythian culture|Premiers Scythes|Early Scythians|Primeros escitas|c
+Proto-Thai cultures|Peuples thaïs|Thai peoples|Pueblos tais|c
+Thai|Peuples thaïs|Thai peoples|Pueblos tais|c
+Thai Kingdoms|Royaumes thaïs|Thai kingdoms|Reinos tais|s
+Proto-Tibetan cultures|Tibétains|Tibetans|Tibetanos|c
+Tibetans|Tibétains|Tibetans|Tibetanos|c
+Tibeto-Burmanese|Peuples tibéto-birmans|Tibeto-Burman peoples|Pueblos tibetano-birmanos|c
+Qataban|Qataban|Qataban|Qatabán|s
+Qin|Qin|Qin|Qin|s
+Rome|Rome|Rome|Roma|s
+Rome (Constantinus)|Rome, part de Constantin|Rome, share of Constantine|Roma, parte de Constantino|s
+Rome (Diocletianus)|Rome, part de Dioclétien|Rome, share of Diocletian|Roma, parte de Diocleciano|s
+Rome (Galerius)|Rome, part de Galère|Rome, share of Galerius|Roma, parte de Galerio|s
+Rome (Maximian)|Rome, part de Maximien|Rome, share of Maximian|Roma, parte de Maximiano|s
+Ruanruan|Ruanruan|Rouran|Rouran|s
+Saami|Sames|Sámi|Samis|c
+Sámi|Sames|Sámi|Samis|c
+Sami|Sames|Sámi|Samis|c
+Samis|Sames|Sámi|Samis|c
+Saba|Royaume de Saba|Sheba|Reino de Saba|s
+Sabines|Sabins|Sabines|Sabinos|c
+Sabini|Sabins|Sabines|Sabinos|c
+Saces|Saces|Saka|Sacas|c
+Saka Kingdom|Royaume des Saces|Saka kingdom|Reino de los sacas|s
+Saharan pastoral nomads|Nomades du Sahara|Saharan nomads|Nómadas del Sahara|c
+Saharan Nomadic Tribes|Nomades du Sahara|Saharan nomads|Nómadas del Sahara|c
+Sambian-Nothangian culture|Vieux-Prussiens|Old Prussians|Antiguos prusianos|c
+Prussians|Vieux-Prussiens|Old Prussians|Antiguos prusianos|c
+Samnites|Samnites|Samnites|Samnitas|c
+Sarmates|Sarmates|Sarmatians|Sármatas|c
+Satavahanihara|Royaume des Satavahana|Satavahana kingdom|Reino Satavahana|s
+Saugeen Complex|Culture Saugeen|Saugeen culture|Cultura Saugeen|c
+Savanna hunter-gatherers|Chasseurs-cueilleurs de la savane|Savanna hunter-gatherers|Cazadores-recolectores de la sabana|c
+Scythians|Scythes|Scythians|Escitas|c
+Shellfish gatherers|Pêcheurs de coquillages|Shellfish gatherers|Recolectores de marisco|c
+Simhala|Royaume de Ceylan|Kingdom of Ceylon|Reino de Ceilán|s
+Sinhalese kingdom|Royaume de Ceylan|Kingdom of Ceylon|Reino de Ceilán|s
+Sinhalese kingdoms|Royaume de Ceylan|Kingdom of Ceylon|Reino de Ceilán|s
+Lambakannas|Royaume de Ceylan|Kingdom of Ceylon|Reino de Ceilán|s
+Sinic|Peuples chinois|Chinese peoples|Pueblos chinos|c
+Sintashta|Culture de Sintachta|Sintashta culture|Cultura de Sintashta|c
+Sixteen Kingdoms|Seize Royaumes|Sixteen Kingdoms|Dieciséis Reinos|s
+Skirii|Skires|Sciri|Esciros|c
+Southern Xiongnu|Xiongnu du Sud|Southern Xiongnu|Xiongnu del Sur|c
+Subarctic forest hunter-gatherers|Chasseurs de la forêt boréale|Boreal forest hunters|Cazadores del bosque boreal|c
+Surasena|Surasena|||s
+Suren Kingdom|Royaume de Suren|Suren Kingdom|Reino de Suren|s
+Swedes|Suédois (Svear)|Swedes|Suecos (svear)|c
+Swedes and Goths|Suédois et Götar|Swedes and Geats|Suecos y gautas|c
+Swift Creek Culture|Culture Swift Creek|Swift Creek culture|Cultura Swift Creek|c
+Teotihuacan|Teotihuacan|Teotihuacan|Teotihuacán|s
+Tungus|Toungouses|Tungusic peoples|Tunguses|c
+Tungusic Tribes|Toungouses|Tungusic peoples|Tunguses|c
+Turcik tribes|Peuples turcs|Turkic peoples|Pueblos túrquicos|c
+Urartu|Ourartou|Urartu|Urartu|s
+Urnfield cultures|Culture des champs d’urnes|Urnfield culture|Cultura de los campos de urnas|c
+Vatsa|Vatsa|||s
+Vedic Aryans|Aryens védiques|Vedic Aryans|Arios védicos|c
+Wankarani|Culture Wankarani|Wankarani culture|Cultura Wankarani|c
+West African cereal farmers|Agriculteurs d’Afrique de l’Ouest|West African farmers|Agricultores de África occidental|c
+Wu|Wu|||s
+Xiongnu|Xiongnu|||c
+Yayoi|Culture Yayoi|Yayoi culture|Cultura Yayoi|c
+Yueban|Yueban|||c
+Yuezhi|Yuezhi|||c
+Zhangzhung Kingdom|Royaume de Zhangzhung|Zhangzhung|Reino de Zhangzhung|s
+minor states|Petits États|Minor states|Pequeños Estados|s
+state societies and Aramaean kingdoms|Royaumes araméens|Aramaean kingdoms|Reinos arameos|s
+Únětice|Culture d’Unétice|Únětice culture|Cultura de Unetice|c
+Greek city-states|Cités grecques|Greek city-states|Ciudades griegas|s
+Abdelouadides|Abdelwadides (Tlemcen)|Zayyanids (Tlemcen)|Ziyánidas (Tremecén)|s
+Aceh|Sultanat d’Aceh|Aceh Sultanate|Sultanato de Aceh|s
+Aghlabid Emirate|Émirat aghlabide|Aghlabid Emirate|Emirato aglabí|s
+Alwa|Royaume d’Alodie|Alodia|Reino de Alodia|s
+Anasazi|Anasazis (Pueblos)|Ancestral Puebloans|Anasazi|c
+Andean states and chiefdoms|Royaumes des Andes|Andean kingdoms|Reinos de los Andes|s
+Anglo-Saxons|Anglo-Saxons|Anglo-Saxons|Anglosajones|c
+Annam|Annam|||s
+Arawaks|Arawaks|||c
+Armorica|Armorique|Armorica|Armórica|s
+Broërec|Bretagne|Brittany|Bretaña|s
+Britany|Bretagne|Brittany|Bretaña|s
+Arran|Arran|||s
+Artsakh|Artsakh|||s
+Asturias|Royaume des Asturies|Kingdom of Asturias|Reino de Asturias|s
+Athabaskan|Athapascans|Athabaskans|Atabascanos|c
+Athabascan|Athapascans|Athabaskans|Atabascanos|c
+Aures|Royaume de l’Aurès|Kingdom of the Aurès|Reino del Aurés|s
+Avars|Avars|Avars|Ávaros|c
+Aymara kingdoms|Royaumes aymaras|Aymara kingdoms|Reinos aimaras|s
+Azandes|Azandés|Azande|Azande|c
+Balhae|Royaume de Balhae|Balhae|Reino de Balhae|s
+Parhae|Royaume de Balhae|Balhae|Reino de Balhae|s
+Baltic tribes|Peuples baltes|Baltic peoples|Pueblos bálticos|c
+Balts|Peuples baltes|Baltic peoples|Pueblos bálticos|c
+Barghawata|Barghawata|||s
+Bashkirs|Bachkirs|Bashkirs|Baskires|c
+Basques|Basques|Basques|Vascos|c
+Vasconia|Basques|Basques|Vascos|c
+Bedouins|Bédouins|Bedouins|Beduinos|c
+Bega|Bedjas|Beja|Beya|c
+Beja people|Bedjas|Beja|Beya|c
+Benin|Royaume du Bénin|Kingdom of Benin|Reino de Benín|s
+Beothuk|Béothuks|Beothuk|Beothuk|c
+Boethuk|Béothuks|Beothuk|Beothuk|c
+Beylik of Aydin|Beylicat d’Aydın|Beylik of Aydın|Beylicato de Aydın|s
+Bhutan|Bhoutan|Bhutan|Bután|s
+Blue Horde|Horde bleue|Blue Horde|Horda Azul|s
+Bosnia|Bosnie|Bosnia|Bosnia|s
+Bulgar Khanate|Khanat bulgare|Bulgar Khanate|Kanato búlgaro|s
+Danube Bulgars|Khanat bulgare|Bulgar Khanate|Kanato búlgaro|s
+Bulgars|Bulgares|Bulgars|Búlgaros|c
+Volga Bulgars|Bulgares de la Volga|Volga Bulgars|Búlgaros del Volga|s
+Burgandy|Bourgogne|Burgundy|Borgoña|s
+Buwayhid Emirates|Émirats bouyides|Buyid emirates|Emiratos buyíes|s
+Buyid Emirate|Émirats bouyides|Buyid emirates|Emiratos buyíes|s
+Buyid dynasty|Émirats bouyides|Buyid emirates|Emiratos buyíes|s
+Caloosahatchee culture|Culture Caloosahatchee|Caloosahatchee culture|Cultura Caloosahatchee|c
+Cantia|Kent|||s
+Kent|Kent|||s
+Castile|Castille|Castile|Castilla|s
+Castilla|Castille|Castile|Castilla|s
+Caucasian Albania|Albanie du Caucase|Caucasian Albania|Albania caucásica|s
+Chalukya Empire|Empire chalukya|Chalukya Empire|Imperio chalukya|s
+Chalukyas|Empire chalukya|Chalukya Empire|Imperio chalukya|s
+Western Chalukyas|Chalukya de l’Ouest|Western Chalukyas|Chalukya occidentales|s
+Champa|Royaume de Champa|Champa|Reino de Champa|s
+Champa City States|Royaume de Champa|Champa|Reino de Champa|s
+Chandellas|Chandella|Chandelas|Chandela|s
+Chauhans|Chauhan|Chauhans|Chauhan|s
+Chelmia|Chełm|||s
+Chen-La|Royaume de Chenla|Chenla|Reino de Chenla|s
+Cheras|Chera|Cheras|Chera|s
+Chimú Empire|Empire chimú|Chimú Empire|Imperio chimú|s
+Chuds|Tchoudes|Chuds|Chudes|c
+Chūzan|Chuzan (Okinawa)|||s
+Hokuzan|Hokuzan (Okinawa)|||s
+Nanzan|Nanzan (Okinawa)|||s
+Ciboney|Ciboneys|Ciboney|Ciboneyes|c
+Guanahatabeyes|Guanahatabeys|Guanahatabey|Guanahatabeyes|c
+Comté de Toulouse|Comté de Toulouse|County of Toulouse|Condado de Tolosa|s
+Corsica|Corse|Corsica|Córcega|s
+Croatia|Croatie|Croatia|Croacia|s
+Croatian kingdom|Croatie|Croatia|Croacia|s
+Cuman Khanates|Coumans (Kiptchaks)|Cumans (Kipchaks)|Cumanos (kipchaks)|c
+Cuman-Kipchak confederation|Coumans (Kiptchaks)|Cumans (Kipchaks)|Cumanos (kipchaks)|c
+Kimek-Kipchak khaganate|Kimeks et Kiptchaks|Kimeks and Kipchaks|Kimek y kipchaks|c
+Cushites|Couchites|Cushites|Cusitas|c
+Kushites|Couchites|Cushites|Cusitas|c
+Cyprus|Royaume de Chypre|Kingdom of Cyprus|Reino de Chipre|s
+Czechs|Tchèques|Czechs|Checos|c
+Danes|Danois|Danes|Daneses|c
+Denmark|Danemark|Denmark|Dinamarca|s
+Denmark-Norway|Danemark-Norvège|Denmark-Norway|Dinamarca-Noruega|s
+Derbent|Derbent|||s
+Duchy of Benevento|Duché de Bénévent|Duchy of Benevento|Ducado de Benevento|s
+Duchy of Swabia|Duché de Souabe|Duchy of Swabia|Ducado de Suabia|s
+Dumnonia|Dumnonia|||s
+Durdzuks|Dourdzouks|Durdzuks|Durdzuk|c
+Dvaravati|Royaume de Dvaravati|Dvaravati|Reino de Dvaravati|s
+East Getaes|Goths de l’Est (Östergötland)|East Geats|Gautas del este|c
+West Getaes|Goths de l’Ouest (Västergötland)|West Geats|Gautas del oeste|c
+East Java|Royaume de Java oriental|East Java|Java Oriental|s
+Emirate of Sicily|Émirat de Sicile|Emirate of Sicily|Emirato de Sicilia|s
+Emirate of Tiflis|Émirat de Tiflis|Emirate of Tbilisi|Emirato de Tiflis|s
+England|Angleterre|England|Inglaterra|s
+English territory|Terres anglaises|English lands|Tierras inglesas|s
+Essex|Essex|||s
+Ests|Estoniens|Estonians|Estonios|c
+Ethiopia|Éthiopie|Ethiopia|Etiopía|s
+Finns|Finnois|Finns|Fineses|c
+Suomi|Finnois|Finns|Fineses|c
+Frisians|Frisons|Frisians|Frisones|c
+Funan|Royaume de Funan|Funan|Reino de Funán|s
+Georgia|Géorgie|Georgia|Georgia|s
+Georgian Kingdom|Royaume de Géorgie|Kingdom of Georgia|Reino de Georgia|s
+Kingdom of Georgia|Royaume de Géorgie|Kingdom of Georgia|Reino de Georgia|s
+Goghtn|Goghtn|||s
+Goths|Goths|Goths|Godos|c
+Granada|Royaume de Grenade|Emirate of Granada|Reino nazarí de Granada|s
+Grand Duchy of Moscow|Grand-duché de Moscou|Grand Duchy of Moscow|Gran Ducado de Moscú|s
+Great Moravia|Grande-Moravie|Great Moravia|Gran Moravia|s
+Gurjara Pratihara|Empire Pratihara|Pratihara Empire|Imperio Pratihara|s
+Pratiharas|Empire Pratihara|Pratihara Empire|Imperio Pratihara|s
+Guta|Gotland|Gotland|Gotland|s
+Göktürks|Göktürks (Turcs célestes)|Göktürks|Köktürks|s
+Western Gokturk Khaganate|Göktürks occidentaux|Western Göktürks|Köktürks occidentales|s
+Hafsid Caliphate|Hafsides (Tunis)|Hafsids (Tunis)|Hafsíes (Túnez)|s
+Harapunchai|Royaume de Haripunchai|Hariphunchai|Reino de Haripunchai|s
+Haripunjaya|Royaume de Haripunchai|Hariphunchai|Reino de Haripunchai|s
+Hejaz|Hedjaz|Hejaz|Hiyaz|s
+Hindu Shahis|Hindu Shahi|||s
+Huns|Huns|Huns|Hunos|c
+Ibadites|Ibadites|Ibadis|Ibadíes|s
+Icelandic Commonwealth|Islande des Vikings|Icelandic Commonwealth|Mancomunidad Islandesa|s
+Idrisid Caliphate|Royaume idrisside (Fès)|Idrisid Morocco (Fez)|Reino idrisí (Fez)|s
+Ifat|Sultanat d’Ifat|Ifat Sultanate|Sultanato de Ifat|s
+Innu|Innus|Innu|Innu|c
+Irlanda|Irlande|Ireland|Irlanda|s
+Islamic city-states|Cités swahilies|Swahili city-states|Ciudades suajilis|s
+Kadambas|Kadamba|Kadambas|Kadamba|s
+Kakheti-Hereti|Kakhétie|Kakheti|Kajetia|s
+Kalinago|Kalinagos (Caraïbes)|Kalinago (Caribs)|Kalinago (caribes)|c
+Kamarupa|Kamarupa|||s
+Kanauj|Royaume de Kannauj|Kannauj|Reino de Kannauj|s
+Kanem|Royaume du Kanem|Kanem|Reino de Kanem|s
+Kara Khitai Khaganate|Khara-Khitans|Qara Khitai|Kara-Kitai|s
+Karakalpaks|Karakalpaks|||c
+Karelians|Caréliens|Karelians|Carelios|c
+Karkhanids|Qarakhanides|Karakhanids|Karajánidas|s
+Karluks|Karlouks|Karluks|Karlukos|c
+Kashmir and Ladakh|Cachemire et Ladakh|Kashmir and Ladakh|Cachemira y Ladakh|s
+Kingdom of Kashmir|Cachemire|Kashmir|Cachemira|s
+Kediri|Royaume de Kediri|Kediri|Reino de Kediri|s
+Khitans|Khitans|Khitans|Kitán|c
+Khundzi|Khounzakh|Khunzakh|Junzaj|s
+Khwarazmian dynasty|Empire du Khwarezm|Khwarazmian Empire|Imperio corasmio|s
+Kwarezm|Khwarezm|Khwarazm|Corasmia|s
+Kingdom of Kapisa|Royaume de Kapisa|Kapisa|Reino de Kapisa|s
+Kingdom of Norway|Royaume de Norvège|Kingdom of Norway|Reino de Noruega|s
+Norway|Norvège|Norway|Noruega|s
+Kingdom of Sind|Royaume du Sind|Kingdom of Sindh|Reino de Sind|s
+Sindh|Sind|Sindh|Sind|s
+Kingdom of Sukhotai|Royaume de Sukhothaï|Sukhothai Kingdom|Reino de Sukhothai|s
+Sukhothai|Royaume de Sukhothaï|Sukhothai Kingdom|Reino de Sukhothai|s
+Kingdom of Zunbil|Zunbils|||s
+Klachuris|Kalachuri|||s
+Korea|Corée|Korea|Corea|s
+Kryvichs|Krivitches|Krivichs|Kriviches|c
+Kurykans|Kurykans|||c
+Kushan Principalities|Principautés kouchanes|Kushan principalities|Principados kushán|s
+Lake Segozerskoye||||-
+Lake Vygozero||||-
+Lavo|Royaume de Lopburi|Lopburi Kingdom|Reino de Lopburi|s
+Lopburi Kingdom|Royaume de Lopburi|Lopburi Kingdom|Reino de Lopburi|s
+Leks|Lezghiens|Lezgins|Lezguinos|c
+León|León|||s
+Lithuania|Lituanie|Lithuania|Lituania|s
+Lombard duchies|Duchés lombards|Lombard duchies|Ducados lombardos|s
+Luva|Louba|Luba|Luba|s
+Luba|Royaume louba|Luba Kingdom|Reino Luba|s
+Lunda|Empire lunda|Lunda Empire|Imperio Lunda|s
+Madagascar|Madagascar|||s
+Magyars|Magyars|Magyars|Magiares|c
+Maitraka Kingdom|Royaume Maitraka|Maitraka Kingdom|Reino Maitraka|s
+Vallabhi|Royaume Maitraka|Maitraka Kingdom|Reino Maitraka|s
+Makkura|Royaume de Makurie|Makuria|Reino de Makuria|s
+Nobatia|Royaume de Nobatie|Nobatia|Reino de Nobacia|s
+Malagasy|Malgaches|Malagasy|Malgaches|c
+Mandes|Mandés|Mandé|Mandé|c
+Maori|Maoris|Māori|Maoríes|c
+Maoris|Maoris|Māori|Maoríes|c
+Māori|Maoris|Māori|Maoríes|c
+Mari|Maris|Mari|Maris|c
+Mataram|Royaume de Mataram|Mataram|Reino de Mataram|s
+Mercia|Mercie|Mercia|Mercia|s
+Merina Kingdom|Royaume merina|Merina Kingdom|Reino Merina|s
+Imerina|Royaume merina|Merina Kingdom|Reino Merina|s
+Merinides|Mérinides (Fès)|Marinids (Fez)|Benimerines (Fez)|s
+Mesoamerican city-states and chiefdoms|Cités de Méso-Amérique|Mesoamerican city-states|Ciudades de Mesoamérica|s
+Mixtec Empire|Mixtèques|Mixtecs|Mixtecas|s
+Mixtecs|Mixtèques|Mixtecs|Mixtecas|s
+Mogollon|Culture Mogollon|Mogollon culture|Cultura Mogollón|c
+Moldova|Moldavie|Moldavia|Moldavia|s
+Mon States|Royaumes môns|Mon kingdoms|Reinos mon|s
+Mon state|Royaumes môns|Mon kingdoms|Reinos mon|s
+Mongols|Mongols|Mongols|Mongoles|c
+Moravians|Moraves|Moravians|Moravos|c
+Mordvinians|Mordves|Mordvins|Mordvinos|c
+Morocco|Maroc|Morocco|Marruecos|s
+Multan|Émirat de Multan|Emirate of Multan|Emirato de Multán|s
+Nan Chao|Royaume de Nanzhao|Nanzhao|Reino de Nanzhao|s
+Nan-Zhao|Royaume de Nanzhao|Nanzhao|Reino de Nanzhao|s
+Navarre|Navarre|Navarre|Navarra|s
+Nepal|Népal|Nepal|Nepal|s
+Neustria|Neustrie|Neustria|Neustria|s
+Northumbria|Northumbrie|Northumbria|Northumbria|s
+Novgorod|République de Novgorod|Novgorod Republic|República de Nóvgorod|s
+Principality of Novgorod|République de Novgorod|Novgorod Republic|República de Nóvgorod|s
+Principality of Galicia-Volhynia|Galicie-Volhynie|Galicia-Volhynia|Galitzia-Volinia|s
+Principality of Kyiv|Principauté de Kiev|Principality of Kyiv|Principado de Kiev|s
+Principality of Polotsk|Principauté de Polotsk|Principality of Polotsk|Principado de Pólotsk|s
+Principality of Vladimir-Suzdal|Vladimir-Souzdal|Vladimir-Suzdal|Vladímir-Súzdal|s
+Other Rus Principalities|Autres principautés russes|Other Rus’ principalities|Otros principados rusos|s
+Ryazan|Principauté de Riazan|Ryazan|Principado de Riazán|s
+Novgorod-Seversky|Novgorod-Severski|Novhorod-Siverskyi|Nóvgorod-Síverski|s
+Principality of Wallachia|Valachie|Wallachia|Valaquia|s
+Oghuz|Oghouzes|Oghuz Turks|Oguz|c
+Oghuz Turks|Oghouzes|Oghuz Turks|Oguz|c
+Orissa|Orissa|Odisha|Orissa|s
+Palas|Empire Pala|Pala Empire|Imperio Pala|s
+Pallava|Royaume Pallava|Pallava kingdom|Reino Pallava|s
+Pallava state|Royaume Pallava|Pallava kingdom|Reino Pallava|s
+Pallavas|Royaume Pallava|Pallava kingdom|Reino Pallava|s
+Pandya state|Royaume Pandya|Pandya kingdom|Reino Pandya|s
+Pandyas|Royaume Pandya|Pandya kingdom|Reino Pandya|s
+Papal States|États pontificaux|Papal States|Estados Pontificios|s
+Paramas|Paramara|||s
+Pechenegs|Petchénègues|Pechenegs|Pechenegos|c
+Peshemegs|Petchénègues|Pechenegs|Pechenegos|c
+Permians|Permiens|Permians|Permios|c
+Picts|Pictes|Picts|Pictos|c
+Polanes|Polanes|Polans|Polanos|c
+Polyanians|Polianes|Eastern Polans|Polianos|c
+Severians|Sévérianes|Severians|Severianos|c
+Polynesians|Polynésiens|Polynesians|Polinesios|c
+Tuʻi Tonga Empire|Empire des Tonga|Tuʻi Tonga Empire|Imperio Tu’i Tonga|s
+Pomerania|Poméranie|Pomerania|Pomerania|s
+Proto-Slavs|Slaves|Slavs|Eslavos|c
+Slavic tribes|Slaves|Slavs|Eslavos|c
+Slavonic tribes|Slaves|Slavs|Eslavos|c
+Slavs|Slaves|Slavs|Eslavos|c
+Pyu state|Cités pyu|Pyu city-states|Ciudades pyu|s
+Rajput Clans and Small States|Royaumes rajputs|Rajput kingdoms|Reinos rajput|s
+Rajput kingdoms|Royaumes rajputs|Rajput kingdoms|Reinos rajput|s
+Rajputana|Royaumes rajputs|Rajput kingdoms|Reinos rajput|s
+Rajputs|Royaumes rajputs|Rajput kingdoms|Reinos rajput|s
+Rashtrakuta|Empire Rashtrakuta|Rashtrakuta Empire|Imperio Rashtrakuta|s
+Rashtrakuta state|Empire Rashtrakuta|Rashtrakuta Empire|Imperio Rashtrakuta|s
+Raška|Serbie (Rascie)|Serbia (Raška)|Serbia (Rascia)|s
+Serbia|Serbie|Serbia|Serbia|s
+Rus' Khaganate|Premiers Russes (Varègues)|Rus’ Khaganate|Kaganato de Rus|s
+Sabirs|Sabires|Sabirs|Sabiros|c
+Saffarids|Émirat saffaride|Saffarid Emirate|Emirato safárida|s
+Samanid Empire|Empire samanide|Samanid Empire|Imperio samánida|s
+Samoyèdes|Samoyèdes|Samoyeds|Samoyedos|c
+Sardinia|Sardaigne|Sardinia|Cerdeña|s
+Sasanian dependencies|Alliés des Sassanides|Sasanian dependencies|Dependencias sasánidas|s
+Saxons|Saxons|Saxons|Sajones|c
+Scotland|Écosse|Scotland|Escocia|s
+Scots|Scots|Scots|Escotos|c
+Seljuk Caliphate|Sultanat de Roum (Seldjoukides)|Sultanate of Rum (Seljuks)|Sultanato de Rum (selyúcidas)|s
+Senas|Royaume Sena|Sena kingdom|Reino Sena|s
+Shaskanka|Royaume de Gauda|Gauda Kingdom|Reino de Gauda|s
+Shirvan|Shirvan|Shirvan|Shirván|s
+Shoa|Sultanat du Choa|Sultanate of Shewa|Sultanato de Shewa|s
+Shuar|Shuars|Shuar|Shuar|c
+Sicily|Royaume de Sicile|Kingdom of Sicily|Reino de Sicilia|s
+Solankis|Solanki|||s
+Somvamsis|Somavamshi|||s
+Soomra Emirate|Émirat Soomra|Soomra Emirate|Emirato Soomra|s
+Suebi|Royaume suève|Suebi|Reino suevo|s
+Sweden|Suède|Sweden|Suecia|s
+Syunik|Siounie|Syunik|Syunik|s
+Taino|Taïnos|Taíno|Taínos|c
+Taiwanese Tribes|Peuples de Taïwan|Peoples of Taiwan|Pueblos de Taiwán|c
+Takrur|Royaume du Tekrour|Takrur|Reino de Tekrur|s
+Tekrur|Royaume du Tekrour|Takrur|Reino de Tekrur|s
+Tashir|Tachir|Tashir|Tashir|s
+Teutonic Knights|Chevaliers teutoniques|Teutonic Order|Orden Teutónica|s
+Tiahuanaco Empire|Empire de Tiwanaku|Tiwanaku Empire|Imperio Tiahuanaco|s
+Tibet|Tibet|Tibet|Tíbet|s
+Toltec Empire|Toltèques|Toltecs|Toltecas|s
+Touareg|Touaregs|Tuareg|Tuaregs|c
+Tuareg Nomadic Tribes|Touaregs|Tuareg|Tuaregs|c
+Tuaregs|Touaregs|Tuareg|Tuaregs|c
+Trebizond|Empire de Trébizonde|Empire of Trebizond|Imperio de Trebisonda|s
+Tupis|Tupis|Tupi|Tupíes|c
+Turingians|Thuringiens|Thuringians|Turingios|c
+Uyghurs|Ouïghours|Uyghurs|Uigures|s
+Vakataka|Royaume Vakataka|Vakataka kingdom|Reino Vakataka|s
+Vandals|Royaume vandale|Vandal Kingdom|Reino vándalo|s
+Vazimba|Vazimbas|Vazimba|Vazimba|c
+Vengi|Vengi|||s
+Venice|République de Venise|Republic of Venice|República de Venecia|s
+Venetia|République de Venise|Republic of Venice|República de Venecia|s
+Veps|Vepses|Veps|Vepsios|c
+Veracruz civilization|Culture de Veracruz|Veracruz culture|Cultura de Veracruz|c
+Vishnu-Kundins|Vishnukundina|||s
+Warsenis|Ouarsenis|Ouarsenis|Ouarsenis|s
+Welsh|Gallois|Welsh|Galeses|s
+Wessex|Wessex|||s
+Western Gangas|Ganga de l’Ouest|Western Gangas|Ganga occidentales|s
+White Horde|Horde blanche|White Horde|Horda Blanca|s
+Yemen|Yémen|Yemen|Yemen|s
+minor Hindu and Buddhist kingdoms|Petits royaumes d’Insulinde|Small kingdoms of the Malay Archipelago|Pequeños reinos de Insulindia|s
+minor Hindu and Buddhist states|Petits royaumes d’Insulinde|Small kingdoms of the Malay Archipelago|Pequeños reinos de Insulindia|s
+minor Hindu kingdoms|Petits royaumes hindous|Small Hindu kingdoms|Pequeños reinos hindúes|s
+minor states under Indian influence|Royaumes sous influence indienne|Kingdoms under Indian influence|Reinos bajo influencia india|s
+Banas|Banas|||s
+Afghanistan|Afghanistan|Afghanistan|Afganistán|s
+Air|Sultanat de l’Aïr|Sultanate of Aïr|Sultanato de Aïr|s
+Algiers|Alger (régence)|Regency of Algiers|Regencia de Argel|s
+Tunis|Tunis (régence)|Regency of Tunis|Regencia de Túnez|s
+Tripolitania|Tripoli (régence)|Regency of Tripoli|Regencia de Trípoli|s
+Anhalt|Anhalt|||s
+Asante|Empire ashanti|Ashanti Empire|Imperio ashanti|s
+Astrakhan Khanate|Khanat d’Astrakhan|Astrakhan Khanate|Kanato de Astracán|s
+Austrian Netherlands|Pays-Bas autrichiens|Austrian Netherlands|Países Bajos austríacos|s
+Habsburg Netherlands|Pays-Bas des Habsbourg|Habsburg Netherlands|Países Bajos de los Habsburgo|s
+Ava|Royaume d’Ava (Birmanie)|Ava Kingdom (Burma)|Reino de Ava (Birmania)|s
+Burma|Birmanie|Burma|Birmania|s
+Awsa|Sultanat d’Aoussa|Aussa Sultanate|Sultanato de Aussa|s
+Baden|Bade|Baden|Baden|s
+Bagirmi|Royaume du Baguirmi|Bagirmi|Reino de Baguirmi|s
+Bavaria|Bavière|Bavaria|Baviera|s
+Brandenburg|Brandebourg|Brandenburg|Brandeburgo|s
+British American colonies|Treize Colonies|Thirteen Colonies|Trece Colonias|s
+British Guiana|Guyane britannique|British Guiana|Guayana Británica|s
+Bukara Khanate|Khanat de Boukhara|Khanate of Bukhara|Kanato de Bujará|s
+Bokhara Khanate|Khanat de Boukhara|Khanate of Bukhara|Kanato de Bujará|s
+Khiva Khanate|Khanat de Khiva|Khanate of Khiva|Kanato de Jiva|s
+Kazan Khanate|Khanat de Kazan|Khanate of Kazan|Kanato de Kazán|s
+Quazaq Khanate|Khanat kazakh|Kazakh Khanate|Kanato kazajo|s
+Nogai Horde|Horde nogaï|Nogai Horde|Horda de Nogai|s
+central Asian khanates|Peuples de Sibérie|Siberian peoples|Pueblos de Siberia|c
+Turan|Khanats d’Asie centrale|Central Asian khanates|Kanatos de Asia Central|s
+Cape Colony|Colonie du Cap|Cape Colony|Colonia del Cabo|s
+Carnatic|Carnatic|Carnatic|Carnático|s
+Cuba (Spain)|Cuba|||s
+Dahomey|Royaume du Dahomey|Dahomey|Reino de Dahomey|s
+Darfur|Sultanat du Darfour|Sultanate of Darfur|Sultanato de Darfur|s
+Dutch Brazil|Brésil hollandais|Dutch Brazil|Brasil neerlandés|s
+Dutch East Indies|Indes néerlandaises|Dutch East Indies|Indias Orientales Neerlandesas|s
+Netherlands Indies|Indes néerlandaises|Dutch East Indies|Indias Orientales Neerlandesas|s
+Dutch Republic|Provinces-Unies|Dutch Republic|Provincias Unidas|s
+Dutch settlements||||-
+England and Ireland||||-
+Finnmark||||-
+Florence|Florence|Florence|Florencia|s
+Florida|Floride|Florida|Florida|s
+Florida (Spain)|Floride espagnole|Spanish Florida|Florida española|s
+Franche-Comté|Franche-Comté|Franche-Comté|Franco Condado|s
+Genoa|République de Gênes|Republic of Genoa|República de Génova|s
+Gharra||||-
+Golconda|Sultanat de Golconde|Golconda|Sultanato de Golconda|s
+Guyana (Netherlands)|Guyane néerlandaise|Dutch Guiana|Guayana Neerlandesa|s
+Dutch Guiana|Guyane néerlandaise|Dutch Guiana|Guayana Neerlandesa|s
+Dutch Guinea|Nouvelle-Guinée néerlandaise|Dutch New Guinea|Nueva Guinea Neerlandesa|s
+Hanover|Hanovre|Hanover|Hannover|s
+Hispaniola (Spain)|Hispaniola|Hispaniola|La Española|s
+Holstein|Holstein|||s
+Huron|Hurons|Huron|Hurones|c
+Illinois|Illinois|Illinois|Illinois|c
+Iroquois|Iroquois|Iroquois|Iroqueses|c
+Islamic and Hindu states|États musulmans et hindous|Muslim and Hindu states|Estados musulmanes e hindúes|s
+Islamic states|États musulmans|Muslim states|Estados musulmanes|s
+Kaarta|Royaume bambara du Kaarta|Kaarta|Reino bambara de Kaarta|s
+Segu|Royaume bambara de Ségou|Segou Empire|Reino bambara de Segú|s
+Kingdom of Ireland|Royaume d’Irlande|Kingdom of Ireland|Reino de Irlanda|s
+Kingdom of Sardinia|Royaume de Sardaigne|Kingdom of Sardinia|Reino de Cerdeña|s
+Sardinia-Piedmont|Piémont-Sardaigne|Piedmont-Sardinia|Piamonte-Cerdeña|s
+Kingdom of the Two Sicilies|Royaume des Deux-Siciles|Kingdom of the Two Sicilies|Reino de las Dos Sicilias|s
+Naples|Royaume de Naples|Kingdom of Naples|Reino de Nápoles|s
+Kong Empire|Empire de Kong|Kong Empire|Imperio de Kong|s
+Lahore|Lahore|||s
+Lan Na|Royaume de Lanna|Lan Na|Reino de Lanna|s
+Laotian states|Royaumes du Laos|Lao kingdoms|Reinos de Laos|s
+Lombardy|Lombardie|Lombardy|Lombardía|s
+Lozi|Royaume lozi|Lozi Kingdom|Reino Lozi|s
+Barotse|Royaume lozi|Lozi Kingdom|Reino Lozi|s
+Luisiana|Louisiane|Louisiana|Luisiana|s
+Luxembourg|Luxembourg|Luxembourg|Luxemburgo|s
+Lübeck|Lübeck|Lübeck|Lubeca|s
+Mahra|Sultanat de Mahra|Mahra Sultanate|Sultanato de Mahra|s
+Maratha|Empire marathe|Maratha Empire|Imperio maratha|s
+Mecklenburg-Schwerin|Mecklembourg-Schwerin|Mecklenburg-Schwerin|Mecklemburgo-Schwerin|s
+Mecklenburg-Strelitz|Mecklembourg-Strelitz|Mecklenburg-Strelitz|Mecklemburgo-Strelitz|s
+Milan|Duché de Milan|Duchy of Milan|Ducado de Milán|s
+Milano (Austria)|Milan (Autriche)|Milan (Austria)|Milán (Austria)|s
+Ming Chinese Empire|Empire Ming|Ming Empire|Imperio Ming|s
+Modena|Modène|Modena|Módena|s
+Montagnais Innu|Innus (Montagnais)|Innu (Montagnais)|Innu (montañeses)|c
+Naskapi Innu|Naskapis|Naskapi|Naskapi|c
+Montenegro|Monténégro|Montenegro|Montenegro|s
+Mysore|Royaume de Mysore|Kingdom of Mysore|Reino de Mysore|s
+Mysore (Indian princely state)|Royaume de Mysore|Kingdom of Mysore|Reino de Mysore|s
+Navaho|Navajos|Navajo|Navajos|c
+Navajo|Navajos|Navajo|Navajos|c
+Apache|Apaches|Apache|Apaches|c
+Comanche|Comanches|Comanche|Comanches|c
+Cherokee|Cherokees|Cherokee|Cheroquis|c
+Teton|Sioux Lakotas|Lakota Sioux|Siux lakotas|c
+Yankontai|Sioux Yanktonais|Yanktonai Sioux|Siux yanktonai|c
+Crow|Crows|Crow|Crow|c
+Blackfoot|Pieds-Noirs (Blackfoot)|Blackfoot|Pies negros|c
+Nejd|Nedjd|Nejd|Néyed|s
+Arabia (Nejd)|Nedjd|Nejd|Néyed|s
+New France|Nouvelle-France|New France|Nueva Francia|s
+Oldenburg|Oldenbourg|Oldenburg|Oldemburgo|s
+Oman|Oman|Oman|Omán|s
+Muscat and Oman|Mascate et Oman|Muscat and Oman|Mascate y Omán|s
+Trucial Oman|États de la Trêve|Trucial States|Estados de la Tregua|s
+Oromo|Oromos|Oromo|Oromo|c
+Parma|Duché de Parme|Duchy of Parma|Ducado de Parma|s
+Portuguese Brazil|Brésil portugais|Portuguese Brazil|Brasil portugués|s
+Viceroyalty of Brazil|Brésil portugais|Portuguese Brazil|Brasil portugués|s
+Post-Ming Warlords|Chine du Sud, après les Ming|Southern Ming|Ming del Sur|s
+Quebec|Québec|Quebec|Quebec|s
+Republic of the Seven Zenden|Valais|Valais|Valais|s
+Rift Valley States|Royaumes des Grands Lacs|Great Lakes kingdoms|Reinos de los Grandes Lagos|s
+Rozwi|Empire rozwi|Rozvi Empire|Imperio Rozwi|s
+Rupert's Land|Terre de Rupert|Rupert’s Land|Tierra de Rupert|s
+Savoy|Duché de Savoie|Duchy of Savoy|Ducado de Saboya|s
+Saxony|Saxe|Saxony|Sajonia|s
+Senegal|Sénégal|Senegal|Senegal|s
+Shan states|États shan|Shan states|Estados shan|s
+Thuringia|Thuringe|Thuringia|Turingia|s
+Tuscany|Toscane|Tuscany|Toscana|s
+Viceroyalty of New Granada|Nouvelle-Grenade|New Granada|Nueva Granada|s
+Viceroyalty of New Spain|Nouvelle-Espagne|New Spain|Nueva España|s
+Viceroyalty of Peru|Vice-royauté du Pérou|Viceroyalty of Peru|Virreinato del Perú|s
+Viceroyalty of the Río de la Plata|Río de la Plata|||s
+Wadai|Royaume du Ouaddaï|Wadai|Reino de Uadai|s
+Wadai Empire|Royaume du Ouaddaï|Wadai|Reino de Uadai|s
+Watassid Morocco|Royaume du Maroc|Kingdom of Morocco|Reino de Marruecos|s
+Württemberg|Wurtemberg|Württemberg|Wurtemberg|s
+Zanzibar|Zanzibar|||s
+Sultanate of Zanzibar|Zanzibar|||s
+Zulu|Royaume zoulou|Zulu Kingdom|Reino zulú|s
+Mapuche|Mapuches|Mapuche|Mapuches|c
+Chukchi|Tchouktches|Chukchi|Chukchis|c
+Koryaks|Koriaks|Koryaks|Koriakos|c
+Itelmen|Itelmènes|Itelmens|Itelmenos|c
+Yukagir|Youkaguirs|Yukaghir|Yukaguiros|c
+Khanty|Khantys|Khanty|Janty|c
+Komi|Komis|Komi|Komi|c
+Nenets|Nénètses|Nenets|Nenets|c
+Enets|Énètses|Enets|Enets|c
+Nganasan|Nganassanes|Nganasan|Nganasan|c
+Acadian Peninsula (UK)|Acadie|Acadia|Acadia|s
+Algeria (FR)|Algérie française|French Algeria|Argelia francesa|s
+Algeria (France)|Algérie française|French Algeria|Argelia francesa|s
+Algeria|Algérie française|French Algeria|Argelia francesa|s
+Anglo-Egyptian Sudan|Soudan anglo-égyptien|Anglo-Egyptian Sudan|Sudán anglo-egipcio|s
+Angola|Angola portugais|Portuguese Angola|Angola portuguesa|s
+Angola (Portugal)|Angola portugais|Portuguese Angola|Angola portuguesa|s
+Mozambique|Mozambique portugais|Portuguese Mozambique|Mozambique portugués|s
+Mozambique (Portugal)|Mozambique portugais|Portuguese Mozambique|Mozambique portugués|s
+Portuguese East Africa|Mozambique portugais|Portuguese Mozambique|Mozambique portugués|s
+Arabia|Arabie|Arabia|Arabia|c
+Assam|Assam|||s
+Austria|Autriche|Austria|Austria|-
+Bahawalpur|Bahawalpur|||s
+Batavian Republic|République batave|Batavian Republic|República Bátava|s
+Belgian Congo|Congo belge|Belgian Congo|Congo Belga|s
+Zaire (Belgium)|Congo belge|Belgian Congo|Congo Belga|s
+Borgu States|Royaumes du Borgou|Borgu kingdoms|Reinos de Borgu|s
+Bosnia and Herzegovina|Bosnie-Herzégovine|Bosnia and Herzegovina|Bosnia y Herzegovina|s
+Bosnia-Herzegovina|Bosnie-Herzégovine|Bosnia and Herzegovina|Bosnia y Herzegovina|s
+British East Africa|Afrique orientale britannique|British East Africa|África Oriental Británica|s
+British East India Company|Compagnie des Indes orientales|East India Company|Compañía de las Indias Orientales|s
+British Protectorate|Protectorat britannique|British protectorate|Protectorado británico|s
+British Raj|Inde britannique|British India|India británica|s
+British Somaliland|Somalie britannique|British Somaliland|Somalia Británica|s
+Buganda|Royaume du Buganda|Buganda|Reino de Buganda|s
+Bunyoro|Royaume du Bunyoro|Bunyoro|Reino de Bunyoro|s
+Nkore|Royaume d’Ankole|Ankole|Reino de Ankole|s
+Bundelkhand|Bundelkhand|||s
+Bulgaria|Bulgarie|Bulgaria|Bulgaria|s
+Ceylon|Ceylan|Ceylon|Ceilán|s
+Ceylon (Dutch)|Ceylan hollandais|Dutch Ceylon|Ceilán neerlandés|s
+Circars|Circars du Nord|Northern Circars|Circars del Norte|s
+Cochin China|Cochinchine|Cochinchina|Cochinchina|s
+Tonkin|Tonkin|Tonkin|Tonkín|s
+Congo (France)|Congo français|French Congo|Congo francés|s
+Cyraneica (UK Lybia)|Cyrénaïque britannique|British Cyrenaica|Cirenaica británica|s
+Cyrenaica|Cyrénaïque|Cyrenaica|Cirenaica|s
+Tripolitana (UK Lybia)|Tripolitaine britannique|British Tripolitania|Tripolitania británica|s
+Fezzan (Frech Lybia)|Fezzan français|French Fezzan|Fezán francés|s
+Dendi Kingdom|Royaume du Dendi|Dendi Kingdom|Reino de Dendi|s
+Dominion of Newfoundland|Terre-Neuve|Newfoundland|Terranova|s
+East Prussia|Prusse-Orientale|East Prussia|Prusia Oriental|s
+Electoral Hesse|Hesse-Cassel|Hesse-Kassel|Hesse-Kassel|s
+Grand Duchy of Hesse|Hesse|Hesse|Hesse|s
+Emirate of Bin Shal'an||||-
+Eritrea|Érythrée|Eritrea|Eritrea|s
+Eritrea (Italy)|Érythrée italienne|Italian Eritrea|Eritrea italiana|s
+Ethiopia (Italy)|Éthiopie occupée par l’Italie|Italian-occupied Ethiopia|Etiopía ocupada por Italia|s
+Fante|Fantes|Fante|Fante|s
+Far Eastern SSR|République d’Extrême-Orient|Far Eastern Republic|República del Lejano Oriente|s
+South Russia|Russie du Sud (Blancs)|South Russia (Whites)|Sur de Rusia (Blancos)|s
+White Russia|Biélorussie|Belarus|Bielorrusia|s
+First Samori Empire|Empire de Samori Touré|Samori Touré’s empire|Imperio de Samory Touré|s
+Second Samori Empire|Empire de Samori Touré|Samori Touré’s empire|Imperio de Samory Touré|s
+Wassoulou Empire|Empire de Samori Touré|Samori Touré’s empire|Imperio de Samory Touré|s
+French Cameroons|Cameroun français|French Cameroon|Camerún francés|s
+Southern Cameroon|Cameroun britannique|British Cameroon|Camerún británico|s
+Kamerun|Cameroun allemand|German Cameroon|Camerún alemán|s
+French Equatorial Africa|Afrique-Équatoriale française|French Equatorial Africa|África Ecuatorial Francesa|s
+French Guiana|Guyane française|French Guiana|Guayana Francesa|s
+French Indo-China|Indochine française|French Indochina|Indochina francesa|s
+French Indochina|Indochine française|French Indochina|Indochina francesa|s
+French West Africa|Afrique-Occidentale française|French West Africa|África Occidental Francesa|s
+Futa Jalon|Fouta-Djalon|Futa Jallon|Futa Yallon|s
+Futa Toro|Fouta-Toro|Futa Toro|Futa Toro|s
+German E. Africa (Tanganyika)|Afrique orientale allemande|German East Africa|África Oriental Alemana|s
+German South-West Africa|Sud-Ouest africain allemand|German South West Africa|África del Sudoeste Alemana|s
+Germany (France)|Allemagne, zone française|Germany, French zone|Alemania, zona francesa|s
+Germany (Soviet)|Allemagne, zone soviétique|Germany, Soviet zone|Alemania, zona soviética|s
+Germany (UK)|Allemagne, zone britannique|Germany, British zone|Alemania, zona británica|s
+Germany (USA)|Allemagne, zone américaine|Germany, American zone|Alemania, zona estadounidense|s
+Gold Coast|Côte-de-l’Or|Gold Coast|Costa de Oro|s
+Grand Duchy of Finland|Grand-duché de Finlande|Grand Duchy of Finland|Gran Ducado de Finlandia|s
+Griqualand West|Griqualand|||s
+Hail|Émirat de Haïl|Emirate of Ha’il|Emirato de Hail|s
+Harer (Egypt)|Harar (Égypte)|Harar (Egypt)|Harar (Egipto)|s
+Helvetic Republic|République helvétique|Helvetic Republic|República Helvética|s
+Ibadan|Ibadan|||s
+Italian Somaliland|Somalie italienne|Italian Somaliland|Somalia italiana|s
+Japan (USA)|Japon occupé par les États-Unis|US-occupied Japan|Japón ocupado por EE. UU.|s
+Korea (USA)|Corée, zone américaine|Korea, US zone|Corea, zona estadounidense|s
+Korea (USSR)|Corée, zone soviétique|Korea, Soviet zone|Corea, zona soviética|s
+Kazembe|Royaume de Kazembe|Kazembe|Reino de Kazembe|s
+Kuba|Royaume kuba|Kuba Kingdom|Reino Kuba|s
+Libya (IT)|Libye italienne|Italian Libya|Libia italiana|s
+Madagascar (France)|Madagascar français|French Madagascar|Madagascar francés|s
+Manchuria|Mandchourie|Manchuria|Manchuria|s
+Mesopotamia (GB)|Mésopotamie britannique|British Mesopotamia|Mesopotamia británica|s
+Mirambo Unyanyembe Ukimbu|Royaume de Mirambo|Mirambo’s kingdom|Reino de Mirambo|s
+Morocco (France)|Maroc français|French Morocco|Marruecos francés|s
+Spanish Morocco|Maroc espagnol|Spanish Morocco|Marruecos español|s
+Spanish Sahara|Sahara espagnol|Spanish Sahara|Sahara español|s
+Rio De Oro|Sahara espagnol|Spanish Sahara|Sahara español|s
+Spanish Guinea|Guinée espagnole|Spanish Guinea|Guinea Española|s
+Western Sahara|Sahara occidental|Western Sahara|Sahara Occidental|s
+Natal|Natal|||s
+Nassau|Nassau|||s
+Ndebele|Royaume ndébélé|Ndebele Kingdom|Reino ndebele|s
+New South Wales|Nouvelle-Galles du Sud|New South Wales|Nueva Gales del Sur|s
+New South Wales (UK)|Nouvelle-Galles du Sud|New South Wales|Nueva Gales del Sur|s
+Northern Territory (UK)|Territoire du Nord|Northern Territory|Territorio del Norte|s
+Queensland (UK)|Queensland|||s
+South Australia (UK)|Australie-Méridionale|South Australia|Australia Meridional|s
+Victoria (UK)|Victoria|||s
+Western Australia (UK)|Australie-Occidentale|Western Australia|Australia Occidental|s
+Nizam's Dominions|Hyderabad (Nizam)|Hyderabad (Nizam)|Hyderabad (nizam)|s
+Northern Rhodesia|Rhodésie du Nord|Northern Rhodesia|Rodesia del Norte|s
+Southern Rhodesia|Rhodésie du Sud|Southern Rhodesia|Rodesia del Sur|s
+Rhodesia|Rhodésie|Rhodesia|Rodesia|s
+Nyasaland|Nyassaland|Nyasaland|Nyasalandia|s
+Orange Free State|État libre d’Orange|Orange Free State|Estado Libre de Orange|s
+Transvaal|Transvaal|||s
+Oudh|Royaume d’Aoudh|Oudh|Reino de Oudh|s
+Palatinate|Palatinat|Palatinate|Palatinado|s
+Rabih az-Zubayr|Empire de Rabah|Rabih az-Zubayr’s empire|Imperio de Rabih|s
+Republic of Kraków|Cracovie (ville libre)|Free City of Kraków|Ciudad Libre de Cracovia|s
+Saar Protectorate|Sarre|Saar|Sarre|s
+Sakhalin (RU)|Sakhaline|Sakhalin|Sajalín|s
+Schleswig|Schleswig|||s
+Senegal (FR)|Sénégal français|French Senegal|Senegal francés|s
+Sikhs|Empire sikh|Sikh Empire|Imperio sij|s
+Slovakia|Slovaquie|Slovakia|Eslovaquia|-
+Somalia|Somalie|Somalia|Somalia|s
+Sultanate of Damagaram|Sultanat de Zinder|Sultanate of Damagaram|Sultanato de Damagaram|s
+Sultanate of Utetera|Royaume de Tippo Tip|Tippu Tip’s state|Estado de Tippu Tip|s
+Swabia|Souabe|Swabia|Suabia|s
+Sweden–Norway|Suède-Norvège|Sweden-Norway|Suecia-Noruega|s
+Syria (France)|Syrie et Liban français|French Syria and Lebanon|Siria y Líbano franceses|s
+Togoland|Togo allemand|German Togoland|Togo alemán|s
+Tukular Caliphate|Empire toucouleur|Toucouleur Empire|Imperio tucoror|s
+Turkish Cypriot-administered area|Chypre du Nord|Northern Cyprus|Chipre del Norte|s
+Uganda|Ouganda britannique|British Uganda|Uganda británica|s
+Kenya|Kenya britannique|British Kenya|Kenia británica|s
+Nigeria|Nigeria britannique|British Nigeria|Nigeria británica|s
+Tunisia|Tunisie française|French Tunisia|Túnez francés|s
+United Provinces of the Río de la Plata|Provinces-Unies du Río de la Plata|United Provinces of the Río de la Plata|Provincias Unidas del Río de la Plata|s
+Xinjiang|Xinjiang|||s
+Yeke|Royaume yeke|Yeke Kingdom|Reino Yeke|s
+Yemen (UK)|Aden (britannique)|Aden (British)|Adén (británico)|s
+Greenland|Groenland|Greenland|Groenlandia|s
+Iceland|Islande|Iceland|Islandia|s
+Korea, Democratic People's Republic of||||-
+Korea, Republic of||||-
+Tanzania, United Republic of||||-
+Hopi|Hopis|Hopi|Hopis|c
+Cheyenne|Cheyennes|Cheyenne|Cheyenes|c
+Dënéndeh|Dénés|Dene|Dené|c
+Denendeh (Dënësųłinë́ Nëné)|Chipewyans|Chipewyan|Chipewyan|c
+T'atsaot'ine|Dénés|Dene|Dené|c
+Akaitcho||||-
+Inuit|Inuits|Inuit|Inuit|c
+Inupiat|Inupiats|Iñupiat|Iñupiat|c
+Inupiaq|Inupiats|Iñupiat|Iñupiat|c
+Michif Piyii (Métis)||||-
+NWT Métis Nation||||-
+Sahtu Dene and Metis||||-
+Nunavik||||-
+Inuvialuit|Inuvialuits|Inuvialuit|Inuvialuit|c
+Očhéthi Šakówiŋ|Sioux|Sioux|Siux|c
+Cree|Cris|Cree|Cree|c
+Anishinabewaki ᐊᓂᔑᓈᐯᐗᑭ|Ojibwés|Ojibwe|Ojibwa|c
+Obiwa|Ojibwés|Ojibwe|Ojibwa|c
+Tekohá (Guarani)|Guaranis|Guaraní|Guaraníes|c
+Tekohá (Ñandeva - Avá Guaraní)|Guaranis|Guaraní|Guaraníes|c
+Emirate of the White Sheep Turks|Moutons blancs (Turkmènes)|White Sheep Turkomans|Ovejas Blancas (turcomanos)|s
+Malaysian Islamic states|Sultanats malais|Malay sultanates|Sultanatos malayos|s
+Oirat Confederation|Confédération oïrate|Oirat Confederation|Confederación oirate|s
+Wallmapu (Mapuche)|Mapuches|Mapuche|Mapuches|c
+𐓏𐒰𐓓𐒰𐓓𐒷  𐒼𐓂𐓊𐒻  𐓆𐒻𐒿𐒷  𐓀𐒰^𐓓𐒰^(Osage)|Osages|Osage|Osage|c
+Khanate of Sibir|Khanat de Sibir|Khanate of Sibir|Kanato de Sibir|s
+Günün a atük (Günün a küna)|Tehuelches du Nord|Northern Tehuelche|Tehuelches del norte|c
+Aónikenk (Tehuelche)|Tehuelches|Tehuelche|Tehuelches|c
+Nitassinan (Innu)|Innus|Innu|Innu|c
+NunatuKavut||||-
+Quechua|Quechuas|Quechua|Quechuas|c
+Burmese kingdoms|Royaumes birmans|Burmese kingdoms|Reinos birmanos|s
+Rajastan|Royaumes rajputs|Rajput kingdoms|Reinos rajput|s
+Zayyanid Caliphate|Abdelwadides (Tlemcen)|Zayyanids (Tlemcen)|Ziyánidas (Tremecén)|s
+Sind|Sind|Sindh|Sind|s
+Apsaalooké (Crow)|Crows|Crow|Crow|c
+Papua New Guinea|Papous|Papuans|Papúes|c
+ᏣᎳᎫᏪᏘᏱ Tsalaguwetiyi (Cherokee, East)|Cherokees|Cherokee|Cheroquis|c
+Shawandasse Tula (Shawanwaki/Shawnee)|Shawnees|Shawnee|Shawnee|c
+Wabanaki (Dawnland Confederacy)|Wabanakis|Wabanaki|Wabanaki|c
+Yup’ik/Cup’ik|Yupiks|Yup’ik|Yupik|c
+Yup'ik & Cup'ik|Yupiks|Yup’ik|Yupik|c
+Ndé Kónitsąąíí Gokíyaa (Lipan Apache)|Apaches Lipan|Lipan Apache|Apaches lipanes|c
+Haudenosaunee|Iroquois|Iroquois|Iroqueses|c
+Mescalero Apache|Apaches Mescaleros|Mescalero Apache|Apaches mescaleros|c
+Diné Bikéyah|Navajos|Navajo|Navajos|c
+O-ga-xpa Ma-zhoⁿ (O-ga-xpa)|Quapaws|Quapaw|Quapaw|c
+Núu-agha-tʉvʉ-pʉ̱ (Ute)|Utes|Ute|Ute|c
+Eeyou Istchee|Cris de l’Est|Eastern Cree|Cree del este|c
+Gwich'in Nành|Gwich’in|||c
+Canada||||-
+Russia||||-
+Brazil||||-
+Australia||||-
+Kazakhstan||||-
+India||||-
+Sudan||||-
+Mongolia|Mongolie|Mongolia|Mongolia|s
+Zaire||||-
+Senegambia|Sénégambie|Senegambia|Senegambia|s
+Ottoman Sultanate|Empire ottoman|Ottoman Empire|Imperio otomano|s

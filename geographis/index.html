@@ -56,6 +56,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* Curseur du temps */
 .tl{position:fixed;z-index:5;left:0;right:0;bottom:0;margin:0 auto;width:min(100%,760px);background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -4px 20px #16292d2b;padding:8px max(14px,env(safe-area-inset-right)) max(8px,var(--safe-b)) max(14px,env(safe-area-inset-left))}
 .th1{display:flex;align-items:center;gap:6px}
+.eps{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 5px;padding:0 14px}.eps::-webkit-scrollbar{display:none}
+.eps button{flex:none;border:0;border-radius:99px;background:var(--soft);color:var(--ink);font-weight:650;font-size:.86rem;min-height:34px;padding:0 10px}
+.eps button:hover{background:#DFE9E8}.eps button[aria-pressed="true"]{background:var(--accent);color:#fff}
 .yt{flex:1;min-width:0;border:0;background:none;text-align:left;border-radius:10px;padding:3px 8px;min-height:46px}
 .yt:hover{background:var(--soft)}
 .yt b{display:block;font:700 1.35rem/1.15 var(--serif);font-variant-numeric:lining-nums tabular-nums}
@@ -72,7 +75,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tl input::-webkit-slider-thumb{-webkit-appearance:none;width:27px;height:27px;margin-top:-10px;border-radius:50%;background:#fff;border:6px solid var(--accent);box-shadow:0 2px 7px #16292d45}
 .tl input::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:6px solid var(--accent);box-shadow:0 2px 7px #16292d45}
 .tk{position:relative;height:15px;margin:-3px 13px 0;color:var(--muted);font-size:.76rem;line-height:15px;font-variant-numeric:tabular-nums}
-.tk span{position:absolute;transform:translateX(-50%)}
+.tk span{position:absolute;transform:translateX(-50%)}.tk .a{transform:translateX(-13px)}.tk .z{transform:translateX(calc(-100% + 13px))}
 /* Empires et personnes au pouvoir */
 .sw{width:30px;height:30px;border-radius:9px;background:var(--c);flex:none;margin:0 4px}
 .em{min-height:48px}
@@ -184,11 +187,12 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 </header>
 <div class="zoom"><button id="zin" aria-label="Zoomer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" aria-label="Dézoomer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button id="zall" aria-label="Voir le monde entier" title="Voir le monde entier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg></button></div>
 <section class="tl off" id="tl" aria-label="Curseur du temps" hidden>
+  <div class="eps" id="eps" role="group" aria-label="Époque"></div>
   <div class="th1"><button class="tb pl" id="yp" aria-label="Faire défiler le temps"><svg class="b1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg><svg class="b2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
   <button class="yt" id="yt" aria-live="off"><b id="ya"></b><small id="yb"></small></button>
   <button class="tb" id="ym" aria-label="Plus tôt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 5l-7 7 7 7"/></svg></button><button class="tb" id="yn" aria-label="Plus tard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5l7 7-7 7"/></svg></button><button class="tb" id="yx" aria-label="Revenir à toutes les dates" title="Toutes les dates" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <input type="range" id="yr" min="0" max="1000" step="1" value="1000" aria-label="Année">
-  <div class="tk" aria-hidden="true"><span style="left:0">−3000</span><span style="left:28%">0</span><span style="left:45%">1000</span><span style="left:60%">1500</span><span style="left:77%">1800</span><span style="left:88%">1900</span></div>
+  <div class="tk" id="tk" aria-hidden="true"><span style="left:0">−3000</span><span style="left:28%">0</span><span style="left:45%">1000</span><span style="left:60%">1500</span><span style="left:77%">1800</span><span style="left:88%">1900</span></div>
 </section>
 <div class="hint" id="hint" data-t>Touche un pays ou un point</div>
 <section class="panel" id="panel" aria-labelledby="pt" hidden></section>
