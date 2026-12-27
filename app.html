@@ -2179,6 +2179,59 @@ function editCurrent(press){const s=session;if(!s||!sys.writable||s.i>=s.queue.l
     render({})},{once:true})}
 // Références publiques Spotify. Les cartes et leurs images restent intactes.
 const memoSpotifyCatalog=new Map(Object.entries({
+  "Philippe Katerine": "artist/61NKNrhSMTYg2q0f3vS46e",
+  "The Rolling Stones": "artist/22bE4uQ6baNwSHPVcDxLCe",
+  "Bonnie Tyler": "artist/0SD4eZCN4Kr0wQk56hCdh2",
+  "John Lennon": "artist/4x1nvY2FN8jxqAFA0DA02H",
+  "Donna Summer": "artist/2eogQKWWoohI3BSnoG7E2U",
+  "France Gall": "artist/22HVxZPA6UhBp8wahxDA6I",
+  "Macklemore": "artist/3JhNCzhSMTxs9WLGJJxWOY",
+  "The Police": "artist/5NGO30tJxFlKixkPSgXcFE",
+  "Clara Luciani": "artist/2oVrruuEI0Dr2I4NvLtQS0",
+  "Charles Aznavour": "artist/2hgP9Ap2tc10R5jrQaEpMT",
+  "Fleetwood Mac": "artist/08GQAI4eElDnROBrJRGE0X",
+  "IAM": "artist/56Q6weEROZ1RsVrTak8Bm7",
+  "Ycare": "artist/0hNK6eH7pXpC1yvhnFXTWB",
+  "Mecano": "artist/5BMgsAFg8rZQc3tqs5BB8G",
+  "Burna Boy": "artist/3wcj11K77LjEY1PkEazffa",
+  "Rodríguez": "artist/5PrHzxc3kFm4hIrGNmelpX",
+  "A$AP Rocky": "artist/13ubrt8QOOCPljQ2FL1Kca",
+  "Mac Miller": "artist/4LLpKhyESsyAXpc4laK94U",
+  "Franz Liszt": "artist/1385hLNbrnbCJGokfH2ac2",
+  "Vendredi sur Mer": "artist/0wuuYZFptujAsRthrdea2B",
+  "Linh": "artist/15h1AB4jpLCdXLZNT7glWj",
+  "Miley Cyrus": "artist/5YGY8feqx7naU7z4HrwZM6",
+  "RAYE": "artist/5KKpBU5eC2tJDzf0wmlRp2",
+  "Zara Larsson": "artist/1Xylc3o4UrD53lo9CvFvVg",
+  "Justice": "artist/1gR0gsQYfi6joyO1dlp76N",
+  "M83": "artist/63MQldklfxkjYDoUE4Tppz",
+  "The Strokes": "artist/0epOFNiUfyON9EYx7Tpr6V",
+  "Ludovico Einaudi": "artist/2uFUBdaVGtyMqckSeCl0Qj",
+  "XXXTENTACION": "artist/15UsOTVnJzReFVN1VCnxy4",
+  "Wolfgang Amadeus Mozart": "artist/4NJhFmfw43RLBLjQvxDuRS",
+  "Sixto Rodriguez": "artist/5PrHzxc3kFm4hIrGNmelpX",
+  "MacMiller": "artist/4LLpKhyESsyAXpc4laK94U",
+  "Vendredi (Vendredi sur Mer)": "artist/0wuuYZFptujAsRthrdea2B",
+  "Elise (Lettre à Elise)": "track/3VZb0gtEz0ocBJvzTZv6nE",
+  "Turque (Marche Turque)": "track/19nKN1kkVx87qjkFNHHnrB",
+  "Vesoul": "track/2F94KDtJjCdzZYCQWBliRC",
+  "Marcia Baïla": "track/1fk7PoBi3mEo7AhhAwQn5U",
+  "Miss Maggie": "track/1aj1ybxahJx41umFlJugFq",
+  "4 (4 mots sur un piano)": "track/79rQQDVNg7eZ3uQdzo4ZEE",
+  "High School Musical (2)": "track/6c08p5mw5JUhAqBCOZWi21",
+  "Avalanche": "track/7m9PhzIfeoNjAWzxGAtZcN",
+  "Chandelier": "track/6rInMYEMt6FKLP1XZoAoqo",
+  "What is love": "track/1HFa02z3CoPKisx8sJGjLt",
+  "Impala": "artist/4ueh4hmRvt62k4BgP8dIS0",
+  "Carla / Carla Lazzari": "album/7AvOontpgfp5rWjYLzN8hY",
+  "Louise Attaque": "track/3U6V7qFtGS7buK4ZVnnlD0",
+  "Corneille": "track/4EmbP1XookazSjNhCRuoMG",
+  "Lorenzo": "album/4dKcoh67s6V1CeiT8zqg0P",
+  "Kamini": "track/42SUjSOr2tsUmOIlYBX04Z",
+  "Elli Medeiros": "artist/6gpCBsCNiMt5MO5sW0sexm",
+  "Heuss l'Enfoiré": "track/5BfCoUcWNXcpyJfjXRIeyC",
+  "Aqua": "track/0Mlv477YRJ9TfLhOwQAbLd",
+  "Julie Pietri": "track/6TmsoDAcinFiVaPPu9abSf",
   "113": "track/0teW9SIrFA4sxlAUMhEmD1",
   "Jonas Brothers": "artist/7gOdHgIoIKoe4i9Tta6qdD",
   "Gorillaz": "artist/3AA28KZvwAUcZuOKwyblJQ",
@@ -2379,6 +2432,12 @@ function memoSpotifyTarget(c){
     if((key==='huron'||key==='hurons')&&has('Lord'))subject='Lord Huron';
     const juin={billy:'Billy Joel',mali:'Aya Nakamura','cocker joe cocker':'Joe Cocker','5 5 seconds of summer':'5 Seconds of Summer',kim:'Kim Wilde',grece:'Bouzouki grec',bulgarie:'Bangaranga','picards les fatals picards':'Les Fatals Picards','41 sum 41':'Sum 41','mr president':'Mr. President Coco Jamboo'};
     if(Object.hasOwn(juin,key))subject=juin[key];
+    if(key==='france'&&has('Charles Aznavour'))subject='Charles Aznavour';
+    if(key==='margaret thatcher'&&has('Miss Maggie'))subject='Miss Maggie';
+    if(key==='maddie ziegler'&&has('Sia'))subject='Chandelier';
+    if(key==='blues blues trottoir')subject='Blues Trottoir Un soir de pluie';
+    if(key==='sushi sexy sushi')subject='Sexy Sushi';
+    if(key==='lip dub')return;
     if(key==='portee'||key==='prima donna')return;
     if(has('Earl Scruggs'))subject='Earl Scruggs';
     else if(has('Rolling Stones')&&key==='andy warhol')subject='The Rolling Stones';
