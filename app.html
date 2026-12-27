@@ -272,6 +272,9 @@ textarea{resize:vertical}
 .demo .flip{height:250px}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:1px solid #D9DFDB;box-shadow:0 2px 0 rgb(0 0 0/.04),0 26px 50px -30px rgb(0 0 0/.55);display:flex;overflow:auto}
 .face.back{transform:rotateY(180deg)}
+.face.has-rate{flex-direction:column;overflow:hidden}
+.face.has-rate .rate-content{display:flex;flex:1;min-height:0;overflow:auto}
+.answer-rate{align-self:flex-end;margin:0 12px 10px;padding:4px 10px;border-radius:20px;background:#e3f2eb;color:#14563f;font:650 .85rem/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
 .lbl{position:absolute;top:15px;left:18px}
 .face-body{margin:auto;padding:54px 28px 34px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:100%}
 .face-body img{display:block;max-width:100%;max-height:230px;border-radius:10px;object-fit:contain}
@@ -1477,7 +1480,15 @@ const isWikiImg=v=>typeof v==='string'&&v.length<=260&&/^wiki:(fr|en|es):[^\s"'<
 const PAL={g:'#15803d',r:'#dc2626',u:'#1d4ed8'};
 function colorCode(v){v=String(v||'').trim().toLowerCase();const m=/^rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(v);if(m)v='#'+[m[1],m[2],m[3]].map(n=>Number(n).toString(16).padStart(2,'0')).join('');for(const k in PAL)if(PAL[k]===v)return k;return ''}
 const okRuns=(r,t)=>Array.isArray(r)&&r.length>0&&r.length<=800&&r.every(x=>Array.isArray(x)&&x.length===2&&typeof x[0]==='string'&&typeof x[1]==='string'&&/^b?[gru]?$/.test(x[1]))&&r.map(x=>x[0]).join('')===t&&r.some(x=>x[1]);
-const side=x=>{x=isObj(x)?x:{};const t=typeof x.t==='string'?x.t.slice(0,MAX_TXT):'',o={t,img:(isAsset(x.img)||isData(x.img)||isUrl(x.img)||isWikiImg(x.img))?x.img:''};if(okRuns(x.r,t))o.r=x.r.map(y=>[y[0],y[1]]);if(o.img&&Array.isArray(x.p)){const pp=x.p.filter(v=>isUrl(v)||isData(v)||isAsset(v)).slice(0,9);if(pp.length>1)o.p=pp}if(Array.isArray(x.l)){const ll=linksOK(x.l);if(ll.length)o.l=ll}return o};
+function answerRate(value){
+  if(typeof value==='string'){
+    const s=value.trim().replace(/\s*%$/,'').replace(',','.');
+    if(!/^\d{1,3}(?:\.\d+)?$/.test(s))return null;
+    value=Number(s);
+  }
+  return Number.isFinite(value)&&value>=0&&value<=100?value:null;
+}
+const side=x=>{x=isObj(x)?x:{};const t=typeof x.t==='string'?x.t.slice(0,MAX_TXT):'',o={t,img:(isAsset(x.img)||isData(x.img)||isUrl(x.img)||isWikiImg(x.img))?x.img:''};const rate=answerRate(x.rate);if(rate!==null)o.rate=rate;if(okRuns(x.r,t))o.r=x.r.map(y=>[y[0],y[1]]);if(o.img&&Array.isArray(x.p)){const pp=x.p.filter(v=>isUrl(v)||isData(v)||isAsset(v)).slice(0,9);if(pp.length>1)o.p=pp}if(Array.isArray(x.l)){const ll=linksOK(x.l);if(ll.length)o.l=ll}return o};
 function richHTML(s){if(!s.r)return esc(s.t);return s.r.map(x=>{let h=esc(x[0]);const st=x[1];if(!st)return h;const c=st.replace('b','');if(c)h='<span class="tc-'+c+'">'+h+'</span>';if(st.charAt(0)==='b')h='<strong>'+h+'</strong>';return h}).join('')}
 function readEditor(el,max){const runs=[];let text='';const mx=max||MAX_TXT;
   const push=(x,st)=>{if(!x)return;text+=x;const L=runs[runs.length-1];if(L&&L[1]===st)L[0]+=x;else runs.push([x,st])};
@@ -1726,6 +1737,7 @@ const txt=s=>s.t?richHTML(s):'<span class="muted">(image)</span>';
 /* Bouton « Importer » unique : petit menu CSV ou sauvegarde. */
 const impMenu=()=>'<div class="mwrap"><button class="btn" type="button" data-act="imp-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="imp-menu">Importer<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
   +'<div class="pop" id="imp-menu" role="menu" aria-label="Importer" hidden><button type="button" role="menuitem" data-act="import"'+dis()+'><b>Fichier CSV ou ZIP</b><span>CSV de Cram, Quizlet ou d’un tableur, ou ZIP avec images</span></button>'
+  +(isDatabasis?'<button type="button" role="menuitem" data-act="quiz-season"'+dis()+'><b>La Table des Savoirs</b><span>Un mois de quiz en 10 sets pour Memoris</span></button>':'')
   +'<button type="button" role="menuitem" data-act="import-backup"><b>Sauvegarde ' + appName + '</b><span>Fichier .json créé avec « Exporter »</span></button></div></div>';
 function popClose(focus){const p=document.getElementById('imp-menu');if(!p||p.hidden)return;p.hidden=true;const b=document.querySelector('[data-act=imp-menu]');if(b){b.setAttribute('aria-expanded','false');if(focus)b.focus()}}
 function popToggle(b){const p=document.getElementById('imp-menu');if(!p)return;if(!p.hidden){popClose();return}p.hidden=false;b.setAttribute('aria-expanded','true');p.style.left='0px';
@@ -1867,6 +1879,15 @@ function listHTML(d){
     +(rows.length>shown.length?'<div class="more"><button class="btn sm" type="button" data-act="more">Afficher les '+Math.min(200,rows.length-shown.length)+' suivantes</button></div>':'');
 }
 function renderList(){const d=M.deck.get(ui.deckId),box=$('#list');if(!d||!box){render();return}box.innerHTML=listHTML(d)}
+function flipFace(sd,pk,back,hidden){
+  const rate=pk.endsWith('.f')?answerRate(sd.rate):null;
+  let html=faceHTML(sd,'',pk);
+  if(rate!==null){
+    const pct=String(rate).replace('.',',')+' %';
+    html='<div class="rate-content">'+html+'</div><span class="answer-rate" title="Taux de bonnes réponses">'+pct+'<span class="sr"> de bonnes réponses</span></span>';
+  }
+  return '<div class="face paper'+(back?' back':'')+(rate===null?'':' has-rate')+'" aria-hidden="'+hidden+'">'+html+'</div>';
+}
 function faceHTML(sd,label,pk){const im=sd.img?'<span class="fimg"><img src="'+esc(imgSrc(sd.img))+'" alt="" referrerpolicy="no-referrer" data-img'+(pk&&sd.p&&sd.p.length>1?' data-pk="'+esc(pk)+'"':'')+'><span class="zb" aria-hidden="true">'+ZICON+'</span></span>':'';const t=sd.t?'<p'+(sd.t.length>120?' class="long"':'')+'>'+richHTML(sd)+'</p>':'';return (label==='Question'?'<span class="lbl mono">Question</span>':'')+'<div class="face-body">'+((t+im+linksHTML(sd.l))||'<p>—</p>')+'</div>'}
 function swapDir(){const s=session;if(!s||s.mode!=='flip'||s.i>=s.queue.length)return;for(let j=s.i;j<s.queue.length;j++)s.queue[j].r=s.queue[j].r?0:1;
   if(prefs.dir!=='mix'){prefs.dir=prefs.dir==='bf'?'fb':'bf';savePrefs()}s.cur=null;render();toast(s.queue[s.i].r?'La réponse s’affiche en premier.':'La question s’affiche en premier.')}
@@ -2023,7 +2044,7 @@ function vStudy(){
   if(s.mode==='flip'){
     const ent=enterAnim;enterAnim=false;
     h+='<div class="scene">'+(s.i<s.total-1?'<div class="under" aria-hidden="true"></div>':'')+'<div class="swipe'+(ent?' enter':'')+'" id="sw"><div class="flip'+(k.on?' on still':'')+'" id="fc" role="button" tabindex="0"'+(isMemoris&&k.opts?'':' data-autofocus')+' aria-label="'+(k.on?'Revoir la question':'Retourner la carte')+'">'
-     +'<div class="face paper" aria-hidden="'+k.on+'">'+faceHTML(P,'',c.id+(it.r?'.b':'.f'))+'</div><div class="face back paper" aria-hidden="'+(!k.on)+'">'+faceHTML(A,'',c.id+(it.r?'.f':'.b'))+'</div></div></div></div>'
+     +flipFace(P,c.id+(it.r?'.b':'.f'),false,k.on)+flipFace(A,c.id+(it.r?'.f':'.b'),true,!k.on)+'</div></div></div>'
      +(cardReader?cardActions(s,k):'');
   }else if(s.mode==='quiz'){
     if(!k.opts){k.opts=quizOpts(c,it.r);k.t0=performance.now();setTimeout(()=>qAfter(k,c,it.r),0)}
@@ -2588,11 +2609,12 @@ function importDialog(target,file){ZIPIMG=null;
   function build(){im.cards=[];im.upd=[];im.autoU=[];im.partsU=[];const st={ok:0,empty:0,dup:0,trunc:0,over:0,imgs:0,upd:0,auto:0,parts:0};im.stats=st;if(im.cols<2)return;
     const H=hdrOn()?im.rows[0]:null,bodyRows=H?im.rows.slice(1):im.rows,d=curDelim(),joiner=d===','?', ':d===';'?' ; ':d==='\t'?' ':' | ',seen=new Set();
     const ex=im.destMode==='exist'&&im.dedupe?new Map((M.by.get(im.deck)||[]).map(c=>[simp(c.f.t,true)+'\u0001'+simp(c.b.t,true),c])):null;
+    const rateCol=H?H.findIndex(x=>['bonnes reponses','taux de bonnes reponses','taux de reussite'].includes(simp(x,false))):-1;
     const ic=imgSides(H,bodyRows);if(!im.autoTouched&&im.auto){const vs=new Set(Object.values(ic));if(vs.size===1)im.auto=[...vs][0]}const ak=im.auto,ao=ak==='f'?'b':'f';
     for(const r of bodyRows){let f=r[im.map.f]||'',b=r[im.map.b]||'';const pi={f:cellImgs(f),b:cellImgs(b)};f=noImgs(f);b=noImgs(b);
       const pl={f:cellLinks(f),b:cellLinks(b)};f=noLinks(f);b=noLinks(b);r.forEach((x,i)=>{if(i!==im.map.f&&i!==im.map.b&&x&&LNKT.test(x))pl.b.push(...cellLinks(x))});
       for(const k in ic){const x=r[k];if(x)pi[ic[k]].push(...cellImgs(x))}
-      if(im.extra){const rest=r.filter((x,i)=>i>im.map.b&&i!==im.map.f&&!(i in ic)&&x&&!IMGT.test(x)&&!LNKT.test(x));if(rest.length)b=[b].concat(rest).filter(Boolean).join(joiner)}
+      if(im.extra){const rest=r.filter((x,i)=>i>im.map.b&&i!==im.map.f&&i!==rateCol&&!(i in ic)&&x&&!IMGT.test(x)&&!LNKT.test(x));if(rest.length)b=[b].concat(rest).filter(Boolean).join(joiner)}
       f=f.trim();b=b.trim();if((!f&&!pi.f.length&&!pl.f.length)||(!b&&!pi.b.length&&!pl.b.length)){st.empty++;continue}
       if(f.length>MAX_TXT||b.length>MAX_TXT){st.trunc++;f=f.slice(0,MAX_TXT);b=b.slice(0,MAX_TXT)}
       const key=simp(f,true)+'\u0001'+simp(b,true);if(im.dedupe&&seen.has(key)){st.dup++;continue}seen.add(key);
@@ -2600,7 +2622,7 @@ function importDialog(target,file){ZIPIMG=null;
       if(old){const pp={};for(const k of ['f','b'])if(pi[k].length>1&&isData(old[k].img)&&!(old[k].p&&old[k].p.length))pp[k]=pi[k].slice(0,9);if(pp.f||pp.b){im.partsU.push({id:old.id,pp});st.parts++}
         const need={},same=(l,o)=>l.length===1&&l[0]===o;if(pi.f.length&&!old.f.img&&!same(pi.f,old.b.img))need.f=pi.f.slice(0,9);if(pi.b.length&&!old.b.img&&!same(pi.b,old.f.img))need.b=pi.b.slice(0,9);if(need.f||need.b){im.upd.push({id:old.id,need});st.upd++}else{const q=ak&&!old.f.img&&!old.b.img?autoQ(old[ak].t):'';if(q){im.autoU.push({id:old.id,k:ak,q});st.auto++}else if(!(pp.f||pp.b))st.dup++}continue}
       if(im.cards.length>=MAX_ROWS){st.over++;continue}
-      const c={f:{t:f,img:''},b:{t:b,img:''}};if(pl.f.length)c.f.l=linksOK(pl.f);if(pl.b.length)c.b.l=linksOK(pl.b);if(pi.f.length||pi.b.length){c._i={f:pi.f.slice(0,9),b:pi.b.slice(0,9)};st.imgs++}
+      const c={f:{t:f,img:''},b:{t:b,img:''}};const rate=answerRate(r[rateCol]);if(rate!==null&&rateCol!==im.map.f&&rateCol!==im.map.b)c.f.rate=rate;if(pl.f.length)c.f.l=linksOK(pl.f);if(pl.b.length)c.b.l=linksOK(pl.b);if(pi.f.length||pi.b.length){c._i={f:pi.f.slice(0,9),b:pi.b.slice(0,9)};st.imgs++}
       else if(ak){const q=autoQ(c[ak].t);if(q){c._a={k:ak,q};st.auto++}}
       im.cards.push(c)}
     st.ok=im.cards.length}
@@ -2683,7 +2705,7 @@ function importDialog(target,file){ZIPIMG=null;
 /* Toutes les images d'une face, une par une (les images d'un montage séparément). */
 const sideImgs=sd=>sd.p&&sd.p.length>1?sd.p.slice():(sd.img?[sd.img]:[]);
 async function imgBlob(v){const src=imgSrc(v);if(!src)return null;try{const r=await fetchT(src,isData(src)?{}:{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'},25000);if(!r.ok)return null;const b=await r.blob();return /^image\//.test(b.type)?b:null}catch(e){return null}}
-async function buildZip(d,sep,prog){const cs=M.by.get(d.id)||[],files=[],seen=new Map(),jobs=[],hasL=cs.some(c=>(c.b.l&&c.b.l.length)||(c.f.l&&c.f.l.length)),rows=[['Recto','Verso','Images recto','Images verso'].concat(hasL?['Liens verso']:[])];let links=0,lost=0,n=0;
+async function buildZip(d,sep,prog){const cs=M.by.get(d.id)||[],files=[],seen=new Map(),jobs=[],hasRate=cs.some(c=>c.f.rate!=null),hasL=cs.some(c=>(c.b.l&&c.b.l.length)||(c.f.l&&c.f.l.length)),rows=[['Recto','Verso','Images recto','Images verso'].concat(hasL?['Liens verso']:[],hasRate?['Bonnes réponses (%)']:[])];let links=0,lost=0,n=0;
   const plan=cs.map((c,i)=>{const o={};for(const k of ['f','b']){const l=sideImgs(c[k]);o[k]=l.map((v,j)=>{if(seen.has(v))return seen.get(v);const slot={v,name:String(i+1).padStart(4,'0')+'-'+(k==='f'?'recto':'verso')+(l.length>1?'-'+(j+1):''),ref:''};seen.set(v,slot);jobs.push(slot);return slot})}return o});
   let next=0;const work=async()=>{while(next<jobs.length){const s=jobs[next++],bl=await imgBlob(s.v);
       if(bl){const ext=bl.type==='image/png'?'png':bl.type==='image/webp'?'webp':bl.type==='image/gif'?'gif':'jpg';s.ref='images/'+s.name+'.'+ext;s.data=new Uint8Array(await bl.arrayBuffer());n++}
@@ -2691,7 +2713,7 @@ async function buildZip(d,sep,prog){const cs=M.by.get(d.id)||[],files=[],seen=ne
       prog&&prog(n+links+lost,jobs.length)}};
   await Promise.all(Array.from({length:Math.min(6,jobs.length)},work));
   for(const s of jobs)if(s.data)files.push({name:s.ref,data:s.data});
-  cs.forEach((c,i)=>{const cell=k=>plan[i][k].filter(s=>s.ref).map(s=>'[Image: '+s.ref+']').join(' ');rows.push([c.f.t+(c.f.l&&c.f.l.length?' '+linkCell(c.f.l):''),c.b.t,cell('f'),cell('b')].concat(hasL?[linkCell(c.b.l)]:[]))});
+  cs.forEach((c,i)=>{const cell=k=>plan[i][k].filter(s=>s.ref).map(s=>'[Image: '+s.ref+']').join(' ');rows.push([c.f.t+(c.f.l&&c.f.l.length?' '+linkCell(c.f.l):''),c.b.t,cell('f'),cell('b')].concat(hasL?[linkCell(c.b.l)]:[],hasRate?[c.f.rate??'']:[]))});
   const base=csvName(d),csv='\uFEFF'+toCSV(rows,sep);files.unshift({name:base+'.csv',data:new TextEncoder().encode(csv)});
   files.push({name:'LISEZMOI.txt',data:new TextEncoder().encode('Export ' + appName + ' : '+d.title+'\n\n'+base+'.csv : une carte par ligne (recto, verso, images du recto, images du verso).\nLes images sont dans le dossier images/ ; dans le CSV, chaque image est notée [Image: images/nom-du-fichier].\nLes liens du verso (vidéos YouTube, articles Wikipédia, pages web) sont notés [Lien: adresse | titre], et tes articles [Article: titre].\nPour retrouver ce set dans ' + appName + ' : Importer → Fichier CSV ou ZIP, puis choisis ce fichier ZIP.\n')});
   return {blob:zipBlob(files),n,links,lost,total:jobs.length}}
@@ -2700,8 +2722,8 @@ function exportDialog(d){
   const cs=M.by.get(d.id)||[];let sep=';';
   const nImg=cs.reduce((a,c)=>a+sideImgs(c.f).length+sideImgs(c.b).length,0),nLocal=cs.reduce((a,c)=>a+sideImgs(c.f).concat(sideImgs(c.b)).filter(v=>!isUrl(v)).length,0),fmtd=cs.some(c=>c.f.r||c.b.r);
   let fmt=nImg?'zip':'csv',ready=null;
-  const hasL=cs.some(c=>(c.b.l&&c.b.l.length)||(c.f.l&&c.f.l.length));
-  const make=()=>'\uFEFF'+toCSV([['Recto','Verso','Images recto','Images verso'].concat(hasL?['Liens verso']:[])].concat(cs.map(c=>[c.f.t+(c.f.l&&c.f.l.length?' '+linkCell(c.f.l):''),c.b.t,sideImgs(c.f).filter(isUrl).map(u=>'[Image: '+u+']').join(' '),sideImgs(c.b).filter(isUrl).map(u=>'[Image: '+u+']').join(' ')].concat(hasL?[linkCell(c.b.l)]:[]))),sep);
+  const hasRate=cs.some(c=>c.f.rate!=null),hasL=cs.some(c=>(c.b.l&&c.b.l.length)||(c.f.l&&c.f.l.length));
+  const make=()=>'\uFEFF'+toCSV([['Recto','Verso','Images recto','Images verso'].concat(hasL?['Liens verso']:[],hasRate?['Bonnes réponses (%)']:[])].concat(cs.map(c=>[c.f.t+(c.f.l&&c.f.l.length?' '+linkCell(c.f.l):''),c.b.t,sideImgs(c.f).filter(isUrl).map(u=>'[Image: '+u+']').join(' '),sideImgs(c.b).filter(isUrl).map(u=>'[Image: '+u+']').join(' ')].concat(hasL?[linkCell(c.b.l)]:[],hasRate?[c.f.rate??'']:[]))),sep);
   const fname=csvName(d);
   openDlg('<div class="dlg"><h2>Exporter « '+esc(d.title)+' »</h2>'
    +'<div class="field"><span class="f" id="ex-fl">Format</span><div class="seg" role="group" aria-labelledby="ex-fl"><button type="button" data-ef="zip" aria-pressed="false">CSV + images (.zip)</button><button type="button" data-ef="csv" aria-pressed="false">CSV seul</button></div><p class="hint" id="ex-h"></p></div>'
@@ -2772,6 +2794,7 @@ document.addEventListener('click',async e=>{
     case 'export':if(d)exportDialog(d);break;
     case 'export-all':exportAll(el);break;
     case 'imp-menu':popToggle(el);break;
+    case 'quiz-season':quizImportDialog();break;
     case 'del-deck':if(d&&await confirmBox('Supprimer « '+d.title+' » et ses '+pl((M.by.get(d.id)||[]).length,'carte')+' ? C’est définitif.')){const ok=await S.deleteDeck(d.id);go('home');if(ok)toast('Set supprimé.')}break;
     case 'scope':ui.scope=el.dataset.v;ui.notice='';render();break;
     case 'dir':prefs.dir=el.dataset.v==='bf'?'bf':'fb';savePrefs();ui.notice='';render();break;
@@ -3036,7 +3059,76 @@ function acctDialog(){if(hasReels){lcAccount();return}const s=Sync;if(!s.user){s
   $('#ac-sync').onclick=()=>{s.run();dlg.close()};
   $('#ac-out').onclick=async()=>{dlg.close();if(await confirmBox('Te déconnecter de cet appareil ? Tes sets restent ici et dans ton compte ; ils ne se synchroniseront plus sur cet appareil jusqu’à ta prochaine connexion.','Se déconnecter')){await s.signOut();toast('Tu es déconnecté sur cet appareil.')}}}
 $('#acct').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();acctDialog()});
-/* ===== Import d'une sauvegarde (.json, depuis la version Claude) ===== */
+/* ===== Import de sets et de sauvegardes ===== */
+/* Une saison complète, deux quiz par jour. Aucun contenu du quiz dans le dépôt. */
+function quizSeason(text){
+  const rows=parseCSV(text.trim(),detectDelim(text.trim().split(/[\r\n]/,1)[0])).filter(row=>row.some(v=>v.trim()));
+  const headers=(rows.shift()||[]).map(h=>simp(h,false));
+  const cols=['date','niveau','numero','theme','taux','question','reponse','photo recto','photo verso'].map(h=>headers.indexOf(h));
+  if(cols.includes(-1))throw Error('Vérifie les neuf en-têtes du tableau.');
+  const groups=new Map(), slots=new Set(), totals={a:0,e:0};
+  let month='',days=0;
+  for(const [i,row] of rows.entries()){
+    const [day,level,num,theme,raw,q,a,front,back]=cols.map(j=>(row[j]||'').trim());
+    const fail=msg=>{throw Error('Ligne '+(i+2)+' · '+msg)};
+    if(!/^20\d\d-(0[1-9]|1[0-2])-\d\d$/.test(day))fail('Date attendue au format AAAA-MM-JJ.');
+    if(!month){month=day.slice(0,7);days=new Date(+day.slice(0,4),+day.slice(5,7),0).getDate()}
+    if(day.slice(0,7)!==month||+day.slice(8)<1||+day.slice(8)>days)fail('Date hors saison.');
+    const mode=['abordable','debutant'].includes(simp(level,false))?'a':simp(level,false)==='expert'?'e':'';
+    const rate=answerRate(raw),key=simp(theme,false);
+    if(!mode||!/^([1-9]|10)$/.test(num)||!key||theme.length>80||rate===null)fail('Niveau, numéro, thème ou taux invalide.');
+    const id='tds-'+day+'-'+mode+'-'+num;
+    if(slots.has(id))fail('Question en double pour ce quiz.');
+    slots.add(id);
+    if(!groups.has(key))groups.set(key,{title:theme,cards:[]});
+    if(mode==='a'?rate>=80:rate<8||rate>95)continue;
+    if(!q||!a||q.length>MAX_TXT||a.length>MAX_TXT)fail('Question ou réponse absente ou trop longue.');
+    if(!isUrl(front)||!isUrl(back)||(typeof URL!=='undefined'&&URL.canParse&&(!URL.canParse(front)||!URL.canParse(back))))fail('Il faut deux adresses HTTPS de photos.');
+    groups.get(key).cards.push({id,f:{t:q,img:front,rate},b:{t:a,img:back},o:(+day.slice(8)-1)*20+(mode==='a'?0:10)+Number(num)});
+    totals[mode]++;
+  }
+  if(!month||slots.size!==20*days)throw Error('Saison incomplète. '+slots.size+' questions reçues sur '+(days*20)+'.');
+  if(groups.size!==10)throw Error('10 thèmes attendus, '+groups.size+' trouvés.');
+  const label=new Date(+month.slice(0,4),+month.slice(5)-1,1);
+  const desc='La Table des Savoirs · '+label.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  const decks=[...groups].sort(([x],[y])=>x.localeCompare(y,'fr')).map(([,g],i)=>{
+    if(!g.cards.length)throw Error('Aucune carte retenue pour « '+g.title+' ».');
+    return {...g,id:'tds-'+month+'-'+(i+1),desc};
+  });
+  return {decks,totals,desc};
+}
+function quizImportDialog(){
+  if(!isDatabasis||!Sync.on()||!sys.writable){toast('Connecte-toi à Databasis avant l’import.');return}
+  const uid=Sync.user.id;
+  openDlg('<div class="dlg"><h2>La Table des Savoirs</h2>'+
+    '<p class="sub">Un mois complet, réparti en 10 sets pour Memoris. Abordable sous 80 %, Expert de 8 à 95 % inclus.</p>'+
+    '<div class="field"><label class="f" for="tds-data">Colle le tableau du mois avec ses en-têtes</label>'+
+    '<textarea id="tds-data" rows="6" spellcheck="false" placeholder="Date;Niveau;Numéro;Thème;Taux;Question;Réponse;Photo recto;Photo verso"></textarea>'+
+    '<p class="hint">Date au format AAAA-MM-JJ, numéro de 1 à 10 par quiz et photos au format URL HTTPS pour les cartes retenues.</p></div>'+
+    '<div id="tds-check" role="status"></div><div class="actions"><button type="button" class="btn" data-close>Annuler</button>'+
+    '<button type="button" class="btn primary" id="tds-go">Vérifier</button></div></div>',null,'Importer une saison');
+  const field=$('#tds-data'),check=$('#tds-check'),goBtn=$('#tds-go');
+  let season;
+  field.oninput=()=>{season=null;check.textContent='';goBtn.textContent='Vérifier'};
+  goBtn.onclick=()=>{
+    try{
+      if(!Sync.on()||Sync.user.id!==uid||!sys.writable)throw Error('Reconnecte-toi avant de reprendre.');
+      if(Sync.state!=='ok')throw Error('Attends la fin de la synchronisation pour éviter un doublon.');
+      const data=season||quizSeason(field.value);
+      if(data.decks.some(d=>L.d(d.id)||d.cards.some(c=>M.cards.has(c.id))))throw Error('Cette saison a déjà été importée, au moins en partie. Aucun doublon ajouté.');
+      if(!season){
+        season=data;
+        check.innerHTML='<b>'+esc(data.desc)+'</b><p>'+data.totals.a+' en Abordable et '+data.totals.e+' en Expert</p><ul>'+data.decks.map(d=>'<li>'+esc(d.title)+' · '+d.cards.length+'</li>').join('')+'</ul>';
+        goBtn.textContent='Importer les 10 sets';
+        return;
+      }
+      const result=importBackup({memo:1,decks:data.decks});
+      dlg.close();Sync.soon(60);
+      toast(result.nd+' sets et '+result.nc+' cartes ajoutés. Synchronisation en cours…');
+    }catch(error){check.textContent=error.message}
+  };
+}
+
 function importBackup(obj){
   if(!isObj(obj)||obj.memo!==1||!Array.isArray(obj.decks))throw new Error('Ce fichier n’est pas une sauvegarde ' + appName + '.');
   let nd=0,nc=0;const na=typeof aImport==='function'&&Array.isArray(obj.articles)?aImport(obj.articles):0;
