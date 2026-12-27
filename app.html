@@ -2179,6 +2179,43 @@ function editCurrent(press){const s=session;if(!s||!sys.writable||s.i>=s.queue.l
     render({})},{once:true})}
 // Références publiques Spotify. Les cartes et leurs images restent intactes.
 const memoSpotifyCatalog=new Map(Object.entries({
+  "113": "track/0teW9SIrFA4sxlAUMhEmD1",
+  "Jonas Brothers": "artist/7gOdHgIoIKoe4i9Tta6qdD",
+  "Gorillaz": "artist/3AA28KZvwAUcZuOKwyblJQ",
+  "Billy Joel": "artist/6zFYqv1mOsgBRQbae3JJ9e",
+  "Pitbull": "artist/0TnOYISbd1XYRBk9myaseg",
+  "Nirvana": "artist/6olE6TJLqED3rqDCT0FyPh",
+  "Gims": "artist/0GOx72r5AAEKRGQFn3xqXK",
+  "Ludwig van Beethoven": "artist/2wOqMjp9TyABvtHdOSOTUS",
+  "Scorpions": "artist/27T030eWyCQRmDyuvr1kxY",
+  "Jennifer Lopez": "artist/2DlGxzQSjYe5N6G9nkYghR",
+  "Joe Cocker": "artist/3pFCERyEiP5xeN2EsPXhjI",
+  "Gringe": "artist/4oVERQ0AxzzQ4zip1nMKlt",
+  "Mireille Mathieu": "artist/6fAg4jVV9zANHej0mzaMG6",
+  "5 Seconds of Summer": "artist/5Rl15oVamLq7FbSb0NNBNy",
+  "Kim Wilde": "artist/73a6pNH4YtLNgDbPQwXveo",
+  "Evanescence": "artist/5nGIFgo0shDenQYSE0Sn7c",
+  "Nile Rodgers": "artist/3yDIp0kaq9EFKe07X1X2rz",
+  "TOTO": "artist/0PFtn5NtBbbUNbU9EAmIWF",
+  "Genesis": "artist/3CkvROUTQ6nRi9yQOcsB50",
+  "Green Day": "artist/7oPftvlwr6VrsViSDV7fJY",
+  "Thomas Fersen": "artist/1e8wNOOTAfcvZnYAqxqHZM",
+  "Dominic Fike": "artist/6USv9qhCn6zfxlBQIYJ9qs",
+  "Jerry Lee Lewis": "artist/2zyz0VJqrDXeFDIyrfVXSo",
+  "Loïc Nottet": "artist/5nAiCPenjjdpUJAmElxmuu",
+  "Jeff Buckley": "artist/3nnQpaTvKb5jCQabZefACI",
+  "Lana Del Rey": "artist/00FQb4jTyendYWaN8pK0wa",
+  "Sum 41": "artist/0qT79UgT5tY4yudH9VfsdT",
+  "Pyotr Ilyich Tchaikovsky": "artist/598OcG0EDKHov8VOaENDDT",
+  "Piotr Ilitch Tchaïkovsky": "artist/598OcG0EDKHov8VOaENDDT",
+  "Aya Nakamura": "artist/7IlRNXHjoOCgEAWN5qYksg",
+  "Dynamite": "track/0mjuCRPfU0wkODOkMaP0GW",
+  "November Rain": "track/3YRCqOhFifThpSRFJ1VWFM",
+  "Zombie (The Cranberries)": "track/2zHTWBWG7rRZyzSLhV2ek6",
+  "Venus": "track/0Z3xhSOhrawLV81YdiDiiJ",
+  "Bangaranga": "track/6SvlfrQYzUsW5UQUpUpy26",
+  "3T": "artist/5rAaG3OuMuWvPWYji9TDgh",
+  "San Francisco": "track/5D3ZmW3GztDswnRbxWT7P6",
   "System of a Down": "artist/5eAWCfyUhZtHHtBdNk56l1",
   "Texas": "artist/5JsdVATHNPE0XdMFMRoSuf",
   "Lord Huron": "artist/6ltzsmQQbmdoHHbLZ4ZN25",
@@ -2340,6 +2377,8 @@ function memoSpotifyTarget(c){
     if(key==='miki')subject='Miki particule';
     if(key==='blues rhythm and blues')subject='Rhythm and Blues';
     if((key==='huron'||key==='hurons')&&has('Lord'))subject='Lord Huron';
+    const juin={billy:'Billy Joel',mali:'Aya Nakamura','cocker joe cocker':'Joe Cocker','5 5 seconds of summer':'5 Seconds of Summer',kim:'Kim Wilde',grece:'Bouzouki grec',bulgarie:'Bangaranga','picards les fatals picards':'Les Fatals Picards','41 sum 41':'Sum 41','mr president':'Mr. President Coco Jamboo'};
+    if(Object.hasOwn(juin,key))subject=juin[key];
     if(key==='portee'||key==='prima donna')return;
     if(has('Earl Scruggs'))subject='Earl Scruggs';
     else if(has('Rolling Stones')&&key==='andy warhol')subject='The Rolling Stones';
