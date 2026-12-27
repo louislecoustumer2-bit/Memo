@@ -2179,6 +2179,14 @@ function editCurrent(press){const s=session;if(!s||!sys.writable||s.i>=s.queue.l
     render({})},{once:true})}
 // Références publiques Spotify. Les cartes et leurs images restent intactes.
 const memoSpotifyCatalog=new Map(Object.entries({
+  "System of a Down": "artist/5eAWCfyUhZtHHtBdNk56l1",
+  "Texas": "artist/5JsdVATHNPE0XdMFMRoSuf",
+  "Lord Huron": "artist/6ltzsmQQbmdoHHbLZ4ZN25",
+  "Phoenix": "track/5tcakjUPcGUY9Um1a60C24",
+  "Sniper": "track/0OLh0QqBA781GNO5CJTKxR",
+  "Pin-Occhio": "track/7GasUoBBuMMQPjX54DkYdF",
+  "Vanille": "artist/2cDOL359PIxZf239UwINjI",
+  "Golden": "track/1CPZ5BxNNd0n0nF4Orb9JS",
   "Paul McCartney": "artist/4STHEaNw4mPZ2tzheohgXB",
   "Zebda": "artist/0eOdRJIL6L8AInJLre2uIP",
   "Robbie Williams": "artist/2HcwFjNelS49kFbfvMxQYw",
@@ -2331,6 +2339,7 @@ function memoSpotifyTarget(c){
     if(key==='la chenille')subject='La Chenille La Bande à Basile';
     if(key==='miki')subject='Miki particule';
     if(key==='blues rhythm and blues')subject='Rhythm and Blues';
+    if((key==='huron'||key==='hurons')&&has('Lord'))subject='Lord Huron';
     if(key==='portee'||key==='prima donna')return;
     if(has('Earl Scruggs'))subject='Earl Scruggs';
     else if(has('Rolling Stones')&&key==='andy warhol')subject='The Rolling Stones';
@@ -2342,6 +2351,7 @@ function memoSpotifyTarget(c){
     else if(/^(alto|ouies|c|melodie|cecile|les flammes|les vieilles charrues|supergroupe ou all stars band)$/.test(key))return;
   }
   const role=hintRole(q),path=memoSpotifyCatalog.get(simp(subject));
+  if(!music&&['texas','vanille','phoenix','sniper','golden'].includes(key))return;
   if(path&&(music||(path.startsWith('artist/')&&['interprete','groupe'].includes(role)))&&
      (key!=='america'||has('Razorlight'))&&(key!=='armand duplantis'||has('Mondo'))&&
      (key!=='tarkan'||has('Şımarık'))&&(key!=='jet lag'||has('Simple Plan'))&&
