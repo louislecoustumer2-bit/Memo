@@ -1,0 +1,49 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Photos des cartes · Databasis</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 16px 70px;max-width:980px;background:#eef1f5;color:#142239;font:16px/1.5 system-ui,sans-serif}a{color:#335378}header{display:flex;align-items:center;gap:12px}h1{font-size:clamp(25px,4vw,36px);margin:22px 0 0;letter-spacing:-.035em}p{margin:4px 0 16px}textarea,button,select{font:inherit;border:1px solid #becada;border-radius:12px;padding:10px}textarea{width:100%;resize:vertical;display:block;margin:10px 0}button{background:#263a54;color:white;padding:10px 20px;font-weight:600;cursor:pointer}button:disabled{opacity:.55}section{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:16px}figure{background:white;border-radius:12px;margin:0;padding:8px;overflow-wrap:anywhere}figcaption{font-size:14px;line-height:1.35}figure img{display:block;width:100%;height:110px;object-fit:contain;margin-bottom:8px}figure.bad{color:#813c27;background:#ffede7}#status{font-weight:600;margin:12px 0}
+</style></head><body>
+<header><img width="40" height="40" src="../databasis.svg" alt=""><a href="./">Databasis</a> / Flashcards</header>
+<h1>Photos des cartes</h1>
+<p>Indique un titre d’article par ligne. Seuls ces titres sont envoyés à Wikipédia. Les images sont vérifiées avant de proposer les liens pour ton tableau d’import.</p>
+<label for="topics">Sujets à illustrer</label><textarea rows="4" id="topics" placeholder="Escrime&#10;Fleuret (escrime)" spellcheck="false"></textarea>
+<section><select id="lang" aria-label="Langue"><option value="fr">Français</option><option value="en">Anglais</option><option value="es">Espagnol</option></select><button id="go">Chercher les photos</button><button id="copy" disabled>Copier les liens</button></section>
+<div id="status" role="status"></div><div id="grid"></div>
+<script>
+const byId=id=>document.getElementById(id),go=byId('go'),copy=byId('copy'),grid=byId('grid'),info=byId('status');
+let links=[];
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(links.join('\n'));copy.textContent='Liens copiés'}catch{info.textContent='Copie indisponible dans ce navigateur.'}};
+const loadPhoto=u=>new Promise(resolve=>{const im=new Image();im.referrerPolicy='no-referrer';const t=setTimeout(()=>resolve(null),13000);im.onload=()=>{clearTimeout(t);resolve(im.naturalWidth?im:null)};im.onerror=()=>{clearTimeout(t);resolve(null)};im.src=u});
+async function photos(){
+ const lang=byId('lang').value,topics=byId('topics').value.trim().split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!topics.length||topics.length>1200||topics.some(t=>t.length>150||t.includes('|'))){info.textContent='Entre 1 et 1 200 titres simples, de 150 caractères maximum.';return}
+ go.disabled=copy.disabled=true;copy.textContent='Copier les liens';grid.replaceChildren();links=[];let fail=0,done=0,count=0;
+ const docs=[...new Set(topics)],urls=new Map(),pics=new Map(),host='https://'+lang+'.wikipedia.org';
+ const label=()=>info.textContent=done+' / '+docs.length+' sujets vérifiés · '+count+' images disponibles'+(fail?' · '+fail+' lots indisponibles':'');
+ for(let i=0;i<docs.length;i+=35){
+   label();const batch=docs.slice(i,i+35);
+   try{
+    const query=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',prop:'pageimages|pageprops',ppprop:'disambiguation',piprop:'thumbnail',pilicense:'any',pithumbsize:'640',redirects:'1',titles:batch.join('|')});
+    const res=await fetch(host+'/w/api.php?'+query,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(18000)});
+    if(!res.ok)throw Error('Indisponible');
+    const data=(await res.json()).query,mp=new Map(batch.map(t=>[t,t]));
+    for(const x of [...(data.normalized||[]),...(data.redirects||[])])for(const [k,v] of mp)if(v===x.from)mp.set(k,x.to);
+    for(const p of data.pages){const url=p.thumbnail?.source;if(!url||!url.startsWith('https://upload.wikimedia.org/')||p.pageprops?.disambiguation!==undefined||/\.svg(?:\.|$)|disambig|question_mark|flag_of_|logo[_\-.]/i.test(url))continue;
+      for(const [k,v] of mp)if(v===p.title)urls.set(k,url)}
+   }catch{fail++}
+ }
+ let idx=0;
+ async function worker(){while(idx<docs.length){const key=docs[idx++],url=urls.get(key);let im;
+   if(url){im=await loadPhoto(url);if(im){pics.set(key,im);count++}}
+   done++;label()
+ }}
+ await Promise.all(Array.from({length:6},worker));
+ for(const name of topics){
+   const el=document.createElement('figure'),cap=document.createElement('figcaption'),a=document.createElement('a'),im=pics.get(name);
+   a.textContent=name;a.href=host+'/wiki/'+encodeURIComponent(name.replaceAll(' ','_'));a.target='_blank';a.rel='noreferrer';cap.append(a);
+   if(im){el.append(im.cloneNode());links.push(im.src)}else{el.className='bad';cap.append(' · sans photo');links.push('')}
+   el.append(cap);grid.append(el)
+ }
+ info.textContent='Terminé · '+info.textContent;copy.disabled=!count;go.disabled=false;
+}
+go.onclick=()=>photos().catch(()=>{info.textContent='Recherche interrompue.';go.disabled=false});
+</script></body></html>
