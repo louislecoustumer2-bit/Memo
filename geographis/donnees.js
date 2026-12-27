@@ -244,6 +244,7 @@ articles:[
 ["plat-hamburger","plat","Le hamburger","Plat · États-Unis",41.31,-72.93,"New Haven et le Midwest","USA","~Aussie_Burger_6of7_(8736284110).jpg?width=250"],
 ["plat-hot-dog","plat","Le hot-dog","Plat · États-Unis",40.58,-73.98,"Coney Island, New York","USA","~Hot_dog_allemand.jpg?width=250"],
 ["plat-gumbo","plat","Le gombo de Louisiane","Plat · États-Unis",29.95,-90.07,"Louisiane","USA","~Shrimp_gumbo.jpg?width=250"],
+["plat-jambalaya","plat","Le jambalaya","Plat · États-Unis",30.24,-90.92,"La Nouvelle-Orléans et la Louisiane","USA","~Andouille_and_shrimp_jambalaya.jpg?width=250"],
 ["plat-apple-pie","plat","L’apple pie","Dessert · États-Unis, Royaume-Uni",42.88,-72.56,"Nouvelle-Angleterre","USA GBR","~Apple_pie.jpg?width=250"],
 ["plat-cheesecake","plat","Le cheesecake de New York","Dessert · États-Unis",40.71,-74,"New York","USA","~Baked_cheesecake_with_raspberries_and_blueberries.jpg?width=250"],
 ["plat-bourbon","plat","Le bourbon","Spiritueux · États-Unis",37.81,-85.47,"Kentucky","USA","~Old_Rip_Van_Winkle_Whiskey_301243232.jpg?width=250"],
