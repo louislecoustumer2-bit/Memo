@@ -2844,7 +2844,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-27b';
+const MEMO_V='2026-12-27c';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -4597,7 +4597,7 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
   known(id){return /^wk-[lp]\d{1,4}$/.test(id)||this.byId.has(id)},
   load(){if(this.on)return;this.on=true;const self=this;
     const get=src=>new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.append(s)});
-    (async()=>{await Promise.all([get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),get('wikipedis/plats.js'),get('wikipedis/lieux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{self.build()}catch(e){console.warn('Wikipedis',e);return}A.model()})()},
+    (async()=>{await Promise.all([get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),get('wikipedis/plats.js'),get('wikipedis/coutumes.js'),get('wikipedis/lieux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');await get('wikipedis/musiciens.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{self.build()}catch(e){console.warn('Wikipedis',e);return}A.model()})()},
   /* Une copie gardée sans modification (favori, ou article importé jamais retouché) s'affiche avec le contenu à jour. */
   view(a){const v=this.byId.get(a.id);if(!v)return a;const P=window.wkPersons&&window.wkPersons[a.id];
     if(a.wk===true||(P&&!a.wk&&a.updated===P.u&&a.created===P.u))return Object.assign({},v,a.fav?{fav:true}:{});return a},
@@ -4649,6 +4649,13 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
       if(e.img&&isUrl(e.img.v))B.push({t:'img',v:e.img.v,cap:e.img.cap||''});
       B.push(fact(e.classe,e.pays),fact('Berceau',e.lieu),fact('Ingrédients',e.menu),fact('Quand et comment',e.moment),...(e.blocks||[]).map(b=>Object.assign({},b)));
       const near=(e.near||[]).filter(i=>K[i]);if(near.length)B.push({t:'h',x:'À découvrir aussi'},...near.map(i=>({t:'ln',k:'art',v:i,x:K[i].title})));
+      out.push({id,v:1,title:e.title,blocks:B,created:t,updated:t,wk:true})}
+    /* Les danses et les traditions. */
+    const U=window.wkCustoms||{};
+    for(const id in U){const e=U[id],t=stamp(),fact=(k,v)=>({t:'p',x:k+' : '+v,r:[[k+' : ','b'],[v,'']]}),B=[];
+      if(e.img&&isUrl(e.img.v))B.push({t:'img',v:e.img.v,cap:e.img.cap||''});
+      B.push(fact(e.classe,e.pays),fact('Berceau',e.lieu),fact('Quand',e.moment),fact('En bref',e.menu),fact('Patrimoine immatériel de l’Unesco',e.unesco),...(e.blocks||[]).map(b=>Object.assign({},b)));
+      const near=(e.near||[]).filter(i=>U[i]);if(near.length)B.push({t:'h',x:'À découvrir aussi'},...near.map(i=>({t:'ln',k:'art',v:i,x:U[i].title})));
       out.push({id,v:1,title:e.title,blocks:B,created:t,updated:t,wk:true})}
     for(const pid of Object.keys(P).sort((a,b)=>(P[a].o||0)-(P[b].o||0))){const p=P[pid],B=(p.blocks||[]).map(b=>Object.assign({},b)),ws=byP.get(pid)||[];
       /* Une seule image par personne : son portrait, comme sur la page Wikipedis. */
@@ -7018,7 +7025,7 @@ function artInit(){
   const people=document.createElement('script');
   people.src='wikipedis/personnes.js';
   /* Les prix (Nobel, Fields, Pritzker) complètent les fiches : à charger après elles. */
-  people.onload=()=>{refresh();const prix=document.createElement('script');prix.src='wikipedis/prix.js';prix.onload=refresh;document.head.append(prix)};
+  people.onload=()=>{refresh();const prix=document.createElement('script');prix.src='wikipedis/prix.js';prix.onload=refresh;const mus=document.createElement('script');mus.src='wikipedis/musiciens.js';mus.onload=refresh;document.head.append(prix,mus)};
   const faces=document.createElement('script');faces.src='wikipedis/portraits.js';faces.onload=refresh;document.head.appendChild(faces);
   document.head.append(catalog,people);
   document.addEventListener('error',e=>{
