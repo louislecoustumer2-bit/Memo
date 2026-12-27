@@ -34,11 +34,11 @@ const KIND={
   musicien:{un:'Musicien',n:'Musiciens',c:'#5B4BD6',ou:'Lieu de naissance',d:'M9 4.500l11-2v13.300a3.200 2.600 0 1 1-2-2.400V7l-7 1.300v9.500a3.200 2.600 0 1 1-2-2.400z'},
   ecrivain:{un:'Écrivain',n:'Écrivains',c:'#A0522D',ou:'Lieu de naissance',d:'M20.500 3C13 3.500 7.500 8 6 15l-2.500 6h2l1.700-4c6.300.2 11.300-4.500 13.300-14z'},
   livre:{un:'Livre',n:'Livres',c:'#7A4B2A',ou:'Lieu',d:'M11.2 6C9 4.4 6 4 3 4.4v13.8c3-.4 6 0 8.2 1.6zM12.8 6C15 4.4 18 4 21 4.4v13.8c-3-.4-6 0-8.2 1.6z'},
-  film:{un:'Film',n:'Films',c:'#2E3A44',ou:'Lieu',d:'M3 5h18v14H3zM5 7v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zM17 7v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zM10 8.8v6.4l5-3.2z'},
   lieu:{un:'Lieu naturel',n:'Lieux naturels',c:'#0E8C99',ou:'Où il se trouve',d:'M2 20L9 7l4 7.2L15.4 10 22 20zM17.6 3.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6z'},
   animal:{un:'Animal',n:'Animaux',c:'#2F8436',ou:'Où il vit, ou d’où il vient',d:'M12 11c3 0 6 3.2 6 6.2 0 2-1.5 3-3.2 3-1.1 0-1.8-.5-2.8-.5s-1.7.5-2.8.5C7.5 20.2 6 19.2 6 17.2 6 14.2 9 11 12 11zM5 8.2a1.9 2.5 0 1 1 0 5 1.9 2.5 0 0 1 0-5zM19 8.2a1.9 2.5 0 1 1 0 5 1.9 2.5 0 0 1 0-5zM9 3.3a1.9 2.7 0 1 1 0 5.4 1.9 2.7 0 0 1 0-5.4zM15 3.3a1.9 2.7 0 1 1 0 5.4 1.9 2.7 0 0 1 0-5.4z'},
   plante:{un:'Plante',n:'Plantes',c:'#8A7D00',ou:'Où elle pousse',d:'M20.5 3.5C11 3 4.5 7 4.5 13.5c0 1.6.4 3 1.1 4.1L3 20.3l1.6 1.4 2.6-2.8c1.1.6 2.4 1 3.8 1C17.500 19.900 21 13.500 20.500 3.500zM16.500 8c-3 2-6 4.900-8.200 8.300l-1.300-1.200C9.300 11.900 12.700 9.300 16.500 8z'},
-  plat:{un:'Plat ou boisson',n:'Plats',c:'#D1495B',ou:'Berceau',d:'M6 2.500h1.300v6h1v-6h1.400v6h1v-6H12v7.200c0 1.500-.9 2.500-2.100 2.900V21.500H8.100V12.600C6.900 12.200 6 11.200 6 9.700zM17.800 2.500v19h-1.900v-7h-2.100V8c0-3 1.600-5.200 4-5.500z'},
+  plat:{un:'Plat',n:'Plats',c:'#D1495B',ou:'Berceau',d:'M6 2.500h1.300v6h1v-6h1.400v6h1v-6H12v7.200c0 1.500-.9 2.500-2.100 2.900V21.500H8.100V12.600C6.900 12.200 6 11.200 6 9.700zM17.800 2.500v19h-1.900v-7h-2.100V8c0-3 1.600-5.200 4-5.500z'},
+  boisson:{un:'Boisson',n:'Boissons',c:'#0F7F6E',ou:'Berceau',d:'M3.500 3h17l-7.300 8.700v6.800H17v2.500H7v-2.500h3.800v-6.800zM7.700 5l1.700 2h5.200l1.700-2z'},
   danse:{un:'Danse',n:'Danses',c:'#7B4FC9',ou:'Berceau',d:'M13 2.200a2.100 2.100 0 1 1 0 4.200 2.100 2.100 0 0 1 0-4.200zM4 6.500l1.500-1.300 4.300 2.600 4.700-.2 4.800-3.200 1.200 1.500-5.200 4-1 4.600 3.200 6.800-2 1-3.700-6.600-4.600 5.600-1.600-1.500 3.700-5.400.7-4.500z'},
   tradition:{un:'Tradition',n:'Traditions',c:'#B87A00',ou:'Où la vivre',d:'M3 5c3 1 6 1 9-.5C15 6 18 6 21 5c.5 7-2 14-9 15.500C5 19 2.500 12 3 5zM6 9.500c1 1.800 3 2 4.300.8C9.300 8.800 7.300 8.500 6 9.500zM18 9.500c-1.300-1-3.300-.7-4.300.8 1.300 1.200 3.300 1 4.300-.8zM8 14c1 2.500 2.500 3.300 4 3.300s3-.8 4-3.300c-2.500 1-5.500 1-8 0z'}
 };
@@ -49,13 +49,13 @@ const svg=k=>'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" a
 const dot=k=>'<span class="dot" style="--c:'+KIND[k].c+'">'+svg(k)+'</span>';
 
 /* ----- Les cartes : chacune ses sortes d'articles ----- */
-const MAPS={monde:['Monde',ORDER],histoire:['Histoire',['person','monument','date','invention']],arts:['Arts',['tableau','artiste','musicien','ecrivain','livre','film']],nature:['Nature',['lieu','animal','plante']],culture:['Culture',['plat','danse','tradition']]};
+const MAPS={monde:['Monde',ORDER],histoire:['Histoire',['person','monument','date','invention']],nature:['Nature',['lieu','animal','plante']],culture:['Culture',['plat','boisson','danse','tradition','tableau','artiste','musicien','ecrivain','livre']]};
 for(const m in MAPS)MAPS[m][1]=MAPS[m][1].filter(k=>ORDER.includes(k)||k==='person');
 let map='monde';
 const PERS=new Set(['person','artiste','musicien','ecrivain']);
-/* Voltaire est à la fois sur la carte Arts et sur la carte Histoire (G.aussi) ; il y prend la couleur de la carte. */
+/* Voltaire est à la fois sur la carte Culture et sur la carte Histoire (G.aussi) ; il y prend la couleur de la carte. */
 const inMap=(i,m=map)=>MAPS[m][1].includes(i.k)||!!G.aussi[i.id]&&G.aussi[i.id]===m[0];
-const kk=i=>map==='histoire'&&PERS.has(i.k)?'person':map==='arts'&&i.k==='person'?'ecrivain':i.k;
+const kk=i=>map==='histoire'&&PERS.has(i.k)?'person':map==='culture'&&i.k==='person'?'ecrivain':i.k;
 
 /* ----- Projection (Mercator) : le monde fait U unités de côté ----- */
 const U=4096,TILE=256,rad=Math.PI/180,MAXLAT=84.5;
@@ -322,7 +322,7 @@ function sheet(){document.documentElement.style.setProperty('--sheet',!panel.hid
 const symb=(i,c)=>(G.symboles[i.id]||[]).includes(c);
 function list(all,pays){let l=all.filter(i=>inMap(i)&&on.has(kk(i)));const sy=l.filter(i=>symb(i,pays));if(sy.length)l=l.filter(i=>!sy.includes(i));const g=ORDER.map(k=>[k,l.filter(i=>kk(i)===k)]).filter(x=>x[1].length);
   const top=sy.length?'<h3 class="sec"><span class="dot" style="--c:#B8860B"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg></span><span>'+T(sy.length>1?'Symboles du pays':'Symbole du pays')+'</span></h3>'+sy.map(row).join(''):'';
-  if(!l.length&&!top)return '<p class="none">'+(all.length?T('Rien ici sur cette carte. Touche « Monde », puis « Tout », pour voir les {n} articles du pays.',{n:fmt(all.length)}):T('Aucun article de Wikipedis ici pour l’instant.'))+'</p>';
+  if(!l.length&&!top)return '<p class="none">'+(all.length?T('Rien ici sur cette carte. Touche « Monde » pour voir les {n} articles du pays.',{n:fmt(all.length)}):T('Aucun article de Wikipedis ici pour l’instant.'))+'</p>';
   const cut=g.length>1?6:30;
   return top+g.map(([k,a])=>{const n=a.length<=cut+2?a.length:cut;more[k]=a;return '<h3 class="sec">'+dot(k)+'<span>'+KIND[k].n+'</span><span>'+fmt(a.length)+'</span></h3>'+a.slice(0,n).map(row).join('')+(n<a.length?'<button class="more" data-more="'+k+'" data-n="'+n+'">'+T('Voir les {n} suivants',{n:fmt(a.length-n)})+'</button>':'')}).join('')}
 const count=n=>n?T(n>1?'{n} articles':'{n} article',{n:fmt(n)}):T('Aucun article pour l’instant');
@@ -386,7 +386,7 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!rd.hidden)leave();
 /* ----- Filtres ----- */
 const chips=$('#chips');
 const kinds=()=>MAPS[map][1],full=()=>kinds().every(k=>on.has(k));
-function drawChips(){const all=full();
+function drawChips(){const all=full();chips.hidden=map==='monde';   // la carte Monde montre toujours tout
   chips.innerHTML='<button class="chip all" data-f="" aria-pressed="'+all+'">'+T('Tout')+'</button>'+kinds().map(k=>'<button class="chip" data-f="'+k+'" aria-pressed="'+on.has(k)+'">'+dot(k)+KIND[k].n+'</button>').join('')}
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.f,x=chips.scrollLeft,K=kinds();
   if(!k)K.forEach(i=>on.add(i));else if(full()){K.forEach(i=>on.delete(i));on.add(k)}else{on.has(k)?on.delete(k):on.add(k);if(!K.some(i=>on.has(i)))K.forEach(i=>on.add(i))}
@@ -492,7 +492,7 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=res.querySelector('
 res.addEventListener('keydown',e=>{const b=document.activeElement;if(e.key==='ArrowDown'&&b.nextElementSibling){b.nextElementSibling.focus();e.preventDefault()}if(e.key==='ArrowUp'){(b.previousElementSibling||q).focus();e.preventDefault()}});
 res.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hideRes();q.value='';q.blur();hint();goTo(b.dataset.c?'pays-'+b.dataset.c:b.dataset.i)});
 function goTo(h){const m=/^(monde|histoire|arts|nature|culture)(?:-(-?\d+))?$/.exec(h);
-  if(m){setMap(m[1]);if(m[1]==='histoire'&&m[2]!=null)setYear(+m[2]);return}
+  if(m){if(m[1]==='arts')m[1]='culture';setMap(m[1]);if(m[1]==='histoire'&&m[2]!=null)setYear(+m[2]);return}
   if(h.startsWith('pays-')){if(an!=null)setYear(null);showCountry(h.slice(5));return}
   const i=byId.get(h);if(!i)return;if(!inMap(i))setMap('monde',true);if(!on.has(kk(i))){on.add(kk(i));cache.clear();drawChips()}showOne(i,true)}
 
