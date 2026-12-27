@@ -2179,6 +2179,84 @@ function editCurrent(press){const s=session;if(!s||!sys.writable||s.i>=s.queue.l
     render({})},{once:true})}
 // Références publiques Spotify. Les cartes et leurs images restent intactes.
 const memoSpotifyCatalog=new Map(Object.entries({
+  "Paul McCartney": "artist/4STHEaNw4mPZ2tzheohgXB",
+  "Zebda": "artist/0eOdRJIL6L8AInJLre2uIP",
+  "Robbie Williams": "artist/2HcwFjNelS49kFbfvMxQYw",
+  "ABBA": "artist/0LcJLqbBmaGUft1e9Mm8HV",
+  "Drake": "artist/3TVXtAsR1Inumwj472S9r4",
+  "Orelsan": "artist/4FpJcNgOvIpSBeJgRg3OfN",
+  "Les Tambours du Bronx": "artist/2l0mjzEtb8EoHuvtzvRScT",
+  "Serge Gainsbourg": "artist/01C9OoXDvCKkGcf735Tcfo",
+  "Soprano": "artist/2RJBv9wXbW6m539q9NOfW1",
+  "Seventeen": "artist/7nqOGRxlXj7N2JYbgNEjYH",
+  "Sepultura": "artist/6JW8wliOEwaDZ231ZY7cf4",
+  "Woodkid": "artist/44TGR1CzjKBxSHsSEy7bi9",
+  "Les Cowboys Fringants": "artist/54BZLczVMsW9sPSIcUst1a",
+  "Eric Clapton": "artist/6PAt558ZEZl0DmdXlnjMgD",
+  "Tayc": "artist/7gU9VyFRN3JWPJ5oHOil60",
+  "Linkin Park": "artist/6XyY86QOPPrYVGvF9ch6wz",
+  "Elton John": "artist/3PhoLpVuITZKcymswpck5b",
+  "SDM": "artist/0LKAV3zJ8a8AIGnyc5OvfB",
+  "Arctic Monkeys": "artist/7Ln80lUS6He07XvHI8qqHH",
+  "Adèle Castillon": "artist/4ueh4hmRvt62k4BgP8dIS0",
+  "Zola": "artist/54kCbQZaZWHnwwj9VP2hn4",
+  "Beyoncé": "artist/6vWDO969PvNqNYHIOW5v0m",
+  "Bénabar": "artist/6xoAWsIOZxJVPpo7Qvqaqv",
+  "Blondie": "artist/4tpUmLEVLCGFr93o8hFFIB",
+  "Billy Crawford": "artist/43CiK1548VVp2DT95joswS",
+  "Gojira": "artist/0GDGKpJFhVpcjIGF8N6Ewt",
+  "Louis Armstrong": "artist/19eLuQmk9aCobbVDHc6eek",
+  "Téléphone": "artist/3fQq9bb2ZKNv24V1A4vwBK",
+  "David Bowie": "artist/0oSGxfWSnnOXhD2fKuz2Gy",
+  "Marvin Gaye": "artist/3koiLjNrgRTNbOwViDipeA",
+  "Neil Diamond": "artist/7mEIug7XUlQHikrFxjTWes",
+  "Ace of Base": "artist/5ksRONqssB7BR161NTtJAm",
+  "Oasis": "artist/2DaxqgrOhkeH0fpeiQq2f4",
+  "ZZ Top": "artist/2AM4ilv6UzW0uMRuqKtDgN",
+  "Michael Jackson": "artist/3fMbdgg4jU18AjLCKBhRSm",
+  "U2": "artist/51Blml2LZPmy7TTiAg47vQ",
+  "Alain Souchon": "artist/5LVp2pGNzmOQqXzziBBR5x",
+  "Eddy de Pretto": "artist/7rFugkk9ZvVB1zXHg8h0rj",
+  "Sabrina Carpenter": "artist/74KM79TiuVKeVCqs8QtB0B",
+  "Madonna": "artist/6tbjWDEIzxoDsBA1FuhfPW",
+  "Charli XCX": "artist/25uiPmTg16RbhZWAqwLBy5",
+  "Dua Lipa": "artist/6M2wZ9GZgrQXHCFfjv46we",
+  "Empire of the Sun": "artist/67hb7towEyKvt5Z8Bx306c",
+  "Ofenbach": "artist/4AKwRarlmsUlLjIwt38NLw",
+  "Joji": "artist/3MZsBdqDrRTJihTHQrO6Dq",
+  "Duran Duran": "artist/0lZoBs4Pzo7R89JM9lxwoT",
+  "The Who": "artist/67ea9eGLXYMsO2eYQRui3w",
+  "Kid Cudi": "artist/0fA0VVWsXO9YnASrzqfmYu",
+  "Gracie Abrams": "artist/4tuJ0bMpJh08umKkEXKUI5",
+  "Daddy Yankee": "artist/4VMYDCV2IEDYJArk749S6m",
+  "Blink-182": "artist/6FBDaR13swtiWwGhX1WQsP",
+  "Dolly Parton": "artist/32vWCbZh0xZ4o9gkz4PsEU",
+  "Norah Jones": "artist/2Kx7MNY7cI1ENniW7vT30N",
+  "Manu Chao": "artist/6wH6iStAh4KIaWfuhf0NYM",
+  "Florence + The Machine": "artist/1moxjboGR7GNWYIMWsRjgG",
+  "Kansas": "artist/2hl0xAkS2AIRAu23TVMBG1",
+  "Félix Leclerc": "artist/6GDqBabt6mrV2G3cMXZPKW",
+  "La Bohème": "track/1lLqWVUvxfGxqNJUdCBAM4",
+  "Le Soleil noir": "track/22PANXnsNt9iItssylEkv1",
+  "Bro gozh ma zadoù": "track/2uCXbYNgwWOwMDll9PvFVq",
+  "Chihuahua": "track/46r1EDWvL12OGTRctFaaS4",
+  "Tes états d’âme Éric": "track/41OT0gmF3Ku5BAo06uoKvN",
+  "Eye in the sky": "track/2ZLtnDr9QsfCD6drarybMf",
+  "Love Me Do": "track/0OfSdLUhNGETJnyrrJbDZR",
+  "September": "track/2grjqo0Frpf2okIBiifQKs",
+  "Le Plat Pays": "track/7wbsvKoJmmH89qfmoP38rk",
+  "End of Beginning": "track/3qhlB30KknSejmIvZZLjOD",
+  "Stardust": "album/7Kusf5plZjl76X5ARWJbNO",
+  "Bette Davis Eyes": "track/2cCylFK8PnBL8Q5NNaDT8v",
+  "Crush": "track/4MBkUFVPa8p5kUupnpFi3i",
+  "Ophelia": "track/5NORWMFC27ywGSZxi8uquP",
+  "Bleach": "album/1KVGLuPtrMrLlyy4Je6df7",
+  "Laurent Wolf": "track/3RdNlcxmt12gykXidqpMiy",
+  "Nellie Melba": "track/4yxuqH6LLnjnHwyOEGtBwT",
+  "Geri Halliwell": "track/0WI941C76tw287wrKuY7kW",
+  "Junior Senior": "track/6pYlwZrg9IzTMkWk61lLZS",
+  "Dalida": "track/2aHRZNQFbpFXGppvf2RIvu",
+  "Ben E. King": "track/0nPsBwrSSkUg8qiuA2nV0j",
   "Hoshi": "artist/7mPT6wrOjVC4visft9qpYQ",
   "Angèle": "artist/3QVolfxko2UyCOtexhVTli",
   "Destiny’s Child": "artist/1Y8cdNmUJH7yBTd9yOvr5i",
@@ -2233,6 +2311,27 @@ function memoSpotifyTarget(c){
   // Certaines questions demandent un pays, un instrument ou un prénom.
   let subject=a;
   if(music){
+    // Le contexte de la question peut identifier la musique mieux que la réponse.
+    const cues=[
+      ['Bro gozh ma zadoù','Bro gozh ma zadoù'],['Les Tambours du Bronx','Les Tambours du Bronx'],
+      ['Le Soleil Noir','Le Soleil noir'],['Willy Denzey','Le Mur du son Willy Denzey'],
+      ['Claude Dubois','Le blues du businessman Claude Dubois'],['Tes états d âme','Tes états d’âme Éric'],
+      ['Tomorrowland','Tomorrowland'],['biniou','biniou breton'],['Nellie Melba','Nellie Melba'],
+      ['Sepultura','Sepultura'],['Murray Head','One Night in Bangkok Murray Head'],
+      ['3T','3T'],['Berghain','Berghain techno'],['Billy Crawford','Billy Crawford'],
+      ['Louis Armstrong','Louis Armstrong'],['Ace of Base','Ace of Base'],['Junior Senior','Junior Senior'],
+      ['Le plat pays','Le Plat Pays'],['Joe Keery','End of Beginning'],['Kim Carnes','Bette Davis Eyes'],
+      ['Van Laeken','Angèle']
+    ];
+    const cue=cues.find(([word])=>has(word));
+    if(cue)subject=cue[1];
+    if(key==='z zz top'||key==='z'&&has('ZZ Top'))subject='ZZ Top';
+    if(key.startsWith('senior junior senior'))subject='Junior Senior';
+    if(key==='offenbach ofenbach')subject='Ofenbach';
+    if(key==='la chenille')subject='La Chenille La Bande à Basile';
+    if(key==='miki')subject='Miki particule';
+    if(key==='blues rhythm and blues')subject='Rhythm and Blues';
+    if(key==='portee'||key==='prima donna')return;
     if(has('Earl Scruggs'))subject='Earl Scruggs';
     else if(has('Rolling Stones')&&key==='andy warhol')subject='The Rolling Stones';
     else if(has('Samaras'))subject='Spyridon Samaras';
@@ -2243,10 +2342,11 @@ function memoSpotifyTarget(c){
     else if(/^(alto|ouies|c|melodie|cecile|les flammes|les vieilles charrues|supergroupe ou all stars band)$/.test(key))return;
   }
   const role=hintRole(q),path=memoSpotifyCatalog.get(simp(subject));
-  if(path&&(music||path.startsWith('artist/'))&&
+  if(path&&(music||(path.startsWith('artist/')&&['interprete','groupe'].includes(role)))&&
      (key!=='america'||has('Razorlight'))&&(key!=='armand duplantis'||has('Mondo'))&&
      (key!=='tarkan'||has('Şımarık'))&&(key!=='jet lag'||has('Simple Plan'))&&
      (key!=='resiste'||has('France Gall')))return {path,query:subject};
+  if(subject!==a)return {query:subject};
   if(a.length>110||/^\d{4}$/.test(a))return;
   if(role==='chanson')return {title:a};
   if(role==='album')return {query:a,filter:'albums'};
