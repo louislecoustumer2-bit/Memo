@@ -4,7 +4,7 @@
 </style></head><body>
 <header><img width="40" height="40" src="../databasis.svg" alt=""><a href="./">Databasis</a> / Flashcards</header>
 <h1>Photos des cartes</h1>
-<p>Indique un titre d’article par ligne. Seuls ces titres sont envoyés à Wikipédia. Les images sont vérifiées avant de proposer les liens pour ton tableau d’import.</p>
+<p>Indique un titre d’article par ligne. Seuls ces titres sont envoyés à Wikipédia. Les photos Wikimedia sont vérifiées avant de proposer les liens pour ton tableau d’import.</p>
 <label for="topics">Sujets à illustrer</label><textarea rows="4" id="topics" placeholder="Escrime&#10;Fleuret (escrime)" spellcheck="false"></textarea>
 <section><select id="lang" aria-label="Langue"><option value="fr">Français</option><option value="en">Anglais</option><option value="es">Espagnol</option></select><button id="go">Chercher les photos</button><button id="copy" disabled>Copier les liens</button></section>
 <div id="status" role="status"></div><div id="grid"></div>
@@ -22,12 +22,12 @@ async function photos(){
  for(let i=0;i<docs.length;i+=35){
    label();const batch=docs.slice(i,i+35);
    try{
-    const query=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',prop:'pageimages|pageprops',ppprop:'disambiguation',piprop:'thumbnail',pilicense:'any',pithumbsize:'500',redirects:'1',titles:batch.join('|')});
+    const query=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',prop:'pageimages|pageprops',ppprop:'disambiguation',piprop:'thumbnail|original',pilicense:'any',pithumbsize:'500',redirects:'1',titles:batch.join('|')});
     const res=await fetch(host+'/w/api.php?'+query,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(18000)});
     if(!res.ok)throw Error('Indisponible');
     const data=(await res.json()).query,mp=new Map(batch.map(t=>[t,t]));
     for(const x of [...(data.normalized||[]),...(data.redirects||[])])for(const [k,v] of mp)if(v===x.from)mp.set(k,x.to);
-    for(const p of data.pages){const url=p.thumbnail?.source;if(!url||!url.startsWith('https://upload.wikimedia.org/')||p.pageprops?.disambiguation!==undefined||/\.svg(?:\.|$)|disambig|question_mark|flag_of_|logo[_\-.]/i.test(url))continue;
+    for(const p of data.pages){const url=[p.thumbnail?.source,p.original?.source].find(src=>src&&/^https:\/\/(?:upload|thumb)\.wikimedia\.org\//.test(src));if(!url||!/^https:\/\/(?:upload|thumb)\.wikimedia\.org\//.test(url)||p.pageprops?.disambiguation!==undefined||/\.svg(?:\.|$)|disambig|question_mark|flag_of_|logo[_\-.]/i.test(url))continue;
       for(const [k,v] of mp)if(v===p.title)urls.set(k,url)}
    }catch{fail++}
  }
