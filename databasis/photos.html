@@ -22,7 +22,7 @@ async function photos(){
  for(let i=0;i<docs.length;i+=35){
    label();const batch=docs.slice(i,i+35);
    try{
-    const query=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',prop:'pageimages|pageprops',ppprop:'disambiguation',piprop:'thumbnail',pilicense:'any',pithumbsize:'640',redirects:'1',titles:batch.join('|')});
+    const query=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',prop:'pageimages|pageprops',ppprop:'disambiguation',piprop:'thumbnail',pilicense:'any',pithumbsize:'500',redirects:'1',titles:batch.join('|')});
     const res=await fetch(host+'/w/api.php?'+query,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(18000)});
     if(!res.ok)throw Error('Indisponible');
     const data=(await res.json()).query,mp=new Map(batch.map(t=>[t,t]));
@@ -33,14 +33,14 @@ async function photos(){
  }
  let idx=0;
  async function worker(){while(idx<docs.length){const key=docs[idx++],url=urls.get(key);let im;
-   if(url){im=await loadPhoto(url);if(im){pics.set(key,im);count++}}
+   if(url){const clean=url.split('?')[0];im=await loadPhoto(clean);if(!im&&clean.includes('/thumb/'))im=await loadPhoto(clean.replace(/\/\d+px-/, '/330px-'));if(!im&&!clean.includes('/thumb/'))im=await loadPhoto(url);if(im){pics.set(key,im);count++}}
    done++;label()
  }}
  await Promise.all(Array.from({length:6},worker));
  for(const name of topics){
    const el=document.createElement('figure'),cap=document.createElement('figcaption'),a=document.createElement('a'),im=pics.get(name);
    a.textContent=name;a.href=host+'/wiki/'+encodeURIComponent(name.replaceAll(' ','_'));a.target='_blank';a.rel='noreferrer';cap.append(a);
-   if(im){el.append(im.cloneNode());links.push(im.src)}else{el.className='bad';cap.append(' · sans photo');links.push('')}
+   if(im){el.append(im.cloneNode());links.push(im.src)}else{el.className='bad';cap.append(' · sans photo');if(urls.has(name)){const f=document.createElement('a');f.href=urls.get(name);f.textContent=' · Source';f.target='_blank';f.rel='noreferrer';cap.append(f)}links.push('')}
    el.append(cap);grid.append(el)
  }
  info.textContent='Terminé · '+info.textContent;copy.disabled=!count;go.disabled=false;
