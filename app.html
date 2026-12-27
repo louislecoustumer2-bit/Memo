@@ -3232,7 +3232,7 @@ function acctDialog(){if(hasReels){lcAccount();return}const s=Sync;if(!s.user){s
   $('#ac-out').onclick=async()=>{dlg.close();if(await confirmBox('Te déconnecter de cet appareil ? Tes sets restent ici et dans ton compte ; ils ne se synchroniseront plus sur cet appareil jusqu’à ta prochaine connexion.','Se déconnecter')){await s.signOut();toast('Tu es déconnecté sur cet appareil.')}}}
 $('#acct').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();acctDialog()});
 /* ===== Import de sets et de sauvegardes ===== */
-/* Une saison complète, deux quiz par jour. Aucun contenu du quiz dans le dépôt. */
+/* Une saison, deux quiz par jour. Aucun contenu du quiz dans le dépôt. */
 function quizSeason(text){
   const rows=parseCSV(text.trim(),detectDelim(text.trim().split(/[\r\n]/,1)[0])).filter(row=>row.some(v=>v.trim()));
   const headers=(rows.shift()||[]).map(h=>simp(h,false));
@@ -3259,7 +3259,11 @@ function quizSeason(text){
     groups.get(key).cards.push({id,f:{t:q,img:front,rate},b:{t:a,img:back},o:(+day.slice(8)-1)*20+(mode==='a'?0:10)+Number(num)});
     totals[mode]++;
   }
-  if(!month||slots.size!==20*days)throw Error('Saison incomplète. '+slots.size+' questions reçues sur '+(days*20)+'.');
+  if(!month)throw Error('Tableau vide.');
+  for(const id of slots){
+    const base=id.slice(0,id.lastIndexOf('-')+1);
+    for(let n=1;n<=10;n++)if(!slots.has(base+n))throw Error('Quiz incomplet : '+base);
+  }
   if(groups.size!==10)throw Error('10 thèmes attendus, '+groups.size+' trouvés.');
   const label=new Date(+month.slice(0,4),+month.slice(5)-1,1);
   const desc='La Table des Savoirs · '+label.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
@@ -3267,13 +3271,36 @@ function quizSeason(text){
     if(!g.cards.length)throw Error('Aucune carte retenue pour « '+g.title+' ».');
     return {...g,id:'tds-'+month+'-'+(i+1),desc};
   });
-  return {decks,totals,desc};
+  return {decks,totals,desc,missing:(days*20-slots.size)/10};
+}
+function planQuizSeason(data){
+  const sets=L.st.decks.filter(d=>/^La Table des Savoirs · /i.test(d.desc||''));
+  if(!sets.length){
+    if(data.missing)throw Error('Une saison complète est nécessaire pour créer les sets.');
+    return data;
+  }
+  const seen=new Set(sets.flatMap(d=>d.cards.map(c=>simp(c.f.t))));
+  const totals={a:0,e:0};
+  let skipped=0;
+  const decks=data.decks.map(g=>{
+    const candidates=sets.filter(d=>simp(d.title)===simp(g.title));
+    if(candidates.length!==1)throw Error('Vérifie le set « '+g.title+' » avant de compléter les cartes.');
+    const d=candidates[0],cards=[];
+    for(const c of g.cards.slice().sort((a,b)=>a.o-b.o)){
+      const key=simp(c.f.t);
+      if(M.cards.has(c.id)||seen.has(key)){skipped++;continue}
+      seen.add(key);totals[c.id.split('-').at(-2)]++;
+      cards.push({...c,o:undefined});
+    }
+    return {id:d.id,title:d.title,cards};
+  });
+  return {...data,decks,totals,skipped,append:true};
 }
 function quizImportDialog(){
   if(!isDatabasis||!Sync.on()||!sys.writable){toast('Connecte-toi à Databasis avant l’import.');return}
   const uid=Sync.user.id;
   openDlg('<div class="dlg"><h2>La Table des Savoirs</h2>'+
-    '<p class="sub">Un mois complet, réparti en 10 sets pour Memoris. Abordable sous 80 %, Expert de 8 à 95 % inclus.</p>'+
+    '<p class="sub">Les quiz du mois complètent les 10 sets de Memoris. Abordable sous 80 %, Expert de 8 à 95 % inclus.</p>'+
     '<div class="field"><label class="f" for="tds-data">Colle le tableau du mois avec ses en-têtes</label>'+
     '<textarea id="tds-data" rows="6" spellcheck="false" placeholder="Date;Niveau;Numéro;Thème;Taux;Question;Réponse;Photo recto;Photo verso"></textarea>'+
     '<p class="hint">Date au format AAAA-MM-JJ, numéro de 1 à 10 par quiz et photos au format URL HTTPS pour les cartes retenues.</p></div>'+
@@ -3282,16 +3309,32 @@ function quizImportDialog(){
   const field=$('#tds-data'),check=$('#tds-check'),goBtn=$('#tds-go');
   let season;
   field.oninput=()=>{season=null;check.textContent='';goBtn.textContent='Vérifier'};
-  goBtn.onclick=()=>{
+  goBtn.onclick=async()=>{
     try{
       if(!Sync.on()||Sync.user.id!==uid||!sys.writable)throw Error('Reconnecte-toi avant de reprendre.');
       if(Sync.state!=='ok')throw Error('Attends la fin de la synchronisation pour éviter un doublon.');
-      const data=season||quizSeason(field.value);
-      if(data.decks.some(d=>L.d(d.id)||d.cards.some(c=>M.cards.has(c.id))))throw Error('Cette saison a déjà été importée, au moins en partie. Aucun doublon ajouté.');
-      if(!season){
+      const data=planQuizSeason(quizSeason(field.value));
+      if(!data.append&&data.decks.some(d=>L.d(d.id)||d.cards.some(c=>M.cards.has(c.id))))throw Error('Cette saison a déjà été importée, au moins en partie. Aucun doublon ajouté.');
+      if(!data.totals.a&&!data.totals.e)throw Error('Toutes ces cartes sont déjà présentes.');
+      if(!season||JSON.stringify(season)!==JSON.stringify(data)){
         season=data;
         check.innerHTML='<b>'+esc(data.desc)+'</b><p>'+data.totals.a+' en Abordable et '+data.totals.e+' en Expert</p><ul>'+data.decks.map(d=>'<li>'+esc(d.title)+' · '+d.cards.length+'</li>').join('')+'</ul>';
-        goBtn.textContent='Importer les 10 sets';
+        if(data.append)check.insertAdjacentHTML('beforeend','<p>'+data.missing+' quiz absents · '+data.skipped+' doublons ignorés</p>');
+        goBtn.textContent=data.append?'Compléter les 10 sets':'Importer les 10 sets';
+        return;
+      }
+      if(data.append){
+        goBtn.disabled=true;
+        try{
+          for(const d of data.decks){
+            if(!d.cards.length)continue;
+            await S.addCards(d.id,d.cards);
+            const desc=L.d(d.id).desc,label=data.desc.split(' · ')[1];
+            if(!desc.includes(label))await S.updateDeck(d.id,{desc:desc+' · '+label});
+          }
+          dlg.close();Sync.soon(60);
+          toast((data.totals.a+data.totals.e)+' cartes ajoutées aux sets existants.');
+        }finally{goBtn.disabled=false}
         return;
       }
       const result=importBackup({memo:1,decks:data.decks});
