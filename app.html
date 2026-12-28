@@ -53,7 +53,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mono{font:500 .74rem/1.3 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .memo-img-trash{position:absolute;top:3px;right:3px;z-index:5;width:30px;height:30px;padding:0;border:0;background:transparent!important;box-shadow:none!important;color:#fff;display:grid;place-items:center;pointer-events:auto!important;cursor:pointer}.memo-img-trash svg{width:13px;height:13px;filter:drop-shadow(0 1px 1px #0005)}.memo-card-trash svg{width:17px;height:17px}.memo-parts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:100%}.memo-parts .fimg{max-width:46%}.memo-card-trash{color:#777}
-.card-reader .set-chip i svg{width:17px;height:17px;display:block}.card-reader .set-chip[style] > span{color:#fff}
 </style>
 <style>
 /* Databasis : accès des sets, liste simple des applis */
@@ -463,20 +462,50 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
 .card-reader.expanded{max-width:1100px}
 .card-reader.expanded .lr-sets{display:none}
 /* Memoris : les deux rangées de sets défilent ensemble. */
-.card-reader .set-chips{display:flex;flex-direction:column;align-items:flex-start;gap:7px;overflow-x:auto;overflow-y:hidden;padding:5px;scroll-padding-inline:5px}
-.set-chip-row{display:flex;gap:7px;width:max-content}
-.set-chip{--tone:#0b6b4f;display:inline-flex;align-items:center;gap:7px;cursor:pointer;border:0;border-radius:999px;min-height:38px;max-width:min(65vw,260px);padding:0 13px 0 9px;font:650 .92rem/1.2 var(--fb);white-space:nowrap;color:var(--ink);background:var(--surface);background:color-mix(in srgb,var(--tone) 10%,var(--surface));box-shadow:0 2px 6px #16292d1a}
+.card-reader .set-chips{
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  overflow-x:auto;overflow-y:hidden;padding:5px;scroll-padding-inline:6px
+}
+.set-chip-row{display:flex;gap:8px;width:max-content}
+.set-chip{
+  --tone:#0b6b4f;
+  --fill:var(--tone);
+  display:inline-flex;flex:none;align-items:center;gap:7px;cursor:pointer;
+  border:0;border-radius:999px;min-height:40px;max-width:min(76vw,22rem);
+  padding:0 14px 0 7px;font:700 .93rem/1.2 var(--fb);white-space:nowrap;
+  color:#fff;background:#24534a;background:var(--fill);
+  box-shadow:inset 0 1px 0 #ffffff21,0 1px 2px #14271e24
+}
+@supports (color:color-mix(in srgb,red,blue)){
+  .set-chip{--fill:color-mix(in srgb,var(--tone) 92%,#11251f)}
+}
 .set-chip span{overflow:hidden;text-overflow:ellipsis}
-.set-chip i{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--tone);color:white;font:750 .78rem/1 var(--fb)}
-.set-chip svg{width:14px;height:14px}
-.set-chip[data-act=add-cur]{--tone:#475569}
+.set-chip i{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#ffffff24}
+.set-chip i svg{display:block;width:17px;height:17px}
+.set-chip-row>.set-chip:first-child{min-width:7em;justify-content:center;padding-inline:8px 12px}
+.set-chip[data-act=add-cur],.set-chip[data-act=card-all][aria-pressed=false]{
+  background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)
+}
+.set-chip[data-act=add-cur] i,.set-chip[data-act=card-all][aria-pressed=false] i{
+  color:var(--accent);background:var(--soft)
+}
 .set-chip:disabled{opacity:.5;cursor:default}
-.set-chip:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--tone)}
-.set-chip[aria-pressed=true]{background:var(--tone);color:white;box-shadow:0 2px 6px #16292d35}
-.set-chip[aria-pressed=true] i{background:white;color:var(--tone)}
+.set-chip[aria-pressed=true]{
+  box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fill)
+}
+.set-chip[aria-pressed=true] i{background:white;color:var(--fill)}
+.set-chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(hover:hover){
+  .set-chip:not(:disabled):hover{filter:brightness(.92)}
+}
+@media(max-width:560px){
+  .set-chip{font-size:.875rem;min-height:38px;gap:6px;padding-right:12px}
+  .set-chip i{width:24px;height:24px}
+}
 @media(max-height:560px){
-  .card-reader .set-chips{gap:4px}
-  .set-chip{min-height:31px;font-size:.84rem}
+  .card-reader .set-chips{gap:6px}
+  .set-chip{min-height:32px;font-size:.84rem}
+  .set-chip i{width:22px;height:22px}
 }
 .card-controls{display:grid;gap:12px;flex:none}
 .card-buttons{justify-content:center;gap:clamp(12px,4vw,28px)}
@@ -2027,7 +2056,20 @@ function cardFullscreen(on){
 document.addEventListener('fullscreenchange',()=>{
   if(cardNative&&!document.fullscreenElement)cardFullscreen(false);
 });
-function memorisChipIcon(title){const t=title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const icons={"sport":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m12 8 4 3-1.5 4.5h-5L8 11zM12 8V3M16 11l4.5-2M14.5 15.5l3 4M9.5 15.5l-3 4M8 11 3.5 9\"/>","musique":"<path d=\"M9 18V5l11-2v13M9 9l11-2\"/><ellipse cx=\"6\" cy=\"18\" rx=\"3\" ry=\"2\"/><ellipse cx=\"17\" cy=\"16\" rx=\"3\" ry=\"2\"/>","histoire":"<path d=\"M3 9h18L12 3zM5 10v9m7-9v9m7-9v9M3 21h18\"/>","geographie":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4\" ry=\"9\"/><path d=\"M3 12h18\"/>","science":"<path d=\"M12 16l-4-4c2-6 7-9 13-9 0 6-3 11-9 13zM8 12H4l-2 5 7-1m3 0v4l5-2-1-7M7 17c-3 0-4 3-4 4 2 0 4-1 4-4z\"/><circle cx=\"16\" cy=\"8\" r=\"2\"/>","cinema":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M7 3v18M17 3v18M3 8h4m-4 8h4m10-8h4m-4 8h4\"/>","litterature":"<path d=\"M12 6C8 3 4 4 3 5v15c3-2 6-2 9 0 3-2 6-2 9 0V5c-3-2-6-2-9 1zm0 0v14\"/>","art":"<path d=\"M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1-4c-1-1 0-3 2-3h2c5-4-1-11-7-11z\"/><path d=\"M7 10h.1M10 6h.1M15 7h.1M6 15h.1\"/>","nature":"<path d=\"M20 4C8 3 3 8 5 15s14 6 15-11zM4 21l11-11\"/>","politique":"<path d=\"M3 9h18L12 3zM5 10v9m7-9v9m7-9v9M3 21h18\"/>","gastronomie":"<path d=\"M5 3v7m4-7v7M3 7h8v3a4 4 0 0 1-8 0M7 14v7M19 3c-4 3-5 8-3 10h3m0-10v18\"/>","langue":"<path d=\"M3 4h13v12H9l-5 4v-4H3zM8 8h3m-3 4h5M18 8h3v12h-4\"/>","culture":"<path d=\"m12 3 9 5-9 5-9-5zM5 12v5l7 4 7-4v-5\"/>","economie":"<path d=\"M3 20h18M5 16v-4m7 4V8m7 8V4\"/>"};const key=Object.keys(icons).find(k=>t.includes(k))||( /film/.test(t)?'cinema':/livre/.test(t)?'litterature':/animal/.test(t)?'nature':/cuisine/.test(t)?'gastronomie':null);return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[key]||'<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>')+'</svg>'}
+function memorisChipIcon(title){const t=title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const icons={"sport":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m12 8 4 3-1.5 4.5h-5L8 11zM12 8V3M16 11l4.5-2M14.5 15.5l3 4M9.5 15.5l-3 4M8 11 3.5 9\"/>","musique":"<path d=\"M9 18V5l11-2v13M9 9l11-2\"/><ellipse cx=\"6\" cy=\"18\" rx=\"3\" ry=\"2\"/><ellipse cx=\"17\" cy=\"16\" rx=\"3\" ry=\"2\"/>","histoire":"<path d=\"M3 9h18L12 3zM5 10v9m7-9v9m7-9v9M3 21h18\"/>","geographie":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4\" ry=\"9\"/><path d=\"M3 12h18\"/>","science":"<path d=\"M12 16l-4-4c2-6 7-9 13-9 0 6-3 11-9 13zM8 12H4l-2 5 7-1m3 0v4l5-2-1-7M7 17c-3 0-4 3-4 4 2 0 4-1 4-4z\"/><circle cx=\"16\" cy=\"8\" r=\"2\"/>","cinema":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M7 3v18M17 3v18M3 8h4m-4 8h4m10-8h4m-4 8h4\"/>","litterature":"<path d=\"M12 6C8 3 4 4 3 5v15c3-2 6-2 9 0 3-2 6-2 9 0V5c-3-2-6-2-9 1zm0 0v14\"/>","art":"<path d=\"M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1-4c-1-1 0-3 2-3h2c5-4-1-11-7-11z\"/><path d=\"M7 10h.1M10 6h.1M15 7h.1M6 15h.1\"/>","nature":"<path d=\"M20 4C8 3 3 8 5 15s14 6 15-11zM4 21l11-11\"/>","politique":"<path d=\"M3 9h18L12 3zM5 10v9m7-9v9m7-9v9M3 21h18\"/>","gastronomie":"<path d=\"M5 3v7m4-7v7M3 7h8v3a4 4 0 0 1-8 0M7 14v7M19 3c-4 3-5 8-3 10h3m0-10v18\"/>","langue":"<path d=\"M3 4h13v12H9l-5 4v-4H3zM8 8h3m-3 4h5M18 8h3v12h-4\"/>","culture":"<path d=\"m12 3 9 5-9 5-9-5zM5 12v5l7 4 7-4v-5\"/>","economie":"<path d=\"M3 20h18M5 16v-4m7 4V8m7 8V4\"/>"};
+  icons.tableau='<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 5-6 5 6"/>';
+  icons.jeux='<path d="M7 6h10c2 0 3 2 3.5 5l1 5c.5 3-2.5 4-4 2l-2.5-3H9l-2.5 3c-1.5 2-4.5 1-4-2l1-5C4 8 5 6 7 6Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2-2h.1"/>';
+  icons.classique=icons.histoire;
+  icons.moderne=icons.cinema;
+  icons.animaux=icons.nature;
+  icons.film=icons.cinema;
+  icons.livre=icons.litterature;
+  icons.animal=icons.nature;
+  icons.cuisine=icons.gastronomie;
+  icons['a star is born']='<path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1Z"/>';
+  icons['everything everywhere']=icons.cinema;
+  const key=Object.keys(icons).find(k=>t.includes(k));
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[key]||'<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>')+'</svg>'}
 function memorisPalette(){
   // Réserver d'abord les couleurs des anciens sets, indépendamment du dernier set ouvert.
   const decks=M.decks.slice().sort((a,b)=>b.created-a.created||b.id.localeCompare(a.id));
@@ -2067,7 +2109,9 @@ function memorisSetChips(s,{decks,tones}){
   ];
   decks.forEach((d,i)=>{
     const tone=tones.get(d.id);
-    rows[i%2]+='<button type="button" class="set-chip" style="--tone:'+tone+'" data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+memorisChipIcon(d.title)+'</i><span>'+esc(d.title)+'</span></button>';
+    // Garder le bleu ciel et le jaune des cartes, avec un fond plus soutenu sous les libellés blancs.
+    const fill=tone==='#49A9DF'?'#0875a9':tone==='#C49A00'?'#916900':tone;
+    rows[i%2]+='<button type="button" class="set-chip" style="--tone:'+fill+'" data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+memorisChipIcon(d.title)+'</i><span>'+esc(d.title)+'</span></button>';
   });
   return '<nav class="lr-sets set-chips" aria-label="Sets de flashcards">'+rows.map(row=>'<div class="set-chip-row">'+row+'</div>').join('')+'</nav>';
 }
@@ -3370,7 +3414,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-28h';
+const MEMO_V='2026-12-28i';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
