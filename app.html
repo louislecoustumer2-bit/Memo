@@ -300,13 +300,12 @@ textarea{resize:vertical}
   --edge:color-mix(in srgb,var(--tone) 57%,white);
   border:4px solid transparent;
   background:
-    linear-gradient(115deg,transparent 42%,#ffffff9c 49%,#fff3 52%,transparent 56%) 0 0/320% 100% padding-box,
-    linear-gradient(135deg,var(--edge),var(--wash) 22%,#fffffff2 26%,var(--wash) 32%,var(--edge) 62%,var(--wash) 79%,var(--edge)) padding-box,
-    linear-gradient(125deg,var(--tone) 4%,white 17%,var(--tone) 28%,#fff4bf 45%,var(--tone) 59%,#c2fffa 78%,white 81%,var(--tone) 96%) border-box;
+    radial-gradient(ellipse at 50% 40%,var(--wash),var(--edge) 100%) padding-box,
+    linear-gradient(125deg,var(--tone) 4%,white 17%,var(--tone) 28%,#fff4bf 45%,var(--tone) 59%,#c2fffa 78%,white 81%,var(--tone) 96%) 0 0/210% 100% border-box;
   box-shadow:inset 0 0 0 1px #fffd,inset 0 0 22px #ffffff80,0 0 0 1px var(--tone),0 8px 26px -10px var(--tone);
   animation:memo-glint 1.65s ease-out;
 }
-@keyframes memo-glint{from{background-position:100% 0,0 0,0 0}to{background-position:0 0,0 0,0 0}}
+@keyframes memo-glint{from{background-position:0 0,100% 0}to{background-position:0 0,0 0}}
 .flip[data-finish="foil"] .answer-rate{
   background:color-mix(in srgb,var(--tone) 72%,black);
   color:white;
@@ -3369,7 +3368,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-28c';
+const MEMO_V='2026-12-28d';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
