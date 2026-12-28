@@ -313,6 +313,32 @@ textarea{resize:vertical}
   box-shadow:0 0 0 1px #fff,0 0 9px #fff;
 }
 .flip[data-finish="foil"] .answer-rate::before{content:"";display:inline-block;width:1em;height:1em;margin-right:5px;vertical-align:-.12em;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.flip[data-finish="legendary"] .face{
+  --ink:#fafafa;
+  --shine:color-mix(in srgb,var(--tone) 55%,white);
+  color:var(--ink);
+  border:3px solid transparent;
+  background:
+    linear-gradient(116deg,transparent 42%,#fff1 48%,#ffffff24 50%,transparent 56%) 100% 0/310% 100% padding-box,
+    radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--tone) 20%,black),transparent 54%) padding-box,
+    linear-gradient(155deg,#090a0d,#020203 70%,#0d0e12) padding-box,
+    linear-gradient(125deg,var(--tone) 12%,var(--shine) 27%,white 30%,var(--tone) 39%,var(--tone) 60%,white 72%,var(--shine) 74%,var(--tone) 88%) 0 0/220% 100% border-box;
+  box-shadow:inset 0 0 0 1px #ffffff38,inset 0 0 22px color-mix(in srgb,var(--tone) 25%,transparent),0 0 16px -4px var(--tone);
+  animation:memo-legend 5s ease-in-out infinite;
+}
+@keyframes memo-legend{
+  0%{background-position:100% 0,0 0,0 0,0 0}
+  42%,100%{background-position:0 0,0 0,0 0,100% 0}
+}
+.flip[data-finish="legendary"] .face-body .tc-g{color:#81e8ad}
+.flip[data-finish="legendary"] .face-body .tc-r{color:#ff9191}
+.flip[data-finish="legendary"] .face-body .tc-u{color:#94c5ff}
+.flip[data-finish="legendary"] .answer-rate{
+  background:#08090b;
+  color:#fff;
+  box-shadow:0 0 0 1px var(--shine),0 0 12px var(--tone);
+}
+.flip[data-finish="legendary"] .answer-rate::before{content:"✦";margin-right:5px;color:var(--shine);text-shadow:0 0 6px var(--tone)}
 .lbl{position:absolute;top:15px;left:18px}
 .face-body{margin:auto;padding:54px 28px 34px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:100%}
 .face-body .memo-spotify{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:32px;background:#1ed760;color:#101910;font:700 14px/1.3 system-ui,sans-serif;text-decoration:none;touch-action:manipulation}
@@ -1793,7 +1819,7 @@ const txt=s=>s.t?richHTML(s):'<span class="muted">(image)</span>';
 /* Bouton « Importer » unique : petit menu CSV ou sauvegarde. */
 const impMenu=()=>'<div class="mwrap"><button class="btn" type="button" data-act="imp-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="imp-menu">Importer<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
   +'<div class="pop" id="imp-menu" role="menu" aria-label="Importer" hidden><button type="button" role="menuitem" data-act="import"'+dis()+'><b>Fichier CSV ou ZIP</b><span>CSV de Cram, Quizlet ou d’un tableur, ou ZIP avec images</span></button>'
-  +(isDatabasis?'<button type="button" role="menuitem" data-act="quiz-season"'+dis()+'><b>La Table des Savoirs</b><span>Un mois de quiz en 10 sets pour Memoris</span></button>':'')
+  +(isDatabasis?'<button type="button" role="menuitem" data-act="quiz-season"'+dis()+'><b>La Table des Savoirs</b><span>Quiz mensuels et cartes sous 8 %</span></button>':'')
   +'<button type="button" role="menuitem" data-act="import-backup"><b>Sauvegarde ' + appName + '</b><span>Fichier .json créé avec « Exporter »</span></button></div></div>';
 function popClose(focus){const p=document.getElementById('imp-menu');if(!p||p.hidden)return;p.hidden=true;const b=document.querySelector('[data-act=imp-menu]');if(b){b.setAttribute('aria-expanded','false');if(focus)b.focus()}}
 function popToggle(b){const p=document.getElementById('imp-menu');if(!p)return;if(!p.hidden){popClose();return}p.hidden=false;b.setAttribute('aria-expanded','true');p.style.left='0px';
@@ -1939,7 +1965,9 @@ function flipFace(sd,pk,back,hidden){
   const rate=pk.endsWith('.f')?answerRate(sd.rate):null;
   let html=faceHTML(sd,'',pk);
   if(rate!==null){
-    const pct=String(rate).replace('.',',')+' %';
+    const name=M.deck.get(M.cards.get(pk.slice(0,-2))?.deck)?.desc||'';
+    const tier=isMemoris&&/^La Table des Savoirs · /i.test(name)?({legendary:'Légendaire',foil:'Très rare'}[memorisTier(rate)]||''):'';
+    const pct=(tier?tier+' · ':'')+String(rate).replace('.',',')+' %';
     html='<div class="rate-content">'+html+'</div><span class="answer-rate" title="Taux de bonnes réponses">'+pct+'<span class="sr"> de bonnes réponses</span></span>';
   }
   return '<div class="face paper'+(back?' back':'')+(rate===null?'':' has-rate')+'" aria-hidden="'+hidden+'">'+html+'</div>';
@@ -2027,11 +2055,13 @@ function memorisPalette(){
   return {decks,tones};
 }
 // Le taux du recto détermine les deux faces, même en lecture inversée ou dans « Tous ».
+function memorisTier(rate){
+  return rate===null||rate>=60?'':rate<5?'legendary':rate<15?'foil':rate<30?'deep':'light';
+}
 function memorisFinish(c,palette){
   if(!palette||!/^La Table des Savoirs · /i.test(M.deck.get(c.deck)?.desc||''))return '';
-  const rate=answerRate(c.f.rate);
-  if(rate===null||rate>=60)return '';
-  const finish=rate<15?'foil':rate<30?'deep':'light';
+  const finish=memorisTier(answerRate(c.f.rate));
+  if(!finish)return '';
   return ' data-finish="'+finish+'" style="--tone:'+palette.tones.get(c.deck)+'"';
 }
 function memorisSetChips(s,{decks,tones}){
@@ -3299,7 +3329,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-28a';
+const MEMO_V='2026-12-28b';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -3493,7 +3523,7 @@ function acctDialog(){if(hasReels){lcAccount();return}const s=Sync;if(!s.user){s
 $('#acct').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();acctDialog()});
 /* ===== Import de sets et de sauvegardes ===== */
 /* Une saison, deux quiz par jour. Aucun contenu du quiz dans le dépôt. */
-function quizSeason(text){
+function quizSeason(text,selection=false){
   const rows=parseCSV(text.trim(),detectDelim(text.trim().split(/[\r\n]/,1)[0])).filter(row=>row.some(v=>v.trim()));
   const headers=(rows.shift()||[]).map(h=>simp(h,false));
   const cols=['date','niveau','numero','theme','taux','question','reponse','photo recto','photo verso'].map(h=>headers.indexOf(h));
@@ -3504,7 +3534,7 @@ function quizSeason(text){
     const [day,level,num,theme,raw,q,a,front,back]=cols.map(j=>(row[j]||'').trim());
     const fail=msg=>{throw Error('Ligne '+(i+2)+' · '+msg)};
     if(!/^20\d\d-(0[1-9]|1[0-2])-\d\d$/.test(day))fail('Date attendue au format AAAA-MM-JJ.');
-    if(!month){month=day.slice(0,7);days=new Date(+day.slice(0,4),+day.slice(5,7),0).getDate()}
+    if(!month||selection){month=day.slice(0,7);days=new Date(+day.slice(0,4),+day.slice(5,7),0).getDate()}
     if(day.slice(0,7)!==month||+day.slice(8)<1||+day.slice(8)>days)fail('Date hors saison.');
     const mode=['abordable','debutant'].includes(simp(level,false))?'a':simp(level,false)==='expert'?'e':'';
     const rate=answerRate(raw),key=simp(theme,false);
@@ -3513,13 +3543,18 @@ function quizSeason(text){
     if(slots.has(id))fail('Question en double pour ce quiz.');
     slots.add(id);
     if(!groups.has(key))groups.set(key,{title:theme,cards:[]});
-    if(mode==='a'?rate>=80:rate<8||rate>95)continue;
+    if(selection&&rate>=8)fail('Sélection réservée aux taux inférieurs à 8 %.');
+    if(mode==='a'?rate>=80:rate>95)continue;
     if(!q||!a||q.length>MAX_TXT||a.length>MAX_TXT)fail('Question ou réponse absente ou trop longue.');
-    if(!isUrl(front)||!isUrl(back)||(typeof URL!=='undefined'&&URL.canParse&&(!URL.canParse(front)||!URL.canParse(back))))fail('Il faut deux adresses HTTPS de photos.');
+    for(const img of [front,back]){
+      const urls=selection?img.split(/\s+/):[img];
+      if(urls.length>6||urls.some(u=>!isUrl(u)||(URL.canParse&&!URL.canParse(u))))fail('Vérifie les adresses HTTPS des photos.');
+    }
     groups.get(key).cards.push({id,f:{t:q,img:front,rate},b:{t:a,img:back},o:(+day.slice(8)-1)*20+(mode==='a'?0:10)+Number(num)});
     totals[mode]++;
   }
   if(!month)throw Error('Tableau vide.');
+  if(selection)return {selection:true,decks:[...groups.values()],totals,desc:'Complément annuel · moins de 8 %'};
   for(const id of slots){
     const base=id.slice(0,id.lastIndexOf('-')+1);
     for(let n=1;n<=10;n++)if(!slots.has(base+n))throw Error('Quiz incomplet : '+base);
@@ -3535,6 +3570,7 @@ function quizSeason(text){
 }
 function planQuizSeason(data){
   const sets=L.st.decks.filter(d=>/^La Table des Savoirs · /i.test(d.desc||''));
+  if(data.selection&&sets.length!==10)throw Error('Les dix sets doivent déjà exister.');
   if(!sets.length){
     if(data.missing)throw Error('Une saison complète est nécessaire pour créer les sets.');
     return data;
@@ -3556,39 +3592,62 @@ function planQuizSeason(data){
   });
   return {...data,decks,totals,skipped,append:true};
 }
+async function quizSelectionPhotos(data){
+  const cards=data.decks.flatMap(d=>d.cards),sides=cards.flatMap(c=>[c.f,c.b]);
+  const lists=sides.map(s=>s.img.split(/\s+/));
+  const images=await resolveUrls(lists);
+  const missing=[];
+  sides.forEach((s,i)=>{
+    const options=images.get(lists[i]);
+    s.img=options.find(u=>i%2===0||u!==sides[i-1].img)||options[0]||'';
+    if(!s.img)missing.push(cards[Math.floor(i/2)].id);
+  });
+  if(missing.length)throw Error(missing.length+' photo(s) introuvable(s). Vérifie les liens de '+missing.slice(0,5).join(', ')+'.');
+}
 function quizImportDialog(){
   if(!isDatabasis||!Sync.on()||!sys.writable){toast('Connecte-toi à Databasis avant l’import.');return}
   const uid=Sync.user.id;
   openDlg('<div class="dlg"><h2>La Table des Savoirs</h2>'+
-    '<p class="sub">Les quiz du mois complètent les 10 sets de Memoris. Abordable sous 80 %, Expert de 8 à 95 % inclus.</p>'+
-    '<div class="field"><label class="f" for="tds-data">Colle le tableau du mois avec ses en-têtes</label>'+
+    '<p class="sub">Les quiz du mois complètent les 10 sets de Memoris. Abordable sous 80 %, Expert jusqu’à 95 % inclus.</p>'+
+    '<label><input id="tds-low" type="checkbox"> Compléter uniquement les cartes sous 8 % (plusieurs mois possibles)</label>'+
+    '<div class="field"><label class="f" for="tds-data">Colle le tableau avec ses en-têtes</label>'+
     '<textarea id="tds-data" rows="6" spellcheck="false" placeholder="Date;Niveau;Numéro;Thème;Taux;Question;Réponse;Photo recto;Photo verso"></textarea>'+
-    '<p class="hint">Date au format AAAA-MM-JJ, numéro de 1 à 10 par quiz et photos au format URL HTTPS pour les cartes retenues.</p></div>'+
+    '<p class="hint">Date au format AAAA-MM-JJ, numéro de 1 à 10 par quiz et photos au format URL HTTPS. Pour le complément, les liens Wikipédia sont acceptés avec des liens de secours séparés par des espaces.</p></div>'+
     '<div id="tds-check" role="status"></div><div class="actions"><button type="button" class="btn" data-close>Annuler</button>'+
     '<button type="button" class="btn primary" id="tds-go">Vérifier</button></div></div>',null,'Importer une saison');
   const field=$('#tds-data'),check=$('#tds-check'),goBtn=$('#tds-go');
+  const low=$('#tds-low');
   let season;
-  field.oninput=()=>{season=null;check.textContent='';goBtn.textContent='Vérifier'};
+  low.onchange=field.oninput=()=>{season=null;check.textContent='';goBtn.textContent='Vérifier'};
   goBtn.onclick=async()=>{
     try{
       if(!Sync.on()||Sync.user.id!==uid||!sys.writable)throw Error('Reconnecte-toi avant de reprendre.');
       if(Sync.state!=='ok')throw Error('Attends la fin de la synchronisation pour éviter un doublon.');
-      const data=planQuizSeason(quizSeason(field.value));
+      const data=planQuizSeason(quizSeason(field.value,low.checked));
       if(!data.append&&data.decks.some(d=>L.d(d.id)||d.cards.some(c=>M.cards.has(c.id))))throw Error('Cette saison a déjà été importée, au moins en partie. Aucun doublon ajouté.');
       if(!data.totals.a&&!data.totals.e)throw Error('Toutes ces cartes sont déjà présentes.');
-      if(!season||JSON.stringify(season)!==JSON.stringify(data)){
-        season=data;
+      const key=JSON.stringify(data);
+      if(!season||season.key!==key){
+        if(data.selection){
+          goBtn.disabled=field.disabled=low.disabled=true;
+          check.textContent='Vérification des photos…';
+          try{await quizSelectionPhotos(data)}finally{goBtn.disabled=field.disabled=low.disabled=false}
+          if(!goBtn.isConnected||!dlg.open)return;
+        }
+        season={key,data};
         check.innerHTML='<b>'+esc(data.desc)+'</b><p>'+data.totals.a+' en Abordable et '+data.totals.e+' en Expert</p><ul>'+data.decks.map(d=>'<li>'+esc(d.title)+' · '+d.cards.length+'</li>').join('')+'</ul>';
-        if(data.append)check.insertAdjacentHTML('beforeend','<p>'+data.missing+' quiz absents · '+data.skipped+' doublons ignorés</p>');
+        if(data.append)check.insertAdjacentHTML('beforeend','<p>'+(data.selection?data.decks.flatMap(d=>d.cards).filter(c=>c.f.rate<5).length+' légendaires':data.missing+' quiz absents')+' · '+data.skipped+' doublons ignorés</p>');
         goBtn.textContent=data.append?'Compléter les 10 sets':'Importer les 10 sets';
         return;
       }
       if(data.append){
         goBtn.disabled=true;
         try{
-          for(const d of data.decks){
+          for(const d of season.data.decks){
             if(!d.cards.length)continue;
+            if(!Sync.on()||Sync.user.id!==uid||!sys.writable)throw Error('Synchronisation interrompue.');
             await S.addCards(d.id,d.cards);
+            if(data.selection)continue;
             const desc=L.d(d.id).desc,label=data.desc.split(' · ')[1];
             if(!desc.includes(label))await S.updateDeck(d.id,{desc:desc+' · '+label});
           }
