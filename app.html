@@ -277,6 +277,42 @@ textarea{resize:vertical}
 .face.has-rate{flex-direction:column;overflow:hidden}
 .face.has-rate .rate-content{display:flex;flex:1;min-height:0;overflow:auto}
 .answer-rate{align-self:flex-end;margin:0 12px 10px;padding:4px 10px;border-radius:20px;background:#e3f2eb;color:#14563f;font:650 .85rem/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+/* La Table des Savoirs : la couleur vient de la bulle du set. */
+.flip[data-finish] .face{
+  --wash:color-mix(in srgb,var(--tone) 13%,white);
+  --edge:color-mix(in srgb,var(--tone) 24%,white);
+  background:linear-gradient(145deg,var(--wash) 32%,var(--edge));
+  border-color:color-mix(in srgb,var(--tone) 52%,white);
+}
+.flip[data-finish="deep"] .face{
+  --wash:color-mix(in srgb,var(--tone) 32%,white);
+  --edge:color-mix(in srgb,var(--tone) 47%,white);
+  border:2px solid var(--tone);
+  box-shadow:inset 0 0 0 2px #ffffff5c,0 16px 32px -22px var(--tone);
+}
+.flip[data-finish] .answer-rate{
+  background:#ffffffc9;
+  color:color-mix(in srgb,var(--tone) 62%,black);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--tone) 28%,transparent);
+}
+.flip[data-finish="foil"] .face{
+  --wash:color-mix(in srgb,var(--tone) 28%,white);
+  --edge:color-mix(in srgb,var(--tone) 57%,white);
+  border:4px solid transparent;
+  background:
+    linear-gradient(115deg,transparent 42%,#ffffff9c 49%,#fff3 52%,transparent 56%) 0 0/320% 100% padding-box,
+    linear-gradient(135deg,var(--edge),var(--wash) 22%,#fffffff2 26%,var(--wash) 32%,var(--edge) 62%,var(--wash) 79%,var(--edge)) padding-box,
+    linear-gradient(125deg,var(--tone) 4%,white 17%,var(--tone) 28%,#fff4bf 45%,var(--tone) 59%,#c2fffa 78%,white 81%,var(--tone) 96%) border-box;
+  box-shadow:inset 0 0 0 1px #fffd,inset 0 0 22px #ffffff80,0 0 0 1px var(--tone),0 8px 26px -10px var(--tone);
+  animation:memo-glint 1.65s ease-out;
+}
+@keyframes memo-glint{from{background-position:100% 0,0 0,0 0}to{background-position:0 0,0 0,0 0}}
+.flip[data-finish="foil"] .answer-rate{
+  background:color-mix(in srgb,var(--tone) 72%,black);
+  color:white;
+  box-shadow:0 0 0 1px #fff,0 0 9px #fff;
+}
+.flip[data-finish="foil"] .answer-rate::before{content:"";display:inline-block;width:1em;height:1em;margin-right:5px;vertical-align:-.12em;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .lbl{position:absolute;top:15px;left:18px}
 .face-body{margin:auto;padding:54px 28px 34px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:100%}
 .face-body .memo-spotify{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:32px;background:#1ed760;color:#101910;font:700 14px/1.3 system-ui,sans-serif;text-decoration:none;touch-action:manipulation}
@@ -1969,11 +2005,7 @@ document.addEventListener('fullscreenchange',()=>{
   if(cardNative&&!document.fullscreenElement)cardFullscreen(false);
 });
 function memorisChipIcon(title){const t=title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const icons={"sport":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m12 8 4 3-1.5 4.5h-5L8 11zM12 8V3M16 11l4.5-2M14.5 15.5l3 4M9.5 15.5l-3 4M8 11 3.5 9\"/>","musique":"<path d=\"M9 18V5l11-2v13M9 9l11-2\"/><ellipse cx=\"6\" cy=\"18\" rx=\"3\" ry=\"2\"/><ellipse cx=\"17\" cy=\"16\" rx=\"3\" ry=\"2\"/>","histoire":"<path d=\"M3 9h18L12 3zM5 10v9m7-9v9m7-9v9M3 21h18\"/>","geographie":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4\" ry=\"9\"/><path d=\"M3 12h18\"/>","science":"<path d=\"M12 16l-4-4c2-6 7-9 13-9 0 6-3 11-9 13zM8 12H4l-2 5 7-1m3 0v4l5-2-1-7M7 17c-3 0-4 3-4 4 2 0 4-1 4-4z\"/><circle cx=\"16\" cy=\"8\" r=\"2\"/>","cinema":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M7 3v18M17 3v18M3 8h4m-4 8h4m10-8h4m-4 8h4\"/>","litterature":"<path d=\"M12 6C8 3 4 4 3 5v15c3-2 6-2 9 0 3-2 6-2 9 0V5c-3-2-6-2-9 1zm0 0v14\"/>","art":"<path d=\"M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1-4c-1-1 0-3 2-3h2c5-4-1-11-7-11z\"/><path d=\"M7 10h.1M10 6h.1M15 7h.1M6 15h.1\"/>","nature":"<path d=\"M20 4C8 3 3 8 5 15s14 6 15-11zM4 21l11-11\"/>","politique":"<path d=\"M3 9h18L12 3zM5 10v9m7-9v9m7-9v9M3 21h18\"/>","gastronomie":"<path d=\"M5 3v7m4-7v7M3 7h8v3a4 4 0 0 1-8 0M7 14v7M19 3c-4 3-5 8-3 10h3m0-10v18\"/>","langue":"<path d=\"M3 4h13v12H9l-5 4v-4H3zM8 8h3m-3 4h5M18 8h3v12h-4\"/>","culture":"<path d=\"m12 3 9 5-9 5-9-5zM5 12v5l7 4 7-4v-5\"/>","economie":"<path d=\"M3 20h18M5 16v-4m7 4V8m7 8V4\"/>"};const key=Object.keys(icons).find(k=>t.includes(k))||( /film/.test(t)?'cinema':/livre/.test(t)?'litterature':/animal/.test(t)?'nature':/cuisine/.test(t)?'gastronomie':null);return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[key]||'<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>')+'</svg>'}
-function memorisSetChips(s){
-  const rows=[
-    '<button type="button" class="set-chip" data-act="card-all" aria-pressed="'+(!s.deckId&&!s.lang)+'"><i aria-hidden="true">'+ICV.shuffle+'</i><span>Tous</span></button>',
-    '<button type="button" class="set-chip" data-act="add-cur"'+dis()+' title="Ajouter une carte au set regardé"><i aria-hidden="true">'+ICV.plus+'</i><span>Ajouter</span></button>'
-  ];
+function memorisPalette(){
   // Réserver d'abord les couleurs des anciens sets, indépendamment du dernier set ouvert.
   const decks=M.decks.slice().sort((a,b)=>b.created-a.created||b.id.localeCompare(a.id));
   const colors=['#255bb6','#ae3a57','#087679','#7444b0','#aa4b11','#416c23','#a83285','#176b96','#9a6207','#5149b5','#b3392c','#25704e'];
@@ -1987,20 +2019,39 @@ function memorisSetChips(s){
     if(used.size<colors.length){used.add(n);tones.set(id,colors[n])}
     else tones.set(id,'oklch(49% 0.14 '+(seed*137.508%360).toFixed(2)+')');
   }
-  decks.forEach((d,i)=>{
+  for(const d of decks){
     const category=d.title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-    const tone=/^arts?\b/.test(category)?'#C49A00':/^sciences?\b/.test(category)?'#49A9DF':tones.get(d.id);
+    if(/^arts?\b/.test(category))tones.set(d.id,'#C49A00');
+    if(/^sciences?\b/.test(category))tones.set(d.id,'#49A9DF');
+  }
+  return {decks,tones};
+}
+// Le taux du recto détermine les deux faces, même en lecture inversée ou dans « Tous ».
+function memorisFinish(c,palette){
+  if(!palette||!/^La Table des Savoirs · /i.test(M.deck.get(c.deck)?.desc||''))return '';
+  const rate=answerRate(c.f.rate);
+  if(rate===null||rate>=60)return '';
+  const finish=rate<15?'foil':rate<30?'deep':'light';
+  return ' data-finish="'+finish+'" style="--tone:'+palette.tones.get(c.deck)+'"';
+}
+function memorisSetChips(s,{decks,tones}){
+  const rows=[
+    '<button type="button" class="set-chip" data-act="card-all" aria-pressed="'+(!s.deckId&&!s.lang)+'"><i aria-hidden="true">'+ICV.shuffle+'</i><span>Tous</span></button>',
+    '<button type="button" class="set-chip" data-act="add-cur"'+dis()+' title="Ajouter une carte au set regardé"><i aria-hidden="true">'+ICV.plus+'</i><span>Ajouter</span></button>'
+  ];
+  decks.forEach((d,i)=>{
+    const tone=tones.get(d.id);
     rows[i%2]+='<button type="button" class="set-chip" style="--tone:'+tone+'" data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+memorisChipIcon(d.title)+'</i><span>'+esc(d.title)+'</span></button>';
   });
   return '<nav class="lr-sets set-chips" aria-label="Sets de flashcards">'+rows.map(row=>'<div class="set-chip-row">'+row+'</div>').join('')+'</nav>';
 }
-function cardStories(s,c){
+function cardStories(s,c,palette){
   const label=cardExpanded?'Quitter le plein écran':'Plein écran';
   let html='<div class="card-head">'+memoHome+
     '<button type="button" class="lr-action" data-act="home" title="Mes sets · Modifier ou ajouter des cartes" aria-label="Mes sets">'+lrIcons.sets+'</button>'+
     '<h1>'+esc(M.deck.get(c.deck)?.title||'Flashcards')+'</h1>'+
     '<button type="button" class="lr-action" data-act="card-screen" aria-label="'+label+'" title="'+label+'">'+(cardExpanded?ICV.exitfs:lrIcons.grow)+'</button></div>';
-  if(isMemoris)return html+memorisSetChips(s);
+  if(isMemoris)return html+memorisSetChips(s,palette);
   html+=
     '<nav class="lr-sets" aria-label="Sets de flashcards"><button class="lr-story" type="button" data-act="card-all" aria-pressed="'+(!s.deckId&&!s.lang)+'"><i>'+ICV.shuffle+'</i><span>Tous</span></button>'
     +(isLanguis?LANG_ORDER.map(l=>'<button class="lr-story lang" type="button" data-act="card-lang" data-lang="'+l+'" aria-pressed="'+(s.lang===l)+'"><i class="flag">'+FLAG[l]+'</i><span>'+LANGS[l]+'</span></button>').join(''):'');
@@ -2089,11 +2140,12 @@ function vStudy(){
   const P=it.r?c.b:c.f,A=it.r?c.f:c.b;
   const pct=Math.round(100*(s.mode==='flip'?s.i+1:s.i)/Math.max(1,s.total));
   const lab=(s.mode==='flip'?'Carte ':'Question ')+(s.i+1)+' sur '+s.total,labS=(s.i+1)+'\u202f/\u202f'+s.total;
-  let h=cardReader?'<div class="stage card-reader'+(cardExpanded?' expanded':'')+'">'+cardStories(s,c)+'<div class="study-top">':'<div class="stage"><div class="study-top">'+memoHome+'<button class="btn ghost sm" type="button" data-act="quit">✕ Quitter</button>';
+  const palette=isMemoris?memorisPalette():null;
+  let h=cardReader?'<div class="stage card-reader'+(cardExpanded?' expanded':'')+'">'+cardStories(s,c,palette)+'<div class="study-top">':'<div class="stage"><div class="study-top">'+memoHome+'<button class="btn ghost sm" type="button" data-act="quit">✕ Quitter</button>';
   h+='<div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="fill" style="--w:'+pct+'%"></div></div><span class="mono plab" aria-label="'+lab+'"><span class="pl-l" aria-hidden="true">'+lab+'</span><span class="pl-s" aria-hidden="true">'+labS+'</span></span>'+(s.mode==='flip'?'<button class="star swapbtn" type="button" data-act="swap-dir" aria-label="Inverser question et réponse" title="Inverser question et réponse (I)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></button>':'')+'<button class="star editbtn" type="button" data-act="edit-cur" aria-label="Modifier cette carte" title="Modifier cette carte (E)"'+(sys.writable?'':' disabled')+'><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>'+(isMemoris&&sys.writable?'<button class="star memo-card-trash" type="button" data-act="memo-del-cur" aria-label="Supprimer cette carte" title="Supprimer cette carte">'+memoTrashIcon+'</button>':'')+starBtn(c,'fav-cur')+'</div>';
   if(s.mode==='flip'){
     const ent=enterAnim;enterAnim=false;
-    h+='<div class="scene">'+(s.i<s.total-1?'<div class="under" aria-hidden="true"></div>':'')+'<div class="swipe'+(ent?' enter':'')+'" id="sw"><div class="flip'+(k.on?' on still':'')+'" id="fc" role="button" tabindex="0"'+(isMemoris&&k.opts?'':' data-autofocus')+' aria-label="'+(k.on?'Revoir la question':'Retourner la carte')+'">'
+    h+='<div class="scene">'+(s.i<s.total-1?'<div class="under" aria-hidden="true"></div>':'')+'<div class="swipe'+(ent?' enter':'')+'" id="sw"><div class="flip'+(k.on?' on still':'')+'" id="fc"'+memorisFinish(c,palette)+' role="button" tabindex="0"'+(isMemoris&&k.opts?'':' data-autofocus')+' aria-label="'+(k.on?'Revoir la question':'Retourner la carte')+'">'
      +flipFace(P,c.id+(it.r?'.b':'.f'),false,k.on)+flipFace(A,c.id+(it.r?'.f':'.b'),true,!k.on)+'</div></div></div>'
      +(cardReader?cardActions(s,k):'');
   }else if(s.mode==='quiz'){
@@ -3247,7 +3299,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-27d';
+const MEMO_V='2026-12-28a';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
