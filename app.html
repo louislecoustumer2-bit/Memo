@@ -277,67 +277,55 @@ textarea{resize:vertical}
 .face.has-rate{flex-direction:column;overflow:hidden}
 .face.has-rate .rate-content{display:flex;flex:1;min-height:0;overflow:auto}
 .answer-rate{align-self:flex-end;margin:0 12px 10px;padding:4px 10px;border-radius:20px;background:#e3f2eb;color:#14563f;font:650 .85rem/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
-/* La Table des Savoirs : la couleur vient de la bulle du set. */
+/* La Table des Savoirs · teinte du set, centre clair et bordure plus intense à chaque niveau. */
 .flip[data-finish] .face{
-  --wash:color-mix(in srgb,var(--tone) 13%,white);
-  --edge:color-mix(in srgb,var(--tone) 24%,white);
-  background:linear-gradient(145deg,var(--wash) 32%,var(--edge));
-  border-color:color-mix(in srgb,var(--tone) 52%,white);
-}
-.flip[data-finish="deep"] .face{
-  --wash:color-mix(in srgb,var(--tone) 32%,white);
-  --edge:color-mix(in srgb,var(--tone) 47%,white);
-  border:2px solid var(--tone);
-  box-shadow:inset 0 0 0 2px #ffffff5c,0 16px 32px -22px var(--tone);
+  --wash:color-mix(in srgb,var(--tone) 9%,white);
+  --edge:color-mix(in srgb,var(--tone) 25%,white);
+  --frame:color-mix(in srgb,var(--tone) 58%,white);
+  --label:color-mix(in srgb,var(--tone) 58%,#15202b);
+  --glow:color-mix(in srgb,var(--tone) 32%,transparent);
+  --field:radial-gradient(ellipse at 50% 42%,var(--wash) 14%,var(--edge) 100%);
+  border:2px solid var(--frame);
+  background:var(--field);
+  box-shadow:inset 0 0 0 1px #ffffff80,0 12px 26px -16px var(--glow);
 }
 .flip[data-finish] .answer-rate{
-  background:#ffffffc9;
-  color:color-mix(in srgb,var(--tone) 62%,black);
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--tone) 28%,transparent);
+  color:var(--label);
+  background:#ffffffe6;
+  box-shadow:0 0 0 1px var(--glow);
 }
-.flip[data-finish="foil"] .face{
-  --wash:color-mix(in srgb,var(--tone) 28%,white);
-  --edge:color-mix(in srgb,var(--tone) 57%,white);
-  border:4px solid transparent;
-  background:
-    radial-gradient(ellipse at 50% 40%,var(--wash),var(--edge) 100%) padding-box,
-    linear-gradient(125deg,var(--tone) 4%,white 17%,var(--tone) 28%,#fff4bf 45%,var(--tone) 59%,#c2fffa 78%,white 81%,var(--tone) 96%) 0 0/210% 100% border-box;
-  box-shadow:inset 0 0 0 1px #fffd,inset 0 0 22px #ffffff80,0 0 0 1px var(--tone),0 8px 26px -10px var(--tone);
+.flip[data-finish="very-rare"] .face{
+  --wash:color-mix(in srgb,var(--tone) 23%,white);
+  --edge:color-mix(in srgb,var(--tone) 46%,white);
+}
+.flip[data-finish="super-rare"] .face{
+  --wash:color-mix(in srgb,var(--tone) 36%,white);
+  --edge:color-mix(in srgb,var(--tone) 63%,white);
+  --glow:color-mix(in srgb,var(--tone) 65%,transparent);
+}
+.flip:is([data-finish="very-rare"],[data-finish="super-rare"]) .face{
+  --shine:color-mix(in srgb,var(--tone) 12%,white);
+  border:3px solid transparent;
+  background:var(--field) padding-box,
+    linear-gradient(125deg,var(--tone) 5%,var(--shine) 19%,var(--tone) 34%,var(--frame) 52%,var(--tone) 68%,var(--shine) 83%,var(--tone) 96%) 0 0/210% 100% border-box;
+  box-shadow:inset 0 0 0 1px #fffd,inset 0 0 18px #ffffff55,0 0 0 1px var(--tone),0 8px 26px -10px var(--glow);
   animation:memo-glint 1.65s ease-out;
 }
+.flip[data-finish="super-rare"] .face{
+  --shine:#fff9da;
+  border-width:5px;
+  box-shadow:inset 0 0 0 1px #fffe,inset 0 0 28px #ffffff66,0 0 0 1px var(--tone),0 0 20px -4px var(--glow);
+  animation:memo-glint 4s ease-in-out infinite alternate;
+}
+/* Seule la bordure scintille. */
 @keyframes memo-glint{from{background-position:0 0,100% 0}to{background-position:0 0,0 0}}
-.flip[data-finish="foil"] .answer-rate{
-  background:color-mix(in srgb,var(--tone) 72%,black);
+.flip:is([data-finish="very-rare"],[data-finish="super-rare"]) .answer-rate{
+  background:var(--label);
   color:white;
-  box-shadow:0 0 0 1px #fff,0 0 9px #fff;
+  box-shadow:0 0 0 1px #fffd,0 0 10px var(--glow);
 }
-.flip[data-finish="foil"] .answer-rate::before{content:"";display:inline-block;width:1em;height:1em;margin-right:5px;vertical-align:-.12em;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-.flip[data-finish="legendary"] .face{
-  --ink:#fafafa;
-  --shine:color-mix(in srgb,var(--tone) 55%,white);
-  color:var(--ink);
-  border:3px solid transparent;
-  background:
-    linear-gradient(116deg,transparent 42%,#fff1 48%,#ffffff24 50%,transparent 56%) 100% 0/310% 100% padding-box,
-    radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--tone) 20%,black),transparent 54%) padding-box,
-    linear-gradient(155deg,#090a0d,#020203 70%,#0d0e12) padding-box,
-    linear-gradient(125deg,var(--tone) 12%,var(--shine) 27%,white 30%,var(--tone) 39%,var(--tone) 60%,white 72%,var(--shine) 74%,var(--tone) 88%) 0 0/220% 100% border-box;
-  box-shadow:inset 0 0 0 1px #ffffff38,inset 0 0 22px color-mix(in srgb,var(--tone) 25%,transparent),0 0 16px -4px var(--tone);
-  animation:memo-legend 5s ease-in-out infinite;
-}
-@keyframes memo-legend{
-  0%{background-position:100% 0,0 0,0 0,0 0}
-  42%,100%{background-position:0 0,0 0,0 0,100% 0}
-}
-.flip[data-finish="legendary"] .face-body .tc-g{color:#81e8ad}
-.flip[data-finish="legendary"] .face-body .tc-r{color:#ff9191}
-.flip[data-finish="legendary"] .face-body .tc-u{color:#94c5ff}
-.flip[data-finish="legendary"] .answer-rate{
-  background:#08090b;
-  color:#fff;
-  box-shadow:0 0 0 1px var(--shine),0 0 12px var(--tone);
-}
-.flip[data-finish="legendary"] .answer-rate::before{content:"✦";margin-right:5px;color:var(--shine);text-shadow:0 0 6px var(--tone)}
+.flip[data-finish="very-rare"] .answer-rate::before{content:"✦";margin-right:5px}
+.flip[data-finish="super-rare"] .answer-rate::before{content:"✦✦";margin-right:6px;color:#fff4ba;text-shadow:0 0 6px var(--shine)}
 .lbl{position:absolute;top:15px;left:18px}
 .face-body{margin:auto;padding:54px 28px 34px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:100%}
 .memo-refs{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;max-width:100%}
@@ -1973,7 +1961,7 @@ function flipFace(sd,pk,back,hidden){
   let html=faceHTML(sd,'',pk);
   if(rate!==null){
     const name=M.deck.get(M.cards.get(pk.slice(0,-2))?.deck)?.desc||'';
-    const tier=isMemoris&&/^La Table des Savoirs · /i.test(name)?({legendary:'Légendaire',foil:'Très rare'}[memorisTier(rate)]||''):'';
+    const tier=isMemoris&&/^La Table des Savoirs · /i.test(name)?(memorisTierLabels[memorisTier(rate)]||''):'';
     const pct=(tier?tier+' · ':'')+String(rate).replace('.',',')+' %';
     html='<div class="rate-content">'+html+'</div><span class="answer-rate" title="Taux de bonnes réponses">'+pct+'<span class="sr"> de bonnes réponses</span></span>';
   }
@@ -2062,8 +2050,9 @@ function memorisPalette(){
   return {decks,tones};
 }
 // Le taux du recto détermine les deux faces, même en lecture inversée ou dans « Tous ».
+const memorisTierLabels={rare:'Rare','very-rare':'Très rare','super-rare':'Super rare'};
 function memorisTier(rate){
-  return rate===null||rate>=60?'':rate<5?'legendary':rate<15?'foil':rate<30?'deep':'light';
+  return !Number.isFinite(rate)||rate>=50?'':rate<10?'super-rare':rate<25?'very-rare':'rare';
 }
 function memorisFinish(c,palette){
   if(!palette||!/^La Table des Savoirs · /i.test(M.deck.get(c.deck)?.desc||''))return '';
@@ -3368,7 +3357,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-28d';
+const MEMO_V='2026-12-28e';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -3675,7 +3664,7 @@ function quizImportDialog(){
         }
         season={key,data};
         check.innerHTML='<b>'+esc(data.desc)+'</b><p>'+data.totals.a+' en Abordable et '+data.totals.e+' en Expert</p><ul>'+data.decks.map(d=>'<li>'+esc(d.title)+' · '+d.cards.length+'</li>').join('')+'</ul>';
-        if(data.append)check.insertAdjacentHTML('beforeend','<p>'+(data.selection?data.decks.flatMap(d=>d.cards).filter(c=>c.f.rate<5).length+' légendaires':data.missing+' quiz absents')+' · '+data.skipped+' doublons ignorés</p>');
+        if(data.append)check.insertAdjacentHTML('beforeend','<p>'+(data.selection?data.decks.flatMap(d=>d.cards).filter(c=>memorisTier(c.f.rate)==='super-rare').length+' super rares':data.missing+' quiz absents')+' · '+data.skipped+' doublons ignorés</p>');
         goBtn.textContent=data.append?'Compléter les 10 sets':'Importer les 10 sets';
         return;
       }
