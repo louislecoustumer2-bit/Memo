@@ -223,6 +223,7 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 (()=>{let l='';try{l=new URLSearchParams(location.search).get('l')||localStorage.getItem('wikipedis-langue')||''}catch(e){}
   if(l==='en'||l==='es'){window.wkLang=l;document.write('<script src="traductions/'+l+'.js"><\/script>')}})();
 </script>
+<script src="../carte-liens.js"></script>
 <script src="langue.js"></script>
 <script src="notes.js"></script>
 <script>
@@ -537,6 +538,11 @@ document.addEventListener('click',e=>{
   if(e.target.closest('.brand')&&cur===''){e.preventDefault();st.q='';st.f='all';st.lim=48;const a=$('#q');if(a)a.value='';viewList();scrollTo(0,0)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){const z=$('.zoom');if(z)z.remove()}});
 if(!works.length&&!people.length){main.innerHTML='<p class="empty">Wikipedis n’a pas pu se charger. Vérifie ta connexion puis recharge la page.</p>';return}
+if(window.memoSearch){
+  st.q=window.memoSearch;
+  $('#q').value=st.q;
+  history.replaceState(history.state,'',location.pathname+location.search);
+}
 route();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
 })();

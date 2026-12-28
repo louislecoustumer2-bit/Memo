@@ -552,7 +552,16 @@ function goTo(h){const m=/^(monde|histoire|arts|nature|culture)(?:-(-?\d+))?$/.e
 {const l=$('#lang');l.value=LANG;l.onchange=()=>{try{localStorage.setItem('wikipedis-langue',l.value)}catch(e){}location.reload()}}
 drawMaps();drawChips();drawTime();top_();addEventListener('resize',()=>{cache.clear();resize();sheet();top_()});
 load('fond.json').then(j=>{lakes=shapes(j.lacs);base=shapes(j.pays);cam.z=Math.max(minZ(),W<760?1.9:2.3);resize();
-  const h=decodeURIComponent(location.hash.slice(1));if(h)goTo(h);
+  if(window.memoCity){
+    const [name,lon,lat]=window.memoCity;
+    hint();q.value=name;
+    const x=px(lon),y=py(lat);
+    fit([x,y,x,y],7);
+  }else if(window.memoSearch){
+    q.value=window.memoSearch;search();
+  }else{
+    const h=decodeURIComponent(location.hash.slice(1));if(h)goTo(h);
+  }
   addEventListener('hashchange',()=>{const n=decodeURIComponent(location.hash.slice(1));if(n)goTo(n)})})
 .catch(()=>{$('#hint').hidden=true;document.body.insertAdjacentHTML('beforeend','<div class="err"><p>'+T('La carte n’a pas pu se charger. Vérifie ta connexion, puis recharge la page.')+'</p></div>')});
 W=innerWidth;H=innerHeight;

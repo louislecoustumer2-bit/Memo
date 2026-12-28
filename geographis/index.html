@@ -200,6 +200,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <script>/* Même langue que Wikipedis ; ses textes ne sont chargés que si elle n'est pas le français. */
 (()=>{let l='';try{l=localStorage.getItem('wikipedis-langue')||''}catch(e){}if(l==='en'||l==='es'){window.geoLang=l;document.write('<script src="textes-'+l+'.js"><\/script>')}})();</script>
 <script src="donnees.js"></script>
+<script src="../carte-liens.js"></script>
 <script src="carte.js"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});</script>
 </body>
