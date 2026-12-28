@@ -3370,7 +3370,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-28g';
+const MEMO_V='2026-12-28h';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -3570,7 +3570,7 @@ function quizSeason(text,selection=false){
   const cols=['date','niveau','numero','theme','taux','question','reponse','photo recto','photo verso'].map(h=>headers.indexOf(h));
   if(cols.includes(-1))throw Error('Vérifie les neuf en-têtes du tableau.');
   const groups=new Map(), slots=new Set(), totals={a:0,e:0};
-  let month='',days=0;
+  let month='',days=0,invalid=0;
   for(const [i,row] of rows.entries()){
     const [day,level,num,theme,raw,q,a,front,back]=cols.map(j=>(row[j]||'').trim());
     const fail=msg=>{throw Error('Ligne '+(i+2)+' · '+msg)};
@@ -3586,6 +3586,7 @@ function quizSeason(text,selection=false){
     if(!groups.has(key))groups.set(key,{title:theme,cards:[]});
     if(selection&&rate>=8)fail('Sélection réservée aux taux inférieurs à 8 %.');
     if(mode==='a'?rate>=80:rate>95)continue;
+    if(/^\.+$/.test(q)){invalid++;continue}
     if(!q||!a||q.length>MAX_TXT||a.length>MAX_TXT)fail('Question ou réponse absente ou trop longue.');
     for(const img of [front,back]){
       const urls=img.split(/\s+/);
@@ -3595,7 +3596,7 @@ function quizSeason(text,selection=false){
     totals[mode]++;
   }
   if(!month)throw Error('Tableau vide.');
-  if(selection)return {selection:true,decks:[...groups.values()],totals,desc:'Complément annuel · moins de 8 %'};
+  if(selection)return {selection:true,invalid,decks:[...groups.values()],totals,desc:'Complément annuel · moins de 8 %'};
   for(const id of slots){
     const base=id.slice(0,id.lastIndexOf('-')+1);
     for(let n=1;n<=10;n++)if(!slots.has(base+n))throw Error('Quiz incomplet : '+base);
@@ -3607,7 +3608,7 @@ function quizSeason(text,selection=false){
     if(!g.cards.length)throw Error('Aucune carte retenue pour « '+g.title+' ».');
     return {...g,id:'tds-'+month+'-'+(i+1),desc};
   });
-  return {decks,totals,desc,missing:(days*20-slots.size)/10};
+  return {decks,totals,desc,invalid,missing:(days*20-slots.size)/10};
 }
 function planQuizSeason(data){
   const sets=L.st.decks.filter(d=>/^La Table des Savoirs · /i.test(d.desc||''));
@@ -3678,6 +3679,7 @@ function quizImportDialog(){
         }
         season={key,data};
         check.innerHTML='<b>'+esc(data.desc)+'</b><p>'+data.totals.a+' en Abordable et '+data.totals.e+' en Expert</p><ul>'+data.decks.map(d=>'<li>'+esc(d.title)+' · '+d.cards.length+'</li>').join('')+'</ul>';
+        if(data.invalid)check.insertAdjacentHTML('beforeend','<p>Questions sans énoncé ignorées · '+data.invalid+'</p>');
         if(data.append)check.insertAdjacentHTML('beforeend','<p>'+(data.selection?data.decks.flatMap(d=>d.cards).filter(c=>memorisTier(c.f.rate)==='super-rare').length+' super rares':data.missing+' quiz absents')+' · '+data.skipped+' doublons ignorés</p>');
         goBtn.textContent=data.append?'Compléter les 10 sets':'Importer les 10 sets';
         return;
