@@ -398,6 +398,12 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
 #q{width:210px;min-height:34px;padding:.35rem .7rem}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;border:1px solid #D9DFDB;border-radius:12px;overflow:hidden}
+/* Aperçu statique dans la liste, même couleur que dans le lecteur. */
+.list[data-finish="super-rare"] .item{
+  border:2px solid transparent;
+  background:radial-gradient(ellipse at 50% 42%,white,color-mix(in srgb,var(--tone) 20%,white)) padding-box,
+    linear-gradient(125deg,var(--tone),#fff9da 22%,var(--tone) 48%,#fff9da 77%,var(--tone)) border-box;
+}
 .item .side{display:flex;align-items:center;gap:12px;padding:12px 14px;min-width:0}
 .item .side+.side{border-left:1px solid var(--line)}
 .item .side p{white-space:pre-wrap;overflow-wrap:anywhere;max-height:4.5em;overflow:hidden;min-width:0}
@@ -1615,7 +1621,14 @@ function readEditor(el,max){const runs=[];let text='';const mx=max||MAX_TXT;
   return {t,r:runs.some(x=>x[1])?runs:null}}
 function fillEditor(el,s){el.textContent='';for(const x of (s.r||[[s.t||'','']])){let n=document.createTextNode(x[0]);const c=x[1].replace('b','');if(c){const f=document.createElement('font');f.setAttribute('color',PAL[c]);f.appendChild(n);n=f}if(x[1].charAt(0)==='b'){const b=document.createElement('b');b.appendChild(n);n=b}el.appendChild(n)}}
 function card(c,id,deck,chunk,i){const o=Number(c.o);return {id,deck,chunk,f:side(c.f),b:side(c.b),fav:c.fav===true,c:Number(c.c)||0,o:c.o!==null&&c.o!==''&&Number.isFinite(o)?o:(i||0)}}
-const body=c=>({f:c.f,b:c.b,fav:c.fav===true,c:c.c,o:c.o});
+// A Star is Born : convertir les anciennes cartes à la lecture, avant de résoudre leurs images.
+// Le marqueur accompagne chaque carte pour les synchronisations partielles et les sauvegardes.
+const STAR_DECK='pemm9hyijh2q';
+function readFaces(deck,c){
+  if(deck!==STAR_DECK||c.definitionFirst===true||!isObj(c.f)||!isObj(c.b))return c;
+  return {...c,f:c.b,b:c.f,definitionFirst:true};
+}
+const body=(c,deck=c.deck)=>({f:c.f,b:c.b,fav:c.fav===true,c:c.c,o:c.o,...(deck===STAR_DECK?{definitionFirst:true}:{})});
 function setModel(decks,cards){
   decks.sort((a,b)=>(b.touched||0)-(a.touched||0)||(b.created||0)-(a.created||0));
   M.decks=decks;M.deck=new Map(decks.map(d=>[d.id,d]));M.cards=new Map();M.by=new Map(decks.map(d=>[d.id,[]]));
@@ -1672,7 +1685,7 @@ const FLAG={en:'<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" ar
 function upgrade(raw){
   const out={v:2,decks:[]};if(!raw||!Array.isArray(raw.decks))return out;
   raw.decks.forEach(d=>{if(!isObj(d))return;const id=okId(d.id)?d.id:rid();const created=typeof d.created==='number'?d.created:(Date.parse(d.created)||Date.now());
-    const cards=(Array.isArray(d.cards)?d.cards:[]).filter(isObj).map((c,i)=>{const n=card(c,okId(c.id)?c.id:rid(),id,null,i);n.c=n.c||created;return Object.assign({id:n.id},body(n))});
+    const cards=(Array.isArray(d.cards)?d.cards:[]).filter(isObj).map((c,i)=>{const n=card(readFaces(id,c),okId(c.id)?c.id:rid(),id,null,i);n.c=n.c||created;return Object.assign({id:n.id},body(n))});
     out.decks.push({id,title:String(d.title||'Sans titre').slice(0,120),desc:String(d.desc||'').slice(0,400),created,touched:Number(d.touched)||created,lang:okLang(d.lang),access:Array.isArray(d.access)?okAccess(d.access):undefined,cards})});
   return out;
 }
@@ -1934,7 +1947,7 @@ function vDeck(){
   const seg=(act,v,cur,label)=>'<button type="button" data-act="'+act+'" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+label+'</button>';
   const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
   return '<p class="crumb"><button class="btn ghost sm" type="button" data-act="home">← Mes sets</button></p>'
-  +'<section class="deck-head"><div class="dh-t"><p class="mono">Set · '+pl(n,'carte')+'</p>'
+  +'<section class="deck-head"><div class="dh-t"><p class="mono">Set · '+pl(n,'carte')+(d.id===STAR_DECK?' · ✦✦ Super rare':'')+'</p>'
   +'<h1>'+(w?'<button class="ttl" type="button" data-act="ttl-edit" title="Toucher pour renommer le set" aria-label="Renommer le set « '+esc(d.title)+' »">'+esc(d.title)+'<span class="pen" aria-hidden="true">'+PEN+'</span></button>':esc(d.title))+'</h1>'
   +(w?'<p class="sub"><button class="dsc'+(d.desc?'':' ph')+'" type="button" data-act="desc-edit" title="Toucher pour modifier la description">'+(d.desc?esc(d.desc):'Ajouter une description')+'</button></p>':(d.desc?'<p class="sub">'+esc(d.desc)+'</p>':''))+(isDatabasis?accChips(deckAcc(d),DB_SECTIONS.d)+'<p><button class="btn sm" type="button" data-act="db-acc" data-k="d" data-id="'+esc(d.id)+'">Accès et langue</button></p>':'')+'</div></section>'
   +(ui.notice?'<p class="note" role="alert">'+esc(ui.notice)+'</p>':'')
@@ -1979,7 +1992,8 @@ function listHTML(d){
   const q=all.length>8?simp(ui.q,false):'';const rows=q?cs.filter(c=>simp(c.f.t+' '+c.b.t,false).includes(q)):cs;
   if(!rows.length)return '<div class="empty">Aucune carte ne contient « '+esc(ui.q)+' ».</div>';
   const shown=rows.slice(0,ui.limit);
-  return '<ol class="list">'+shown.map(c=>'<li class="item paper"><div class="side">'+thumb(c.f,c.id+'.f')+'<p data-card="'+esc(c.id)+'" data-fs="f">'+txt(c.f)+'</p></div><div class="side">'+thumb(c.b,c.id+'.b')+'<p data-card="'+esc(c.id)+'" data-fs="b">'+txt(c.b)+'</p></div>'
+  const finish=d.id===STAR_DECK?memorisFinish(rows[0],memorisPalette()):'';
+  return '<ol class="list"'+finish+'>'+shown.map(c=>'<li class="item paper"><div class="side">'+thumb(c.f,c.id+'.f')+'<p data-card="'+esc(c.id)+'" data-fs="f">'+txt(c.f)+'</p></div><div class="side">'+thumb(c.b,c.id+'.b')+'<p data-card="'+esc(c.id)+'" data-fs="b">'+txt(c.b)+'</p></div>'
     +'<div class="meta">'+starBtn(c)
     +'<span class="acts"><button class="btn ghost sm" type="button" data-act="edit-card" data-id="'+esc(c.id)+'"'+dis()+'>Modifier</button><button class="btn ghost sm" type="button" data-act="del-card" data-id="'+esc(c.id)+'"'+dis()+'>Supprimer</button></span></div>'+memoRefs(c,d)+'</li>').join('')+'</ol>'
     +(rows.length>shown.length?'<div class="more"><button class="btn sm" type="button" data-act="more">Afficher les '+Math.min(200,rows.length-shown.length)+' suivantes</button></div>':'');
@@ -1988,13 +2002,13 @@ function renderList(){const d=M.deck.get(ui.deckId),box=$('#list');if(!d||!box){
 function flipFace(sd,pk,back,hidden){
   const rate=pk.endsWith('.f')?answerRate(sd.rate):null;
   let html=faceHTML(sd,'',pk);
-  if(rate!==null){
-    const name=M.deck.get(M.cards.get(pk.slice(0,-2))?.deck)?.desc||'';
-    const tier=isMemoris&&/^La Table des Savoirs · /i.test(name)?(memorisTierLabels[memorisTier(rate)]||''):'';
-    const pct=(tier?tier+' · ':'')+String(rate).replace('.',',')+' %';
-    html='<div class="rate-content">'+html+'</div><span class="answer-rate" title="Taux de bonnes réponses">'+pct+'<span class="sr"> de bonnes réponses</span></span>';
+  const c=isMemoris&&pk.endsWith('.f')&&M.cards.get(pk.slice(0,-2));
+  const tier=c&&memorisTierLabels[cardFinish(c)];
+  if(rate!==null||tier){
+    const pct=rate===null?'':(tier?' · ':'')+String(rate).replace('.',',')+' %<span class="sr"> de bonnes réponses</span>';
+    html='<div class="rate-content">'+html+'</div><span class="answer-rate"'+(rate===null?'':' title="Taux de bonnes réponses"')+'>'+(tier||'')+pct+'</span>';
   }
-  return '<div class="face paper'+(back?' back':'')+(rate===null?'':' has-rate')+'" aria-hidden="'+hidden+'">'+html+'</div>';
+  return '<div class="face paper'+(back?' back':'')+(rate===null&&!tier?'':' has-rate')+'" aria-hidden="'+hidden+'">'+html+'</div>';
 }
 const memoTrashIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg>';
 function memoImageHTML(sd,pk){const parts=sd.p&&sd.p.length>1?sd.p:[sd.img];return '<span class="memo-parts">'+parts.map((v,i)=>'<span class="fimg"'+(parts.length===1?' style="max-width:100%"':'')+'><img src="'+esc(imgSrc(v))+'" alt="" referrerpolicy="no-referrer" data-img><button type="button" class="memo-img-trash" data-act="memo-del-img" data-id="'+esc(pk)+'" data-n="'+i+'" aria-label="Supprimer cette image" title="Supprimer cette image">'+memoTrashIcon+'</button></span>').join('')+'</span>'}
@@ -2096,9 +2110,13 @@ const memorisTierLabels={rare:'Rare','very-rare':'Très rare','super-rare':'Supe
 function memorisTier(rate){
   return !Number.isFinite(rate)||rate>=50?'':rate<10?'super-rare':rate<25?'very-rare':'rare';
 }
+function cardFinish(c){
+  if(c.deck===STAR_DECK)return 'super-rare';
+  return /^La Table des Savoirs · /i.test(M.deck.get(c.deck)?.desc||'')?memorisTier(answerRate(c.f.rate)):'';
+}
 function memorisFinish(c,palette){
-  if(!palette||!/^La Table des Savoirs · /i.test(M.deck.get(c.deck)?.desc||''))return '';
-  const finish=memorisTier(answerRate(c.f.rate));
+  if(!palette)return '';
+  const finish=cardFinish(c);
   if(!finish)return '';
   return ' data-finish="'+finish+'" style="--tone:'+palette.tones.get(c.deck)+'"';
 }
@@ -2826,7 +2844,7 @@ function confirmBox(msg,label){return new Promise(res=>{const d=$('#dlg2');let o
 let toastT=0;async function exportAll(btn,ids){if(!M.decks.length)return false;if(!sys.dl){toast('Le téléchargement n’est pas disponible ici.');return false}let ok=false;
   btn.disabled=true;const old=btn.textContent;btn.textContent='Préparation…';let lost=0;const cache=new Map();
   const pic=async v=>{if(!v)return '';if(isData(v)||isUrl(v))return v;if(!isAsset(v))return '';if(cache.has(v))return cache.get(v);let out='';try{const r=await fetch(imgSrc(v));if(r.ok)out=await blobToData(await r.blob())}catch(e){}if(!out)lost++;cache.set(v,out);return out};
-  try{const decks=[];for(const d of M.decks){if(ids&&!ids.includes(d.id))continue;const cards=[];for(const c of (M.by.get(d.id)||[])){const x={id:c.id,f:Object.assign({},c.f),b:Object.assign({},c.b),fav:c.fav,c:c.c,o:c.o};x.f.img=await pic(c.f.img);x.b.img=await pic(c.b.img);cards.push(x)}decks.push({id:d.id,title:d.title,desc:d.desc,created:d.created,touched:d.touched,cards})}
+  try{const decks=[];for(const d of M.decks){if(ids&&!ids.includes(d.id))continue;const cards=[];for(const c of (M.by.get(d.id)||[])){const x={id:c.id,...body(c),f:{...c.f},b:{...c.b}};x.f.img=await pic(c.f.img);x.b.img=await pic(c.b.img);cards.push(x)}decks.push({id:d.id,title:d.title,desc:d.desc,created:d.created,touched:d.touched,cards})}
     const arts=!ids&&typeof A!=='undefined'&&A.st?A.st.arts.map(a=>JSON.parse(JSON.stringify(a))):[];
     const data=JSON.stringify(Object.assign({memo:1,exported:Date.now(),decks},arts.length?{articles:arts}:{}));
     const nm=ids&&decks.length===1?appId+'-'+(decks[0].title.replace(/[\\/:*?"<>|#%&{}$!'@+`=]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60)||'set')+'-'+today()+'.json':appId+'-sauvegarde-'+today()+'.json';
@@ -3414,7 +3432,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-28j';
+const MEMO_V='2026-12-28k';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -3434,7 +3452,7 @@ const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_j
 const DECK_APP=isLanguis?'languis':'memoris';
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return (cardReader||isDatabasis)&&!!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
-  blank(){return {v:2,uid:null,cD:null,cC:null,dD:{},dC:{},tD:{},tC:{},ip:{},hp:{}}},
+  blank(){return {v:2,uid:null,cD:null,cC:null,dD:{},dC:{},tD:{},tC:{},ip:{},hp:{},starFaces:false}},
   // v:2 = sets lus selon leurs accès (Databasis) : une fois, tout relire depuis le début.
   async loadMeta(){let m=null;try{if(IDB.db)m=await IDB.get('sync')}catch(e){}this.meta=Object.assign(this.blank(),isObj(m)?m:{});if(this.meta.v!==2){this.meta.cD=null;this.meta.cC=null;this.relink=true}},
   saveMeta(){clearTimeout(this.mt);this.mt=setTimeout(()=>{try{if(IDB.db)IDB.set('sync',this.meta)}catch(e){}},0)},
@@ -3506,7 +3524,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     for(const id in snapTD)dr.push({user_id:uid,id,app:DECK_APP,title:'',descr:'',created:0,touched:0,deleted:true});
     for(let i=0;i<dr.length;i+=200){const r=await this.sb.from('decks').upsert(dr.slice(i,i+200),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in snapD)if(m.dD[id]===snapD[id])delete m.dD[id];for(const id in snapTD)if(m.tD[id]===snapTD[id])delete m.tD[id];
-    const cr=[];for(const id in snapC){const w=W.get(id);if(!w){delete m.dC[id];continue}const c=w.c,data={f:Object.assign({},c.f),b:Object.assign({},c.b),fav:c.fav===true,c:c.c,o:c.o};
+    const cr=[];for(const id in snapC){const w=W.get(id);if(!w){delete m.dC[id];continue}const c=w.c,data={...body(c,w.d.id),f:{...c.f},b:{...c.b}};
       for(const k of ['f','b']){const s=data[k];if(isData(s.img)){const p=await this.upImg(s.img);m.ip[id+'.'+k]=p;s.img=p?'sb:'+p:''}else{if(!isUrl(s.img)&&!isWikiImg(s.img))s.img='';delete m.ip[id+'.'+k]}
         if(Array.isArray(s.p)){const out=[];for(let i=0;i<s.p.length;i++){const u=s.p[i],key=id+'.'+k+'.p'+i;if(isData(u)){const pp=await this.upImg(u);if(pp){m.ip[key]=pp;out.push('sb:'+pp)}}else{delete m.ip[key];if(isUrl(u))out.push(u)}}if(out.length>1)s.p=out;else delete s.p}}
       cr.push({user_id:uid,id,app:DECK_APP,deck:w.d.id,data,deleted:false})}
@@ -3528,13 +3546,16 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
       const v={title:String(r.title||'Sans titre').slice(0,120),desc:String(r.descr||'').slice(0,400),created:Number(r.created)||0,touched:Number(r.touched)||0,lang:okLang(r.lang),access:acc};
       if(!d){L.st.decks.push(Object.assign({id:r.id},v,{cards:[]}));ch=true;if(!link)fresh.push(r.id)}else if(d.title!==v.title||d.desc!==v.desc||d.created!==v.created||d.touched!==v.touched||okLang(d.lang)!==v.lang||JSON.stringify(d.access||null)!==JSON.stringify(acc)){Object.assign(d,v);ch=true}}
     // Un set qui vient d’être ouvert à cette appli : ses cartes ont pu être lues avant, quand il était masqué.
+    // Databasis relit le set une fois, même si les anciennes cartes étaient déjà en cache.
+    const checkStar=isDatabasis&&!m.starFaces&&!!L.d(STAR_DECK);
+    if(checkStar&&!link&&m.cC&&!fresh.includes(STAR_DECK))fresh.push(STAR_DECK);
     if(fresh.length){const more=await this.fetchIn('cards','id,app,deck,data,deleted,updated_at','deck',fresh);const ids=new Set(cs.map(r=>r.id));cs=cs.concat(more.filter(r=>!ids.has(r.id)))}
     let W=this.where(),fail=0;
     // Cartes traitées par paquets, images téléchargées en parallèle ; au premier chargement, les sets s'affichent au fur et à mesure.
     const first=!M.cards.size,needImg=r=>!r.deleted&&isObj(r.data)&&['f','b'].some(k=>isObj(r.data[k])&&typeof r.data[k].img==='string'&&r.data[k].img.startsWith('sb:')),nImg=first?cs.filter(needImg).length:0;let doneImg=0;
     const one=async r=>{seenC.add(r.id);if(!cC||r.updated_at>cC)cC=r.updated_at;if(m.dC[r.id]||m.tC[r.id])return;const w=W.get(r.id);
       if(r.deleted||!isObj(r.data)){if(w){w.d.cards=w.d.cards.filter(x=>x.id!==r.id);W.delete(r.id);ch=true}return}
-      const d=L.d(r.deck);if(!d)return;const data=clone(r.data);
+      const d=L.d(r.deck);if(!d)return;const faces=readFaces(r.deck,r.data),data=clone(faces);
       try{
       for(const k of ['f','b']){const s=isObj(data[k])?data[k]:(data[k]={});const p=typeof s.img==='string'&&s.img.startsWith('sb:')?s.img.slice(3):'';const key=r.id+'.'+k;
         if(!p){if(!isUrl(s.img)&&!isWikiImg(s.img))s.img='';delete m.ip[key];continue}
@@ -3544,16 +3565,20 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
         for(let i=0;i<s.p.length&&i<9;i++){const u=s.p[i],key=r.id+'.'+k+'.p'+i;if(typeof u==='string'&&u.startsWith('sb:')){const pp=u.slice(3);if(m.ip[key]===pp&&isData(oldP[i]))out.push(oldP[i]);else{try{out.push(await this.downImg(pp));m.ip[key]=pp}catch(e){}}}else if(isUrl(u))out.push(u)}
         if(out.length>1)s.p=out;else delete s.p}
       }catch(e){fail++;return}
+      // Ne pas remplacer une édition locale effectuée pendant le chargement des photos.
+      if(m.dC[r.id]||m.tC[r.id])return;
       const n=card(data,r.id,r.deck,null,0),nc=Object.assign({id:r.id},body(n));
       if(w&&w.d.id===r.deck){if(JSON.stringify(w.c)!==JSON.stringify(nc)){Object.assign(w.c,nc);ch=true}}
-      else{if(w)w.d.cards=w.d.cards.filter(x=>x.id!==r.id);d.cards.push(nc);W.set(r.id,{d,c:nc});ch=true}};
+      else{if(w)w.d.cards=w.d.cards.filter(x=>x.id!==r.id);d.cards.push(nc);W.set(r.id,{d,c:nc});ch=true}
+      if(checkStar&&faces!==r.data)this.mark('c',r.id);
+    };
     // Sets et cartes sans image d'abord, pour que tout apparaisse vite.
     if(first&&ch){L.save();L.model()}
     const order=first?cs.filter(r=>!needImg(r)).concat(cs.filter(needImg)):cs;
     for(let i=0;i<order.length;i+=24){await Promise.all(order.slice(i,i+24).map(one));
       if(first&&ch&&(i%480===456||i+24>=order.length&&nImg)){for(const d of L.st.decks)d.cards.sort((a,b)=>a.o-b.o||a.c-b.c);L.save();L.model();this.saveMeta()}}
     this.prog='';
-    m.cD=cD;if(!fail)m.cC=cC;
+    m.cD=cD;if(!fail){m.cC=cC;if(checkStar)m.starFaces=true}
     if(link){for(const d of L.st.decks){if(!seenD.has(d.id))m.dD[d.id]=++this.gen;for(const c of d.cards)if(!seenC.has(c.id))m.dC[c.id]=++this.gen}}
     if(ch){
       const firstCards=isMemoris&&!M.cards.size&&ui.view==='home'&&!dlg.open;
@@ -3757,7 +3782,7 @@ function importBackup(obj){
   for(const d of obj.decks){if(!isObj(d)||!okId(d.id))continue;let ld=L.d(d.id);
     if(!ld){const created=Number(d.created)||Date.now();ld={id:d.id,title:String(d.title||'Sans titre').slice(0,120),desc:String(d.desc||'').slice(0,400),created,touched:Number(d.touched)||created,cards:[]};L.st.decks.push(ld);Sync.mark('d',d.id);nd++}
     const have=new Set(ld.cards.map(c=>c.id));
-    (Array.isArray(d.cards)?d.cards:[]).forEach((c,i)=>{if(!isObj(c)||!okId(c.id)||have.has(c.id))return;const n=card(c,c.id,ld.id,null,i);ld.cards.push(Object.assign({id:n.id},body(n)));have.add(n.id);Sync.mark('c',n.id);nc++});
+    (Array.isArray(d.cards)?d.cards:[]).forEach((c,i)=>{if(!isObj(c)||!okId(c.id)||have.has(c.id))return;const n=card(readFaces(ld.id,c),c.id,ld.id,null,i);ld.cards.push(Object.assign({id:n.id},body(n)));have.add(n.id);Sync.mark('c',n.id);nc++});
     ld.cards.sort((a,b)=>a.o-b.o||a.c-b.c)}
   L.save();L.model();return {nd,nc,na}}
 const bkIn=document.createElement('input');bkIn.type='file';bkIn.accept='.json,application/json';bkIn.hidden=true;document.body.appendChild(bkIn);
