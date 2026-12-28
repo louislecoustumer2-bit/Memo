@@ -223,7 +223,8 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 (()=>{let l='';try{l=new URLSearchParams(location.search).get('l')||localStorage.getItem('wikipedis-langue')||''}catch(e){}
   if(l==='en'||l==='es'){window.wkLang=l;document.write('<script src="traductions/'+l+'.js"><\/script>')}})();
 </script>
-<script src="../carte-liens.js"></script>
+<script src="reponses.js"></script>
+<script>if(window.wkLang)window.wkAnswers?.build()</script>
 <script src="langue.js"></script>
 <script src="notes.js"></script>
 <script>
@@ -514,9 +515,63 @@ function viewAuthor(name){const p=personOf.get(key(name));if(p){history.replaceS
     +relHTML(made.length>1?'Ses œuvres':'Son œuvre',made)+relHTML('À l’affiche de',played);
   look()}
 
+/* Une adresse stable par réponse, y compris si aucune fiche n'est encore au catalogue. */
+function viewAnswer(params){
+  const q=(params.get('q')||'').trim().slice(0,150);
+  const question=(params.get('question')||'').trim().slice(0,400);
+  const matches=(window.wkAnswers?.find(params)||[]).map(id=>byId.get(id)).filter(Boolean);
+  if(matches.length===1){
+    const x=matches[0];
+    cur=x.id;
+    history.replaceState(history.state,'','#'+encodeURIComponent(cur));
+    showCard(x);
+    return;
+  }
+  const subject=q.replace(/^([«"“])(.+)[»"”]$/,'$2').trim();
+  document.title=(subject||'Réponse')+' · Wikipedis';
+  const base='https://fr.wikipedia.org/';
+  const plain=subject.replace(/^(?:(?:les?|la|un|une|des)\s+|l[’'])/i,'');
+  const url=base+'w/index.php?search='+encodeURIComponent(plain||subject)+'&go=Go';
+  main.innerHTML=CRUMB()+'<div class="fiche solo"><article class="f-main" style="overflow-wrap:anywhere">'+
+    '<p class="f-kind">Memoris</p><h1>'+esc(subject||'Réponse en image')+'</h1>'+
+    (question?'<p class="f-sub">'+esc(question)+'</p>':'')+
+    (matches.length?'<p>Plusieurs fiches portent ce titre.</p>':'<div id="answer-text" aria-live="polite"></div>')+
+    (subject?'<div class="ilinks"><a id="answer-source" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(subject)+' sur Wikipédia ↗</a></div>':'')+
+    '</article></div>'+relHTML('Fiches correspondantes',matches);
+  look();
+  if(matches.length)return;
+  const box=$('#answer-text'),source=$('#answer-source');
+  const unavailable=()=>{box.innerHTML='<p class="note">Cette réponse n’a pas encore de fiche dans Wikipédis.</p>'};
+  // Pour les quiz publics uniquement, demander le titre encyclopédique, jamais la question.
+  if(!question||!subject||subject.length>100||/[|@<>:\n]/.test(subject)){unavailable();return}
+  box.innerHTML='<p class="note">Chargement de l’article…</p>';
+  const titles=[...new Set([subject,plain].filter(Boolean).map(t=>t.charAt(0).toUpperCase()+t.slice(1)))];
+  const query=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',
+    prop:'extracts|pageprops',ppprop:'disambiguation',exintro:'1',explaintext:'1',exlimit:'2',redirects:'1',titles:titles.join('|')});
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7500);
+  fetch(base+'w/api.php?'+query,{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
+    .then(r=>r.json()).then(data=>{
+      if(!box.isConnected)return;
+      const pages=(data.query?.pages||[]).filter(p=>p.ns===0&&p.extract?.trim()&&p.pageprops?.disambiguation===undefined);
+      const page=pages.find(p=>norm(p.title)===norm(subject))||pages[0];
+      if(!page){unavailable();return}
+      const lead=page.extract.trim().split(/\n+/).slice(0,3).join('\n\n');
+      box.innerHTML=P_(lead)+'<p class="note">Extrait de Wikipédia · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>';
+      source.href=base+'wiki/'+encodeURIComponent(page.title.replace(/ /g,'_'));
+      source.textContent='Lire « '+page.title+' » sur Wikipédia ↗';
+    }).catch(unavailable).finally(()=>clearTimeout(timer));
+}
+
 /* ----- Navigation ----- */
 let cur='';
-function route(){MINE.commit();const h=decodeURIComponent(location.hash.slice(1));
+function route(){MINE.commit();const raw=location.hash.slice(1);
+  if(/^(?:reponse|carte)\?/.test(raw)){
+    if(!cur)st.y=scrollY;
+    cur=raw;
+    viewAnswer(new URLSearchParams(raw.slice(raw.indexOf('?')+1)));
+    scrollTo(0,0);return;
+  }
+  const h=decodeURIComponent(raw);
   if(cur===''&&h!=='')st.y=scrollY;
   cur=h;
   if(!h){viewList();requestAnimationFrame(()=>scrollTo(0,st.y));return}
@@ -538,11 +593,6 @@ document.addEventListener('click',e=>{
   if(e.target.closest('.brand')&&cur===''){e.preventDefault();st.q='';st.f='all';st.lim=48;const a=$('#q');if(a)a.value='';viewList();scrollTo(0,0)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){const z=$('.zoom');if(z)z.remove()}});
 if(!works.length&&!people.length){main.innerHTML='<p class="empty">Wikipedis n’a pas pu se charger. Vérifie ta connexion puis recharge la page.</p>';return}
-if(window.memoSearch){
-  st.q=window.memoSearch;
-  $('#q').value=st.q;
-  history.replaceState(history.state,'',location.pathname+location.search);
-}
 route();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
 })();

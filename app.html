@@ -2573,9 +2573,22 @@ function memoRefs(c,d){
   else if(/\b(?:quel|ce|du|un|le) (?:film|long metrage)\b/.test(question))params.set('type','film');
   else if(/\b(tableau|toile|peinture)\b/.test(question))params.set('type','tableau');
   else if(/\b(roman|livre|ouvrage)\b/.test(question))params.set('type','livre');
-  const hash='#carte?'+esc(params.toString());
-  const link=(app,name)=>'<a href="'+app+'/'+hash+'" target="_blank" rel="noopener noreferrer"><img src="'+app+'.svg" alt="" width="22" height="22">'+name+'</a>';
-  return '<span class="memo-refs">'+link('wikipedis','Wikipédis')+link('geographis','Géographis')+'</span>';
+  const geo='#carte?'+params;
+  // Seul le verso peut imposer un article. Un lien du recto illustre souvent la question.
+  const backArticle=c.b.l?.find(l=>l.k==='art');
+  if(answer&&!backArticle)params.delete('id');
+  const quiz=/^La Table des Savoirs · /i.test(d?.desc||'')&&answerRate(c.f.rate)!==null;
+  if(quiz&&answer)params.set('question',c.f.t.trim().slice(0,400));
+  if(!params.has('type')){
+    const name=simp(d?.title);
+    if(/^films?\b/.test(name))params.set('type','film');
+    if(/^livres?\b/.test(name))params.set('type','livre');
+    if(/^tableaux?\b/.test(name))params.set('type','tableau');
+  }
+  const ids=WK.answersReady?window.wkAnswers.find(params):[];
+  const wk=ids.length===1?'#'+encodeURIComponent(ids[0]):'#reponse?'+params;
+  const link=(app,name,target)=>'<a href="'+app+'/'+esc(target)+'" target="_blank" rel="noopener noreferrer"><img src="'+app+'.svg" alt="" width="22" height="22">'+name+'</a>';
+  return '<span class="memo-refs">'+link('wikipedis','Wikipédis',wk)+link('geographis','Géographis',geo)+'</span>';
 }
 function memoBackLinks(fc){
   memoSpotifyLink(fc);
@@ -3357,7 +3370,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-28e';
+const MEMO_V='2026-12-28f';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -5251,7 +5264,14 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
   known(id){return /^wk-[lp]\d{1,4}$/.test(id)||this.byId.has(id)},
   load(){if(this.on)return;this.on=true;const self=this;
     const get=src=>new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.append(s)});
-    (async()=>{await Promise.all([get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),get('wikipedis/plats.js'),get('wikipedis/coutumes.js'),get('wikipedis/lieux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');await get('wikipedis/musiciens.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{self.build()}catch(e){console.warn('Wikipedis',e);return}A.model()})()},
+    (async()=>{await Promise.all([get('wikipedis/reponses.js'),get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),get('wikipedis/plats.js'),get('wikipedis/coutumes.js'),get('wikipedis/lieux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');await get('wikipedis/musiciens.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{
+      self.build();
+      if(window.wkAnswers&&window.wkIndex&&window.wkPersons){
+        window.wkAnswers.build();self.answersReady=true;
+        const fc=$('#fc');
+        if(fc&&fc.classList.contains('on')&&session){fc.querySelector('.memo-refs')?.remove();memoBackLinks(fc)}
+      }
+    }catch(e){console.warn('Wikipedis',e);return}A.model()})()},
   /* Une copie gardée sans modification (favori, ou article importé jamais retouché) s'affiche avec le contenu à jour. */
   view(a){const v=this.byId.get(a.id);if(!v)return a;const P=window.wkPersons&&window.wkPersons[a.id];
     if(a.wk===true||(P&&!a.wk&&a.updated===P.u&&a.created===P.u))return Object.assign({},v,a.fav?{fav:true}:{});return a},
