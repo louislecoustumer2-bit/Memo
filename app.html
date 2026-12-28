@@ -2068,7 +2068,7 @@ function memorisChipIcon(title){const t=title.normalize('NFD').replace(/[\u0300-
   icons.cuisine=icons.gastronomie;
   icons['a star is born']='<path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1Z"/>';
   icons['everything everywhere']=icons.cinema;
-  const key=Object.keys(icons).find(k=>t.includes(k));
+  const key=/^jeux[- ]vid[eé]o/.test(t)?'jeux':Object.keys(icons).find(k=>t.includes(k));
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[key]||'<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>')+'</svg>'}
 function memorisPalette(){
   // Réserver d'abord les couleurs des anciens sets, indépendamment du dernier set ouvert.
@@ -3414,7 +3414,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-28i';
+const MEMO_V='2026-12-28j';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
