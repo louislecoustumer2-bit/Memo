@@ -447,6 +447,59 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
 .missed li{border:1px solid #D9DFDB;border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}
 </style>
 <style>
+/* Langue du recto et réglage de la rareté dans Languis */
+[data-app=languis] :is(.srow,.deck-head){border-inline-start:5px solid var(--tone);padding-inline-start:12px}
+[data-app=languis] .card-reader .fill{background:var(--tone)}
+[data-app=languis] .card-reader .lr-story:is(.lang,[data-act=open]) i{outline:2px solid color-mix(in srgb,var(--tone) 65%,var(--surface))}
+[data-app=languis] .card-reader .lr-story:is(.lang,[data-act=open])[aria-pressed=true] i{outline:3px solid var(--tone);border-color:var(--bg)}
+[data-app=languis] .card-reader .lr-story[aria-pressed=true]{color:color-mix(in srgb,var(--tone) 44%,var(--ink))}
+[data-app=languis] .card-reader .flip:not([data-finish]) .face{border:2px solid color-mix(in srgb,var(--tone) 44%,white)}
+.lg-badge:empty{display:none}
+[data-app=languis] .card-reader .rate-content{container-type:size}
+[data-app=languis] .deck-head ~ section .cards-tools{margin-top:16px}
+@container (height < 350px){
+  [data-app=languis] .card-reader .face-body{padding:10px;gap:8px}
+  [data-app=languis] .card-reader .face-body img{max-height:55cqh}
+}
+@container (height < 290px) and (width > 425px){
+  [data-app=languis] .card-reader .face-body:has(.fimg){flex-direction:row;flex-wrap:wrap;justify-content:center;gap:16px}
+  [data-app=languis] .card-reader .face-body:has(.fimg) p{flex:1 1 50%;min-width:0;font-size:clamp(17px,3.5cqw,26px)}
+  [data-app=languis] .card-reader .face-body .fimg{max-width:38%}
+  [data-app=languis] .card-reader .face-body img{max-height:calc(100cqh - 22px)}
+  [data-app=languis] .card-reader .face-body p{font-size:clamp(17px,3cqw,23px)}
+}
+@media(max-height:560px){
+  [data-app=languis] .card-reader .lg-badge{font-size:.76rem;margin:0 10px 6px;padding:2px 8px}
+  [data-app=languis] .card-reader .scene{margin-bottom:4px}
+}
+.lg-rank{--lg-dark:color-mix(in srgb,var(--tone) 52%,#251811);display:inline-grid;flex:none;grid-template-columns:repeat(2,44px);align-items:center;border-radius:14px;background:color-mix(in srgb,var(--tone) 13%,white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 43%,white);color:var(--lg-dark)}
+.lg-rank button{cursor:pointer;display:grid;place-items:center;min-height:44px;padding:0;border:0;background:transparent;border-radius:13px;color:inherit;touch-action:manipulation}
+.lg-rank button:disabled{opacity:.3;cursor:default}
+.lg-rank button:enabled:is(:hover,:active){background:color-mix(in srgb,var(--tone) 20%,transparent)}
+.lg-rank button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.lg-rank svg{width:22px;height:22px;pointer-events:none}
+.lg-rank [data-v="-1"] svg{transform:rotate(180deg)}
+.lg-level-name{grid-column:1/-1;color:inherit;padding-top:6px;text-align:center;font:700 12px/1.1 var(--fb)}
+.study-top .lg-level-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+.item[data-lg-level]{border-inline-start:4px solid var(--tone)}
+.item[data-lg-level="1"]{background:color-mix(in srgb,var(--tone) 10%,white)}
+.item[data-lg-level="2"]{background:color-mix(in srgb,var(--tone) 21%,white)}
+.item[data-lg-level="3"]{background:color-mix(in srgb,var(--tone) 36%,white)}
+.item[data-lg-level] .meta{flex-wrap:wrap}
+@media(max-width:365px){
+  [data-app=languis] .card-reader .study-top{gap:2px}
+  [data-app=languis] .study-top .plab{font-size:.68rem}
+}
+@media(max-height:560px) and (max-width:620px){
+  [data-app=languis] .card-reader .card-head{gap:2px}
+  [data-app=languis] .card-head h1{display:none}
+  [data-app=languis] .card-reader .study-top{justify-content:flex-end}
+}
+@media(max-height:560px) and (max-width:430px){
+  [data-app=languis] .card-reader{display:flex;gap:3px}
+  [data-app=languis] .card-head h1{display:block}
+  [data-app=languis] .card-reader .track{display:block}
+}
 /* Lecteur de flashcards Memoris */
 [data-app=memoris] body.studying,[data-app=languis] body.studying{overflow:hidden}
 [data-app=memoris] .studying #app,[data-app=languis] .studying #app{position:fixed;inset:0;max-width:none;padding:0;min-height:0;background:var(--bg);overflow:auto}
@@ -1621,7 +1674,10 @@ function readEditor(el,max){const runs=[];let text='';const mx=max||MAX_TXT;
   if(t.length>mx){let left=mx;const out=[];for(const x of runs){if(left<=0)break;const v=x[0].slice(0,left);out.push([v,x[1]]);left-=v.length}runs.length=0;Array.prototype.push.apply(runs,out);t=t.slice(0,mx)}
   return {t,r:runs.some(x=>x[1])?runs:null}}
 function fillEditor(el,s){el.textContent='';for(const x of (s.r||[[s.t||'','']])){let n=document.createTextNode(x[0]);const c=x[1].replace('b','');if(c){const f=document.createElement('font');f.setAttribute('color',PAL[c]);f.appendChild(n);n=f}if(x[1].charAt(0)==='b'){const b=document.createElement('b');b.appendChild(n);n=b}el.appendChild(n)}}
-function card(c,id,deck,chunk,i){const o=Number(c.o);return {id,deck,chunk,f:side(c.f),b:side(c.b),fav:c.fav===true,c:Number(c.c)||0,o:c.o!==null&&c.o!==''&&Number.isFinite(o)?o:(i||0)}}
+// Languis enregistre un niveau propre à chaque carte, indépendant des taux Memoris.
+function lgLevel(c){return Number.isInteger(c?.lgLevel)&&c.lgLevel>=1&&c.lgLevel<=3?c.lgLevel:0}
+function lgFields(c){return lgLevel(c)?{lgLevel:c.lgLevel}:{}}
+function card(c,id,deck,chunk,i){const o=Number(c.o);return {id,deck,chunk,f:side(c.f),b:side(c.b),fav:c.fav===true,...lgFields(c),c:Number(c.c)||0,o:c.o!==null&&c.o!==''&&Number.isFinite(o)?o:(i||0)}}
 // A Star is Born : convertir les anciennes cartes à la lecture, avant de résoudre leurs images.
 // Le marqueur accompagne chaque carte pour les synchronisations partielles et les sauvegardes.
 const STAR_DECK='pemm9hyijh2q';
@@ -1629,7 +1685,7 @@ function readFaces(deck,c){
   if(deck!==STAR_DECK||c.definitionFirst===true||!isObj(c.f)||!isObj(c.b))return c;
   return {...c,f:c.b,b:c.f,definitionFirst:true};
 }
-const body=(c,deck=c.deck)=>({f:c.f,b:c.b,fav:c.fav===true,c:c.c,o:c.o,...(deck===STAR_DECK?{definitionFirst:true}:{})});
+const body=(c,deck=c.deck)=>({f:c.f,b:c.b,fav:c.fav===true,...lgFields(c),c:c.c,o:c.o,...(deck===STAR_DECK?{definitionFirst:true}:{})});
 function setModel(decks,cards){
   decks.sort((a,b)=>(b.touched||0)-(a.touched||0)||(b.created||0)-(a.created||0));
   M.decks=decks;M.deck=new Map(decks.map(d=>[d.id,d]));M.cards=new Map();M.by=new Map(decks.map(d=>[d.id,[]]));
@@ -1733,7 +1789,7 @@ const D={db:null,uid:null,assets:null,P:'',raw:{decks:new Map(),chunks:new Map()
   chunksOf(id){return Array.from(this.view('chunks')).filter(e=>e[1]&&e[1].deck===id)},
   addCards(deckId,list){
     let o=(M.by.get(deckId)||[]).reduce((m,c)=>Math.max(m,c.o),-1);
-    const items=list.map(x=>{const id=okId(x.id)?x.id:rid();const b={f:side(x.f),b:side(x.b),fav:x.fav===true,c:Number(x.c)||Date.now(),o:Number.isFinite(x.o)?x.o:++o};return {id,b,s:bytes(b)+id.length+6}});
+    const items=list.map(x=>{const id=okId(x.id)?x.id:rid();const b={f:side(x.f),b:side(x.b),fav:x.fav===true,...lgFields(x),c:Number(x.c)||Date.now(),o:Number.isFinite(x.o)?x.o:++o};return {id,b,s:bytes(b)+id.length+6}});
     const ps=[];let i=0;
     for(const ch of this.chunksOf(deckId).map(e=>({cid:e[0],n:bytes(e[1])})).sort((a,b)=>a.n-b.n)){if(i>=items.length)break;let n=ch.n,cnt=0;const patch={};while(i<items.length&&n+items[i].s<=SOFT){patch[items[i].id]=items[i].b;n+=items[i].s;i++;cnt++}if(cnt)ps.push(this.write(this.path('chunks',ch.cid),'update',{cards:patch}))}
     while(i<items.length){const cid=deckId+'.'+rid(8),map={};let n=120,cnt=0;while(i<items.length&&(n+items[i].s<=SOFT||!cnt)){map[items[i].id]=items[i].b;n+=items[i].s;i++;cnt++}ps.push(this.write(this.path('chunks',cid),'set',{deck:deckId,cards:map,created:Date.now()}))}
@@ -1759,7 +1815,18 @@ const S={
   addCards(deckId,list){if(mode==='db')return D.addCards(deckId,list);const d=L.d(deckId);if(!d)return Promise.resolve();let o=d.cards.reduce((m,c)=>Math.max(m,c.o),-1);
     for(const x of list){const n=card(Object.assign({},x,{o:Number.isFinite(x.o)?x.o:++o,c:x.c||Date.now()}),okId(x.id)?x.id:rid(),deckId,null,0);d.cards.push(Object.assign({id:n.id},body(n)))}
     d.touched=Date.now();L.save();L.model();return Promise.resolve()},
-  updateCard(id,p){if(mode==='db')return D.updateCard(id,p);const c=M.cards.get(id),d=c&&L.d(c.deck),x=d&&d.cards.find(k=>k.id===id);if(x){Object.assign(x,merge(x,p));L.save();L.model()}return Promise.resolve()},
+  updateCard(id,p){
+    if(mode==='db')return D.updateCard(id,p);
+    const c=M.cards.get(id),d=c&&L.d(c.deck),x=d&&d.cards.find(k=>k.id===id);
+    if(x){
+      // Un changement de niveau seul ne modifie ni le tri ni le contenu des faces.
+      // Éviter de reconstruire les milliers de cartes du lecteur à chaque appui.
+      if(isLanguis&&Object.keys(p).length===1&&Object.hasOwn(p,'lgLevel')){
+        x.lgLevel=c.lgLevel=lgLevel(p);L.save();changed();
+      }else{Object.assign(x,merge(x,p));L.save();L.model()}
+    }
+    return Promise.resolve()
+  },
   async deleteCard(id){const c=M.cards.get(id);if(!c)return false;const imgs=imgsOf([c]);if(mode==='db'){try{await D.deleteCard(id)}catch(e){return false}dropImgs(imgs)}else{const d=L.d(c.deck);if(d){d.cards=d.cards.filter(k=>k.id!==id);L.save();L.model()}}return true}
 };
 function imgsOf(cs){const out=[];for(const c of cs)for(const s of [c.f,c.b])if(isAsset(s.img))out.push(s.img);return out}
@@ -1835,7 +1902,7 @@ const ICON={
 const SAMPLE=[['Hola','Bonjour'],['Gracias','Merci'],['Por favor','S’il te plaît'],['De nada','De rien'],['Buenos días','Bonjour (le matin)'],['Buenas noches','Bonne nuit'],['¿Cómo estás?','Comment vas-tu ?'],['Lo siento','Je suis désolé'],['El agua','L’eau'],['El pan','Le pain'],['La mesa','La table'],['La cuenta','L’addition']];
 
 /* ===== Affichage ===== */
-function changed(){paintTop();if(ui.view!=='study'&&ui.view!=='feed'&&ui.view!=='aedit'&&ui.view!=='ahome'&&ui.view!=='article')renderSoon();if(pendingDraft&&sys.ready&&sys.writable)setTimeout(restoreDraft,0)}
+function changed(){paintTop();if(isLanguis&&ui.view==='study')lgRefreshLevel();if(ui.view!=='study'&&ui.view!=='feed'&&ui.view!=='aedit'&&ui.view!=='ahome'&&ui.view!=='article')renderSoon();if(pendingDraft&&sys.ready&&sys.writable)setTimeout(restoreDraft,0)}
 function renderSoon(){if(rq)return;rq=setTimeout(()=>{rq=0;render()},16)}
 function paintTop(){paintSync()}
 function paintSync(){const s=$('#sync');let t='',c='',tip='';
@@ -1920,11 +1987,11 @@ function dbMerge(kind,ids,target,title,acc,lang){
 function dbLink(){return '<a class="dblink" href="'+esc(dbUrl(appId))+'">Gérer les sets dans Databasis ↗</a>'}
 function vSetList(){
   if(!M.decks.length)return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">Aucun set de flashcards n’est ouvert à '+appName+'.</p></div></section><p class="note">Crée tes sets, importe-les et choisis les applis qui les montrent dans Databasis.</p><div class="row-btns"><a class="btn primary" href="'+esc(dbUrl(appId))+'">Ouvrir Databasis</a></div>';
-  let nf=0;for(const c of M.cards.values())if(c.fav)nf++;
-  const rows=M.decks.map(d=>{const cs=M.by.get(d.id)||[],fv=favs(d.id).length;
-    return '<li class="srow paper"><button class="srow-open" type="button" data-act="open" data-id="'+esc(d.id)+'"><b>'+esc(d.title)+'</b><small>'+pl(cs.length,'carte')+(fv?' · '+pl(fv,'favori'):'')+'</small></button>'
+  let nf=0;if(!isLanguis)for(const c of M.cards.values())if(c.fav)nf++;
+  const rows=M.decks.map(d=>{const cs=M.by.get(d.id)||[],fv=isLanguis?0:favs(d.id).length;
+    return '<li class="srow paper"'+lgTint(d)+'><button class="srow-open" type="button" data-act="open" data-id="'+esc(d.id)+'"><b>'+esc(d.title)+'</b><small>'+pl(cs.length,'carte')+(fv?' · '+pl(fv,'favori'):'')+'</small></button>'
       +'<span class="srow-acts"><button class="btn ghost sm" type="button" data-act="open-list" data-id="'+esc(d.id)+'">Modifier</button><button class="btn sm" type="button" data-act="add-to" data-id="'+esc(d.id)+'"'+dis()+'>+ Ajouter</button></span></li>'}).join('');
-  return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+' · '+pl(nf,'favori')+'</p></div><div class="row-btns">'+dbLink()+'</div></section><ol class="slist">'+rows+'</ol>'}
+  return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+(isLanguis?'':' · '+pl(nf,'favori'))+'</p></div><div class="row-btns">'+dbLink()+'</div></section><ol class="slist">'+rows+'</ol>'}
 function vHome(){if(!isDatabasis)return vSetList();
   if(!M.decks.length)return vWelcome();
   let nf=0;for(const c of M.cards.values())if(c.fav)nf++;
@@ -1944,11 +2011,11 @@ function avail(id){const cs=M.by.get(id)||[];const dist=k=>new Set(cs.map(c=>qAn
   return {flip:cs.length>0,quiz:ans.some(k=>dist(k)>=2)}}
 function vDeck(){
   const d=M.deck.get(ui.deckId);if(!d){ui.view='home';return vHome()}
-  const cs=M.by.get(d.id)||[],n=cs.length,fv=favs(d.id).length,w=sys.writable&&isDatabasis;
+  const cs=M.by.get(d.id)||[],n=cs.length,fv=isLanguis?0:favs(d.id).length,w=sys.writable&&isDatabasis;
   const seg=(act,v,cur,label)=>'<button type="button" data-act="'+act+'" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+label+'</button>';
   const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
   return '<p class="crumb"><button class="btn ghost sm" type="button" data-act="home">← Mes sets</button></p>'
-  +'<section class="deck-head"><div class="dh-t"><p class="mono">Set · '+pl(n,'carte')+(d.id===STAR_DECK?' · ✦✦ Super rare':'')+'</p>'
+  +'<section class="deck-head"'+lgTint(d)+'><div class="dh-t"><p class="mono">Set · '+pl(n,'carte')+(d.id===STAR_DECK?' · ✦✦ Super rare':'')+'</p>'
   +'<h1>'+(w?'<button class="ttl" type="button" data-act="ttl-edit" title="Toucher pour renommer le set" aria-label="Renommer le set « '+esc(d.title)+' »">'+esc(d.title)+'<span class="pen" aria-hidden="true">'+PEN+'</span></button>':esc(d.title))+'</h1>'
   +(w?'<p class="sub"><button class="dsc'+(d.desc?'':' ph')+'" type="button" data-act="desc-edit" title="Toucher pour modifier la description">'+(d.desc?esc(d.desc):'Ajouter une description')+'</button></p>':(d.desc?'<p class="sub">'+esc(d.desc)+'</p>':''))+(isDatabasis?accChips(deckAcc(d),DB_SECTIONS.d)+'<p><button class="btn sm" type="button" data-act="db-acc" data-k="d" data-id="'+esc(d.id)+'">Accès et langue</button></p>':'')+'</div></section>'
   +(ui.notice?'<p class="note" role="alert">'+esc(ui.notice)+'</p>':'')
@@ -1985,7 +2052,7 @@ function exportPick(){if(!M.decks.length)return;const tot=M.cards.size;
     if(fmt==='csv'&&d){exportDialog(d);return}
     const ok=await exportAll($('#xp-go'),d?[d.id]:null);if(ok&&dlg.open)dlg.close()};
 }
-function starBtn(c,extra){return '<button class="star" type="button" data-act="'+(extra||'fav')+'" data-id="'+esc(c.id)+'" aria-pressed="'+(!!c.fav)+'" aria-label="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'" title="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'"'+dis()+'>'+STAR+'</button>'}
+function starBtn(c,extra){if(isLanguis)return lgArrows(c);return '<button class="star" type="button" data-act="'+(extra||'fav')+'" data-id="'+esc(c.id)+'" aria-pressed="'+(!!c.fav)+'" aria-label="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'" title="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'"'+dis()+'>'+STAR+'</button>'}
 function listHTML(d){
   const all=M.by.get(d.id)||[];if(!all.length)return '<div class="empty">Ce set est vide. Ajoute une carte, ou importe un fichier CSV avec une carte par ligne.</div>';
   const cs=ui.scope==='fav'?all.filter(c=>c.fav):all;
@@ -1994,7 +2061,7 @@ function listHTML(d){
   if(!rows.length)return '<div class="empty">Aucune carte ne contient « '+esc(ui.q)+' ».</div>';
   const shown=rows.slice(0,ui.limit);
   const finish=d.id===STAR_DECK?memorisFinish(rows[0],memorisPalette()):'';
-  return '<ol class="list"'+finish+'>'+shown.map(c=>'<li class="item paper"><div class="side">'+thumb(c.f,c.id+'.f')+'<p data-card="'+esc(c.id)+'" data-fs="f">'+txt(c.f)+'</p></div><div class="side">'+thumb(c.b,c.id+'.b')+'<p data-card="'+esc(c.id)+'" data-fs="b">'+txt(c.b)+'</p></div>'
+  return '<ol class="list"'+finish+'>'+shown.map(c=>'<li class="item paper"'+(isLanguis?' data-lg-level="'+lgLevel(c)+'"'+lgTint(d):'')+'><div class="side">'+thumb(c.f,c.id+'.f')+'<p data-card="'+esc(c.id)+'" data-fs="f">'+txt(c.f)+'</p></div><div class="side">'+thumb(c.b,c.id+'.b')+'<p data-card="'+esc(c.id)+'" data-fs="b">'+txt(c.b)+'</p></div>'
     +'<div class="meta">'+starBtn(c)
     +'<span class="acts"><button class="btn ghost sm" type="button" data-act="edit-card" data-id="'+esc(c.id)+'"'+dis()+'>Modifier</button><button class="btn ghost sm" type="button" data-act="del-card" data-id="'+esc(c.id)+'"'+dis()+'>Supprimer</button></span></div>'+memoRefs(c,d)+'</li>').join('')+'</ol>'
     +(rows.length>shown.length?'<div class="more"><button class="btn sm" type="button" data-act="more">Afficher les '+Math.min(200,rows.length-shown.length)+' suivantes</button></div>':'');
@@ -2003,6 +2070,10 @@ function renderList(){const d=M.deck.get(ui.deckId),box=$('#list');if(!d||!box){
 function flipFace(sd,pk,back,hidden){
   const rate=pk.endsWith('.f')?answerRate(sd.rate):null;
   let html=faceHTML(sd,'',pk);
+  if(isLanguis){
+    const card=M.cards.get(pk.slice(0,-2)),badge=card&&cardFinish(card)?lgLabel(card):'';
+    return '<div class="face paper has-rate'+(back?' back':'')+'" aria-hidden="'+hidden+'"><div class="rate-content">'+html+'</div><span class="answer-rate lg-badge">'+badge+'</span></div>';
+  }
   const c=isMemoris&&pk.endsWith('.f')&&M.cards.get(pk.slice(0,-2));
   const tier=c&&memorisTierLabels[cardFinish(c)];
   if(rate!==null||tier){
@@ -2042,7 +2113,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matche
   if(t.dataset.k==='d'){const d=L.d(id);if(d){d.lang=v;L.save();L.model();Sync.mark('d',id)}}else VS.updateSet(id,{lang:v});
   render();const l=setLang(t.dataset.k==='d'?M.deck.get(id):VM.set.get(id));toast(l?'Langue : '+LANGS[l]+'.':'Langue : autre.')});
 /* Bulles de langue : réviser toutes les cartes des sets de cette langue. */
-function openCardsLang(l){const ds=M.decks.filter(d=>setLang(d)===l),cards=ds.flatMap(d=>M.by.get(d.id)||[]);
+function openCardsLang(l){const ds=M.decks.filter(d=>lgFrontLang(d)===l),cards=ds.flatMap(d=>M.by.get(d.id)||[]);
   if(!cards.length){toast(ds.length?'Ces sets ne contiennent pas encore de cartes.':'Aucun set en '+LANGS[l].toLowerCase()+' : choisis la langue de tes sets dans Databasis.');return}
   ui.deckId=null;ui.scope='all';ui.studyFrom='home';session=null;startSession('flip',shuffle(buildItems(cards,'flip',null)),null);session.lang=l;render()}
 function openCards(id=null){
@@ -2111,13 +2182,64 @@ const memorisTierLabels={rare:'Rare','very-rare':'Très rare','super-rare':'Supe
 function memorisTier(rate){
   return !Number.isFinite(rate)||rate>=50?'':rate<10?'super-rare':rate<25?'very-rare':'rare';
 }
+const lgFinishes=['','rare','very-rare','super-rare'];
+function lgLabel(c){return memorisTierLabels[lgFinishes[lgLevel(c)]]||'Normale'}
+function lgTone(lang){return lang==='en'?'#f04b29':lang==='es'?'#ffae14':'#ff890a'}
+// La langue déclarée prime. Pour un ancien set sans langue ni indice dans
+// le titre, regarder seulement les rectos, jamais les traductions du verso.
+const lgDetected=new WeakMap();
+function lgFrontLang(d){
+  const lang=setLang(d);
+  if(lang||!d||d.lang==='xx')return lang;
+  if(lgDetected.has(d))return lgDetected.get(d);
+  const text=(M.by.get(d.id)||[]).slice(0,32).map(c=>c.f.t).join(' ').normalize('NFKC');
+  const en=(text.match(/\b(the|is|we|they|and|this|my|she|you|with|from|on|to|of|in|was|have|he|it)\b/gi)||[]).length;
+  const es=(text.match(/\b(el|los|las|una|unos|del|para|por|con|que|está|soy|tengo|mi|su|es|yo|muy|sus|hay)\b|[¿¡ñ]/gi)||[]).length;
+  const result=en>es?'en':es>en?'es':'';
+  lgDetected.set(d,result);
+  return result;
+}
+function lgTint(d){return isLanguis?' style="--tone:'+lgTone(lgFrontLang(d))+'"':''}
+function lgArrows(c){
+  const level=lgLevel(c);
+  const arrow=(step,name)=>'<button type="button" data-act="lg-level" data-id="'+esc(c.id)+'" data-v="'+step+'" title="'+name+'" aria-label="'+name+'"'+
+    (!sys.writable||level+step<0||level+step>3?' disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>';
+  return '<span class="lg-rank" role="group" aria-label="Rareté"'+lgTint(M.deck.get(c.deck))+'><span class="lg-level-name" aria-live="polite">'+lgLabel(c)+'</span>'+
+    arrow(1,'Augmenter la rareté')+arrow(-1,'Diminuer la rareté')+'</span>';
+}
+function lgChangeLevel(id,step){
+  const c=M.cards.get(id);
+  if(!isLanguis||!sys.writable||!c||Math.abs(step)!==1)return;
+  if(ui.view==='study'&&(swiping||session?.queue[session.i]?.c!==id))return;
+  const level=lgLevel(c)+step;
+  if(level<0||level>3)return;
+  S.updateCard(id,{lgLevel:level}).catch(()=>toast('Impossible d’enregistrer la rareté.'));
+}
+// Garder la face, le défilement, l’image et les éventuels indices en place.
+function lgRefreshLevel(){
+  const fc=$('#fc'),group=$('.study-top .lg-rank'),c=M.cards.get(session?.queue[session.i]?.c);
+  if(!fc||!group||!c||group.querySelector('button').dataset.id!==c.id)return;
+  const finish=cardFinish(c),level=lgLevel(c),name=lgLabel(c);
+  const tone=lgTone(lgFrontLang(M.deck.get(c.deck)));
+  group.style.setProperty('--tone',tone);
+  fc.closest('.card-reader').style.setProperty('--tone',tone);
+  if(finish)fc.dataset.finish=finish;else delete fc.dataset.finish;
+  for(const label of fc.querySelectorAll('.lg-badge'))label.textContent=finish?name:'';
+  group.querySelector('.lg-level-name').textContent=name;
+  for(const b of group.querySelectorAll('button')){
+    const next=level+Number(b.dataset.v);
+    b.disabled=!sys.writable||next<0||next>3;
+  }
+}
 function cardFinish(c){
+  if(isLanguis)return lgFinishes[lgLevel(c)];
   if(c.deck===STAR_DECK)return 'super-rare';
   return /^La Table des Savoirs · /i.test(M.deck.get(c.deck)?.desc||'')?memorisTier(answerRate(c.f.rate)):'';
 }
 function memorisFinish(c,palette){
-  if(!palette)return '';
+  if(!palette&&!isLanguis)return '';
   const finish=cardFinish(c);
+  if(isLanguis)return finish?' data-finish="'+finish+'"':'';
   if(!finish)return '';
   return ' data-finish="'+finish+'" style="--tone:'+palette.tones.get(c.deck)+'"';
 }
@@ -2143,13 +2265,13 @@ function cardStories(s,c,palette){
   if(isMemoris)return html+memorisSetChips(s,palette);
   html+=
     '<nav class="lr-sets" aria-label="Sets de flashcards"><button class="lr-story" type="button" data-act="card-all" aria-pressed="'+(!s.deckId&&!s.lang)+'"><i>'+ICV.shuffle+'</i><span>Tous</span></button>'
-    +(isLanguis?LANG_ORDER.map(l=>'<button class="lr-story lang" type="button" data-act="card-lang" data-lang="'+l+'" aria-pressed="'+(s.lang===l)+'"><i class="flag">'+FLAG[l]+'</i><span>'+LANGS[l]+'</span></button>').join(''):'');
+    +(isLanguis?LANG_ORDER.map(l=>'<button class="lr-story lang" style="--tone:'+lgTone(l)+'" type="button" data-act="card-lang" data-lang="'+l+'" aria-pressed="'+(s.lang===l)+'"><i class="flag">'+FLAG[l]+'</i><span>'+LANGS[l]+'</span></button>').join(''):'');
   for(const d of M.decks.slice().sort((a,b)=>b.created-a.created)){
     const cards=M.by.get(d.id)||[],sample=cards.find(x=>x.f.img||x.b.img);
     const src=sample&&imgSrc(sample.f.img||sample.b.img);
     const initials=d.title.trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join('').toUpperCase();
     const art=(Wiki?.sets.some(w=>w.id===d.id)?'<span>'+esc(d.lang==='es'?'🇪🇸':'🇬🇧')+'</span>':'<span>'+esc(initials)+'</span>')+(src?'<img data-story loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(src)+'">':'');
-    html+='<button type="button" class="lr-story" data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+art+'</i><span>'+esc(d.title)+'</span></button>';
+    html+='<button type="button" class="lr-story"'+lgTint(d)+' data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+art+'</i><span>'+esc(d.title)+'</span></button>';
   }
   return html+'<button type="button" class="lr-story add" data-act="add-cur"'+dis()+' title="Ajouter une carte au set regardé"><i>'+ICV.plus+'</i><span>Ajouter</span></button></nav>';
 }
@@ -2230,7 +2352,7 @@ function vStudy(){
   const pct=Math.round(100*(s.mode==='flip'?s.i+1:s.i)/Math.max(1,s.total));
   const lab=(s.mode==='flip'?'Carte ':'Question ')+(s.i+1)+' sur '+s.total,labS=(s.i+1)+'\u202f/\u202f'+s.total;
   const palette=isMemoris?memorisPalette():null;
-  let h=cardReader?'<div class="stage card-reader'+(cardExpanded?' expanded':'')+'">'+cardStories(s,c,palette)+'<div class="study-top">':'<div class="stage"><div class="study-top">'+memoHome+'<button class="btn ghost sm" type="button" data-act="quit">✕ Quitter</button>';
+  let h=cardReader?'<div class="stage card-reader'+(cardExpanded?' expanded':'')+'"'+lgTint(M.deck.get(c.deck))+'>'+cardStories(s,c,palette)+'<div class="study-top">':'<div class="stage"><div class="study-top">'+memoHome+'<button class="btn ghost sm" type="button" data-act="quit">✕ Quitter</button>';
   h+='<div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="fill" style="--w:'+pct+'%"></div></div><span class="mono plab" aria-label="'+lab+'"><span class="pl-l" aria-hidden="true">'+lab+'</span><span class="pl-s" aria-hidden="true">'+labS+'</span></span>'+(s.mode==='flip'?'<button class="star swapbtn" type="button" data-act="swap-dir" aria-label="Inverser question et réponse" title="Inverser question et réponse (I)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></button>':'')+'<button class="star editbtn" type="button" data-act="edit-cur" aria-label="Modifier cette carte" title="Modifier cette carte (E)"'+(sys.writable?'':' disabled')+'><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>'+(isMemoris&&sys.writable?'<button class="star memo-card-trash" type="button" data-act="memo-del-cur" aria-label="Supprimer cette carte" title="Supprimer cette carte">'+memoTrashIcon+'</button>':'')+starBtn(c,'fav-cur')+'</div>';
   if(s.mode==='flip'){
     const ent=enterAnim;enterAnim=false;
@@ -3367,6 +3489,7 @@ document.addEventListener('click',async e=>{
     case 'edit-card':{const c=M.cards.get(el.dataset.id);if(c)cardDialog(c.deck,c)}break;
     case 'del-card':{const c=M.cards.get(el.dataset.id);if(c&&(isMemoris||await confirmBox('Supprimer cette carte ? C’est définitif.'))){if(await S.deleteCard(c.id))toast('Carte supprimée.')}}break;
     case 'more':ui.limit+=200;renderList();break;
+    case 'lg-level':lgChangeLevel(el.dataset.id,Number(el.dataset.v));break;
     case 'fav':toggleFav(el.dataset.id,false);break;
     case 'fav-cur':toggleFav(el.dataset.id,true);break;
     case 'edit-cur':editCurrent();break;
@@ -3390,7 +3513,10 @@ document.addEventListener('keydown',e=>{
   const s=session;if(s.i>=s.queue.length)return;const k=e.key,onBtn=tg&&tg.closest&&tg.closest('button,a');
   if(k==='Escape'){e.preventDefault();if(cardExpanded)cardFullscreen(false);else leave();return}
   if(cardReader&&s.cur?.opts&&s.cur.pick==null&&/^[12]$/.test(k)){e.preventDefault();pick(+k-1);return}
-  if((k==='f'||k==='F')&&s.queue[s.i]){e.preventDefault();toggleFav(s.queue[s.i].c,true);return}
+  if(isLanguis&&(k==='ArrowUp'||k==='ArrowDown')&&s.queue[s.i]){
+    e.preventDefault();if(!e.repeat)lgChangeLevel(s.queue[s.i].c,k==='ArrowUp'?1:-1);return
+  }
+  if(!isLanguis&&(k==='f'||k==='F')&&s.queue[s.i]){e.preventDefault();toggleFav(s.queue[s.i].c,true);return}
   if(s.mode==='flip'&&(k==='i'||k==='I')){e.preventDefault();swapDir();return}
   if(k==='e'||k==='E'){e.preventDefault();editCurrent();return}
   if(s.mode==='flip'){if(k===' '||k==='Enter'||k==='ArrowUp'||k==='ArrowDown'){if(onBtn)return;e.preventDefault();flip()}else if(k==='ArrowRight'){e.preventDefault();swipeTo(1)}else if(k==='ArrowLeft'){e.preventDefault();swipeTo(-1)}}
@@ -3433,7 +3559,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-29b';
+const MEMO_V='2026-12-29c';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -8145,7 +8271,7 @@ function start(h){h=h||{};dbNav();
   try{if(isObj(h.ui))ui=Object.assign(ui,only(h.ui,['view','deckId','scope','q','limit','artId','aq','ascope']));if(isObj(h.session)&&Array.isArray(h.session.queue))session=h.session;if(isObj(h.draft))pendingDraft=h.draft}catch(e){}
   if(session&&!['flip','quiz'].includes(session.mode))session=null;
   if(cardReader&&session?.mode==='quiz'){session.mode='flip';session.cur=null}
-  if(!['all','fav'].includes(ui.scope))ui.scope='all';
+  if(isLanguis||!['all','fav'].includes(ui.scope))ui.scope='all';
   if(ui.view==='study'&&!session)ui.view='home';
   try{const sec=localStorage.getItem(appKey('memo-sec'));if(isDatabasis&&ui.view==='home'&&sec==='dbwk')ui.view='vhome';else if(ui.view==='home'&&sec==='videos')ui.view='vhome';else if(ui.view==='home'&&sec==='articles')ui.view='ahome'}catch(e){}
   if(ui.view==='aedit'){ui.view=ui.artId?'article':'ahome';AE.restore=true}
