@@ -1,28 +1,41 @@
-/* Sélection native dans une fiche traduite. La position vient du Range,
-   y compris quand le même mot apparaît plusieurs fois ou traverse du gras. */
+/* Sur mobile, le mot touché est surligné sans sélection système.
+   À la souris et au clavier, conserver la sélection native. */
 (()=>{
   'use strict';
   const api=window.WikiSets, L=window.wkL;
   if(!api||!L)return;
   const deck=api.sets.find(d=>d.lang===L.lang);
   let client,uid='',sending=false,again=false,seeded=false;
+  // Une pression peut précéder la restauration de session par notes.js.
+  // Ne rattacher que les ajouts faits sur cette page, jamais ceux d'un autre compte.
+  const early=new Map();
+  let lastAdded=null;
   async function send(){
     if(!client||!navigator.onLine)return;
     if(sending){again=true;return}
     sending=true;
     try{
-      const rows=api.pending(uid).filter(r=>r.owner===uid);
+      const rows=api.pending(uid).filter(r=>r.owner===uid||(!r.owner&&early.get(r.card.id)===r.card.c));
       if(!seeded||rows.length){
         await api.send(client,uid,rows);
         seeded=true;
         api.ack(rows);
+        for(const {card} of rows)early.delete(card.id);
+        if(lastAdded&&rows.some(r=>r.key===lastAdded.key&&r.card.c===lastAdded.c)){
+          lastAdded=null;
+          if(!choice)notice(deck.title+' · Carte synchronisée ✓');
+        }
       }
-    }catch(error){console.warn('Wiki · synchronisation reportée',error)}
+    }catch(error){
+      if(lastAdded&&!choice)notice('Carte conservée sur cet appareil. Synchronisation en attente.');
+      console.warn('Wiki · synchronisation reportée',error);
+    }
     finally{sending=false;if(again){again=false;send()}}
   }
   window.wkCards={connect(sb,id){client=sb;uid=id;send()}};
   addEventListener('online',send);
   addEventListener('pageshow',send);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)send()});
   if(!deck||!window.wkTr)return;
 
   const header=document.querySelector('header.top');
@@ -74,11 +87,13 @@
     }
     return dp[a.length][b.length]?.back;
   }
+  const blocks='p,li,blockquote,figcaption,dd,h1,h2';
+  const excluded='.mnote,.med,.cast,.note,.f-kind,#answer-text,[contenteditable]';
   function passage(range){
     const node=range.startContainer;
-    const el=(node.nodeType===3?node.parentElement:node)?.closest('p,li,blockquote,figcaption,dd,h1,h2');
+    const el=(node.nodeType===3?node.parentElement:node)?.closest(blocks);
     if(!el?.closest('article.f-main')||!el.contains(range.endContainer)||
-      el.closest('.mnote,.med,.cast,.note,.f-kind,#answer-text,[contenteditable]'))return;
+      el.closest(excluded))return;
     const raw=range.toString().trim();
     const clean=raw.replace(/^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu,'');
     const selected=api.wordRE.test(clean)?clean:raw;
@@ -127,6 +142,8 @@
   let choice=null,timer,frame,dragging=false,pressing=false;
   function dismiss(){
     clearTimeout(timer);
+    if(choice?.touch)marks.replaceChildren();
+    CSS.highlights?.delete('wiki-word');
     choice=null;pressing=false;add.hidden=true;
   }
   function position(){
@@ -134,6 +151,15 @@
     if(!choice||pressing)return;
     const {range}=choice;
     if(!range.startContainer.isConnected||range.collapsed){dismiss();return}
+    if(choice.touch&&!CSS.highlights){
+      marks.replaceChildren();
+      for(const r of range.getClientRects()){
+        const mark=document.createElement('span');
+        mark.className='wiki-mark';
+        Object.assign(mark.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+        marks.append(mark);
+      }
+    }
     const rect=range.getBoundingClientRect();
     const x=viewport?.offsetLeft||0,y=viewport?.offsetTop||0;
     const w=viewport?.width||document.documentElement.clientWidth;
@@ -148,7 +174,7 @@
     const {width,height}=add.getBoundingClientRect();
     // Android ne communique pas la taille du menu Copier. Lui laisser une
     // rangée libre, et prévoir les poignées si le bouton passe en dessous.
-    const touch=matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0;
+    const touch=!choice.touch&&(matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0);
     const scale=viewport?.scale||1;
     const above=rect.top-height-(touch?80/scale:10);
     const below=rect.bottom+(touch?100/scale:12);
@@ -161,6 +187,83 @@
   function reposition(){
     if(choice&&!frame)frame=requestAnimationFrame(position);
   }
+  // Un Range indépendant de getSelection() reste valide même si Android
+  // ferme son menu ou déplace le focus au moment de toucher le bouton.
+  const marks=document.createElement('div');
+  marks.setAttribute('aria-hidden','true');document.body.append(marks);
+  function blockFor(target){
+    if(target.closest('a,button,input,textarea,select,'+excluded))return;
+    const block=target.closest(blocks);
+    if(block?.closest('article.f-main'))return block;
+  }
+  function wordAt(block,x,y){
+    const caret=document.caretPositionFromPoint?.(x,y)||document.caretRangeFromPoint?.(x,y);
+    const node=caret?.offsetNode||caret?.startContainer;
+    if(node?.nodeType!==3||!block.contains(node)||!blockFor(node.parentElement))return;
+    const at=caret.offset??caret.startOffset;
+    for(const m of node.data.matchAll(/\p{L}[\p{L}\p{M}]*(?:['’‐‑-]\p{L}[\p{L}\p{M}]*)*/gu)){
+      if(m.index>at)break;
+      if(m.index+m[0].length<at)continue;
+      const r=document.createRange();
+      r.setStart(node,m.index);r.setEnd(node,m.index+m[0].length);
+      // Un point dans la marge donne aussi un curseur. Écarter ces faux positifs.
+      if([...r.getClientRects()].some(b=>x>=b.left-2&&x<=b.right+2&&y>=b.top-4&&y<=b.bottom+4))return r;
+    }
+  }
+  if(navigator.maxTouchPoints>0&&(document.caretPositionFromPoint||document.caretRangeFromPoint)){
+    document.documentElement.classList.add('wiki-touch');
+    // Un ordinateur hybride doit aussi pouvoir sélectionner à la souris.
+    document.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='touch'||e.pointerType==='mouse')
+        document.documentElement.classList.toggle('wiki-touch',e.pointerType==='touch');
+    },true);
+    let gesture=null;
+    document.addEventListener('contextmenu',e=>{
+      if(blockFor(e.target)&&e.pointerType!=='mouse')e.preventDefault();
+    });
+    document.addEventListener('touchstart',e=>{
+      if(gesture)dismiss();
+      gesture=null;
+      if(add.contains(e.target))return;
+      dismiss();
+      if(e.touches.length!==1)return;
+      const block=blockFor(e.target);
+      if(!block)return;
+      const {clientX:x,clientY:y}=e.touches[0];
+      const first=wordAt(block,x,y);
+      if(first)gesture={block,first,x,y,start:e.timeStamp};
+    },{passive:true});
+    // Défilement normal, ou sélection de plusieurs mots après un appui long.
+    document.querySelector('main').addEventListener('touchmove',e=>{
+      if(!gesture)return;
+      const {x,y,start,block,first}=gesture,t=e.touches[0];
+      if(Math.hypot(t.clientX-x,t.clientY-y)<10&&!gesture.range)return;
+      if(e.timeStamp-start<400||!e.cancelable||e.touches.length!==1){gesture=null;return}
+      e.preventDefault();
+      const last=wordAt(block,t.clientX,t.clientY);
+      if(!last)return;
+      const range=first.cloneRange();
+      if(last.compareBoundaryPoints(Range.START_TO_START,first)<0)range.setStart(last.startContainer,last.startOffset);
+      else range.setEnd(last.endContainer,last.endOffset);
+      gesture.range=range;
+      if(CSS.highlights)CSS.highlights.set('wiki-word',new Highlight(range));
+    },{passive:false});
+    document.addEventListener('touchcancel',()=>{gesture=null;dismiss()});
+    document.addEventListener('touchend',e=>{
+      const g=gesture;gesture=null;
+      if(!g||e.touches.length)return;
+      if(e.cancelable)e.preventDefault();
+      const range=g.range||g.first;
+      CSS.highlights?.delete('wiki-word');
+      if(!g.block.isConnected)return;
+      const card=passage(range);
+      if(!card||card.error){notice(card?.error||'Sélectionne un mot ou une expression dans une seule phrase.');return}
+      box.hidden=true;
+      choice={range,card,touch:true};
+      if(CSS.highlights)CSS.highlights.set('wiki-word',new Highlight(range));
+      position();
+    },{passive:false});
+  }
   function suggest(){
     const sel=getSelection();
     if(!sel?.rangeCount||sel.isCollapsed||dragging)return;
@@ -171,32 +274,38 @@
     choice={range,card};position();
   }
   function schedule(){
-    if(pressing)return;
+    if(pressing||choice?.touch)return;
     dismiss();
     if(!dragging&&!getSelection()?.isCollapsed)timer=setTimeout(suggest,160);
   }
   // Conserver la sélection au toucher. Seul un clic abouti valide la carte.
   add.addEventListener('pointerdown',e=>{
     if(e.button!==0||!e.isPrimary)return;
-    pressing=true;e.preventDefault();
+    pressing=true;if(!choice?.touch)e.preventDefault();
   });
   add.addEventListener('pointercancel',()=>{pressing=false;schedule()});
   addEventListener('pointerup',()=>{
     if(!pressing)return;
     // Certains navigateurs masquent la sélection avant d'envoyer le clic.
-    timer=setTimeout(()=>{pressing=false;if(getSelection()?.isCollapsed)dismiss()},350);
+    timer=setTimeout(()=>{pressing=false;if(!choice?.touch&&getSelection()?.isCollapsed)dismiss()},350);
   });
-  add.addEventListener('mousedown',e=>e.preventDefault());
+  add.addEventListener('mousedown',e=>{if(!choice?.touch)e.preventDefault()});
   add.addEventListener('click',()=>{
     pressing=false;clearTimeout(timer);
-    if(!choice||add.hidden)return;
+    if(!choice||add.hidden||!choice.range.startContainer.isConnected){dismiss();return}
     const {card}=choice;
     if(card.error){notice(card.error);return}
     try{
       card.c=card.o=Date.now();
       const fresh=api.stage(uid,deck.id,card);
+      if(fresh){
+        if(!uid)early.set(card.id,card.c);
+        lastAdded={key:api.prefix+uid+':'+card.id,c:card.c};
+      }
       dismiss();getSelection()?.removeAllRanges();
-      notice((fresh?'Phrase ajoutée à ':'Phrase déjà dans ')+deck.title);
+      notice(!fresh?'Carte déjà en attente dans '+deck.title:
+        !uid||!navigator.onLine?'Carte enregistrée sur cet appareil · '+deck.title:
+        'Ajout à '+deck.title+' en cours…');
       send();
     }catch{notice('Stockage indisponible. La carte n’a pas été ajoutée.')}
   });
