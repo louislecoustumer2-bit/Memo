@@ -30,7 +30,7 @@
     let box=document.querySelector('.wiki-saved');
     if(!box){
       box=document.createElement('div');box.className='wiki-saved';
-      box.setAttribute('role','status');document.body.append(box);
+      box.setAttribute('role','status');document.querySelector('header.top').append(box);
     }
     box.textContent=msg;
     if(saved){
@@ -38,7 +38,8 @@
       a.href='../languis/?wiki='+L.lang;
       a.textContent='Réviser →';box.append(a);
     }
-    box.hidden=false;clearTimeout(hide);hide=setTimeout(()=>box.hidden=true,4200);
+    box.hidden=false;clearTimeout(hide);
+    hide=setTimeout(()=>box.hidden=true,saved?8000:4200);
   }
   const splitters=new Map();
   function sentences(text,lang){
