@@ -486,6 +486,24 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
 .item[data-lg-level="2"]{background:color-mix(in srgb,var(--tone) 21%,white)}
 .item[data-lg-level="3"]{background:color-mix(in srgb,var(--tone) 36%,white)}
 .item[data-lg-level] .meta{flex-wrap:wrap}
+#db-rank-filter{width:auto;max-width:100%;font-size:.92rem;cursor:pointer}
+.db-auto-rank{font-size:.8rem;font-weight:650;text-align:center;padding:6px;color:#3b4a61}
+[data-app=databasis] .item .meta{flex-wrap:wrap;gap:6px}
+[data-app=databasis] .item .meta .acts{margin-right:auto}
+[data-app=databasis] .item .lg-rank{order:1}
+[data-app=databasis] .item[data-lg-level]{border-width:2px;border-inline-start:4px solid var(--tone)}
+[data-app=databasis] .item[data-lg-level="3"]{
+  border:2px solid transparent;border-inline-start-width:4px;
+  background:radial-gradient(ellipse at 50% 42%,white,color-mix(in srgb,var(--tone) 28%,white)) padding-box,
+    linear-gradient(125deg,var(--tone),#fff9da 22%,var(--tone) 48%,#fff9da 77%,var(--tone)) border-box
+}
+@media(max-width:390px){
+  [data-app=databasis] .add-row>.btn{font-size:.92rem;padding-inline:9px;white-space:normal}
+  [data-app=databasis] .item .acts .btn{padding-inline:6px;font-size:.81rem}
+}
+@media(min-width:681px) and (max-width:940px){
+  [data-app=databasis] .item .meta{flex-direction:column;justify-content:center}
+}
 @media(max-width:365px){
   [data-app=languis] .card-reader .study-top{gap:2px}
   [data-app=languis] .study-top .plab{font-size:.68rem}
@@ -1701,7 +1719,14 @@ function readEditor(el,max){const runs=[];let text='';const mx=max||MAX_TXT;
 function fillEditor(el,s){el.textContent='';for(const x of (s.r||[[s.t||'','']])){let n=document.createTextNode(x[0]);const c=x[1].replace('b','');if(c){const f=document.createElement('font');f.setAttribute('color',PAL[c]);f.appendChild(n);n=f}if(x[1].charAt(0)==='b'){const b=document.createElement('b');b.appendChild(n);n=b}el.appendChild(n)}}
 // Deux niveaux distincts si un même set est ouvert dans les deux applications.
 // Conserver aussi le zéro explicite pour les cartes de « A Star is Born ».
-const levelKey=isMemoris?'memoLevel':'lgLevel';
+// Databasis modifie le champ de l'application choisie, même pour un set partagé.
+function levelKey(id){
+  if(!isDatabasis)return isLanguis?'lgLevel':'memoLevel';
+  const access=M.deck.get(id)?.access;
+  if(!access?.includes('languis:flashcards'))return 'memoLevel';
+  if(!access.includes('memoris:flashcards'))return 'lgLevel';
+  return (ui.dbRankApp||ui.dbFor)==='languis'?'lgLevel':'memoLevel';
+}
 function validLevel(n){return Number.isInteger(n)&&n>=0&&n<=3}
 function levelFields(c){
   const out={};
@@ -1710,9 +1735,12 @@ function levelFields(c){
   return out;
 }
 function manualLevel(c){
-  return validLevel(c[levelKey])?c[levelKey]:(isMemoris&&c.deck===STAR_DECK?3:0);
+  const key=levelKey(c.deck);
+  return validLevel(c[key])?c[key]:(key==='memoLevel'&&c.deck===STAR_DECK?3:0);
 }
-function manualDeck(id){return isLanguis||(isMemoris&&M.by.has(id)&&!M.rated.has(id))}
+function manualDeck(id){
+  return isLanguis||((isMemoris||isDatabasis)&&M.by.has(id)&&(levelKey(id)==='lgLevel'||!M.rated.has(id)));
+}
 function card(c,id,deck,chunk,i){const o=Number(c.o);return {id,deck,chunk,f:side(c.f),b:side(c.b),fav:c.fav===true,...levelFields(c),c:Number(c.c)||0,o:c.o!==null&&c.o!==''&&Number.isFinite(o)?o:(i||0)}}
 // A Star is Born : convertir les anciennes cartes à la lecture, avant de résoudre leurs images.
 // Le marqueur accompagne chaque carte pour les synchronisations partielles et les sauvegardes.
@@ -1863,8 +1891,9 @@ const S={
     if(x){
       // Un changement de niveau seul ne modifie ni le tri ni le contenu des faces.
       // Éviter de reconstruire les milliers de cartes du lecteur à chaque appui.
-      if(manualDeck(c.deck)&&Object.keys(p).length===1&&validLevel(p[levelKey])){
-        x[levelKey]=c[levelKey]=p[levelKey];L.save();changed();
+      const key=levelKey(c.deck);
+      if(manualDeck(c.deck)&&Object.keys(p).length===1&&validLevel(p[key])){
+        x[key]=c[key]=p[key];L.save();changed();
       }else{Object.assign(x,merge(x,p));L.save();L.model()}
     }
     return Promise.resolve()
@@ -2036,13 +2065,12 @@ function vSetList(){
   return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+(isMemoris&&M.rated.size?' · '+pl(nf,'favori'):'')+'</p></div><div class="row-btns">'+dbLink()+'</div></section><ol class="slist">'+rows+'</ol>'}
 function vHome(){if(!isDatabasis)return vSetList();
   if(!M.decks.length)return vWelcome();
-  let nf=0;for(const c of M.cards.values())if(c.fav)nf++;
-  const tiles=M.decks.filter(d=>dbForOk(deckAcc(d))).map(d=>{const cs=M.by.get(d.id)||[],fv=favs(d.id).length;
+  const tiles=M.decks.filter(d=>dbForOk(deckAcc(d))).map(d=>{const cs=M.by.get(d.id)||[];
     return '<article class="set"><div class="set-face paper"><button class="tile-edit always" type="button" data-act="open-list" data-id="'+esc(d.id)+'" aria-label="Modifier les cartes de « '+esc(d.title)+' »" title="Modifier les cartes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><p class="mono">'+pl(cs.length,'carte')+'</p>'
     +'<h2><button class="set-open" type="button" data-act="open" data-id="'+esc(d.id)+'">'+esc(d.title)+'</button></h2>'
     +(d.desc?'<p class="set-desc">'+esc(d.desc)+'</p>':'')+accChips(deckAcc(d),DB_SECTIONS.d)
     +'<div class="set-foot">'+'<span class="dbtile-acts"><button class="btn sm" type="button" data-act="db-acc" data-k="d" data-id="'+esc(d.id)+'">Accès</button></span>'+'<button class="ibtn vtrash" type="button" data-act="del-deck-home" data-id="'+esc(d.id)+'" aria-label="Supprimer le set « '+esc(d.title)+' »" title="Supprimer le set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/></svg></button></div></div></article>'}).join('');
-  return '<section class="hero"><div><h1>'+(isDatabasis?'Sets de flashcards':'Mes sets')+'</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+' · '+pl(nf,'favori')+'</p></div>'
+  return '<section class="hero"><div><h1>'+(isDatabasis?'Sets de flashcards':'Mes sets')+'</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+'</p></div>'
    +'<div class="row-btns home-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button>'
    +(cardReader||isDatabasis?'':'<button class="btn qtoggle" type="button" data-act="quiz-toggle" aria-pressed="'+prefs.quiz+'" title="Coché : toucher un set lance le Quiz. Décoché : les cartes."><svg class="qbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path class="qcheck" d="M8 12.5l3 3 5.5-6"/></svg>Quiz</button>')
    +impMenu()+'<button class="btn" type="button" data-act="export-pick">Exporter</button></div></section>'
@@ -2053,19 +2081,19 @@ function avail(id){const cs=M.by.get(id)||[];const dist=k=>new Set(cs.map(c=>qAn
   return {flip:cs.length>0,quiz:ans.some(k=>dist(k)>=2)}}
 function vDeck(){
   const d=M.deck.get(ui.deckId);if(!d){ui.view='home';return vHome()}
-  if(manualDeck(d.id))ui.scope='all';
-  const cs=M.by.get(d.id)||[],n=cs.length,fv=manualDeck(d.id)?0:favs(d.id).length,w=sys.writable&&isDatabasis;
+  if(isDatabasis||manualDeck(d.id))ui.scope='all';
+  const cs=M.by.get(d.id)||[],n=cs.length,fv=isDatabasis||manualDeck(d.id)?0:favs(d.id).length,w=sys.writable&&isDatabasis;
   const seg=(act,v,cur,label)=>'<button type="button" data-act="'+act+'" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+label+'</button>';
   const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
   return '<p class="crumb"><button class="btn ghost sm" type="button" data-act="home">← Mes sets</button></p>'
-  +'<section class="deck-head"'+lgTint(d)+'><div class="dh-t"><p class="mono">Set · '+pl(n,'carte')+(d.id===STAR_DECK&&n&&cs.every(c=>(c.memoLevel??3)===3)?' · ✦✦ Super rare':'')+'</p>'
+  +'<section class="deck-head"'+lgTint(d)+'><div class="dh-t"><p class="mono">Set · '+pl(n,'carte')+(d.id===STAR_DECK&&levelKey(d.id)==='memoLevel'&&n&&cs.every(c=>(c.memoLevel??3)===3)?' · ✦✦ Super rare':'')+'</p>'
   +'<h1>'+(w?'<button class="ttl" type="button" data-act="ttl-edit" title="Toucher pour renommer le set" aria-label="Renommer le set « '+esc(d.title)+' »">'+esc(d.title)+'<span class="pen" aria-hidden="true">'+PEN+'</span></button>':esc(d.title))+'</h1>'
   +(w?'<p class="sub"><button class="dsc'+(d.desc?'':' ph')+'" type="button" data-act="desc-edit" title="Toucher pour modifier la description">'+(d.desc?esc(d.desc):'Ajouter une description')+'</button></p>':(d.desc?'<p class="sub">'+esc(d.desc)+'</p>':''))+(isDatabasis?accChips(deckAcc(d),DB_SECTIONS.d)+'<p><button class="btn sm" type="button" data-act="db-acc" data-k="d" data-id="'+esc(d.id)+'">Accès et langue</button></p>':'')+'</div></section>'
   +(ui.notice?'<p class="note" role="alert">'+esc(ui.notice)+'</p>':'')
   +'<div class="add-row"><button class="btn primary add-big" type="button" data-act="add-card"'+dis()+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter une carte</button>'+(isDatabasis?'<button class="btn" type="button" data-act="import"'+dis()+'>Importer</button>':'')+'</div>'
   +(cardReader&&n?'<div class="row-btns"><button class="btn primary" type="button" data-act="start" data-mode="flip">'+(ui.scope==='fav'?'Réviser mes favoris':'Réviser ce set')+'</button></div>':'')
   +'<section aria-labelledby="cd-h"><div class="cards-tools"><h2 id="cd-h" class="cards-h">'+(ui.scope==='fav'?'Favoris':'Cartes')+'<span class="count-n">'+(ui.scope==='fav'?fv:n)+'</span></h2>'
-  +(fv?'<div class="seg" role="group" aria-label="Cartes affichées">'+seg('scope','all',ui.scope,'Toutes')+seg('scope','fav',ui.scope,'Favoris ('+fv+')')+'</div>':'')+'</div>'
+  +(isDatabasis&&n?dbRankTools(d,cs,seg):fv?'<div class="seg" role="group" aria-label="Cartes affichées">'+seg('scope','all',ui.scope,'Toutes')+seg('scope','fav',ui.scope,'Favoris ('+fv+')')+'</div>':'')+'</div>'
   +(n?'<label class="sr" for="q">Rechercher une carte</label><input id="q" class="q-big" data-fk="search" type="search" placeholder="Rechercher une carte" value="'+esc(ui.q)+'">':'')
   +'<div id="list">'+listHTML(d)+'</div></section>';
 }
@@ -2095,18 +2123,42 @@ function exportPick(){if(!M.decks.length)return;const tot=M.cards.size;
     if(fmt==='csv'&&d){exportDialog(d);return}
     const ok=await exportAll($('#xp-go'),d?[d.id]:null);if(ok&&dlg.open)dlg.close()};
 }
+function dbRankTools(d,cs,seg){
+  const access=deckAcc(d),manual=manualDeck(d.id);
+  const shared=access.includes('memoris:flashcards')&&access.includes('languis:flashcards');
+  const current=levelKey(d.id)==='lgLevel'?'languis':'memoris';
+  let html=shared?'<div class="seg" role="group" aria-label="Rareté par application">'+
+    seg('db-rank-app','memoris',current,'Memoris')+seg('db-rank-app','languis',current,'Languis')+'</div>':'';
+  if(!manual)return html+'<span class="muted">Rareté automatique</span>';
+  const counts=[0,0,0,0];
+  for(const c of cs)counts[manualLevel(c)]++;
+  return html+'<select id="db-rank-filter" aria-label="Filtrer par rareté"><option value="">Toutes les raretés</option>'+
+    manualFinishes.map((finish,i)=>'<option value="'+i+'"'+(ui.dbRank===i?' selected':'')+'>'+(memorisTierLabels[finish]||'Normale')+' ('+counts[i]+')</option>').join('')+'</select>';
+}
+document.addEventListener('change',e=>{
+  if(!isDatabasis||e.target.id!=='db-rank-filter')return;
+  ui.dbRank=e.target.value===''?null:Number(e.target.value);
+  ui.limit=200;renderList();
+});
 function cardControl(c,extra,palette){
   if(manualDeck(c.deck))return levelArrows(c,palette);
+  if(isDatabasis){
+    const rate=c.f.rate??c.b.rate,tier=memorisTierLabels[cardFinish(c)];
+    const pct=rate==null?'':String(rate).replace('.',',')+' %';
+    return '<span class="db-auto-rank">'+([tier,pct].filter(Boolean).join(' · ')||'Sans taux')+'</span>';
+  }
   return '<button class="star" type="button" data-act="'+(extra||'fav')+'" data-id="'+esc(c.id)+'" aria-pressed="'+(!!c.fav)+'" aria-label="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'" title="'+(c.fav?'Retirer des favoris':'Ajouter aux favoris')+'"'+dis()+'>'+STAR+'</button>'}
 function listHTML(d){
   const all=M.by.get(d.id)||[];if(!all.length)return '<div class="empty">Ce set est vide. Ajoute une carte, ou importe un fichier CSV avec une carte par ligne.</div>';
-  const cs=ui.scope==='fav'?all.filter(c=>c.fav):all;
+  const manual=manualDeck(d.id);
+  const filter=isDatabasis&&manual&&validLevel(ui.dbRank);
+  const cs=filter?all.filter(c=>manualLevel(c)===ui.dbRank):ui.scope==='fav'?all.filter(c=>c.fav):all;
+  if(filter&&!cs.length)return '<div class="empty">Aucune carte de cette rareté.</div>';
   if(!cs.length)return '<div class="empty">Aucune carte en favori dans ce set. Touche l’étoile d’une carte pour la retrouver ici.</div>';
   const q=all.length>8?simp(ui.q,false):'';const rows=q?cs.filter(c=>simp(c.f.t+' '+c.b.t,false).includes(q)):cs;
   if(!rows.length)return '<div class="empty">Aucune carte ne contient « '+esc(ui.q)+' ».</div>';
   const shown=rows.slice(0,ui.limit);
-  const manual=manualDeck(d.id);
-  const palette=isMemoris&&manual?memorisPalette():null;
+  const palette=manual&&levelKey(d.id)==='memoLevel'?memorisPalette():null;
   const finish=d.id===STAR_DECK&&!manual&&all.every(c=>(c.memoLevel??3)===3)?memorisFinish(rows[0],memorisPalette()):'';
   return '<ol class="list"'+finish+'>'+shown.map(c=>'<li class="item paper"'+(manual?' data-lg-level="'+manualLevel(c)+'"'+levelTint(c,palette):'')+'><div class="side">'+thumb(c.f,c.id+'.f')+'<p data-card="'+esc(c.id)+'" data-fs="f">'+txt(c.f)+'</p></div><div class="side">'+thumb(c.b,c.id+'.b')+'<p data-card="'+esc(c.id)+'" data-fs="b">'+txt(c.b)+'</p></div>'
     +'<div class="meta">'+cardControl(c,null,palette)
@@ -2206,7 +2258,7 @@ function memorisChipIcon(title){const t=title.normalize('NFD').replace(/[\u0300-
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[key]||'<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>')+'</svg>'}
 function memorisPalette(){
   // Réserver d'abord les couleurs des anciens sets, indépendamment du dernier set ouvert.
-  const decks=M.decks.slice().sort((a,b)=>b.created-a.created||b.id.localeCompare(a.id));
+  const decks=(isDatabasis?M.decks.filter(d=>deckAcc(d).includes('memoris:flashcards')):M.decks.slice()).sort((a,b)=>b.created-a.created||b.id.localeCompare(a.id));
   const colors=['#255bb6','#ae3a57','#087679','#7444b0','#aa4b11','#416c23','#a83285','#176b96','#9a6207','#5149b5','#b3392c','#25704e'];
   const tones=new Map(),used=new Set();
   for(let i=decks.length-1;i>=0;i--){
@@ -2249,7 +2301,8 @@ function lgFrontLang(d){
 }
 function lgTint(d){return isLanguis?' style="--tone:'+lgTone(lgFrontLang(d))+'"':''}
 function levelTint(c,palette){
-  return isMemoris?' style="--tone:'+palette.tones.get(c.deck)+'"':lgTint(M.deck.get(c.deck));
+  const tone=palette?(palette.tones.get(c.deck)||'#3B4A61'):lgTone(lgFrontLang(M.deck.get(c.deck)));
+  return ' style="--tone:'+tone+'"';
 }
 function levelArrows(c,palette){
   const level=manualLevel(c);
@@ -2264,7 +2317,7 @@ function changeLevel(id,step){
   if(ui.view==='study'&&(swiping||session?.queue[session.i]?.c!==id))return;
   const level=manualLevel(c)+step;
   if(level<0||level>3)return;
-  S.updateCard(id,{[levelKey]:level}).catch(()=>toast('Impossible d’enregistrer la rareté.'));
+  S.updateCard(id,{[levelKey(c.deck)]:level}).catch(()=>toast('Impossible d’enregistrer la rareté.'));
 }
 // Garder la face, le défilement, l’image et les éventuels indices en place.
 function refreshLevel(){
@@ -2457,7 +2510,7 @@ function render(o){o=o||{};clearTimeout(rq);rq=0;
   if(key){const el=byKey(key);if(el){el.focus({preventScroll:true});if(sel&&el.setSelectionRange)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
   else if(o.focus){const af=app.querySelector('[data-autofocus]');if(af)af.focus({preventScroll:true})}
 }
-function go(v,id){ui.view=v;ui.notice='';if(v!=='study')session=null;if(id){if(id!==ui.deckId){ui.q='';ui.limit=200}ui.deckId=id;ui.scope='all'}render({top:true})}
+function go(v,id){ui.view=v;ui.notice='';if(v!=='study')session=null;if(id){if(isDatabasis){ui.dbRank=null;ui.dbRankApp=''}if(id!==ui.deckId){ui.q='';ui.limit=200}ui.deckId=id;ui.scope='all'}render({top:true})}
 
 /* ===== Étude ===== */
 function quizOpts(c,r){return qOpts(c,r)}
@@ -2467,14 +2520,14 @@ function buildItems(cs,m,deckId){const all=M.by.get(deckId)||cs,dist=k=>new Set(
   for(const c of cs){const can=r=>m==='flip'||(okSide[r?'f':'b']&&!!(r?c.f.t:c.b.t).trim());let r=prefs.dir==='bf'?1:prefs.dir==='mix'?(Math.random()<.5?1:0):0;
     if(!can(r)){if(prefs.dir==='mix'&&can(1-r))r=1-r;else continue}out.push({c:c.id,r})}
   return out}
-function launch(m){const d=M.deck.get(ui.deckId);if(!d)return;if(manualDeck(d.id))ui.scope='all';let cs=(M.by.get(d.id)||[]).slice();
+function launch(m){const d=M.deck.get(ui.deckId);if(!d)return;if(isDatabasis||manualDeck(d.id))ui.scope='all';let cs=(M.by.get(d.id)||[]).slice();
   if(ui.scope==='fav')cs=cs.filter(c=>c.fav);
   if(!cs.length){ui.notice=ui.scope==='fav'?'Aucune carte en favori dans ce set : touche l’étoile d’une carte pour l’ajouter.':'Ce set est vide.';render();return}
   const items=buildItems(cs,m,d.id);
   if(!items.length){ui.notice='Le quiz demande au moins 2 réponses différentes écrites en texte.';render();return}
   startSession(m,shuffle(items),d.id)}
 function startSession(m,items,deckId){session={mode:m,deckId,queue:items,i:0,total:items.length,known:[],first:0,seen:{},missed:[],cur:null};ui.view='study';ui.notice='';if(deckId&&sys.writable)S.updateDeck(deckId,{touched:Date.now()});render({top:true,focus:true});setTimeout(autoLandApply,60)}
-function toggleFav(id,fromStudy){const c=M.cards.get(id);if(!c||!sys.writable||manualDeck(c.deck))return;S.updateCard(id,{fav:!c.fav}).catch(()=>{});
+function toggleFav(id,fromStudy){const c=M.cards.get(id);if(!c||!sys.writable||isDatabasis||manualDeck(c.deck))return;S.updateCard(id,{fav:!c.fav}).catch(()=>{});
   if(fromStudy){const n=M.cards.get(id),b=$('[data-act="fav-cur"]');if(n&&b){b.setAttribute('aria-pressed',String(!!n.fav));const t=n.fav?'Retirer des favoris':'Ajouter aux favoris';b.setAttribute('aria-label',t);b.title=t}toast(n&&n.fav?'Ajoutée aux favoris.':'Retirée des favoris.')}}
 function firstTry(it,ok){const s=session;if(s.seen[it.c])return;s.seen[it.c]=1;if(ok)s.first++;else s.missed.push(it)}
 function flip(){const s=session;if(!s||s.mode!=='flip'||swiping)return;const k=cur(),fc=$('#fc');if(!fc)return;k.on=!k.on;fc.classList.remove('still');fc.classList.toggle('on',k.on);memoBackLinks(fc);fc.children[0].setAttribute('aria-hidden',String(k.on));fc.children[1].setAttribute('aria-hidden',String(!k.on));fc.setAttribute('aria-label',k.on?'Revoir la question':'Retourner la carte')}
@@ -3489,7 +3542,7 @@ function exportDialog(d){
       catch(e){if(alive)$('#ex-e').textContent='Préparation impossible.'}finally{if(alive){dlg._clean=null;dl.disabled=false;paint()}}return}
     dl.disabled=true;try{await sys.dl.save({filename:fname+'.zip',data:ready.blob});toast('ZIP enregistré : '+pl(ready.n,'image')+' incluse'+(ready.n>1?'s':'')+'.')}catch(e){saveErr(e)}finally{dl.disabled=false}};
 }
-function makeSample(){const id=S.createDeck('Espagnol · Premiers mots','Set d’exemple : essaie d’inverser les cartes et de les ajouter aux favoris.');S.addCards(id,SAMPLE.map(p=>({f:{t:p[0],img:''},b:{t:p[1],img:''}}))).catch(()=>{});go('deck',id)}
+function makeSample(){const id=S.createDeck('Espagnol · Premiers mots','Set d’exemple pour essayer les cartes et changer leur rareté.');S.addCards(id,SAMPLE.map(p=>({f:{t:p[0],img:''},b:{t:p[1],img:''}}))).catch(()=>{});go('deck',id)}
 function restoreDraft(){const d=pendingDraft;pendingDraft=null;if(!d||dlg.open)return;
   if(d.type==='deck'){const dk=d.id?M.deck.get(d.id):null;if(d.id&&!dk)return;deckDialog(dk,d)}
   else if(d.type==='card'){if(!M.deck.has(d.deckId))return;const c=d.id?M.cards.get(d.id):null;if(d.id&&!c)return;cardDialog(d.deckId,c,d)}}
@@ -3528,6 +3581,9 @@ document.addEventListener('click',async e=>{
     case 'add-to':if(M.deck.get(el.dataset.id)&&sys.writable)cardDialog(el.dataset.id,null);break;
     case 'db-acc':dbAccDialog(el.dataset.k,el.dataset.id);break;
     case 'db-merge':dbMergeDialog(el.dataset.k);break;
+    case 'db-rank-app':
+      if(isDatabasis){ui.dbRankApp=el.dataset.v;ui.dbRank=null;ui.limit=200;render()}
+      break;
     case 'db-for':ui.dbFor=el.dataset.v||'';try{localStorage.setItem(appKey('db-for'),ui.dbFor)}catch(e){}render();break;
     case 'sample':if(sys.writable)makeSample();break;
     case 'import':if(!isDatabasis){location.assign(dbUrl(appId));break}if(sys.writable)importDialog(ui.view==='deck'?ui.deckId:null);break;
@@ -3614,7 +3670,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-29d';
+const MEMO_V='2026-12-29e';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -8326,7 +8382,7 @@ function start(h){h=h||{};dbNav();
   try{if(isObj(h.ui))ui=Object.assign(ui,only(h.ui,['view','deckId','scope','q','limit','artId','aq','ascope']));if(isObj(h.session)&&Array.isArray(h.session.queue))session=h.session;if(isObj(h.draft))pendingDraft=h.draft}catch(e){}
   if(session&&!['flip','quiz'].includes(session.mode))session=null;
   if(cardReader&&session?.mode==='quiz'){session.mode='flip';session.cur=null}
-  if(isLanguis||!['all','fav'].includes(ui.scope))ui.scope='all';
+  if(isDatabasis||isLanguis||!['all','fav'].includes(ui.scope))ui.scope='all';
   if(ui.view==='study'&&!session)ui.view='home';
   try{const sec=localStorage.getItem(appKey('memo-sec'));if(isDatabasis&&ui.view==='home'&&sec==='dbwk')ui.view='vhome';else if(ui.view==='home'&&sec==='videos')ui.view='vhome';else if(ui.view==='home'&&sec==='articles')ui.view='ahome'}catch(e){}
   if(ui.view==='aedit'){ui.view=ui.artId?'article':'ahome';AE.restore=true}
