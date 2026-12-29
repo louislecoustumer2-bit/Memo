@@ -85,7 +85,9 @@
     const el=(node.nodeType===3?node.parentElement:node)?.closest('p,li,blockquote,figcaption,dd,h1,h2');
     if(!el?.closest('article.f-main')||!el.contains(range.endContainer)||
       el.closest('.mnote,.med,.cast,.note,.f-kind,#answer-text,[contenteditable]'))return;
-    const selected=range.toString().trim();
+    const raw=range.toString().trim();
+    const clean=raw.replace(/^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu,'');
+    const selected=api.wordRE.test(clean)?clean:raw;
     if(!/\p{L}/u.test(selected))return;
     const before=document.createRange();before.selectNodeContents(el);
     before.setEnd(node,range.startOffset);
@@ -105,17 +107,23 @@
       }
     }
     if(!fr)return {error:'Texte français indisponible pour ce passage.'};
-    const a=sentences(text,L.lang),b=sentences(fr,'fr');
+    const a=sentences(text,L.lang),french=sentences(fr,'fr');
     const i=a.findIndex(x=>at>=x.start&&at<x.end);
-    if(i<0||!b.length||at+selected.length>a[i].end)return;
-    const back=counterpart(a,b,i),front=a[i].t;
+    if(i<0||!french.length||at+selected.length>a[i].end)return;
+    const back=counterpart(a,french,i),front=a[i].t;
     if(!back)return {error:'Impossible d’identifier la phrase française.'};
     if(Math.max(front.length,back.length)>2000)return {error:'Phrase trop longue pour une carte.'};
     const p=at-a[i].start;
     const r=[[front.slice(0,p),''],[selected,'b'],[front.slice(p+selected.length),'']].filter(x=>x[0]);
-    const now=Date.now();
-    return {id:deck.id+'-'+L.hash(front.normalize('NFC').replace(/\s+/g,' ')),
-      f:{t:front,r,img:''},b:{t:back,img:''},c:now,o:now,fav:false};
+    const now=Date.now(),single=api.wordRE.test(selected);
+    let key=front.normalize('NFC').replace(/\s+/g,' '),b={t:back,img:''};
+    if(single){
+      // Deux mots différents dans la même phrase donnent deux cartes distinctes.
+      key+='\n'+selected.normalize('NFC').toLowerCase();
+      b=api.selectedBack(selected,back);
+      if(b.t.length>2000)return {error:'Phrase trop longue pour une carte.'};
+    }
+    return {id:deck.id+(single?'-w-':'-')+L.hash(key),f:{t:front,r,img:''},b,c:now,o:now,fav:false};
   }
   let timer,last='',dragging=false;
   function capture(){

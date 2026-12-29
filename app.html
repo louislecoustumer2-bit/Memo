@@ -3433,7 +3433,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-29a';
+const MEMO_V='2026-12-29b';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -3464,6 +3464,7 @@ function wikiOpen(){
 async function wikiLocal(){
   if(!isLanguis||!Wiki||!IDB.db)return;
   const rows=Wiki.pending(Sync.user?.id);
+  await Wiki.prepare(rows);
   const init=!await IDB.get('wiki-initialized');
   let changed=false;
   for(const set of Wiki.sets){
@@ -3489,12 +3490,30 @@ async function wikiLocal(){
   if(init)await IDB.set('wiki-initialized',true);
   Wiki.ack(rows);
 }
+// Compléter les mots restés en attente hors connexion. Ne pas remplacer
+// une carte modifiée ou supprimée pendant la recherche du mot.
+const wikiRetryAt=new Map();
+async function wikiComplete(){
+  if(!Wiki||!isLanguis||!navigator.onLine||!sys.ready)return;
+  for(const set of Wiki.sets){
+    for(const c of L.d(set.id)?.cards||[]){
+      if(!Wiki.pendingWord(c)||(wikiRetryAt.get(c.id)||0)>Date.now())continue;
+      wikiRetryAt.set(c.id,Date.now()+60000);
+      const old=c.b,uid=Sync.user?.id,back=await Wiki.translate(c);
+      if(!back||uid!==Sync.user?.id||c.b!==old||!L.d(set.id)?.cards.includes(c)||!Wiki.pendingWord(c))continue;
+      await S.updateCard(c.id,{b:back});
+      wikiRetryAt.delete(c.id);
+      if(ui.view==='study'&&session?.queue[session.i]?.c===c.id&&!dlg.open)render();
+    }
+  }
+}
 function wikiRefresh(){
   if(!sys.ready||!Wiki)return;
   if(Sync.on()&&navigator.onLine){Sync.soon(150);return}
-  if(isLanguis)wikiLocal().then(wikiOpen).catch(e=>console.warn('Wiki',e));
+  if(isLanguis)wikiLocal().then(()=>{wikiOpen();wikiComplete()}).catch(e=>console.warn('Wiki',e));
 }
 if((isLanguis||isDatabasis)&&Wiki){
+  addEventListener('online',wikiComplete);
   addEventListener('storage',e=>{if(e.key?.startsWith(Wiki.prefix))wikiRefresh()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)wikiRefresh()});
 }
@@ -3563,7 +3582,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     }
     await withTimeout(L.flush(),5000).catch(()=>{});
     if(this.linking||this.relink||(isLanguis&&!m.dk)){await this.pull(true);this.linking=false;this.relink=false;m.dk=1;m.v=2}
-    await this.push();await this.pull(false);wikiOpen()},
+    await this.push();await this.pull(false);wikiOpen();wikiComplete()},
   // Un set de Languis qui porterait l'identifiant d'un set de Memoris reçoit un nouvel identifiant avant l'envoi.
   async claim(){const m=this.meta,ids=Object.keys(m.dD),cids=Object.keys(m.dC),taken=new Set();
     for(const [t,list] of [['decks',ids],['cards',cids]])for(let i=0;i<list.length;i+=150){const r=await this.sb.from(t).select('id').in('id',list.slice(i,i+150)).neq('app',DECK_APP);if(r.error)throw r.error;for(const x of r.data)taken.add(t[0]+x.id)}
@@ -8093,7 +8112,7 @@ async function connect(){
   wikiOpen();
   Sync.init().then(async()=>{if(isLanguis&&Wiki&&(!Sync.user||!navigator.onLine)){
     await wikiLocal().catch(e=>console.warn('Wiki',e));
-    wikiOpen();
+    wikiOpen();wikiComplete();
     if(wikiTarget&&!Sync.user){
       go('home');
       toast('Pour retrouver les phrases synchronisées, connecte-toi au même compte que dans Wikipedis.');
