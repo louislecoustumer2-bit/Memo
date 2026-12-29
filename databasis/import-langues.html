@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Import de vocabulaire · Databasis</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 16px;max-width:760px;background:#f4f6fa;color:#1b3044;font:16px/1.5 system-ui}
+main{background:white;border:1px solid #dfe5ec;border-radius:20px;padding:24px} h1{font-size:1.55rem;margin:6px 0} a{color:#284974}button,input{font:inherit;max-width:100%;margin:12px 0;padding:10px;border:1px solid #adbdcd;border-radius:10px}button{background:#23476a;color:white;cursor:pointer} button:disabled{opacity:.5} pre{white-space:pre-wrap;font:inherit} img{max-width:100%;max-height:160px}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}article{padding:10px;background:#f8fafc;border-radius:12px}p{white-space:pre-wrap}
+</style></head>
+<body><main><a href="./">← Databasis</a><h1>Vocabulaire de Languis</h1>
+<p>Mettre à jour un set d’anglais et ajouter un set d’espagnol. Les cartes reconnues gardent leurs identifiants et leurs favoris.</p>
+<label>Fichier de vocabulaire bilingue <input id="file" type="file" accept=".json,application/json"></label>
+<pre id="info" role="status">Sélectionne un fichier pour vérifier les deux sets.</pre>
+<div id="cards"></div><button id="apply" hidden>Enregistrer les deux sets</button>
+<p><a href="../languis/">Ouvrir Languis</a></p></main>
+<script src="../supabase.js"></script>
+<script>
+'use strict';
+const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
+const client=window.supabase.createClient(SB_URL,SB_KEY,{auth:{detectSessionInUrl:false}});
+const $=s=>document.querySelector(s),info=$('#info'),file=$('#file'),apply=$('#apply');
+const key=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
+const check=(v,m)=>{if(!v)throw Error(m)};
+const call=async q=>{const {data,error}=await q;if(error)throw error;return data};
+const account=async()=>{const {data}=await client.auth.getUser();check(data.user,'Connecte-toi à Databasis pour continuer.');return data.user.id};
+function rich(text,word){
+ check(typeof text==='string' && typeof word==='string' && text.length<=1800 && word.trim(),'Texte ou mot manquant.');
+ const lower=text.toLowerCase(),needle=word.toLowerCase();
+ let i=lower.indexOf(needle);while(i>=0&&(/[\p{L}\p{M}]/u.test(text[i-1]||'')||/[\p{L}\p{M}]/u.test(text[i+word.length]||'')))i=lower.indexOf(needle,i+1);check(i>=0,'Mot absent de la phrase · '+word);
+ return {t:text,img:'',r:[[text.slice(0,i),''],[text.slice(i,i+word.length),'b'],[text.slice(i+word.length),'']].filter(v=>v[0])};
+}
+function faces(r){
+ check(typeof r.url==='string' && /^https:\/\/(thumb\.wikimedia\.org|upload\.wikimedia\.org|static\.arasaac\.org)\//.test(r.url) && r.url.length<=2048,'Illustration non reconnue.');
+ check(typeof r.other==='string' && r.other.trim() && typeof r.fr==='string' && r.fr.toLowerCase().includes(r.mot.toLowerCase()),'Traductions incomplètes.');
+ const f=rich(r.front,r.word),b=rich(r.fr+'\n\n('+r.other+')',r.mot);
+ f.img=r.url;return {f,b};
+}
+async function load(uid,p){
+ const decks=await call(client.from('decks').select('id,app,access,lang,title,descr,created,touched,deleted,updated_at').eq('user_id',uid).in('id',[p.en.id,p.es.id]));
+ const en=decks.find(d=>d.id===p.en.id),es=decks.find(d=>d.id===p.es.id);
+ check(en&&!en.deleted&&en.title===p.en.title,'Le set anglais n’a pas été retrouvé.');
+ check(!es||(!es.deleted&&es.title===p.es.title),'Vérifie le set espagnol.');
+ const same=await call(client.from('decks').select('id').eq('user_id',uid).eq('title',p.es.title).eq('deleted',false));
+ check(same.every(d=>d.id===p.es.id),'Un autre set espagnol porte déjà ce titre.');
+ const rows=[];
+ for(let i=0;;i+=500){
+   const part=await call(client.from('cards').select('id,deck,app,data,updated_at').eq('user_id',uid).in('deck',[p.en.id,p.es.id]).eq('deleted',false).order('id').range(i,i+499));
+   rows.push(...part);if(part.length<500)break;
+ }
+ return {en,es,rows,version:JSON.stringify([en.updated_at,es?.updated_at,rows.map(r=>[r.id,r.updated_at])])};
+}
+function plan(uid,p,db){
+ const now=Date.now(),out=[],sets=[],stats=[],all=new Set();
+ for(const lang of ['en','es']){
+   const set=p[lang],d=db[lang],rows=db.rows.filter(c=>c.deck===set.id);
+   check(Array.isArray(set.rows)&&set.rows.length===3000,'3 000 entrées attendues par langue.');
+   const lookup=new Map(),orig=new Map(),terms=new Map();
+   for(const r of set.rows){
+     const x=faces(r);check(!terms.has(key(r.word))&&!lookup.has(key(x.f.t)),'Doublon · '+r.word);
+     lookup.set(key(x.f.t),r);orig.set(key(r.original),r);terms.set(key(r.word),r);
+   }
+   const matched=new Map(),unknown=[];
+   for(const c of rows){
+     const f=key(c.data.f?.t),b=key(c.data.b?.t);
+     const r=lookup.get(f)||terms.get(f)||orig.get(b)||orig.get(f);
+     if(!r||matched.has(r)){unknown.push(f.slice(0,55)+' / '+b.slice(0,55));continue}
+     matched.set(r,c);
+   }
+   check(!unknown.length,unknown.length+' cartes à vérifier dans '+set.title+' · '+unknown.slice(0,8).join(' · '));
+   check(lang!=='en'||matched.size>0,'Aucune carte anglaise reconnue.');
+   const selected=set.rows.filter(r=>lang!=='en'||p.complete||matched.has(r));
+   let changed=0,added=0;
+   for(const [i,r] of selected.entries()){
+     const old=matched.get(r),x=faces(r),id=old?.id||'voc-'+lang+'-'+crypto.randomUUID();
+     check(!all.has(id),'Identifiant dupliqué.');all.add(id);
+     const data={...old?.data,...x,fav:old?.data.fav===true,c:old?.data.c||now,o:i};
+     if(old?.data.b.l)data.b.l=old.data.b.l;
+     if(old?.data.f.l)data.f.l=old.data.f.l;
+     if(!old)added++;else if(!equal(data,old.data))changed++;
+     out.push({id,user_id:uid,deck:set.id,app:old?.app||d?.app||'languis',data,deleted:false});
+   }
+   const access=Array.from(new Set([...(d?.access||[]),'languis:flashcards']));
+   sets.push({id:set.id,user_id:uid,app:d?.app||'languis',title:set.title,created:d?.created||now,touched:now,descr:d?.descr||'',lang,access,deleted:false});
+   stats.push(set.title+' · '+changed+' mises à jour, '+added+' ajouts, '+selected.length+' cartes au total. '+rows.filter(c=>c.data.fav).length+' favoris conservés.');
+ }
+ return {rows:out,sets,stats};
+}
+function equal(a,b){return a.f?.t===b.f?.t&&a.b?.t===b.b?.t&&a.f?.img===b.f?.img&&!b.b?.img&&a.fav===b.fav&&JSON.stringify(a.f.r)===JSON.stringify(b.f.r)&&JSON.stringify(a.b.r)===JSON.stringify(b.b.r)}
+function preview(c){
+ const article=document.createElement('article'),img=new Image();img.referrerPolicy='no-referrer';img.src=c.data.f.img;img.alt='Illustration du recto';article.append(img);
+ for(const side of [c.data.f,c.data.b]){const p=document.createElement('p');for(const [v,b] of side.r){const span=document.createElement(b?'strong':'span');span.textContent=v;p.append(span)}article.append(p)}
+ $('#cards').append(article);
+}
+file.onchange=async()=>{
+ apply.hidden=true;$('#cards').replaceChildren();file.disabled=true;
+ try{
+  const f=file.files[0];check(f&&f.size<12000000,'Fichier trop volumineux.');
+  const p=JSON.parse(await f.text());
+  check(p.format==='languis-vocabulary-1'&&/^[a-zA-Z0-9_-]{5,64}$/.test(p.en.id)&&/^voc-es-[a-zA-Z0-9_-]{6,45}$/.test(p.es.id)&&p.en.id!==p.es.id&&p.es.title.length<100,'Format non reconnu.');
+  info.textContent='Contrôle des cartes synchronisées…';
+  const uid=await account(),db=await load(uid,p),v=plan(uid,p,db);
+  info.textContent=v.stats.join('\n')+'\nAccès aux deux sets dans Languis · Flashcards.';
+  for(const d of v.sets)preview(v.rows.find(r=>r.deck===d.id));
+  if(p.preview){
+   $('#cards').replaceChildren();
+   const btn=document.createElement('button');btn.textContent='Sauvegarder le set anglais avant modification';btn.onclick=()=>{
+    const data={memo:1,decks:[{...db.en,desc:db.en.descr,cards:db.rows.filter(c=>c.deck===db.en.id).map(c=>({id:c.id,...c.data}))}]};
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='Anglais-avant.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+   };$('#cards').append(btn);return
+  }
+  apply.hidden=false;
+  apply.onclick=async()=>{
+    file.disabled=apply.disabled=true;
+    try{
+     check(uid===await account(),'Compte modifié.');
+     info.textContent='Nouvelle vérification des cartes…';
+     const cur=await load(uid,p);check(db.version===cur.version,'Une carte a changé. Recharge le fichier.');
+     const old=new Map(cur.rows.map(c=>[c.id,c]));
+     const todo=v.rows.filter(c=>!old.has(c.id)||!equal(c.data,old.get(c.id).data));
+     await call(client.from('decks').upsert(v.sets,{onConflict:'user_id,id'}));
+     for(let i=0;i<todo.length;i+=100){
+       info.textContent='Synchronisation · '+i+' / '+todo.length;
+       await call(client.from('cards').upsert(todo.slice(i,i+100),{onConflict:'user_id,id'}));
+     }
+     info.textContent='Relecture des cartes enregistrées…';
+     const saved=await load(uid,p),items=new Map(saved.rows.map(c=>[c.id,c]));
+     check(v.rows.length===items.size&&v.rows.every(c=>items.get(c.id)?.deck===c.deck&&equal(c.data,items.get(c.id).data))&&[saved.en,saved.es].every(d=>d?.access?.includes('languis:flashcards')),'Vérification incomplète. Recharge le fichier pour contrôler les écarts.');
+     info.textContent='Enregistrement vérifié · '+items.size+' cartes.\n'+v.stats.join('\n');
+     apply.hidden=true;
+    }catch(e){info.textContent=e.message;apply.hidden=true}
+    finally{file.disabled=apply.disabled=false}
+  };
+ }catch(e){info.textContent=e.message}
+ finally{file.disabled=false}
+};
+</script></body></html>
