@@ -25,21 +25,14 @@
   addEventListener('pageshow',send);
   if(!deck||!window.wkTr)return;
 
+  const header=document.querySelector('header.top');
+  const box=document.createElement('div');
+  box.className='wiki-saved';box.hidden=true;
+  box.setAttribute('role','status');header.append(box);
   let hide;
-  function notice(msg,saved=false){
-    let box=document.querySelector('.wiki-saved');
-    if(!box){
-      box=document.createElement('div');box.className='wiki-saved';
-      box.setAttribute('role','status');document.querySelector('header.top').append(box);
-    }
-    box.textContent=msg;
-    if(saved){
-      const a=document.createElement('a');
-      a.href='../languis/?wiki='+L.lang;
-      a.textContent='Réviser →';box.append(a);
-    }
-    box.hidden=false;clearTimeout(hide);
-    hide=setTimeout(()=>box.hidden=true,saved?8000:4200);
+  function notice(msg){
+    box.textContent=msg;box.hidden=false;
+    clearTimeout(hide);hide=setTimeout(()=>box.hidden=true,2600);
   }
   const splitters=new Map();
   function sentences(text,lang){
@@ -126,28 +119,100 @@
     }
     return {id:deck.id+(single?'-w-':'-')+L.hash(key),f:{t:front,r,img:''},b,c:now,o:now,fav:false};
   }
-  let timer,last='',dragging=false;
-  function capture(){
+  const add=document.createElement('button');
+  add.type='button';add.className='wiki-add';add.hidden=true;
+  add.textContent='Ajouter à '+deck.title;
+  document.body.append(add);
+  const viewport=window.visualViewport;
+  let choice=null,timer,frame,dragging=false,pressing=false;
+  function dismiss(){
+    clearTimeout(timer);
+    choice=null;pressing=false;add.hidden=true;
+  }
+  function position(){
+    frame=0;
+    if(!choice||pressing)return;
+    const {range}=choice;
+    if(!range.startContainer.isConnected||range.collapsed){dismiss();return}
+    const rect=range.getBoundingClientRect();
+    const x=viewport?.offsetLeft||0,y=viewport?.offsetTop||0;
+    const w=viewport?.width||document.documentElement.clientWidth;
+    const h=viewport?.height||innerHeight;
+    const top=Math.max(y,header.getBoundingClientRect().bottom)+8;
+    const bottom=y+h-12;
+    if(rect.bottom<top||rect.top>bottom||rect.right<x||rect.left>x+w){
+      add.hidden=true;return;
+    }
+    add.hidden=false;
+    add.style.maxWidth=Math.max(1,w-20)+'px';
+    const {width,height}=add.getBoundingClientRect();
+    // Android ne communique pas la taille du menu Copier. Lui laisser une
+    // rangée libre, et prévoir les poignées si le bouton passe en dessous.
+    const touch=matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0;
+    const scale=viewport?.scale||1;
+    const above=rect.top-height-(touch?80/scale:10);
+    const below=rect.bottom+(touch?100/scale:12);
+    const limit=bottom-height;
+    const left=rect.left+(rect.width-width)/2;
+    add.style.left=Math.max(x+10,Math.min(left,x+w-width-10))+'px';
+    add.style.top=(above>=top?above:below<=limit?below:
+      rect.top-top>=bottom-rect.bottom?top:Math.max(top,limit))+'px';
+  }
+  function reposition(){
+    if(choice&&!frame)frame=requestAnimationFrame(position);
+  }
+  function suggest(){
     const sel=getSelection();
     if(!sel?.rangeCount||sel.isCollapsed||dragging)return;
-    const card=passage(sel.getRangeAt(0));
+    const range=sel.getRangeAt(0).cloneRange();
+    const card=passage(range);
     if(!card)return;
-    if(card.error){notice(card.error);return}
-    if(card.id===last)return;
-    try{
-      const fresh=api.stage(uid,deck.id,card);
-      last=card.id;
-      notice((fresh?'Phrase ajoutée à ':'Phrase déjà dans ')+deck.title,true);
-      send();
-    }catch{notice('Stockage indisponible. La carte n’a pas été ajoutée.')}
+    box.hidden=true;
+    choice={range,card};position();
   }
   function schedule(){
-    clearTimeout(timer);
-    if(getSelection()?.isCollapsed){last='';return}
-    if(!dragging)timer=setTimeout(capture,320);
+    if(pressing)return;
+    dismiss();
+    if(!dragging&&!getSelection()?.isCollapsed)timer=setTimeout(suggest,160);
   }
+  // Conserver la sélection au toucher. Seul un clic abouti valide la carte.
+  add.addEventListener('pointerdown',e=>{
+    if(e.button!==0||!e.isPrimary)return;
+    pressing=true;e.preventDefault();
+  });
+  add.addEventListener('pointercancel',()=>{pressing=false;schedule()});
+  addEventListener('pointerup',()=>{
+    if(!pressing)return;
+    // Certains navigateurs masquent la sélection avant d'envoyer le clic.
+    timer=setTimeout(()=>{pressing=false;if(getSelection()?.isCollapsed)dismiss()},350);
+  });
+  add.addEventListener('mousedown',e=>e.preventDefault());
+  add.addEventListener('click',()=>{
+    pressing=false;clearTimeout(timer);
+    if(!choice||add.hidden)return;
+    const {card}=choice;
+    if(card.error){notice(card.error);return}
+    try{
+      card.c=card.o=Date.now();
+      const fresh=api.stage(uid,deck.id,card);
+      dismiss();getSelection()?.removeAllRanges();
+      notice((fresh?'Phrase ajoutée à ':'Phrase déjà dans ')+deck.title);
+      send();
+    }catch{notice('Stockage indisponible. La carte n’a pas été ajoutée.')}
+  });
   document.addEventListener('selectionchange',schedule);
-  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){dragging=true;clearTimeout(timer)}});
-  for(const name of ['pointerup','pointercancel'])addEventListener(name,()=>{dragging=false;schedule()});
-  addEventListener('pagehide',()=>{clearTimeout(timer);capture()});
+  document.addEventListener('pointerdown',e=>{
+    if(e.target===add)return;
+    if(e.pointerType==='mouse'){dragging=true;dismiss()}
+  });
+  for(const name of ['pointerup','pointercancel'])addEventListener(name,()=>{
+    if(dragging){dragging=false;schedule()}
+  });
+  for(const name of ['scroll','resize']){
+    addEventListener(name,reposition,{passive:true});
+    viewport?.addEventListener(name,reposition,{passive:true});
+  }
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
+  addEventListener('hashchange',dismiss);
+  addEventListener('pagehide',()=>{dragging=false;dismiss()});
 })();

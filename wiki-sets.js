@@ -5,7 +5,7 @@ window.WikiSets=(()=>{
   const prefix='wiki-phrase-v1:';
   const sets=['en','es'].map(lang=>({
     id:'wiki-'+lang,lang,title:'Wiki '+(lang==='en'?'🇬🇧':'🇪🇸'),
-    desc:'Dans Wikipedis, sélectionne un mot en '+(lang==='en'?'anglais':'espagnol')+' pour ajouter sa phrase et sa traduction.',
+    desc:'Dans Wikipedis, sélectionne un mot en '+(lang==='en'?'anglais':'espagnol')+', puis touche « Ajouter à Wiki '+(lang==='en'?'🇬🇧':'🇪🇸')+' » pour enregistrer sa phrase et sa traduction.',
     access:['languis:flashcards']
   }));
   // Un mot seul, y compris les contractions et les mots composés.
