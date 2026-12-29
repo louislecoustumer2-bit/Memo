@@ -20,8 +20,17 @@ function visit(W,f){
   for(const p of Object.values(W.wkPortraits||{}))s(p,'cap');
   for(const l of Object.values(W.wkFilmPhotos||{}))for(const x of l)s(x,1);
 }
+// Conserver la correspondance avec le français avant de remplacer les blocs.
+const originals=new Map();
+const textOf=s=>plain(s.replace(/<\/?b>/g,'')).trim();
 if(TR){
-  visit(window,s=>{const t=TR.t[hash(s)];return t===undefined?s:t});
+  visit(window,(s,k)=>{
+    const t=TR.t[hash(s)];
+    if(t===undefined)return s;
+    const front=k==='r'?textOf(t):t.trim(),back=k==='r'?textOf(s):s.trim();
+    if(front&&back&&front!==back)originals.set(front,back);
+    return t;
+  });
   for(const w of window.wkIndex||[])if(TR.w[w[0]])w[1]=TR.w[w[0]];
   document.documentElement.lang=L}
 /* Textes de l'interface. */
@@ -31,5 +40,5 @@ const prix=s=>{if(!TR)return s;const m=/^(?:(\d+) )?(.*?)( \d{4})?( \(.*\))?$/.e
 const pick=()=>'<div class="lang" role="group" aria-label="'+T('Langue')+'">'+[['fr','Français'],['en','English'],['es','Español']].map(([l,n])=>'<button type="button" lang="'+l+'" data-lang="'+l+'" aria-pressed="'+(l===L)+'">'+n+'</button>').join('')+'</div>';
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(!b||b.dataset.lang===L)return;try{localStorage.setItem(LS,b.dataset.lang)}catch(x){}
   const u=new URL(location.href);u.searchParams.delete('l');history.replaceState(null,'',u);location.reload()});
-window.wkL={lang:L,T,prix,pick,visit,hash,note:()=>TR?'<p class="note auto">'+T('Traduction automatique du français : il peut rester des erreurs.')+'</p>':''};
+window.wkL={lang:L,T,prix,pick,visit,hash,french:s=>originals.get(s.trim()),note:()=>TR?'<p class="note auto">'+T('Traduction automatique du français : il peut rester des erreurs.')+'</p>':''};
 })();

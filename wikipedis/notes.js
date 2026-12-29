@@ -38,7 +38,7 @@ async function sync(){if(!sb||!user)return;if(busy){again=true;return}busy=true;
 function connect(){let k='';try{k=AUTH.find(x=>localStorage.getItem(x))||''}catch(e){}if(!k)return;
   const s=document.createElement('script');s.src='../supabase.js';s.onload=async()=>{
     try{sb=window.supabase.createClient(URL_,KEY,{auth:{storageKey:k,flowType:'implicit',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,lock:async(n,t,fn)=>await fn()}});
-      const r=await sb.auth.getSession();user=r&&r.data&&r.data.session&&r.data.session.user||null;sync()}catch(e){sb=null}};
+      const r=await sb.auth.getSession();user=r&&r.data&&r.data.session&&r.data.session.user||null;sync();if(user)window.wkCards?.connect(sb,user.id)}catch(e){sb=null}};
   document.head.append(s);
   addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()})}
 

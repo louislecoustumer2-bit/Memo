@@ -1550,6 +1550,7 @@ html.ls-on,html.ls-on body{overflow:hidden}
 .ls-wp blockquote{margin:0 0 1em;padding-left:12px;border-left:3px solid #DDE4E0;color:#3A4540}
 </style>
 <script src="supabase.js"></script>
+<script src="wiki-sets.js"></script>
 <script>
 (function(){
 'use strict';
@@ -2147,7 +2148,7 @@ function cardStories(s,c,palette){
     const cards=M.by.get(d.id)||[],sample=cards.find(x=>x.f.img||x.b.img);
     const src=sample&&imgSrc(sample.f.img||sample.b.img);
     const initials=d.title.trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join('').toUpperCase();
-    const art='<span>'+esc(initials)+'</span>'+(src?'<img data-story loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(src)+'">':'');
+    const art=(Wiki?.sets.some(w=>w.id===d.id)?'<span>'+esc(d.lang==='es'?'🇪🇸':'🇬🇧')+'</span>':'<span>'+esc(initials)+'</span>')+(src?'<img data-story loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(src)+'">':'');
     html+='<button type="button" class="lr-story" data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+art+'</i><span>'+esc(d.title)+'</span></button>';
   }
   return html+'<button type="button" class="lr-story add" data-act="add-cur"'+dis()+' title="Ajouter une carte au set regardé"><i>'+ICV.plus+'</i><span>Ajouter</span></button></nav>';
@@ -3432,7 +3433,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-28k';
+const MEMO_V='2026-12-29a';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -3450,6 +3451,53 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 addEventListener('focus',()=>Upd.check());setInterval(()=>{if(document.visibilityState==='visible')Upd.check(true)},20*60000);setTimeout(()=>Upd.check(true),8000);
 const SB_URL='https://hybxysgsfdrcslooyynk.supabase.co',SB_KEY='sb_publishable_jIolORqVaBiN_-mlC6Reww_5F3yxao-';
 const DECK_APP=isLanguis?'languis':'memoris';
+const Wiki=window.WikiSets;
+let wikiTarget=isLanguis&&Wiki?.sets.find(d=>d.lang===new URLSearchParams(location.search).get('wiki'))?.id;
+function wikiOpen(){
+  if(!wikiTarget||!M.by.get(wikiTarget)?.length||dlg.open)return;
+  const id=wikiTarget;wikiTarget=null;
+  const url=new URL(location.href);url.searchParams.delete('wiki');history.replaceState(null,'',url);
+  openCards(id);
+}
+// Local et hors ligne : importer les phrases dans le modèle normal de Languis.
+// N'acquitter la file qu'après la transaction IndexedDB.
+async function wikiLocal(){
+  if(!isLanguis||!Wiki||!IDB.db)return;
+  const rows=Wiki.pending(Sync.user?.id);
+  const init=!await IDB.get('wiki-initialized');
+  let changed=false;
+  for(const set of Wiki.sets){
+    const waiting=rows.filter(r=>r.deck===set.id);
+    let d=L.d(set.id);
+    if(!d&&(init||waiting.length)){
+      const now=Date.now();
+      d={...set,created:now,touched:now,cards:[]};L.st.decks.push(d);changed=true;
+      if(waiting.length)Sync.mark('d',d.id);
+    }
+    for(const {card:x} of waiting){
+      if(d.cards.some(c=>c.id===x.id))continue;
+      const n=card(x,x.id,d.id,null,d.cards.length);
+      d.cards.push({id:n.id,...body(n)});d.touched=Date.now();changed=true;
+      Sync.mark('c',x.id);
+    }
+  }
+  if(changed){
+    L.model();
+    await IDB.set('state',L.st);
+    if(Sync.on())await IDB.set('sync',Sync.meta);
+  }
+  if(init)await IDB.set('wiki-initialized',true);
+  Wiki.ack(rows);
+}
+function wikiRefresh(){
+  if(!sys.ready||!Wiki)return;
+  if(Sync.on()&&navigator.onLine){Sync.soon(150);return}
+  if(isLanguis)wikiLocal().then(wikiOpen).catch(e=>console.warn('Wiki',e));
+}
+if((isLanguis||isDatabasis)&&Wiki){
+  addEventListener('storage',e=>{if(e.key?.startsWith(Wiki.prefix))wikiRefresh()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)wikiRefresh()});
+}
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return (cardReader||isDatabasis)&&!!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
   blank(){return {v:2,uid:null,cD:null,cC:null,dD:{},dC:{},tD:{},tC:{},ip:{},hp:{},starFaces:false}},
@@ -3487,7 +3535,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
   async run(){
     if(!this.user||!this.sb||!this.meta)return;if(this.busy){this.again=true;return}
     if(!navigator.onLine){this.state='offline';this.paint();return}
-    if(hasReels&&VSync.meta&&!VSync.meta.uid&&(V.st.sets.length||artHasData()||(isLanguis&&L.st.decks.length))&&!this.lcApproved){
+    if(hasReels&&VSync.meta&&!VSync.meta.uid&&(V.st.sets.length||artHasData()||(isLanguis&&L.st.decks.some(d=>d.cards.length||!Wiki?.sets.some(w=>w.id===d.id))))&&!this.lcApproved){
       this.state='approval';this.paint();
       if(!this.lcAsked){
         this.lcAsked=true;
@@ -3502,9 +3550,20 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
       if(e&&(e.status===401||/JWT|refresh token/i.test(this.err))){try{const r=await this.sb.auth.getSession();if(!r||!r.data||!r.data.session){this.user=null;this.state='out'}}catch(x){}}}
     finally{this.busy=false;this.saveMeta();this.paint();if(this.state==='ok')setTimeout(()=>ImgFix.kick(),3000);if(this.again){this.again=false;this.soon(200)}else if(this.state==='error')this.soon(30000)}},
   // Sets de flashcards : Memoris et Languis partagent les tables decks et cards, chaque ligne porte son appli.
-  async cardsRun(){const m=this.meta;await withTimeout(L.flush(),5000).catch(()=>{});
+  async cardsRun(){const m=this.meta;
+    if((isLanguis||isDatabasis)&&Wiki){
+      try{
+        const uid=this.user.id;
+        const rows=Wiki.pending(uid).filter(r=>r.owner===uid||isLanguis);
+        if(this.wikiUid!==uid||rows.length){
+          await Wiki.send(this.sb,uid,rows);
+          this.wikiUid=uid;Wiki.ack(rows);
+        }
+      }catch(e){console.warn('Wiki · synchronisation reportée',e)}
+    }
+    await withTimeout(L.flush(),5000).catch(()=>{});
     if(this.linking||this.relink||(isLanguis&&!m.dk)){await this.pull(true);this.linking=false;this.relink=false;m.dk=1;m.v=2}
-    await this.push();await this.pull(false)},
+    await this.push();await this.pull(false);wikiOpen()},
   // Un set de Languis qui porterait l'identifiant d'un set de Memoris reçoit un nouvel identifiant avant l'envoi.
   async claim(){const m=this.meta,ids=Object.keys(m.dD),cids=Object.keys(m.dC),taken=new Set();
     for(const [t,list] of [['decks',ids],['cards',cids]])for(let i=0;i<list.length;i+=150){const r=await this.sb.from(t).select('id').in('id',list.slice(i,i+150)).neq('app',DECK_APP);if(r.error)throw r.error;for(const x of r.data)taken.add(t[0]+x.id)}
@@ -8022,9 +8081,24 @@ async function connect(){
   try{await V.load()}catch(e){V.ready=true}
   try{await A.load()}catch(e){A.ready=true}
   goLocal();
-  if(hasReels)lrOpen();
+  if(isLanguis&&Wiki){
+    try{
+      // En présence d'une session, laisser la synchronisation identifier le compte.
+      if(!localStorage.getItem('languis-sb-auth-v1')||!navigator.onLine)await wikiLocal();
+    }catch(e){console.warn('Wiki',e)}
+  }
+  if(wikiTarget)go('home');
+  else if(hasReels)lrOpen();
   else if(ui.view==='home'&&M.cards.size&&!pendingDraft)openCards();
-  Sync.init();return;
+  wikiOpen();
+  Sync.init().then(async()=>{if(isLanguis&&Wiki&&(!Sync.user||!navigator.onLine)){
+    await wikiLocal().catch(e=>console.warn('Wiki',e));
+    wikiOpen();
+    if(wikiTarget&&!Sync.user){
+      go('home');
+      toast('Pour retrouver les phrases synchronisées, connecte-toi au même compte que dans Wikipedis.');
+    }
+  }});return;
   const C=await waitClaude(1500);if(!C){goLocal();return}
   C.use('downloads').then(x=>{sys.dl=x||null}).catch(()=>{});
   const pDb=C.use('db').catch(()=>null),pUser=C.use('user').catch(()=>null);
