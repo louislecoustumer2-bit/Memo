@@ -281,7 +281,7 @@ textarea{resize:vertical}
   --wash:color-mix(in srgb,var(--tone) 9%,white);
   --edge:color-mix(in srgb,var(--tone) 25%,white);
   --frame:color-mix(in srgb,var(--tone) 58%,white);
-  --label:color-mix(in srgb,var(--tone) 58%,#15202b);
+  --label:color-mix(in srgb,var(--tone) var(--label-mix,58%),#15202b);
   --glow:color-mix(in srgb,var(--tone) 32%,transparent);
   --field:radial-gradient(ellipse at 50% 42%,var(--wash) 14%,var(--edge) 100%);
   border:2px solid var(--frame);
@@ -581,6 +581,8 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
 @supports (color:color-mix(in srgb,red,blue)){
   .set-chip{--fill:color-mix(in srgb,var(--tone) 92%,#11251f)}
 }
+.set-chip.bright-set{--fill:var(--tone);color:#301d00}
+.set-chip.bright-set[aria-pressed=true] i{color:inherit}
 .set-chip span{overflow:hidden;text-overflow:ellipsis}
 .set-chip i{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#ffffff24}
 .set-chip i svg{display:block;width:17px;height:17px}
@@ -2256,6 +2258,8 @@ function memorisChipIcon(title){const t=title.normalize('NFD').replace(/[\u0300-
   icons['everything everywhere']=icons.cinema;
   const key=/^jeux[- ]vid[eé]o/.test(t)?'jeux':Object.keys(icons).find(k=>t.includes(k));
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[key]||'<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>')+'</svg>'}
+const STAR_YELLOW='#FFDA1A',LANGUIS_ORANGE='#FF9900';
+function brightSet(tone){return tone===STAR_YELLOW||tone===LANGUIS_ORANGE}
 function memorisPalette(){
   // Réserver d'abord les couleurs des anciens sets, indépendamment du dernier set ouvert.
   const decks=(isDatabasis?M.decks.filter(d=>deckAcc(d).includes('memoris:flashcards')):M.decks.slice()).sort((a,b)=>b.created-a.created||b.id.localeCompare(a.id));
@@ -2274,6 +2278,8 @@ function memorisPalette(){
     const category=d.title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
     if(/^arts?\b/.test(category))tones.set(d.id,'#C49A00');
     if(/^sciences?\b/.test(category))tones.set(d.id,'#49A9DF');
+    if(d.id===STAR_DECK||/^a\s+star\s+is\s+born\b/.test(category))tones.set(d.id,STAR_YELLOW);
+    else if(/^everything\s+everywhere\b/.test(category))tones.set(d.id,LANGUIS_ORANGE);
   }
   return {decks,tones};
 }
@@ -2302,7 +2308,7 @@ function lgFrontLang(d){
 function lgTint(d){return isLanguis?' style="--tone:'+lgTone(lgFrontLang(d))+'"':''}
 function levelTint(c,palette){
   const tone=palette?(palette.tones.get(c.deck)||'#3B4A61'):lgTone(lgFrontLang(M.deck.get(c.deck)));
-  return ' style="--tone:'+tone+'"';
+  return ' style="--tone:'+tone+(brightSet(tone)?';--lg-dark:#553300':'')+'"';
 }
 function levelArrows(c,palette){
   const level=manualLevel(c);
@@ -2329,7 +2335,11 @@ function refreshLevel(){
   const finish=cardFinish(c),level=manualLevel(c),name=levelLabel(c);
   const tone=isMemoris?memorisPalette().tones.get(c.deck):lgTone(lgFrontLang(M.deck.get(c.deck)));
   group.style.setProperty('--tone',tone);
-  if(isMemoris)fc.style.setProperty('--tone',tone);
+  if(isMemoris){
+    fc.style.setProperty('--tone',tone);
+    fc.style.setProperty('--label-mix',brightSet(tone)?'32%':'');
+    group.style.setProperty('--lg-dark',brightSet(tone)?'#553300':'');
+  }
   else fc.closest('.card-reader').style.setProperty('--tone',tone);
   if(finish)fc.dataset.finish=finish;else delete fc.dataset.finish;
   for(const label of fc.querySelectorAll('.lg-badge'))label.textContent=finish?name:'';
@@ -2349,7 +2359,8 @@ function memorisFinish(c,palette){
   const finish=cardFinish(c);
   if(isLanguis)return finish?' data-finish="'+finish+'"':'';
   if(!finish)return '';
-  return ' data-finish="'+finish+'" style="--tone:'+palette.tones.get(c.deck)+'"';
+  const tone=palette.tones.get(c.deck);
+  return ' data-finish="'+finish+'" style="--tone:'+tone+(brightSet(tone)?';--label-mix:32%':'')+'"';
 }
 function memorisSetChips(s,{decks,tones}){
   const rows=[
@@ -2360,7 +2371,7 @@ function memorisSetChips(s,{decks,tones}){
     const tone=tones.get(d.id);
     // Garder le bleu ciel et le jaune des cartes, avec un fond plus soutenu sous les libellés blancs.
     const fill=tone==='#49A9DF'?'#0875a9':tone==='#C49A00'?'#916900':tone;
-    rows[i%2]+='<button type="button" class="set-chip" style="--tone:'+fill+'" data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+memorisChipIcon(d.title)+'</i><span>'+esc(d.title)+'</span></button>';
+    rows[i%2]+='<button type="button" class="set-chip'+(brightSet(tone)?' bright-set':'')+'" style="--tone:'+fill+'" data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+memorisChipIcon(d.title)+'</i><span>'+esc(d.title)+'</span></button>';
   });
   return '<nav class="lr-sets set-chips" aria-label="Sets de flashcards">'+rows.map(row=>'<div class="set-chip-row">'+row+'</div>').join('')+'</nav>';
 }
@@ -3670,7 +3681,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-29e';
+const MEMO_V='2026-12-29f';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
