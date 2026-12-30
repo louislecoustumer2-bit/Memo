@@ -2131,6 +2131,7 @@ function dbForOk(acc){return !ui.dbFor||acc.some(a=>a.startsWith(ui.dbFor+':'))}
 function dbBar(kind){const apps=kind==='d'?['memoris','languis']:['memoris','languis','artis'];
   return '<div class="dbbar"><div class="seg dbfor" role="group" aria-label="Filtrer par appli">'+[['','Toutes les applis']].concat(apps.map(a=>[a,ACC_NAME[a]])).map(([v,l])=>'<button type="button" data-act="db-for" data-v="'+v+'" aria-pressed="'+((ui.dbFor||'')===v)+'">'+l+'</button>').join('')+'</div>'
     +(isDatabasis&&kind==='d'?'<button class="btn sm" type="button" data-act="db-trash">Corbeille</button>':'')
+    +(isDatabasis&&kind==='d'&&ui.dbFor==='languis'&&L.d('lg-theme-en-daily')?'<button class="btn sm" type="button" data-act="db-frequency">Enrichir l’anglais</button>':'')
     +(isDatabasis&&kind==='d'&&ui.dbFor==='languis'&&lgSources().length?'<button class="btn sm" type="button" data-act="db-topics">Répartir par thème</button>':'')
     +'<button class="btn sm" type="button" data-act="db-merge" data-k="'+kind+'">Fusionner des sets</button></div>'}
 function langField(v){return '<div class="field"><label class="f" for="acc-lang">Langue (bulles 🇬🇧 🇪🇸 de Languis)</label><select id="acc-lang"><option value=""'+(v?'':' selected')+'>Aucune</option>'+LANG_ORDER.map(l=>'<option value="'+l+'"'+(v===l?' selected':'')+'>'+LANGS[l]+'</option>').join('')+'<option value="xx"'+(v==='xx'?' selected':'')+'>Autre langue</option></select></div>'}
@@ -2659,6 +2660,82 @@ async function lgCommitPlan(uid,plan,progress){
     if(res.error)throw res.error;
     if(res.data?.length!==1)throw Error('La liste a changé pendant la copie. Vérifie son accès à Languis.');
   }
+}
+function lgFrequencyPlan(uid,pack,decks,rows){
+  const targets=new Map(),used=new Set(),ids=new Set(),copies=[],order=new Map();
+  for(const d of decks)if(!d.deleted&&setLang(d)==='en'&&d.access?.includes(lgAccess)&&lgFixedKind(d))targets.set(lgFixedKind(d),d);
+  function normalize(t){
+    const w=lgNormal(t).replace(/^to /,'').replace(/[.!?]+$/,'');
+    return Object.hasOwn(pack.aliases,w)?pack.aliases[w]:w;
+  }
+  function remember(c){
+    if(c?.f?.t)used.add(normalize(lgTerm('en',{f:c.f,b:{t:''}})));
+  }
+  for(const r of rows){
+    ids.add(r.id);remember(r.data);
+    order.set(r.deck,Math.max(order.get(r.deck)||0,(Number(r.data?.o)||0)+1));
+  }
+  for(const x of Bin.entries().values())if(Bin.visible(x)&&setLang(x.trash)==='en')remember(x);
+  const now=Date.now();
+  for(const [word,key,fr,es] of pack.terms){
+    const d=targets.get(key),id='wf16-'+word;
+    if(!d)throw Error('Set anglais introuvable · '+key);
+    if(!okId(id)||!fr||!es)throw Error('Données de vocabulaire invalides.');
+    if(ids.has(id)||used.has(normalize(word)))continue;
+    const tail='\n\n('+es+')',o=order.get(d.id)||0;
+    const data={f:{t:word,r:[[word,'b']],img:''},b:{t:fr+tail,r:[[fr,'b'],[tail,'']],img:''},o,c:now,lgLevel:0};
+    if(Bin.blocked(d,{id,...data}))continue;
+    order.set(d.id,o+1);used.add(normalize(word));
+    copies.push({id,user_id:uid,app:'languis',deck:d.id,deleted:false,data});
+  }
+  return copies;
+}
+async function lgFrequencyDialog(){
+  if(!isDatabasis||dlg.open)return;
+  if(!Sync.on()||Sync.busy||Sync.state!=='ok'){toast('Attends la fin de la synchronisation.');return}
+  const uid=Sync.user.id;
+  openDlg('<div class="dlg"><h2>Vocabulaire anglais</h2><p>Sélection Wiktionary · Wikipédia 2016<br>Rangs 10 001 à 20 000 et 30 001 à 40 000</p><p>Les cartes existantes et la corbeille sont conservées.</p><p role="status" id="wf-status">Vérification des sets…</p><div class="actions"><button type="button" class="btn" data-close>Fermer</button><button type="button" class="btn primary" id="wf-add" disabled>Ajouter les mots</button></div></div>',null,'Vocabulaire anglais');
+  const status=$('#wf-status'),go=$('#wf-add'),close=dlg.querySelector('[data-close]');
+  const check=()=>{if(!Sync.on()||uid!==Sync.user.id)throw Error('Compte déconnecté.')};
+  const fail=e=>{status.textContent=e.message||'Opération interrompue. Relance la vérification.'};
+  try{
+    const response=await fetch('languis/frequency-2016.json',{cache:'no-store'});
+    if(!response.ok)throw Error('Liste indisponible.');
+    const pack=await response.json();
+    const read=async()=>{
+      check();
+      const decks=(await Sync.fetchAll('decks','id,title,lang,access,app,deleted,updated_at',null)).filter(d=>setLang(d)==='en'||d.id==='wiki-en');
+      const rows=await Sync.fetchIn('cards','id,deck,data,deleted,updated_at','deck',decks.map(d=>d.id));
+      await Bin.refresh();check();
+      return lgFrequencyPlan(uid,pack,decks,rows);
+    };
+    const plan=await read();
+    status.textContent=plan.length+' à ajouter dans '+new Set(plan.map(r=>r.deck)).size+' sets · '+(pack.terms.length-plan.length)+' déjà présents ou supprimés.';
+    go.disabled=!plan.length;
+    go.onclick=async()=>{
+      if(Sync.busy||Sync.state!=='ok'){toast('Attends la synchronisation.');return}
+      const lock=e=>e.preventDefault();
+      dlg.addEventListener('cancel',lock);go.disabled=close.disabled=true;Sync.busy=true;
+      try{
+        status.textContent='Contrôle de la corbeille…';
+        const approved=new Set(plan.map(r=>r.id));
+        const rows=(await read()).filter(r=>approved.has(r.id));
+        let count=0;
+        for(let i=0;i<rows.length;i+=100){
+          check();
+          const batch=rows.slice(i,i+100);
+          const res=await Sync.sb.from('cards').upsert(batch,{onConflict:'user_id,id',ignoreDuplicates:true}).select('id');
+          if(res.error)throw res.error;
+          count+=res.data.length;status.textContent=count+' cartes ajoutées sur '+rows.length;
+        }
+        check();status.textContent='Vérification des cartes enregistrées…';
+        const missing=await read();
+        if(missing.some(r=>approved.has(r.id)))throw Error('Import partiel. Relance la vérification pour le terminer.');
+        status.textContent=count+' cartes ajoutées et vérifiées · '+new Set(rows.map(r=>r.deck)).size+' sets anglais.';
+      }catch(e){fail(e)}
+      finally{Sync.busy=false;dlg.removeEventListener('cancel',lock);go.hidden=true;close.disabled=false;Sync.soon(10)}
+    };
+  }catch(e){fail(e)}
 }
 function lgDistributeDialog(){
   if(!isDatabasis||!Sync.on()||Sync.state!=='ok'||Sync.busy){toast('Attends la fin de la synchronisation.');return}
@@ -4140,6 +4217,7 @@ document.addEventListener('click',async e=>{
     case 'lg-label':lgEditLabel(el.dataset.id);break;
     case 'db-acc':dbAccDialog(el.dataset.k,el.dataset.id);break;
     case 'db-trash':Bin.show();break;
+    case 'db-frequency':lgFrequencyDialog();break;
     case 'db-topics':lgDistributeDialog();break;
     case 'db-merge':dbMergeDialog(el.dataset.k);break;
     case 'db-rank-app':
@@ -4231,7 +4309,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-30n';
+const MEMO_V='2026-12-30o';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
