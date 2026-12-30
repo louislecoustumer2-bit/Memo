@@ -27,9 +27,19 @@
     }
     return cache.get(k);
   }
-  const buttons=g=>Array.from(g.querySelectorAll('button'));
+  // L’ordre enregistré alterne les deux rangées, même quand leurs largeurs diffèrent.
+  function buttons(g){
+    if(!g.matches('.lg-topics')||!g.firstElementChild?.matches('.lg-row'))return Array.from(g.querySelectorAll('button'));
+    const [top,bottom]=g.children,items=[];
+    for(let i=0;i<top.children.length;i++){
+      items.push(top.children[i]);
+      if(bottom?.children[i])items.push(bottom.children[i]);
+    }
+    return items;
+  }
   // Réutiliser les boutons conserve leurs événements, leurs états et les deux rangées.
   function arrange(g,items){
+    if(g.matches('.lg-topics'))items.forEach((b,i)=>b.style.setProperty('--slot',i));
     const old=buttons(g);
     if(old.every((b,i)=>b===items[i]))return;
     const left=g.scrollLeft,top=g.scrollTop,focus=document.activeElement;
@@ -60,7 +70,8 @@
       g.addEventListener('touchmove',e=>{if(e.touches.length===1)update(e,e.touches[0],true)},{passive:false});
     }
     const order=load(key(g));
-    if(order.length){
+    if(!order.length)arrange(g,list);
+    else{
       const rank=new Map(order.map((x,i)=>[x,i]));
       const pos=b=>rank.get(id(b))??Infinity;
       arrange(g,list.sort((a,b)=>pos(a)-pos(b)));
