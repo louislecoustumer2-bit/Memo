@@ -2389,10 +2389,12 @@ function cardStories(s,c,palette){
     '<nav class="lr-sets" aria-label="Sets de flashcards"><button class="lr-story" type="button" data-act="card-all" aria-pressed="'+(!s.deckId&&!s.lang)+'"><i>'+ICV.shuffle+'</i><span>Tous</span></button>'
     +(isLanguis?LANG_ORDER.map(l=>'<button class="lr-story lang" style="--tone:'+lgTone(l)+'" type="button" data-act="card-lang" data-lang="'+l+'" aria-pressed="'+(s.lang===l)+'"><i class="flag">'+FLAG[l]+'</i><span>'+LANGS[l]+'</span></button>').join(''):'');
   for(const d of M.decks.slice().sort((a,b)=>b.created-a.created)){
-    const cards=M.by.get(d.id)||[],sample=cards.find(x=>x.f.img||x.b.img);
-    const src=deckLogos.get(d.id)||(sample&&imgSrc(sample.f.img||sample.b.img));
+    const wiki=Wiki?.sets.find(w=>w.id===d.id);
+    const logo=wiki?(wiki.lang==='es'?'wikipedis-es.svg':'wikipedis-en.svg'):deckLogos.get(d.id);
+    const sample=!logo&&(M.by.get(d.id)||[]).find(x=>x.f.img||x.b.img);
+    const src=logo||(sample&&imgSrc(sample.f.img||sample.b.img));
     const initials=d.title.trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join('').toUpperCase();
-    const art=(Wiki?.sets.some(w=>w.id===d.id)?'<span>'+esc(d.lang==='es'?'🇪🇸':'🇬🇧')+'</span>':'<span>'+esc(initials)+'</span>')+(src?'<img data-story loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(src)+'">':'');
+    const art=(wiki?'<span>'+esc(wiki.lang==='es'?'🇪🇸':'🇬🇧')+'</span>':'<span>'+esc(initials)+'</span>')+(src?'<img data-story loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(src)+'">':'');
     html+='<button type="button" class="lr-story"'+lgTint(d)+' data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+art+'</i><span>'+esc(d.title)+'</span></button>';
   }
   return html+'<button type="button" class="lr-story add" data-act="add-cur"'+dis()+' title="Ajouter une carte au set regardé"><i>'+ICV.plus+'</i><span>Ajouter</span></button></nav>';
