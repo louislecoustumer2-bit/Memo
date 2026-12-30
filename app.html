@@ -505,7 +505,6 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
 @media(min-width:681px) and (max-width:940px){
   [data-app=databasis] .item .meta{flex-direction:column;justify-content:center}
 }
-[data-app=languis] .card-buttons{gap:clamp(36px,14vw,80px)}
 [data-app=languis] .study-top .memo-card-trash svg{width:19px;height:19px}
 @media(max-height:560px) and (max-width:620px){
   [data-app=languis] .card-reader .card-head{gap:2px}
@@ -1643,6 +1642,48 @@ html.ls-on,html.ls-on body{overflow:hidden}
 @media (max-width:640px){.ls-wp{padding:16px 14px 24px;border-radius:14px}.ls-wp .wp-tw:has(.wp-ibox){float:none;max-width:none;margin:0 0 14px}.ls-body{padding:12px 8px calc(24px + env(safe-area-inset-bottom))}}
 .ls-wp ul,.ls-wp ol{padding-left:1.3em;margin:0 0 .9em}
 .ls-wp blockquote{margin:0 0 1em;padding-left:12px;border-left:3px solid #DDE4E0;color:#3A4540}
+/* Cinq raccourcis fixes, puis les thèmes de la langue choisie. */
+.card-reader .lg-sections{flex:none;min-width:0;grid-area:2/1/3/3}
+.card-reader.expanded .lg-sections{display:none}
+.card-reader .lg-pins{justify-content:center;gap:clamp(2px,1vw,12px);padding:5px 0}
+.card-reader .lg-pins .lr-story{width:min(18.5%,78px);font-size:clamp(10px,2.95vw,13px)}
+.card-reader .lg-pins .lr-story i{width:clamp(38px,13vw,60px);height:clamp(38px,13vw,60px)}
+.card-reader .lg-pins .lr-story img{min-width:0}
+.card-reader .lg-topics{flex-direction:row;gap:10px;padding:6px;max-width:100%;margin:2px auto 0;width:fit-content;overscroll-behavior-x:contain;scrollbar-width:none}
+.lg-topics::-webkit-scrollbar{display:none}
+.lg-pair{display:flex;flex-direction:column;flex:none;gap:9px}
+.lg-pair .set-chip{justify-content:flex-start;min-width:6.25em}
+.lg-pair .set-chip i{pointer-events:none}
+.lg-topics .set-chip[data-act=card-lang][aria-pressed=false]{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.lg-topics .set-chip[data-act=card-lang][aria-pressed=false] i{background:var(--soft);color:var(--accent-text)}
+[data-app=languis] .card-reader .card-head{gap:clamp(4px,1.7vw,12px)}
+[data-app=languis] .card-reader .scene{margin-bottom:3px}
+@media(max-width:390px){
+  [data-app=languis] .card-reader{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+  .card-reader .lg-pins .lr-story{font-size:clamp(10px,2.9vw,11.3px)}
+  .lg-pair .set-chip{font-size:.81rem;padding-right:10px;gap:4px}
+}
+@media(max-height:700px){
+  [data-app=languis] .card-reader{gap:4px}
+  .card-reader .lg-pins .lr-story i{width:40px;height:40px}
+  .lg-pair .set-chip{min-height:33px}
+}
+@media(max-height:560px){
+  .card-reader .lg-pins .lr-story{width:auto;font-size:.75rem}
+  .card-reader .lg-pins .lr-story i{width:30px;height:30px}
+  .card-reader .lg-pins{justify-content:safe center;gap:10px;padding-block:3px}
+  .card-reader .lg-topics{padding-block:5px;margin:0}
+  .lg-pair{flex-direction:row;gap:10px}
+  .lg-pair .set-chip{min-width:0}
+  [data-app=languis] .card-reader .scene{min-height:96px}
+  [data-app=languis] .card-reader .lr-action{min-width:34px}
+}
+@media(max-height:560px) and (max-width:580px){
+  .card-reader .lg-pins .lr-story{display:grid;width:17%;gap:2px;font-size:10px}
+  .card-reader .lg-pins{gap:3px}
+  [data-app=languis] .card-reader .card-head{gap:2px}
+  [data-app=languis] .card-reader .card-head h1{display:none}
+}
 </style>
 <script src="supabase.js"></script>
 <script src="wiki-sets.js"></script>
@@ -2217,13 +2258,117 @@ function vLData(){
 document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('[data-ld-lang]'))return;const v=okLang(t.value),id=t.dataset.id;
   if(t.dataset.k==='d'){const d=L.d(id);if(d){d.lang=v;L.save();L.model();Sync.mark('d',id)}}else VS.updateSet(id,{lang:v});
   render();const l=setLang(t.dataset.k==='d'?M.deck.get(id):VM.set.get(id));toast(l?'Langue : '+LANGS[l]+'.':'Langue : autre.')});
-/* Bulles de langue : réviser toutes les cartes des sets de cette langue. */
-function openCardsLang(l){const ds=M.decks.filter(d=>lgFrontLang(d)===l),cards=ds.flatMap(d=>M.by.get(d.id)||[]);
-  if(!cards.length){toast(ds.length?'Ces sets ne contiennent pas encore de cartes.':'Aucun set en '+LANGS[l].toLowerCase()+' : choisis la langue de tes sets dans Databasis.');return}
-  ui.deckId=null;ui.scope='all';ui.studyFrom='home';session=null;startSession('flip',shuffle(buildItems(cards,'flip',null)),null);session.lang=l;render()}
+/* Languis : seuls les trois sets épinglés ont une bulle à côté des langues.
+   Les thèmes des deux listes de 3 000 mots sont des vues des cartes existantes. */
+const lgPins=['wiki-es','wiki-en','s3gjxhdjjpc5'];
+const lgThemes={
+  produce:['Fruits et légumes','#308041',/fruits?|l[eé]gumes?|vegetables?|verduras?/i,'<path d="M12 7c-5-4-10 0-9 5 1 6 4 10 7 9l2-1 2 1c3 1 6-3 7-9 1-5-4-9-9-5zm0 0c0-3 2-5 5-5-1 3-2 4-5 5Z"/>'],
+  daily:['Objets du quotidien','#2364ad',/quotidien|objets?|objects?|everyday|cotidian|objetos?/i,'<path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-7h4v7"/>'],
+  animals:['Animaux','#8047aa',/animaux|animal|faune/i,'<ellipse cx="5" cy="10" rx="1.7" ry="2.4"/><ellipse cx="9.5" cy="6" rx="1.7" ry="2.5"/><ellipse cx="14.5" cy="6" rx="1.7" ry="2.5"/><ellipse cx="19" cy="10" rx="1.7" ry="2.4"/><path d="M6 17c0-2 4-6 6-6s6 4 6 6-1 4-4 3l-2-.5-2 .5c-3 1-4-1-4-3Z"/>'],
+  food:['Nourriture','#b24915',/nourriture|aliments?|food|comida/i,'<path d="M3 12h18a9 9 0 0 1-18 0ZM8 9c-3-3 2-3 0-6m5 6c-3-3 2-3 0-6m5 6c-3-3 2-3 0-6"/>'],
+  kitchen:['Couverts et cuisine','#087478',/couverts?|cuisine|kitchen|cocina|cubiertos/i,'<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 3c-4 3-5 7-5 11h5m0-11v18"/>'],
+  tools:['Bricolage','#4c54b1',/bricolage|outils?|tools?|bricolaje/i,'<path d="M14 4a6 6 0 0 0-5 8l-6 6a2 2 0 0 0 3 3l6-6a6 6 0 0 0 8-7l-4 4-4-4 4-4Z"/>'],
+  bath:['Salle de bain','#126e99',/salle de bain|bathroom|baño/i,'<path d="M2 12h20M4 12v2a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5v-2m-13 7-1 2m11-2 1 2M5 12V6a3 3 0 0 1 6 0M9 7h4"/>'],
+  meat:['Viandes','#ae3454',/viandes?|meat|carnes?/i,'<path d="M8 5a8 8 0 1 1 11 11c-2 2-5 1-8 3-5 4-11-2-8-7 1-2 3-3 5-7Z"/><circle cx="14" cy="10" r="3"/>']
+};
+// Index par mot en gras du recto, sans analyser le reste de la phrase.
+const lgVocabulary=isLanguis?{
+  "en": {
+    "produce": "alfalfa sprouts|apricot|artichoke|asparagus|aubergine|avocado|berries|blackberries|blueberries|broad bean|cardoon|cassava|cauliflower|celery|chard|chayote|cherry|chilli pepper|coconut|corncob|custard apple|dates|endive|escarole|fig|flat peach|gherkins|ginger root|grapefruit|green beans|green pepper|guava|jalapeño|kohlrabi|leek|lime|loquat|mandarin|mixed vegetables|nectarine|okra|olives|papaya|passion fruit|persimmon|plantain|plum|pomegranate|prickly pear|pumpkin|quince|radicchio|radish|raspberries|soursop|spring onion|sweet potato|taro|turnip greens|watermelon|yam|zucchini",
+    "animals": "alligator|alpaca|anteater|antelope|aphid|archerfish|armadillo|badger|barbel|barn owl|barnacles|bearded vulture|beech marten|beetle|boar|buffalo|calf|canary|capercaillie|capybara|carp|catfish|centipede|chameleon|chamois|cheetah|cicada|clam|clownfish|cockatoo|cockle|cockroach|codfish|condor|cormorant|coyote|crab|crayfish|crocodile|cuttlefish|deer|dragonfly|dromedary|eagle|earthworm|eel|elk|falcon|ferret|firefly|flamingo|gazelle|goat|goldfinch|goose|gourami|grasshopper|grouper|hamster|hare|hedgehog|hen|hermit crab|hippopotamus|hog|hoopoe|hound|hummingbird|hyena|iguana|jellyfish|killer whale|koala|koi|ladybug|larva|leaf insect|leopard|lizard|llama|lobster|louse|lynx|mackerel|magpie|mammoth|manta ray|mantis|marmoset|marmot|millipede|mole|mollusc|monitor lizard|monkfish|moth|mudskipper|mussel|nautilus|newt|orangutan|ostrich|otter|ox|oyster|panda|pangolin|panther|parakeet|peacock|pelican|pigeon|piranha|platypus|polar bear|pomfret|prawn|pufferfish|puma|pup|python|quail|raccoon|ram|raven|reindeer|reptile|rhea|rhinoceros|rodent|roe deer|rooster|sabre-toothed tiger|salamander|scallop|scorpion|scorpionfish|sea anemone|sea bass|sea bream|sea lion|sea turtle|sea urchin|seagull|seahorse|seal|serpent|skunk|sloth|snail|sole|sparrow|spider crab|squid|squirrel|starfish|stick insect|stingray|stork|sturgeon|swallow|swan|swordfish|tarantula|toad|tortoise|toucan|trout|turbot|turtle dove|velvet crab|vicuna|viper|vulture|wagtail|wall lizard|wallaby|walrus|wasp|weasel|whale shark|whiting|wildebeest|wolf|worm",
+    "daily": "air conditioner|awning|ballpoint pen|basket|blind|boiler|bookshelves|bottom sheet|broom|bunk bed|candlestick|charger|closet|clothes pegs|clothesline|coat hanger|coat stand|coin purse|cordless telephone|cot|desk lamp|detergent|display case|doorknob|dresser|dustpan|extension lead|fabric softener|fairy lights|feather duster|filing cabinet|floor mat|flower vase|folding chair|folding screen|folding table|fountain pen|hammock|hanger|high chair|intercom|ironing board|key ring|laundry basket|light bulb|light switch|litter bin|mat|matches|mattress|mop|mop bucket|mosquito net|notepad|padlock|paper clip|parasol|pencil holder|pencil sharpener|pendulum clock|picture frame|pillowcase|plant pot|plug|pouffe|power strip|quilt|radiator|rag|recycling bin|remote|rocking chair|roller blind|safe|scales|sewing machine|side table|slipper|space heater|spray bottle|stapler|stool|stopper|swivel chair|tablecloth|timer|tissues|tumble dryer|umbrella stand|vacuum cleaner|venetian blind|waterbed|watering can|worktop|writing desk",
+    "food": "aioli|almond flour|almond milk|almonds|appetizer|arepa|bagel|baguette|barley|basil|bread roll|breadstick|brie|brownie|brunch|burrito|cannelloni|cappuccino|carbonara|cashews|caviar|challah|cheesecake|chestnuts|chickpeas|chocolatine|cider|cinnamon|cinnamon roll|cocoa|condensed milk|coriander|cornmeal|couscous|cracker|cream cheese|crepe|croissant|croquettes|croutons|curd|custard|dairy products|dough|doughnut|egg white|falafel|fideua|focaccia|fondue|french toast|fresh cheese|fritters|fruit salad|gazpacho|gingerbread|gnocchi|guacamole|hazelnut|herbal tea|hummus|kebab|kofta|lard|lasagne|lentils|liquorice|lollipop|macaroni|margarine|marshmallows|marzipan|mayonnaise|meringue|milkshake|millet|mint|mocha|mozzarella|muffin|nachos|noodles|nougat|nutmeg|oats|oregano|paella|pancakes|panettone|paprika|parsley|pine nuts|pistachios|porridge|potato salad|powdered milk|pretzel|pudding|purée|quiche|quinoa|raisins|ratatouille|ravioli|rice pudding|roast|rosemary|rye|saffron|sangria|sauerkraut|seitan|semolina|sesame|shortbread|sorbet|sour cream|soya|spices|sponge cake|stew|sushi|sweetener|taco|tagine|thyme|tofu|truffle|vinegar|wafer|waffle|walnut|wheat|whipped cream|whisky|yeast|yolk",
+    "kitchen": "apple corer|bottle opener|bread knife|carving knife|casserole dish|ceramic hob|cheese slicer|chopsticks|cleaver|coffee grinder|colander|cooking pot|corkscrew|cruet|cutlery|cutlery tray|deep fryer|dinner service|dish drainer|dishcloth|dishwashing machine|egg cup|egg timer|electric kettle|fruit bowl|funnel|grater|grinder|juicer|kitchen scales|knife sharpener|ladle|lid|lunch box|measuring scoop|mincer|mixer|napkin holder|nutcracker|oven glove|oven tray|ovenproof dish|paella pan|pastry bag|peeler|pitcher|pizza cutter|placemat|platter|rolling pin|salad bowl|salad spinner|scoop|serviette|sieve|skewer|skillet|skimmer|slicer|slotted spoon|spatula|strainer|sugar bowl|teapot|teaspoon|tin opener|tongs|tureen|water jug|whisk|wok|wooden spoon",
+    "tools": "awl|axe|blowtorch|chainsaw|chisel|claw hammer|cold chisel|dowel|drill|drill bit|fretsaw|glue|glue gun|handsaw|hex nut|hoe|insulating tape|mitre saw|paint roller|paintbrush|pickaxe|plank|pliers|rake|rubber mallet|sander|sandpaper|screw|screw hook|screwdriver|secateurs|set square|shears|soldering iron|spade|spanner|spirit level|stepladder|table saw|tape measure|toolbox|trowel|utility knife|wall plug|wheelbarrow|wire|wire cutters|woodworking plane|workbench|wrench",
+    "bath": "bath mat|bath sponge|bathrobe|bidet|blow-dryer|blusher|cleanser|conditioner|cosmetics|curling iron|dental floss|deodorant|electric razor|eye shadow|hair clippers|hairspray|hand dryer|lip balm|lipstick|make-up|make-up brush|mascara|mouthwash|nail clippers|nail file|nail polish|nail polish remover|nailbrush|nit comb|razor blade|shower cap|shower stall|soap dispenser|straighteners|sunscreen|swab|tap|toilet brush|towel bar|towel rail|tweezers|washbag|washbasin|wet wipes",
+    "meat": "beefsteak|black pudding|chicken breast|chicken thigh|chop|chorizo|cold cuts|cooked ham|entrecote|frankfurter|meat fillet|meatballs|mince|mortadella|pork belly|pork loin|pork rinds|pork scratchings|salami|shank|sobrassada|t-bone steak|thin sausage"
+  },
+  "es": {
+    "produce": "aceitunas|acelga|achicoria|aguacate|albaricoque|alcachofa|apio|arándanos|bayas|berenjena|boniato|brócoli|calabacín|calabaza|caqui|cardo|cebolleta|cereza|chirimoya|ciruela|coco|col|coliflor|colirrábano|dátiles|endibia|escarola|espinacas|espárragos|frambuesas|granada|grelos|guanábana|guayaba|guindilla|guisantes|haba|higo|higo chumbo|hortalizas|jalapeño|jengibre|judías verdes|kiwi|lima|mandarina|maracuyá|mazorca|maíz|melón|membrillo|menestra|mora|nectarina|níspero|okra|papaya|paraguayo|pepinillos|pepino|pimiento|plátano macho|pomelo|puerro|rábano|rúcula|sandía|setas|yuca|ñame",
+    "animals": "abeja|abubilla|alce|almeja|alpaca|anguila|antílope|anémona|ardilla|armadillo|avestruz|avispa|bacalao|ballena|barbo|becerro|berberecho|bogavante|buey|buitre|búfalo|búho|caballa|caballito de mar|cabra|cabracho|cacatúa|cachorro|caimán|calamar|camaleón|camarón|camello|can|canario|cangrejo|cangrejo ermitaño|capibara|caracol|carnero|carpa|castor|centollo|chimpancé|ciempiés|ciervo|cigala|cigarra|cigüeña|cisne|cocodrilo|codorniz|colibrí|comadreja|cormorán|corzo|cotorra|coyote|cucaracha|cuervo|culebra|cóndor|delfín|dinosaurio|dromedario|erizo|escarabajo|escorpión|estrella de mar|esturión|foca|gacela|gallina|gallo|gamba|ganso|garduña|gaviota|golondrina|gorrión|guepardo|gusano|halcón|hiena|hormiga|hurón|hámster|iguana|insecto hoja|insecto palo|jabalí|jilguero|koala|lagartija|lagarto|langosta|larva|lavandera|lechuza|lenguado|leopardo|león marino|libélula|liebre|lince|llama|lobo|lombriz|loro|lubina|luciérnaga|mamut|mantarraya|mantis|mapache|mariquita|marmota|medusa|mejillón|mero|milpiés|mofeta|molusco|morsa|murciélago|nutria|nécora|orangután|orca|ornitorrinco|oso hormiguero|oso polar|ostra|paloma|palometa|panga|pangolín|pantera|pavo|pavo real|pelícano|perezoso|periquito|pescadilla|pez espada|pez payaso|piojo|piraña|pitón|polilla|pollito|poni|pulga|pulgón|puma|quebrantahuesos|rape|rebeco|reno|reptil|rinoceronte|rodaballo|roedor|salamandra|saltamontes|sapo|sepia|serpiente|siluro|tarántula|tejón|tiburón|tiburón ballena|tití|topo|toro|tortuga|tortuga marina|tritón|trucha|tucán|tórtola|ualabí|urogallo|urraca|varano|vicuña|vieira|víbora|yegua|zamburiña|zorro|águila|ñandú|ñu",
+    "daily": "alargadera|alfombra|alfombrilla|almohada|aspiradora|balanza|bayeta|billetera|biombo|bloc|boli|bombilla|butaca|caja fuerte|caldera|cama de agua|candado|capazo|cargador|cerillas|cerradura|cesta|cesto|clavija|clip|cojín|colchón|colgador|cortina|cubo de fregar|cuna|cómoda|despertador|detergente|edredón|encimera|escoba|escritorio|esponja|esterilla|estor|estuche|estufa|flexo|florero|frigorífico|grapadora|hamaca|interruptor|jarrón|lapicero|litera|llavero|maceta|mando|mantel|marco|mecedora|mesilla|monedero|mopa|mosquitera|pantuflas|papelera|paragüero|percha|perchero|persiana|pilas|pinzas|plancha|pluma estilográfica|plumero|pomo|portero automático|puf|pulverizador|radiador|recogedor|regadera|regleta|reloj de péndulo|ropero|sacapuntas|secadora|sombrilla|suavizante|sábanas|tabla de planchar|taburete|tapón|temporizador|tendedero|toldo|trapo|trona|vela|veneciana|ventilador|vitrina|zapatillas",
+    "food": "albahaca|alioli|almendras|almuerzo|anacardos|arepa|asado|avellana|avena|azafrán|bagel|barquillo|barra de pan|batido|bizcocho|bollería|bollo|brownie|burrito|buñuelos|cacahuetes|cacao|canela|canelones|capuchino|carbonara|castañas|caviar|cebada|centeno|chucrut|churros|cilantro|clara|colín|crep|croissant|croquetas|cuajada|cuscús|dónut|empanada|especias|estofado|faláfel|fideos|fideuá|focaccia|fondue|garbanzos|gazpacho|gofre|golosinas|guacamole|güisqui|hogaza|hummus|kefta|lentejas|levadura|limonada|lácteos|macarrones|macedonia|magdalena|mahonesa|manteca|margarina|masa|mazapán|menta|merengue|mijo|moca|mollete|mostaza|mozzarella|nachos|napolitana|nata|natillas|nuez|nuez moscada|orégano|palomitas|panecillo|panettone|pasas|picatostes|pimentón|piruleta|pistachos|piñones|polvorón|pretzel|pudín|puré|quiche|quinua|raviolis|regaliz|romero|sangría|seitán|sidra|soja|sorbete|sushi|sémola|sésamo|taco|tajín|tofu|tomillo|torrija|torta|tortitas|trigo|trufa|turrón|vinagre|yema|ñoquis",
+    "kitchen": "abrebotellas|abrelatas|aceitera|azucarero|batidor|batidora|bol|botijo|brocheta|báscula|cacerola|cafetera|cascanueces|cazo|cazuela|cedazo|centrifugadora|colador|cortafiambres|cortapizza|cubertera|cubiertos|cucharilla|cucharón|cuenco|cántaro|delantal|descorazonador|embudo|ensaladera|escurreplatos|escurridor|espumadera|espátula|exprimidor|fiambrera|fregadero|freidora|hervidor|jarra|lavavajillas|machete|manga pastelera|olla|olla a presión|paellera|palillos|paño|pelador|picadora|rallador|rasera|sacacorchos|salero|salvamanteles|sartén|servilletero|sopera|tapadera|tazón|tetera|tostadora|vajilla|vitrocerámica|wok|yogurtera",
+    "tools": "alambre|alicates|azada|banco de trabajo|broca|brocha|caja de herramientas|carretilla|cepillo de carpintero|cinta aislante|cinta métrica|cizalla|clavos|cortafríos|cúter|destornillador|escalera de mano|escuadra|formón|hacha|ingletadora|lija|lijadora|llave fija|llave inglesa|martillo|motosierra|pala|paleta|pegamento|pico de minero|pincel|punzón|rastrillo|rodillo|serrucho|sierra|soldador|soplete|tablón|taco de pared|taladro|tenazas|tijeras de podar|tornillo|tubillón|tuerca",
+    "bath": "acondicionador|afeitadora|albornoz|bastoncillo|bidé|bálsamo labial|colorete|colutorio|cortaúñas|cosméticos|cuchilla|dentífrico|escobilla|esmalte|espuma de afeitar|grifo|hilo dental|laca|lavatorio|lendrera|lima de uñas|maquillaje|maquinilla|neceser|peine|pintalabios|plancha de pelo|quitaesmalte|rizador|rímel|secador|toallero|toallitas",
+    "meat": "albóndigas|bistec|carne picada|chicharrones|chistorra|chorizo|chuleta|chuletón|embutido|entrecot|fiambre|jarrete|lacón|lomo|longaniza|morcilla|mortadela|muslo|panceta|pechuga|salchicha|salchichón"
+  }
+}:null;
+const lgTopicCache=new WeakMap();
+function lgTopics(lang,decks){
+  const groups=new Map();
+  for(const d of decks){
+    if(!/\b3\s?000\b/.test(d.title)&&!['4zdc61lxeeat','voc-es-spanish3000v1'].includes(d.id))continue;
+    const cards=M.by.get(d.id)||[];
+    let topics=lgTopicCache.get(cards);
+    if(!topics){
+      topics=new Map();
+      const lookup=new Map();
+      for(const [key,words] of Object.entries(lgVocabulary[lang]))for(const word of words.split('|'))lookup.set(word,key);
+      for(const c of cards){
+        const word=c.f.r?.find(run=>run[1].startsWith('b'))?.[0]||c.f.t;
+        const key=lookup.get(word.trim().normalize('NFC').toLowerCase());
+        if(!key)continue;
+        if(!topics.has(key))topics.set(key,[]);
+        topics.get(key).push(c);
+      }
+      lgTopicCache.set(cards,topics);
+    }
+    for(const [key,items] of topics){
+      if(!groups.has(key))groups.set(key,items);
+      else groups.set(key,groups.get(key).concat(items));
+    }
+  }
+  return groups;
+}
+const lgDecks=lang=>M.decks.filter(d=>!lgPins.includes(d.id)&&lgFrontLang(d)===lang)
+  .sort((a,b)=>a.title.localeCompare(b.title,'fr',{numeric:true}));
+function openCardsLang(lang,topic=''){
+  if(!isLanguis||!LANG_ORDER.includes(lang))return;
+  const decks=lgDecks(lang);
+  const cards=topic?lgTopics(lang,decks).get(topic):decks.flatMap(d=>M.by.get(d.id)||[]);
+  if(!cards?.length){toast('Aucune carte de vocabulaire en '+LANGS[lang].toLowerCase()+' dans cette sélection.');return}
+  ui.deckId=null;ui.scope='all';ui.studyFrom='home';
+  startSession('flip',shuffle(buildItems(cards,'flip',null)),null,lang,topic);
+}
+function lgLabel(d){
+  return d.title.replace(/🇪🇸|🇬🇧|🇺🇸|\b(?:anglais|english|espagnol|espa[ñn]ol|spanish)\b/gi,'')
+    .replace(/^[\s·:–—|-]+|[\s·:–—|-]+$/g,'')||d.title;
+}
+function lgChips(s,lang){
+  const decks=lgDecks(lang),topics=lgTopics(lang,decks);
+  const chip=(name,color,icon,attrs,on,title=name)=>'<button type="button" class="set-chip" style="--tone:'+color+'" '+attrs+' aria-pressed="'+on+'" title="'+esc(title)+'" aria-label="'+esc(name)+'"><i aria-hidden="true">'+icon+'</i><span>'+esc(name)+'</span></button>';
+  const items=[chip('Tous','#465569',ICV.shuffle,'data-act="card-lang" data-lang="'+lang+'"',!s.deckId&&!s.topic,'Tout le vocabulaire en '+LANGS[lang].toLowerCase())];
+  const real=new Set();
+  for(const d of decks){
+    const name=lgLabel(d),kind=Object.keys(lgThemes).find(k=>lgThemes[k][2].test(name));
+    const spec=lgThemes[kind];
+    if(spec&&M.by.get(d.id)?.length)real.add(kind);
+    items.push(chip(name,spec?.[1]||'#255bb6',spec?lrIcon(spec[3]):memorisChipIcon('langue'),'data-act="open" data-id="'+esc(d.id)+'"',s.deckId===d.id,d.title));
+  }
+  for(const [key,[name,color,,icon]] of Object.entries(lgThemes)){
+    if(real.has(key)||!topics.has(key))continue;
+    items.push(chip(name,color,lrIcon(icon),'data-act="lg-topic" data-lang="'+lang+'" data-topic="'+key+'"',s.topic===key,name+' · '+topics.get(key).length+' cartes'));
+  }
+  return '<nav class="set-chips lg-topics" data-lang="'+lang+'" aria-label="Vocabulaire · '+LANGS[lang]+'">'+items.map((_,i)=>i%2?'':'<div class="lg-pair">'+items.slice(i,i+2).join('')+'</div>').join('')+'</nav>';
+}
+function lgSections(s){
+  const pin=lgPins.includes(s.deckId);
+  const lang=pin?'':s.lang||lgFrontLang(M.deck.get(s.deckId));
+  const buttons=['es','en'].map(l=>'<button class="lr-story lang" style="--tone:'+lgTone(l)+'" type="button" data-act="card-lang" data-lang="'+l+'" aria-pressed="'+(lang===l)+'"><i class="flag" aria-hidden="true">'+FLAG[l]+'</i><span>'+LANGS[l]+'</span></button>');
+  for(const id of lgPins){
+    const d=M.deck.get(id);if(!d)continue;
+    const src=deckLogos.get(id)||(id==='wiki-es'?'wikipedis-es.svg':'wikipedis-en.svg');
+    const label=deckLogos.has(id)?d.title.replace('🇬🇧','').trim():d.title;
+    buttons.push('<button type="button" class="lr-story"'+lgTint(d)+' data-act="open" data-id="'+esc(id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===id)+'"><i aria-hidden="true"><img src="'+src+'" alt=""></i><span>'+esc(label)+'</span></button>');
+  }
+  return '<div class="lg-sections"><nav class="lr-sets lg-pins" aria-label="Sets de flashcards">'+buttons.join('')+'</nav>'+(LANG_ORDER.includes(lang)?lgChips(s,lang):'')+'</div>';
+}
+let lgAwaitingCards=false;
 function openCards(id=null){
   if(!cardReader){go('home');return}
   const cards=id?(M.by.get(id)||[]):Array.from(M.cards.values());
+  if(isLanguis)lgAwaitingCards=!id&&!cards.length;
   if(!cards.length){go(id?'deck':'home',id);return}
   ui.deckId=id;ui.scope='all';ui.q='';ui.limit=200;ui.studyFrom='home';
   startSession('flip',shuffle(buildItems(cards,'flip',id)),id);
@@ -2383,25 +2528,13 @@ function cardStories(s,c,palette){
   let html='<div class="card-head">'+memoHome+
     '<button type="button" class="lr-action" data-act="home" title="Mes sets · Modifier ou ajouter des cartes" aria-label="Mes sets">'+lrIcons.sets+'</button>'+
     '<h1>'+esc(M.deck.get(c.deck)?.title||'Flashcards')+'</h1>'+
+    (isLanguis?'<button type="button" class="lr-action" data-act="add-cur"'+dis()+' aria-label="Ajouter une carte au set regardé" title="Ajouter une carte au set regardé">'+ICV.plus+'</button>':'')+
     '<button type="button" class="lr-action" data-act="card-screen" aria-label="'+label+'" title="'+label+'">'+(cardExpanded?ICV.exitfs:lrIcons.grow)+'</button></div>';
-  if(isMemoris)return html+memorisSetChips(s,palette);
-  html+=
-    '<nav class="lr-sets" aria-label="Sets de flashcards"><button class="lr-story" type="button" data-act="card-all" aria-pressed="'+(!s.deckId&&!s.lang)+'"><i>'+ICV.shuffle+'</i><span>Tous</span></button>'
-    +(isLanguis?LANG_ORDER.map(l=>'<button class="lr-story lang" style="--tone:'+lgTone(l)+'" type="button" data-act="card-lang" data-lang="'+l+'" aria-pressed="'+(s.lang===l)+'"><i class="flag">'+FLAG[l]+'</i><span>'+LANGS[l]+'</span></button>').join(''):'');
-  for(const d of M.decks.slice().sort((a,b)=>b.created-a.created)){
-    const wiki=Wiki?.sets.find(w=>w.id===d.id);
-    const logo=wiki?(wiki.lang==='es'?'wikipedis-es.svg':'wikipedis-en.svg'):deckLogos.get(d.id);
-    const sample=!logo&&(M.by.get(d.id)||[]).find(x=>x.f.img||x.b.img);
-    const src=logo||(sample&&imgSrc(sample.f.img||sample.b.img));
-    const initials=d.title.trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join('').toUpperCase();
-    const art=(wiki?'<span>'+esc(wiki.lang==='es'?'🇪🇸':'🇬🇧')+'</span>':'<span>'+esc(initials)+'</span>')+(src?'<img data-story loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(src)+'">':'');
-    html+='<button type="button" class="lr-story"'+lgTint(d)+' data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+art+'</i><span>'+esc(d.title)+'</span></button>';
-  }
-  return html+'<button type="button" class="lr-story add" data-act="add-cur"'+dis()+' title="Ajouter une carte au set regardé"><i>'+ICV.plus+'</i><span>Ajouter</span></button></nav>';
+  return html+(isMemoris?memorisSetChips(s,palette):lgSections(s));
 }
 function cardActions(s,k){
   const arrow=(prev)=>'<button type="button" class="lr-action" data-act="'+(prev?'card-prev':'card-next')+'" aria-label="Carte '+(prev?'précédente':'suivante')+'"'+(prev&&!s.i?' disabled':'')+'>'+lrIcons.arrow+'</button>';
-  if(isLanguis)return '<div class="card-controls"><div class="card-buttons">'+arrow(true)+arrow(false)+'</div></div>';
+  if(isLanguis)return '';
   let middle='<button type="button" class="btn primary" data-act="card-hint">'+ICV.bulb+'Indice</button>';
   if(k.pick!=null)middle='<button type="button" class="btn primary" data-act="card-next" data-autofocus>Continuer</button>';
   else if(k.opts)middle='<button type="button" class="btn" data-act="card-hide">Masquer l’indice</button>';
@@ -2470,6 +2603,7 @@ function render(o){o=o||{};clearTimeout(rq);rq=0;
   if(ui.view!=='feed'&&FV.on)feedTeardown();
   let h;if(!sys.ready)h=vLoading();else if(isArtis&&ui.view==='art')h=artPage();else if(ui.view==='study'&&session)h=vStudy();else if(ui.view==='deck')h=vDeck();else if(ui.view==='vhome')h=vVHome();else if(ui.view==='vset')h=vVSet();else if(ui.view==='feed'&&(FV.ids.length||reels()))h=vFeed();else if(isLanguis&&ui.view==='ldata')h=vLData();else if(ui.view==='ahome')h=vAHome();else if(ui.view==='article'&&AM.byId.has(ui.artId))h=vArticle();else if(ui.view==='aedit'&&AE.on)h=vAEdit();else if(ui.view==='article'||ui.view==='aedit'){ui.view='ahome';h=vAHome()}else{ui.view='home';h=vHome()}
   const row=app.querySelector('.card-reader .lr-sets'),offset=row?.scrollLeft||0;
+  const prevTopics=isLanguis&&app.querySelector('.lg-topics'),topicOffset=prevTopics?.scrollLeft||0;
   if(cardExpanded&&(ui.view!=='study'||!session||session.i>=session.queue.length))cardFullscreen(false);
   if(cardReader&&ui.view!=='study')hintIndex=null;
   app.innerHTML=h;
@@ -2478,6 +2612,12 @@ function render(o){o=o||{};clearTimeout(rq);rq=0;
     sets.scrollLeft=offset;
     const active=sets.querySelector('[aria-pressed=true]');
     if(active&&row?.querySelector('[aria-pressed=true]')?.dataset.id!==active.dataset.id)active.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  const topics=isLanguis&&app.querySelector('.lg-topics');
+  if(topics){
+    if(prevTopics?.dataset?.lang===topics.dataset.lang)topics.scrollLeft=topicOffset;
+    const active=topics.querySelector('[aria-pressed=true]');
+    if(active)active.scrollIntoView({block:'nearest',inline:'nearest'});
   }
   document.body.classList.toggle('studying',ui.view==='study'&&!!session);document.body.classList.toggle('feeding',ui.view==='feed');paintNav();if(ui.view==='feed')bindFeed();else if(ui.view==='vset')vAfterRender();else if(ui.view==='aedit')aeAfterRender();
   if(ui.view==='study'&&session&&session.mode==='flip')bindSwipe();
@@ -2501,7 +2641,7 @@ function launch(m){const d=M.deck.get(ui.deckId);if(!d)return;if(isDatabasis||ma
   const items=buildItems(cs,m,d.id);
   if(!items.length){ui.notice='Le quiz demande au moins 2 réponses différentes écrites en texte.';render();return}
   startSession(m,shuffle(items),d.id)}
-function startSession(m,items,deckId){session={mode:m,deckId,queue:items,i:0,total:items.length,known:[],first:0,seen:{},missed:[],cur:null};ui.view='study';ui.notice='';if(deckId&&sys.writable)S.updateDeck(deckId,{touched:Date.now()});render({top:true,focus:true});setTimeout(autoLandApply,60)}
+function startSession(m,items,deckId,lang='',topic=''){session={mode:m,deckId,lang,topic,queue:items,i:0,total:items.length,known:[],first:0,seen:{},missed:[],cur:null};ui.view='study';ui.notice='';if(deckId&&sys.writable)S.updateDeck(deckId,{touched:Date.now()});render({top:true,focus:true});setTimeout(autoLandApply,60)}
 function toggleFav(id,fromStudy){const c=M.cards.get(id);if(!c||!sys.writable||isDatabasis||manualDeck(c.deck))return;S.updateCard(id,{fav:!c.fav}).catch(()=>{});
   if(fromStudy){const n=M.cards.get(id),b=$('[data-act="fav-cur"]');if(n&&b){b.setAttribute('aria-pressed',String(!!n.fav));const t=n.fav?'Retirer des favoris':'Ajouter aux favoris';b.setAttribute('aria-label',t);b.title=t}toast(n&&n.fav?'Ajoutée aux favoris.':'Retirée des favoris.')}}
 function firstTry(it,ok){const s=session;if(s.seen[it.c])return;s.seen[it.c]=1;if(ok)s.first++;else s.missed.push(it)}
@@ -3558,6 +3698,7 @@ document.addEventListener('click',async e=>{
     case 'home':go('home');break;
     case 'card-all':openCards();break;
     case 'card-lang':openCardsLang(el.dataset.lang);break;
+    case 'lg-topic':openCardsLang(el.dataset.lang,el.dataset.topic);break;
     case 'ld-add':if(el.dataset.k==='d'){if(M.deck.get(el.dataset.id)&&sys.writable)cardDialog(el.dataset.id,null)}else{const x=VM.set.get(el.dataset.id);if(x)vAddDialog(x)}break;
     case 'ld-open':if(el.dataset.k==='d')go('deck',el.dataset.id);else vgo('vset',el.dataset.id);break;
     case 'card-screen':if(cardExpanded)autoOff();cardFullscreen(!cardExpanded);break;
@@ -3606,7 +3747,7 @@ document.addEventListener('click',async e=>{
     case 'memo-del-img':{if(!isMemoris||!sys.writable)break;const pk=el.dataset.id,k=pk.slice(-1),c=M.cards.get(pk.slice(0,-2));if(!c||!['f','b'].includes(k))break;const sd=c[k],parts=(sd.p&&sd.p.length>1?sd.p:[sd.img]).slice(),i=+el.dataset.n;if(!parts[i])break;el.disabled=true;parts.splice(i,1);try{const mo=parts.length>1?await montage(parts.map(imgSrc)):null;await S.updateCard(c.id,{[k]:{img:mo?.data||parts[0]||'',p:parts.length>1?parts:[]}});render();toast('Image supprimée.')}catch(e){el.disabled=false;toast('Suppression impossible.')}}break;
     case 'swap-dir':swapDir();break;
     case 'demo':el.classList.toggle('on');break;
-    case 'again':if(session)startSession(session.mode,shuffle(session.queue.slice(0,session.total)),session.deckId);break;
+    case 'again':if(session)startSession(session.mode,shuffle(session.queue.slice(0,session.total)),session.deckId,session.lang,session.topic);break;
     case 'pick':pick(+el.dataset.n);break;
     case 'next':nextQ();break;
     case 'retry':if(session&&session.missed.length)startSession(session.mode,shuffle(session.missed.slice()),session.deckId);break;
@@ -3894,7 +4035,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     m.cD=cD;if(!fail){m.cC=cC;if(checkStar)m.starFaces=true}
     if(link){for(const d of L.st.decks){if(!seenD.has(d.id))m.dD[d.id]=++this.gen;for(const c of d.cards)if(!seenC.has(c.id))m.dC[c.id]=++this.gen}}
     if(ch){
-      const firstCards=isMemoris&&!M.cards.size&&ui.view==='home'&&!dlg.open;
+      const firstCards=(isMemoris||(isLanguis&&lgAwaitingCards))&&!M.cards.size&&ui.view==='home'&&!dlg.open;
       for(const d of L.st.decks)d.cards.sort((a,b)=>a.o-b.o||a.c-b.c);
       L.save();L.model();
       if(firstCards&&M.cards.size)openCards();
