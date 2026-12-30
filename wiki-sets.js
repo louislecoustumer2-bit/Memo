@@ -117,6 +117,19 @@ window.WikiSets=(()=>{
     }
   }
   // Ne pas écraser les favoris, le texte modifié ou les accès d'un set existant.
+  async function deletedRows(sb,uid){
+    const out=[];
+    for(let i=0;;i+=250){
+      const r=await sb.from('cards').select('id,deck,data,deleted').eq('user_id',uid).eq('deleted',true).not('data','is',null).order('id').range(i,i+249);
+      if(r.error)throw r.error;
+      out.push(...r.data);
+      if(r.data.length<250)return out;
+    }
+  }
+  function wordKey(c,lang){
+    const f=c.f||{},word=f.r?.find(r=>r[1]?.startsWith('b'))?.[0]||f.t||'';
+    return norm(word.trim()).replace(lang==='es'?/^(?:el|la|los|las|un|una|unos|unas) /:/^(?:a|an|the) /,'');
+  }
   async function send(sb,uid,rows){
     const now=Date.now(),base={user_id:uid,app:'languis',deleted:false};
     const decks=sets.map(({desc,...d})=>({...base,...d,descr:desc,created:now,touched:now}));
@@ -124,25 +137,26 @@ window.WikiSets=(()=>{
     const created=await sb.from('decks').upsert(decks,opts);
     if(created.error)throw created.error;
     if(!rows.length)return;
+    const deleted=await deletedRows(sb,uid),blocked=new Set();
+    rows=rows.filter(({card,deck})=>{
+      const lang=sets.find(x=>x.id===deck)?.lang;
+      if(deleted.some(r=>r.id===card.id||r.data?.trash?.lang===lang&&wordKey(r.data,lang)===wordKey(card,lang))){
+        blocked.add(card.id);return false;
+      }
+      return true;
+    });
+    if(!rows.length)return blocked;
+    for(const d of decks.filter(d=>rows.some(r=>r.deck===d.id))){
+      const result=await sb.from('decks').update(d).eq('user_id',uid).eq('id',d.id).eq('deleted',true);
+      if(result.error)throw result.error;
+    }
     await prepare(rows);
     const cards=rows.map(({deck,card:{id,...data}})=>({...base,deck,id,data}));
-    // Une nouvelle sélection explicite permet de reprendre une carte supprimée.
-    for(const [table,list] of [['decks',decks.filter(d=>rows.some(r=>r.deck===d.id))],['cards',cards]]){
-      const ids=[...new Set(list.map(x=>x.id))];
-      for(let i=0;i<ids.length;i+=100){
-        const del=await sb.from(table).select('id').eq('user_id',uid).eq('deleted',true).in('id',ids.slice(i,i+100));
-        if(del.error)throw del.error;
-        for(const {id} of del.data){
-          const row=list.find(x=>x.id===id);
-          const r=await sb.from(table).update(row).eq('user_id',uid).eq('id',id).eq('deleted',true);
-          if(r.error)throw r.error;
-        }
-      }
-    }
     for(let i=0;i<cards.length;i+=100){
       const result=await sb.from('cards').upsert(cards.slice(i,i+100),opts);
       if(result.error)throw result.error;
     }
+    return blocked;
   }
-  return {sets,prefix,pending,stage,ack,send,wordRE,selectedBack,pendingWord,translate,prepare};
+  return {deletedRows,sets,prefix,pending,stage,ack,send,wordRE,selectedBack,pendingWord,translate,prepare};
 })();

@@ -17,13 +17,13 @@
     try{
       const rows=api.pending(uid).filter(r=>r.owner===uid||(!r.owner&&early.get(r.card.id)===r.card.c));
       if(!seeded||rows.length){
-        await api.send(client,uid,rows);
+        const blocked=await api.send(client,uid,rows);
         seeded=true;
         api.ack(rows);
         for(const {card} of rows)early.delete(card.id);
         if(lastAdded&&rows.some(r=>r.key===lastAdded.key&&r.card.c===lastAdded.c)){
           lastAdded=null;
-          if(!choice)notice(deck.title+' · Carte synchronisée ✓');
+          if(!choice)notice(blocked?.size?'Mot déjà supprimé · ajout ignoré':deck.title+' · Carte synchronisée ✓');
         }
       }
     }catch(error){

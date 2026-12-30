@@ -676,6 +676,11 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
 dialog{border:0;border-radius:18px;padding:0;width:min(700px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--surface);color:var(--ink);box-shadow:0 30px 80px -20px rgb(0 0 0/.55)}
 dialog::backdrop{background:rgb(5 10 8/.62)}
 #dlg2{width:min(440px,calc(100% - 24px))}
+.bin-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bin-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px;padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.bin-row small,.bin-row span{color:var(--muted)}
+.bin-row>*{grid-column:1;min-width:0}
+.bin-row button{grid-area:1/2/4/3}
 .dlg{padding:22px;display:grid;gap:16px}
 .field{display:grid;gap:6px;min-width:0}
 .f{font-weight:700;font-size:.93rem}
@@ -1900,7 +1905,7 @@ const FLAG={en:'<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" ar
   es:'<svg viewBox="0 0 750 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="750" height="500" fill="#AA151B"/><rect y="125" width="750" height="250" fill="#F1BF00"/></svg>',
   xx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>'};
 function upgrade(raw){
-  const out={v:2,decks:[]};if(!raw||!Array.isArray(raw.decks))return out;
+  const out={v:2,decks:[],trash:raw?.trash instanceof Map?raw.trash:new Map()};if(!raw||!Array.isArray(raw.decks))return out;
   raw.decks.forEach(d=>{if(!isObj(d))return;const id=okId(d.id)?d.id:rid();const created=typeof d.created==='number'?d.created:(Date.parse(d.created)||Date.now());
     const cards=(Array.isArray(d.cards)?d.cards:[]).filter(isObj).map((c,i)=>{const n=card(readFaces(id,c),okId(c.id)?c.id:rid(),id,null,i);n.c=n.c||created;return Object.assign({id:n.id},body(n))});
     out.decks.push({id,title:String(d.title||'Sans titre').slice(0,120),desc:String(d.desc||'').slice(0,400),created,touched:Number(d.touched)||created,lang:okLang(d.lang),access:Array.isArray(d.access)?okAccess(d.access):undefined,cards})});
@@ -2114,6 +2119,7 @@ const deckAcc=d=>okAccess(d&&d.access,DEF_DECK_ACC),vsetAcc=s=>okAccess(s&&s.acc
 function dbForOk(acc){return !ui.dbFor||acc.some(a=>a.startsWith(ui.dbFor+':'))}
 function dbBar(kind){const apps=kind==='d'?['memoris','languis']:['memoris','languis','artis'];
   return '<div class="dbbar"><div class="seg dbfor" role="group" aria-label="Filtrer par appli">'+[['','Toutes les applis']].concat(apps.map(a=>[a,ACC_NAME[a]])).map(([v,l])=>'<button type="button" data-act="db-for" data-v="'+v+'" aria-pressed="'+((ui.dbFor||'')===v)+'">'+l+'</button>').join('')+'</div>'
+    +(isDatabasis&&kind==='d'?'<button class="btn sm" type="button" data-act="db-trash">Corbeille</button>':'')
     +(isDatabasis&&kind==='d'&&ui.dbFor==='languis'&&lgSources().length?'<button class="btn sm" type="button" data-act="db-topics">Répartir par thème</button>':'')
     +'<button class="btn sm" type="button" data-act="db-merge" data-k="'+kind+'">Fusionner des sets</button></div>'}
 function langField(v){return '<div class="field"><label class="f" for="acc-lang">Langue (bulles 🇬🇧 🇪🇸 de Languis)</label><select id="acc-lang"><option value=""'+(v?'':' selected')+'>Aucune</option>'+LANG_ORDER.map(l=>'<option value="'+l+'"'+(v===l?' selected':'')+'>'+LANGS[l]+'</option>').join('')+'<option value="xx"'+(v==='xx'?' selected':'')+'>Autre langue</option></select></div>'}
@@ -2161,7 +2167,7 @@ function vSetList(){
       +'<span class="srow-acts"><button class="btn ghost sm" type="button" data-act="open-list" data-id="'+esc(d.id)+'">Modifier</button><button class="btn sm" type="button" data-act="add-to" data-id="'+esc(d.id)+'"'+dis()+'>+ Ajouter</button></span></li>'}).join('');
   return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+(isMemoris&&M.rated.size?' · '+pl(nf,'favori'):'')+'</p></div><div class="row-btns">'+dbLink()+'</div></section><ol class="slist">'+rows+'</ol>'}
 function vHome(){if(!isDatabasis)return vSetList();
-  if(!M.decks.length)return vWelcome();
+  if(!M.decks.length)return vWelcome()+dbBar('d');
   const tiles=M.decks.filter(d=>dbForOk(deckAcc(d))).map(d=>{const cs=M.by.get(d.id)||[];
     return '<article class="set"><div class="set-face paper"><button class="tile-edit always" type="button" data-act="open-list" data-id="'+esc(d.id)+'" aria-label="Modifier les cartes de « '+esc(d.title)+' »" title="Modifier les cartes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><p class="mono">'+pl(cs.length,'carte')+'</p>'
     +'<h2><button class="set-open" type="button" data-act="open" data-id="'+esc(d.id)+'">'+deckLogo(d)+esc(d.title)+'</button></h2>'
@@ -2368,11 +2374,12 @@ function lgKind(d){
 function lgWord(c){
   // Cartes synchronisées en texte enrichi, ou import CSV avec gras Unicode.
   for(const side of [c.f,c.b]){
+    if(typeof side?.t!=='string')continue;
     const word=side.r?.find(run=>run[1].startsWith('b'))?.[0]||
       side.t.match(/[𝗮-𝘇𝗔-𝗭][𝗮-𝘇𝗔-𝗭\p{M}’' -]*/u)?.[0];
     if(word)return lgNormal(word);
   }
-  return lgNormal(c.f.t||c.b.t);
+  return lgNormal(c.f?.t||c.b?.t||'');
 }
 function lgTerm(lang,c){
   const word=lgWord(c);
@@ -2481,7 +2488,7 @@ function lgCopyPlan(decks,rows,sources,uid){
     for(const r of list){
       total++;
       const word=keyOf(lang,r.data);
-      if(seen.has(word)){skipped++;continue}
+      if(seen.has(word)||Bin.blocked(source,{...r.data,id:r.id})){skipped++;continue}
       const key=lgClassify(lang,r.data);
       if(key==='other'){missing.push(lgWord(r.data));continue}
       const code=lang+'-'+key;
@@ -3652,6 +3659,7 @@ function cardDialog(deckId,c,draft){
     busy=true;setBusy(true);
     try{const ref={};for(const k of ['f','b'])ref[k]=await finishSide(ed[k]);
       const f={t:fT,img:ref.f.img,r:FR.r,p:ref.f.p||undefined,l:ed.lk.f.length?ed.lk.f.slice():undefined},b={t:bT,img:ref.b.img,r:BR.r,p:ref.b.p||undefined,l:ed.lk.b.length?ed.lk.b.slice():undefined};
+      if(!c&&Bin.blocked(L.d(deckId),{f,b})){err.textContent='Cette carte a déjà été supprimée.';busy=false;setBusy(false);return}
       if(c)S.updateCard(c.id,{f,b}).catch(()=>{});else S.addCards(deckId,[{f,b}]).catch(()=>{});
       const old=[];for(const k of ['f','b']){const keep=new Set([ref[k].img].concat(ref[k].p||[]));for(const v of [ed[k].orig.img].concat(ed[k].orig.p||[]))if(v&&isAsset(v)&&!keep.has(v))old.push(v)}dropImgs(old);
       if(again){toast('Carte ajoutée.');cardDialog(deckId,null)}else{dlg.close();toast((c?'Carte modifiée':'Carte ajoutée')+dbSaved())}
@@ -3907,7 +3915,7 @@ function importDialog(target,file){ZIPIMG=null;
   $('#im-tf').onclick=()=>{if(im.tab!=='file')setTab('file')};$('#im-tp').onclick=()=>{if(im.tab!=='paste')setTab('paste')};
   dlg.ondragover=e=>{if(e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files'))e.preventDefault()};
   dlg.ondrop=e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];const dz=$('#im-drop');if(dz)dz.classList.remove('over');if(!f)return;e.preventDefault();loadFile(f)};
-  goBtn.onclick=async()=>{if(im.busy)return;const cards=im.cards,upd=im.upd||[],autoU=im.autoU||[],partsU=im.partsU||[],n=cards.length,u=upd.length;if((!n&&!u&&!autoU.length&&!partsU.length)||!sys.writable)return;let id=im.deck;
+  goBtn.onclick=async()=>{if(im.busy)return;const target=im.destMode==='new'?{title:im.title}:L.d(im.deck);const cards=im.cards.filter(c=>!Bin.blocked(target,c)),excluded=im.cards.length-cards.length,upd=im.upd||[],autoU=im.autoU||[],partsU=im.partsU||[],n=cards.length,u=upd.length;if(!n&&excluded&&!u&&!autoU.length&&!partsU.length){err.textContent='Ces cartes ont déjà été supprimées.';return}if((!n&&!u&&!autoU.length&&!partsU.length)||!sys.writable)return;let id=im.deck;
     if(n&&im.destMode==='new'){if(!im.title.trim()){err.textContent='Donne un titre au nouveau set.';const ti=$('#im-title');if(ti)ti.focus();return}}
     else if(!M.deck.has(id)){err.textContent='Choisis le set de destination.';return}
     const lists=[];for(const c of cards)if(c._i)for(const k of ['f','b'])if(c._i[k].length)lists.push(c._i[k]);for(const x of upd)for(const k of ['f','b'])if(x.need[k])lists.push(x.need[k]);
@@ -3932,7 +3940,7 @@ function importDialog(target,file){ZIPIMG=null;
           if(patch.f||patch.b){S.updateCard(x.id,patch).catch(()=>{});pDone++}}}catch(e){}
       im.busy=false;if(!alive)return;dlg._clean=null}
     dlg.close();go('deck',id);
-    toast([n?pl(n,'carte importée','cartes importées'):'',pDone?(pDone>1?pDone+'\u00a0montages complétés : chaque image s’ouvre maintenant en grand':'1\u00a0montage complété : chaque image s’ouvre maintenant en grand'):partsU.length?'montages laissés tels quels':'',done?(done>1?done+'\u00a0cartes complétées par une image':'1\u00a0carte complétée par une image'):'',lost?pl(lost,'image introuvable','images introuvables'):'',aFound?(aFound>1?aFound+'\u00a0images trouvées automatiquement':'1\u00a0image trouvée automatiquement'):'',aq.length&&!aFound?'aucune image trouvée automatiquement':''].filter(Boolean).join(' · ')+'.')};
+    toast([excluded?pl(excluded,'carte supprimée ignorée','cartes supprimées ignorées'):'',n?pl(n,'carte importée','cartes importées'):'',pDone?(pDone>1?pDone+'\u00a0montages complétés : chaque image s’ouvre maintenant en grand':'1\u00a0montage complété : chaque image s’ouvre maintenant en grand'):partsU.length?'montages laissés tels quels':'',done?(done>1?done+'\u00a0cartes complétées par une image':'1\u00a0carte complétée par une image'):'',lost?pl(lost,'image introuvable','images introuvables'):'',aFound?(aFound>1?aFound+'\u00a0images trouvées automatiquement':'1\u00a0image trouvée automatiquement'):'',aq.length&&!aFound?'aucune image trouvée automatiquement':''].filter(Boolean).join(' · ')+'.')};
   paintSrc();if(file)loadFile(file);else reparse();
 }
 
@@ -4016,11 +4024,12 @@ document.addEventListener('click',async e=>{
     case 'ttl-edit':inlineEdit(el,'title');break;
     case 'desc-edit':inlineEdit(el,'desc');break;
     case 'open-list':go('deck',el.dataset.id);break;
-    case 'del-deck-home':{const x=M.deck.get(el.dataset.id);if(x&&await confirmBox('Supprimer « '+x.title+' » et ses '+pl((M.by.get(x.id)||[]).length,'carte')+' ? C’est définitif.')){if(await S.deleteDeck(x.id))toast('Set supprimé.')}}break;
+    case 'del-deck-home':{const x=M.deck.get(el.dataset.id);if(x&&await confirmBox('Supprimer « '+x.title+' » et ses '+pl((M.by.get(x.id)||[]).length,'carte')+' ? Les cartes seront conservées.')){if(await S.deleteDeck(x.id))toast('Set supprimé.')}}break;
     case 'new-deck':if(!isDatabasis){location.assign(dbUrl(appId));break}if(sys.writable)deckDialog(null);break;
     case 'add-cur':{const it=session&&session.queue[session.i],c=it&&M.cards.get(it.c),id=session?.deckId||(c&&c.deck);if(id&&M.deck.get(id)){if(sys.writable)cardDialog(id,null)}else dbPickDeck()}break;
     case 'add-to':if(M.deck.get(el.dataset.id)&&sys.writable)cardDialog(el.dataset.id,null);break;
     case 'db-acc':dbAccDialog(el.dataset.k,el.dataset.id);break;
+    case 'db-trash':Bin.show();break;
     case 'db-topics':lgDistributeDialog();break;
     case 'db-merge':dbMergeDialog(el.dataset.k);break;
     case 'db-rank-app':
@@ -4034,13 +4043,13 @@ document.addEventListener('click',async e=>{
     case 'export-all':exportAll(el);break;
     case 'imp-menu':popToggle(el);break;
     case 'quiz-season':quizImportDialog();break;
-    case 'del-deck':if(d&&await confirmBox('Supprimer « '+d.title+' » et ses '+pl((M.by.get(d.id)||[]).length,'carte')+' ? C’est définitif.')){const ok=await S.deleteDeck(d.id);go('home');if(ok)toast('Set supprimé.')}break;
+    case 'del-deck':if(d&&await confirmBox('Supprimer « '+d.title+' » et ses '+pl((M.by.get(d.id)||[]).length,'carte')+' ? Les cartes seront conservées.')){const ok=await S.deleteDeck(d.id);go('home');if(ok)toast('Set supprimé.')}break;
     case 'scope':ui.scope=el.dataset.v;ui.notice='';render();break;
     case 'dir':prefs.dir=el.dataset.v==='bf'?'bf':'fb';savePrefs();ui.notice='';render();break;
     case 'start':ui.studyFrom='deck';launch(el.dataset.mode);break;
     case 'add-card':if(d)cardDialog(d.id,null);break;
     case 'edit-card':{const c=M.cards.get(el.dataset.id);if(c)cardDialog(c.deck,c)}break;
-    case 'del-card':{const c=M.cards.get(el.dataset.id);if(c&&(isMemoris||await confirmBox('Supprimer cette carte ? C’est définitif.'))){if(await S.deleteCard(c.id))toast('Carte supprimée.')}}break;
+    case 'del-card':{const c=M.cards.get(el.dataset.id);if(c&&(isMemoris||await confirmBox('Supprimer cette carte ?'))){if(await S.deleteCard(c.id))toast('Carte supprimée.')}}break;
     case 'more':ui.limit+=200;renderList();break;
     case 'lg-level':changeLevel(el.dataset.id,Number(el.dataset.v));break;
     case 'fav':toggleFav(el.dataset.id,false);break;
@@ -4112,7 +4121,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-30g';
+const MEMO_V='2026-12-30h';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -4155,7 +4164,7 @@ async function wikiLocal(){
       if(waiting.length)Sync.mark('d',d.id);
     }
     for(const {card:x} of waiting){
-      if(d.cards.some(c=>c.id===x.id))continue;
+      if(d.cards.some(c=>c.id===x.id)||Bin.blocked(d,x))continue;
       const n=card(x,x.id,d.id,null,d.cards.length);
       d.cards.push({id:n.id,...body(n)});d.touched=Date.now();changed=true;
       Sync.mark('c',x.id);
@@ -4196,6 +4205,101 @@ if((isLanguis||isDatabasis)&&Wiki){
   addEventListener('storage',e=>{if(e.key?.startsWith(Wiki.prefix))wikiRefresh()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)wikiRefresh()});
 }
+// Les lignes supprimées conservent leurs deux faces. Seul Databasis les affiche.
+const Bin={
+  entries(){return L.st.trash??=new Map()},
+  visible(x){return !x.trash.uid||x.trash.uid===Sync.user?.id},
+  owner(){return Sync.user?.id||Sync.meta?.uid||''},
+  capture(d,cards){
+    if(!d)return;
+    const tag={uid:this.owner(),at:Date.now(),deck:d.id,title:d.title,lang:setLang(d),access:deckAcc(d),desc:d.desc||''};
+    for(const c of cards)this.entries().set(c.id,{...body(c),trash:tag});
+    this.index=null;
+  },
+  receive(r){
+    const map=this.entries();
+    if(r.deleted&&r.data?.trash&&r.data.f&&r.data.b&&okId(r.data.trash.deck)){
+      map.set(r.id,{...r.data,trash:{...r.data.trash,uid:this.owner()}});
+    }else if(r.deleted||!map.delete(r.id))return false;
+    this.index=null;return true;
+  },
+  keys(d,c){
+    const lang=setLang(d),front=lgNormal(String(c.f?.t||''));
+    const keys=[];
+    if(front)keys.push('face|'+(lang||d.id)+'|'+front);
+    if(lang&&c.f&&c.b){
+      const word=lgTerm(lang,front?{f:c.f,b:{t:''}}:c);
+      if(word)keys.push('term|'+lang+'|'+word);
+    }
+    return keys;
+  },
+  blocked(d,c){
+    if(!d)return false;
+    const map=this.entries(),uid=this.owner();
+    if(c.id&&map.has(c.id)&&this.visible(map.get(c.id)))return true;
+    if(!map.size)return false;
+    if(!this.index||this.uid!==uid||this.map!==map){
+      this.uid=uid;this.map=map;this.index=new Set();
+      for(const x of map.values())if(this.visible(x)){
+        for(const k of this.keys({...x.trash,id:x.trash.deck},x))this.index.add(k);
+      }
+    }
+    return this.keys(d,c).some(k=>this.index.has(k));
+  },
+  async refresh(){
+    if(!Sync.on())return;
+    const uid=Sync.user.id,rows=await Wiki.deletedRows(Sync.sb,uid);
+    if(Sync.user?.id!==uid)return;
+    const m=Sync.meta,seen=new Set(rows.map(r=>r.id));
+    for(const [id,x] of this.entries())if(x.trash.uid===uid&&!seen.has(id)&&!m.tC[id])this.entries().delete(id);
+    for(const r of rows)if(!m.tC[r.id]&&!m.dC[r.id])this.receive(r);
+    this.index=null;L.save();
+  },
+  async restore(id){
+    const x=this.entries().get(id);
+    if(!isDatabasis||!x||!this.visible(x)||M.cards.has(id))return false;
+    const tag=x.trash,uid=this.owner(),data=clone(x);
+    for(const side of [data.f,data.b]){
+      const load=v=>typeof v==='string'&&v.startsWith('sb:')?Sync.downImg(v.slice(3)):v;
+      side.img=await load(side.img);
+      if(side.p)side.p=await Promise.all(side.p.map(load));
+    }
+    if(uid!==this.owner()||this.entries().get(id)?.trash.at!==tag.at||M.cards.has(id))return false;
+    let d=L.d(tag.deck);
+    if(!d){
+      const now=Date.now();
+      d={id:tag.deck,title:tag.title,lang:tag.lang,desc:tag.desc,access:tag.access,created:now,touched:now,cards:[]};
+      L.st.decks.push(d);Sync.mark('d',d.id);
+    }
+    const n=card(data,id,d.id,null,d.cards.length);
+    d.cards.push({id,...body(n)});this.entries().delete(id);this.index=null;
+    L.save();L.model();Sync.mark('c',id);return true;
+  },
+  show(){
+    if(!isDatabasis)return;
+    openDlg('<div class="dlg"><div class="bin-head"><h2>Corbeille</h2><button class="btn sm" data-close>Fermer</button></div>'+
+      '<input type="search" aria-label="Rechercher dans la corbeille" placeholder="Mot, phrase ou set…" id="bin-search">'+
+      '<p class="muted" role="status" id="bin-count"></p><div id="bin-list"></div></div>',null,'Corbeille');
+    const q=$('#bin-search'),list=$('#bin-list'),status=$('#bin-count');
+    let limit=40;
+    const paint=()=>{
+      const term=lgNormal(q.value);
+      const rows=[...this.entries()].filter(([,x])=>this.visible(x)&&lgNormal([x.trash.title,x.f.t,x.b.t].join(' ')).includes(term)).sort((a,b)=>b[1].trash.at-a[1].trash.at);
+      status.textContent=rows.length?pl(rows.length,'carte'):(term?'Aucun résultat.':'La corbeille est vide.');
+      list.innerHTML=rows.slice(0,limit).map(([id,x])=>'<article class="bin-row"><small>'+esc(x.trash.title)+' · '+new Date(x.trash.at).toLocaleDateString('fr-FR')+'</small><b>'+esc(x.f.t||'Carte illustrée')+'</b><span>'+esc(x.b.t)+'</span><button class="btn sm" data-restore="'+esc(id)+'">Restaurer</button></article>').join('')+(rows.length>limit?'<button class="btn sm" data-more>Afficher la suite</button>':'');
+    };
+    q.oninput=()=>{limit=40;paint()};
+    list.onclick=async e=>{
+      if(e.target.hasAttribute('data-more')){limit+=40;paint();return}
+      const id=e.target.dataset.restore;if(!id)return;
+      e.target.disabled=true;
+      try{if(!await this.restore(id))throw Error();paint();toast('Carte restaurée.')}
+      catch{e.target.disabled=false;status.textContent='Restauration impossible. Actualise la corbeille et réessaie.'}
+    };
+    paint();q.focus();
+    if(Sync.on()&&navigator.onLine)this.refresh().then(paint).catch(()=>{status.textContent='Actualisation impossible. Affichage des cartes en mémoire.'});
+  }
+};
 const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:false,again:false,t:0,linking:false,gen:0,
   on(){return (cardReader||isDatabasis)&&!!(this.sb&&this.user&&this.meta&&this.meta.uid===this.user.id)},
   blank(){return {v:2,uid:null,cD:null,cC:null,dD:{},dC:{},tD:{},tC:{},ip:{},hp:{},starFaces:false}},
@@ -4261,6 +4365,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     }
     await withTimeout(L.flush(),5000).catch(()=>{});
     if(this.linking||this.relink||(isLanguis&&!m.dk)){await this.pull(true);this.linking=false;this.relink=false;m.dk=1;m.v=2}
+    if(this.binLoaded!==m.uid&&Wiki?.deletedRows){try{await Bin.refresh();this.binLoaded=m.uid}catch(e){console.warn('Actualisation des suppressions différée',e)}}
     await this.push();await this.pull(false);wikiOpen();wikiComplete()},
   // Un set de Languis qui porterait l'identifiant d'un set de Memoris reçoit un nouvel identifiant avant l'envoi.
   async claim(){const m=this.meta,ids=Object.keys(m.dD),cids=Object.keys(m.dC),taken=new Set();
@@ -4281,11 +4386,14 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     for(const id in snapTD)dr.push({user_id:uid,id,app:DECK_APP,title:'',descr:'',created:0,touched:0,deleted:true});
     for(let i=0;i<dr.length;i+=200){const r=await this.sb.from('decks').upsert(dr.slice(i,i+200),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in snapD)if(m.dD[id]===snapD[id])delete m.dD[id];for(const id in snapTD)if(m.tD[id]===snapTD[id])delete m.tD[id];
-    const cr=[];for(const id in snapC){const w=W.get(id);if(!w){delete m.dC[id];continue}const c=w.c,data={...body(c,w.d.id),f:{...c.f},b:{...c.b}};
+    const cr=[];for(const id of [...Object.keys(snapC),...Object.keys(snapTC)]){
+      const removed=Object.hasOwn(snapTC,id),x=removed&&Bin.entries().get(id);
+      if(removed&&!x){cr.push({user_id:uid,id,app:DECK_APP,deck:'',data:null,deleted:true});continue} // Ancienne suppression hors ligne.
+      const w=removed?{c:x,d:{id:x.trash.deck}}:W.get(id);if(!w){delete m.dC[id];continue}const c=w.c,data={...body(c,w.d.id),f:{...c.f},b:{...c.b}};
       for(const k of ['f','b']){const s=data[k];if(isData(s.img)){const p=await this.upImg(s.img);m.ip[id+'.'+k]=p;s.img=p?'sb:'+p:''}else{if(!isUrl(s.img)&&!isWikiImg(s.img))s.img='';delete m.ip[id+'.'+k]}
         if(Array.isArray(s.p)){const out=[];for(let i=0;i<s.p.length;i++){const u=s.p[i],key=id+'.'+k+'.p'+i;if(isData(u)){const pp=await this.upImg(u);if(pp){m.ip[key]=pp;out.push('sb:'+pp)}}else{delete m.ip[key];if(isUrl(u))out.push(u)}}if(out.length>1)s.p=out;else delete s.p}}
-      cr.push({user_id:uid,id,app:DECK_APP,deck:w.d.id,data,deleted:false})}
-    for(const id in snapTC)cr.push({user_id:uid,id,app:DECK_APP,deck:'',data:null,deleted:true});
+      if(removed)data.trash=x.trash;cr.push({user_id:uid,id,app:DECK_APP,deck:w.d.id,data,deleted:removed})}
+
     for(let i=0;i<cr.length;i+=100){const r=await this.sb.from('cards').upsert(cr.slice(i,i+100),{onConflict:'user_id,id'});if(r.error)throw r.error}
     for(const id in snapC)if(m.dC[id]===snapC[id])delete m.dC[id];for(const id in snapTC)if(m.tC[id]===snapTC[id])delete m.tC[id]},
   async fetchAll(table,cols,cur){const out=[];const since=cur?new Date(Date.parse(cur)-5000).toISOString():null;let from=0;
@@ -4315,6 +4423,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     // Cartes traitées par paquets, images téléchargées en parallèle ; au premier chargement, les sets s'affichent au fur et à mesure.
     const first=!M.cards.size,needImg=r=>!r.deleted&&isObj(r.data)&&['f','b'].some(k=>isObj(r.data[k])&&typeof r.data[k].img==='string'&&r.data[k].img.startsWith('sb:')),nImg=first?cs.filter(needImg).length:0;let doneImg=0;
     const one=async r=>{seenC.add(r.id);if(!cC||r.updated_at>cC)cC=r.updated_at;if(m.dC[r.id]||m.tC[r.id])return;const w=W.get(r.id);
+      if(Bin.receive(r))ch=true;
       if(r.deleted||!isObj(r.data)){if(w){w.d.cards=w.d.cards.filter(x=>x.id!==r.id);W.delete(r.id);ch=true}return}
       const d=L.d(r.deck);if(!d)return;const faces=readFaces(r.deck,r.data),data=clone(faces);
       try{
@@ -4344,6 +4453,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
       m.lgCounts=Object.fromEntries(L.st.decks.map(d=>[d.id,d.cards.length]));
     }
     m.cD=cD;if(!fail){m.cC=cC;if(checkStar)m.starFaces=true}
+    if(link)for(const [id,x] of Bin.entries())if(!seenC.has(id)&&Bin.visible(x)&&!W.has(id)){x.trash.uid=this.user.id;m.tC[id]=++this.gen}
     if(link){for(const d of L.st.decks){if(!seenD.has(d.id))m.dD[d.id]=++this.gen;for(const c of d.cards)if(!seenC.has(c.id))m.dC[c.id]=++this.gen}}
     if(ch){
       const firstCards=((isMemoris&&!M.cards.size)||(isLanguis&&lgAwaitingCards))&&ui.view==='home'&&!dlg.open;
@@ -4365,10 +4475,10 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
 {const _cd=S.createDeck,_ud=S.updateDeck,_dd=S.deleteDeck,_ac=S.addCards,_uc=S.updateCard,_dc=S.deleteCard;
   S.createDeck=function(t,ds){const id=_cd.call(S,t,ds);if(isDatabasis){const d=L.d(id);if(d&&!d.access){d.access=[ui.dbFor==='languis'?'languis:flashcards':'memoris:flashcards'];L.save();L.model()}}Sync.mark('d',id);return id};
   S.updateDeck=function(id,p){const r=_ud.call(S,id,p);Sync.mark('d',id);return r};
-  S.deleteDeck=async function(id){const ids=(M.by.get(id)||[]).map(c=>c.id);const r=await _dd.call(S,id);if(r){ids.forEach(c=>Sync.mark('tc',c));Sync.mark('td',id)}return r};
-  S.addCards=function(deckId,list){const d=L.d(deckId),before=new Set(d?d.cards.map(c=>c.id):[]);const r=_ac.call(S,deckId,list);const d2=L.d(deckId);if(d2){for(const c of d2.cards)if(!before.has(c.id))Sync.mark('c',c.id);Sync.mark('d',deckId)}return r};
+  S.deleteDeck=async function(id){const cards=(M.by.get(id)||[]).slice(),ids=cards.map(c=>c.id),deck=M.deck.get(id);const r=await _dd.call(S,id);if(r){Bin.capture(deck,cards);L.save();ids.forEach(c=>Sync.mark('tc',c));Sync.mark('td',id)}return r};
+  S.addCards=function(deckId,list){const d=L.d(deckId);list=list.filter(c=>!Bin.blocked(d,c));if(!list.length)return Promise.resolve();const before=new Set(d?d.cards.map(c=>c.id):[]);const r=_ac.call(S,deckId,list);const d2=L.d(deckId);if(d2){for(const c of d2.cards)if(!before.has(c.id))Sync.mark('c',c.id);Sync.mark('d',deckId)}return r};
   S.updateCard=function(id,p){const r=_uc.call(S,id,p);Sync.mark('c',id);return r};
-  S.deleteCard=async function(id){const r=await _dc.call(S,id);if(r)Sync.mark('tc',id);return r}}
+  S.deleteCard=async function(id){const c=M.cards.get(id),deck=c&&M.deck.get(c.deck);const r=await _dc.call(S,id);if(r){Bin.capture(deck,[c]);L.save();Sync.mark('tc',id)}return r}}
 const GICON='<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
 function paintAcct(){const b=$('#acct');if(!b)return;const s=Sync;
   if(!s.sb){b.hidden=true;return}b.hidden=false;
@@ -4557,7 +4667,7 @@ function importBackup(obj){
   for(const d of obj.decks){if(!isObj(d)||!okId(d.id))continue;let ld=L.d(d.id);
     if(!ld){const created=Number(d.created)||Date.now();ld={id:d.id,title:String(d.title||'Sans titre').slice(0,120),desc:String(d.desc||'').slice(0,400),created,touched:Number(d.touched)||created,cards:[]};L.st.decks.push(ld);Sync.mark('d',d.id);nd++}
     const have=new Set(ld.cards.map(c=>c.id));
-    (Array.isArray(d.cards)?d.cards:[]).forEach((c,i)=>{if(!isObj(c)||!okId(c.id)||have.has(c.id))return;const n=card(readFaces(ld.id,c),c.id,ld.id,null,i);ld.cards.push(Object.assign({id:n.id},body(n)));have.add(n.id);Sync.mark('c',n.id);nc++});
+    (Array.isArray(d.cards)?d.cards:[]).forEach((c,i)=>{if(!isObj(c)||!okId(c.id)||have.has(c.id)||Bin.blocked(ld,c))return;const n=card(readFaces(ld.id,c),c.id,ld.id,null,i);ld.cards.push(Object.assign({id:n.id},body(n)));have.add(n.id);Sync.mark('c',n.id);nc++});
     ld.cards.sort((a,b)=>a.o-b.o||a.c-b.c)}
   L.save();L.model();return {nd,nc,na}}
 const bkIn=document.createElement('input');bkIn.type='file';bkIn.accept='.json,application/json';bkIn.hidden=true;document.body.appendChild(bkIn);
