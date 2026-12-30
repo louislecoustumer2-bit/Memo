@@ -504,19 +504,15 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
 @media(min-width:681px) and (max-width:940px){
   [data-app=databasis] .item .meta{flex-direction:column;justify-content:center}
 }
-@media(max-width:365px){
-  [data-app=languis] .card-reader .study-top{gap:2px}
-  [data-app=languis] .study-top .plab{font-size:.68rem}
-}
+[data-app=languis] .card-buttons{gap:clamp(36px,14vw,80px)}
+[data-app=languis] .study-top .memo-card-trash svg{width:19px;height:19px}
 @media(max-height:560px) and (max-width:620px){
   [data-app=languis] .card-reader .card-head{gap:2px}
   [data-app=languis] .card-head h1{display:none}
   [data-app=languis] .card-reader .study-top{justify-content:flex-end}
 }
-@media(max-height:560px) and (max-width:430px){
-  [data-app=languis] .card-reader{display:flex;gap:3px}
+@media(max-height:560px) and (max-width:500px){
   [data-app=languis] .card-head h1{display:block}
-  [data-app=languis] .card-reader .track{display:block}
 }
 [data-app=memoris] .card-reader .rate-content:has(+ .lg-badge){container-type:size}
 @container (height < 290px) and (width > 425px){
@@ -531,17 +527,17 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
 }
 /* Avec trois actions à gauche des flèches, réserver la place du compteur. */
 @media(max-width:385px){
-  [data-app=memoris] .study-top:has(.lg-rank){gap:2px}
-  [data-app=memoris] .study-top:has(.lg-rank) .plab{font-size:.68rem}
+  :is([data-app=memoris],[data-app=languis]) .study-top:has(.lg-rank){gap:2px}
+  :is([data-app=memoris],[data-app=languis]) .study-top:has(.lg-rank) .plab{font-size:.68rem}
 }
 @media(max-width:345px){
-  [data-app=memoris] .study-top:has(.lg-rank) .track{display:none}
-  [data-app=memoris] .study-top:has(.lg-rank) .plab{margin-right:auto}
+  :is([data-app=memoris],[data-app=languis]) .study-top:has(.lg-rank) .track{display:none}
+  :is([data-app=memoris],[data-app=languis]) .study-top:has(.lg-rank) .plab{margin-right:auto}
 }
 @media(max-height:560px) and (max-width:500px){
-  [data-app=memoris] .card-reader:has(.lg-rank){display:flex;gap:3px}
-  [data-app=memoris] .card-reader:has(.lg-rank) .study-top{justify-content:flex-end}
-  [data-app=memoris] .card-reader:has(.lg-rank) .plab{margin-right:auto}
+  :is([data-app=memoris],[data-app=languis]) .card-reader:has(.lg-rank){display:flex;gap:3px}
+  :is([data-app=memoris],[data-app=languis]) .card-reader:has(.lg-rank) .study-top{justify-content:flex-end}
+  :is([data-app=memoris],[data-app=languis]) .card-reader:has(.lg-rank) .plab{margin-right:auto}
 }
 /* Lecteur de flashcards Memoris */
 [data-app=memoris] body.studying,[data-app=languis] body.studying{overflow:hidden}
@@ -2396,6 +2392,7 @@ function cardStories(s,c,palette){
 }
 function cardActions(s,k){
   const arrow=(prev)=>'<button type="button" class="lr-action" data-act="'+(prev?'card-prev':'card-next')+'" aria-label="Carte '+(prev?'précédente':'suivante')+'"'+(prev&&!s.i?' disabled':'')+'>'+lrIcons.arrow+'</button>';
+  if(isLanguis)return '<div class="card-controls"><div class="card-buttons">'+arrow(true)+arrow(false)+'</div></div>';
   let middle='<button type="button" class="btn primary" data-act="card-hint">'+ICV.bulb+'Indice</button>';
   if(k.pick!=null)middle='<button type="button" class="btn primary" data-act="card-next" data-autofocus>Continuer</button>';
   else if(k.opts)middle='<button type="button" class="btn" data-act="card-hide">Masquer l’indice</button>';
@@ -2412,67 +2409,25 @@ function cardActions(s,k){
 }
 function cardHint(){
   const s=session,it=s?.queue[s.i],c=it&&M.cards.get(it.c);
-  if(!cardReader||!c||swiping)return;
+  if(!isMemoris||!c||swiping)return;
   const k=cur();
   if(k.pick!=null)return;
-  if(isLanguis&&!k.pair){lgHint(c,k);return}
   const pair=k.pair||hintPair(c,it.r);
   if(!pair){toast('Pas de deuxième réponse comparable. Retourne la carte pour voir la solution.');return}
   k.on=false;k.pair=pair;k.opts=pair.options;render({focus:true});
 }
 
-/* Languis : l'indice propose la traduction française des mots en gras du recto (et une traduction voisine comme leurre). */
-const LG_BOLD=/[\u{1D400}-\u{1D7FF}](?:[\u{1D400}-\u{1D7FF}\u0300-\u036f\s'’.-]*[\u{1D400}-\u{1D7FF}\u0300-\u036f])?/u;
-const lgPlain=t=>String(t||'').normalize('NFKC').normalize('NFC').replace(/\s+/g,' ').trim();
-const lgHasBold=sd=>Array.isArray(sd&&sd.r)&&sd.r.some(x=>String(x[1]).charAt(0)==='b');
-function lgWord(c){
-  if(lgHasBold(c.f))return qAns(c.f);
-  const m=LG_BOLD.exec(String(c.f&&c.f.t||''))||LG_BOLD.exec(String(c.b&&c.b.t||''));
-  return m?lgPlain(m[0]):''}
-const lgTrMemo=new WeakMap();
-function lgBackTr(c){const b=c.b||{};if(lgTrMemo.has(b))return lgTrMemo.get(b);
-  const t=String(b.t||'');let end=-1,tr='';
-  if(lgHasBold(b)){let pos=0;for(const [x,k] of b.r){if(String(k).charAt(0)==='b'){end=pos+x.length;break}pos+=x.length}}
-  if(end<0){const m=LG_BOLD.exec(t);if(m)end=m.index+m[0].length}
-  if(end>=0){const m=/^\s*\(([^()]{1,80})\)/.exec(t.slice(end));if(m)tr=lgPlain(m[1])}
-  lgTrMemo.set(b,tr);return tr}
-const lgFrom=c=>{const d=M.deck.get(c.deck);const l=setLang(d);return l&&l!=='fr'?l:'en'};
-const lgCacheKey=(c,w)=>'lgtr:'+lgFrom(c)+':'+w.toLowerCase();
-function lgKnownTr(c){const t=lgBackTr(c);if(t)return t;const w=lgWord(c);if(!w)return '';try{return localStorage.getItem(lgCacheKey(c,w))||''}catch(e){return ''}}
-function lgDecoy(c,tr,word){
-  const key=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(),k0=key(tr),wc=tr.split(' ').length,w0=key(word||'');
-  const pool=[];
-  for(const scope of [x=>x.deck===c.deck,x=>x.deck!==c.deck]){
-    for(const x of M.cards.values()){if(x.id===c.id||!scope(x))continue;const t=lgKnownTr(x);if(!t)continue;const kt=key(t);
-      if(kt===k0||kt.includes(k0)||k0.includes(kt)||key(lgWord(x))===w0)continue;
-      pool.push({t,sc:(t.split(' ').length===wc?6:0)-Math.abs(t.length-tr.length)/3+(/^[A-ZÀ-Þ]/.test(t)===/^[A-ZÀ-Þ]/.test(tr)?1:0)+Math.random()*3})}
-    if(pool.length>=8)break}
-  pool.sort((a,b)=>b.sc-a.sc);const top=pool.slice(0,12);
-  return top.length?top[Math.floor(Math.random()*top.length)].t:''}
-async function lgHint(c,k){
-  const word=lgWord(c);let tr=lgKnownTr(c);
-  if(!tr&&word){
-    if(!navigator.onLine){toast('Pas de traduction pour cette carte hors connexion.');return}
-    toast('Traduction de « '+word+' »…');
-    try{tr=lgPlain(await vTranslate(word,lgFrom(c)))}catch(e){tr=''}
-    if(tr&&tr.toLowerCase()!==word.toLowerCase()){try{localStorage.setItem(lgCacheKey(c,word),tr)}catch(e){}}else tr=''}
-  if(!tr){toast(word?'Traduction introuvable pour le moment. Retourne la carte pour voir la solution.':'Mets le mot en gras dans la question pour avoir sa traduction en indice.');return}
-  const s=session;if(!s||s.cur!==k||k.pick!=null||(s.queue[s.i]||{}).c!==c.id)return;
-  const good={t:tr,ok:true},bad=lgDecoy(c,tr,word);
-  const pair={prompt:(word?'« '+word+' » en français :':'En français :'),options:bad?shuffle([good,{t:bad,ok:false}]):[good]};
-  k.on=false;k.pair=pair;k.opts=pair.options;render({focus:true})}
-
 function vStudy(){
   const s=session;while(s.i<s.queue.length&&!M.cards.get(s.queue[s.i].c))s.i++;
   if(s.i>=s.queue.length)return vSummary();
   const it=s.queue[s.i],c=M.cards.get(it.c),k=cur();
-  if(cardReader)prepareHints(it.r);
+  if(isMemoris)prepareHints(it.r);
   const P=it.r?c.b:c.f,A=it.r?c.f:c.b;
   const pct=Math.round(100*(s.mode==='flip'?s.i+1:s.i)/Math.max(1,s.total));
   const lab=(s.mode==='flip'?'Carte ':'Question ')+(s.i+1)+' sur '+s.total,labS=(s.i+1)+'\u202f/\u202f'+s.total;
   const palette=isMemoris?memorisPalette():null;
   let h=cardReader?'<div class="stage card-reader'+(cardExpanded?' expanded':'')+'"'+lgTint(M.deck.get(c.deck))+'>'+cardStories(s,c,palette)+'<div class="study-top">':'<div class="stage"><div class="study-top">'+memoHome+'<button class="btn ghost sm" type="button" data-act="quit">✕ Quitter</button>';
-  h+='<div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="fill" style="--w:'+pct+'%"></div></div><span class="mono plab" aria-label="'+lab+'"><span class="pl-l" aria-hidden="true">'+lab+'</span><span class="pl-s" aria-hidden="true">'+labS+'</span></span>'+(s.mode==='flip'?'<button class="star swapbtn" type="button" data-act="swap-dir" aria-label="Inverser question et réponse" title="Inverser question et réponse (I)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></button>':'')+'<button class="star editbtn" type="button" data-act="edit-cur" aria-label="Modifier cette carte" title="Modifier cette carte (E)"'+(sys.writable?'':' disabled')+'><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>'+(isMemoris&&sys.writable?'<button class="star memo-card-trash" type="button" data-act="memo-del-cur" aria-label="Supprimer cette carte" title="Supprimer cette carte">'+memoTrashIcon+'</button>':'')+cardControl(c,'fav-cur',palette)+'</div>';
+  h+='<div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="fill" style="--w:'+pct+'%"></div></div><span class="mono plab" aria-label="'+lab+'"><span class="pl-l" aria-hidden="true">'+lab+'</span><span class="pl-s" aria-hidden="true">'+labS+'</span></span>'+(s.mode==='flip'?'<button class="star swapbtn" type="button" data-act="swap-dir" aria-label="Inverser question et réponse" title="Inverser question et réponse (I)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></button>':'')+'<button class="star editbtn" type="button" data-act="edit-cur" aria-label="Modifier cette carte" title="Modifier cette carte (E)"'+(sys.writable?'':' disabled')+'><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>'+(cardReader&&sys.writable?'<button class="star memo-card-trash" type="button" data-act="memo-del-cur" data-id="'+esc(c.id)+'" aria-label="Supprimer cette carte" title="Supprimer cette carte">'+memoTrashIcon+'</button>':'')+cardControl(c,'fav-cur',palette)+'</div>';
   if(s.mode==='flip'){
     const ent=enterAnim;enterAnim=false;
     h+='<div class="scene">'+(s.i<s.total-1?'<div class="under" aria-hidden="true"></div>':'')+'<div class="swipe'+(ent?' enter':'')+'" id="sw"><div class="flip'+(k.on?' on still':'')+'" id="fc"'+memorisFinish(c,palette)+' role="button" tabindex="0"'+(isMemoris&&k.opts?'':' data-autofocus')+' aria-label="'+(k.on?'Revoir la question':'Retourner la carte')+'">'
@@ -2543,9 +2498,32 @@ function toggleFav(id,fromStudy){const c=M.cards.get(id);if(!c||!sys.writable||i
 function firstTry(it,ok){const s=session;if(s.seen[it.c])return;s.seen[it.c]=1;if(ok)s.first++;else s.missed.push(it)}
 function flip(){const s=session;if(!s||s.mode!=='flip'||swiping)return;const k=cur(),fc=$('#fc');if(!fc)return;k.on=!k.on;fc.classList.remove('still');fc.classList.toggle('on',k.on);memoBackLinks(fc);fc.children[0].setAttribute('aria-hidden',String(k.on));fc.children[1].setAttribute('aria-hidden',String(!k.on));fc.setAttribute('aria-label',k.on?'Revoir la question':'Retourner la carte')}
 let swiping=false,enterAnim=false,noClickUntil=0;
+let deletingCurrent=false,deleteReadyAt=0;
+async function deleteCurrentCard(el){
+  const s=session,id=el.dataset.id;
+  if(!cardReader||!sys.writable||swiping||deletingCurrent||performance.now()<deleteReadyAt)return;
+  if(ui.view!=='study'||s?.mode!=='flip'||s.queue[s.i]?.c!==id||!M.cards.has(id))return;
+  deletingCurrent=true;el.disabled=true;
+  try{
+    if(!await S.deleteCard(id)){toast('Suppression impossible.');return}
+    deleteReadyAt=performance.now()+400;
+    if(session===s){
+      const index=s.queue.findIndex(it=>it.c===id);
+      if(index!==-1){
+        s.queue.splice(index,1);
+        s.total=s.queue.length;
+        if(index<s.i)s.i--;
+        s.cur=null;
+      }
+      if(!s.total)leave();
+      else render({focus:true});
+    }
+    toast('Carte supprimée.');
+  }finally{deletingCurrent=false;if(el.isConnected)el.disabled=false}
+}
 const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 function snapBack(){const sw=$('#sw');if(!sw)return;sw.style.transition='transform .2s ease-out, opacity .2s ease-out';sw.style.transform='';sw.style.opacity='';setTimeout(()=>{if(sw.isConnected)sw.style.transition=''},230)}
-function swipeTo(dir){const s=session;if(!s||s.mode!=='flip'||swiping)return;if(dir<0&&s.i<=0){snapBack();return}
+function swipeTo(dir){const s=session;if(deletingCurrent||!s||s.mode!=='flip'||swiping)return;if(dir<0&&s.i<=0){snapBack();return}
   const sw=$('#sw'),done=()=>{swiping=false;if(session!==s)return;s.i+=dir;s.cur=null;enterAnim=true;render({focus:true})};
   if(!sw||reduced()){done();return}
   swiping=true;sw.style.transition='transform .22s ease-in, opacity .22s ease-in';sw.style.transform='translateX('+(-dir*115)+'%) rotate('+(-dir*12)+'deg)';sw.style.opacity='0';setTimeout(done,230)}
@@ -3615,7 +3593,7 @@ document.addEventListener('click',async e=>{
     case 'fav':toggleFav(el.dataset.id,false);break;
     case 'fav-cur':toggleFav(el.dataset.id,true);break;
     case 'edit-cur':editCurrent();break;
-    case 'memo-del-cur':{const ss=session,c=ss&&M.cards.get(ss.queue[ss.i]?.c);if(!isMemoris||!sys.writable||!c)break;el.disabled=true;if(await S.deleteCard(c.id)){if(session===ss){ss.queue=ss.queue.filter(x=>x.c!==c.id);ss.total=ss.queue.length;ss.cur=null;render({focus:true})}toast('Carte supprimée.')}else{el.disabled=false;toast('Suppression impossible.')}}break;
+    case 'memo-del-cur':await deleteCurrentCard(el);break;
     case 'memo-del-img':{if(!isMemoris||!sys.writable)break;const pk=el.dataset.id,k=pk.slice(-1),c=M.cards.get(pk.slice(0,-2));if(!c||!['f','b'].includes(k))break;const sd=c[k],parts=(sd.p&&sd.p.length>1?sd.p:[sd.img]).slice(),i=+el.dataset.n;if(!parts[i])break;el.disabled=true;parts.splice(i,1);try{const mo=parts.length>1?await montage(parts.map(imgSrc)):null;await S.updateCard(c.id,{[k]:{img:mo?.data||parts[0]||'',p:parts.length>1?parts:[]}});render();toast('Image supprimée.')}catch(e){el.disabled=false;toast('Suppression impossible.')}}break;
     case 'swap-dir':swapDir();break;
     case 'demo':el.classList.toggle('on');break;
@@ -3634,7 +3612,7 @@ document.addEventListener('keydown',e=>{
   if(tg&&tg.closest&&tg.closest('input,textarea,select'))return;
   const s=session;if(s.i>=s.queue.length)return;const k=e.key,onBtn=tg&&tg.closest&&tg.closest('button,a');
   if(k==='Escape'){e.preventDefault();if(cardExpanded)cardFullscreen(false);else leave();return}
-  if(cardReader&&s.cur?.opts&&s.cur.pick==null&&/^[12]$/.test(k)){e.preventDefault();pick(+k-1);return}
+  if(isMemoris&&s.cur?.opts&&s.cur.pick==null&&/^[12]$/.test(k)){e.preventDefault();pick(+k-1);return}
   if((k==='ArrowUp'||k==='ArrowDown')&&manualDeck(M.cards.get(s.queue[s.i]?.c)?.deck)){
     e.preventDefault();if(!e.repeat)changeLevel(s.queue[s.i].c,k==='ArrowUp'?1:-1);return
   }
@@ -3681,7 +3659,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-29f';
+const MEMO_V='2026-12-30a';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -8393,6 +8371,7 @@ function start(h){h=h||{};dbNav();
   try{if(isObj(h.ui))ui=Object.assign(ui,only(h.ui,['view','deckId','scope','q','limit','artId','aq','ascope']));if(isObj(h.session)&&Array.isArray(h.session.queue))session=h.session;if(isObj(h.draft))pendingDraft=h.draft}catch(e){}
   if(session&&!['flip','quiz'].includes(session.mode))session=null;
   if(cardReader&&session?.mode==='quiz'){session.mode='flip';session.cur=null}
+  if(isLanguis&&session?.cur?.opts)session.cur=null;
   if(isDatabasis||isLanguis||!['all','fav'].includes(ui.scope))ui.scope='all';
   if(ui.view==='study'&&!session)ui.view='home';
   try{const sec=localStorage.getItem(appKey('memo-sec'));if(isDatabasis&&ui.view==='home'&&sec==='dbwk')ui.view='vhome';else if(ui.view==='home'&&sec==='videos')ui.view='vhome';else if(ui.view==='home'&&sec==='articles')ui.view='ahome'}catch(e){}
