@@ -234,6 +234,7 @@ textarea{resize:vertical}
 .set:hover::before{transform:translate(10px,10px) rotate(2.6deg)}
 .set:hover::after{transform:translate(5px,5px) rotate(-1.4deg)}
 .set-face{position:relative;border:1px solid #D9DFDB;border-radius:14px;padding:18px 18px 16px;min-height:190px;display:flex;flex-direction:column;gap:8px}
+.deck-logo{display:inline-block;width:1.55em;height:1.55em;object-fit:cover;vertical-align:middle;border-radius:50%;margin-right:.4em}
 .set-open{all:unset;cursor:pointer;display:block;font:800 1.3rem/1.15 var(--fd);letter-spacing:-.015em;overflow-wrap:anywhere}
 .set-open::after{content:"";position:absolute;inset:0;border-radius:14px}
 .set-open:focus-visible::after{outline:3px solid var(--accent);outline-offset:4px}
@@ -2054,18 +2055,24 @@ function dbMerge(kind,ids,target,title,acc,lang){
   to.touched=Date.now();V.save();V.model();VS.updateSet(target,{access:acc,lang:lang||to.lang||''});for(const id of ids)if(id!==target)VS.deleteSet(id);dbMerged=target;return pl(V.st.clips.filter(c=>c.set===target).length,'extrait')}
 /* Les applis : une liste simple des sets à réviser, avec Modifier et + Ajouter. Créer, importer, supprimer : dans Databasis. */
 function dbLink(){return '<a class="dblink" href="'+esc(dbUrl(appId))+'">Gérer les sets dans Databasis ↗</a>'}
+// Le logo appartient au set et reste indépendant des images des cartes.
+const deckLogos=new Map([['s3gjxhdjjpc5','fourth-wing.webp']]);
+function deckLogo(d){
+  const src=deckLogos.get(d.id);
+  return src?'<img class="deck-logo" data-story src="'+esc(src)+'" alt="">':'';
+}
 function vSetList(){
   if(!M.decks.length)return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">Aucun set de flashcards n’est ouvert à '+appName+'.</p></div></section><p class="note">Crée tes sets, importe-les et choisis les applis qui les montrent dans Databasis.</p><div class="row-btns"><a class="btn primary" href="'+esc(dbUrl(appId))+'">Ouvrir Databasis</a></div>';
   let nf=0;if(!isLanguis)for(const c of M.cards.values())if(c.fav&&!manualDeck(c.deck))nf++;
   const rows=M.decks.map(d=>{const cs=M.by.get(d.id)||[],fv=manualDeck(d.id)?0:favs(d.id).length;
-    return '<li class="srow paper"'+lgTint(d)+'><button class="srow-open" type="button" data-act="open" data-id="'+esc(d.id)+'"><b>'+esc(d.title)+'</b><small>'+pl(cs.length,'carte')+(fv?' · '+pl(fv,'favori'):'')+'</small></button>'
+    return '<li class="srow paper"'+lgTint(d)+'><button class="srow-open" type="button" data-act="open" data-id="'+esc(d.id)+'"><b>'+deckLogo(d)+esc(d.title)+'</b><small>'+pl(cs.length,'carte')+(fv?' · '+pl(fv,'favori'):'')+'</small></button>'
       +'<span class="srow-acts"><button class="btn ghost sm" type="button" data-act="open-list" data-id="'+esc(d.id)+'">Modifier</button><button class="btn sm" type="button" data-act="add-to" data-id="'+esc(d.id)+'"'+dis()+'>+ Ajouter</button></span></li>'}).join('');
   return '<section class="hero"><div><h1>Mes sets</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+(isMemoris&&M.rated.size?' · '+pl(nf,'favori'):'')+'</p></div><div class="row-btns">'+dbLink()+'</div></section><ol class="slist">'+rows+'</ol>'}
 function vHome(){if(!isDatabasis)return vSetList();
   if(!M.decks.length)return vWelcome();
   const tiles=M.decks.filter(d=>dbForOk(deckAcc(d))).map(d=>{const cs=M.by.get(d.id)||[];
     return '<article class="set"><div class="set-face paper"><button class="tile-edit always" type="button" data-act="open-list" data-id="'+esc(d.id)+'" aria-label="Modifier les cartes de « '+esc(d.title)+' »" title="Modifier les cartes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><p class="mono">'+pl(cs.length,'carte')+'</p>'
-    +'<h2><button class="set-open" type="button" data-act="open" data-id="'+esc(d.id)+'">'+esc(d.title)+'</button></h2>'
+    +'<h2><button class="set-open" type="button" data-act="open" data-id="'+esc(d.id)+'">'+deckLogo(d)+esc(d.title)+'</button></h2>'
     +(d.desc?'<p class="set-desc">'+esc(d.desc)+'</p>':'')+accChips(deckAcc(d),DB_SECTIONS.d)
     +'<div class="set-foot">'+'<span class="dbtile-acts"><button class="btn sm" type="button" data-act="db-acc" data-k="d" data-id="'+esc(d.id)+'">Accès</button></span>'+'<button class="ibtn vtrash" type="button" data-act="del-deck-home" data-id="'+esc(d.id)+'" aria-label="Supprimer le set « '+esc(d.title)+' »" title="Supprimer le set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/></svg></button></div></div></article>'}).join('');
   return '<section class="hero"><div><h1>'+(isDatabasis?'Sets de flashcards':'Mes sets')+'</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+'</p></div>'
@@ -2085,7 +2092,7 @@ function vDeck(){
   const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
   return '<p class="crumb"><button class="btn ghost sm" type="button" data-act="home">← Mes sets</button></p>'
   +'<section class="deck-head"'+lgTint(d)+'><div class="dh-t"><p class="mono">Set · '+pl(n,'carte')+(d.id===STAR_DECK&&levelKey(d.id)==='memoLevel'&&n&&cs.every(c=>(c.memoLevel??3)===3)?' · ✦✦ Super rare':'')+'</p>'
-  +'<h1>'+(w?'<button class="ttl" type="button" data-act="ttl-edit" title="Toucher pour renommer le set" aria-label="Renommer le set « '+esc(d.title)+' »">'+esc(d.title)+'<span class="pen" aria-hidden="true">'+PEN+'</span></button>':esc(d.title))+'</h1>'
+  +'<h1>'+deckLogo(d)+(w?'<button class="ttl" type="button" data-act="ttl-edit" title="Toucher pour renommer le set" aria-label="Renommer le set « '+esc(d.title)+' »">'+esc(d.title)+'<span class="pen" aria-hidden="true">'+PEN+'</span></button>':esc(d.title))+'</h1>'
   +(w?'<p class="sub"><button class="dsc'+(d.desc?'':' ph')+'" type="button" data-act="desc-edit" title="Toucher pour modifier la description">'+(d.desc?esc(d.desc):'Ajouter une description')+'</button></p>':(d.desc?'<p class="sub">'+esc(d.desc)+'</p>':''))+(isDatabasis?accChips(deckAcc(d),DB_SECTIONS.d)+'<p><button class="btn sm" type="button" data-act="db-acc" data-k="d" data-id="'+esc(d.id)+'">Accès et langue</button></p>':'')+'</div></section>'
   +(ui.notice?'<p class="note" role="alert">'+esc(ui.notice)+'</p>':'')
   +'<div class="add-row"><button class="btn primary add-big" type="button" data-act="add-card"'+dis()+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter une carte</button>'+(isDatabasis?'<button class="btn" type="button" data-act="import"'+dis()+'>Importer</button>':'')+'</div>'
@@ -2200,7 +2207,7 @@ function ldRow(k,x,n,thumb){const ini=Array.from(x.title.trim()).slice(0,2).join
   return '<div class="ld-row" role="listitem"><button type="button" class="ld-open" data-act="ld-open" data-k="'+k+'" data-id="'+esc(x.id)+'"><span class="ld-av">'+(thumb?'<img src="'+esc(thumb)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':esc(ini))+'</span><span class="ld-tx"><b>'+esc(x.title)+'</b><small>'+n+'</small></span></button><span class="ld-side">'+ldLangSel(k,x)+'<button type="button" class="ld-add" data-act="ld-add" data-k="'+k+'" data-id="'+esc(x.id)+'" aria-label="'+(k==='d'?'Ajouter une flashcard à':'Ajouter une vidéo à')+' « '+esc(x.title)+' »" title="'+(k==='d'?'Ajouter une flashcard':'Ajouter une vidéo')+'">'+ICV.plus+'</button></span></div>'}
 function vLData(){
   const decks=M.decks.slice().sort((a,b)=>a.title.localeCompare(b.title,'fr')),vsets=(typeof VM!=='undefined'?VM.sets:[]).slice().sort((a,b)=>a.title.localeCompare(b.title,'fr'));
-  const cardRows=decks.map(d=>{const cs=M.by.get(d.id)||[],sm=cs.find(x=>x.f.img||x.b.img);return ldRow('d',d,pl(cs.length,'carte'),sm?imgSrc(sm.f.img||sm.b.img):'')}).join('');
+  const cardRows=decks.map(d=>{const cs=M.by.get(d.id)||[],sm=cs.find(x=>x.f.img||x.b.img);return ldRow('d',d,pl(cs.length,'carte'),deckLogos.get(d.id)||(sm?imgSrc(sm.f.img||sm.b.img):''))}).join('');
   const vidRows=vsets.map(s=>{const cs=VM.by.get(s.id)||[];return ldRow('v',s,pl(cs.length,'extrait'),cs[0]?vThumb(cs[0]):'')}).join('');
   return '<section class="hero ld-hero"><div><h1>Data</h1></div></section>'
     +'<section class="ld-block" data-k="d" aria-label="Sets de flashcards"><div class="ld-h"><span class="ld-ic">'+ICV.cards+'</span><h2>Flashcards</h2><span class="mono ld-n">'+pl(decks.length,'set')+'</span><span class="ld-sp"></span><button class="btn sm" type="button" data-act="import"'+dis()+'>Importer</button><button class="btn primary sm" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button></div>'
@@ -2383,7 +2390,7 @@ function cardStories(s,c,palette){
     +(isLanguis?LANG_ORDER.map(l=>'<button class="lr-story lang" style="--tone:'+lgTone(l)+'" type="button" data-act="card-lang" data-lang="'+l+'" aria-pressed="'+(s.lang===l)+'"><i class="flag">'+FLAG[l]+'</i><span>'+LANGS[l]+'</span></button>').join(''):'');
   for(const d of M.decks.slice().sort((a,b)=>b.created-a.created)){
     const cards=M.by.get(d.id)||[],sample=cards.find(x=>x.f.img||x.b.img);
-    const src=sample&&imgSrc(sample.f.img||sample.b.img);
+    const src=deckLogos.get(d.id)||(sample&&imgSrc(sample.f.img||sample.b.img));
     const initials=d.title.trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join('').toUpperCase();
     const art=(Wiki?.sets.some(w=>w.id===d.id)?'<span>'+esc(d.lang==='es'?'🇪🇸':'🇬🇧')+'</span>':'<span>'+esc(initials)+'</span>')+(src?'<img data-story loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(src)+'">':'');
     html+='<button type="button" class="lr-story"'+lgTint(d)+' data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+art+'</i><span>'+esc(d.title)+'</span></button>';
