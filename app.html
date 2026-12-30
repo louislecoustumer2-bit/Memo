@@ -1674,7 +1674,30 @@ html.ls-on,html.ls-on body{overflow:hidden}
 .lg-topics .set-chip[data-act=card-lang][aria-pressed=false]{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .lg-topics .set-chip[data-act=card-lang][aria-pressed=false] i{background:var(--soft);color:var(--accent-text)}
 [data-app=languis] .card-reader .card-head{gap:clamp(4px,1.7vw,12px)}
-[data-app=languis] .card-reader .scene{margin-bottom:5px}
+[data-app=languis] .card-reader .scene{margin-bottom:10px}
+[data-app=languis] .card-reader .study-top{flex:none;grid-area:4/1/5/3;min-height:44px}
+[data-app=languis] .study-top .star{height:44px;touch-action:manipulation}
+[data-app=languis] .lg-rank{
+  background:var(--cap);color:#fff;
+  box-shadow:inset 0 -2px 0 #a955002b,0 2px 5px #ab570025
+}
+[data-app=languis] .lg-rank .lg-level-name{color:#512900}
+[data-app=languis] .lg-rank button:enabled:is(:hover,:active){background:#b34c0040}
+[data-app=languis] .lg-rank button:focus-visible{outline-color:#723700}
+[data-app=languis] .lg-rank button:disabled{opacity:.42}
+[data-app=languis] .lg-rank button+button{position:relative}
+[data-app=languis] .lg-rank button+button::before{
+  content:"";position:absolute;left:0;top:24%;height:52%;width:1px;background:#ffffff75
+}
+@media(max-height:560px){
+  [data-app=languis] .card-reader .card-head{grid-column:1/-1}
+  [data-app=languis] .card-reader .study-top{gap:6px}
+  [data-app=languis] .card-reader .study-top .plab{margin-right:auto}
+  [data-app=languis] .card-reader .scene{margin-bottom:7px}
+}
+@media(max-height:560px) and (min-width:500px){
+  [data-app=languis] .card-reader .study-top .track{display:block}
+}
 [data-app=languis] .card-reader .under{transform:translate(5px,5px) rotate(.6deg)}
 @media(min-width:740px){
   [data-app=languis] .card-reader:not(.expanded){max-width:900px}
@@ -2593,8 +2616,10 @@ function vStudy(){
   const pct=Math.round(100*(s.mode==='flip'?s.i+1:s.i)/Math.max(1,s.total));
   const lab=(s.mode==='flip'?'Carte ':'Question ')+(s.i+1)+' sur '+s.total,labS=(s.i+1)+'\u202f/\u202f'+s.total;
   const palette=isMemoris?memorisPalette():null;
-  let h=cardReader?'<div class="stage card-reader'+(cardExpanded?' expanded':'')+'"'+lgTint(M.deck.get(c.deck))+'>'+cardStories(s,c,palette)+'<div class="study-top">':'<div class="stage"><div class="study-top">'+memoHome+'<button class="btn ghost sm" type="button" data-act="quit">✕ Quitter</button>';
-  h+='<div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="fill" style="--w:'+pct+'%"></div></div><span class="mono plab" aria-label="'+lab+'"><span class="pl-l" aria-hidden="true">'+lab+'</span><span class="pl-s" aria-hidden="true">'+labS+'</span></span>'+(s.mode==='flip'?'<button class="star swapbtn" type="button" data-act="swap-dir" aria-label="Inverser question et réponse" title="Inverser question et réponse (I)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></button>':'')+'<button class="star editbtn" type="button" data-act="edit-cur" aria-label="Modifier cette carte" title="Modifier cette carte (E)"'+(sys.writable?'':' disabled')+'><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>'+(cardReader&&sys.writable?'<button class="star memo-card-trash" type="button" data-act="memo-del-cur" data-id="'+esc(c.id)+'" aria-label="Supprimer cette carte" title="Supprimer cette carte">'+memoTrashIcon+'</button>':'')+cardControl(c,'fav-cur',palette)+'</div>';
+  let h=cardReader?'<div class="stage card-reader'+(cardExpanded?' expanded':'')+'"'+lgTint(M.deck.get(c.deck))+'>'+cardStories(s,c,palette):'<div class="stage">';
+  const toolbar='<div class="study-top">'+(cardReader?'':memoHome+'<button class="btn ghost sm" type="button" data-act="quit">✕ Quitter</button>')+
+    '<div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="fill" style="--w:'+pct+'%"></div></div><span class="mono plab" aria-label="'+lab+'"><span class="pl-l" aria-hidden="true">'+lab+'</span><span class="pl-s" aria-hidden="true">'+labS+'</span></span>'+(s.mode==='flip'?'<button class="star swapbtn" type="button" data-act="swap-dir" aria-label="Inverser question et réponse" title="Inverser question et réponse (I)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></button>':'')+'<button class="star editbtn" type="button" data-act="edit-cur" aria-label="Modifier cette carte" title="Modifier cette carte (E)"'+(sys.writable?'':' disabled')+'><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>'+(cardReader&&sys.writable?'<button class="star memo-card-trash" type="button" data-act="memo-del-cur" data-id="'+esc(c.id)+'" aria-label="Supprimer cette carte" title="Supprimer cette carte">'+memoTrashIcon+'</button>':'')+cardControl(c,'fav-cur',palette)+'</div>';
+  if(!isLanguis)h+=toolbar;
   if(s.mode==='flip'){
     const ent=enterAnim;enterAnim=false;
     h+='<div class="scene">'+(s.i<s.total-1?'<div class="under" aria-hidden="true"></div>':'')+'<div class="swipe'+(ent?' enter':'')+'" id="sw"><div class="flip'+(k.on?' on still':'')+'" id="fc"'+memorisFinish(c,palette)+' role="button" tabindex="0"'+(isMemoris&&k.opts?'':' data-autofocus')+' aria-label="'+(k.on?'Revoir la question':'Retourner la carte')+'">'
@@ -2606,6 +2631,7 @@ function vStudy(){
       return '<button class="choice paper'+cl+'" type="button" data-act="pick" data-n="'+j+'"'+(k.pick!=null?' disabled':'')+(j===0&&k.pick==null?' data-autofocus':'')+'><span class="key">'+(j+1)+'</span><span>'+optHTML(o,it.r)+'</span></button>'}).join('')+'</div>';
     h+=k.pick!=null?'<div class="answer-row"><button class="btn primary" type="button" data-act="next" data-autofocus>Continuer</button></div>':'';
   }
+  if(isLanguis)h+=toolbar;
   return h+'</div>';
 }
 function vSummary(){
