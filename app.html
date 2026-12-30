@@ -1657,7 +1657,15 @@ html.ls-on,html.ls-on body{overflow:hidden}
 .lg-topics .set-chip[data-act=card-lang][aria-pressed=false]{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .lg-topics .set-chip[data-act=card-lang][aria-pressed=false] i{background:var(--soft);color:var(--accent-text)}
 [data-app=languis] .card-reader .card-head{gap:clamp(4px,1.7vw,12px)}
-[data-app=languis] .card-reader .scene{margin-bottom:3px}
+[data-app=languis] .card-reader .scene{margin-bottom:5px}
+[data-app=languis] .card-reader .under{transform:translate(5px,5px) rotate(.6deg)}
+@media(min-width:740px){
+  [data-app=languis] .card-reader:not(.expanded){max-width:900px}
+}
+@media(min-width:740px) and (max-width:889px){
+  .lg-pair .set-chip{font-size:.82rem;gap:4px;padding-inline:6px 10px}
+  .lg-pair .set-chip i{width:22px;height:22px}
+}
 @media(max-width:390px){
   [data-app=languis] .card-reader{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
   .card-reader .lg-pins .lr-story{font-size:clamp(10px,2.9vw,11.3px)}
@@ -4035,7 +4043,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     m.cD=cD;if(!fail){m.cC=cC;if(checkStar)m.starFaces=true}
     if(link){for(const d of L.st.decks){if(!seenD.has(d.id))m.dD[d.id]=++this.gen;for(const c of d.cards)if(!seenC.has(c.id))m.dC[c.id]=++this.gen}}
     if(ch){
-      const firstCards=(isMemoris||(isLanguis&&lgAwaitingCards))&&!M.cards.size&&ui.view==='home'&&!dlg.open;
+      const firstCards=((isMemoris&&!M.cards.size)||(isLanguis&&lgAwaitingCards))&&ui.view==='home'&&!dlg.open;
       for(const d of L.st.decks)d.cards.sort((a,b)=>a.o-b.o||a.c-b.c);
       L.save();L.model();
       if(firstCards&&M.cards.size)openCards();
