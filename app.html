@@ -3456,9 +3456,9 @@ function lgSpeak(button,text,locale){
 function lgBindMic(fc){
   const item=session.queue[session.i],card=M.cards.get(item?.c);
   if(!card?.f.t.trim())return;
-  const wikiEs=card.deck==='wiki-es';
-  if(!wikiEs&&lgFrontLang(M.deck.get(card.deck))!=='en')return;
-  const locale=wikiEs?'es-ES':'en-GB';
+  const lang=card.deck==='wiki-es'?'es':lgFrontLang(M.deck.get(card.deck));
+  if(lang!=='es'&&lang!=='en')return;
+  const locale=lang==='es'?'es-ES':'en-GB';
   const p=fc.children[item.r?1:0].querySelector('.face-body > p');
   if(!p)return;
   fc.setAttribute('role','group');
@@ -3467,7 +3467,7 @@ function lgBindMic(fc){
   p.lang=locale;
   button.type='button';
   button.className='lg-mic';
-  button.title='Écouter la prononciation en '+(wikiEs?'espagnol':'anglais');
+  button.title='Écouter la prononciation en '+(lang==='es'?'espagnol':'anglais');
   button.setAttribute('aria-label',button.title);
   button.setAttribute('aria-pressed','false');
   button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8.5" y="2" width="7" height="13" rx="3.5" fill="currentColor" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>';
@@ -4231,7 +4231,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-30m';
+const MEMO_V='2026-12-30n';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
