@@ -2535,6 +2535,42 @@ function lgCopyPlan(decks,rows,sources,uid){
   if(missing.length)throw Error('Mots sans thème à vérifier avant la copie — '+missing.slice(0,8).join(', '));
   return {created,copies,total,skipped,targets};
 }
+// Ne modifier que les deux listes créées par « Répartir par thème ».
+// Les cartes gardent leur identifiant, leurs images, leurs votes et leur historique.
+async function lgRetirePlaces(sync){
+  const uid=sync.user.id;
+  for(const lang of ['es','en']){
+    const prefix='lg-theme-'+lang+'-',source=prefix+'places',local=L.d(source);
+    if(!local||!deckAcc(local).includes(lgAccess)||setLang(local)!==lang)continue;
+    const valid=()=>sync.user?.id===uid&&!sync.meta.dD[source]&&!sync.meta.tD[source];
+    if(!valid())return;
+    const catalog=await sync.fetchIn('decks','id,title,lang,access,deleted,updated_at','id',[source,...Object.keys(lgThemes).map(k=>prefix+k)]);
+    const active=new Map(catalog.filter(d=>!d.deleted&&d.lang===lang&&d.access?.includes(lgAccess)).map(d=>[d.id,d]));
+    const original=active.get(source);
+    if(!original||lgLabel(original)!=='Lieux et transports'||original.access.length!==1)continue;
+    const read=async()=> (await sync.fetchIn('cards','id,deck,data,deleted,updated_at','deck',[source])).filter(r=>!r.deleted);
+    const rows=await read(),moves=new Map();
+    for(const r of rows){
+      const k=r.data&&lgClassify(lang,r.data),dest=active.get(prefix+k);
+      if(!dest||lgKind(dest)!==k||!r.id.startsWith('lgc-')||sync.meta.tC[r.id]||sync.meta.dC[r.id])continue;
+      if(!moves.has(dest.id))moves.set(dest.id,[]);
+      moves.get(dest.id).push(r.id);
+    }
+    for(const [deck,ids] of moves){
+      for(let i=0;i<ids.length;i+=40){
+        if(!valid())return;
+        const batch=ids.slice(i,i+40);
+        const res=await sync.sb.from('cards').update({deck}).eq('user_id',uid).eq('deck',source).eq('deleted',false).in('id',batch).select('id,deck');
+        if(res.error)throw res.error;
+        const moved=new Set(res.data.filter(r=>r.deck===deck).map(r=>r.id));
+        if(batch.some(id=>!moved.has(id)))return;
+      }
+    }
+    if(!valid()||(await read()).length||!valid())continue;
+    const result=await sync.sb.from('decks').update({deleted:true}).eq('user_id',uid).eq('id',source).eq('updated_at',original.updated_at).eq('deleted',false);
+    if(result.error)throw result.error;
+  }
+}
 async function lgReadPlan(uid,ids){
   const decks=await Sync.fetchAll('decks','id,title,lang,access,app,deleted,updated_at',null);
   for(const d of decks)d.access=okAccess(d.access,[(d.app==='languis'?'languis':'memoris')+':flashcards']);
@@ -4149,7 +4185,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-30j';
+const MEMO_V='2026-12-30k';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -4294,6 +4330,9 @@ const Bin={
     }
     if(uid!==this.owner()||this.entries().get(id)?.trash.at!==tag.at||M.cards.has(id))return false;
     let d=L.d(tag.deck);
+    if(!d&&/^lg-theme-(en|es)-places$/.test(tag.deck)&&lgNames[tag.lang]){
+      d=L.d('lg-theme-'+tag.lang+'-'+lgClassify(tag.lang,data));
+    }
     if(!d){
       const now=Date.now();
       d={id:tag.deck,title:tag.title,lang:tag.lang,desc:tag.desc,access:tag.access,created:now,touched:now,cards:[]};
@@ -4394,7 +4433,13 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     await withTimeout(L.flush(),5000).catch(()=>{});
     if(this.linking||this.relink||(isLanguis&&!m.dk)){await this.pull(true);this.linking=false;this.relink=false;m.dk=1;m.v=2}
     if(this.binLoaded!==m.uid&&Wiki?.deletedRows){try{await Bin.refresh();this.binLoaded=m.uid}catch(e){console.warn('Actualisation des suppressions différée',e)}}
-    await this.push();await this.pull(false);wikiOpen();wikiComplete()},
+    await this.push();await this.pull(false);
+    if((isLanguis||isDatabasis)&&['en','es'].some(l=>L.d('lg-theme-'+l+'-places'))&&this.placeCheck!==m.uid){
+      try{await lgRetirePlaces(this);this.placeCheck=m.uid}
+      catch(e){console.warn('Répartition différée',e)}
+      this.catalogUser=null;await this.pull(false);
+    }
+    wikiOpen();wikiComplete()},
   // Un set de Languis qui porterait l'identifiant d'un set de Memoris reçoit un nouvel identifiant avant l'envoi.
   async claim(){const m=this.meta,ids=Object.keys(m.dD),cids=Object.keys(m.dC),taken=new Set();
     for(const [t,list] of [['decks',ids],['cards',cids]])for(let i=0;i<list.length;i+=150){const r=await this.sb.from(t).select('id').in('id',list.slice(i,i+150)).neq('app',DECK_APP);if(r.error)throw r.error;for(const x of r.data)taken.add(t[0]+x.id)}
@@ -4432,7 +4477,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
   async pull(link){const m=this.meta;let ch=false;const seenD=new Set(),seenC=new Set(),fresh=[];
     // Le curseur de synchronisation peut avoir été sauvé sans le contenu des sets.
     // À l’ouverture de Languis, vérifier le catalogue, même si les titres n’ont pas changé.
-    const checkCatalog=isLanguis&&this.catalogUser!==m.uid;
+    const checkCatalog=(isLanguis||isDatabasis)&&this.catalogUser!==m.uid;
     const ds=await this.fetchAll('decks','id,app,lang,access,title,descr,created,touched,deleted,updated_at',link||checkCatalog?null:m.cD);
     let cs=await this.fetchAll('cards','id,app,deck,data,deleted,updated_at',link?null:m.cC);
     let cD=m.cD,cC=m.cC;
@@ -4440,7 +4485,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
       const acc=okAccess(r.access,[(r.app==='languis'?'languis':'memoris')+':flashcards']);
       if(r.deleted||!(isDatabasis||acc.includes(DECK_SEC))){if(d){L.st.decks=L.st.decks.filter(x=>x.id!==r.id);ch=true}continue}
       const v={title:String(r.title||'Sans titre').slice(0,120),desc:String(r.descr||'').slice(0,400),created:Number(r.created)||0,touched:Number(r.touched)||0,lang:okLang(r.lang),access:acc};
-      if(!link&&(!d||(checkCatalog&&m.cC&&(!d.cards.length||d.cards.length<m.lgCounts?.[d.id]))))fresh.push(r.id);
+      if(!link&&(!d||(checkCatalog&&m.cC&&((!d.cards.length&&(!isDatabasis||r.id.startsWith('lg-theme-')))||d.cards.length<m.lgCounts?.[d.id]))))fresh.push(r.id);
       if(!d){L.st.decks.push(Object.assign({id:r.id},v,{cards:[]}));ch=true}else if(d.title!==v.title||d.desc!==v.desc||d.created!==v.created||d.touched!==v.touched||okLang(d.lang)!==v.lang||JSON.stringify(d.access||null)!==JSON.stringify(acc)){Object.assign(d,v);ch=true}}
     // Un set qui vient d’être ouvert à cette appli : ses cartes ont pu être lues avant, quand il était masqué.
     // Databasis relit le set une fois, même si les anciennes cartes étaient déjà en cache.
@@ -4476,7 +4521,7 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     for(let i=0;i<order.length;i+=24){await Promise.all(order.slice(i,i+24).map(one));
       if(first&&ch&&(i%480===456||i+24>=order.length&&nImg)){for(const d of L.st.decks)d.cards.sort((a,b)=>a.o-b.o||a.c-b.c);L.save();L.model();this.saveMeta()}}
     this.prog='';
-    if(isLanguis&&!fail){
+    if((isLanguis||isDatabasis)&&!fail){
       this.catalogUser=m.uid;
       m.lgCounts=Object.fromEntries(L.st.decks.map(d=>[d.id,d.cards.length]));
     }
