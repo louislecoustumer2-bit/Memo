@@ -2181,9 +2181,9 @@ function vHome(){if(!isDatabasis)return vSetList();
   if(!M.decks.length)return vWelcome()+dbBar('d');
   const tiles=M.decks.filter(d=>dbForOk(deckAcc(d))).map(d=>{const cs=M.by.get(d.id)||[];
     return '<article class="set"><div class="set-face paper"><button class="tile-edit always" type="button" data-act="open-list" data-id="'+esc(d.id)+'" aria-label="Modifier les cartes de « '+esc(d.title)+' »" title="Modifier les cartes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><p class="mono">'+pl(cs.length,'carte')+'</p>'
-    +'<h2><button class="set-open" type="button" data-act="open" data-id="'+esc(d.id)+'">'+(deckAcc(d).includes(lgAccess)&&lgNames[setLang(d)]&&lgThemes[lgKind(d)]?'<span class="lg-db-lang">'+lgNative[setLang(d)]+' · </span>'+lgBadge(d):deckLogo(d)+esc(d.title))+'</button></h2>'
+    +'<h2><button class="set-open" type="button" data-act="open" data-id="'+esc(d.id)+'">'+(lgEditable(d)?'<span class="lg-db-lang">'+lgNative[setLang(d)]+' · </span>'+lgBadge(d):deckLogo(d)+esc(d.title))+'</button></h2>'
     +(d.desc?'<p class="set-desc">'+esc(d.desc)+'</p>':'')+accChips(deckAcc(d),DB_SECTIONS.d)
-    +'<div class="set-foot">'+'<span class="dbtile-acts"><button class="btn sm" type="button" data-act="db-acc" data-k="d" data-id="'+esc(d.id)+'">Accès</button></span>'+'<button class="ibtn vtrash" type="button" data-act="del-deck-home" data-id="'+esc(d.id)+'" aria-label="Supprimer le set « '+esc(d.title)+' »" title="Supprimer le set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/></svg></button></div></div></article>'}).join('');
+    +'<div class="set-foot">'+'<span class="dbtile-acts"><button class="btn sm" type="button" data-act="db-acc" data-k="d" data-id="'+esc(d.id)+'">Accès</button>'+(lgEditable(d)?'<button type="button" class="btn sm" data-act="lg-label" data-id="'+esc(d.id)+'"'+dis()+'>Étiquette</button>':'')+'</span>'+'<button class="ibtn vtrash" type="button" data-act="del-deck-home" data-id="'+esc(d.id)+'" aria-label="Supprimer le set « '+esc(d.title)+' »" title="Supprimer le set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/></svg></button></div></div></article>'}).join('');
   return '<section class="hero"><div><h1>'+(isDatabasis?'Sets de flashcards':'Mes sets')+'</h1><p class="sub">'+pl(M.decks.length,'set')+' · '+pl(M.cards.size,'carte')+'</p></div>'
    +'<div class="row-btns home-btns"><button class="btn primary" type="button" data-act="new-deck"'+dis()+'>Nouveau set</button>'
    +(cardReader||isDatabasis?'':'<button class="btn qtoggle" type="button" data-act="quiz-toggle" aria-pressed="'+prefs.quiz+'" title="Coché : toucher un set lance le Quiz. Décoché : les cartes."><svg class="qbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path class="qcheck" d="M8 12.5l3 3 5.5-6"/></svg>Quiz</button>')
@@ -2378,8 +2378,17 @@ const lgVocabulary=(isLanguis||isDatabasis)?{
 // Les sous-sections pointent sur les cartes d’origine, y compris leurs votes et modifications.
 const lgIndexes=new Map(),lgTopicCache=new WeakMap();
 const lgNormal=t=>t.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
-const lgMain=d=>/\b3\s?000\b/.test(d.title)||['4zdc61lxeeat','voc-es-spanish3000v1'].includes(d.id);
+// Les identifiants restent stables quand on renomme un thème.
+function lgFixedKind(d){
+  const key=/^lg-theme-(?:en|es)-([a-z]+)$/.exec(d.id)?.[1];
+  if(key&&Object.hasOwn(lgThemes,key))return key;
+  const type=/^voc-(?:en|es)-(verbes|adjectifs)-v1$/.exec(d.id)?.[1];
+  return type==='verbes'?'verbs':type==='adjectifs'?'adjectives':'';
+}
+const lgMain=d=>!lgFixedKind(d)&&(/\b3\s?000\b/.test(d.title)||['4zdc61lxeeat','voc-es-spanish3000v1'].includes(d.id));
 function lgKind(d){
+  const fixed=lgFixedKind(d);
+  if(fixed)return fixed;
   if(lgMain(d))return '';
   const label=lgLabel(d);
   if(/^lg-theme-(es|en)-places$/.test(d.id)||/^(lieux et transports|lugares y transportes?|places and transport)$/i.test(label))return 'legacyPlaces';
@@ -2416,6 +2425,36 @@ function lgCardTheme(lang,d,c,kind=lgKind(d)){
   if(kind==='legacyPlaces'||lgMain(d))return lgClassify(lang,c);
   return kind||'deck-'+d.id;
 }
+function lgThemeName(lang,key,d){
+  const standard=lgNames[lang][key];
+  if(!d||lgMain(d)||lgKind(d)!==key)return standard;
+  // Seul le titre français d'origine doit être traduit automatiquement.
+  if(d.title===LANGS[lang]+' · '+lgThemes[key][0])return standard;
+  return d.title.replace(/^(?:(?:anglais|english|espagnol|espa[ñn]ol|spanish)\s*[·:–—|-]|🇪🇸|🇬🇧|🇺🇸)\s*/i,'').trim()||d.title;
+}
+function lgEditable(d){
+  return !!(d&&deckAcc(d).includes(lgAccess)&&lgNames[setLang(d)]&&lgThemes[lgKind(d)]);
+}
+function lgEditLabel(id){
+  const d=M.deck.get(id);
+  if(!isDatabasis||!sys.writable||!lgEditable(d))return;
+  const lang=setLang(d),prefix=lgNative[lang]+' · ',initial=d.title,name=lgThemeName(lang,lgKind(d),d);
+  openDlg('<form class="dlg" id="lg-rename"><h2>Renommer l’étiquette</h2>'+
+    '<label class="field"><span class="f">Nom en '+LANGS[lang].toLowerCase()+'</span><input type="text" required maxlength="'+(120-prefix.length)+'" value="'+esc(name)+'"></label>'+
+    '<p class="muted">Ce nom sera aussi celui du set dans Databasis et des bulles dans Languis.</p>'+
+    '<div class="actions"><button type="button" class="btn" data-close>Annuler</button><button type="submit" class="btn primary">Enregistrer</button></div></form>',null,'Renommer l’étiquette');
+  const form=$('#lg-rename'),input=form.querySelector('input');
+  input.focus();input.select();
+  input.oninput=()=>input.setCustomValidity('');
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const text=input.value.trim(),now=M.deck.get(id);
+    if(!text){input.setCustomValidity('Saisis un nom.');input.reportValidity();return}
+    if(!lgEditable(now)||now.title!==initial||setLang(now)!==lang){dlg.close();toast('Le set a changé. Réessaie.');return}
+    if(text!==name){S.updateDeck(id,{title:prefix+text,lang});toast('Étiquette renommée.')}
+    dlg.close();render();
+  };
+}
 function lgBadge(d,c){
   if(!d)return 'Flashcards';
   const lang=lgFrontLang(d);
@@ -2423,7 +2462,7 @@ function lgBadge(d,c){
   const k=c?lgCardTheme(lang,d,c):lgKind(d);
   const theme=lgThemes[k];
   if(!theme&&!c)return deckLogo(d)+esc(d.title);
-  const name=theme?lgNames[lang][k]:d.title;
+  const name=theme?lgThemeName(lang,k,d):d.title;
   const icon=theme?lrIcon(theme[3]):ICV.cards;
   return '<span class="set-chip lg-current" lang="'+lang+'" title="'+esc(name)+'" style="--tone:'+(theme?.[1]||'#255bb6')+'"><i aria-hidden="true">'+icon+'</i><span>'+esc(name)+'</span></span>';
 }
@@ -2487,7 +2526,12 @@ function lgChips(s,lang){
     if(!cards?.length)return;
     items.push(chip(name,color,icon,'data-act="lg-topic" data-lang="'+lang+'" data-topic="'+esc(key)+'"',selected.includes(key),name+' · '+pl(cards.length,'carte')));
   };
-  for(const [key,[,color,,icon]] of Object.entries(lgThemes))add(key,lgNames[lang][key],color,lrIcon(icon));
+  const named=new Map();
+  for(const d of decks){
+    const k=lgKind(d);
+    if(k&&(!named.has(k)||lgFixedKind(d)))named.set(k,d);
+  }
+  for(const [key,[,color,,icon]] of Object.entries(lgThemes))add(key,lgThemeName(lang,key,named.get(key)),color,lrIcon(icon));
   for(const d of decks)if(!lgMain(d)&&!lgKind(d))add('deck-'+d.id,lgLabel(d),'#255bb6',memorisChipIcon('langue'));
   return '<nav class="set-chips lg-topics" lang="'+lang+'" data-lang="'+lang+'" aria-label="Vocabulaire · '+LANGS[lang]+'">'+[0,1].slice(0,items.length).map(n=>'<div class="lg-row">'+items.filter((_,i)=>i%2===n).join('')+'</div>').join('')+'</nav>';
 }
@@ -2503,7 +2547,7 @@ function lgCopyPlan(decks,rows,sources,uid){
   const keyOf=(lang,c)=>lang+'|'+lgTerm(lang,c);
   for(const d of nounSets){
     const lang=setLang(d),key=lgKind(d);
-    if([lgThemes[key][0],lgNames[lang][key]].some(t=>lgNormal(lgLabel(d))===lgNormal(t)))targets.set(lang+'-'+key,d);
+    if(lgFixedKind(d)===key||[lgThemes[key][0],lgNames[lang][key]].some(t=>lgNormal(lgLabel(d))===lgNormal(t)))targets.set(lang+'-'+key,d);
   }
   for(const r of rows){
     const deck=kinds.get(r.deck);
@@ -4093,6 +4137,7 @@ document.addEventListener('click',async e=>{
     case 'new-deck':if(!isDatabasis){location.assign(dbUrl(appId));break}if(sys.writable)deckDialog(null);break;
     case 'add-cur':{const it=session&&session.queue[session.i],c=it&&M.cards.get(it.c),id=session?.deckId||(c&&c.deck);if(id&&M.deck.get(id)){if(sys.writable)cardDialog(id,null)}else dbPickDeck()}break;
     case 'add-to':if(M.deck.get(el.dataset.id)&&sys.writable)cardDialog(el.dataset.id,null);break;
+    case 'lg-label':lgEditLabel(el.dataset.id);break;
     case 'db-acc':dbAccDialog(el.dataset.k,el.dataset.id);break;
     case 'db-trash':Bin.show();break;
     case 'db-topics':lgDistributeDialog();break;
@@ -4186,7 +4231,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-30l';
+const MEMO_V='2026-12-30m';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -4540,6 +4585,8 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
         if(row){
           const offset=row.querySelector('.lg-topics')?.scrollLeft||0;
           row.outerHTML=lgSections(session);
+          const active=M.cards.get(session.queue[session.i]?.c),heading=$('.card-reader .card-head h1');
+          if(active&&heading)heading.innerHTML=lgBadge(M.deck.get(active.deck),active);
           const nav=$('.card-reader .lg-topics');
           if(nav)nav.scrollLeft=offset;
         }
