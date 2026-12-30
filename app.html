@@ -3980,7 +3980,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-30d';
+const MEMO_V='2026-12-30e';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
@@ -4162,14 +4162,18 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     return out},
   async fetchIn(table,cols,col,ids){const out=[];for(let i=0;i<ids.length;i+=40){const part=ids.slice(i,i+40);for(let from=0;;from+=500){const r=await this.sb.from(table).select(cols).in(col,part).order('updated_at',{ascending:true}).order('id',{ascending:true}).range(from,from+499);if(r.error)throw r.error;out.push(...r.data);if(r.data.length<500)break}}return out},
   async pull(link){const m=this.meta;let ch=false;const seenD=new Set(),seenC=new Set(),fresh=[];
-    const ds=await this.fetchAll('decks','id,app,lang,access,title,descr,created,touched,deleted,updated_at',link?null:m.cD);
+    // Le curseur de synchronisation peut avoir été sauvé sans le contenu des sets.
+    // À l’ouverture de Languis, vérifier le catalogue, même si les titres n’ont pas changé.
+    const checkCatalog=isLanguis&&this.catalogUser!==m.uid;
+    const ds=await this.fetchAll('decks','id,app,lang,access,title,descr,created,touched,deleted,updated_at',link||checkCatalog?null:m.cD);
     let cs=await this.fetchAll('cards','id,app,deck,data,deleted,updated_at',link?null:m.cC);
     let cD=m.cD,cC=m.cC;
     for(const r of ds){seenD.add(r.id);if(!cD||r.updated_at>cD)cD=r.updated_at;if(m.dD[r.id]||m.tD[r.id])continue;const d=L.d(r.id);
       const acc=okAccess(r.access,[(r.app==='languis'?'languis':'memoris')+':flashcards']);
       if(r.deleted||!(isDatabasis||acc.includes(DECK_SEC))){if(d){L.st.decks=L.st.decks.filter(x=>x.id!==r.id);ch=true}continue}
       const v={title:String(r.title||'Sans titre').slice(0,120),desc:String(r.descr||'').slice(0,400),created:Number(r.created)||0,touched:Number(r.touched)||0,lang:okLang(r.lang),access:acc};
-      if(!d){L.st.decks.push(Object.assign({id:r.id},v,{cards:[]}));ch=true;if(!link)fresh.push(r.id)}else if(d.title!==v.title||d.desc!==v.desc||d.created!==v.created||d.touched!==v.touched||okLang(d.lang)!==v.lang||JSON.stringify(d.access||null)!==JSON.stringify(acc)){Object.assign(d,v);ch=true}}
+      if(!link&&(!d||(checkCatalog&&m.cC&&(!d.cards.length||d.cards.length<m.lgCounts?.[d.id]))))fresh.push(r.id);
+      if(!d){L.st.decks.push(Object.assign({id:r.id},v,{cards:[]}));ch=true}else if(d.title!==v.title||d.desc!==v.desc||d.created!==v.created||d.touched!==v.touched||okLang(d.lang)!==v.lang||JSON.stringify(d.access||null)!==JSON.stringify(acc)){Object.assign(d,v);ch=true}}
     // Un set qui vient d’être ouvert à cette appli : ses cartes ont pu être lues avant, quand il était masqué.
     // Databasis relit le set une fois, même si les anciennes cartes étaient déjà en cache.
     const checkStar=isDatabasis&&!m.starFaces&&!!L.d(STAR_DECK);
@@ -4203,6 +4207,10 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
     for(let i=0;i<order.length;i+=24){await Promise.all(order.slice(i,i+24).map(one));
       if(first&&ch&&(i%480===456||i+24>=order.length&&nImg)){for(const d of L.st.decks)d.cards.sort((a,b)=>a.o-b.o||a.c-b.c);L.save();L.model();this.saveMeta()}}
     this.prog='';
+    if(isLanguis&&!fail){
+      this.catalogUser=m.uid;
+      m.lgCounts=Object.fromEntries(L.st.decks.map(d=>[d.id,d.cards.length]));
+    }
     m.cD=cD;if(!fail){m.cC=cC;if(checkStar)m.starFaces=true}
     if(link){for(const d of L.st.decks){if(!seenD.has(d.id))m.dD[d.id]=++this.gen;for(const c of d.cards)if(!seenC.has(c.id))m.dC[c.id]=++this.gen}}
     if(ch){
@@ -4210,6 +4218,16 @@ const Sync={hooks:[],sb:null,user:null,meta:null,state:'off',err:'',last:0,busy:
       for(const d of L.st.decks)d.cards.sort((a,b)=>a.o-b.o||a.c-b.c);
       L.save();L.model();
       if(firstCards&&M.cards.size)openCards();
+      else if(isLanguis&&ui.view==='study'&&session){
+        // Afficher les nouveaux thèmes sans interrompre la carte en cours.
+        const row=$('.card-reader .lg-sections');
+        if(row){
+          const offset=row.querySelector('.lg-topics')?.scrollLeft||0;
+          row.outerHTML=lgSections(session);
+          const nav=$('.card-reader .lg-topics');
+          if(nav)nav.scrollLeft=offset;
+        }
+      }
     }}
 };
 {const _cd=S.createDeck,_ud=S.updateDeck,_dd=S.deleteDeck,_ac=S.addCards,_uc=S.updateCard,_dc=S.deleteCard;
