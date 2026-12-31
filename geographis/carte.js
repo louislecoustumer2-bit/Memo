@@ -167,15 +167,15 @@ function paint(){dirty=false;if(!base)return;
       /* Terres émergées pendant la glaciation, sous les terres d'aujourd'hui ; calottes de glace par-dessus. */
       if(ep&&rep)for(const z of rep.zones)if(an>=z.a&&an<z.b&&seen(z.box,v)){const ice=z.k==='glace';ctx.globalCompositeOperation=ice?'source-over':'destination-over';ctx.globalAlpha=ice?.82:1;ctx.fillStyle=ice?'#F7FBFF':'#E6DBBE';ctx.fill(z.path);
         if(ice){ctx.globalAlpha=.7;ctx.lineWidth=1.4/s;ctx.strokeStyle='#8FB6CF';ctx.stroke(z.path)}ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}}}
-  ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#CFE2E6';ctx.fillRect(0,0,cv.width,cv.height);ctx.globalCompositeOperation='source-over';
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#D2E2F6';ctx.fillRect(0,0,cv.width,cv.height);ctx.globalCompositeOperation='source-over';
   for(let n=from;n<=to;n++){const v=place(n);
     if(pick&&G.zones[pick.id]){ctx.save();const land=new Path2D();for(const c of L.list)if(seen(c.box,v))land.addPath(c.path);
       const zp=new Path2D();for(const z of G.zones[pick.id]){z.forEach((p,i)=>i?zp.lineTo(px(p[0]),py(p[1])):zp.moveTo(px(p[0]),py(p[1])));zp.closePath()}
       if(!G.mer.includes(pick.id))ctx.clip(land,'evenodd');ctx.fillStyle='#2F84364D';ctx.fill(zp);ctx.lineWidth=1.5/s;ctx.strokeStyle='#2F8436';ctx.stroke(zp);ctx.restore()}
-    if(cam.z>2.6){ctx.fillStyle='#CFE2E6';for(const c of lakes.list)if(seen(c.box,v))ctx.fill(c.path,'evenodd')}
+    if(cam.z>2.6){ctx.fillStyle='#D2E2F6';for(const c of lakes.list)if(seen(c.box,v))ctx.fill(c.path,'evenodd')}
     ctx.lineJoin='round';ctx.lineWidth=(cam.z<3?.7:1)/s;ctx.strokeStyle=old?'#8C9A973D':'#A9B7B4';
     for(const c of L.cells)if(seen(c.box,v))ctx.stroke(c.path);
-    const c=!old&&sel&&L.by.get(sel);if(c&&seen(c.box,v)){ctx.lineWidth=2.2/s;ctx.strokeStyle='#0E6A74';ctx.stroke(c.path)}
+    const c=!old&&sel&&L.by.get(sel);if(c&&seen(c.box,v)){ctx.lineWidth=2.2/s;ctx.strokeStyle='#0066FF';ctx.stroke(c.path)}
   }
   ctx.setTransform(dpr,0,0,dpr,0,0);
   /* Points visibles */
@@ -539,7 +539,7 @@ function hideRes(){res.hidden=true}
 function search(){const s=bare(q.value);if(!s){hideRes();return}const w=s.split(' '),a=[];
   for(const e of index){const p=e.h===s?-1:(e.h+' ').startsWith(s+' ')?0:e.h.startsWith(s)?.6:(' '+e.h).includes(' '+s)?1:w.every(x=>e.h.includes(x))?2:e.f&&w.every(x=>e.f.includes(x))?3:9;if(p<9)a.push([p+(e.c?-.5:0),e])}
   a.sort((x,y)=>x[0]-y[0]);
-  res.innerHTML=a.length?a.slice(0,30).map(([,e])=>e.c?'<button data-c="'+e.c+'"><span class="dot" style="--c:#0E6A74"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg></span><span><b>'+esc(e.t)+'</b><small>'+T('Pays')+' · '+count((byCountry.get(e.c)||[]).length)+'</small></span></button>':'<button data-i="'+esc(e.i.id)+'">'+dot(kk(e.i))+'<span><b>'+esc(e.i.t)+'</b><small>'+esc(e.i.n)+'</small></span></button>').join(''):'<p>'+T('Aucun pays ni article ne correspond.')+'</p>';
+  res.innerHTML=a.length?a.slice(0,30).map(([,e])=>e.c?'<button data-c="'+e.c+'"><span class="dot" style="--c:#0066FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg></span><span><b>'+esc(e.t)+'</b><small>'+T('Pays')+' · '+count((byCountry.get(e.c)||[]).length)+'</small></span></button>':'<button data-i="'+esc(e.i.id)+'">'+dot(kk(e.i))+'<span><b>'+esc(e.i.t)+'</b><small>'+esc(e.i.n)+'</small></span></button>').join(''):'<p>'+T('Aucun pays ni article ne correspond.')+'</p>';
   res.hidden=false;res.scrollTop=0}
 q.addEventListener('input',search);q.addEventListener('focus',search);
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=res.querySelector('button');if(b&&!res.hidden)b.click()}else if(e.key==='ArrowDown'){const b=res.querySelector('button');if(b){b.focus();e.preventDefault()}}});

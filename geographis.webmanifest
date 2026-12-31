@@ -6,8 +6,8 @@
   "start_url": "./geographis/",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#CFE2E6",
-  "theme_color": "#0E6A74",
+  "background_color": "#D2E2F6",
+  "theme_color": "#0066FF",
   "icons": [
     {
       "src": "geographis-192.png",
