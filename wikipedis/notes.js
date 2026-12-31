@@ -43,7 +43,8 @@ function connect(){let k='';try{k=AUTH.find(x=>localStorage.getItem(x))||''}catc
   addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()})}
 
 /* ----- Texte <-> affichage ----- */
-const inline=l=>esc(l).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+/* [[id|texte]] : lien vers un article de Wikipedis, gardé quand on modifie une section. */
+const inline=l=>esc(l).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g,'<a class="il" href="#$1">$2</a>');
 /* Affichage : paragraphes, listes à puces, et citations si la section en contenait. */
 function html(x,quotes){let h='',ul=false;for(const l of String(x).split('\n')){const m=/^\s*•\s*(.*)$/.exec(l);
     if(m){if(!ul){h+='<ul class="mlist">';ul=true}h+='<li>'+inline(m[1])+'</li>';continue}
@@ -55,6 +56,7 @@ function read(root){const L=[''];const add=(t,b)=>{const parts=t.replace(/\u00a0
   const block=/^(P|DIV|LI|BLOCKQUOTE|UL|OL|H[1-6])$/;
   const walk=(n,b)=>{for(const c of n.childNodes){
     if(c.nodeType===3){add(c.data,b);continue}if(c.nodeType!==1)continue;
+    if(c.tagName==='A'&&/^#[\w-]+$/.test(c.getAttribute('href')||'')&&c.textContent.trim()){add('[['+c.getAttribute('href').slice(1)+'|'+c.textContent.replace(/[\[\]|]/g,'')+']]',b);continue}
     if(c.tagName==='BR'){if(c.nextSibling)L.push('');continue}
     const bl=block.test(c.tagName),w=c.style&&c.style.fontWeight,bb=(b||/^(B|STRONG)$/.test(c.tagName)||w==='bold'||+w>=600)&&w!=='normal';
     if(bl&&(L[L.length-1]||c.previousSibling))L.push('');
