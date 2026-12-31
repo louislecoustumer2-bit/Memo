@@ -127,7 +127,7 @@ function fly(x,y,z,ms=650){cancelAnimationFrame(anim);z=Math.max(minZ(),Math.min
 function room(){const p=$('#panel'),r={l:20,t:(game?game.el:$('.top')).getBoundingClientRect().bottom+6,r:W-20,b:H-Math.max(24,tlH()+8)};
   /* Écran large : la fiche du jeu est à gauche, la carte se cadre à sa droite. */
   if(game){const b=game.el.getBoundingClientRect();if(W-b.right>W*.42){r.t=20;r.l=b.right+14}}
-  if(!p.hidden){const b=p.getBoundingClientRect();if(b.width>W*.8)r.b=H-sheetH()-14;else r.l=b.right+14}
+  if(!p.hidden){const b=p.getBoundingClientRect();if(b.width>W*.8)r.b=H-sheetH()-(own?tlH()+4:14);else r.l=b.right+14}
   if(r.b-r.t<90)r.b=r.t+90;return r}
 function fit(b,max=8){const r=room(),w=Math.max(b[2]-b[0],.01),h=Math.max(b[3]-b[1],.01);
   const z=Math.min(max,Math.log2(Math.min((r.r-r.l-40)/w,(r.b-r.t-40)/h)*U/TILE)),zz=Math.max(minZ(),z),s=S(zz);
@@ -402,7 +402,7 @@ function lien(i){const r=LK.r[i],o=LK.o[r[0]],t=LKT.o[r[0]]||[],n=LKT.r[i]||[],o
 /* k : combien en montrer d'abord. */
 function liens(id,k){const a=LK.a[id];if(!a||!a.length)return '';more.lk=a;const n=a.length<=k+2?a.length:k;
   return '<h3 class="sec"><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500C7 18 10 18.500 12 20c2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><span>'+T('Livres, tableaux et films')+'</span><span>'+fmt(a.length)+'</span></h3>'+a.slice(0,n).map(lien).join('')+(n<a.length?'<button class="more" data-more="lk" data-n="'+n+'">'+T('Voir les {n} suivants',{n:fmt(a.length-n)})+'</button>':'')}
-function open(title,sub,body){hint();route=null;emp=null;stops=[];panel.classList.remove('full');panel.hidden=false;panel.innerHTML='<button class="grab" aria-label="'+T('Agrandir ou réduire la liste')+'"></button><div class="ph"><div><h2 id="pt" tabindex="-1">'+esc(title)+'</h2><p>'+sub+'</p></div><button class="x" aria-label="'+T('Fermer')+'">'+X+'</button></div><div class="pb">'+body+'</div>';
+function open(title,sub,body){hint();if(own&&!opening){keepSheet();body='<button class="bk0" data-own="1">← '+esc(own.n)+'</button>'+body}route=null;emp=null;stops=[];panel.classList.remove('full');panel.hidden=false;panel.innerHTML='<button class="grab" aria-label="'+T('Agrandir ou réduire la liste')+'"></button><div class="ph"><div><h2 id="pt" tabindex="-1">'+esc(title)+'</h2><p>'+sub+'</p></div><button class="x" aria-label="'+T('Fermer')+'">'+X+'</button></div><div class="pb">'+body+'</div>';
   sheet()}
 /* Hauteur du panneau sur téléphone, une fois son mouvement fini (mêmes valeurs que dans la feuille de style). */
 function sheetH(){return H*(panel.classList.contains('full')?.86:.48)}
@@ -415,8 +415,8 @@ function list(all,pays){let l=all.filter(i=>listed(i));const sy=l.filter(i=>symb
   const cut=g.length>1?6:30;
   return top+g.map(([k,a])=>{const n=a.length<=cut+2?a.length:cut;more[k]=a;return '<h3 class="sec">'+dot(k)+'<span>'+KIND[k].n+'</span><span>'+fmt(a.length)+'</span></h3>'+a.slice(0,n).map(row).join('')+(n<a.length?'<button class="more" data-more="'+k+'" data-n="'+n+'">'+T('Voir les {n} suivants',{n:fmt(a.length-n)})+'</button>':'')}).join('')}
 /* ----- Les régimes d'un pays (regimes.json) : chacun regroupe ses dirigeants, ce qui s'y est passé et ses autres figures ----- */
-let regs=null;const PAST=new Set(['person','date','invention','monument','empire']);
-const inPast=i=>PAST.has(kk(i))&&!!G.temps[i.id];
+let regs=null;const PAST=new Set(['person','ecrivain','artiste','musicien','date','invention','monument','empire']);
+const inPast=i=>PAST.has(i.k)&&!!G.temps[i.id];
 /* Les régimes d'une personne au pouvoir dans ce pays : par les années notées à la main, sinon par ses années de règne. */
 function rules(i,g){const t=G.regnes[i.id];if(!t)return [];const n=g.r.length,end=k=>k+1<n?g.r[k+1][0]:1e9,o=[],x=g.x[i.id];
   if(!x&&!t[3].split(' ').some(e=>e&&g.e.includes(e)))return o;
@@ -427,16 +427,16 @@ const regimeOf=(g,y)=>{let k=0;while(k+1<g.r.length&&g.r[k+1][0]<=y)k++;return k
 /* Une personne se range à l'époque de sa vie active, autour de 35 ans. */
 const activeAt=i=>{const t=G.temps[i.id];return PERS.has(i.k)?Math.min(t[0]+35,t[1]||1e9):t[0]};
 /* near : événements et personnes à ranger ; at : année du bloc à ouvrir ; a, b : ne garder que ces années. */
-function regimes(c,near,at,a,b){const g=regs&&regs[c];if(!g)return null;const seen=new Set(),B=g.r.map(()=>({o:[],d:[],v:[],m:[],p:[]})),last=g.r.length-1;
+function regimes(c,near,at,a,b){const g=regs&&regs[c];if(!g)return null;const seen=new Set(),B=g.r.map(()=>({o:[],d:[],v:[],m:[],p:[],g:[],a:[]})),last=g.r.length-1;
   for(const i of items){if(!G.regnes[i.id]||!listed(i))continue;for(const k of rules(i,g)){B[k].o.push(i);seen.add(i.id)}}
-  for(const i of near){if(seen.has(i.id)||!inPast(i))continue;seen.add(i.id);const q=kk(i);B[regimeOf(g,activeAt(i))][q==='person'?'v':q==='monument'?'m':q==='empire'?'p':'d'].push(i)}
+  for(const i of near){if(seen.has(i.id)||!inPast(i))continue;seen.add(i.id);const q=kk(i);B[regimeOf(g,activeAt(i))][PERS.has(i.k)?arts(i)?'a':'v':GUERRES.has(i.id)?'g':q==='monument'?'m':q==='empire'?'p':'d'].push(i)}
   const by=f=>(x,y)=>f(x)-f(y),now=at==null?last:regimeOf(g,at),L=[];
-  for(let k=last;k>=0;k--){const A=k?g.r[k][0]:-1e9,Z=k<last?g.r[k+1][0]:1e9;if(a!=null&&!(A<b&&Z>a))continue;const q=B[k],n=q.o.length+q.d.length+q.v.length+q.m.length+q.p.length;if(n)L.push([k,q,n])}
+  for(let k=last;k>=0;k--){const A=k?g.r[k][0]:-1e9,Z=k<last?g.r[k+1][0]:1e9;if(a!=null&&!(A<b&&Z>a))continue;const q=B[k],n=q.o.length+q.d.length+q.v.length+q.m.length+q.p.length+q.g.length+q.a.length;if(n)L.push([k,q,n])}
   if(at!=null){const j=L.findIndex(x=>x[0]===now);if(j>0)L.unshift(...L.splice(j,1))}
-  const h=L.map(([k,q,n],j)=>{const u=g.r[k],e=k<last?g.r[k+1][0]:null;q.o.sort(by(i=>G.regnes[i.id][0]));q.d.sort(by(activeAt));q.v.sort(by(activeAt));q.m.sort(by(activeAt));
+  const h=L.map(([k,q,n],j)=>{const u=g.r[k],e=k<last?g.r[k+1][0]:null;q.o.sort(by(i=>G.regnes[i.id][0]));q.d.sort(by(activeAt));q.v.sort(by(activeAt));q.m.sort(by(activeAt));q.g.sort(by(activeAt));q.a.sort(by(activeAt));
     const part=(t,key,l,f)=>l.length?'<h4>'+T(t)+'</h4>'+some('r'+k+':'+key,l,f):'';
     return '<details class="rgm"'+(j?'':' open')+'><summary><span><b>'+esc(u[LANG==='en'?2:LANG==='es'?3:1])+'</b><small>'+(k?e==null?T('depuis {a}',{a:yy(u[0])}):yy(u[0])+' – '+yy(e):T(e>=0&&e<1000?'jusqu’à l’{a}':'jusqu’en {a}',{a:yy(e)}))+'</small></span><i>'+fmt(n)+'</i></summary>'
-      +part('Empires et civilisations','p',q.p.sort(by(activeAt)))+part('Au pouvoir','o',q.o,who)+part('Ce qui s’y est passé','d',q.d)+part('Autres figures de l’époque','v',q.v)+part('Monuments','m',q.m)+'</details>'}).join('');
+      +part('Empires et civilisations','p',q.p.sort(by(activeAt)))+part('Les dirigeants','o',q.o,who)+part('Les autres figures clés','v',q.v)+part('Les guerres et batailles','g',q.g)+part('Les penseurs et artistes','a',q.a)+part('Les autres grandes dates','d',q.d)+part('Les monuments','m',q.m)+'</details>'}).join('');
   return h&&{h,seen}}
 const count=n=>n?T(n>1?'{n} articles':'{n} article',{n:fmt(n)}):T('Aucun article pour l’instant');
 let view=null;
@@ -479,21 +479,22 @@ function showStep(k){const i=pick,rt=route,n=rt.p.length,q=rt.p[k],B=bioOf(i.id,
   if(!biosOk)loadBios().then(()=>{if(route===rt&&rt.on===k&&!panel.hidden&&panel.querySelector('.stp'))showStep(k)})}
 function fitRoute(){const b=routeBox(),m=46/S(Math.max(minZ(),2));/* Sur téléphone, on laisse la place des boutons de zoom, à droite. */
   const d=W<700?Math.min(m*1.3,(b[2]-b[0])*.2):0;fit([b[0],b[1]-Math.min(m,(b[3]-b[1])*.12),b[2]+d,b[3]],7)}
-function close(){if(panel.hidden&&!sel&&!pick&&!emp)return;panel.hidden=true;sel=pick=view=route=emp=null;stops=[];sheet();clamp();draw()}
+function close(){if(panel.hidden&&!sel&&!pick&&!emp&&!own)return;panel.hidden=true;sel=pick=view=route=emp=null;stops=[];unown();sheet();clamp();draw()}
 panel.addEventListener('click',e=>{const t=e.target.closest('button,a[data-read]');if(!t)return;if(t.tagName==='A')e.preventDefault();
   if(t.classList.contains('x'))close();
   else if(t.dataset.st==='all'){markStop(-1);fitRoute()}
   else if(t.dataset.st)goStop(+t.dataset.st);
-  else if(t.dataset.id)read(t.dataset.id);
-  else if(t.dataset.oe)read(t.dataset.oe,t.dataset.t);
+  else if(t.dataset.own)back();
+  else if(t.dataset.id){moveTo(t.dataset.id);read(t.dataset.id)}
+  else if(t.dataset.oe){moveTo(t.dataset.oe);read(t.dataset.oe,t.dataset.t)}
   else if(t.dataset.read)read(t.dataset.read,t.dataset.t);
   else if(t.dataset.go)goStop(+t.dataset.go);
   else if('life' in t.dataset)showOne(pick);
-  else if(t.dataset.one)showOne({id:t.dataset.one},true);
+  else if(t.dataset.one){moveTo(t.dataset.one);showOne({id:t.dataset.one},true)}
   else if(t.dataset.emp)showEmpire(reigns.by.get(t.dataset.emp),true);
   else if(t.dataset.an)showYear();
   else if(t.dataset.pays){if(an!=null)setYear(null);showCountry(t.dataset.pays)}
-  else if(t.dataset.more){const a=more[t.dataset.more],n=+t.dataset.n,m=Math.min(a.length,n+40),h=a.slice(n,m).map(t.dataset.more==='lk'?lien:'euk'.includes(t.dataset.more)?swatch:/(^|:)o$/.test(t.dataset.more)?who:row).join('');t.insertAdjacentHTML('beforebegin',h);if(m<a.length){t.dataset.n=m;t.textContent=T('Voir les {n} suivants',{n:fmt(a.length-m)})}else t.remove()}});
+  else if(t.dataset.more){const a=more[t.dataset.more],n=+t.dataset.n,m=Math.min(a.length,n+40),h=a.slice(n,m).map(a.f||(t.dataset.more==='lk'?lien:'euk'.includes(t.dataset.more)?swatch:/(^|:)o$/.test(t.dataset.more)?who:row)).join('');t.insertAdjacentHTML('beforebegin',h);if(m<a.length){t.dataset.n=m;t.textContent=T('Voir les {n} suivants',{n:fmt(a.length-m)})}else t.remove()}});
 /* Téléphone : tirer la poignée agrandit, réduit ou ferme la liste. */
 {let y0=null,h0=0;
   panel.addEventListener('pointerdown',e=>{if(!e.target.closest('.grab,.ph')||e.target.closest('.x')||panel.offsetWidth<W*.8)return;y0=e.clientY;h0=panel.offsetHeight;e.target.setPointerCapture(e.pointerId);panel.style.transition='none'});
@@ -563,7 +564,7 @@ maps.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
   if(e.target.closest('.ar'))toggleSub(m);else if(map===m){sub=false;setMap('monde')}else setMap(m)});
 maps.addEventListener('keydown',e=>{const b=e.target.closest('button');if(b&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();if(e.key==='ArrowDown'?!(sub&&map===b.dataset.m):sub&&map===b.dataset.m)toggleSub(b.dataset.m)}});
 let wait=0;
-function address(){clearTimeout(wait);wait=setTimeout(()=>{try{history.replaceState(history.state,'',map==='monde'?location.pathname+location.search:'#'+(map==='histoire'&&ep||map)+(an!=null?'-'+an:''))}catch(e){}},300)}
+function address(now){clearTimeout(wait);const f=()=>{try{history.replaceState(history.state,'',map==='monde'?location.pathname+location.search:'#'+(map==='histoire'&&ep||map)+(an!=null?'-'+an:''))}catch(e){}};now?f():wait=setTimeout(f,300)}
 function top_(){document.documentElement.style.setProperty('--top',Math.round($('.top').getBoundingClientRect().bottom)+'px');document.documentElement.style.setProperty('--tl',tlH()+'px')}
 
 /* ----- Le temps : cartes Histoire et Culture ----- */
@@ -584,7 +585,15 @@ const FRISE={
   milieu:{n:'Moyen Âge et Temps modernes',at:1250,s:[[476,0],[1492,.55],[1789,1]],tk:[476,800,1100,1492,1650,1789],d:'M3 3h3v2.500h2.500V3h7v2.500H18V3h3v6l-2 1.500V21h-4.500v-4.500a2.500 2.500 0 0 0-5 0V21H5V10.500L3 9z'},
   'epoque-contemporaine':{n:'Époque contemporaine',at:1914,d:'M3 21V10l5.500 3.500V10l5.500 3.500V3h4.500l1 10.500H21V21zM6.500 16v2.500h2.500V16zM11 16v2.500h2.500V16zM15.500 16v2.500H18V16z'}};
 let bar='';                   // '' : petite frise seule ; une clé de FRISE ; 'tout'
-const sc=()=>bar==='milieu'?FRISE.milieu.s:ep?EPOQUES[ep].s:SCALE,first=()=>sc()[0][0],last=()=>sc()[sc().length-1][0];
+/* Un empire ouvert a sa propre frise, de son début à sa fin (own) : {id, n, a, z, s, tk, fix, dom, more, top}. fix : garder les contours choisis (frise complète, ou peuple connu d'une seule époque). */
+let own=null;
+const epoque=y=>y<-3000?'prehistoire':y<476?'antiquite':y<1492?'moyen-age':y<1789?'temps-modernes':'epoque-contemporaine';
+function owned(e){const fix=/^x/.test(e.id)||bar==='tout'&&!ep;let a=e.a,z=Math.min(e.b-1,NOW);if(/^x/.test(e.id)&&ep){a=Math.max(a,EPOQUES[ep].s[0][0]);z=Math.min(z,EPOQUES[ep].s.at(-1)[0])}z=Math.max(z,a+1);
+  const n=z-a,w=[1,2,5,10,20,25,50,100,200,250,500,1000,2000,5000,10000,50000].find(w=>n/w<=4)||1e5,tk=[a];for(let y=Math.ceil((a+n*.13)/w)*w;y<z-n*.13;y+=w)tk.push(y);tk.push(e.b>NOW?NOW:e.b);
+  return {id:e.id,n:e.n,a,z,s:[[a,0],[z,1]],tk,fix}}
+/* Fermer la fiche d'un empire : la frise de l'époque revient, à la même date. */
+function unown(){if(!own)return;own=null;if(an==null)return;const k=epoque(an);bar=k==='prehistoire'?'tout':FRISE[k]?k:'milieu';people=null;setEp(k);wantEmpires();drawTime();top_();address()}
+const sc=()=>own?own.s:bar==='milieu'?FRISE.milieu.s:ep?EPOQUES[ep].s:SCALE,first=()=>sc()[0][0],last=()=>sc()[sc().length-1][0];
 const toYear=f=>{const Q=sc();let i=1;while(i<Q.length-1&&f>Q[i][1])i++;const [a,u]=Q[i-1],[b,v]=Q[i];return Math.round(a+(b-a)*(f-u)/(v-u))};
 const toPos=y=>{const Q=sc();let i=1;while(i<Q.length-1&&y>Q[i][0])i++;const [a,u]=Q[i-1],[b,v]=Q[i];return u+(v-u)*(y-a)/(b-a)};
 const yy=y=>y<=-10000?T('{y} av. J.-C.',{y:fmt(-y)}):y<0?T('{y} av. J.-C.',{y:-y}):y===0?T('an {y}',{y:1}):y<1000?T('an {y}',{y}):String(y);
@@ -618,7 +627,8 @@ function wantEmpires(){const k=ep||'';if(ep&&!rep){rep={villes:[],routes:[],zone
     rep={villes:j.villes.map(v=>({n:v[n],x:px(v[4]),y:py(v[3]),a:v[5],b:v[6],z:[0,2.1,3.5,4.7][v[7]]})),
       routes:j.routes.map(v=>{const p=[];for(let i=0;i<v[5].length;i+=2)p.push([(v[5][i]+180)/360*U,py(v[5][i+1])]);return {n:v[n],a:v[3],b:v[4],p}}),
       zones:j.zones.map(z=>{const path=new Path2D(),b=[1e9,1e9,-1e9,-1e9];for(const q of z[6]){const m=q.length,at=i=>[px(q[i%m]),py(q[(i+1)%m])];for(let i=0;i<m;i+=2){const [x,y]=at(i),[c,d]=at(i+2);if(!i)path.moveTo((x+at(m-2)[0])/2,(y+at(m-2)[1])/2);path.quadraticCurveTo(x,y,(x+c)/2,(y+d)/2);b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}path.closePath()}return {k:z[0],n:z[1+n],a:z[4],b:z[5],path,box:b,l:z[6].map(q=>{let u=0,w=0,m=q.length/2;for(let i=0;i<q.length;i+=2){u+=px(q[i])/m;w+=py(q[i+1])/m}return [u,w]})}})};draw()}).catch(()=>{rep=null})}
-  if(sets[k]!==undefined){if(sets[k]&&reigns!==sets[k])useSet(k);return}sets[k]=null;useSet(k);load(k?'epoque-'+k+'.json':'empires.json').then(j=>{
+  if(sets[k]!==undefined){if(sets[k]&&reigns!==sets[k])useSet(k);return}useSet(k);loadSet(k)}
+function loadSet(k){sets[k]=null;load(k?'epoque-'+k+'.json':'empires.json').then(j=>{
   const F=j.f.map(f=>{let o=null;return ()=>{if(o)return o;const path=new Path2D(),box=[1e9,1e9,-1e9,-1e9],rs=[],parts=[];let area=0;
     for(const r of f){const q=[];let u=0,w=0;for(let k=0;k<r.length;k+=2){/* fichiers d'époque : centièmes de degré, en écarts */if(j.d){u+=r[k];w+=r[k+1]}else{u=r[k]*10;w=r[k+1]*10}const x=px(u/100),y=py(w/100);q.push([x,y]);k?path.lineTo(x,y):path.moveTo(x,y);box[0]=Math.min(box[0],x);box[1]=Math.min(box[1],y);box[2]=Math.max(box[2],x);box[3]=Math.max(box[3],y)}path.closePath();rs.push(q);parts.push([Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))])}
     /* Place du nom : le plus large passage du plus grand morceau. */
@@ -629,7 +639,7 @@ function wantEmpires(){const k=ep||'';if(ep&&!rep){rep={villes:[],routes:[],zone
     return o={path,box,parts,area,spot:best}}});
   const n=LANG==='en'?4:LANG==='es'?5:3;
   const list=j.e.map(e=>({id:e[0],a:e[1],b:e[2],n:e[n]||(G.pays[e[6][0][2].split(' ')[0]]||[''])[0],c:HUE[e[7]],t:e[6],k:e[8]||'e',v:e[9]===undefined?null:[e[9],e[10]]}));
-  sets[k]={list,by:new Map(list.map(e=>[e.id,e])),F};if(k===(ep||''))useSet(k);if(game&&an!=null)game.era();drawTime();if(view)view();draw()}).catch(()=>{setTimeout(()=>{delete sets[k]},15000)})}
+  sets[k]={list,by:new Map(list.map(e=>[e.id,e])),F};if(k===(ep||''))useSet(k);if(game&&an!=null)game.era();drawTime();if(own)k?refresh():refresh(true);else if(view)view();draw()}).catch(()=>{setTimeout(()=>{delete sets[k]},15000)})}
 let emps=null;
 function empires(){if(emps)return emps;emps=[];
   for(const e of reigns.list){if(an<e.a||an>=e.b)continue;const t=e.t.find(t=>an>=t[0]&&an<t[1]);if(!t)continue;
@@ -649,13 +659,13 @@ function closest(e,i){const l=e.paths(base).flatMap(p=>p.parts||[p.main||p.box])
 const inEmpire=(e,x,y)=>e.paths(base).some(p=>x>=p.box[0]&&x<=p.box[2]&&y>=p.box[1]&&y<=p.box[3]&&(ctx.setTransform(1,0,0,1,0,0),ctx.isPointInPath(p.path,x,y,'evenodd')));
 function hitEmpire(x,y){if(!hitCountry(x,y))return null;const w=toWorld(x,y),wx=((w[0]%U)+U)%U;return empires().slice().reverse().find(e=>inEmpire(e,wx,w[1]))||null}
 const tl=$('#tl'),rg=$('#yr'),fz=$('#fz');
-function drawTime(){const o=an==null;tl.hidden=!TIMED.has(map);tl.classList.toggle('off',o);tl.classList.toggle('mini',!bar);tl.classList.toggle('tout',bar==='tout');$('#ya').textContent=o?T('Toutes les dates'):yy(an);
-  $('#yb').textContent=o?T('Fais glisser pour remonter le temps'):!reigns?T('Chargement des empires…'):ep==='prehistoire'?(empires().length?T('{n} peuples et cultures',{n:empires().length}):T('Dernière période glaciaire')):map==='culture'?T('{e} États · {p} articles de culture',{e:empires().filter(e=>e.k!=='c'&&e.k!=='k').length,p:(people=people||atYear(an)).length}):T('{e} États · {p} au pouvoir',{e:empires().filter(e=>e.k!=='c'&&e.k!=='k').length,p:(people=people||atYear(an)).filter(i=>i.top).length});
+function drawTime(){const o=an==null;tl.hidden=!TIMED.has(map);tl.classList.toggle('off',o);document.body.classList.toggle('own',!!own);tl.classList.toggle('mini',!bar);tl.classList.toggle('tout',bar==='tout');$('#ya').textContent=o?T('Toutes les dates'):yy(an);
+  $('#yb').textContent=own?own.n:o?T('Fais glisser pour remonter le temps'):!reigns?T('Chargement des empires…'):ep==='prehistoire'?(empires().length?T('{n} peuples et cultures',{n:empires().length}):T('Dernière période glaciaire')):map==='culture'?T('{e} États · {p} articles de culture',{e:empires().filter(e=>e.k!=='c'&&e.k!=='k').length,p:(people=people||atYear(an)).length}):T('{e} États · {p} au pouvoir',{e:empires().filter(e=>e.k!=='c'&&e.k!=='k').length,p:(people=people||atYear(an)).filter(i=>i.top).length});
   drawFrise();drawEps();rg.value=o?1000:Math.round(toPos(an)*1000);rg.setAttribute('aria-valuetext',$('#ya').textContent);rg.style.setProperty('--f',rg.value/10+'%')}
 function drawFrise(){if(!fz.firstChild)fz.innerHTML=Object.keys(FRISE).map(k=>'<button data-z="'+k+'"><i><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+FRISE[k].d+'"/></svg></i><span>'+T(FRISE[k].n)+'</span></button>').join('')+'<button data-z="tout" aria-label="'+T('Toute la frise')+'"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span>'+T('Tout')+'</span></button>';
   for(const b of fz.children)b.setAttribute('aria-pressed',b.dataset.z===bar)}
 let ticks=null;
-function drawTicks(){const k=bar==='milieu'?bar:ep||'';if(ticks===k)return;ticks=k;$('#tk').innerHTML=(bar==='milieu'?FRISE.milieu.tk:ep?EPOQUES[ep].tk:[-3000,0,1000,1500,1800,1900]).map((y,i,a)=>'<span'+(k&&i===a.length-1?' class="z"':k&&!i?' class="a"':'')+' style="left:'+Math.round(toPos(y)*100)+'%">'+(y<0?'−'+(y<=-10000?fmt(-y):-y):y)+'</span>').join('')}
+function drawTicks(){const k=own?'own'+own.id+own.a+own.z:bar==='milieu'?bar:ep||'';if(ticks===k)return;ticks=k;$('#tk').innerHTML=(own?own.tk:bar==='milieu'?FRISE.milieu.tk:ep?EPOQUES[ep].tk:[-3000,0,1000,1500,1800,1900]).map((y,i,a)=>'<span'+(k&&i===a.length-1?' class="z"':k&&!i?' class="a"':'')+' style="left:'+Math.round(Math.min(1,toPos(y))*100)+'%">'+(y<0?'−'+(y<=-10000?fmt(-y):-y):y)+'</span>').join('')}
 function setEp(k){if(ep!==k){ep=k;emps=people=null;cache.clear();useSet(k)}drawTicks()}
 const eps=$('#eps');let epd=0;
 function drawEps(){if(epd===(ep||''))return;epd=ep||'';eps.innerHTML='<button data-e="" aria-pressed="'+!ep+'">'+T('Toute l’histoire')+'</button>'+Object.keys(EPOQUES).map(k=>'<button data-e="'+k+'" aria-pressed="'+(k===ep)+'">'+T(EPOQUES[k].n)+'</button>').join('');
@@ -669,35 +679,83 @@ function closeBar(){stop();bar='';setYear(null);top_()}
 fz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hint();b.dataset.z===bar?closeBar():openBar(b.dataset.z)});
 eps.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hint();openEp(b.dataset.e||null);const n=eps.querySelector('[aria-pressed=true]');if(n)n.focus({preventScroll:true})});
 function setYear(y,keep){if(y!=null&&!TIMED.has(map))setMap('histoire',true);
-  if(y==null){if(bar!=='tout')bar='';setEp(null)}else{if(!bar)bar='tout';y=Math.max(first(),Math.min(last(),y));if(bar==='milieu')setEp(y<1492?'moyen-age':'temps-modernes')}
-  an=y;people=emps=null;cache.clear();wantEmpires();const old=emp;if(!panel.hidden&&!keep&&view!==showYear&&!old)close();
-  drawTime();if(old&&y!=null&&y>=old.a&&y<old.b)showEmpire(old);else if(old)close();else if(view===showYear&&y!=null)showYear();else if(view===showYear)close();
+  if(y==null){own=null;if(bar!=='tout')bar='';setEp(null)}else{if(!bar)bar='tout';y=Math.max(first(),Math.min(last(),y));if(own){if(!own.fix)setEp(epoque(y))}else if(bar==='milieu')setEp(y<1492?'moyen-age':'temps-modernes')}
+  an=y;people=emps=null;cache.clear();wantEmpires();const old=emp;if(!panel.hidden&&!keep&&view!==showYear&&!old&&!own)close();
+  drawTime();if(own)refresh();else if(old)close();else if(view===showYear&&y!=null)showYear();else if(view===showYear)close();
   top_();address();draw()}
 const stop=()=>{clearInterval(playing);playing=0;tl.classList.remove('play');$('#yp').setAttribute('aria-label',T('Faire défiler le temps'))};
 rg.addEventListener('input',()=>{stop();hint();setYear(toYear(rg.value/1000))});
 const step=d=>{const y=an==null?NOW:an,w=y<-20000?10000:y<-10000?1000:y<-3000?250:y<-1000?50:y<0?25:y<1000?10:y<1500?5:1;return d>0?(Math.floor(y/w)+1)*w:(Math.ceil(y/w)-1)*w};
 $('#ym').onclick=()=>{stop();hint();setYear(step(-1))};$('#yn').onclick=()=>{stop();hint();setYear(step(1))};
-$('#yx').onclick=closeBar;$('#yt').onclick=()=>{stop();hint();if(an==null)setYear(NOW);showYear()};
+$('#yx').onclick=()=>own?close():closeBar();$('#yt').onclick=()=>{stop();hint();if(an==null)setYear(NOW);showYear()};
 $('#yp').onclick=()=>{hint();if(playing){stop();return}if(an==null||an>=last())setYear(first());tl.classList.add('play');$('#yp').setAttribute('aria-label',T('Arrêter'));
   playing=setInterval(()=>{if(an==null||an>=last()){stop();return}setYear(Math.max(an+1,toYear(toPos(an)+.0035)))},160)};
 const who=i=>{const r=G.regnes[i.id];return '<button class="it" data-one="'+esc(i.id)+'">'+thumb(i)+'<span><b>'+esc(i.t)+'</b><small>'+esc(r?r[2]:i.s)+'</small><small>'+(r?span(r):esc(i.n))+'</small></span></button>'};
 const sec=(t,h,n)=>h?'<h3 class="sec"><span>'+t+'</span>'+(n?'<span></span><span>'+fmt(n)+'</span>':'')+'</h3>'+h:'';
-const some=(k,a,f=row)=>{more[k]=a;const n=a.length<=10?a.length:8;return a.slice(0,n).map(f).join('')+(n<a.length?'<button class="more" data-more="'+k+'" data-n="'+n+'">'+T('Voir les {n} suivants',{n:fmt(a.length-n)})+'</button>':'')};
+const some=(k,a,f=row,m=8)=>{more[k]=a;a.f=f;const n=a.length<=m+2?a.length:m;return a.slice(0,n).map(f).join('')+(n<a.length?'<button class="more" data-more="'+k+'" data-n="'+n+'">'+T('Voir les {n} suivants',{n:fmt(a.length-n)})+'</button>':'')};
 const swatch=e=>'<button class="it em" data-emp="'+e.id+'"><span class="sw" style="--c:'+e.c+'"></span><span><b>'+esc(e.n)+'</b><small>'+when(e)+'</small></span></button>';
 /* Les peuples et petits États ne sont datés que par les cartes d'origine : « vers ». */
 const when=e=>e.v?(e.v[0]===e.v[1]?T('vers {a}',{a:yy(e.v[0])}):T('de {a} à {b} environ',{a:yy(e.v[0]),b:yy(e.v[1])})):span([e.a,e.b]);
 const note=()=>'<p class="src">'+T('Frontières approximatives, surtout avant 1800. Contours : historical-basemaps (A. Ourednik, licence GPL-3), simplifiés et complétés.')+'</p>';
-function showYear(){if(an==null)return;const LL=reigns?empires().slice().sort((a,b)=>LAB[a.k]-LAB[b.k]||b.area-a.area):[],L1=LL.filter(e=>e.k==='e'||e.k==='s'),L2=LL.filter(e=>e.k==='c'),L3=LL.filter(e=>e.k==='k');sel=pick=null;more={};const l=people=people||atYear(an),t=l.filter(i=>i.top),v=l.filter(i=>PERS.has(i.k)&&!i.top),d=l.filter(i=>!PERS.has(i.k)&&!LASTS.has(i.k)).sort((a,b)=>Math.abs(G.temps[a.id][0]-an)-Math.abs(G.temps[b.id][0]-an)||G.temps[a.id][0]-G.temps[b.id][0]),c=map==='culture'?l.filter(i=>LASTS.has(i.k)).sort((a,b)=>G.temps[b.id][0]-G.temps[a.id][0]):[];
+function showYear(){if(an==null)return;unown();const LL=reigns?empires().slice().sort((a,b)=>LAB[a.k]-LAB[b.k]||b.area-a.area):[],L1=LL.filter(e=>e.k==='e'||e.k==='s'),L2=LL.filter(e=>e.k==='c'),L3=LL.filter(e=>e.k==='k');sel=pick=null;more={};const l=people=people||atYear(an),t=l.filter(i=>i.top),v=l.filter(i=>PERS.has(i.k)&&!i.top),d=l.filter(i=>!PERS.has(i.k)&&!LASTS.has(i.k)).sort((a,b)=>Math.abs(G.temps[a.id][0]-an)-Math.abs(G.temps[b.id][0]-an)||G.temps[a.id][0]-G.temps[b.id][0]),c=map==='culture'?l.filter(i=>LASTS.has(i.k)).sort((a,b)=>G.temps[b.id][0]-G.temps[a.id][0]):[];
   open(yy(an),T('Le monde à cette date'),sec(T('Au pouvoir'),t.map(who).join(''),t.length)+(reigns?sec(T('Empires et États'),some('e',L1,swatch),L1.length)+sec(T('Peuples et cultures'),some('u',L2,swatch),L2.length)+sec(T('Colonies et provinces'),some('k',L3,swatch),L3.length):'')+sec(T('Autour de cette date'),some('d',d),d.length)+sec(T('Ils vivent à cette époque'),some('v',v),v.length)+sec(T('Plats et traditions qui existent déjà'),some('c',c),c.length)+note());view=showYear;draw()}
-function showEmpire(e,go){if(!e)return;sel=pick=null;more={};if(an==null||an<e.a||an>=e.b)setYear(e.a);empires();
-  const l=people=people||atYear(an),mine=i=>(G.regnes[i.id]||['','','',''])[3].split(' ').includes(e.id),t=l.filter(i=>i.top&&mine(i)),others=items.filter(i=>mine(i)&&!t.some(x=>x.id===i.id)).sort((a,b)=>G.regnes[a.id][0]-G.regnes[b.id][0]);
-  const v=l.filter(i=>PERS.has(i.k)&&!t.includes(i)&&inEmpire(e,i.x,i.y)),d=items.filter(i=>(map==='culture'?i.k==='tableau'||i.k==='livre'||i.k!=='monument'&&LASTS.has(i.k):i.k==='date'||i.k==='invention')&&G.temps[i.id]&&G.temps[i.id][0]>=e.a&&G.temps[i.id][0]<e.b&&inEmpire(e,i.x,i.y)).sort((a,b)=>Math.abs(G.temps[a.id][0]-an)-Math.abs(G.temps[b.id][0]-an));
-  const up=e.k==='k'&&empires().find(x=>x.k==='e'&&e.spot()&&inEmpire(x,e.spot().x,e.spot().y));
-  /* Un empire qui correspond à un pays : ses régimes, celui de la date choisie en premier. Un État actuel montre toute l'histoire du pays. */
-  const pc=map!=='culture'&&regs&&Object.keys(regs).find(c=>regs[c].e.includes(e.id)),g=pc&&regimes(pc,[...new Set((byCountry.get(pc)||[]).concat(d,v))].filter(i=>listed(i)&&i.id!=='emp-'+e.id&&inPast(i)&&(e.b==null||e.b>=9e3||activeAt(i)>=e.a&&activeAt(i)<e.b)),an,e.b==null||e.b>=9e3?null:e.a,e.b),art=byId.get('emp-'+e.id);
-  open(e.n,when(e)+' · '+T('ici en {y}',{y:yy(an)}),(art?'<button class="go" data-read="'+esc(art.id)+'">'+T('Lire l’article')+'</button>':'')+(up?sec(T('Fait partie de'),swatch(up)):'')+sec(T('Au pouvoir à cette date'),t.map(who).join(''))+(g?g.h:sec(T('Ses autres dirigeants'),some('o',others,who),others.length)+sec(T('Ils y vivent à cette date'),some('v',v),v.length)+sec(T(map==='culture'?'Œuvres, plats et traditions nés ici':'Ce qui s’y est passé'),some('d',d),d.length))
-    +(g||t.length+others.length+v.length+d.length?'':'<p class="none">'+T(e.k==='e'?'Wikipedis n’a pas encore d’article sur cet empire.':'Wikipedis n’a pas encore d’article ici à cette époque.')+'</p>')+liens('emp-'+e.id,6)+'<button class="go2" data-an="1">'+T('Voir tout le monde en {y}',{y:yy(an)})+'</button>'+note());
-  emp=e;view=null;if(go){const b=[1e9,1e9,-1e9,-1e9];for(const p of e.paths(base)){const x=p.main||p.box;b[0]=Math.min(b[0],x[0]);b[1]=Math.min(b[1],x[1]);b[2]=Math.max(b[2],x[2]);b[3]=Math.max(b[3],x[3])}fit(b,6)}draw()}
+/* ----- La fiche d'un empire, d'une république ou d'un peuple -----
+   Tout ce qui s'est passé chez lui pendant qu'il existait, dans l'ordre demandé par Louis ; seuls « Au pouvoir à cette date » et le sous-titre suivent la frise. */
+const PENS=new Set(G.pens||[]),GUERRES=new Set(G.guerres||[]);
+const arts=i=>i.k!=='person'&&PERS.has(i.k)||PENS.has(i.id);
+let opening=false,fights=null;
+/* Batailles et dates : les empires en présence (camps-*.json, le même fichier que le jeu), pour Austerlitz dans la fiche de la France. */
+function loadFights(){if(fights)return;fights=window.geoCamps||{};if(window.geoCamps)return;load('camps-'+LANG+'.json').then(j=>{fights=j;if(own)refresh(true)}).catch(()=>{})}
+const mine=(i,e)=>(G.regnes[i.id]||['','','',''])[3].split(' ').includes(e.id);
+/* L'empire tel que la frise complète le connaît : ses contours à toutes ses dates. */
+function land(e){const S=sets['']&&sets[''].by.has(e.id)?sets['']:reigns,q=S.by.get(e.id)||e;
+  return y=>{const t=q.t.find(t=>y>=t[0]&&y<t[1])||q.t[y<q.t[0][0]?0:q.t.length-1],P=typeof t[2]==='string'?t[2].split(' ').map(c=>base.by.get(c)).filter(Boolean):[S.F[t[2]]()];
+    return (x,v)=>P.some(p=>x>=p.box[0]&&x<=p.box[2]&&v>=p.box[1]&&v<=p.box[3]&&(ctx.setTransform(1,0,0,1,0,0),ctx.isPointInPath(p.path,x,v,'evenodd')))}}
+const holds=(o,y,i)=>{const S=sets['']||reigns,q=S&&S.by.get(o);return !!q&&y>=q.a&&y<q.b&&land(q)(y)(i.x,i.y)};
+/* Un visiteur compte s'il a au moins deux étapes ici, ou s'il y est mort : Picasso oui, Truman à Potsdam non. */
+const lives=(i,q)=>{const l=(G.trajets[i.id]||[]).filter(s=>q(px(((s[2]+540)%360)-180),py(s[1])));return l.length>1||l.some(s=>/\b(mort|meurt|assassin|exécut|fin de vie|enterr)|\b(death|dies|died)|\b(muerte|muere)/i.test(s.slice(3).join(' ')))};
+function inside(e){const L=land(e),memo=new Map(),at=y=>memo.get(y)||(memo.set(y,L(y)),memo.get(y)),a=own.a,z=own.z,now=e.b>NOW,R={chefs:[],fig:[],guerre:[],pens:[],livre:[],tableau:[],plat:[],date:[],invention:[],monument:[]};
+  for(const i of items){const t=G.temps[i.id];if(mine(i,e)){const r=G.regnes[i.id];if(r[0]<=z&&r[1]>=a)R.chefs.push(i);continue}if(!t)continue;
+    if(PERS.has(i.k)){/* Adulte ici pendant au moins dix ans (ou la moitié du régime) ; né ici, ou venu y vivre la plus grande partie de ce temps (Pol Pot étudiant à Paris ne compte pas). */
+      const u=t[0]+18,v=Math.max(t[1]||(t[0]<1900?t[0]+70:NOW),u),o=Math.min(v,z)-Math.max(u,a),act=activeAt(i);if(o<0||!(act>=a&&act<=z)&&o<Math.min(10,(z-a)/2))continue;
+      const f=Math.max(u,a),l=Math.min(v,z),q=at(Math.max(a,Math.min(z,act)));if(!G.regnes[i.id]&&q(i.x,i.y)||[0,.25,.5,.75,1].filter(k=>{const w=whereAt(i,Math.round(f+(l-f)*k));return q(w.x,w.y)}).length>2&&lives(i,q))R[arts(i)?'pens':'fig'].push(i);continue}
+    const y=t[0],f=i.k==='date'&&fights&&fights[i.id],w=LASTS.has(i.k)&&i.k!=='monument',k=i.k==='date'?GUERRES.has(i.id)?'guerre':'date':w?'plat':i.k;if(!R[k])continue;
+    if(y>z||y<a&&!(w&&now))continue;const c=f&&f[2]||[],q=at(Math.max(a,y));
+    /* Contours grossiers : Crécy est à la France et à l'Angleterre, pas au Saint-Empire voisin. */
+    if((k==='guerre'?c.includes(e.id)||e.id==='saintempire'&&q(i.x,i.y)&&c.some(o=>o==='habsbourg'||o==='prusse'):c[0]===e.id)||q(i.x,i.y)&&!(c.length>1&&(k==='guerre'&&e.k==='e'||c.some(o=>holds(o,y,i)))))R[k].push(i)}
+  const by=(f,l)=>l.sort((x,y)=>f(x)-f(y));by(i=>G.regnes[i.id][0],R.chefs);for(const k in R)if(k!=='chefs')by(activeAt,R[k]);return R}
+const bloc=(t,h,n)=>h?'<h3 class="sec rub"><span>'+T(t)+'</span><span></span><span>'+fmt(n)+'</span></h3>'+h:'';
+/* Les dirigeants, sous le nom de leur régime quand l'empire en a connu plusieurs. */
+function chefs(l,pc){const g=pc&&regs[pc];if(g){const B=g.r.map(()=>[]);for(const i of l){const k=rules(i,g).find(k=>(k<g.r.length-1?g.r[k+1][0]:1e9)>own.a&&(k?g.r[k][0]:-1e9)<=own.z);if(k==null){B.no=true;break}B[k].push(i)}
+    if(!B.no&&B.filter(b=>b.length).length>1)return B.map((b,k)=>b.length?'<h4 class="rh">'+esc(g.r[k][LANG==='en'?2:LANG==='es'?3:1])+'</h4>'+some('c'+k+':o',b,who):'').join('')}
+  return some('o',l,who)}
+const sous=(t,key,l,f)=>l.length?'<h4 class="rh">'+T(t)+'</h4>'+some(key,l,f):'';
+const power=e=>sec(T('Au pouvoir à cette date'),(people=people||atYear(an)).filter(i=>i.top&&mine(i,e)).map(who).join('')),under=e=>when(e)+' · '+T('ici en {y}',{y:yy(an)});
+function showEmpire(e,go){if(!e)return;sel=pick=null;more={};
+  if(an==null||an<e.a||an>=e.b){own=null;emp=null;setYear(e.a)}if(!reigns)return;own=owned(e);bar=bar||'tout';drawTicks();drawTime();loadFights();if(sets['']===undefined)loadSet('');
+  empires();const up=e.k==='k'&&e.spot&&empires().find(x=>x.k==='e'&&e.spot()&&inEmpire(x,e.spot().x,e.spot().y)),pc=regs&&Object.keys(regs).find(c=>regs[c].e.includes(e.id)),art=byId.get('emp-'+e.id),R=inside(e);
+  const has=new Set([...R.livre,...R.tableau].map(i=>i.id)),lk=(LK.a['emp-'+e.id]||[]).filter(n=>!has.has(LK.r[n][0])),K=k=>lk.filter(n=>LK.o[LK.r[n][0]][0]===k),mix=x=>typeof x==='number'?lien(x):row(x),L=R.livre.concat(K('L')),Tb=R.tableau.concat(K('T')),C=K('C'),O=K('O');
+  const n=R.chefs.length+Object.values(R).reduce((s,l)=>s+l.length,0)+lk.length;
+  opening=true;open(e.n,under(e),'<div class="emp">'+(art?'<button class="go" data-read="'+esc(art.id)+'">'+T('Lire l’article')+'</button>':'')+(up?sec(T('Fait partie de'),swatch(up)):'')+'<div id="now">'+power(e)+'</div>'
+    +bloc('Les dirigeants',R.chefs.length?chefs(R.chefs,pc):'',R.chefs.length)+bloc('Les autres figures clés',some('fig',R.fig,row,12),R.fig.length)+bloc('Les guerres et batailles',some('gue',R.guerre),R.guerre.length)+bloc('Les penseurs et artistes',some('pen',R.pens),R.pens.length)
+    +bloc('Les œuvres',sous('Livres','ol',L,mix)+sous('Tableaux','ot',Tb,mix)+sous('Films','oc',C,mix)+sous('Musique et scène','om',O,mix),L.length+Tb.length+C.length+O.length)+bloc('Les plats et traditions',some('pla',R.plat),R.plat.length)
+    +bloc('Les autres grandes dates',some('dat',R.date),R.date.length)+bloc('Les inventions',some('inv',R.invention),R.invention.length)+bloc('Les monuments',some('mon',R.monument),R.monument.length)
+    +(n?'':'<p class="none">'+T(e.k==='e'?'Wikipedis n’a pas encore d’article sur cet empire.':'Wikipedis n’a pas encore d’article ici à cette époque.')+'</p>')+(pc?'<button class="go2" data-pays="'+pc+'">'+T('Voir tous les articles : {p}',{p:esc(G.pays[pc][0])})+'</button>':'')+'<button class="go2" data-an="1">'+T('Voir tout le monde en {y}',{y:yy(an)})+'</button>'+note()+'</div>');opening=false;
+  emp=e;view=null;top_();sheet();address();if(go&&e.paths){const b=[1e9,1e9,-1e9,-1e9];for(const p of e.paths(base)){const x=p.main||p.box;b[0]=Math.min(b[0],x[0]);b[1]=Math.min(b[1],x[1]);b[2]=Math.max(b[2],x[2]);b[3]=Math.max(b[3],x[3])}fit(b,6)}draw()}
+/* La frise bouge : la fiche reste où elle est, seule la partie « à cette date » change. all : tout refaire (contours ou camps arrivés). */
+function refresh(all){if(!own)return;if(!reigns)return;let e=reigns.by.get(own.id);
+  if(!e){own.fix=true;setEp(null);wantEmpires();if(!reigns)return;e=reigns.by.get(own.id);if(!e){close();return}}
+  if(!panel.querySelector('.emp')){if(all){own.dom=null;return}if(own.dom){sel=pick=route=null;stops=[];panel.replaceChildren(...own.dom);more=own.more;panel.querySelector('.pb').scrollTop=own.top;own.dom=null;panel.hidden=false;sheet()}else all=true}
+  const fix=own.fix,top=all&&panel.querySelector('.emp')?panel.querySelector('.pb').scrollTop:0,full=panel.classList.contains('full');
+  if(all){showEmpire(e);if(own){own.fix=fix;if(top)panel.querySelector('.pb').scrollTop=top;panel.classList.toggle('full',full);sheet()}return}
+  empires();emp=e;panel.querySelector('.ph p').innerHTML=under(e);$('#now').innerHTML=power(e);const b=panel.querySelector('[data-an]');if(b)b.textContent=T('Voir tout le monde en {y}',{y:yy(an)});draw()}
+/* Avant de montrer une fiche ouverte depuis l'empire, garder la sienne pour y revenir au même endroit. */
+function keepSheet(){if(!panel.querySelector('.emp'))return;own.top=panel.querySelector('.pb').scrollTop;own.more=more;own.dom=[...panel.childNodes];panel.replaceChildren()}
+function back(){refresh();draw()}
+/* Toucher un lien de la fiche règle la frise : début du règne, année de l'événement, vie active d'une personne. */
+function moveTo(id){if(!own||!panel.querySelector('.emp'))return;const i=byId.get(id),t=i&&G.temps[id],r=i&&G.regnes[id];if(!i||!t&&!r)return;
+  let y=r&&mine(i,own)?r[0]:t?activeAt(i):r[0];if(y<own.a||y>own.z){if(!PERS.has(i.k))return;y=Math.max(own.a,Math.min(own.z,y))}
+  if(y!==an){stop();setYear(y)}address(true)}/* tout de suite : l'article qui s'ouvre ajoute une étape à l'historique */
 
 /* ----- Recherche ----- */
 const q=$('#q'),res=$('#res');
@@ -748,5 +806,5 @@ $('#play').onclick=()=>{const go=()=>window.geoJeu({G,T,LANG,fmt,esc,norm,KIND,M
     show:(i,trajet)=>{sel=null;pick=i;route=i&&trajet?makeRoute(i):null;stops=[];if(!route)clamp();draw()}});
   if(window.geoJeu)go();else{const e=document.createElement('script');e.src='jeu.js';e.onload=go;document.body.append(e)}};
 /* Pour les tests. */
-window.geoTest={cam,openEp,ep:()=>ep,rep:()=>rep,route:()=>route,stops:()=>stops,shown:()=>shown,items,draw,setMap,setYear,showYear,year:()=>an,empires:()=>reigns&&an!=null?empires():[],visible,map:()=>map,openBar,bar:()=>bar,kinds,full,SIGN,game:()=>game,emp:()=>emp};
+window.geoTest={cam,openEp,ep:()=>ep,rep:()=>rep,route:()=>route,stops:()=>stops,shown:()=>shown,items,draw,setMap,setYear,showYear,year:()=>an,empires:()=>reigns&&an!=null?empires():[],visible,map:()=>map,openBar,bar:()=>bar,kinds,full,SIGN,game:()=>game,emp:()=>emp,own:()=>own};
 })();

@@ -99,6 +99,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fz svg{width:22px;height:22px}
 .tl:not(.mini) .fz span{display:none}.tl:not(.mini) .fz{margin-bottom:4px}.tl:not(.mini) .fz i{width:38px;height:38px}.tl:not(.mini) .fz::before{top:17px}
 .tl.mini>:not(.fz),.tl.tout .fz,.tl:not(.tout) .eps{display:none}
+/* Fiche d'un empire : sa frise seule, posée sur la fiche au téléphone. */
+.own .tl .fz,.own .tl .eps{display:none!important}.own .tl{bottom:var(--sheet,0px)}.own .zoom{bottom:calc(var(--sheet,0px) + var(--tl,0px) + 10px)}.own .play{display:none}
+.bk0{display:block;border:0;background:var(--soft);color:var(--accent);font-weight:700;border-radius:99px;min-height:40px;padding:0 16px;margin:2px 4px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rub{font-size:1.06rem;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.rh{margin:8px 8px 2px;font-size:.9rem;font-weight:700;color:#5A6B70}
 /* Empires et personnes au pouvoir */
 .sw{width:30px;height:30px;border-radius:9px;background:var(--c);flex:none;margin:0 4px}
 .em{min-height:48px}
@@ -240,9 +244,11 @@ a.it{color:inherit;text-decoration:none}.it.lk{align-items:flex-start}.it.lk .th
   .gm h2{font-size:1.04rem}
 }
 @media(max-width:385px){html[lang=es] .maps .mi{display:none}}
+@media(max-width:380px){html:not([lang=es]) .maps button{font-size:.87rem;padding-left:7px;gap:4px;min-width:max-content}html:not([lang=es]) .ar{width:25px}}
 @media(max-height:540px) and (orientation:landscape){
   .panel{left:max(12px,env(safe-area-inset-left));right:auto;width:340px;top:calc(max(6px,var(--safe-t)) + 60px);bottom:auto;max-height:calc(100dvh - 74px);height:auto;border-radius:18px}
   .grab{display:none}.ph{padding-top:12px}
+  .own .tl{left:calc(max(12px,env(safe-area-inset-left)) + 350px);width:auto}
   .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px}.chips,.res{grid-column:1/-1}.res{order:3}.chips{order:4}
   .tk{display:none}.tl:not(.mini){display:flex;align-items:center;gap:10px}.tl:not(.mini) .fz{margin:0;flex:none;width:210px;grid-template-columns:repeat(4,1fr)}.tl.mini .fz span{display:none}.th1{flex:none}.yt small{display:none}
 }

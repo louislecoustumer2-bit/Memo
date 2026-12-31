@@ -1,5 +1,5 @@
 /* Fabriqué par textes.py : ne pas modifier à la main. */
-window.geoTr={"Règne : {d}":"Reign: {d}",
+window.geoTr={"Les dirigeants":"The rulers","Les autres figures clés":"Other key figures","Les guerres et batailles":"Wars and battles","Les penseurs et artistes":"Thinkers and artists","Les œuvres":"Works","Films":"Films","Les plats et traditions":"Dishes and traditions","Les autres grandes dates":"Other key dates","Les inventions":"Inventions","Les monuments":"Monuments","Règne : {d}":"Reign: {d}",
 "Au pouvoir : {d}":"In power: {d}",
 "Nobel Littérature":"Nobel Prize in Literature",
 "Nobel Paix":"Nobel Peace Prize",
