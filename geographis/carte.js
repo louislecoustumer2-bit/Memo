@@ -401,10 +401,36 @@ function list(all,pays){let l=all.filter(i=>listed(i));const sy=l.filter(i=>symb
   if(!l.length&&!top)return '<p class="none">'+(all.length?T('Rien ici sur cette carte. Touche encore son bouton, en haut, pour voir les {n} articles du pays.',{n:fmt(all.length)}):T('Aucun article de Wikipedis ici pour l’instant.'))+'</p>';
   const cut=g.length>1?6:30;
   return top+g.map(([k,a])=>{const n=a.length<=cut+2?a.length:cut;more[k]=a;return '<h3 class="sec">'+dot(k)+'<span>'+KIND[k].n+'</span><span>'+fmt(a.length)+'</span></h3>'+a.slice(0,n).map(row).join('')+(n<a.length?'<button class="more" data-more="'+k+'" data-n="'+n+'">'+T('Voir les {n} suivants',{n:fmt(a.length-n)})+'</button>':'')}).join('')}
+/* ----- Les régimes d'un pays (regimes.json) : chacun regroupe ses dirigeants, ce qui s'y est passé et ses autres figures ----- */
+let regs=null;const PAST=new Set(['person','date','invention','monument']);
+const inPast=i=>PAST.has(kk(i))&&!!G.temps[i.id];
+/* Les régimes d'une personne au pouvoir dans ce pays : par les années notées à la main, sinon par ses années de règne. */
+function rules(i,g){const t=G.regnes[i.id];if(!t)return [];const n=g.r.length,end=k=>k+1<n?g.r[k+1][0]:1e9,o=[],x=g.x[i.id];
+  if(!x&&!t[3].split(' ').some(e=>e&&g.e.includes(e)))return o;
+  for(let k=0;k<n;k++){const a=k?g.r[k][0]:-1e9,b=end(k);if(x?x.some(y=>y>=a&&y<b):t[0]===t[1]?t[0]>=a&&t[0]<b:t[0]<b&&t[1]>a&&!brief(Math.min(t[1],b)-Math.max(t[0],a),t[1]-t[0]))o.push(k)}return o}
+/* Un an ou deux d'un long règne ne comptent pas : Charles Quint va dans l'Allemagne de la Réforme seulement. */
+const brief=(d,all)=>d<=2&&all>=d*4;
+const regimeOf=(g,y)=>{let k=0;while(k+1<g.r.length&&g.r[k+1][0]<=y)k++;return k};
+/* Une personne se range à l'époque de sa vie active, autour de 35 ans. */
+const activeAt=i=>{const t=G.temps[i.id];return PERS.has(i.k)?Math.min(t[0]+35,t[1]||1e9):t[0]};
+/* near : événements et personnes à ranger ; at : année du bloc à ouvrir ; a, b : ne garder que ces années. */
+function regimes(c,near,at,a,b){const g=regs&&regs[c];if(!g)return null;const seen=new Set(),B=g.r.map(()=>({o:[],d:[],v:[],m:[]})),last=g.r.length-1;
+  for(const i of items){if(!G.regnes[i.id]||!listed(i))continue;for(const k of rules(i,g)){B[k].o.push(i);seen.add(i.id)}}
+  for(const i of near){if(seen.has(i.id)||!inPast(i))continue;seen.add(i.id);const q=kk(i);B[regimeOf(g,activeAt(i))][q==='person'?'v':q==='monument'?'m':'d'].push(i)}
+  const by=f=>(x,y)=>f(x)-f(y),now=at==null?last:regimeOf(g,at),L=[];
+  for(let k=last;k>=0;k--){const A=k?g.r[k][0]:-1e9,Z=k<last?g.r[k+1][0]:1e9;if(a!=null&&!(A<b&&Z>a))continue;const q=B[k],n=q.o.length+q.d.length+q.v.length+q.m.length;if(n)L.push([k,q,n])}
+  if(at!=null){const j=L.findIndex(x=>x[0]===now);if(j>0)L.unshift(...L.splice(j,1))}
+  const h=L.map(([k,q,n],j)=>{const u=g.r[k],e=k<last?g.r[k+1][0]:null;q.o.sort(by(i=>G.regnes[i.id][0]));q.d.sort(by(activeAt));q.v.sort(by(activeAt));q.m.sort(by(activeAt));
+    const part=(t,key,l,f)=>l.length?'<h4>'+T(t)+'</h4>'+some('r'+k+':'+key,l,f):'';
+    return '<details class="rgm"'+(j?'':' open')+'><summary><span><b>'+esc(u[LANG==='en'?2:LANG==='es'?3:1])+'</b><small>'+(k?e==null?T('depuis {a}',{a:yy(u[0])}):yy(u[0])+' – '+yy(e):T(e>=0&&e<1000?'jusqu’à l’{a}':'jusqu’en {a}',{a:yy(e)}))+'</small></span><i>'+fmt(n)+'</i></summary>'
+      +part('Au pouvoir','o',q.o,who)+part('Ce qui s’y est passé','d',q.d)+part('Autres figures de l’époque','v',q.v)+part('Monuments','m',q.m)+'</details>'}).join('');
+  return h&&{h,seen}}
 const count=n=>n?T(n>1?'{n} articles':'{n} article',{n:fmt(n)}):T('Aucun article pour l’instant');
 let view=null;
 function showCountry(c,keep){const p=G.pays[c];if(!p)return;sel=c;pick=null;const all=byCountry.get(c)||[],l=all.filter(i=>listed(i));
-  view=()=>showCountry(c,true);more={};open(p[0],count(l.length)+(l.length<all.length&&l.length?' '+T('sur {n}',{n:fmt(all.length)}):''),list(all,c));
+  view=()=>showCountry(c,true);more={};const g=regimes(c,l.filter(i=>!symb(i,c))),rest=g?all.filter(i=>!g.seen.has(i.id)):all,sup=g?[...g.seen].filter(i=>!l.some(x=>x.id===i)).length:0,h=!g||rest.some(i=>listed(i))?list(rest,c):'';
+  const cut=g&&/^<h3 class="sec"><span class="dot" style="--c:#B8860B">/.test(h)?h.indexOf('<h3 class="sec">',5):0;/* Le symbole du pays reste en premier. */
+  open(p[0],count(l.length+sup)+(l.length<all.length&&l.length?' '+T('sur {n}',{n:fmt(all.length+sup)}):''),g?(cut>0?h.slice(0,cut)+g.h+h.slice(cut):cut<0?h+g.h:g.h+h):h);
   if(!keep){const s=(fine||base).by.get(c);if(s)fit(s.main,6.5)}draw()}
 function showPlace(m){/* Carte Culture : les tableaux et les livres d'ici viennent avec. */
   if(map==='culture'&&an==null){const R=Math.max(26/S(),.35),has=new Set(m.map(i=>i.id));m=m.concat(items.filter(i=>mute(i)&&listed(i)&&!has.has(i.id)&&m.some(j=>Math.abs(j.x-i.x)<R&&Math.abs(j.y-i.y)<R)))}
@@ -436,7 +462,7 @@ panel.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)retu
   else if(t.dataset.emp)showEmpire(reigns.by.get(t.dataset.emp),true);
   else if(t.dataset.an)showYear();
   else if(t.dataset.pays){if(an!=null)setYear(null);showCountry(t.dataset.pays)}
-  else if(t.dataset.more){const a=more[t.dataset.more],n=+t.dataset.n,m=Math.min(a.length,n+40),h=a.slice(n,m).map('euk'.includes(t.dataset.more)?swatch:t.dataset.more==='o'?who:row).join('');t.insertAdjacentHTML('beforebegin',h);if(m<a.length){t.dataset.n=m;t.textContent=T('Voir les {n} suivants',{n:fmt(a.length-m)})}else t.remove()}});
+  else if(t.dataset.more){const a=more[t.dataset.more],n=+t.dataset.n,m=Math.min(a.length,n+40),h=a.slice(n,m).map('euk'.includes(t.dataset.more)?swatch:/(^|:)o$/.test(t.dataset.more)?who:row).join('');t.insertAdjacentHTML('beforebegin',h);if(m<a.length){t.dataset.n=m;t.textContent=T('Voir les {n} suivants',{n:fmt(a.length-m)})}else t.remove()}});
 /* Téléphone : tirer la poignée agrandit, réduit ou ferme la liste. */
 {let y0=null,h0=0;
   panel.addEventListener('pointerdown',e=>{if(!e.target.closest('.grab,.ph')||e.target.closest('.x')||panel.offsetWidth<W*.8)return;y0=e.clientY;h0=panel.offsetHeight;e.target.setPointerCapture(e.pointerId);panel.style.transition='none'});
@@ -515,7 +541,10 @@ const toPos=y=>{const Q=sc();let i=1;while(i<Q.length-1&&y>Q[i][0])i++;const [a,
 const yy=y=>y<=-10000?T('{y} av. J.-C.',{y:fmt(-y)}):y<0?T('{y} av. J.-C.',{y:-y}):y===0?T('an {y}',{y:1}):y<1000?T('an {y}',{y}):String(y);
 const span=r=>r[0]===r[1]?yy(r[0]):r[1]>=2100?T('depuis {a}',{a:yy(r[0])}):(r[0]<0&&r[1]<0?-r[0]+' – '+yy(r[1]):yy(r[0])+' – '+yy(r[1]));
 function tlH(){const t=$('#tl');return t.hidden?0:t.offsetHeight}
-const ruler=i=>{const r=an!=null&&G.regnes[i.id];return !!r&&r[0]<=an&&an<=r[1]};
+/* Revenus au pouvoir après une pause : les années où ils ne gouvernaient pas. */
+const PAUSE={'hist-de-gaulle':[1947,1957],'hist-churchill':[1946,1950],'hist-clemenceau':[1910,1916],'hist-daladier':[1935,1937],'pers-rabin':[1978,1991]};
+const reignsIn=(i,y)=>{const r=G.regnes[i.id],p=PAUSE[i.id];return !!r&&r[0]<=y&&y<=r[1]&&!(p&&p[0]<=y&&y<=p[1])};
+const ruler=i=>an!=null&&reignsIn(i,an);
 /* Où se trouve quelqu'un à une date : la dernière étape connue de sa vie. Les étapes sans année suivent celle d'avant. */
 function whereAt(i,y){const t=G.temps[i.id];let p={x:i.x,y:i.y,n:i.n};const st=G.trajets[i.id]||[];let k=-1;
   for(let j=0;j<st.length;j++){if(st[j][3]&&st[j][3]>y)break;if(st[j][3]||y>=t[0]+25)k=j}
@@ -525,7 +554,7 @@ const near=y=>y<-3000?300:y<0?50:y<1000?25:y<1500?12:y<1800?6:y<1900?4:2;
 const LASTS=new Set(['monument','plat','boisson','danse','tradition']);   // existe encore après sa date
 function atYear(y){const o=[],w=near(y);
   for(const i of items){if(!inMap(i,TIMED.has(map)?map:'histoire'))continue;const t=G.temps[i.id];if(!t)continue;
-    if(PERS.has(i.k)){const r=G.regnes[i.id],top=r&&r[0]<=y&&y<=r[1];if(top||t[0]+16<=y&&y<=(t[1]||NOW)){const p=top&&r[4]?{x:px(r[6]),y:py(r[5]),n:r[4]}:whereAt(i,y),c=Object.create(i);c.x=p.x;c.y=p.y;c.n=p.n;c.top=!!top;o.push(c)}}
+    if(PERS.has(i.k)){const r=G.regnes[i.id],top=reignsIn(i,y);if(top||t[0]+16<=y&&y<=(t[1]||NOW)){const p=top&&r[4]?{x:px(r[6]),y:py(r[5]),n:r[4]}:whereAt(i,y),c=Object.create(i);c.x=p.x;c.y=p.y;c.n=p.n;c.top=!!top;o.push(c)}}
     else if(LASTS.has(i.k)?t[0]<=y:Math.abs(t[0]-y)<=w)o.push(i)}
   return o.sort((a,b)=>(b.top?1:0)-(a.top?1:0))}
 let people=null;
@@ -607,8 +636,10 @@ function showEmpire(e,go){if(!e)return;sel=pick=null;more={};if(an==null||an<e.a
   const l=people=people||atYear(an),mine=i=>(G.regnes[i.id]||['','','',''])[3].split(' ').includes(e.id),t=l.filter(i=>i.top&&mine(i)),others=items.filter(i=>mine(i)&&!t.some(x=>x.id===i.id)).sort((a,b)=>G.regnes[a.id][0]-G.regnes[b.id][0]);
   const v=l.filter(i=>PERS.has(i.k)&&!t.includes(i)&&inEmpire(e,i.x,i.y)),d=items.filter(i=>(map==='culture'?i.k==='tableau'||i.k==='livre'||i.k!=='monument'&&LASTS.has(i.k):i.k==='date'||i.k==='invention')&&G.temps[i.id]&&G.temps[i.id][0]>=e.a&&G.temps[i.id][0]<e.b&&inEmpire(e,i.x,i.y)).sort((a,b)=>Math.abs(G.temps[a.id][0]-an)-Math.abs(G.temps[b.id][0]-an));
   const up=e.k==='k'&&empires().find(x=>x.k==='e'&&e.spot()&&inEmpire(x,e.spot().x,e.spot().y));
-  open(e.n,when(e)+' · '+T('ici en {y}',{y:yy(an)}),(up?sec(T('Fait partie de'),swatch(up)):'')+sec(T('Au pouvoir à cette date'),t.map(who).join(''))+sec(T('Ses autres dirigeants'),some('o',others,who),others.length)+sec(T('Ils y vivent à cette date'),some('v',v),v.length)+sec(T(map==='culture'?'Œuvres, plats et traditions nés ici':'Ce qui s’y est passé'),some('d',d),d.length)
-    +(t.length+others.length+v.length+d.length?'':'<p class="none">'+T(e.k==='e'?'Wikipedis n’a pas encore d’article sur cet empire.':'Wikipedis n’a pas encore d’article ici à cette époque.')+'</p>')+'<button class="go2" data-an="1">'+T('Voir tout le monde en {y}',{y:yy(an)})+'</button>'+note());
+  /* Un empire qui correspond à un pays : ses régimes, celui de la date choisie en premier. Un État actuel montre toute l'histoire du pays. */
+  const pc=map!=='culture'&&regs&&Object.keys(regs).find(c=>regs[c].e.includes(e.id)),g=pc&&regimes(pc,[...new Set((byCountry.get(pc)||[]).concat(d,v))].filter(i=>listed(i)&&inPast(i)&&(e.b==null||e.b>=9e3||activeAt(i)>=e.a&&activeAt(i)<e.b)),an,e.b==null||e.b>=9e3?null:e.a,e.b),art=byId.get('emp-'+e.id);
+  open(e.n,when(e)+' · '+T('ici en {y}',{y:yy(an)}),(art?'<button class="go" data-read="'+esc(art.id)+'">'+T('Lire l’article')+'</button>':'')+(up?sec(T('Fait partie de'),swatch(up)):'')+sec(T('Au pouvoir à cette date'),t.map(who).join(''))+(g?g.h:sec(T('Ses autres dirigeants'),some('o',others,who),others.length)+sec(T('Ils y vivent à cette date'),some('v',v),v.length)+sec(T(map==='culture'?'Œuvres, plats et traditions nés ici':'Ce qui s’y est passé'),some('d',d),d.length))
+    +(g||t.length+others.length+v.length+d.length?'':'<p class="none">'+T(e.k==='e'?'Wikipedis n’a pas encore d’article sur cet empire.':'Wikipedis n’a pas encore d’article ici à cette époque.')+'</p>')+'<button class="go2" data-an="1">'+T('Voir tout le monde en {y}',{y:yy(an)})+'</button>'+note());
   emp=e;view=null;if(go){const b=[1e9,1e9,-1e9,-1e9];for(const p of e.paths(base)){const x=p.main||p.box;b[0]=Math.min(b[0],x[0]);b[1]=Math.min(b[1],x[1]);b[2]=Math.max(b[2],x[2]);b[3]=Math.max(b[3],x[3])}fit(b,6)}draw()}
 
 /* ----- Recherche ----- */
@@ -636,6 +667,7 @@ function goTo(h){const m=/^(monde|histoire|arts|nature|culture)(?:-(-?\d+))?$/.e
 /* ----- Démarrage ----- */
 {const l=$('#lang');l.value=LANG;l.onchange=()=>{try{localStorage.setItem('wikipedis-langue',l.value)}catch(e){}location.reload()}}
 drawMaps();drawChips();drawTime();top_();addEventListener('resize',()=>{cache.clear();resize();sheet();top_()});
+load('regimes.json').then(j=>{regs=j;if(emp)showEmpire(emp);else if(view)view()}).catch(()=>{});
 load('fond.json').then(j=>{lakes=shapes(j.lacs);base=shapes(j.pays);cam.z=Math.max(minZ(),W<760?1.9:2.3);resize();
   if(window.memoCity){
     const [name,lon,lat]=window.memoCity;
