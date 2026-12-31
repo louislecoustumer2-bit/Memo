@@ -551,7 +551,7 @@ const sc=()=>bar==='milieu'?FRISE.milieu.s:ep?EPOQUES[ep].s:SCALE,first=()=>sc()
 const toYear=f=>{const Q=sc();let i=1;while(i<Q.length-1&&f>Q[i][1])i++;const [a,u]=Q[i-1],[b,v]=Q[i];return Math.round(a+(b-a)*(f-u)/(v-u))};
 const toPos=y=>{const Q=sc();let i=1;while(i<Q.length-1&&y>Q[i][0])i++;const [a,u]=Q[i-1],[b,v]=Q[i];return u+(v-u)*(y-a)/(b-a)};
 const yy=y=>y<=-10000?T('{y} av. J.-C.',{y:fmt(-y)}):y<0?T('{y} av. J.-C.',{y:-y}):y===0?T('an {y}',{y:1}):y<1000?T('an {y}',{y}):String(y);
-const span=r=>r[0]===r[1]?yy(r[0]):r[1]>=2100?T('depuis {a}',{a:yy(r[0])}):(r[0]<0&&r[1]<0?-r[0]+' – '+yy(r[1]):yy(r[0])+' – '+yy(r[1]));
+const span=r=>r[0]===r[1]?yy(r[0]):r[1]>new Date().getFullYear()?T('depuis {a}',{a:yy(r[0])}):(r[0]<0&&r[1]<0?-r[0]+' – '+yy(r[1]):yy(r[0])+' – '+yy(r[1]));
 function tlH(){const t=$('#tl');return t.hidden?0:t.offsetHeight}
 /* Revenus au pouvoir après une pause : les années où ils ne gouvernaient pas. */
 const PAUSE={'hist-de-gaulle':[1947,1957],'hist-churchill':[1946,1950],'hist-clemenceau':[1910,1916],'hist-daladier':[1935,1937],'pers-rabin':[1978,1991]};
