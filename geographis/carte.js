@@ -164,12 +164,14 @@ function paint(){dirty=false;if(!base)return;
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
   const hw=W/2/s,hh=H/2/s,from=Math.floor((cam.x-hw)/U),to=Math.floor((cam.x+hw)/U);
   const place=n=>{ctx.setTransform(k,0,0,k,(W/2-(cam.x-n*U)*s)*dpr,(H/2-cam.y*s)*dpr);return [cam.x-hw-n*U,cam.y-hh,cam.x+hw-n*U,cam.y+hh]};
-  const old=an!=null&&reigns;
+  const old=an!=null&&reigns,cp=old&&game&&camps;
   for(let n=from;n<=to;n++){const v=place(n);
     for(const c of L.list)if(seen(c.box,v)){ctx.fillStyle=old?'#F6F2E8':c.id===sel||game&&game.hl.has(c.id)?'#FFE9A8':byCountry.has(c.id)?'#FBF6EA':'#EEEDE6';ctx.fill(c.path,'evenodd')}
     /* Les empires se peignent seulement sur la terre déjà dessinée ; la mer vient dessous, après. */
     if(old){ctx.globalCompositeOperation='source-atop';ctx.lineJoin='round';
-      for(const e of empires())for(const p of e.paths(L))if(seen(p.box,v)){
+      for(const e of cp?inCamps():empires())for(const p of e.paths(L))if(seen(p.box,v)){const cc=cp&&cp.get(e.id);if(cp&&!cc&&e.k==='k')continue;
+        /* Le jeu : les empires de la question ressortent, les autres pâlissent. */
+        if(cp&&cp.size){ctx.globalAlpha=1;ctx.fillStyle='#F6F2E8';ctx.fill(p.path,'evenodd');ctx.globalAlpha=cc?.78:.13;ctx.fillStyle=cc||e.c;ctx.fill(p.path,'evenodd');ctx.globalAlpha=cc?1:.3;ctx.lineWidth=(cc?3:1)/s;ctx.strokeStyle=cc||e.c;ctx.stroke(p.path);continue}
         if(e.k==='k'){if(e===emp){ctx.globalAlpha=.4;ctx.fillStyle='#fff';ctx.fill(p.path,'evenodd')}ctx.globalAlpha=.75;ctx.lineWidth=1.2/s;ctx.strokeStyle='#fff';ctx.stroke(p.path);continue}
         if(ep){ctx.globalAlpha=1;ctx.fillStyle='#F6F2E8';ctx.fill(p.path,'evenodd')}
         ctx.globalAlpha=e===emp?.8:e.k==='c'?.26:e.k==='s'?.45:.6;ctx.fillStyle=e.c;ctx.fill(p.path,'evenodd');ctx.globalAlpha=e.k==='c'?.55:.9;ctx.lineWidth=(e===emp?5:e.k==='c'?1.2:ep?1.8:2.4)/s;ctx.strokeStyle=e.c;ctx.stroke(p.path)}
@@ -192,7 +194,7 @@ function paint(){dirty=false;if(!base)return;
   shown=[];const cl=clusters();
   for(let n=from;n<=to;n++)for(const c of cl){const sx=(c.x+n*U-cam.x)*s+W/2,sy=(c.y-cam.y)*s+H/2;if(sx>-30&&sx<W+30&&sy>-30&&sy<H+30)shown.push({sx,sy,c})}
   const rt=route?layRoute(s):null;
-  const rl=ep&&rep&&an!=null&&!route?drawRoutes(from,to,s):[];
+  const rl=ep&&rep&&an!=null&&!route&&!game?drawRoutes(from,to,s):[];
   labels(from,to,s,rt?rt.boxes:[],rl);
   if(rt)ctx.globalAlpha=.28;
   for(const p of shown)p.c.m.length>1?ring(p.sx,p.sy,p.c):point(p.sx,p.sy,p.c.m[0]);
@@ -234,11 +236,13 @@ function labels(from,to,s,taken,routes=[]){const boxes=taken.concat(route?[]:sho
     if(!route)for(const p of shown){const m=p.c.m.filter(ruler);if(m.length)text(m[0].t+(m.length>1?' +'+(m.length-1):''),p.sx,p.sy,'700 12.5'+sans,'#5A4100',boxes,p.c.r+13)}
     if(ep&&!route){const done=new Set();for(const [r,x,y] of routes)if(!done.has(r)&&(text(r.n,x,y,'italic 650 12'+sans,'#8A2F1B',boxes,-11)||text(r.n,x,y,'italic 650 12'+sans,'#8A2F1B',boxes,13)))done.add(r);
       if(rep)for(let n=from;n<=to;n++)for(const z of rep.zones)if(an>=z.a&&an<z.b&&(z.box[2]-z.box[0])*s>60)for(const [u,w] of z.l.slice(0,2))text(z.n,(u+n*U-cam.x)*s+W/2,(w-cam.y)*s+H/2,'italic 650 12.5'+sans,z.k==='glace'?'#3E6E8C':'#7B6A3C',boxes)}
-    for(let n=from;n<=to;n++)for(const e of ep?empires().slice().sort((a,b)=>LAB[a.k]-LAB[b.k]||b.area-a.area):empires()){const q=e.spot(L=>L,fine||base);if(!q)continue;const w=q.w*s,f=e.k==='c'||e.k==='k'?(w>300?13:11.5):w>420?17:w>170?14:12.5;if(w<(ep?22:30)||e.n.length*f*.46>Math.max(w*1.5,60))continue;
+    if(game&&camps&&camps.size)for(let n=from;n<=to;n++)for(const e of inCamps()){const q=camps.has(e.id)&&(pick&&closest(e,pick)||e.spot(L=>L,fine||base));if(!q)continue;const x=(q.x+n*U-cam.x)*s+W/2,y=(q.y-cam.y)*s+H/2;
+      for(const d of [0,22,-22,44,-44])if(text(e.n,x,y,'800 15'+sans,'#16292D',boxes,d))break}
+    for(let n=from;n<=to;n++)for(const e of game&&camps&&camps.size?[]:ep?empires().slice().sort((a,b)=>LAB[a.k]-LAB[b.k]||b.area-a.area):empires()){const q=e.spot(L=>L,fine||base);if(!q)continue;const w=q.w*s,f=e.k==='c'||e.k==='k'?(w>300?13:11.5):w>420?17:w>170?14:12.5;if(w<(ep?22:30)||e.n.length*f*.46>Math.max(w*1.5,60))continue;
       const x=(q.x+n*U-cam.x)*s+W/2,y=(q.y-cam.y)*s+H/2;if(x<-200||x>W+200||y<-40||y>H+40)continue;
       for(const d of [0,24,-24,42,-42])if(Math.abs(d)<q.h*s*.5+14&&text(e.n,x,y,(e.k==='c'?'italic 600 ':e.k==='k'?'650 ':'750 ')+f+sans,e.k==='c'?'#5B5A4C':'#2B3A3D',boxes,d))break}}
   /* Villes et sites de l'époque, sous leur nom d'alors. */
-  if(old&&ep&&rep)for(let n=from;n<=to;n++)for(const v of rep.villes){if(cam.z<v.z||an<v.a||an>v.b)continue;if(route&&route.p.some(q=>q.n===v.n))continue;const x=(v.x+n*U-cam.x)*s+W/2,y=(v.y-cam.y)*s+H/2;if(x<-60||x>W+60||y<0||y>H)continue;
+  if(old&&ep&&rep&&!game)for(let n=from;n<=to;n++)for(const v of rep.villes){if(cam.z<v.z||an<v.a||an>v.b)continue;if(route&&route.p.some(q=>q.n===v.n))continue;const x=(v.x+n*U-cam.x)*s+W/2,y=(v.y-cam.y)*s+H/2;if(x<-60||x>W+60||y<0||y>H)continue;
     const free=!boxes.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]);
     if(text(v.n,free?x+8:x,y,'650 12.5'+sans,'#3D4C4F',boxes,free?0:30,free)&&free){ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.fillStyle='#fff';ctx.fillRect(-4.5,-4.5,9,9);ctx.fillStyle='#8A2F1B';ctx.fillRect(-3,-3,6,6);ctx.restore()}}
   for(let n=from;n<=to;n++){
@@ -332,11 +336,11 @@ function number(x,y,i){const t=String(i+1),w=Math.max(16,t.length*7+8),u=x-11,v=
   ctx.font='750 11px system-ui,-apple-system,"Segoe UI",sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,u,v+.5)}
 /* Dans le jeu, une bulle nomme l'étape touchée. Hors du jeu, son paragraphe s'ouvre dans le panneau (showStep). */
 const bub=$('#bub');
-function tip(){const i=route&&game?route.on:null,h=i==null?null:stops.find(s=>s.i===i);if(!h){bub.hidden=true;return}
+function tip(){const i=null,h=i==null?null:stops.find(s=>s.i===i);if(!h){bub.hidden=true;return}
   if(+bub.dataset.i!==i||bub.dataset.p!==pick.id){const q=route.p[i];bub.dataset.i=i;bub.dataset.p=pick.id;bub.style.setProperty('--c',SIGN[q.s][0]);
     bub.innerHTML='<b>'+(i+1)+'. '+esc(q.n)+'</b><small>'+esc([yr(q.a),i?q.w:T(pick.k==='plante'?'origine':'naissance')].filter(Boolean).join(' · '))+'</small>'}
   bub.hidden=false;const w=bub.offsetWidth,k=bub.offsetHeight,up=h.sy-k-28>(game?game.el:$('.top')).getBoundingClientRect().bottom;bub.style.transform='translate('+Math.round(Math.max(8,Math.min(W-w-8,h.sx-w/2)))+'px,'+Math.round(up?h.sy-k-26:h.sy+24)+'px)'}
-function goStop(i){const q=route.p[i];fit([q.x,q.y,q.x,q.y],Math.max(7,Math.min(9,cam.z)));markStop(i);if(!game)showStep(i)}
+function goStop(i){const q=route.p[i];fit([q.x,q.y,q.x,q.y],Math.max(7,Math.min(9,cam.z)));markStop(i);if(!game)showStep(i);else game.stop(i)}
 function markStop(i){if(route){route.on=i<0?null:i;draw()}for(const b of panel.querySelectorAll('.st'))b.classList.toggle('on',+b.dataset.st===i);const b=panel.querySelector('.st.on');if(b)b.scrollIntoView({block:'nearest'})}
 
 /* ----- Gestes ----- */
@@ -615,17 +619,17 @@ function wantEmpires(){const k=ep||'';if(ep&&!rep){rep={villes:[],routes:[],zone
       routes:j.routes.map(v=>{const p=[];for(let i=0;i<v[5].length;i+=2)p.push([(v[5][i]+180)/360*U,py(v[5][i+1])]);return {n:v[n],a:v[3],b:v[4],p}}),
       zones:j.zones.map(z=>{const path=new Path2D(),b=[1e9,1e9,-1e9,-1e9];for(const q of z[6]){const m=q.length,at=i=>[px(q[i%m]),py(q[(i+1)%m])];for(let i=0;i<m;i+=2){const [x,y]=at(i),[c,d]=at(i+2);if(!i)path.moveTo((x+at(m-2)[0])/2,(y+at(m-2)[1])/2);path.quadraticCurveTo(x,y,(x+c)/2,(y+d)/2);b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}path.closePath()}return {k:z[0],n:z[1+n],a:z[4],b:z[5],path,box:b,l:z[6].map(q=>{let u=0,w=0,m=q.length/2;for(let i=0;i<q.length;i+=2){u+=px(q[i])/m;w+=py(q[i+1])/m}return [u,w]})}})};draw()}).catch(()=>{rep=null})}
   if(sets[k]!==undefined){if(sets[k]&&reigns!==sets[k])useSet(k);return}sets[k]=null;useSet(k);load(k?'epoque-'+k+'.json':'empires.json').then(j=>{
-  const F=j.f.map(f=>{let o=null;return ()=>{if(o)return o;const path=new Path2D(),box=[1e9,1e9,-1e9,-1e9],rs=[];let area=0;
-    for(const r of f){const q=[];let u=0,w=0;for(let k=0;k<r.length;k+=2){/* fichiers d'époque : centièmes de degré, en écarts */if(j.d){u+=r[k];w+=r[k+1]}else{u=r[k]*10;w=r[k+1]*10}const x=px(u/100),y=py(w/100);q.push([x,y]);k?path.lineTo(x,y):path.moveTo(x,y);box[0]=Math.min(box[0],x);box[1]=Math.min(box[1],y);box[2]=Math.max(box[2],x);box[3]=Math.max(box[3],y)}path.closePath();rs.push(q)}
+  const F=j.f.map(f=>{let o=null;return ()=>{if(o)return o;const path=new Path2D(),box=[1e9,1e9,-1e9,-1e9],rs=[],parts=[];let area=0;
+    for(const r of f){const q=[];let u=0,w=0;for(let k=0;k<r.length;k+=2){/* fichiers d'époque : centièmes de degré, en écarts */if(j.d){u+=r[k];w+=r[k+1]}else{u=r[k]*10;w=r[k+1]*10}const x=px(u/100),y=py(w/100);q.push([x,y]);k?path.lineTo(x,y):path.moveTo(x,y);box[0]=Math.min(box[0],x);box[1]=Math.min(box[1],y);box[2]=Math.max(box[2],x);box[3]=Math.max(box[3],y)}path.closePath();rs.push(q);parts.push([Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))])}
     /* Place du nom : le plus large passage du plus grand morceau. */
     const size=q=>Math.abs(q.reduce((s,p,k)=>{const n=q[(k+1)%q.length];return s+p[0]*n[1]-n[0]*p[1]},0))/2,big=rs.reduce((m,q)=>size(q)>size(m)?q:m,rs[0]);for(const q of rs)area+=size(q);
     let y0=1e9,y1=-1e9;for(const p of big){y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
     let best={w:0};for(let k=2;k<=8;k++){const y=y0+(y1-y0)*k/10,xs=[];big.forEach((p,n)=>{const m=big[(n+1)%big.length];if((p[1]>y)!==(m[1]>y))xs.push(p[0]+(m[0]-p[0])*(y-p[1])/(m[1]-p[1]))});xs.sort((a,b)=>a-b);
       for(let n=0;n+1<xs.length;n+=2){const w=(xs[n+1]-xs[n])*(1-Math.abs(k-5)*.04);if(w>best.w)best={w,x:(xs[n]+xs[n+1])/2,y,h:y1-y0}}}
-    return o={path,box,area,spot:best}}});
+    return o={path,box,parts,area,spot:best}}});
   const n=LANG==='en'?4:LANG==='es'?5:3;
   const list=j.e.map(e=>({id:e[0],a:e[1],b:e[2],n:e[n]||(G.pays[e[6][0][2].split(' ')[0]]||[''])[0],c:HUE[e[7]],t:e[6],k:e[8]||'e',v:e[9]===undefined?null:[e[9],e[10]]}));
-  sets[k]={list,by:new Map(list.map(e=>[e.id,e])),F};if(k===(ep||''))useSet(k);drawTime();if(view)view();draw()}).catch(()=>{setTimeout(()=>{delete sets[k]},15000)})}
+  sets[k]={list,by:new Map(list.map(e=>[e.id,e])),F};if(k===(ep||''))useSet(k);if(game&&an!=null)game.era();drawTime();if(view)view();draw()}).catch(()=>{setTimeout(()=>{delete sets[k]},15000)})}
 let emps=null;
 function empires(){if(emps)return emps;emps=[];
   for(const e of reigns.list){if(an<e.a||an>=e.b)continue;const t=e.t.find(t=>an>=t[0]&&an<t[1]);if(!t)continue;
@@ -636,6 +640,12 @@ function empires(){if(emps)return emps;emps=[];
   /* Dessous : peuples et cultures, puis petits États, puis grands États ; dessus : colonies et provinces. */
   return emps.sort((a,b)=>RANK[a.k]-RANK[b.k]||b.area-a.area)}
 const RANK={c:0,s:1,e:2,k:3},LAB={e:0,s:1,k:2,c:3};
+/* Le jeu montre la carte de l'époque : camps = identifiant -> couleur (vide : carte de l'époque seule). */
+let camps=null;const inCamps=()=>empires().slice().sort((a,b)=>camps.has(a.id)-camps.has(b.id));
+function era(y,l){camps=l;an=y;emps=people=null;cache.clear();const k=y==null?null:Object.keys(EPOQUES).find((k,n,a)=>n===a.length-1||y<EPOQUES[a[n+1]].s[0][0]);ep=k;if(y==null)useSet(null);else wantEmpires();draw()}
+/* Le morceau d'un empire le plus proche d'un lieu (les Britanniques à Waterloo : la Grande-Bretagne, pas le Canada). */
+function closest(e,i){const l=e.paths(base).flatMap(p=>p.parts||[p.main||p.box]).map(b=>({x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,a:(b[2]-b[0])*(b[3]-b[1])})),m=Math.max(...l.map(p=>p.a));
+  return l.filter(p=>p.a>m*.004).reduce((o,p)=>{const x=Math.abs(p.x-i.x),d=Math.hypot(Math.min(x,U-x),p.y-i.y);return !o||d<o.d?{...p,d}:o},null)}
 const inEmpire=(e,x,y)=>e.paths(base).some(p=>x>=p.box[0]&&x<=p.box[2]&&y>=p.box[1]&&y<=p.box[3]&&(ctx.setTransform(1,0,0,1,0,0),ctx.isPointInPath(p.path,x,y,'evenodd')));
 function hitEmpire(x,y){if(!hitCountry(x,y))return null;const w=toWorld(x,y),wx=((w[0]%U)+U)%U;return empires().slice().reverse().find(e=>inEmpire(e,wx,w[1]))||null}
 const tl=$('#tl'),rg=$('#yr'),fz=$('#fz');
@@ -732,7 +742,9 @@ W=innerWidth;H=innerHeight;
 /* Le jeu : jeu.js se charge au premier appui sur « Jouer », et pilote la carte par ces fonctions. */
 $('#play').onclick=()=>{const go=()=>window.geoJeu({G,T,LANG,fmt,esc,norm,KIND,MAPS,ORDER,items,byId,svg,dot,img,kk,px,py,U,S,cam,cv,toScreen,toWorld,fit,fly,minZ,draw,disc,pin,makeRoute,fitRoute,yr,read,hitCountry,TILE,map:()=>map,on,full,size:()=>[W,H],
     start:g=>{hint();if(bar)closeBar();close();hideRes();game=g;cache.clear();document.body.classList.add('jeu');top_();draw()},
-    stop:()=>{game=null;route=pick=sel=null;stops=[];bub.hidden=true;cache.clear();document.body.classList.remove('jeu');top_();clamp();draw()},
+    era,eraOn:()=>an!=null&&!!reigns,camps:i=>an!=null&&reigns?empires().filter(e=>camps.has(e.id)).map(e=>({id:e.id,n:e.n,c:camps.get(e.id),p:i?closest(e,i):null})):[],
+    bioOf,runs,loadBios,span,signSvg,SIGN,route:()=>route,stopAt:(x,y)=>{const h=stops.find(h=>Math.abs(h.sx-x)<h.r+6&&Math.abs(h.sy-y)<22);return h?h.i:-1},mark:k=>{if(route){route.on=k;draw()}},
+    stop:()=>{game=null;era(null,null);route=pick=sel=null;stops=[];bub.hidden=true;cache.clear();document.body.classList.remove('jeu');top_();clamp();draw()},
     show:(i,trajet)=>{sel=null;pick=i;route=i&&trajet?makeRoute(i):null;stops=[];if(!route)clamp();draw()}});
   if(window.geoJeu)go();else{const e=document.createElement('script');e.src='jeu.js';e.onload=go;document.body.append(e)}};
 /* Pour les tests. */

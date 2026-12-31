@@ -8,7 +8,8 @@ const save=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){r
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 const el=document.createElement('section');el.className='gm';el.setAttribute('aria-label',T('Le jeu'));document.body.append(el);
 const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-let Q=window.geoQuestions||null,round=null,q=null,guess=null,sol=null;
+const MED='<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+A.SIGN.prix[1]+'M8 16.500l4 2 4-2V23l-4-2-4 2z"/></svg>';
+let Q=window.geoQuestions||null,E=window.geoCamps||null,round=null,q=null,guess=null,sol=null;
 /* ----- Choix de la partie : au départ, ce que montre la carte ----- */
 const pr=save.choix||{};let theme=A.map(),kinds=null,type=pr.type||'tout';
 const own=t=>A.MAPS[t][1].filter(k=>A.ORDER.includes(k)&&k!=='danse');
@@ -19,7 +20,7 @@ const inTheme=i=>theme==='monde'||A.MAPS[theme][1].includes(i.k)||(G.aussi[i.id]
 const pool=()=>A.items.filter(i=>inTheme(i)&&(!kinds||kinds.has(kindOf(i))||theme==='histoire'&&PERS.has(i.k)&&kinds.has('person')||theme==='culture'&&i.k==='person'&&kinds.has('ecrivain')));
 const done=l=>l.filter(i=>save.ok[i.id]).length;
 const btn=(a,v,on,h)=>'<button data-'+a+'="'+v+'" aria-pressed="'+on+'">'+h+'</button>';
-function menu(){round=q=guess=sol=null;api.hl.clear();A.show(null);const l=pool();
+function menu(){round=q=guess=sol=null;A.era(null,null);api.hl.clear();A.show(null);const l=pool();
   el.innerHTML='<div class="gt"><h2 style="flex:1" id="gh">'+T('À toi de jouer !')+'</h2><button class="x" data-a="quit" aria-label="'+T('Quitter le jeu')+'">'+X+'</button></div>'
    +'<p class="gc" style="margin:0">'+T('{n} questions. Écris le nom qui se cache sur la carte, ou montre le bon endroit.',{n:N})+'</p>'
    +'<div class="gq">'+T('Thème')+'</div><div class="go3">'+['monde','histoire','nature','culture'].map(m=>btn('m',m,m===theme,T(m==='monde'?'Tout':A.MAPS[m][0]))).join('')+'</div>'
@@ -32,6 +33,7 @@ function deal(){const l=shuffle(pool()),miss=l.filter(i=>save.non[i.id]&&!save.o
   return shuffle(miss.concat(neuf,rest).slice(0,N))}
 async function go(){save.choix={type};store();
   if(!Q){el.querySelector('[data-a=go]').disabled=true;try{const r=await fetch('questions-'+A.LANG+'.json');Q=window.geoQuestions=r.ok?await r.json():{}}catch(e){Q={}}}
+  if(!E)try{const r=await fetch('camps-'+A.LANG+'.json');E=window.geoCamps=r.ok?await r.json():{}}catch(e){E={}}
   if(api.off)return;const l=deal();if(!l.length)return;round={l,n:0,pts:0,log:[]};ask()}
 /* ----- Une question ----- */
 const low=t=>t.replace(/^(Le |La |Les |L’|Un |Une |Des |El |Los |Las |The )/,m=>m.toLowerCase()),plural=t=>/^(Les|Des|Los|Las) /.test(t);
@@ -50,13 +52,21 @@ const giv=i=>{const t=' '+norm(i.t)+' ';return [i.n.split(/[,(]/)[0],...i.c.map(
 const about=i=>{const h=(Q[i.id]||[])[3];if(!h||!h[0]||PERS.has(i.k)||i.k==='empire'||giv(i))return '';const n=' '+norm(h[0])+' ',w=norm(i.t).split(' ').filter(x=>x.length>3);
   return w.length&&w.every(x=>n.includes(' '+x.slice(0,Math.max(4,x.length-2))))?'':i.t+(i.k==='livre'||i.k==='tableau'?' · '+i.s.split(' · ')[0]:'')};
 const asked=i=>type==='tout'?(Math.random()<.5||given(i)?'nom':'lieu'):type;
-function ask(){const i=round.l[round.n];guess=sol=null;api.hl.clear();q={i,k:asked(i),h:0};const f=Q[i.id];
+/* Batailles et dates (camps-*.json) : id -> [phrase d'ouverture, année de la carte, empires en présence, 1 = la phrase dirait où]. */
+const TINT=['#E2572B','#2F6FD0','#3E9B4F','#8E4EC6','#C99700','#C2347F'];
+function opening(i){const e=E&&E[i.id];if(!e){A.era(null,null);return}
+  const hide=e[3]&&q.k==='lieu';q.o=hide?e[0].split(',')[0]+'.':e[0];q.e=true;A.era(e[1],new Map((hide?[]:e[2]).map((id,n)=>[id,TINT[n%TINT.length]])))}
+function ask(){const i=round.l[round.n];guess=sol=null;api.hl.clear();q={i,k:asked(i),h:0};opening(i);const f=Q[i.id];
   if(q.k==='nom'){q.t=f&&f[0]||T('Qui, ou quoi, se cache ici ?');q.c=f?f[1]:i.k==='animal'?i.s:'';q.hint=f&&f[2]||'';
-    if(i.k==='date'&&G.temps[i.id])q.t+=' ('+dateOf(i)+')';A.show(i,!!G.trajets[i.id])}
+    if(i.k==='date'&&G.temps[i.id]&&!q.o)q.t+=' ('+dateOf(i)+')';A.show(i,!!G.trajets[i.id])}
   else{Object.assign(q,{w:where(i)});q.t=q.w.q;q.c=q.w.c||'';A.show(null)}
   card();frame()}
 const dateOf=i=>i.s&&i.s.length<40?i.s:A.yr(G.temps[i.id][0]);
-function frame(){const i=q.i;if(q.k==='lieu'&&!sol){const m=A.minZ();A.fly(A.px(15),A.py(25),Math.max(m,A.size()[0]<760?1.4:2));return}
+/* Le cadre d'une date : le lieu et le centre des empires, sauf ceux du bout du monde. */
+const near=(x,c)=>x-c>U/2?x-U:c-x>U/2?x+U:x;
+function frame(){const i=q.i;
+  if(q.e&&!sol){const l=A.camps(i).filter(e=>e.p).map(e=>[near(e.p.x,i.x),e.p.y]).filter(p=>Math.abs(p[0]-i.x)<U*.3);if(l.length||q.k==='nom'){l.push([i.x,i.y]);const X=l.map(p=>p[0]),Y=l.map(p=>p[1]),m=q.k==='nom'?30:70;A.fit([Math.min(...X)-m,Math.min(...Y)-m,Math.max(...X)+m,Math.max(...Y)+m],4.8);return}}
+  if(q.k==='lieu'&&!sol){const m=A.minZ();A.fly(A.px(15),A.py(25),Math.max(m,A.size()[0]<760?1.4:2));return}
   const b=[];if(q.k==='nom'&&G.trajets[i.id]){A.fitRoute();return}
   if(G.zones[i.id])for(const z of G.zones[i.id])for(const p of z)b.push([A.px(p[0]),A.py(p[1])]);
   if(sol)b.push([sol.x,sol.y]);else b.push([i.x,i.y]);
@@ -65,7 +75,8 @@ function frame(){const i=q.i;if(q.k==='lieu'&&!sol){const m=A.minZ();A.fly(A.px(
 const head=()=>'<div class="gt"><span class="gs">'+(round.n+1)+'/'+round.l.length+'</span><span class="gp"><i style="width:'+(round.n+(sol?1:0))/round.l.length*100+'%"></i></span><span class="gs">'+T('{n} points',{n:round.pts})+'</span><button class="x" data-a="quit" aria-label="'+T('Quitter le jeu')+'">'+X+'</button></div>';
 /* Première lettre de chaque mot, puis des tirets. */
 const mask=t=>t.split(' ').map(w=>w.replace(/[\p{L}\p{N}]+/gu,m=>m.length<3&&/^\p{Ll}/u.test(m)?m:m[0]+'_'.repeat(m.length-1))).join('  ');
-function card(){const i=q.i;const ab=q.k==='lieu'?about(i):'';let h=head()+'<h2 id="gq" tabindex="-1">'+(ab?'<small class="ga">'+esc(ab)+'</small>':'')+esc(q.t)+'</h2>'+(q.c?'<p class="gc">'+esc(q.c)+'</p>':'');
+const legend=()=>A.camps().sort((a,b)=>TINT.indexOf(a.c)-TINT.indexOf(b.c)).map(e=>'<span><i style="background:'+e.c+'"></i>'+esc(e.n)+'</span>').join('');
+function card(){const i=q.i;const ab=q.k==='lieu'?about(i):'';let h=head()+(q.o?'<p class="go1">'+esc(q.o)+'</p><div class="gk">'+legend()+'</div>':'')+'<h2 id="gq" tabindex="-1">'+(ab?'<small class="ga">'+esc(ab)+'</small>':'')+esc(q.t)+'</h2>'+(q.c?'<p class="gc">'+esc(q.c)+'</p>':'');
   if(q.k==='nom'){const c=clues();for(let n=0;n<q.h;n++)h+='<div class="gh">'+c[n]+'</div>';
     h+='<form class="gf"><input id="gi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="'+T('Ta réponse')+'" aria-label="'+T('Ta réponse')+'"><button class="gb">'+T('Valider')+'</button></form><div class="gl">'+(q.h<c.length?'<button data-a="hint">'+T('Indice (−2 points)')+'</button>':'')+'<button data-a="skip">'+T('Je ne sais pas')+'</button></div>'}
   else h+='<div class="g2"><button class="gb" data-a="here"'+(guess?'':' disabled')+'>'+T(guess?'Valider cet endroit':'Touche la carte')+'</button></div><div class="gl"><button data-a="skip">'+T('Je ne sais pas')+'</button></div>';
@@ -100,21 +111,35 @@ function zoneKm(id,g){let best=1e9;for(const z of G.zones[id]){const P=z.map(p=>
 const WIDE=new Set(['animal','plante','plat','boisson','danse','tradition']);
 function judge(){const i=q.i,z=WIDE.has(i.k)&&G.zones[i.id]?zoneKm(i.id,guess):null,d=z==null?km(guess,q.w):z,c=guess.c&&i.c.includes(guess.c);
   return {d,r:d<=300||WIDE.has(i.k)&&c?2:d<=1000||c&&!PERS.has(i.k)?1:0}}
-function finish(r,d){const i=q.i,p=r===2?Math.max(4,10-2*q.h):r===1?5:0;sol={x:q.w?q.w.x:i.x,y:q.w?q.w.y:i.y,r,p};round.pts+=p;round.log.push({i,p});
+/* Une personne : l'épisode de la question. Pour « qui est-ce ? », le paragraphe qui partage le plus de mots rares avec la question ; à défaut, le premier. */
+const deep=t=>new Set(norm(t).split(' ').filter(x=>x.length>4).map(x=>x.slice(0,6)));
+const flat=b=>Array.isArray(b.r)?b.r.map(x=>x[0]).join(''):b.x||'';
+function episode(i,n){const h=(Q[i.id]||[])[3];if(q.k==='lieu')return h&&h[0]&&h[1]>=0&&h[1]<n?h[1]:0;
+  const P=[];for(let k=0;k<n;k++)P.push(deep(A.bioOf(i.id,k).map(flat).join(' ')));const own=deep(i.t+' '+i.o),w=[...deep(q.t)].filter(x=>!own.has(x));let best=0,top=.9;
+  P.forEach((p,k)=>{const s=w.reduce((s,x)=>s+(p.has(x)?1/P.filter(z=>z.has(x)).length:0),0);if(s>top+(k?.01:0)){top=s;best=k}});return best}
+/* Le paragraphe de l'étape k, tiré de la biographie ; sans paragraphe, le lieu, la date et l'étape. */
+function step(k){const i=q.i,rt=A.route(),p=rt.p[k],B=A.bioOf(i.id,k),bx=el.querySelector('.ge');if(!bx)return;A.mark(k);
+  bx.innerHTML='<h3><i style="--c:'+A.SIGN[p.s][0]+'">'+A.signSvg(p.s)+'</i><span>'+(k+1)+'. '+esc(p.n)+'<small>'+esc([A.yr(p.a),k?p.w:T('naissance')].filter(Boolean).join(' · '))+'</small></span></h3>'+B.map(b=>'<p>'+A.runs(b)+'</p>').join('')
+    +(p.lk&&!B.some(b=>(b.r||[]).some(x=>x[2]===p.lk.id))?'<button class="gn" data-r="'+esc(p.lk.id)+'">'+A.dot(A.kk(p.lk))+esc(p.lk.t)+'</button>':'');bx.scrollTop=0}
+function life(){const me=q;const go=()=>{if(q===me&&sol&&A.route()){step(episode(me.i,A.route().p.length));A.fitRoute()}};A.show(me.i,true);go();A.loadBios().then(go)}
+/* Sous le nom : pour un roi ou un empereur, les dates de règne à la place des dates de vie ; pour un lauréat, ses prix. */
+const qui=i=>{const k=(G.rois||{})[i.id],g=G.regnes[i.id];return k&&g?T(k===2?'Au pouvoir : {d}':'Règne : {d}',{d:A.span(g)})+' · '+i.s.split(' · ').slice(1).join(' · '):i.s};
+const prix=i=>{const l=(G.prix||{})[i.id];return l?'<ul class="gx">'+l.map(s=>{const m=/^(?:(\d+) )?(.*?)( \d{4})?( \(.*\))?$/.exec(s);return '<li>'+MED+esc((m[1]>1?m[1]+' ':'')+T(m[2])+(m[3]||'')+(m[4]?' '+T(m[4].trim()):''))+'</li>'}).join('')+'</ul>':''};
+function finish(r,d){const i=q.i,p=r===2?Math.max(4,10-2*q.h):r===1?5:0;const vie=PERS.has(i.k)&&!!G.trajets[i.id];sol={x:q.w?q.w.x:i.x,y:q.w?q.w.y:i.y,r,p,vie};round.pts+=p;round.log.push({i,p});
   if(r===2){save.ok[i.id]=1;delete save.non[i.id]}else save.non[i.id]=1;store();
   if(q.k==='lieu'){if(WIDE.has(i.k))for(const c of i.c)api.hl.add(c);if(!PERS.has(i.k))A.show(i)}
   const last=round.n+1===round.l.length,im=i.im?'<span class="th" style="--c:'+A.KIND[A.kk(i)].c+'"><img src="'+esc(A.img(i,250))+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span>':'';
   const ou=q.w?q.w.n:i.n,dist=q.k==='lieu'&&guess&&d>0&&r<2?T('Tu étais à {n} km.',{n:A.fmt(d<100?Math.round(d):Math.round(d/10)*10)})+' ':'';
-  el.innerHTML=head()+'<div class="gr">'+im+'<div><h2 id="gq" tabindex="-1"><small class="'+(r===2?'bon':r?'pre':'non')+'">'+T(r===2?'Bravo !':r?'Presque !':guess||q.typed?'Raté !':'La réponse')+(p?' +'+p:'')+'</small>'+esc(i.t)+'</h2><p>'+dist+esc(ou)+(q.k==='lieu'&&q.c?' · '+esc(q.c):q.k==='nom'&&i.s?' · '+esc(i.s):'')+'</p></div></div>'
+  el.innerHTML=head()+'<div class="gr">'+im+'<div><h2 id="gq" tabindex="-1"><small class="'+(r===2?'bon':r?'pre':'non')+'">'+T(r===2?'Bravo !':r?'Presque !':guess||q.typed?'Raté !':'La réponse')+(p?' +'+p:'')+'</small>'+esc(i.t)+'</h2><p>'+dist+(vie?'':esc(ou))+(PERS.has(i.k)?(vie?'':' · ')+esc(qui(i)):q.k==='lieu'&&q.c?' · '+esc(q.c):q.k==='nom'&&i.s?' · '+esc(i.s):'')+'</p></div></div>'+prix(i)+(vie?'<div class="ge" tabindex="0"></div>':q.o?'<div class="gk">'+legend()+'</div>':'')
     +'<div class="g2"><button class="gb sec2" data-r="'+esc(i.id)+'">'+T('Lire l’article')+'</button><button class="gb" data-a="next">'+T(last?'Voir mon score':'Suivante')+'</button></div>';
-  if(q.k==='lieu'||!G.trajets[i.id])frame();A.draw();el.querySelector('[data-a=next]').focus({preventScroll:true})}
-function end(){const s=Math.round(round.pts/round.l.length*10),rec=s>(save.max||0);if(rec)save.max=s;store();q=guess=sol=null;api.hl.clear();A.show(null);
+  if(vie)life();else if(q.k==='lieu'||!G.trajets[i.id])frame();A.draw();el.querySelector('[data-a=next]').focus({preventScroll:true})}
+function end(){A.era(null,null);const s=Math.round(round.pts/round.l.length*10),rec=s>(save.max||0);if(rec)save.max=s;store();q=guess=sol=null;api.hl.clear();A.show(null);
   el.innerHTML='<div class="gt"><h2 style="flex:1" id="gq" tabindex="-1">'+T('{n} points sur 100',{n:s})+(rec&&s?' · '+T('nouveau record !'):'')+'</h2><button class="x" data-a="quit" aria-label="'+T('Quitter le jeu')+'">'+X+'</button></div><p class="gc" style="margin:0">'+T('Cartes réussies : {a} sur {b}',{a:A.fmt(done(pool())),b:A.fmt(pool().length)})+'</p><ul class="gz">'
     +round.log.map(({i,p})=>'<li><button data-r="'+esc(i.id)+'">'+A.dot(A.kk(i))+'<b>'+esc(i.t)+'</b><i class="'+(p>5||p===4?'bon':p?'pre':'non')+'">'+(p?'+'+p:'0')+'</i></button></li>').join('')+'</ul><div class="g2"><button class="gb sec2" data-a="menu">'+T('Changer de thème')+'</button><button class="gb" data-a="go">'+T('Rejouer')+'</button></div>';A.fly(A.px(12),A.py(30),A.minZ())}
 /* ----- Gestes ----- */
 el.addEventListener('submit',e=>{e.preventDefault();if(sol)return;const v=el.querySelector('#gi').value.trim();if(!v)return;q.typed=v;
   const ok=right(q.i,v);el.querySelector('#gi').blur();finish(ok?2:0)});
-el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+el.addEventListener('click',e=>{const a=e.target.closest('a[data-read]');if(a){e.preventDefault();A.read(a.dataset.read,a.dataset.t);return}const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.r){A.read(d.r);return}
   if(d.m){theme=d.m;kinds=null;menu();el.querySelector('[data-m='+theme+']').focus()}
   else if(d.k){kinds=kinds||new Set();kinds.has(d.k)?kinds.delete(d.k):kinds.add(d.k);if(!kinds.size)kinds=null;menu();el.querySelector('[data-k='+d.k+']').focus()}
@@ -125,13 +150,16 @@ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   else if(d.a==='here'&&guess){const j=judge();finish(j.r,j.d)}
   else if(d.a==='next'){round.n++;round.n<round.l.length?ask():end()}});
 const api={el,hl:new Set(),off:false,
+  /* Les empires de l'époque viennent d'arriver. */
+  era(){if(!q||!q.e)return;const b=el.querySelector('.gk');if(b)b.innerHTML=legend();frame()},
+  stop(k){if(sol&&sol.vie)step(k)},
   quit(){api.off=true;el.remove();A.stop();document.querySelector('#play').focus({preventScroll:true})},
-  tap(x,y){if(!q||q.k!=='lieu'||sol)return;const w=A.toWorld(x,y),neuf=!guess;guess={x:((w[0]%U)+U)%U,y:Math.max(0,Math.min(U,w[1])),c:A.hitCountry(x,y)};if(neuf)card();A.draw()},
+  tap(x,y){if(sol&&sol.vie){const k=A.stopAt(x,y);if(k>=0)step(k);return}if(!q||q.k!=='lieu'||sol)return;const w=A.toWorld(x,y),neuf=!guess;guess={x:((w[0]%U)+U)%U,y:Math.max(0,Math.min(U,w[1])),c:A.hitCountry(x,y)};if(neuf)card();A.draw()},
   /* L'endroit touché, le bon endroit, et l'écart entre les deux. */
-  paint(ctx,from,to,s){if(!guess&&!(sol&&q&&q.k==='lieu'))return;const [W,H]=A.size(),at=(p,n)=>[(p.x+n*U-A.cam.x)*s+W/2,(p.y-A.cam.y)*s+H/2];
+  paint(ctx,from,to,s){if(sol&&sol.vie&&!guess)return;if(!guess&&!(sol&&q&&q.k==='lieu'))return;const [W,H]=A.size(),at=(p,n)=>[(p.x+n*U-A.cam.x)*s+W/2,(p.y-A.cam.y)*s+H/2];
     for(let n=from-1;n<=to+1;n++){const b=sol&&at(sol,n);let a=guess&&at(guess,n);
       if(a&&b){const w=U*s;if(a[0]-b[0]>w/2)a[0]-=w;if(b[0]-a[0]>w/2)a[0]+=w;ctx.setLineDash([7,6]);ctx.lineCap='round';ctx.lineWidth=5;ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.lineWidth=2.500;ctx.strokeStyle='#16292D';ctx.stroke();ctx.setLineDash([])}
-      if(b){A.disc(b[0],b[1],11,'#fff');A.disc(b[0],b[1],8,'#1B7F3A');if(PERS.has(q.i.k))A.pin(b[0],b[1],q.i)}
+      if(b&&!sol.vie){A.disc(b[0],b[1],11,'#fff');A.disc(b[0],b[1],8,'#1B7F3A');if(PERS.has(q.i.k))A.pin(b[0],b[1],q.i)}
       if(a){ctx.shadowColor='#16292d73';ctx.shadowBlur=7;A.disc(a[0],a[1],12,'#fff');ctx.shadowBlur=0;ctx.shadowColor='transparent';A.disc(a[0],a[1],9,sol&&sol.r===2?'#1B7F3A':sol&&sol.r===0?'#C2321F':'#0066FF');A.disc(a[0],a[1],3,'#fff')}}},
   /* Pour les tests. */
   state:()=>({round,q,guess,sol}),right,force:(l,k)=>{type=k;round={l,n:0,pts:0,log:[]};ask()}};
