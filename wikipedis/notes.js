@@ -38,7 +38,7 @@ async function sync(){if(!sb||!user)return;if(busy){again=true;return}busy=true;
 function connect(){let k='';try{k=AUTH.find(x=>localStorage.getItem(x))||''}catch(e){}if(!k)return;
   const s=document.createElement('script');s.src='../supabase.js';s.onload=async()=>{
     try{sb=window.supabase.createClient(URL_,KEY,{auth:{storageKey:k,flowType:'implicit',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,lock:async(n,t,fn)=>await fn()}});
-      const r=await sb.auth.getSession();user=r&&r.data&&r.data.session&&r.data.session.user||null;sync();if(user)window.wkCards?.connect(sb,user.id)}catch(e){sb=null}};
+      const r=await sb.auth.getSession();user=r&&r.data&&r.data.session&&r.data.session.user||null;sync();if(user){window.wkCards?.connect(sb,user.id);window.wkPics?.connect(sb,user)}}catch(e){sb=null}};
   document.head.append(s);
   addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()})}
 
@@ -84,7 +84,7 @@ function editor(o){
   if(open)commit();
   const f=document.createElement('div');f.className='med'+(o.note?' med-n':'');
   f.innerHTML=(o.title!=null?'<input class="med-h" type="text" aria-label="Titre de la section" maxlength="120">':'')
-    +'<div class="med-bar"><button type="button" data-b aria-label="Mettre en gras" aria-pressed="false"><b>'+T('Gras')[0]+'</b> '+T('Gras')+'</button><button type="button" data-l aria-label="Ajouter ou enlever une puce">• '+T('Puce')+'</button></div>'
+    +'<div class="med-bar"><button type="button" data-b aria-label="Mettre en gras" aria-pressed="false"><b>'+T('Gras')[0]+'</b> '+T('Gras')+'</button><button type="button" data-l aria-label="Ajouter ou enlever une puce">• '+T('Puce')+'</button>'+(o.pic&&window.wkPics?'<button type="button" data-p>'+wkPics.icon+'Photo</button>':'')+'</div>'
     +'<div class="med-t" contenteditable="true" role="textbox" aria-multiline="true" aria-label="'+esc(o.label)+'" data-ph="'+esc(o.ph||'')+'"></div>'
     +'<div class="med-f"><button class="btn primary" type="button" data-ok>'+T('Enregistrer')+'</button><button class="btn" type="button" data-no>'+T('Annuler')+'</button>'+(o.reset?'<button class="btn med-r" type="button" data-reset>'+esc(o.reset)+'</button>':'')+'</div>';
   const ed=f.querySelector('.med-t'),hi=f.querySelector('.med-h'),bb=f.querySelector('[data-b]');if(hi)hi.value=o.title;
@@ -101,6 +101,7 @@ function editor(o){
   f.querySelector('.med-bar').addEventListener('pointerdown',e=>e.preventDefault());f.querySelector('.med-bar').addEventListener('mousedown',e=>e.preventDefault());
   bb.onclick=()=>{ed.focus();document.execCommand('bold');st()};
   f.querySelector('[data-l]').onclick=()=>{ed.focus();bullet(ed)};
+  const pb=f.querySelector('[data-p]');if(pb)pb.onclick=o.pic;
   f.querySelector('[data-ok]').onclick=()=>commit(true);
   f.querySelector('[data-no]').onclick=()=>{open=null;redraw()};
   const rs=f.querySelector('[data-reset]');if(rs)rs.onclick=()=>{if(rs.dataset.sure){open=null;o.del();redraw();return}rs.dataset.sure=1;rs.textContent=o.sure};
@@ -125,16 +126,18 @@ function decorate(id){
     if(v){const t=document.createElement('div');t.className='msec';t.innerHTML=html(v.x,s.orig.quotes);s.els[0].before(t);s.els.forEach(e=>e.remove());s.els=[t];if(s.h&&v.h)s.h.textContent=s.name=v.h;s.mod=true}}
   // Note
   const nk=id+'|n',nv=get(nk),box=document.createElement('section');box.className='mnote';box.setAttribute('aria-label',T('Mes notes'));
-  const edNote=()=>{const e=editor({note:true,label:T('Mes notes'),ph:T('Écris ta note ici…'),text:nv?nv.x:'',reset:nv?T('Effacer la note'):'',sure:T('Confirmer l’effacement'),del:()=>put(nk,null),save:v=>{if(v.x)put(nk,{x:v.x});else if(nv)put(nk,null)}});
+  const edNote=()=>{const e=editor({note:true,pic:()=>wkPics.pick(id),label:T('Mes notes'),ph:T('Écris ta note ici…'),text:nv?nv.x:'',reset:nv?T('Effacer la note'):'',sure:T('Confirmer l’effacement'),del:()=>put(nk,null),save:v=>{if(v.x)put(nk,{x:v.x});else if(nv)put(nk,null)}});
     box.className='mnote';box.innerHTML='<div class="mnote-h"><b>'+T('Mes notes')+'</b></div>';box.append(e.f);e.focus()};
   if(nv){box.innerHTML='<div class="mnote-h"><b>'+T('Mes notes')+'</b><button class="mbtn sm" type="button">'+PEN+T('Modifier')+'</button></div><div class="mnote-t">'+html(nv.x)+'</div>';box.querySelector('button').onclick=edNote}
   else{box.className='mnote add';box.innerHTML='<button class="mbtn" type="button">'+PLUS+T('Ajouter une note')+'</button>';box.querySelector('button').onclick=edNote}
   last.after(box);
+  window.wkPics?.decorate(id,box,toast);
   // Un bouton discret par section
   for(const s of secs){const b=document.createElement('button');b.type='button';b.className='msed';b.innerHTML=PEN+'Modifier';b.setAttribute('aria-label','Modifier '+(s.name?'la section « '+s.name+' »':'l’introduction'));
+    window.wkPics?.decorate(id,s.els[s.els.length-1],toast,s.key);
     if(s.h){s.h.classList.add('mh');s.h.append(b)}else{b.classList.add('mi');s.els[0].before(b)}
     b.onclick=()=>{const text=s.els.map(e=>e.matches('p,blockquote')?read(e):read(e)).filter(Boolean).join('\n');
-      const e=editor({label:'Texte de la section',title:s.h?s.name:null,text,reset:s.mod?'Revenir au texte d’origine':'',sure:'Confirmer : effacer ma version',del:()=>put(s.k,null),
+      const e=editor({pic:()=>wkPics.pick(id,s.key),label:'Texte de la section',title:s.h?s.name:null,text,reset:s.mod?'Revenir au texte d’origine':'',sure:'Confirmer : effacer ma version',del:()=>put(s.k,null),
         save:v=>put(s.k,Object.assign({x:v.x},v.h&&v.h!==s.orig.h?{h:v.h}:{}))});
       s.els[0].before(e.f);s.els.forEach(x=>x.hidden=true);if(s.h)s.h.hidden=true;else b.hidden=true;e.focus()}}
 }
