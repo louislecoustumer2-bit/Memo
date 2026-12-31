@@ -28,7 +28,7 @@
       entry(id,({c:'film',p:'tableau',l:'livre'})[id[0]],title,[w?.wiki]);
     }
     for(const [kind,db] of [['person',window.wkPersons],['date',window.wkEvents],['invention',window.wkInventions],
-      ['animal',window.wkAnimals],['lieu',window.wkPlaces],['plat',window.wkDishes],['coutume',window.wkCustoms]]){
+      ['animal',window.wkAnimals],['lieu',window.wkPlaces],['plat',window.wkDishes],['coutume',window.wkCustoms],['empire',window.wkEmpires]]){
       for(const [id,x] of Object.entries(db||{})){
         entry(id,kind,String(x.title||x.name||'').split(' · ')[0],[x.name,x.sci,...(x.makers||[])]);
       }

@@ -225,6 +225,7 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 <script src="portraits.js"></script>
 <script src="dates.js"></script>
 <script src="inventions.js"></script>
+<script src="empires.js"></script>
 <script src="animaux.js"></script>
 <script src="../polatouche.js"></script>
 <script src="plantes.js"></script>
@@ -254,7 +255,7 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 /* Wikipedis : la base de fiches commune aux applis d'Ourodoris.
    Données : oeuvres.js (window.artCatalogue + window.wkIndex : titres et auteurs) personnes.js (window.wkPersons) dates.js (window.wkEvents : grandes dates de l’histoire) inventions.js (window.wkInventions) animaux.js et plantes.js (window.wkAnimals), plats.js (window.wkDishes) et prix.js (fiches et étiquettes des lauréats, window.wkPrix).
    Adresses : #l13 (livre), #p1 (tableau), #c20 (film), #philo-camus (personne), #ev-bastille (date), #inv-fusion (invention), #an-caracal (animal), #pl-baobab (plante), #lieu-uluru (lieu), #plat-nems (cuisine), #dan-tango (danse), #tra-holi (tradition), #auteur/Nom (page d'un auteur). */
-const C=window.artCatalogue||{},IDX=window.wkIndex||[],P=window.wkPersons||{},E=window.wkEvents||{},V=window.wkInventions||{},N=window.wkAnimals||{},Q=window.wkPlaces||{},DI=window.wkDishes||{},CU=window.wkCustoms||{};
+const C=window.artCatalogue||{},IDX=window.wkIndex||[],P=window.wkPersons||{},E=window.wkEvents||{},V=window.wkInventions||{},N=window.wkAnimals||{},Q=window.wkPlaces||{},DI=window.wkDishes||{},CU=window.wkCustoms||{},EM=window.wkEmpires||{};
 const $=s=>document.querySelector(s),main=$('#main');
 const {T,lang:LG}=window.wkL,TP=window.wkL.prix;
 const MINE=window.wkMine||{decorate(){},commit(){},on(){},text:()=>''};
@@ -262,7 +263,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[’'`]/g,"'").replace(/[^\p{L}\p{N}']+/gu,' ').trim();
 const key=s=>norm(s).replace(/[^\p{L}\p{N}]/gu,'');
 const CAT={l:'livres',p:'peinture',c:'cinema'};
-const KIND={livres:T('Livre'),peinture:T('Tableau'),cinema:T('Film'),person:T('Personne'),date:T('Date'),invention:T('Invention'),animal:T('Animal'),plante:T('Plante'),lieu:T('Lieu'),plat:T('Cuisine'),danse:T('Danse'),tradition:T('Tradition')};
+const KIND={livres:T('Livre'),peinture:T('Tableau'),cinema:T('Film'),person:T('Personne'),date:T('Date'),invention:T('Invention'),animal:T('Animal'),plante:T('Plante'),lieu:T('Lieu'),plat:T('Cuisine'),danse:T('Danse'),tradition:T('Tradition'),empire:T('Empire')};
 const WHO={livres:T('Auteur'),peinture:T('Artiste'),cinema:T('Réalisation')};
 const fmt=n=>Number(n).toLocaleString({fr:'fr-FR',en:'en-GB',es:'es-ES'}[LG]);
 const pl=(n,a,b)=>fmt(n)+' '+(n>1?(b?T(b):T(a)+'s'):T(a));
@@ -288,6 +289,9 @@ for(const x of dishes)byId.set(x.id,x);
 /* Danses (dan-*) et traditions (tra-*) */
 const customs=Object.keys(CU).map(id=>({id,cat:id.startsWith('dan-')?'danse':'tradition',title:CU[id].title,sub:CU[id].pays,maker:CU[id].pays,e:CU[id]}));
 for(const x of customs)byId.set(x.id,x);
+/* Empires et civilisations (emp-*), du plus ancien au plus récent */
+const realms=Object.keys(EM).sort((a,b)=>EM[a].y-EM[b].y).map(id=>({id,cat:'empire',title:EM[id].title,sub:EM[id].date,maker:EM[id].lieu,e:EM[id]}));
+for(const x of realms)byId.set(x.id,x);
 const FLORE=[['F','Fruits'],['L','Fleurs'],['G','Légumes']];
 const GENRES=[['P','Plats'],['D','Desserts'],['C','Cocktails'],['S','Spiritueux et alcools']];
 const byMaker=new Map();for(const w of works){for(const n of new Set([w.maker,...names(w.maker)])){const k=key(n);if(!k)continue;if(!byMaker.has(k))byMaker.set(k,[]);byMaker.get(k).push(w)}}
@@ -302,9 +306,9 @@ const castOf=w=>String(w.d.cast||'').split(', ').map(n=>n.replace(/\s*\(.*$/,'')
 const byCast=new Map();for(const w of works)if(w.cat==='cinema')for(const n of castOf(w)){const k=key(n);if(!byCast.has(k))byCast.set(k,[]);byCast.get(k).push(w)}
 const adapted=new Map();for(const w of works)if(w.cat==='cinema'&&w.d.srcId){if(!adapted.has(w.d.srcId))adapted.set(w.d.srcId,[]);adapted.get(w.d.srcId).push(w)}
 /* ordre de « Tout » : les personnes, les dates, les inventions, les animaux et les plantes, les lieux, puis livres, tableaux et films en alternance */
-const order=(()=>{const L=works.filter(w=>w.cat==='livres'),Pt=works.filter(w=>w.cat==='peinture'),F=works.filter(w=>w.cat==='cinema'),o=[...people,...events,...invents,...animals,...places,...dishes,...customs];
+const order=(()=>{const L=works.filter(w=>w.cat==='livres'),Pt=works.filter(w=>w.cat==='peinture'),F=works.filter(w=>w.cat==='cinema'),o=[...people,...events,...realms,...invents,...animals,...places,...dishes,...customs];
   for(let i=0;i<Math.max(L.length,Pt.length,F.length);i++){if(L[i])o.push(L[i]);if(Pt[i])o.push(Pt[i]);if(F[i])o.push(F[i])}return o})();
-const COUNT={all:order.length,person:people.length,prix:laureates.length,date:events.length,invention:invents.length,animal:animals.filter(x=>x.cat==='animal').length,plante:animals.filter(x=>x.cat==='plante').length,lieu:places.length,chien:animals.filter(x=>x.e.metier).length,plat:dishes.length,danse:customs.filter(x=>x.cat==='danse').length,tradition:customs.filter(x=>x.cat==='tradition').length,symbole:animals.filter(x=>x.e.symb).length,livres:0,peinture:0,cinema:0};for(const w of works)COUNT[w.cat]++;
+const COUNT={all:order.length,person:people.length,prix:laureates.length,date:events.length,empire:realms.length,invention:invents.length,animal:animals.filter(x=>x.cat==='animal').length,plante:animals.filter(x=>x.cat==='plante').length,lieu:places.length,chien:animals.filter(x=>x.e.metier).length,plat:dishes.length,danse:customs.filter(x=>x.cat==='danse').length,tradition:customs.filter(x=>x.cat==='tradition').length,symbole:animals.filter(x=>x.e.symb).length,livres:0,peinture:0,cinema:0};for(const w of works)COUNT[w.cat]++;
 
 /* ----- Images (mêmes sources qu'Artis, et même mémoire sur l'appareil) ----- */
 const isUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>\\`]+$/.test(u);
@@ -371,7 +375,7 @@ function rows(){let list=st.f==='prix'?laureates.filter(x=>x.p.prix.some(t=>t.st
 function cardHTML(x){const d=x.d||{},y=x.cat==='animal'||x.cat==='plante'||x.cat==='plat'||x.cat==='danse'||x.cat==='tradition'?x.e.classe:x.e?x.sub:String(d.year||'');
   return '<a class="card" href="#'+esc(x.id)+'"><span class="cv'+(x.cat==='peinture'?' pt':x.cat==='person'?' portrait':'')+'">'+coverHTML(x)+'</span><span class="cb">'+(x.cat==='person'?'':'<span class="ck">'+(x.cat==='plat'?esc(y):KIND[x.cat]+(y?' · '+esc(y):''))+'</span>')+'<span class="ct">'+esc(x.title)+'</span>'+(x.cat==='person'?(x.p.prix||[]).map(t=>'<span class="cp">'+MEDAL+esc(TP(t))+'</span>').join(''):'')+'<span class="cm">'+esc(x.cat==='person'?x.sub:x.cat==='date'?x.e.lieu:st.f==='symbole'?x.e.symb:x.maker)+'</span></span></a>'}
 function chips(){const c=(f,l)=>'<button class="chip" type="button" data-f="'+f+'" aria-pressed="'+(st.f===f||(f==='person'&&st.f==='prix')||(f==='animal'&&(st.f==='chien'||st.f==='symbole')))+'">'+T(l)+'<span>'+fmt(COUNT[f])+'</span></button>';
-  return '<div class="chips" role="group" aria-label="'+T('Type de fiche')+'">'+c('all','Tout')+c('person','Personnes')+c('date','Dates')+c('invention','Inventions')+c('animal','Animaux')+(COUNT.plante?c('plante','Plantes'):'')+c('lieu','Lieux')+c('plat','Cuisine')+c('danse','Danses')+c('tradition','Traditions')+c('livres','Livres')+c('peinture','Tableaux')+c('cinema','Films')+'</div>'
+  return '<div class="chips" role="group" aria-label="'+T('Type de fiche')+'">'+c('all','Tout')+c('person','Personnes')+c('date','Dates')+c('empire','Empires')+c('invention','Inventions')+c('animal','Animaux')+(COUNT.plante?c('plante','Plantes'):'')+c('lieu','Lieux')+c('plat','Cuisine')+c('danse','Danses')+c('tradition','Traditions')+c('livres','Livres')+c('peinture','Tableaux')+c('cinema','Films')+'</div>'
   +((st.f==='animal'||st.f==='plante'||st.f==='chien'||st.f==='symbole')?'<div class="chips sub" role="group" aria-label="'+T(st.f==='plante'?'Plantes':'Animaux')+'">'+(st.f==='plante'?FLORE.map(([v,l])=>'<button class="chip" type="button" data-g="'+v+'" aria-pressed="'+(st.g===v)+'">'+T(l)+'<span>'+animals.filter(x=>x.cat==='plante'&&x.e.g===v).length+'</span></button>').join(''):c('chien','Chiens'))+c('symbole','Symboles de pays')+'</div>':'')
   +(st.f==='plat'?'<div class="chips sub" role="group" aria-label="'+T('Cuisine')+'">'+[['','Toute la cuisine'],...GENRES].map(([v,l])=>'<button class="chip" type="button" data-g="'+v+'" aria-pressed="'+(st.g===v)+'">'+T(l)+'<span>'+dishes.filter(x=>!v||x.e.g===v).length+'</span></button>').join('')+'</div>':'')
   +(st.f==='person'?'<div class="chips sub" role="group" aria-label="'+T('Lauréats')+'">'+c('prix','Prix')+'</div>':'')
@@ -539,6 +543,17 @@ function viewCustom(x){const e=x.e,L=customs.filter(y=>y.cat===x.cat),k=L.indexO
     +relHTML('À découvrir aussi',(e.near||[]).map(i=>byId.get(i)).filter(Boolean))
     +'<nav class="evnav" aria-label="'+T('Fiches voisines')+'">'+near(L[k-1],T('← Avant'))+near(L[k+1],T('Après →'))+'</nav>';
   look()}
+/* Empire ou civilisation : la grande image, les repères, son cœur sur la carte, le récit, puis ses grandes figures. */
+function viewRealm(x){const e=x.e,k=realms.indexOf(x),im=e.img,near=(y,l)=>y?'<a href="#'+esc(y.id)+'"><small>'+l+' · '+esc(y.sub)+'</small>'+esc(y.title)+'</a>':'';
+  document.title=x.title+' · Wikipedis';
+  main.innerHTML=CRUMB()+'<div class="fiche solo"><article class="f-main"><p class="f-kind">'+T('Empire ou civilisation')+'</p><h1>'+esc(x.title)+'</h1><p class="f-sub">'+esc(e.date)+'</p>'
+    +(im?'<figure class="fig pfig hero"><img src="'+esc(im.v)+'" alt="'+esc(im.cap||x.title)+'" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.hidden=true"><figcaption>'+esc(im.cap)+' <a href="'+esc(im.src)+'" target="_blank" rel="noopener">Source ↗</a></figcaption></figure>':'')
+    +'<div class="inv ani"><dl>'+[['Quand',e.date],['Où',e.lieu],['Son cœur',e.org]].map(f=>'<div><dt>'+T(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>').join('')+'</dl></div>'
+    +(window.wkCarte?'<figure class="fig cartef">'+wkCarte({c:[[e.lon+180,84-e.lat]]},esc(T('Carte du monde')+' : '+e.org))+'<figcaption>'+T('Le point montre le cœur de cet empire.')+' <a href="../geographis/#'+esc(x.id)+'">'+T('Voir sur la carte Géopolitis')+'</a></figcaption></figure>':'')
+    +eventHTML(e.blocks||[])+'</article></div>'
+    +relHTML('À découvrir aussi',(e.near||[]).map(i=>byId.get(i)).filter(Boolean))
+    +'<nav class="evnav" aria-label="'+T('Fiches voisines')+'">'+near(realms[k-1],T('← Avant'))+near(realms[k+1],T('Après →'))+'</nav>';
+  look()}
 function viewAuthor(name){const p=personOf.get(key(name));if(p){history.replaceState(null,'','#'+p.id);cur=p.id;showCard(p);return}
   const made=byMaker.get(key(name))||[],played=(byCast.get(key(name))||[]).filter(w=>!made.includes(w)),ws=made.concat(played),cats=new Set(made.map(w=>w.cat)),role=!made.length&&played.length?'Cinéma':cats.size===1?{livres:'Auteur',peinture:'Artiste',cinema:'Réalisation'}[[...cats][0]]:'Auteur';
   document.title=name+' · Wikipedis';
@@ -612,7 +627,7 @@ function route(){MINE.commit();const raw=location.hash.slice(1);
   if(h.startsWith('auteur/'))viewAuthor(h.slice(7));
   else{const x=byId.get(h);if(!x){location.hash='';return}showCard(x)}
   scrollTo(0,0)}
-function showCard(x){x.cat==='person'?viewPerson(x):x.cat==='date'?viewEvent(x):x.cat==='invention'?viewInvention(x):x.cat==='animal'||x.cat==='plante'?viewAnimal(x):x.cat==='plat'?viewDish(x):x.cat==='danse'||x.cat==='tradition'?viewCustom(x):x.cat==='lieu'?viewPlace(x):viewWork(x);
+function showCard(x){x.cat==='person'?viewPerson(x):x.cat==='date'?viewEvent(x):x.cat==='invention'?viewInvention(x):x.cat==='animal'||x.cat==='plante'?viewAnimal(x):x.cat==='plat'?viewDish(x):x.cat==='danse'||x.cat==='tradition'?viewCustom(x):x.cat==='empire'?viewRealm(x):x.cat==='lieu'?viewPlace(x):viewWork(x);
   const f=main.querySelector('.fiche'),h=f&&linksHTML(x.id);if(h)f.insertAdjacentHTML('afterend',h);MINE.decorate(x.id)}
 /* Après une note ou une modification : la même fiche, au même endroit. */
 MINE.on(()=>{textIdx=null;const x=byId.get(cur);if(!x)return;const y=scrollY;showCard(x);scrollTo(0,y)});

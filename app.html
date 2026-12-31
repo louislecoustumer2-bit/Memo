@@ -6508,7 +6508,7 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
   known(id){return /^wk-[lp]\d{1,4}$/.test(id)||this.byId.has(id)},
   load(){if(this.on)return;this.on=true;const self=this;
     const get=src=>new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.append(s)});
-    (async()=>{await Promise.all([get('wikipedis/reponses.js'),get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),get('wikipedis/plats.js'),get('wikipedis/coutumes.js'),get('wikipedis/lieux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');await get('wikipedis/musiciens.js');await get('wikipedis/plantes.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{
+    (async()=>{await Promise.all([get('wikipedis/reponses.js'),get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),get('wikipedis/plats.js'),get('wikipedis/coutumes.js'),get('wikipedis/empires.js'),get('wikipedis/lieux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');await get('wikipedis/musiciens.js');await get('wikipedis/plantes.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{
       self.build();
       if(window.wkAnswers&&window.wkIndex&&window.wkPersons){
         window.wkAnswers.build();self.answersReady=true;
@@ -6575,6 +6575,12 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
       if(e.img&&isUrl(e.img.v))B.push({t:'img',v:e.img.v,cap:e.img.cap||''});
       B.push(fact(e.classe,e.pays),fact('Berceau',e.lieu),fact('Quand',e.moment),fact('En bref',e.menu),fact('Patrimoine immatériel de l’Unesco',e.unesco),...(e.blocks||[]).map(b=>Object.assign({},b)));
       const near=(e.near||[]).filter(i=>U[i]);if(near.length)B.push({t:'h',x:'À découvrir aussi'},...near.map(i=>({t:'ln',k:'art',v:i,x:U[i].title})));
+      out.push({id,v:1,title:e.title,blocks:B,created:t,updated:t,wk:true})}
+    /* Les empires et les civilisations. */
+    const M=window.wkEmpires||{};
+    for(const id in M){const e=M[id],t=stamp(),fact=(k,v)=>({t:'p',x:k+' : '+v,r:[[k+' : ','b'],[v,'']]}),B=[];
+      if(e.img&&isUrl(e.img.v))B.push({t:'img',v:e.img.v,cap:e.img.cap||''});
+      B.push(fact('Quand',e.date),fact('Où',e.lieu),fact('Son cœur',e.org),...(e.blocks||[]).map(b=>Object.assign({},b)));
       out.push({id,v:1,title:e.title,blocks:B,created:t,updated:t,wk:true})}
     for(const pid of Object.keys(P).sort((a,b)=>(P[a].o||0)-(P[b].o||0))){const p=P[pid],B=(p.blocks||[]).map(b=>Object.assign({},b)),ws=byP.get(pid)||[];
       /* Une seule image par personne : son portrait, comme sur la page Wikipedis. */
