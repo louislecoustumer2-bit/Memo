@@ -549,13 +549,14 @@ const ruler=i=>an!=null&&reignsIn(i,an);
 function whereAt(i,y){const t=G.temps[i.id];let p={x:i.x,y:i.y,n:i.n};const st=G.trajets[i.id]||[];let k=-1;
   for(let j=0;j<st.length;j++){if(st[j][3]&&st[j][3]>y)break;if(st[j][3]||y>=t[0]+25)k=j}
   if(k>=0)p={x:px(((st[k][2]+540)%360)-180),y:py(st[k][1]),n:st[k][0]};return p}
-/* Une date ou une invention reste affichée quelques années autour de la sienne. */
+/* Batailles, grandes dates et inventions : visibles de 25 ans avant à 25 ans après (Louis, 31 décembre 2026). Tableaux et livres : quelques années autour. */
 const near=y=>y<-3000?300:y<0?50:y<1000?25:y<1500?12:y<1800?6:y<1900?4:2;
+const around=(i,w,y)=>i.k==='date'?(y<-3000?300:25):i.k==='invention'?Math.max(25,w):w;
 const LASTS=new Set(['monument','plat','boisson','danse','tradition']);   // existe encore après sa date
 function atYear(y){const o=[],w=near(y);
   for(const i of items){if(!inMap(i,TIMED.has(map)?map:'histoire'))continue;const t=G.temps[i.id];if(!t)continue;
     if(PERS.has(i.k)){const r=G.regnes[i.id],top=reignsIn(i,y);if(top||t[0]+16<=y&&y<=(t[1]||NOW)){const p=top&&r[4]?{x:px(r[6]),y:py(r[5]),n:r[4]}:whereAt(i,y),c=Object.create(i);c.x=p.x;c.y=p.y;c.n=p.n;c.top=!!top;o.push(c)}}
-    else if(LASTS.has(i.k)?t[0]<=y:Math.abs(t[0]-y)<=w)o.push(i)}
+    else if(LASTS.has(i.k)?t[0]<=y:Math.abs(t[0]-y)<=around(i,w,y))o.push(i)}
   return o.sort((a,b)=>(b.top?1:0)-(a.top?1:0))}
 let people=null;
 function visible(){if(game)return [];if(an==null)return items.filter(i=>listed(i)&&!mute(i));if(!people)people=atYear(an);return people.filter(i=>mute(i)?full():on.has(kk(i)))}
@@ -630,7 +631,7 @@ const swatch=e=>'<button class="it em" data-emp="'+e.id+'"><span class="sw" styl
 /* Les peuples et petits États ne sont datés que par les cartes d'origine : « vers ». */
 const when=e=>e.v?(e.v[0]===e.v[1]?T('vers {a}',{a:yy(e.v[0])}):T('de {a} à {b} environ',{a:yy(e.v[0]),b:yy(e.v[1])})):span([e.a,e.b]);
 const note=()=>'<p class="src">'+T('Frontières approximatives, surtout avant 1800. Contours : historical-basemaps (A. Ourednik, licence GPL-3), simplifiés et complétés.')+'</p>';
-function showYear(){if(an==null)return;const LL=reigns?empires().slice().sort((a,b)=>LAB[a.k]-LAB[b.k]||b.area-a.area):[],L1=LL.filter(e=>e.k==='e'||e.k==='s'),L2=LL.filter(e=>e.k==='c'),L3=LL.filter(e=>e.k==='k');sel=pick=null;more={};const l=people=people||atYear(an),t=l.filter(i=>i.top),v=l.filter(i=>PERS.has(i.k)&&!i.top),d=l.filter(i=>!PERS.has(i.k)&&!LASTS.has(i.k)).sort((a,b)=>G.temps[a.id][0]-G.temps[b.id][0]),c=map==='culture'?l.filter(i=>LASTS.has(i.k)).sort((a,b)=>G.temps[b.id][0]-G.temps[a.id][0]):[];
+function showYear(){if(an==null)return;const LL=reigns?empires().slice().sort((a,b)=>LAB[a.k]-LAB[b.k]||b.area-a.area):[],L1=LL.filter(e=>e.k==='e'||e.k==='s'),L2=LL.filter(e=>e.k==='c'),L3=LL.filter(e=>e.k==='k');sel=pick=null;more={};const l=people=people||atYear(an),t=l.filter(i=>i.top),v=l.filter(i=>PERS.has(i.k)&&!i.top),d=l.filter(i=>!PERS.has(i.k)&&!LASTS.has(i.k)).sort((a,b)=>Math.abs(G.temps[a.id][0]-an)-Math.abs(G.temps[b.id][0]-an)||G.temps[a.id][0]-G.temps[b.id][0]),c=map==='culture'?l.filter(i=>LASTS.has(i.k)).sort((a,b)=>G.temps[b.id][0]-G.temps[a.id][0]):[];
   open(yy(an),T('Le monde à cette date'),sec(T('Au pouvoir'),t.map(who).join(''),t.length)+(reigns?sec(T('Empires et États'),some('e',L1,swatch),L1.length)+sec(T('Peuples et cultures'),some('u',L2,swatch),L2.length)+sec(T('Colonies et provinces'),some('k',L3,swatch),L3.length):'')+sec(T('Autour de cette date'),some('d',d),d.length)+sec(T('Ils vivent à cette époque'),some('v',v),v.length)+sec(T('Plats et traditions qui existent déjà'),some('c',c),c.length)+note());view=showYear;draw()}
 function showEmpire(e,go){if(!e)return;sel=pick=null;more={};if(an==null||an<e.a||an>=e.b)setYear(e.a);empires();
   const l=people=people||atYear(an),mine=i=>(G.regnes[i.id]||['','','',''])[3].split(' ').includes(e.id),t=l.filter(i=>i.top&&mine(i)),others=items.filter(i=>mine(i)&&!t.some(x=>x.id===i.id)).sort((a,b)=>G.regnes[a.id][0]-G.regnes[b.id][0]);
