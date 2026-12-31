@@ -35,16 +35,17 @@ async function go(){save.choix={type};store();
   if(api.off)return;const l=deal();if(!l.length)return;round={l,n:0,pts:0,log:[]};ask()}
 /* ----- Une question ----- */
 const low=t=>t.replace(/^(Le |La |Les |L’|Un |Une |Des |El |Los |Las |The )/,m=>m.toLowerCase()),plural=t=>/^(Les|Des|Los|Las) /.test(t);
-/* Pour une personne : une étape datée de sa vie, sauf si le texte nomme déjà le lieu. */
-function step(i){const r=A.makeRoute(i);if(!r)return null;const l=r.p.slice(1).filter(s=>s.w&&!/^(mort|études?|dies|died|studies|death|muere|muerte|estudios)$/i.test(s.w)&&!norm(s.n).split(' ').some(m=>m.length>3&&norm(s.w).includes(m)));
-  /* Un moment marquant : une étape qui a son article, sinon une étape assez précise. */
-  const m=l.filter(s=>s.lk),p=m.length?m:l.filter(s=>s.w.length>12),o=p.length?p:l;return o.length?o[Math.floor(Math.random()*o.length)]:null}
-function where(i){const t=low(i.t),a=i.s.split(' · ')[0],s=(x,y)=>T(plural(i.t)?y:x,{t,a});
-  if(PERS.has(i.k)){const e=step(i);if(!e)return {q:T('Où est le lieu de naissance de {t} ?',{t:i.t}),x:i.x,y:i.y,n:i.n};
-    const w=e.w[0].toUpperCase()+e.w.slice(1);return {q:e.a?T('{t}, {a} : où est-ce ?',{t:i.t,a:A.yr(e.a)}):T('{t} : où est-ce ?',{t:i.t}),c:w,x:((e.x%U)+U)%U,y:e.y,n:e.n}}
+/* La question sur le lieu vient des fichiers de questions : [texte, étape (0 = naissance, -1 = lieu de la carte), indice sous la question]. */
+function where(i){const h=(Q[i.id]||[])[3],r=h&&h[1]>=0&&A.makeRoute(i),e=r&&r.p[h[1]];
+  if(h&&h[0])return e?{q:h[0],x:((e.x%U)+U)%U,y:e.y,n:e.n}:{q:h[0],x:i.x,y:i.y,n:i.n};
+  const o=place(i);if(h&&h[2]&&!o.c)o.c=h[2];return o}
+function place(i){const t=low(i.t),a=i.s.split(' · ')[0],s=(x,y)=>T(plural(i.t)?y:x,{t,a});
+  if(PERS.has(i.k))return {q:T('Où est le lieu de naissance de {t} ?',{t:i.t}),x:i.x,y:i.y,n:i.n};
   const o={x:i.x,y:i.y,n:i.n};
   o.q=i.k==='animal'&&G.zones[i.id]?s('Où vit {t} ?','Où vivent {t} ?'):i.k==='lieu'||i.k==='monument'?s('Où se trouve {t} ?','Où se trouvent {t} ?'):i.k==='date'?T('Où cela s’est-il passé : {t} ?',{t:i.t}):i.k==='invention'?T('Où cette invention est-elle née : {t} ?',{t:i.t}):i.k==='tradition'?T('Où vit-on cette tradition : {t} ?',{t:i.t}):i.k==='tableau'?T('Où ce tableau a-t-il été peint : « {t} » ({a}) ?',{t:i.t,a}):i.k==='livre'?T('Quel endroit est lié à ce livre : « {t} » ({a}) ?',{t:i.t,a}):s('D’où vient {t} ?','D’où viennent {t} ?');return o}
-const asked=i=>type==='tout'?(Math.random()<.5?'nom':'lieu'):type;
+/* « Mort à Venise » : le titre donne déjà la réponse, on demande donc le nom. */
+const given=i=>{const h=(Q[i.id]||[])[3];if(h&&h[0])return false;const t=' '+norm(i.t)+' ';return [i.n.split(/[,(]/)[0],...i.c.map(c=>(G.pays[c]||[''])[0])].some(n=>norm(n).split(' ').some(x=>x.length>3&&t.includes(' '+x+' ')))};
+const asked=i=>type==='tout'?(Math.random()<.5||given(i)?'nom':'lieu'):type;
 function ask(){const i=round.l[round.n];guess=sol=null;api.hl.clear();q={i,k:asked(i),h:0};const f=Q[i.id];
   if(q.k==='nom'){q.t=f&&f[0]||T('Qui, ou quoi, se cache ici ?');q.c=f?f[1]:i.k==='animal'?i.s:'';q.hint=f&&f[2]||'';
     if(i.k==='date'&&G.temps[i.id])q.t+=' ('+dateOf(i)+')';A.show(i,!!G.trajets[i.id])}
