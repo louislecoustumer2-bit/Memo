@@ -148,11 +148,18 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lh button{border:0;background:none;color:var(--accent);font-weight:650;min-height:42px;padding:0 4px;font-size:.94rem}
 .life{list-style:none;margin:0;padding:0}
 .life li{position:relative}
-.life li+li::before{content:"";position:absolute;left:18px;top:-9px;height:18px;width:2.5px;background:#1D3F87;opacity:.4}
+.life li+li::before{content:"";position:absolute;left:23px;top:-9px;height:18px;width:2.5px;background:#1D3F87;opacity:.4}
 .st{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:6px 6px;min-height:46px}
 .st:hover,.st:focus-visible,.st.on{background:var(--soft)}
-.st i{position:relative;z-index:1;width:27px;height:27px;border-radius:50%;background:#1D3F87;color:#fff;display:grid;place-items:center;flex:none;font:700 .84rem/1 var(--sans)}
-.st i svg{width:16px;height:16px}
+.st i{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.st i svg{width:21px;height:21px}
+.st em{position:absolute;left:-5px;top:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#1D3F87;border:1.5px solid #fff;font:750 .7rem/15px var(--sans);text-align:center}
+.sl{display:flex;align-items:center;gap:7px;margin:0 0 7px 54px;max-width:calc(100% - 60px);border:0;border-radius:10px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--ink);font-weight:650;font-size:.9rem;text-align:left;padding:8px 11px;line-height:1.25}
+.sl svg,.bub svg{width:17px;height:17px;flex:none;color:var(--c)}.sl:hover{background:color-mix(in srgb,var(--c) 20%,#fff)}
+/* Bulle d'une étape, sur la carte */
+.bub{position:fixed;z-index:4;left:0;top:0;max-width:min(270px,calc(100vw - 16px));background:#fff;border-radius:14px;box-shadow:0 6px 22px #16292d45;padding:9px 13px;pointer-events:none}
+.bub b{display:block;line-height:1.25}.bub small{display:block;color:var(--muted);font-size:.87rem;line-height:1.3}.bub small::first-letter{text-transform:uppercase}
+.bub button{pointer-events:auto;display:flex;align-items:center;gap:7px;width:100%;margin-top:7px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:650;font-size:.92rem;line-height:1.25;text-align:left;padding:9px 11px}.bub button svg{color:#fff}
 .st span{min-width:0}.st b{display:block;font-weight:700;line-height:1.25}
 .st small{display:block;color:var(--muted);font-size:.88rem;line-height:1.35}
 .st small::first-letter{text-transform:uppercase}
@@ -215,6 +222,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   <div class="tk" id="tk" aria-hidden="true"><span style="left:0">−3000</span><span style="left:28%">0</span><span style="left:45%">1000</span><span style="left:60%">1500</span><span style="left:77%">1800</span><span style="left:88%">1900</span></div>
 </section>
 <div class="hint" id="hint" data-t>Touche un pays ou un point</div>
+<div class="bub" id="bub" hidden></div>
 <section class="panel" id="panel" aria-labelledby="pt" hidden></section>
 <section class="read" id="read" role="dialog" aria-modal="true" aria-label="Article de Wikipedis" hidden><div class="rb"><button id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg><b data-t>Carte</b></button><span id="rt"></span></div><div class="rf" id="rf"><p data-t>Ouverture de l’article…</p></div></section>
 <script>/* Même langue que Wikipedis ; ses textes ne sont chargés que si elle n'est pas le français. */

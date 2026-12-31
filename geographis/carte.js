@@ -192,8 +192,8 @@ function paint(){dirty=false;if(!base)return;
   if(rt)ctx.globalAlpha=.28;
   for(const p of shown)p.c.m.length>1?ring(p.sx,p.sy,p.c):point(p.sx,p.sy,p.c.m[0]);
   ctx.globalAlpha=1;
-  if(rt)drawRoute(rt);
-  else if(pick)for(let n=from;n<=to;n++){const sx=(pick.x+n*U-cam.x)*s+W/2,sy=(pick.y-cam.y)*s+H/2;pin(sx,sy,pick)}
+  if(rt)drawRoute(rt);else bub.hidden=true;
+  if(rt);else if(pick)for(let n=from;n<=to;n++){const sx=(pick.x+n*U-cam.x)*s+W/2,sy=(pick.y-cam.y)*s+H/2;pin(sx,sy,pick)}
 }
 function glyph(k,x,y,z,c){ctx.save();ctx.translate(x-z/2,y-z/2);ctx.scale(z/24,z/24);ctx.fillStyle=c;ctx.fill(ICON[k],'evenodd');ctx.restore()}
 function disc(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=c;ctx.fill()}
@@ -247,12 +247,40 @@ function labels(from,to,s,taken,routes=[]){const boxes=taken.concat(route?[]:sho
 /* ----- Trajet d'une vie : des flèches de la naissance à chaque étape, dans l'ordre ----- */
 /* Pour une plante : son voyage depuis son pays d'origine. Une flèche peut partir d'une étape plus ancienne (f). */
 let route=null,stops=[];      // trajet affiché, étapes dessinées à l'écran : {sx,sy,r,i}
+/* Logo de chaque étape (G.signes) : couleur et dessin. */
+const SIGN={
+  naissance:['#D6457A','M9 2.500h6v2l-1 1.200v1.800c2 .8 3.500 2.600 3.500 5V20a1.800 1.800 0 0 1-1.800 1.800H8.300A1.800 1.800 0 0 1 6.500 20v-7.500c0-2.400 1.500-4.200 3.500-5V5.700L9 4.500zM8.500 13v1.800h3V16.500h-3V18.300h3V20h4V13z'],
+  mort:['#4A5560','M10 2.500h4V7h4.500v4H14v10.500h-4V11H5.500V7H10z'],
+  prison:['#6A4C93','M3 3h18v2.500h-1.500V18.500H21V21H3v-2.500h1.500V5.500H3zM6.500 5.500v13H8.300v-13zM11 5.500v13h2v-13zM15.700 5.500v13h1.800v-13z'],
+  bataille:['#B3261E','M3 2.500l4.500 1 5 6.300 4.800-6.300 3.700-1-.9 4.300-6 6 2.600 2.900 1.800-1.400 1.300 1.500-1.900 1.900 2.600 2.600-1.900 1.900-2.600-2.700-1.700 1.700-1.300-1.400 1.200-1.700-2.700-2.700-2.700 2.700 1.200 1.700L8.700 21 7 19.300 4.400 22l-1.900-1.900 2.600-2.600L3.200 15.600l1.300-1.500 1.800 1.400L9 12.700 3.900 7z'],
+  traite:['#3D6B8C','M6 2.500h9l4.500 4.500v14.500H6zM14 4.500V8h3.500zM8.500 10.500V12h8.500v-1.500zM8.500 13.700v1.500h8.500v-1.500zM8.500 17v1.500h5V17z'],
+  prix:['#B8860B','M12 2l2.200 2 3-.2.6 2.900 2.500 1.600-1.200 2.700 1.200 2.700-2.500 1.600-.6 2.900-3-.2-2.200 2-2.200-2-3 .2-.6-2.900-2.500-1.600 1.200-2.700L3.700 8.300l2.500-1.600.6-2.900 3 .2zM12 7.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z'],
+  couronne:['#C08A00','M2.500 7l5 4L12 4l4.500 7 5-4-2 10.500h-15zM4.500 19h15v2.200h-15z'],
+  coeur:['#D6336C','M12 21C5 15.500 2.500 12 2.500 8.300A4.900 4.900 0 0 1 12 6.500a4.900 4.900 0 0 1 9.500 1.800C21.500 12 19 15.500 12 21z'],
+  foi:['#7C5CBF','M11 1.500h2v2.300h2.300v2H13V8.200l5 4.300V21h-4v-4a2 2 0 0 0-4 0v4H6v-8.500l5-4.300V5.800H8.700v-2H11zM2 15l3-2v8H2zM22 15l-3-2v8h3z'],
+  etude:['#2F6F4F','M12 3.500L23 9l-11 5.500L3.500 10.200V16H1.700V9zM5.500 13l6.500 3.300 6.500-3.300v4.200c-1.700 1.900-4 2.800-6.500 2.800s-4.800-.9-6.500-2.800z'],
+  musique:['#5B4BD6',KIND.musicien.d],film:['#444B9E','M3 5h2v2h2V5h10v2h2V5h2v14h-2v-2h-2v2H7v-2H5v2H3zM5 9v2h2V9zM5 13v2h2v-2zM17 9v2h2V9zM17 13v2h2v-2zM10 9v6l5-3z'],
+  peinture:['#C2347F',KIND.artiste.d],livre:['#8A4B22',KIND.livre.d],
+  science:['#0F7F6E','M8.500 2.500h7v2h-1.200v5l5.500 9.300a1.800 1.800 0 0 1-1.600 2.700H5.800a1.800 1.800 0 0 1-1.600-2.700l5.500-9.300v-5H8.500zM11.500 4.500v5.600L9 14.500h6l-2.500-4.400V4.500z'],
+  bateau:['#1F6FA8','M11 2h1.800v2l6 8H12.800v2H21l-2.500 5.500c-1 0-1.700-.8-2.200-.8-.8 0-1.300 1.300-2.800 1.300s-1.700-1.300-2.700-1.300S9.500 20 8 20s-1.700-1.300-2.500-1.300L3 14h8v-2H5z'],
+  avion:['#2B7BB9','M10.300 3.500c0-1 .7-2 1.700-2s1.700 1 1.700 2v5l8 5v2.200l-8-2.400v4.600l2.300 1.800v1.800L12 20.400l-4 1.100v-1.800l2.300-1.800v-4.600l-8 2.400v-2.200l8-5z'],
+  voyage:['#C2621B','M8.500 3h7v3.500H20v13.800H4V6.500h4.500zM10.300 4.800v1.700h3.400V4.800zM6.500 9v8.800h1.700V9zM15.800 9v8.800h1.700V9z'],
+  etat:['#33568A',KIND.monument.d],
+  batir:['#7A6A3A','M3 21V9h4V3h10v7h4v11h-7.500v-4h-3v4zM9.500 5.500v2h1.800v-2zM12.800 5.500v2h1.800v-2zM9.500 9.500v2h1.800v-2zM12.800 9.500v2h1.800v-2zM9.500 13.500v2h1.800v-2zM12.800 13.500v2h1.800v-2zM17.500 13v2H19v-2zM5 13v2h1.500v-2z'],
+  maison:['#4C8C4A','M12 3l10 8.500-1.300 1.500L19 11.600V21h-5v-6h-4v6H5v-9.400L3.300 13 2 11.500z'],
+  travail:['#8C5A3C','M9 3.500h6V7h6v5.500H3V7h6zM10.800 5.300V7h2.400V5.300zM3 14h7.500v1.800h3V14H21v6.500H3z'],
+  plante:['#8A7D00',KIND.plante.d],point:['#1D3F87','M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z']};
+for(const k in SIGN)SIGN[k][2]=new Path2D(SIGN[k][1]);
+const signOf=(i,k)=>{const [s,a]=((G.signes[i.id]||[])[k]||(k?'point':'naissance')+'|').split('|');return {s:SIGN[s]?s:'point',a:byId.get(a)||null}};
+const signSvg=s=>'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+SIGN[s][1]+'"/></svg>';
 const RC='#1D3F87',yr=y=>!y?'':y<0?-y+' '+T('av. J.-C.'):String(y);
 /* La longitude avance d'une étape à l'autre par le chemin le plus court, quitte à passer la ligne des 180°. */
+const link=o=>({s:o.s,lk:o.a});
 function makeRoute(i){const t=G.trajets[i.id];if(!t)return null;
-  const p=[{x:i.x,y:i.y,n:i.n}];t.forEach((a,k)=>{const f=a[5]===undefined?k:a[5],x=p[f].x;let u=px(a[2]);while(u-x>U/2)u-=U;while(u-x<-U/2)u+=U;p.push({x:u,y:py(a[1]),n:a[0],a:a[3],w:a[4],f})});
+  const p=[{x:i.x,y:i.y,n:i.n,...link(signOf(i,0))}];t.forEach((a,k)=>{const f=a[5]===undefined?k:a[5],x=p[f].x;let u=px(a[2]);while(u-x>U/2)u-=U;while(u-x<-U/2)u+=U;p.push({x:u,y:py(a[1]),n:a[0],a:a[3],w:a[4],f,...link(signOf(i,k+1))})});
   return {p,t0:performance.now()+(calm.matches?-1e6:750),ms:Math.max(200,Math.min(480,3200/t.length))}}
 function routeBox(){const b=[1e9,1e9,-1e9,-1e9];for(const q of route.p){b[0]=Math.min(b[0],q.x);b[1]=Math.min(b[1],q.y);b[2]=Math.max(b[2],q.x);b[3]=Math.max(b[3],q.y)}return b}
+const DW=31;                   // largeur d'une pastille
 const RF='650 12.5px system-ui,-apple-system,"Segoe UI",sans-serif';
 /* Arrondie vers le haut quand on va vers l'est, vers le bas au retour : l'aller et le retour restent distincts. */
 function curve(a,b){const dx=b.sx-a.sx,dy=b.sy-a.sy,d=Math.hypot(dx,dy),bow=Math.min(.2*d,90),mx=(a.sx+b.sx)/2+dy/d*bow,my=(a.sy+b.sy)/2-dx/d*bow;
@@ -262,14 +290,13 @@ function layRoute(s){const out=[],boxes=[];ctx.font=RF;
   for(const e of [panel,$('.zoom')])if(!e.hidden){const b=e.getBoundingClientRect();boxes.push([b.left,b.top,b.right,b.bottom])}
   /* Quand le monde se répète à l'écran, le trajet n'est dessiné qu'une fois. */
   const rb=routeBox(),n=Math.round((cam.x-(rb[0]+rb[2])/2)/U);{const g=[],at=[];
-    route.p.forEach((q,i)=>{const sx=(q.x+n*U-cam.x)*s+W/2,sy=(q.y-cam.y)*s+H/2;let c=g.find(c=>Math.hypot(c.sx-sx,c.sy-sy)<21);if(!c)g.push(c={sx,sy,l:[],n:q.n});c.l.push(i);at.push(c)});
-    for(const c of g){const k=c.l.filter(i=>i);c.home=c.l[0]===0;c.t=k.length>3?k[0]+'…'+k[k.length-1]:k.join(' · ');
-      c.w=k.length?Math.max(22,ctx.measureText(c.t).width+13):0;c.py=c.home?c.sy+15:c.sy;
-      if(c.home)boxes.push([c.sx-20,c.sy-51,c.sx+20,c.sy+2]);if(c.w)boxes.push([c.sx-c.w/2,c.py-11,c.sx+c.w/2,c.py+11])}
+    route.p.forEach((q,i)=>{const sx=(q.x+n*U-cam.x)*s+W/2,sy=(q.y-cam.y)*s+H/2;let c=g.find(c=>Math.hypot(c.sx-sx,c.sy-sy)<24);if(!c)g.push(c={sx,sy,l:[],ns:[]});c.l.push(i);if(!c.ns.includes(q.n))c.ns.push(q.n);at.push(c)});
+    /* Trois logos au plus au même endroit ; les autres sont comptés. */
+    for(const c of g){c.v=c.l.length>3?[c.l[0],c.l[1]]:c.l;c.p=c.l.length-c.v.length;c.w=(c.v.length+(c.p?1:0))*DW;c.n=c.ns.slice(0,2).join(', ');boxes.push([c.sx-c.w/2-2,c.sy-20,c.sx+c.w/2+2,c.sy+16])}
     /* Un nom évite d'abord les flèches, puis se contente d'éviter les autres noms. */
     const way=[];for(let i=1;i<at.length;i++)if(at[i]!==at[route.p[i].f]){const v=curve(at[route.p[i].f],at[i]),m=Math.min(60,Math.ceil(v.d/9));for(let j=1;j<m;j++)way.push(v.q(j/m))}
-    for(const c of g){const w=ctx.measureText(c.n).width,r=Math.max(c.w/2,c.home?6:0)+5,y=c.py,ok=[];
-      for(const [x0,y0] of [[c.sx+r,y],[c.sx-r-w,y],[c.sx-w/2,y+21],[c.sx-w/2,c.home?c.sy-60:y-21]]){const b=[x0-2,y0-8,x0+w+2,y0+8];
+    for(const c of g){const w=ctx.measureText(c.n).width,r=c.w/2+6,y=c.sy,ok=[];
+      for(const [x0,y0] of [[c.sx+r,y],[c.sx-r-w,y],[c.sx-w/2,y+26],[c.sx-w/2,y-30]]){const b=[x0-2,y0-8,x0+w+2,y0+8];
         if(b[0]<2||b[2]>W-2||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
         ok.push({b,x0,y0,n:way.filter(p=>p[0]>b[0]&&p[0]<b[2]&&p[1]>b[1]&&p[1]<b[3]).length})}
       const best=ok.sort((a,b)=>a.n-b.n)[0];if(best){boxes.push(best.b);c.lx=best.x0;c.ly=best.y0}}
@@ -278,21 +305,32 @@ function layRoute(s){const out=[],boxes=[];ctx.font=RF;
 function drawRoute(rt){const now=(performance.now()-route.t0)/route.ms,last=route.p.length-1;stops=[];ctx.lineCap=ctx.lineJoin='round';
   for(const {g,at} of rt.out){
     for(let i=1;i<=last;i++){const a=at[route.p[i].f],b=at[i],f=Math.max(0,Math.min(1,now-i+1));if(a===b||!f)continue;
-      const {d,q}=curve(a,b),end=b.home?(b.w?13:5):Math.max(13,b.w/2+2),tb=1-Math.min(.45,end/d);
+      const {d,q}=curve(a,b),end=Math.max(17,b.w/2+2),tb=1-Math.min(.45,end/d);
       const N=26,T=tb*f,pt=[];for(let j=0;j<=N;j++)pt.push(q(T*j/N));
       const e=pt[N],h=pt[N-3],an=Math.atan2(e[1]-h[1],e[0]-h[0]),z=Math.min(12,Math.max(7,d*.28));
       const line=()=>{ctx.beginPath();pt.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()};
       const head=()=>{ctx.beginPath();ctx.moveTo(e[0]+Math.cos(an)*2,e[1]+Math.sin(an)*2);for(const o of [.46,-.46])ctx.lineTo(e[0]-Math.cos(an+o)*z,e[1]-Math.sin(an+o)*z);ctx.closePath()};
       ctx.strokeStyle='#fff';ctx.lineWidth=5.5;line();ctx.lineWidth=3;head();ctx.stroke();
       ctx.strokeStyle=ctx.fillStyle=RC;ctx.lineWidth=2.6;line();head();ctx.fill()}
-    for(const c of g){const show=c.l.some(i=>now>=i-.15);if(!show)continue;
-      if(c.w&&c.l.some(i=>i&&now>=i-.15)){const x=c.sx-c.w/2,y=c.py-11;ctx.beginPath();ctx.moveTo(x+11,y);ctx.arc(x+c.w-11,y+11,11,-Math.PI/2,Math.PI/2);ctx.arc(x+11,y+11,11,Math.PI/2,Math.PI*1.5);ctx.closePath();ctx.fillStyle=RC;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
-        ctx.font=RF;ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(c.t,c.sx,c.py+.5);stops.push({sx:c.sx,sy:c.py,r:c.w/2,i:c.l.find(i=>i)})}
-      if(c.home)pin(c.sx,c.sy,pick);
+    for(const c of g){if(!c.l.some(i=>now>=i-.15))continue;
+      let x=c.sx-c.w/2+DW/2;for(const i of c.v){if(now>=i-.15){badge(x,c.sy,i,i===route.on);stops.push({sx:x,sy:c.sy,r:DW/2,i})}x+=DW}
+      if(c.p&&now>=c.l[2]-.15){disc(x,c.sy,14.5,'#fff');disc(x,c.sy,12.5,RC);ctx.font='700 12px system-ui,-apple-system,"Segoe UI",sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+'+c.p,x,c.sy+.5);stops.push({sx:x,sy:c.sy,r:DW/2,i:c.l[2]})}
       if(c.lx!=null){ctx.font=RF;ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle='#FFFFFFF2';ctx.strokeText(c.n,c.lx,c.ly);ctx.fillStyle='#16292D';ctx.fillText(c.n,c.lx,c.ly)}}}
-  if(now<last+.2)draw()}
+  tip();if(now<last+.2)draw()}
+/* Une étape : son logo, et son numéro en haut à gauche. La naissance est toujours le numéro 1. */
+function badge(x,y,i,on){const q=route.p[i],[c,,d]=SIGN[q.s];ctx.shadowColor='#16292d66';ctx.shadowBlur=5;ctx.shadowOffsetY=1;disc(x,y,on?17.5:15.5,on?'#FFC83D':'#fff');ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;disc(x,y,13.5,c);
+  ctx.save();ctx.translate(x-8.5,y-8.5);ctx.scale(17/24,17/24);ctx.fillStyle='#fff';ctx.fill(d,'evenodd');ctx.restore();
+  const t=String(i+1),w=Math.max(16,t.length*7+8),u=x-11,v=y-13;ctx.beginPath();ctx.roundRect(u-w/2-1.500,v-9.500,w+3,19,9.500);ctx.fillStyle='#fff';ctx.fill();ctx.beginPath();ctx.roundRect(u-w/2,v-8,w,16,8);ctx.fillStyle=RC;ctx.fill();
+  ctx.font='750 11px system-ui,-apple-system,"Segoe UI",sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,u,v+.5)}
+/* Bulle de l'étape touchée, avec le lien vers son article. */
+const bub=$('#bub');
+function tip(){const i=route?route.on:null,h=i==null?null:stops.find(s=>s.i===i);if(!h){bub.hidden=true;return}
+  if(+bub.dataset.i!==i||bub.dataset.p!==pick.id){const q=route.p[i];bub.dataset.i=i;bub.dataset.p=pick.id;bub.style.setProperty('--c',SIGN[q.s][0]);
+    bub.innerHTML='<b>'+(i+1)+'. '+esc(q.n)+'</b><small>'+esc([yr(q.a),i?q.w:T(pick.k==='plante'?'origine':'naissance')].filter(Boolean).join(' · '))+'</small>'+(q.lk?'<button data-read="'+esc(q.lk.id)+'">'+svg(kk(q.lk))+'<span>'+esc(q.lk.t)+'</span></button>':'')}
+  bub.hidden=false;const w=bub.offsetWidth,k=bub.offsetHeight,up=h.sy-k-28>$('.top').getBoundingClientRect().bottom;bub.style.transform='translate('+Math.round(Math.max(8,Math.min(W-w-8,h.sx-w/2)))+'px,'+Math.round(up?h.sy-k-26:h.sy+24)+'px)'}
+bub.addEventListener('click',e=>{const b=e.target.closest('button');if(b)read(b.dataset.read)});
 function goStop(i){const q=route.p[i];fit([q.x,q.y,q.x,q.y],Math.max(7,Math.min(9,cam.z)));markStop(i)}
-function markStop(i){for(const b of panel.querySelectorAll('.st'))b.classList.toggle('on',+b.dataset.st===i);const b=panel.querySelector('.st.on');if(b)b.scrollIntoView({block:'nearest'})}
+function markStop(i){if(route){route.on=i<0?null:i;draw()}for(const b of panel.querySelectorAll('.st'))b.classList.toggle('on',+b.dataset.st===i);const b=panel.querySelector('.st.on');if(b)b.scrollIntoView({block:'nearest'})}
 
 /* ----- Gestes ----- */
 const ptr=new Map();let moved=0,vel=[0,0],lastT=0,pinch=null,tap0=null;
@@ -319,7 +357,7 @@ function hitCountry(x,y){const w=toWorld(x,y),L=cam.z>=4&&fine?fine:base;if(!L)r
 function tapAt(x,y,t){hint();
   if(tap0&&t-tap0.t<320&&Math.hypot(x-tap0.x,y-tap0.y)<30&&!hitPoint(x,y,6)){tap0=null;const a=toWorld(x,y),z=cam.z+1.5;const k=S(z);fly(a[0]-(x-W/2)/k,a[1]-(y-H/2)/k,z,300);return}
   tap0={x,y,t};
-  if(route){const h=stops.find(h=>Math.abs(h.sx-x)<h.r+6&&Math.abs(h.sy-y)<17);if(h){tap0=null;markStop(h.i);return}}
+  if(route){const h=stops.find(h=>Math.abs(h.sx-x)<h.r+6&&Math.abs(h.sy-y)<22);if(h){tap0=null;markStop(h.i);return}}
   const p=hitPoint(x,y,matchMedia('(pointer:coarse)').matches?9:4);
   if(p){tap0=null;openGroup(p.c);return}
   if(an!=null&&reigns){const e=hitEmpire(x,y);if(e)showEmpire(e);else close();return}
@@ -372,9 +410,9 @@ function showOne(i,go){i=byId.get(i.id);pick=i;sel=null;view=null;const c=i.c.le
   else{const p=toScreen(i.x,i.y),r=room();let x=p[0];const wd=U*S();while(x<0)x+=wd;while(x>W)x-=wd;if(p[1]>r.b-10||p[1]<r.t+50||x<r.l||x>r.r)fit([i.x,i.y,i.x,i.y],cam.z)}
   draw()}
 /* Une personne : son trajet sur la carte, et ses étapes dans le panneau. */
-function showLife(i,c){const r=makeRoute(i),st=(k,n,a,w)=>'<li><button class="st" data-st="'+k+'"><i>'+(k||svg(i.k==='plante'?'plante':'person'))+'</i><span><b>'+esc(n)+'</b><small>'+esc([a,w].filter(Boolean).join(' · '))+'</small></span></button></li>';
+function showLife(i,c){const r=makeRoute(i),st=(k,q,w)=>'<li><button class="st" data-st="'+k+'"><i style="--c:'+SIGN[q.s][0]+'">'+signSvg(q.s)+'<em>'+(k+1)+'</em></i><span><b>'+esc(q.n)+'</b><small>'+esc([yr(q.a),w].filter(Boolean).join(' · '))+'</small></span></button>'+(q.lk?'<button class="sl" data-read="'+esc(q.lk.id)+'" style="--c:'+KIND[kk(q.lk)].c+'">'+svg(kk(q.lk))+'<span>'+esc(q.lk.t)+'</span></button>':'')+'</li>';
   open(i.t,'<span class="kd">'+dot(kk(i))+KIND[kk(i)].un+'</span>','<div class="one"><div class="who">'+thumb(i)+'<div>'+(i.s?'<p>'+esc(i.s)+'</p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button></div></div>'+(G.regnes[i.id]?'<p class="rg"><span class="cr"></span><span><b>'+esc(G.regnes[i.id][2])+'</b><small>'+span(G.regnes[i.id])+'</small></span></p>':'')
-    +'<div class="lh"><h3>'+T(i.k==='plante'?'Son voyage':'Les étapes de sa vie')+'</h3><button data-st="all">'+T('Tout le trajet')+'</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q.n,yr(q.a),k?q.w:T(i.k==='plante'?'origine':'naissance'))).join('')+'</ol>'
+    +'<div class="lh"><h3>'+T(i.k==='plante'?'Son voyage':'Les étapes de sa vie')+'</h3><button data-st="all">'+T('Tout le trajet')+'</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q,k?q.w:T(i.k==='plante'?'origine':'naissance'))).join('')+'</ol>'
     +(c?'<button class="go2" data-pays="'+i.c[0]+'">'+T('Voir tous les articles : {p}',{p:esc(c[0])})+'</button>':'')+'</div>');
   route=r;fitRoute();draw()}
 function fitRoute(){const b=routeBox(),m=46/S(Math.max(minZ(),2));/* Sur téléphone, on laisse la place des boutons de zoom, à droite. */
@@ -605,5 +643,5 @@ load('fond.json').then(j=>{lakes=shapes(j.lacs);base=shapes(j.pays);cam.z=Math.m
 .catch(()=>{$('#hint').hidden=true;document.body.insertAdjacentHTML('beforeend','<div class="err"><p>'+T('La carte n’a pas pu se charger. Vérifie ta connexion, puis recharge la page.')+'</p></div>')});
 W=innerWidth;H=innerHeight;
 /* Pour les tests. */
-window.geoTest={cam,openEp,ep:()=>ep,rep:()=>rep,route:()=>route,stops:()=>stops,shown:()=>shown,items,draw,setMap,setYear,showYear,year:()=>an,empires:()=>reigns&&an!=null?empires():[],visible,map:()=>map,openBar,bar:()=>bar,kinds,full,emp:()=>emp};
+window.geoTest={cam,openEp,ep:()=>ep,rep:()=>rep,route:()=>route,stops:()=>stops,shown:()=>shown,items,draw,setMap,setYear,showYear,year:()=>an,empires:()=>reigns&&an!=null?empires():[],visible,map:()=>map,openBar,bar:()=>bar,kinds,full,SIGN,emp:()=>emp};
 })();
