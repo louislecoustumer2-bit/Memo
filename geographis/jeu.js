@@ -44,7 +44,11 @@ function place(i){const t=low(i.t),a=i.s.split(' · ')[0],s=(x,y)=>T(plural(i.t)
   const o={x:i.x,y:i.y,n:i.n};
   o.q=i.k==='animal'&&G.zones[i.id]?s('Où vit {t} ?','Où vivent {t} ?'):i.k==='lieu'||i.k==='monument'?s('Où se trouve {t} ?','Où se trouvent {t} ?'):i.k==='date'?T('Où cela s’est-il passé : {t} ?',{t:i.t}):i.k==='invention'?T('Où cette invention est-elle née : {t} ?',{t:i.t}):i.k==='tradition'?T('Où vit-on cette tradition : {t} ?',{t:i.t}):i.k==='tableau'?T('Où ce tableau a-t-il été peint : « {t} » ({a}) ?',{t:i.t,a}):i.k==='livre'?T('Quel endroit est lié à ce livre : « {t} » ({a}) ?',{t:i.t,a}):s('D’où vient {t} ?','D’où viennent {t} ?');return o}
 /* « Mort à Venise » : le titre donne déjà la réponse, on demande donc le nom. */
-const given=i=>{const h=(Q[i.id]||[])[3];if(h&&h[0])return false;const t=' '+norm(i.t)+' ';return [i.n.split(/[,(]/)[0],...i.c.map(c=>(G.pays[c]||[''])[0])].some(n=>norm(n).split(' ').some(x=>x.length>3&&t.includes(' '+x+' ')))};
+const given=i=>{const h=(Q[i.id]||[])[3];return !(h&&h[0])&&giv(i)};
+/* Le nom de la carte, écrit au-dessus d'une question « où » qui ne le dit pas ; jamais quand il donnerait le lieu. */
+const giv=i=>{const t=' '+norm(i.t)+' ';return [i.n.split(/[,(]/)[0],...i.c.map(c=>(G.pays[c]||[''])[0])].some(n=>norm(n).split(' ').some(x=>x.length>3&&t.includes(' '+x+' ')))};
+const about=i=>{const h=(Q[i.id]||[])[3];if(!h||!h[0]||PERS.has(i.k)||i.k==='empire'||giv(i))return '';const n=' '+norm(h[0])+' ',w=norm(i.t).split(' ').filter(x=>x.length>3);
+  return w.length&&w.every(x=>n.includes(' '+x.slice(0,Math.max(4,x.length-2))))?'':i.t+(i.k==='livre'||i.k==='tableau'?' · '+i.s.split(' · ')[0]:'')};
 const asked=i=>type==='tout'?(Math.random()<.5||given(i)?'nom':'lieu'):type;
 function ask(){const i=round.l[round.n];guess=sol=null;api.hl.clear();q={i,k:asked(i),h:0};const f=Q[i.id];
   if(q.k==='nom'){q.t=f&&f[0]||T('Qui, ou quoi, se cache ici ?');q.c=f?f[1]:i.k==='animal'?i.s:'';q.hint=f&&f[2]||'';
@@ -61,7 +65,7 @@ function frame(){const i=q.i;if(q.k==='lieu'&&!sol){const m=A.minZ();A.fly(A.px(
 const head=()=>'<div class="gt"><span class="gs">'+(round.n+1)+'/'+round.l.length+'</span><span class="gp"><i style="width:'+(round.n+(sol?1:0))/round.l.length*100+'%"></i></span><span class="gs">'+T('{n} points',{n:round.pts})+'</span><button class="x" data-a="quit" aria-label="'+T('Quitter le jeu')+'">'+X+'</button></div>';
 /* Première lettre de chaque mot, puis des tirets. */
 const mask=t=>t.split(' ').map(w=>w.replace(/[\p{L}\p{N}]+/gu,m=>m.length<3&&/^\p{Ll}/u.test(m)?m:m[0]+'_'.repeat(m.length-1))).join('  ');
-function card(){const i=q.i;let h=head()+'<h2 id="gq" tabindex="-1">'+esc(q.t)+'</h2>'+(q.c?'<p class="gc">'+esc(q.c)+'</p>':'');
+function card(){const i=q.i;const ab=q.k==='lieu'?about(i):'';let h=head()+'<h2 id="gq" tabindex="-1">'+(ab?'<small class="ga">'+esc(ab)+'</small>':'')+esc(q.t)+'</h2>'+(q.c?'<p class="gc">'+esc(q.c)+'</p>':'');
   if(q.k==='nom'){const c=clues();for(let n=0;n<q.h;n++)h+='<div class="gh">'+c[n]+'</div>';
     h+='<form class="gf"><input id="gi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="'+T('Ta réponse')+'" aria-label="'+T('Ta réponse')+'"><button class="gb">'+T('Valider')+'</button></form><div class="gl">'+(q.h<c.length?'<button data-a="hint">'+T('Indice (−2 points)')+'</button>':'')+'<button data-a="skip">'+T('Je ne sais pas')+'</button></div>'}
   else h+='<div class="g2"><button class="gb" data-a="here"'+(guess?'':' disabled')+'>'+T(guess?'Valider cet endroit':'Touche la carte')+'</button></div><div class="gl"><button data-a="skip">'+T('Je ne sais pas')+'</button></div>';
