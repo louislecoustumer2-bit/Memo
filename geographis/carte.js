@@ -547,7 +547,7 @@ const maps=$('#maps');
 /* Sablier, feuille, masque. */
 const MI={histoire:'M6 2.500h12v2h-1.200v2.700c0 1.900-1.300 3.300-2.900 4.800 1.600 1.500 2.900 2.900 2.900 4.800v2.700H18v2H6v-2h1.200v-2.700c0-1.900 1.300-3.300 2.900-4.800-1.600-1.500-2.900-2.900-2.900-4.800V4.500H6z',nature:KIND.plante.d,culture:KIND.tradition.d};
 const AR='<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></span>';
-function drawMaps(){maps.classList.toggle('any',map!=='monde');
+function drawMaps(){
   if(!maps.firstChild)maps.innerHTML=Object.keys(MI).map(m=>'<button data-m="'+m+'"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+MI[m]+'"/></svg><span class="ml">'+T(MAPS[m][0])+'</span>'+AR+'</button>').join('');
   for(const b of maps.children){const o=b.dataset.m===map;b.setAttribute('aria-pressed',o);b.setAttribute('aria-expanded',o&&sub);b.classList.toggle('fil',o&&!full());b.title=T('Flèche : choisir ce qui est montré')}}
 /* Changer de carte. La date choisie reste quand les deux cartes ont une frise. */
