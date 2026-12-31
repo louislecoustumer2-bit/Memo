@@ -1,4 +1,4 @@
-# Empires de Géographis
+# Empires de Géopolitis
 
 `geographis/empires.json` contient les territoires montrés par le curseur de la carte Histoire.
 Les contours viennent de [historical-basemaps](https://github.com/aourednik/historical-basemaps) d'André Ourednik, sous licence **GNU GPL v3** ; ce fichier dérivé est donc distribué sous la même licence.

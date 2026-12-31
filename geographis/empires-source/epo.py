@@ -99,7 +99,9 @@ def autres(ys,lo0,hi0,mini,deja,M,bords=None):
         for n,s,ps in feats(y):
             m=next((i for i,sb,r in used.get(y,[]) if r.fullmatch(s if sb else n)),None)
             if m:TM[m]=TM.get(m,0)+sum(map(area,ps))
-            if n in('Georgia','Armenia','Azerbaijan') and 1800<y<1918:continue
+            if n in('Georgia','Armenia','Azerbaijan') and 1800<y<1918:
+                if y>=1828:P.setdefault(('Caucase russe','Russian Caucasus','Cáucaso ruso','k'),[]).extend(ps)
+                continue
             if n in NT:
                 fr,en,es,t=NT[n]
                 if t=='-':continue

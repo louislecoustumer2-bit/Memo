@@ -1,4 +1,4 @@
-/* Géographis : la carte du monde des articles de Wikipedis.
+/* Géopolitis (Géographis jusqu'en décembre 2026, d'où l'adresse) : la carte du monde des articles de Wikipedis.
    Données : donnees.js (window.geoData, fichier généré), fond.json (monde) et fond-fin.json (contours précis, chargés en zoomant).
    Quatre cartes (histoire, arts, nature, culture) et le monde entier. La carte Histoire a un curseur : les empires viennent de empires.json.
    Langues : textes-en.js ou textes-es.js (window.geoTr, texte français -> traduction), chargés seulement si la langue est choisie.
@@ -15,8 +15,9 @@ document.documentElement.lang=LANG;
 if(LANG!=='fr'){
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=T(e.textContent);
   for(const a of ['aria-label','title','placeholder'])for(const e of document.querySelectorAll('['+a+']'))e.setAttribute(a,T(e.getAttribute(a)));
-  for(const a of G.articles)for(const k of [2,3,6])a[k]=T(a[k]);
-  for(const c in G.pays)G.pays[c][0]=T(G.pays[c][0]);
+  const TI=window.geoTi||{},PA=window.geoPays||{};   // titres identiques en français pour deux œuvres ; noms des pays
+  for(const a of G.articles){for(const k of [3,6])a[k]=T(a[k]);a[2]=TI[a[0]]||T(a[2])}
+  for(const c in G.pays)G.pays[c][0]=PA[c]||T(G.pays[c][0]);
   for(const v of G.villes)v[0]=T(v[0]);
   for(const i in G.trajets)for(const e of G.trajets[i]){e[0]=T(e[0]);e[4]=T(e[4])}
   for(const i in G.musees)G.musees[i]=T(G.musees[i]);

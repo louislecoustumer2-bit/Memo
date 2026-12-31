@@ -1,5 +1,5 @@
 /* Résolution au démarrage, avant la traduction des titres. Les liens ordinaires
-   de Wikipedis et Géographis gardent leur fonctionnement habituel. */
+   de Wikipedis et Géopolitis gardent leur fonctionnement habituel. */
 (()=>{
   'use strict';
   if(!location.hash.startsWith('#carte?'))return;
