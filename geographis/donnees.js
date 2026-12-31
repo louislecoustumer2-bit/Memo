@@ -1810,7 +1810,7 @@ articles:[
 ["hist-gligorov","person","Kiro Gligorov","1917–2012 · Président de la Macédoine",41.736,22.191,"Štip","MKD","~%D0%9A%D0%B8%D1%80%D0%BE_%D0%93%D0%BB%D0%B8%D0%B3%D0%BE%D1%80%D0%BE%D0%B2_03_(28-01-1993).jpg?width=250"],
 ["hist-vike-freiberga","person","Vaira Vīķe-Freiberga","Née le 1er décembre 1937 · Présidente de la Lettonie",56.947,24.107,"Riga","LVA","~Vaira_Vike-Freiberga_13062007.JPG?width=250"],
 ["hist-lennart-meri","person","Lennart Meri","1929–2006 · Président de l’Estonie",59.437,24.745,"Tallinn","EST","~Lennart_Meri,_Raekoja_platsil_99_(cropped).jpg?width=250"],
-["hist-maia-sandu","person","Maia Sandu","Née le 24 mai 1972 · Présidente de la Moldavie",52.52,13.375,"Reich allemand","DEU","~Maia_Sandu,_September_2025_(cropped).jpg?width=250"],
+["hist-maia-sandu","person","Maia Sandu","Née le 24 mai 1972 · Présidente de la Moldavie",47.46,27.666,"Risipeni (Moldavie)","MDA","~Maia_Sandu,_September_2025_(cropped).jpg?width=250"],
 ["hist-akaiev","person","Askar Akaïev","Né le 10 novembre 1944 · Président du Kirghizistan",42.715,76.031,"Kyzyl-Baïrak","KGZ","~Askar_Akaev_MoscowRia_08-2016_(cropped_2).jpg?width=250"],
 ["hist-rahmon","person","Emomali Rahmon","Né le 5 octobre 1952 · Président du Tadjikistan",38.098,69.347,"Danghara","TJK","~Emomali_Rahmon_in_2026.jpg?width=250"],
 ["hist-burnham","person","Forbes Burnham","1923–1985 · Président du Guyana",6.806,-58.151,"Georgetown","GUY","~Forbes_Burnham_(1966).jpg?width=250"],
