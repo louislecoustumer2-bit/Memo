@@ -191,7 +191,7 @@ function paint(){dirty=false;if(!base)return;
   }
   ctx.setTransform(dpr,0,0,dpr,0,0);
   /* Points visibles */
-  shown=[];const cl=clusters();
+  shown=[];const cl=pick?[]:clusters();/* Une fiche ouverte : rien que ses propres bulles. */
   for(let n=from;n<=to;n++)for(const c of cl){const sx=(c.x+n*U-cam.x)*s+W/2,sy=(c.y-cam.y)*s+H/2;if(sx>-30&&sx<W+30&&sy>-30&&sy<H+30)shown.push({sx,sy,c})}
   const rt=route?layRoute(s):null;
   const rl=ep&&rep&&an!=null&&!route&&!game?drawRoutes(from,to,s):[];
