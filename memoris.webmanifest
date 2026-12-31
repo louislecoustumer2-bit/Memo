@@ -6,8 +6,8 @@
   "start_url": "./memoris/",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#EEF2EF",
-  "theme_color": "#0B6B4F",
+  "background_color": "#F0F8F2",
+  "theme_color": "#25D366",
   "icons": [
     {
       "src": "memoris-192.png",
