@@ -106,6 +106,28 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .zoom button:hover{background:var(--soft)}.zoom svg{width:21px;height:21px}
 .hint{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(max(20px,var(--safe-b)) + var(--tl,0px));background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .4s}
 .hint.off{opacity:0}
+/* Le jeu */
+.play{position:fixed;z-index:4;left:max(12px,env(safe-area-inset-left));bottom:calc(max(16px,var(--safe-b)) + max(var(--sheet,0px),var(--tl,0px)));display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 15px;border:0;border-radius:99px;background:linear-gradient(180deg,#1F7CFF,#0060F0);color:#fff;font-weight:800;font-size:1.1rem;box-shadow:0 6px 18px #0050c859;transition:bottom .25s}
+.play:hover{filter:brightness(1.07)}.play svg{width:22px;height:22px}
+.jeu .top,.jeu .tl,.jeu .play,.jeu .hint{display:none}
+.gm{position:fixed;z-index:8;top:max(10px,var(--safe-t));left:max(10px,env(safe-area-inset-left));width:min(520px,calc(100vw - 20px));max-height:calc(100dvh - 30px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 10px 34px #16292d40;padding:12px 14px 14px}
+.gm h2{margin:0;font:750 1.14rem/1.33 var(--sans);letter-spacing:-.01em;text-wrap:pretty}
+.gm .gc{margin:7px 0 0;line-height:1.42;color:#2E4246;max-height:26vh;overflow:auto}
+.gt{display:flex;align-items:center;gap:10px;margin:0 0 9px}.gt .x{width:36px;height:36px;margin:-3px -4px -3px 0}
+.gp{flex:1;height:8px;border-radius:9px;background:#E3EAEA;overflow:hidden}.gp i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .3s}
+.gs{font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gf{display:flex;gap:8px;margin-top:11px}.gf input{flex:1;min-width:0;border:2px solid var(--line);border-radius:13px;padding:0 13px;height:48px;font-size:1.05rem;background:#fff}.gf input:focus{outline:0;border-color:var(--accent)}
+.gb{border:0;border-radius:13px;min-height:48px;padding:0 18px;background:var(--accent);color:#fff;font-weight:750}.gb:hover{background:#0050C8}.gb:disabled{background:#DCE4E6;color:#647679;cursor:default}
+.gl{display:flex;gap:4px;margin:5px -8px -6px}.gl button{border:0;background:none;color:var(--accent);font-weight:650;min-height:42px;padding:0 8px;border-radius:10px}.gl button:hover{background:var(--soft)}
+.gh{margin:9px 0 0;padding:9px 12px;border-radius:12px;background:#FFF5D6;line-height:1.4}.gh b{letter-spacing:.09em}
+.gh img{display:block;height:130px;max-width:100%;border-radius:9px;object-fit:cover}
+.gr{display:flex;gap:12px;align-items:center}.gr .th{width:76px;height:84px}.gr p{margin:2px 0 0;color:var(--muted);line-height:1.35}
+.gr h2 small{display:block;font-size:.9rem;font-weight:750;margin-bottom:2px}.bon{color:#1B7F3A}.pre{color:#A65F00}.non{color:#C2321F}
+.g2{display:flex;gap:8px;margin-top:12px}.g2 .gb{flex:1}.gb.sec2{background:var(--soft);color:var(--ink)}.gb.sec2:hover{background:#DFE9E8}
+.gq{margin:14px 0 7px;font-weight:750;font-size:.95rem}
+.go3{display:flex;flex-wrap:wrap;gap:7px}.go3 button{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--line);background:#fff;border-radius:13px;min-height:44px;padding:0 13px;font-weight:650}
+.go3 button .dot{margin-left:-5px}.go3 button[aria-pressed=true]{border-color:var(--accent);background:#EAF2FF}
+.gz{list-style:none;margin:12px 0 0;padding:0;max-height:38vh;overflow:auto}.gz button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:7px 6px;border-radius:10px;min-height:44px}.gz button:hover{background:var(--soft)}.gz b{flex:1;font-weight:650;line-height:1.25}.gz i{font-style:normal;font-weight:750}
 /* Panneau : à gauche sur grand écran, en bas sur téléphone */
 .panel{position:fixed;z-index:6;left:max(12px,env(safe-area-inset-left));top:var(--top,170px);max-height:calc(100vh - var(--top,170px) - 14px - var(--tl,0px) - var(--safe-b));max-height:calc(100dvh - var(--top,170px) - 14px - var(--tl,0px) - var(--safe-b));width:388px;background:var(--paper);border-radius:20px;box-shadow:0 12px 40px #16292d38;display:flex;flex-direction:column;overflow:hidden}
 .ph{display:flex;align-items:flex-start;gap:10px;padding:16px 12px 10px 18px}
@@ -185,7 +207,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   .grab::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:#B9C8C9;margin:0 auto}
   .ph{padding:0 12px 8px 18px}
   .one .big,.one .big img{max-height:120px}
-  .hint{font-size:.86rem}
+  .hint{font-size:.86rem;transform:none;left:auto;right:12px;display:none}
+  .gm h2{font-size:1.04rem}
 }
 @media(max-width:385px){html[lang=es] .maps .mi{display:none}}
 @media(max-height:540px) and (orientation:landscape){
@@ -221,6 +244,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   <input type="range" id="yr" min="0" max="1000" step="1" value="1000" aria-label="Année">
   <div class="tk" id="tk" aria-hidden="true"><span style="left:0">−3000</span><span style="left:28%">0</span><span style="left:45%">1000</span><span style="left:60%">1500</span><span style="left:77%">1800</span><span style="left:88%">1900</span></div>
 </section>
+<button class="play" id="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg><span data-t>Jouer</span></button>
 <div class="hint" id="hint" data-t>Touche un pays ou un point</div>
 <div class="bub" id="bub" hidden></div>
 <section class="panel" id="panel" aria-labelledby="pt" hidden></section>

@@ -12,6 +12,7 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 const LANG=window.geoLang||'fr',TR=window.geoTr||{},T=(s,v)=>{let t=TR[s]===undefined?s:TR[s];if(v)for(const k in v)t=t.replace('{'+k+'}',()=>v[k]);return t};
 const fmt=n=>Number(n).toLocaleString({fr:'fr-FR',en:'en-GB',es:'es-ES'}[LANG]);
 document.documentElement.lang=LANG;
+for(const a of G.articles)a[9]=a[2];   // titre français, accepté aussi dans le jeu
 if(LANG!=='fr'){
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=T(e.textContent);
   for(const a of ['aria-label','title','placeholder'])for(const e of document.querySelectorAll('['+a+']'))e.setAttribute(a,T(e.getAttribute(a)));
@@ -67,7 +68,7 @@ const mute=i=>map==='culture'&&QUIET.has(i.k),listed=i=>inMap(i)&&(mute(i)?full(
 const U=4096,TILE=256,rad=Math.PI/180,MAXLAT=84.5;
 const px=lon=>(lon+180)/360*U;
 const py=lat=>{const s=Math.sin(Math.max(-MAXLAT,Math.min(MAXLAT,lat))*rad);return (.5-Math.log((1+s)/(1-s))/(4*Math.PI))*U};
-const items=G.articles.map(a=>({id:a[0],k:a[1],t:a[2],s:a[3],n:a[6],c:a[7]?a[7].split(' '):[],im:a[8],x:px(a[5]),y:py(a[4])}));
+const items=G.articles.map(a=>({id:a[0],k:a[1],t:a[2],s:a[3],n:a[6],c:a[7]?a[7].split(' '):[],im:a[8],o:a[9],x:px(a[5]),y:py(a[4])}));
 const byId=new Map(items.map(i=>[i.id,i]));
 const byCountry=new Map();for(const i of items)for(const c of i.c){if(!byCountry.has(c))byCountry.set(c,[]);byCountry.get(c).push(i)}
 const cities=G.villes.map(v=>({n:v[0],x:px(v[1]),y:py(v[2]),z:v[3],cap:v[4]}));
@@ -122,7 +123,9 @@ function fly(x,y,z,ms=650){cancelAnimationFrame(anim);z=Math.max(minZ(),Math.min
     cam.x=f.x+dx*p;cam.y=f.y+(y-f.y)*p;clamp();draw();if(k<1)anim=requestAnimationFrame(step)};
   step()}
 /* Place libre à l'écran, une fois retirés la barre et le panneau. */
-function room(){const p=$('#panel'),r={l:20,t:$('.top').getBoundingClientRect().bottom+6,r:W-20,b:H-Math.max(24,tlH()+8)};
+function room(){const p=$('#panel'),r={l:20,t:(game?game.el:$('.top')).getBoundingClientRect().bottom+6,r:W-20,b:H-Math.max(24,tlH()+8)};
+  /* Écran large : la fiche du jeu est à gauche, la carte se cadre à sa droite. */
+  if(game){const b=game.el.getBoundingClientRect();if(W-b.right>W*.42){r.t=20;r.l=b.right+14}}
   if(!p.hidden){const b=p.getBoundingClientRect();if(b.width>W*.8)r.b=H-sheetH()-14;else r.l=b.right+14}
   if(r.b-r.t<90)r.b=r.t+90;return r}
 function fit(b,max=8){const r=room(),w=Math.max(b[2]-b[0],.01),h=Math.max(b[3]-b[1],.01);
@@ -150,6 +153,7 @@ function clusters(){const zi=Math.round(cam.z*2)/2;if(cache.has(zi))return cache
 
 /* ----- Dessin ----- */
 let sel=null,pick=null;      // pays choisi, article choisi
+let game=null;               // partie en cours (jeu.js) : tap, paint, el, hl
 let shown=[];                // points dessinés à l'écran : {sx,sy,c}
 function draw(){if(dirty)return;dirty=true;requestAnimationFrame(paint)}
 const seen=(b,v)=>b[2]>=v[0]&&b[0]<=v[2]&&b[3]>=v[1]&&b[1]<=v[3];
@@ -161,7 +165,7 @@ function paint(){dirty=false;if(!base)return;
   const place=n=>{ctx.setTransform(k,0,0,k,(W/2-(cam.x-n*U)*s)*dpr,(H/2-cam.y*s)*dpr);return [cam.x-hw-n*U,cam.y-hh,cam.x+hw-n*U,cam.y+hh]};
   const old=an!=null&&reigns;
   for(let n=from;n<=to;n++){const v=place(n);
-    for(const c of L.list)if(seen(c.box,v)){ctx.fillStyle=old?'#F6F2E8':c.id===sel?'#FFE9A8':byCountry.has(c.id)?'#FBF6EA':'#EEEDE6';ctx.fill(c.path,'evenodd')}
+    for(const c of L.list)if(seen(c.box,v)){ctx.fillStyle=old?'#F6F2E8':c.id===sel||game&&game.hl.has(c.id)?'#FFE9A8':byCountry.has(c.id)?'#FBF6EA':'#EEEDE6';ctx.fill(c.path,'evenodd')}
     /* Les empires se peignent seulement sur la terre déjà dessinée ; la mer vient dessous, après. */
     if(old){ctx.globalCompositeOperation='source-atop';ctx.lineJoin='round';
       for(const e of empires())for(const p of e.paths(L))if(seen(p.box,v)){
@@ -194,6 +198,7 @@ function paint(){dirty=false;if(!base)return;
   ctx.globalAlpha=1;
   if(rt)drawRoute(rt);else bub.hidden=true;
   if(rt);else if(pick)for(let n=from;n<=to;n++){const sx=(pick.x+n*U-cam.x)*s+W/2,sy=(pick.y-cam.y)*s+H/2;pin(sx,sy,pick)}
+  if(game)game.paint(ctx,from,to,s);
 }
 function glyph(k,x,y,z,c){ctx.save();ctx.translate(x-z/2,y-z/2);ctx.scale(z/24,z/24);ctx.fillStyle=c;ctx.fill(ICON[k],'evenodd');ctx.restore()}
 function disc(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=c;ctx.fill()}
@@ -287,7 +292,7 @@ function curve(a,b){const dx=b.sx-a.sx,dy=b.sy-a.sy,d=Math.hypot(dx,dy),bow=Math
   return {d,q:t=>[(1-t)*(1-t)*a.sx+2*t*(1-t)*mx+t*t*b.sx,(1-t)*(1-t)*a.sy+2*t*(1-t)*my+t*t*b.sy]}}
 /* Place les étapes à l'écran : celles qui se touchent partagent une pastille, et chaque nom prend un côté libre. */
 function layRoute(s){const out=[],boxes=[];ctx.font=RF;
-  for(const e of [panel,$('.zoom')])if(!e.hidden){const b=e.getBoundingClientRect();boxes.push([b.left,b.top,b.right,b.bottom])}
+  for(const e of [panel,$('.zoom'),game?game.el:null])if(e&&!e.hidden){const b=e.getBoundingClientRect();boxes.push([b.left,b.top,b.right,b.bottom])}
   /* Quand le monde se répète à l'écran, le trajet n'est dessiné qu'une fois. */
   const rb=routeBox(),n=Math.round((cam.x-(rb[0]+rb[2])/2)/U);{const g=[],at=[];
     route.p.forEach((q,i)=>{const sx=(q.x+n*U-cam.x)*s+W/2,sy=(q.y-cam.y)*s+H/2;let c=g.find(c=>Math.hypot(c.sx-sx,c.sy-sy)<24);if(!c)g.push(c={sx,sy,l:[],ns:[]});c.l.push(i);if(!c.ns.includes(q.n))c.ns.push(q.n);at.push(c)});
@@ -302,7 +307,7 @@ function layRoute(s){const out=[],boxes=[];ctx.font=RF;
       const best=ok.sort((a,b)=>a.n-b.n)[0];if(best){boxes.push(best.b);c.lx=best.x0;c.ly=best.y0}}
     out.push({g,at})}
   return {out,boxes}}
-function drawRoute(rt){const now=(performance.now()-route.t0)/route.ms,last=route.p.length-1;stops=[];ctx.lineCap=ctx.lineJoin='round';
+function drawRoute(rt){const now=(performance.now()-route.t0)/route.ms,last=route.p.length-1,nums=[];stops=[];ctx.lineCap=ctx.lineJoin='round';
   for(const {g,at} of rt.out){
     for(let i=1;i<=last;i++){const a=at[route.p[i].f],b=at[i],f=Math.max(0,Math.min(1,now-i+1));if(a===b||!f)continue;
       const {d,q}=curve(a,b),end=Math.max(17,b.w/2+2),tb=1-Math.min(.45,end/d);
@@ -313,21 +318,23 @@ function drawRoute(rt){const now=(performance.now()-route.t0)/route.ms,last=rout
       ctx.strokeStyle='#fff';ctx.lineWidth=5.5;line();ctx.lineWidth=3;head();ctx.stroke();
       ctx.strokeStyle=ctx.fillStyle=RC;ctx.lineWidth=2.6;line();head();ctx.fill()}
     for(const c of g){if(!c.l.some(i=>now>=i-.15))continue;
-      let x=c.sx-c.w/2+DW/2;for(const i of c.v){if(now>=i-.15){badge(x,c.sy,i,i===route.on);stops.push({sx:x,sy:c.sy,r:DW/2,i})}x+=DW}
+      let x=c.sx-c.w/2+DW/2;for(const i of c.v){if(now>=i-.15){badge(x,c.sy,i,i===route.on);nums.push([x,c.sy,i]);stops.push({sx:x,sy:c.sy,r:DW/2,i})}x+=DW}
       if(c.p&&now>=c.l[2]-.15){disc(x,c.sy,14.5,'#fff');disc(x,c.sy,12.5,RC);ctx.font='700 12px system-ui,-apple-system,"Segoe UI",sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+'+c.p,x,c.sy+.5);stops.push({sx:x,sy:c.sy,r:DW/2,i:c.l[2]})}
       if(c.lx!=null){ctx.font=RF;ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle='#FFFFFFF2';ctx.strokeText(c.n,c.lx,c.ly);ctx.fillStyle='#16292D';ctx.fillText(c.n,c.lx,c.ly)}}}
+  /* Les numéros par-dessus tous les logos, le 1 en dernier : il reste toujours lisible. */
+  for(const p of nums.sort((a,b)=>b[2]-a[2]))number(...p);
   tip();if(now<last+.2)draw()}
 /* Une étape : son logo, et son numéro en haut à gauche. La naissance est toujours le numéro 1. */
 function badge(x,y,i,on){const q=route.p[i],[c,,d]=SIGN[q.s];ctx.shadowColor='#16292d66';ctx.shadowBlur=5;ctx.shadowOffsetY=1;disc(x,y,on?17.5:15.5,on?'#FFC83D':'#fff');ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;disc(x,y,13.5,c);
-  ctx.save();ctx.translate(x-8.5,y-8.5);ctx.scale(17/24,17/24);ctx.fillStyle='#fff';ctx.fill(d,'evenodd');ctx.restore();
-  const t=String(i+1),w=Math.max(16,t.length*7+8),u=x-11,v=y-13;ctx.beginPath();ctx.roundRect(u-w/2-1.500,v-9.500,w+3,19,9.500);ctx.fillStyle='#fff';ctx.fill();ctx.beginPath();ctx.roundRect(u-w/2,v-8,w,16,8);ctx.fillStyle=RC;ctx.fill();
+  ctx.save();ctx.translate(x-8.5,y-8.5);ctx.scale(17/24,17/24);ctx.fillStyle='#fff';ctx.fill(d,'evenodd');ctx.restore()}
+function number(x,y,i){const t=String(i+1),w=Math.max(16,t.length*7+8),u=x-11,v=y-13;ctx.beginPath();ctx.roundRect(u-w/2-1.500,v-9.500,w+3,19,9.500);ctx.fillStyle='#fff';ctx.fill();ctx.beginPath();ctx.roundRect(u-w/2,v-8,w,16,8);ctx.fillStyle=RC;ctx.fill();
   ctx.font='750 11px system-ui,-apple-system,"Segoe UI",sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,u,v+.5)}
 /* Bulle de l'étape touchée, avec le lien vers son article. */
 const bub=$('#bub');
 function tip(){const i=route?route.on:null,h=i==null?null:stops.find(s=>s.i===i);if(!h){bub.hidden=true;return}
   if(+bub.dataset.i!==i||bub.dataset.p!==pick.id){const q=route.p[i];bub.dataset.i=i;bub.dataset.p=pick.id;bub.style.setProperty('--c',SIGN[q.s][0]);
-    bub.innerHTML='<b>'+(i+1)+'. '+esc(q.n)+'</b><small>'+esc([yr(q.a),i?q.w:T(pick.k==='plante'?'origine':'naissance')].filter(Boolean).join(' · '))+'</small>'+(q.lk?'<button data-read="'+esc(q.lk.id)+'">'+svg(kk(q.lk))+'<span>'+esc(q.lk.t)+'</span></button>':'')}
-  bub.hidden=false;const w=bub.offsetWidth,k=bub.offsetHeight,up=h.sy-k-28>$('.top').getBoundingClientRect().bottom;bub.style.transform='translate('+Math.round(Math.max(8,Math.min(W-w-8,h.sx-w/2)))+'px,'+Math.round(up?h.sy-k-26:h.sy+24)+'px)'}
+    bub.innerHTML='<b>'+(i+1)+'. '+esc(q.n)+'</b><small>'+esc([yr(q.a),i?q.w:T(pick.k==='plante'?'origine':'naissance')].filter(Boolean).join(' · '))+'</small>'+(q.lk&&!game?'<button data-read="'+esc(q.lk.id)+'">'+svg(kk(q.lk))+'<span>'+esc(q.lk.t)+'</span></button>':'')}
+  bub.hidden=false;const w=bub.offsetWidth,k=bub.offsetHeight,up=h.sy-k-28>(game?game.el:$('.top')).getBoundingClientRect().bottom;bub.style.transform='translate('+Math.round(Math.max(8,Math.min(W-w-8,h.sx-w/2)))+'px,'+Math.round(up?h.sy-k-26:h.sy+24)+'px)'}
 bub.addEventListener('click',e=>{const b=e.target.closest('button');if(b)read(b.dataset.read)});
 function goStop(i){const q=route.p[i];fit([q.x,q.y,q.x,q.y],Math.max(7,Math.min(9,cam.z)));markStop(i)}
 function markStop(i){if(route){route.on=i<0?null:i;draw()}for(const b of panel.querySelectorAll('.st'))b.classList.toggle('on',+b.dataset.st===i);const b=panel.querySelector('.st.on');if(b)b.scrollIntoView({block:'nearest'})}
@@ -355,6 +362,7 @@ function hitPoint(x,y,tol){let best=null,bd=1e9;for(const p of shown){const d=Ma
 function hitCountry(x,y){const w=toWorld(x,y),L=cam.z>=4&&fine?fine:base;if(!L)return null;const wx=((w[0]%U)+U)%U;ctx.setTransform(1,0,0,1,0,0);
   for(const c of L.list)if(wx>=c.box[0]&&wx<=c.box[2]&&w[1]>=c.box[1]&&w[1]<=c.box[3]&&ctx.isPointInPath(c.path,wx,w[1],'evenodd'))return c.id;return null}
 function tapAt(x,y,t){hint();
+  if(game){game.tap(x,y);return}
   if(tap0&&t-tap0.t<320&&Math.hypot(x-tap0.x,y-tap0.y)<30&&!hitPoint(x,y,6)){tap0=null;const a=toWorld(x,y),z=cam.z+1.5;const k=S(z);fly(a[0]-(x-W/2)/k,a[1]-(y-H/2)/k,z,300);return}
   tap0={x,y,t};
   if(route){const h=stops.find(h=>Math.abs(h.sx-x)<h.r+6&&Math.abs(h.sy-y)<22);if(h){tap0=null;markStop(h.i);return}}
@@ -368,7 +376,7 @@ function openGroup(c){if(c.m.length===1){showOne(c.m[0]);return}
   if(Math.max(b[2]-b[0],b[3]-b[1])*S(MAXZ-1)<150||cam.z>MAXZ-.6||(c.m.length<=12&&cam.z>8)){showPlace(c.m);return}
   if(sel||pick)close();fit(b,Math.min(MAXZ,cam.z+3.2))}
 const zoomBy=d=>{hint();fly(cam.x,cam.y,cam.z+d,260)};
-$('#zin').onclick=()=>zoomBy(1);$('#zout').onclick=()=>zoomBy(-1);$('#zall').onclick=()=>{close();fly(px(12),py(30),minZ())};
+$('#zin').onclick=()=>zoomBy(1);$('#zout').onclick=()=>zoomBy(-1);$('#zall').onclick=()=>{if(!game)close();fly(px(12),py(30),minZ())};
 
 /* ----- Panneau ----- */
 const panel=$('#panel');let more={};
@@ -452,7 +460,7 @@ function read(id){const i=byId.get(id);if(!i)return;ret=document.activeElement;$
 function leave(){if(rd.hidden)return;rd.hidden=true;if(ret&&ret.isConnected)ret.focus({preventScroll:true})}
 $('#back').onclick=leave;
 addEventListener('popstate',e=>{if(!(e.state&&e.state.lire))leave()});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!rd.hidden)leave();else if(!$('#res').hidden)hideRes();else close()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!rd.hidden)leave();else if(!$('#res').hidden)hideRes();else if(game)game.quit();else close()});
 
 /* ----- Filtres ----- */
 const chips=$('#chips');
@@ -521,7 +529,7 @@ function atYear(y){const o=[],w=near(y);
     else if(LASTS.has(i.k)?t[0]<=y:Math.abs(t[0]-y)<=w)o.push(i)}
   return o.sort((a,b)=>(b.top?1:0)-(a.top?1:0))}
 let people=null;
-function visible(){if(an==null)return items.filter(i=>listed(i)&&!mute(i));if(!people)people=atYear(an);return people.filter(i=>mute(i)?full():on.has(kk(i)))}
+function visible(){if(game)return [];if(an==null)return items.filter(i=>listed(i)&&!mute(i));if(!people)people=atYear(an);return people.filter(i=>mute(i)?full():on.has(kk(i)))}
 /* Empires : contours dessinés à la demande. */
 const HUE=['#4E8FD0','#E08A3C','#5FAE5B','#C95B6B','#9A73C9','#3FA9A0','#D3B12F','#8B7355','#D877A8','#7C9A3A','#5C6FC0','#C46A3A'];
 const sets={};
@@ -642,6 +650,12 @@ load('fond.json').then(j=>{lakes=shapes(j.lacs);base=shapes(j.pays);cam.z=Math.m
   addEventListener('hashchange',()=>{const n=decodeURIComponent(location.hash.slice(1));if(n)goTo(n)})})
 .catch(()=>{$('#hint').hidden=true;document.body.insertAdjacentHTML('beforeend','<div class="err"><p>'+T('La carte n’a pas pu se charger. Vérifie ta connexion, puis recharge la page.')+'</p></div>')});
 W=innerWidth;H=innerHeight;
+/* Le jeu : jeu.js se charge au premier appui sur « Jouer », et pilote la carte par ces fonctions. */
+$('#play').onclick=()=>{const go=()=>window.geoJeu({G,T,LANG,fmt,esc,norm,KIND,MAPS,ORDER,items,byId,svg,dot,img,kk,px,py,U,S,cam,cv,toScreen,toWorld,fit,fly,minZ,draw,disc,pin,makeRoute,fitRoute,yr,read,hitCountry,TILE,map:()=>map,on,full,size:()=>[W,H],
+    start:g=>{hint();if(bar)closeBar();close();hideRes();game=g;cache.clear();document.body.classList.add('jeu');top_();draw()},
+    stop:()=>{game=null;route=pick=sel=null;stops=[];bub.hidden=true;cache.clear();document.body.classList.remove('jeu');top_();clamp();draw()},
+    show:(i,trajet)=>{sel=null;pick=i;route=i&&trajet?makeRoute(i):null;stops=[];if(!route)clamp();draw()}});
+  if(window.geoJeu)go();else{const e=document.createElement('script');e.src='jeu.js';e.onload=go;document.body.append(e)}};
 /* Pour les tests. */
-window.geoTest={cam,openEp,ep:()=>ep,rep:()=>rep,route:()=>route,stops:()=>stops,shown:()=>shown,items,draw,setMap,setYear,showYear,year:()=>an,empires:()=>reigns&&an!=null?empires():[],visible,map:()=>map,openBar,bar:()=>bar,kinds,full,SIGN,emp:()=>emp};
+window.geoTest={cam,openEp,ep:()=>ep,rep:()=>rep,route:()=>route,stops:()=>stops,shown:()=>shown,items,draw,setMap,setYear,showYear,year:()=>an,empires:()=>reigns&&an!=null?empires():[],visible,map:()=>map,openBar,bar:()=>bar,kinds,full,SIGN,game:()=>game,emp:()=>emp};
 })();

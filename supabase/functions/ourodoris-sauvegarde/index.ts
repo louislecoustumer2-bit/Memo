@@ -9,18 +9,21 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
 const TABLES = {
-  decks: "id,app,lang,title,descr,created,touched,updated_at",
-  cards: "id,app,deck,data,updated_at",
-  articles: "id,data,updated_at",
-  vsets: "id,title,descr,created,touched,updated_at",
-  clips: "id,vset,data,updated_at",
+  decks: "id,app,lang,access,title,descr,created,touched,updated_at",
+  cards: "id,app,deck,data,deleted,updated_at",
+  articles: "id,data,deleted,updated_at",
+  vsets: "id,lang,access,title,descr,created,touched,updated_at",
+  clips: "id,vset,data,deleted,updated_at",
 } as const;
 
 async function lignes(table: keyof typeof TABLES, uid: string) {
   const out: unknown[] = [];
   for (let from = 0; ; from += 1000) {
-    const { data, error } = await sb.from(table).select(TABLES[table]).eq("user_id", uid).eq("deleted", false)
-      .order("id").range(from, from + 999);
+    const q = sb.from(table).select(TABLES[table]).eq("user_id", uid);
+    // Une carte dans la corbeille est « deleted » mais garde son contenu : on la sauvegarde aussi.
+    const { data, error } = await (table === "decks" || table === "vsets"
+      ? q.eq("deleted", false)
+      : q.or("deleted.eq.false,data.not.is.null")).order("id").range(from, from + 999);
     if (error) throw new Error(table + " : " + error.message);
     out.push(...data);
     if (data.length < 1000) return out;
@@ -54,7 +57,8 @@ Deno.serve(async (req) => {
       case "etat": {
         const { data, error } = await sb.rpc("ourodoris_empreinte", { p_uid: uid });
         if (error) throw error;
-        return json(data);
+        // Le suffixe change avec le contenu de la sauvegarde, pour refaire une copie complète.
+        return json({ ...data, donnees: data.donnees + "-v8" });
       }
       case "donnees": {
         const [decks, cards, articles, vsets, clips] = await Promise.all(
