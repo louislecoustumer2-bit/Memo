@@ -2011,7 +2011,65 @@ function dropImgs(ids){if(mode!=='db'||!D.assets||!ids.length)return;(async()=>{
 const imgSrc=v=>isData(v)?v:isAsset(v)?'/_blob/'+v:isUrl(v)?v:isWikiImg(v)?wimgSrc(v):'';
 const wimgPh=v=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><!--'+v.replace(/-/g,'_')+'--><rect width="4" height="3" fill="#e9e7e2"/></svg>');
 const wimgWait=new Set(),wimgBusy=new Set();let wimgT=0;
-function wimgSrc(v){let u='';try{u=localStorage.getItem('wimg:'+v)||''}catch(e){}if(u==='none')return '';if(u)return u;wimgWait.add(v);clearTimeout(wimgT);wimgT=setTimeout(wimgRun,60);return wimgPh(v)}
+const lxParts=v=>/^wiki:(en|es):([^#]+)#lx-([a-f0-9-]+)$/.exec(v);
+const lxQueue=new Set(),lxPhotos=new Map(),lxFallback=new Map();
+let lxArt=null,lxLoading=null,lxBusy=0;
+function lxIllustration(v){
+  if(lxFallback.has(v))return lxFallback.get(v);
+  const [,lang,topic,code]=lxParts(v);
+  let hash=0;for(const c of topic)hash=(Math.imul(hash,31)+c.charCodeAt(0))>>>0;
+  const [a,b]=[['fce5b5','ffc7a6'],['e8e4ff','bbcff7'],['b6eee6','e3f7d8'],['fff3cc','ffe0bc'],['d4eeff','abd6ef']][hash%5];
+  const art=lxArt?.[code];
+  const inner=art?'<g transform="translate(207 71) scale(7.5)">'+art+'</g>':'<text x="342" y="270" text-anchor="middle" font-size="192">'+String.fromCodePoint(...code.split('-').map(x=>parseInt(x,16)).filter(x=>x>=8192&&x<=0x10ffff))+'</text>';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 684 440" width="684" height="440"><defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#'+a+'"/><stop offset="1" stop-color="#'+b+'"/></linearGradient></defs><rect width="684" height="440" fill="url(#sky)"/><circle cx="342" cy="210" r="180" fill="white" opacity=".38"/><ellipse cx="342" cy="370" rx="112" ry="12" opacity=".08"/>'+inner+'</svg>';
+  const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  lxFallback.set(v,src);return src;
+}
+function lxReplace(old,url){
+  document.querySelectorAll('img').forEach(im=>{if(im.getAttribute('src')===old)im.src=url});
+}
+function lxLoadArt(){
+  if(!lxLoading)lxLoading=fetch('languis/vocab-art.json').then(r=>r.json()).then(j=>{
+    lxArt=j.body;for(const [v,old] of [...lxFallback]){lxFallback.delete(v);lxReplace(old,lxIllustration(v))}
+  }).catch(()=>{lxLoading=null});
+}
+async function lxResolve(){
+  while(lxQueue.size&&lxBusy<2){
+    const v=lxQueue.values().next().value;lxQueue.delete(v);lxBusy++;
+    (async()=>{
+      try{
+        const [,lang,topic]=lxParts(v);
+        const title=decodeURIComponent(topic).replace(/_/g,' ');
+        const api='https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages|pageprops&ppprop=disambiguation&piprop=thumbnail&pithumbsize=960&pilicense=free&titles=';
+        const r=await fetchT(api+encodeURIComponent(title),{credentials:'omit',referrerPolicy:'no-referrer'},6500);
+        if(!r.ok)return;
+        const pg=Object.values((await r.json()).query?.pages||{})[0];
+        const src=pg?.thumbnail?.source;
+        if(!src||!src.startsWith('https://upload.wikimedia.org/')||pg.pageprops?.disambiguation!=null)return;
+        const img=new Image();img.referrerPolicy='no-referrer';img.src=src;await img.decode();
+        lxPhotos.set(v,src);try{localStorage.setItem('lx:'+v,src)}catch{}
+        lxReplace(lxIllustration(v),src);
+      }catch{}finally{lxBusy--;lxResolve()}
+    })();
+  }
+}
+function lxSrc(v){
+  const [,lang,topic]=lxParts(v);
+  if(!lxPhotos.has(v)){
+    let cached='';try{cached=localStorage.getItem('lx:'+v)||''}catch{}
+    lxPhotos.set(v,cached.startsWith('https://upload.wikimedia.org/')?cached:'');
+    if(!lxPhotos.get(v)&&topic!=='~'&&navigator.onLine){lxQueue.add(v);lxResolve()}
+  }
+  lxLoadArt();return lxPhotos.get(v)||lxIllustration(v);
+}
+document.addEventListener('error',e=>{
+  const im=e.target;if(im.tagName!=='IMG')return;
+  for(const [v,src] of lxPhotos)if(src&&im.getAttribute('src')===src){
+    lxPhotos.set(v,'');try{localStorage.removeItem('lx:'+v)}catch{}
+    im.src=lxIllustration(v);e.stopImmediatePropagation();return;
+  }
+},true);
+function wimgSrc(v){if(lxParts(v))return lxSrc(v);let u='';try{u=localStorage.getItem('wimg:'+v)||''}catch(e){}if(u==='none')return '';if(u)return u;wimgWait.add(v);clearTimeout(wimgT);wimgT=setTimeout(wimgRun,60);return wimgPh(v)}
 async function wimgRun(){if(!navigator.onLine)return;const todo=[...wimgWait].filter(v=>!wimgBusy.has(v)).slice(0,4);if(!todo.length)return;
   await Promise.all(todo.map(async v=>{wimgBusy.add(v);wimgWait.delete(v);try{
     const [,lang,raw]=v.match(/^wiki:(\w+):(.+)$/);let title=raw;try{title=decodeURIComponent(raw)}catch(e){}title=title.replace(/_/g,' ');let u='';
@@ -2131,7 +2189,7 @@ function dbForOk(acc){return !ui.dbFor||acc.some(a=>a.startsWith(ui.dbFor+':'))}
 function dbBar(kind){const apps=kind==='d'?['memoris','languis']:['memoris','languis','artis'];
   return '<div class="dbbar"><div class="seg dbfor" role="group" aria-label="Filtrer par appli">'+[['','Toutes les applis']].concat(apps.map(a=>[a,ACC_NAME[a]])).map(([v,l])=>'<button type="button" data-act="db-for" data-v="'+v+'" aria-pressed="'+((ui.dbFor||'')===v)+'">'+l+'</button>').join('')+'</div>'
     +(isDatabasis&&kind==='d'?'<button class="btn sm" type="button" data-act="db-trash">Corbeille</button>':'')
-    +(isDatabasis&&kind==='d'&&ui.dbFor==='languis'&&L.d('lg-theme-en-daily')?'<button class="btn sm" type="button" data-act="db-frequency">Enrichir l’anglais</button>':'')
+    +(isDatabasis&&kind==='d'&&ui.dbFor==='languis'&&L.d('lg-theme-en-daily')?'<button class="btn sm" type="button" data-act="db-frequency">Vocabulaire illustré</button>':'')
     +(isDatabasis&&kind==='d'&&ui.dbFor==='languis'&&lgSources().length?'<button class="btn sm" type="button" data-act="db-topics">Répartir par thème</button>':'')
     +'<button class="btn sm" type="button" data-act="db-merge" data-k="'+kind+'">Fusionner des sets</button></div>'}
 function langField(v){return '<div class="field"><label class="f" for="acc-lang">Langue (bulles 🇬🇧 🇪🇸 de Languis)</label><select id="acc-lang"><option value=""'+(v?'':' selected')+'>Aucune</option>'+LANG_ORDER.map(l=>'<option value="'+l+'"'+(v===l?' selected':'')+'>'+LANGS[l]+'</option>').join('')+'<option value="xx"'+(v==='xx'?' selected':'')+'>Autre langue</option></select></div>'}
@@ -2661,81 +2719,111 @@ async function lgCommitPlan(uid,plan,progress){
     if(res.data?.length!==1)throw Error('La liste a changé pendant la copie. Vérifie son accès à Languis.');
   }
 }
-function lgFrequencyPlan(uid,pack,decks,rows){
-  const targets=new Map(),used=new Set(),ids=new Set(),copies=[],order=new Map();
-  for(const d of decks)if(!d.deleted&&setLang(d)==='en'&&d.access?.includes(lgAccess)&&lgFixedKind(d))targets.set(lgFixedKind(d),d);
-  function normalize(t){
-    const w=lgNormal(t).replace(/^to /,'').replace(/[.!?]+$/,'');
-    return Object.hasOwn(pack.aliases,w)?pack.aliases[w]:w;
-  }
-  function remember(c){
-    if(c?.f?.t)used.add(normalize(lgTerm('en',{f:c.f,b:{t:''}})));
-  }
-  for(const r of rows){
-    ids.add(r.id);remember(r.data);
-    order.set(r.deck,Math.max(order.get(r.deck)||0,(Number(r.data?.o)||0)+1));
-  }
-  for(const x of Bin.entries().values())if(Bin.visible(x)&&setLang(x.trash)==='en')remember(x);
-  const now=Date.now();
-  for(const [word,key,fr,es] of pack.terms){
-    const d=targets.get(key),id='wf16-'+word;
-    if(!d)throw Error('Set anglais introuvable · '+key);
-    if(!okId(id)||!fr||!es)throw Error('Données de vocabulaire invalides.');
-    if(ids.has(id)||used.has(normalize(word)))continue;
-    const tail='\n\n('+es+')',o=order.get(d.id)||0;
-    const data={f:{t:word,r:[[word,'b']],img:''},b:{t:fr+tail,r:[[fr,'b'],[tail,'']],img:''},o,c:now,lgLevel:0};
-    if(Bin.blocked(d,{id,...data}))continue;
-    order.set(d.id,o+1);used.add(normalize(word));
-    copies.push({id,user_id:uid,app:'languis',deck:d.id,deleted:false,data});
-  }
-  return copies;
+function lxPlan(uid,pack,decks,rows){
+ const active=new Map(decks.filter(d=>!d.deleted&&d.access?.includes(lgAccess)&&lgFixedKind(d)).map(d=>[d.id,d]));
+ const langs=new Map(decks.map(d=>[d.id,setLang(d)])),dest=new Map(),seq=new Map(),seen=new Set(),ids=new Set(),now=Date.now();
+ for(const d of active.values())if(setLang(d)==='es')dest.set(lgFixedKind(d),d);
+ const word=(l,c)=>lgTerm(l,c.f?.t?{f:c.f,b:{t:''}}:c);
+ const remember=c=>{if(c?.f){const a=word('es',c);seen.add(a);if(Object.hasOwn(pack.forms,a))seen.add(pack.forms[a])}};
+ for(const x of Bin.entries().values())if(Bin.visible(x)&&setLang(x.trash)==='es')remember(x);
+ const previous=new Map(pack.terms.map(([a,k,f,s])=>[a,f+'\n\n('+s+')']));
+ const plan={en:[],es:[],trashEn:[],trashEs:[]};
+ function face(a,t,img){
+   const [start,end]=t.split('*');
+   if(end===undefined||!isWikiImg(img))throw Error('Exemple invalide · '+a);
+   return {t:start+a+end,r:[[start,''],[a,'b'],[end,'']].filter(v=>v[0]),img};
+ }
+ for(const r of rows){
+   const d=active.get(r.deck),l=langs.get(r.deck),c=r.data;
+   ids.add(r.id);
+   if(l==='es')remember(c);
+   if(!d||r.deleted||!c?.f||!c.b||!['es','en'].includes(l))continue;
+   seq.set(r.deck,Math.max(seq.get(r.deck)||0,(Number(c.o)||0)+1));
+   const a=word(l,c);
+   const item=(data,deleted=false)=>({id:r.id,user_id:uid,app:r.app,deck:r.deck,data,deleted});
+   if(l==='en'&&r.id==='wf16-'+a&&previous.has(a)&&c.f.t===a&&c.b.t===previous.get(a)&&!c.f.img&&!c.b.img){
+     const [t,img,f]=pack.examples[a],extra=c.b.t.slice(c.b.t.indexOf('\n'));
+     plan.en.push(item({...c,f:face(a,t,img),b:{...c.b,t:f+extra,r:[[f,'b'],[extra,'']]}}));
+   }else if((r.id.startsWith('lgc-')&&Object.hasOwn(pack.transparent[l],a))||
+     (Object.hasOwn(pack.initial,r.id)&&c.f.t===pack.initial[r.id])){
+     const trash={uid,at:now,deck:d.id,title:d.title,lang:l,access:d.access,desc:d.descr||''};
+     plan[l==='en'?'trashEn':'trashEs'].push(item({...c,trash},true));
+   }
+ }
+ for(const [a,[k,f,t,img]] of Object.entries(pack.spanish)){
+   const d=dest.get(k);if(!d)throw Error('Set espagnol manquant · '+k);
+   const id='wm73-'+Array.from(a,c=>c.codePointAt(0).toString(16)).join('');
+   if(!okId(id))throw Error('Identifiant trop long · '+a);
+   if(ids.has(id)||seen.has(a))continue;
+   const o=seq.get(d.id)||0,data={f:face(a,t,img),b:{t:f,r:[[f,'b']],img:''},o,c:now,lgLevel:0};
+   if(Bin.blocked(d,{id,...data}))continue;
+   seen.add(a);seq.set(d.id,o+1);
+   plan.es.push({user_id:uid,id,app:'languis',deck:d.id,data,deleted:false});
+ }
+ return plan;
 }
 async function lgFrequencyDialog(){
-  if(!isDatabasis||dlg.open)return;
-  if(!Sync.on()||Sync.busy||Sync.state!=='ok'){toast('Attends la fin de la synchronisation.');return}
-  const uid=Sync.user.id;
-  openDlg('<div class="dlg"><h2>Vocabulaire anglais</h2><p>Sélection Wiktionary · Wikipédia 2016<br>Rangs 10 001 à 20 000 et 30 001 à 40 000</p><p>Les cartes existantes et la corbeille sont conservées.</p><p role="status" id="wf-status">Vérification des sets…</p><div class="actions"><button type="button" class="btn" data-close>Fermer</button><button type="button" class="btn primary" id="wf-add" disabled>Ajouter les mots</button></div></div>',null,'Vocabulaire anglais');
-  const status=$('#wf-status'),go=$('#wf-add'),close=dlg.querySelector('[data-close]');
-  const check=()=>{if(!Sync.on()||uid!==Sync.user.id)throw Error('Compte déconnecté.')};
-  const fail=e=>{status.textContent=e.message||'Opération interrompue. Relance la vérification.'};
-  try{
-    const response=await fetch('languis/frequency-2016.json',{cache:'no-store'});
-    if(!response.ok)throw Error('Liste indisponible.');
-    const pack=await response.json();
-    const read=async()=>{
-      check();
-      const decks=(await Sync.fetchAll('decks','id,title,lang,access,app,deleted,updated_at',null)).filter(d=>setLang(d)==='en'||d.id==='wiki-en');
-      const rows=await Sync.fetchIn('cards','id,deck,data,deleted,updated_at','deck',decks.map(d=>d.id));
-      await Bin.refresh();check();
-      return lgFrequencyPlan(uid,pack,decks,rows);
-    };
-    const plan=await read();
-    status.textContent=plan.length+' à ajouter dans '+new Set(plan.map(r=>r.deck)).size+' sets · '+(pack.terms.length-plan.length)+' déjà présents ou supprimés.';
-    go.disabled=!plan.length;
-    go.onclick=async()=>{
-      if(Sync.busy||Sync.state!=='ok'){toast('Attends la synchronisation.');return}
-      const lock=e=>e.preventDefault();
-      dlg.addEventListener('cancel',lock);go.disabled=close.disabled=true;Sync.busy=true;
-      try{
-        status.textContent='Contrôle de la corbeille…';
-        const approved=new Set(plan.map(r=>r.id));
-        const rows=(await read()).filter(r=>approved.has(r.id));
-        let count=0;
-        for(let i=0;i<rows.length;i+=100){
-          check();
-          const batch=rows.slice(i,i+100);
-          const res=await Sync.sb.from('cards').upsert(batch,{onConflict:'user_id,id',ignoreDuplicates:true}).select('id');
-          if(res.error)throw res.error;
-          count+=res.data.length;status.textContent=count+' cartes ajoutées sur '+rows.length;
-        }
-        check();status.textContent='Vérification des cartes enregistrées…';
-        const missing=await read();
-        if(missing.some(r=>approved.has(r.id)))throw Error('Import partiel. Relance la vérification pour le terminer.');
-        status.textContent=count+' cartes ajoutées et vérifiées · '+new Set(rows.map(r=>r.deck)).size+' sets anglais.';
-      }catch(e){fail(e)}
-      finally{Sync.busy=false;dlg.removeEventListener('cancel',lock);go.hidden=true;close.disabled=false;Sync.soon(10)}
-    };
-  }catch(e){fail(e)}
+ if(!isDatabasis||dlg.open)return;
+ if(!Sync.on()||Sync.busy||Sync.state!=='ok'){toast('Attends la fin de la synchronisation.');return}
+ const uid=Sync.user.id;
+ openDlg('<div class="dlg"><h2>Vocabulaire illustré</h2><p>Anglais · phrases et images<br>Espagnol · Wiktionary, rangs 10 001 à 30 000</p><p>Les mots transparents des anciens thèmes iront dans la corbeille. Les listes sources et les sets Wiki sont conservés.</p><p role="status" id="wf-status">Vérification des cartes…</p><div class="actions"><button type="button" class="btn" data-close>Fermer</button><button type="button" class="btn primary" id="wf-add" disabled>Mettre à jour</button></div></div>',null,'Vocabulaire illustré');
+ const status=$('#wf-status'),go=$('#wf-add'),close=dlg.querySelector('[data-close]');
+ const check=()=>{if(!Sync.on()||uid!==Sync.user.id)throw Error('Compte déconnecté.')};
+ const say=t=>status.textContent=t;
+ const fail=e=>say(e.message||'Opération interrompue. Relance la vérification.');
+ try{
+  const res=await fetch('languis/vocabulary-31.json',{cache:'no-store'});
+  if(!res.ok)throw Error('Liste indisponible.');
+  const pack=await res.json();
+  async function read(){
+   check();
+   const decks=(await Sync.fetchAll('decks','id,title,descr,lang,access,app,deleted,updated_at',null)).filter(d=>setLang(d)==='es'||d.id==='wiki-es'||(setLang(d)==='en'&&lgFixedKind(d)));
+   const rows=await Sync.fetchIn('cards','id,app,deck,data,deleted,updated_at','deck',decks.map(d=>d.id));
+   check();return {decks,rows};
+  }
+  await Bin.refresh();
+  const first=await read(),preview=lxPlan(uid,pack,first.decks,first.rows);
+  const versions=new Map(first.rows.map(r=>[r.id,r.updated_at]));
+  const format=p=>'Anglais · '+p.en.length+' enrichies. Espagnol · '+p.es.length+' nouvelles. Corbeille · '+p.trashEn.length+' anglaises et '+p.trashEs.length+' espagnoles.';
+  say('Prévision · '+format(preview));
+  go.disabled=!Object.values(preview).flat().length;
+  go.onclick=async()=>{
+   if(Sync.busy||Sync.state!=='ok'){toast('Attends la synchronisation.');return}
+   const lock=e=>e.preventDefault();
+   dlg.addEventListener('cancel',lock);go.disabled=close.disabled=true;Sync.busy=true;
+   try{
+    check();say('Contrôle des dernières modifications…');await Bin.refresh();
+    const db=await read(),plan=lxPlan(uid,pack,db.decks,db.rows);
+    const latest=new Map(db.rows.map(r=>[r.id,r.updated_at]));
+    const all=Object.values(plan).flat();
+    for(const k in plan){
+     const accepted=new Set(preview[k].map(r=>r.id));
+     for(const r of plan[k])if(!accepted.has(r.id)||versions.get(r.id)!==latest.get(r.id)||Sync.meta.dC[r.id]||Sync.meta.tC[r.id])throw Error('Cartes modifiées entre-temps. Relance la vérification.');
+    }
+    let count=0;
+    for(const k of ['en','es','trashEn','trashEs']){
+      const rows=plan[k];
+      for(let i=0;i<rows.length;i+=75){
+       check();const batch=rows.slice(i,i+75);
+       if(batch.some(r=>Sync.meta.dC[r.id]||Sync.meta.tC[r.id]))throw Error('Une carte a changé. Relance la vérification.');
+       const r=await Sync.sb.from('cards').upsert(batch,{onConflict:'user_id,id',ignoreDuplicates:k==='es'}).select('id');
+       if(r.error)throw r.error;
+       count+=r.data.length;say('Enregistrement · '+count+' / '+all.length);
+      }
+    }
+    say('Contrôle des phrases, images et suppressions…');
+    const saved=new Map((await read()).rows.map(r=>[r.id,r]));
+    let errors=0;
+    for(const r of all){
+     const x=saved.get(r.id);
+     if(!x||r.deck!==x.deck||r.deleted!==x.deleted||x.data?.f?.t!==r.data.f.t||x.data?.f?.img!==r.data.f.img||x.data?.b?.t!==r.data.b.t||(r.deleted&&x.data?.trash?.deck!==r.deck))errors++;
+    }
+    if(errors)throw Error(errors+' cartes non vérifiées. Relance la vérification.');
+    say('Enregistré et vérifié. '+format(plan));
+   }catch(e){fail(e)}
+   finally{Sync.busy=false;dlg.removeEventListener('cancel',lock);go.hidden=true;close.disabled=false;Sync.soon(10)}
+  };
+ }catch(e){fail(e)}
 }
 function lgDistributeDialog(){
   if(!isDatabasis||!Sync.on()||Sync.state!=='ok'||Sync.busy){toast('Attends la fin de la synchronisation.');return}
@@ -4309,7 +4397,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-31e';
+const MEMO_V='2026-12-31f';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
