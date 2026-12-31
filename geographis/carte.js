@@ -240,11 +240,12 @@ function labels(from,to,s,taken,routes=[]){const boxes=taken.concat(route?[]:sho
   }}
 
 /* ----- Trajet d'une vie : des flèches de la naissance à chaque étape, dans l'ordre ----- */
+/* Pour une plante : son voyage depuis son pays d'origine. Une flèche peut partir d'une étape plus ancienne (f). */
 let route=null,stops=[];      // trajet affiché, étapes dessinées à l'écran : {sx,sy,r,i}
 const RC='#1D3F87',yr=y=>!y?'':y<0?-y+' '+T('av. J.-C.'):String(y);
 /* La longitude avance d'une étape à l'autre par le chemin le plus court, quitte à passer la ligne des 180°. */
-function makeRoute(i){const t=G.trajets[i.id];if(!t)return null;let x=i.x;
-  const p=[{x,y:i.y,n:i.n}];for(const a of t){let u=px(a[2]);while(u-x>U/2)u-=U;while(u-x<-U/2)u+=U;x=u;p.push({x,y:py(a[1]),n:a[0],a:a[3],w:a[4]})}
+function makeRoute(i){const t=G.trajets[i.id];if(!t)return null;
+  const p=[{x:i.x,y:i.y,n:i.n}];t.forEach((a,k)=>{const f=a[5]===undefined?k:a[5],x=p[f].x;let u=px(a[2]);while(u-x>U/2)u-=U;while(u-x<-U/2)u+=U;p.push({x:u,y:py(a[1]),n:a[0],a:a[3],w:a[4],f})});
   return {p,t0:performance.now()+(calm.matches?-1e6:750),ms:Math.max(200,Math.min(480,3200/t.length))}}
 function routeBox(){const b=[1e9,1e9,-1e9,-1e9];for(const q of route.p){b[0]=Math.min(b[0],q.x);b[1]=Math.min(b[1],q.y);b[2]=Math.max(b[2],q.x);b[3]=Math.max(b[3],q.y)}return b}
 const RF='650 12.5px system-ui,-apple-system,"Segoe UI",sans-serif';
@@ -261,7 +262,7 @@ function layRoute(s){const out=[],boxes=[];ctx.font=RF;
       c.w=k.length?Math.max(22,ctx.measureText(c.t).width+13):0;c.py=c.home?c.sy+15:c.sy;
       if(c.home)boxes.push([c.sx-20,c.sy-51,c.sx+20,c.sy+2]);if(c.w)boxes.push([c.sx-c.w/2,c.py-11,c.sx+c.w/2,c.py+11])}
     /* Un nom évite d'abord les flèches, puis se contente d'éviter les autres noms. */
-    const way=[];for(let i=1;i<at.length;i++)if(at[i]!==at[i-1]){const v=curve(at[i-1],at[i]),m=Math.min(60,Math.ceil(v.d/9));for(let j=1;j<m;j++)way.push(v.q(j/m))}
+    const way=[];for(let i=1;i<at.length;i++)if(at[i]!==at[route.p[i].f]){const v=curve(at[route.p[i].f],at[i]),m=Math.min(60,Math.ceil(v.d/9));for(let j=1;j<m;j++)way.push(v.q(j/m))}
     for(const c of g){const w=ctx.measureText(c.n).width,r=Math.max(c.w/2,c.home?6:0)+5,y=c.py,ok=[];
       for(const [x0,y0] of [[c.sx+r,y],[c.sx-r-w,y],[c.sx-w/2,y+21],[c.sx-w/2,c.home?c.sy-60:y-21]]){const b=[x0-2,y0-8,x0+w+2,y0+8];
         if(b[0]<2||b[2]>W-2||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
@@ -271,7 +272,7 @@ function layRoute(s){const out=[],boxes=[];ctx.font=RF;
   return {out,boxes}}
 function drawRoute(rt){const now=(performance.now()-route.t0)/route.ms,last=route.p.length-1;stops=[];ctx.lineCap=ctx.lineJoin='round';
   for(const {g,at} of rt.out){
-    for(let i=1;i<=last;i++){const a=at[i-1],b=at[i],f=Math.max(0,Math.min(1,now-i+1));if(a===b||!f)continue;
+    for(let i=1;i<=last;i++){const a=at[route.p[i].f],b=at[i],f=Math.max(0,Math.min(1,now-i+1));if(a===b||!f)continue;
       const {d,q}=curve(a,b),end=b.home?(b.w?13:5):Math.max(13,b.w/2+2),tb=1-Math.min(.45,end/d);
       const N=26,T=tb*f,pt=[];for(let j=0;j<=N;j++)pt.push(q(T*j/N));
       const e=pt[N],h=pt[N-3],an=Math.atan2(e[1]-h[1],e[0]-h[0]),z=Math.min(12,Math.max(7,d*.28));
@@ -364,12 +365,13 @@ function showOne(i,go){i=byId.get(i.id);pick=i;sel=null;view=null;const c=i.c.le
   else{const p=toScreen(i.x,i.y),r=room();let x=p[0];const wd=U*S();while(x<0)x+=wd;while(x>W)x-=wd;if(p[1]>r.b-10||p[1]<r.t+50||x<r.l||x>r.r)fit([i.x,i.y,i.x,i.y],cam.z)}
   draw()}
 /* Une personne : son trajet sur la carte, et ses étapes dans le panneau. */
-function showLife(i,c){const r=makeRoute(i),st=(k,n,a,w)=>'<li><button class="st" data-st="'+k+'"><i>'+(k||svg('person'))+'</i><span><b>'+esc(n)+'</b><small>'+esc([a,w].filter(Boolean).join(' · '))+'</small></span></button></li>';
+function showLife(i,c){const r=makeRoute(i),st=(k,n,a,w)=>'<li><button class="st" data-st="'+k+'"><i>'+(k||svg(i.k==='plante'?'plante':'person'))+'</i><span><b>'+esc(n)+'</b><small>'+esc([a,w].filter(Boolean).join(' · '))+'</small></span></button></li>';
   open(i.t,'<span class="kd">'+dot(kk(i))+KIND[kk(i)].un+'</span>','<div class="one"><div class="who">'+thumb(i)+'<div>'+(i.s?'<p>'+esc(i.s)+'</p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button></div></div>'+(G.regnes[i.id]?'<p class="rg"><span class="cr"></span><span><b>'+esc(G.regnes[i.id][2])+'</b><small>'+span(G.regnes[i.id])+'</small></span></p>':'')
-    +'<div class="lh"><h3>'+T('Les étapes de sa vie')+'</h3><button data-st="all">'+T('Tout le trajet')+'</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q.n,yr(q.a),k?q.w:T('naissance'))).join('')+'</ol>'
+    +'<div class="lh"><h3>'+T(i.k==='plante'?'Son voyage':'Les étapes de sa vie')+'</h3><button data-st="all">'+T('Tout le trajet')+'</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q.n,yr(q.a),k?q.w:T(i.k==='plante'?'origine':'naissance'))).join('')+'</ol>'
     +(c?'<button class="go2" data-pays="'+i.c[0]+'">'+T('Voir tous les articles : {p}',{p:esc(c[0])})+'</button>':'')+'</div>');
   route=r;fitRoute();draw()}
-function fitRoute(){const b=routeBox(),m=46/S(Math.max(minZ(),2));fit([b[0],b[1]-Math.min(m,(b[3]-b[1])*.12),b[2],b[3]],7)}
+function fitRoute(){const b=routeBox(),m=46/S(Math.max(minZ(),2));/* Sur téléphone, on laisse la place des boutons de zoom, à droite. */
+  const d=W<700?Math.min(m*1.3,(b[2]-b[0])*.2):0;fit([b[0],b[1]-Math.min(m,(b[3]-b[1])*.12),b[2]+d,b[3]],7)}
 function close(){if(panel.hidden&&!sel&&!pick&&!emp)return;panel.hidden=true;sel=pick=view=route=emp=null;stops=[];sheet();clamp();draw()}
 panel.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.classList.contains('x'))close();
