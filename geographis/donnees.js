@@ -1,4 +1,4 @@
-/* Géographis : le lieu de chaque article de Wikipedis (fichier généré, voir LISEZMOI.md).
+/* Géopolitis : le lieu de chaque article de Wikipedis (fichier généré, voir LISEZMOI.md).
    articles : [id, sorte, titre, sous-titre, latitude, longitude, lieu, pays, image] (image « ~ » = Commons, Special:FilePath)
    pays : code -> [nom, longitude et latitude de l’étiquette, rang]  villes : [nom, longitude, latitude, zoom, capitale]  zones : animaux, contours [longitude, latitude]  mer : animaux marins
    symboles : article -> pays dont c’est le symbole
@@ -1075,7 +1075,7 @@ articles:[
 ["pers-fairuz","musicien","Fairuz","née vers 1934 · Chanteuse libanaise",33.894,35.502,"Beyrouth","LBN","~Fairuz_1971.jpg?width=250"],
 ["pers-nusrat","musicien","Nusrat Fateh Ali Khan","13 octobre 1948 – 16 août 1997 · Chanteur pakistanais",31.418,73.079,"Faisalabad","PAK","~Nusrat_Fateh_Ali_Khan.jpg?width=250"],
 ["pers-lata-mangeshkar","musicien","Lata Mangeshkar","28 septembre 1929 – 6 février 2022 · Chanteuse indienne",22.72,75.858,"Indore","IND","~Lata_Mangeshkar_-_still_29065_crop.jpg?width=250"],
-["pers-buena-vista","musicien","Buena Vista Social Club","1996–2015 · Groupe de musiciens et chanteurs cubains",23.09,-82.44,"La Havane","CUB","~Buena_Vista_Social_Club_ZMF_2015_(cropped).jpg?width=250"],
+["pers-buena-vista","musicien","Buena Vista Social Club","1996–2015 · Groupe de musiciens et chanteurs cubains",23.09,-82.44,"La Havane","CUB","~Buena_Vista_Social_Club_(503812561).jpg?width=250"],
 ["pers-trenet","musicien","Charles Trenet","18 mai 1913 – 19 février 2001 · Auteur, compositeur et chanteur français",43.184,3.004,"Narbonne","FRA","~Charles_Trenet_-_1951_-_1_(cropped).jpg?width=250"],
 ["pers-brassens","musicien","Georges Brassens","22 octobre 1921 – 29 octobre 1981 · Auteur, compositeur et chanteur français",43.403,3.697,"Sète","FRA","~Brassens-StudioHarcourt-1957.png?width=250"],
 ["pers-leo-ferre","musicien","Léo Ferré","24 août 1916 – 14 juillet 1993 · Auteur, compositeur et chanteur franco-monégasque",43.738,7.425,"Monaco","MCO","~LeoFerre-Rome-1972.png?width=250"],
