@@ -725,9 +725,9 @@ function inside(e){const L=land(e),memo=new Map(),at=y=>memo.get(y)||(memo.set(y
     if((k==='guerre'?c.includes(e.id)||e.id==='saintempire'&&q(i.x,i.y)&&c.some(o=>o==='habsbourg'||o==='prusse'):c[0]===e.id)||q(i.x,i.y)&&!(c.length>1&&(k==='guerre'&&e.k==='e'||c.some(o=>holds(o,y,i)))))R[k].push(i)}
   const by=(f,l)=>l.sort((x,y)=>f(x)-f(y));by(i=>G.regnes[i.id][0],R.chefs);for(const k in R)if(k!=='chefs')by(activeAt,R[k]);return R}
 const bloc=(t,h,n)=>h?'<h3 class="sec rub"><span>'+T(t)+'</span><span></span><span>'+fmt(n)+'</span></h3>'+h:'';
-/* Les dirigeants, sous le nom de leur régime quand l'empire en a connu plusieurs. */
+/* Les dirigeants, sous le nom de leur régime (France actuelle : 5e République). */
 function chefs(l,pc){const g=pc&&regs[pc];if(g){const B=g.r.map(()=>[]);for(const i of l){const k=rules(i,g).find(k=>(k<g.r.length-1?g.r[k+1][0]:1e9)>own.a&&(k?g.r[k][0]:-1e9)<=own.z);if(k==null){B.no=true;break}B[k].push(i)}
-    if(!B.no&&B.filter(b=>b.length).length>1)return B.map((b,k)=>b.length?'<h4 class="rh">'+esc(g.r[k][LANG==='en'?2:LANG==='es'?3:1])+'</h4>'+some('c'+k+':o',b,who):'').join('')}
+    if(!B.no)return B.map((b,k)=>b.length?'<h4 class="rh">'+esc(g.r[k][LANG==='en'?2:LANG==='es'?3:1])+'</h4>'+some('c'+k+':o',b,who):'').join('')}
   return some('o',l,who)}
 const sous=(t,key,l,f)=>l.length?'<h4 class="rh">'+T(t)+'</h4>'+some(key,l,f):'';
 const power=e=>sec(T('Au pouvoir à cette date'),(people=people||atYear(an)).filter(i=>i.top&&mine(i,e)).map(who).join('')),under=e=>when(e)+' · '+T('ici en {y}',{y:yy(an)});
