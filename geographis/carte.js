@@ -330,14 +330,13 @@ function badge(x,y,i,on){const q=route.p[i],[c,,d]=SIGN[q.s];ctx.shadowColor='#1
   ctx.save();ctx.translate(x-8.5,y-8.5);ctx.scale(17/24,17/24);ctx.fillStyle='#fff';ctx.fill(d,'evenodd');ctx.restore()}
 function number(x,y,i){const t=String(i+1),w=Math.max(16,t.length*7+8),u=x-11,v=y-13;ctx.beginPath();ctx.roundRect(u-w/2-1.500,v-9.500,w+3,19,9.500);ctx.fillStyle='#fff';ctx.fill();ctx.beginPath();ctx.roundRect(u-w/2,v-8,w,16,8);ctx.fillStyle=RC;ctx.fill();
   ctx.font='750 11px system-ui,-apple-system,"Segoe UI",sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,u,v+.5)}
-/* Bulle de l'étape touchée, avec le lien vers son article. */
+/* Dans le jeu, une bulle nomme l'étape touchée. Hors du jeu, son paragraphe s'ouvre dans le panneau (showStep). */
 const bub=$('#bub');
-function tip(){const i=route?route.on:null,h=i==null?null:stops.find(s=>s.i===i);if(!h){bub.hidden=true;return}
+function tip(){const i=route&&game?route.on:null,h=i==null?null:stops.find(s=>s.i===i);if(!h){bub.hidden=true;return}
   if(+bub.dataset.i!==i||bub.dataset.p!==pick.id){const q=route.p[i];bub.dataset.i=i;bub.dataset.p=pick.id;bub.style.setProperty('--c',SIGN[q.s][0]);
-    bub.innerHTML='<b>'+(i+1)+'. '+esc(q.n)+'</b><small>'+esc([yr(q.a),i?q.w:T(pick.k==='plante'?'origine':'naissance')].filter(Boolean).join(' · '))+'</small>'+(q.lk&&!game?'<button data-read="'+esc(q.lk.id)+'">'+svg(kk(q.lk))+'<span>'+esc(q.lk.t)+'</span></button>':'')}
+    bub.innerHTML='<b>'+(i+1)+'. '+esc(q.n)+'</b><small>'+esc([yr(q.a),i?q.w:T(pick.k==='plante'?'origine':'naissance')].filter(Boolean).join(' · '))+'</small>'}
   bub.hidden=false;const w=bub.offsetWidth,k=bub.offsetHeight,up=h.sy-k-28>(game?game.el:$('.top')).getBoundingClientRect().bottom;bub.style.transform='translate('+Math.round(Math.max(8,Math.min(W-w-8,h.sx-w/2)))+'px,'+Math.round(up?h.sy-k-26:h.sy+24)+'px)'}
-bub.addEventListener('click',e=>{const b=e.target.closest('button');if(b)read(b.dataset.read)});
-function goStop(i){const q=route.p[i];fit([q.x,q.y,q.x,q.y],Math.max(7,Math.min(9,cam.z)));markStop(i)}
+function goStop(i){const q=route.p[i];fit([q.x,q.y,q.x,q.y],Math.max(7,Math.min(9,cam.z)));markStop(i);if(!game)showStep(i)}
 function markStop(i){if(route){route.on=i<0?null:i;draw()}for(const b of panel.querySelectorAll('.st'))b.classList.toggle('on',+b.dataset.st===i);const b=panel.querySelector('.st.on');if(b)b.scrollIntoView({block:'nearest'})}
 
 /* ----- Gestes ----- */
@@ -366,7 +365,7 @@ function tapAt(x,y,t){hint();
   if(game){game.tap(x,y);return}
   if(tap0&&t-tap0.t<320&&Math.hypot(x-tap0.x,y-tap0.y)<30&&!hitPoint(x,y,6)){tap0=null;const a=toWorld(x,y),z=cam.z+1.5;const k=S(z);fly(a[0]-(x-W/2)/k,a[1]-(y-H/2)/k,z,300);return}
   tap0={x,y,t};
-  if(route){const h=stops.find(h=>Math.abs(h.sx-x)<h.r+6&&Math.abs(h.sy-y)<22);if(h){tap0=null;markStop(h.i);return}}
+  if(route){const h=stops.find(h=>Math.abs(h.sx-x)<h.r+6&&Math.abs(h.sy-y)<22);if(h){tap0=null;markStop(h.i);showStep(h.i);return}}
   const p=hitPoint(x,y,matchMedia('(pointer:coarse)').matches?9:4);
   if(p){tap0=null;openGroup(p.c);return}
   if(an!=null&&reigns){const e=hitEmpire(x,y);if(e)showEmpire(e);else close();return}
@@ -459,17 +458,33 @@ function showLife(i,c){const r=makeRoute(i),st=(k,q,w)=>'<li><button class="st" 
   open(i.t,'<span class="kd">'+dot(kk(i))+KIND[kk(i)].un+'</span>','<div class="one"><div class="who">'+thumb(i)+'<div>'+(i.s?'<p>'+esc(i.s)+'</p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button></div></div>'+(G.regnes[i.id]?'<p class="rg"><span class="cr"></span><span><b>'+esc(G.regnes[i.id][2])+'</b><small>'+span(G.regnes[i.id])+'</small></span></p>':'')
     +'<div class="lh"><h3>'+T(i.k==='plante'?'Son voyage':'Les étapes de sa vie')+'</h3><button data-st="all">'+T('Tout le trajet')+'</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q,k?q.w:T(i.k==='plante'?'origine':'naissance'))).join('')+'</ol>'
     +(c?'<button class="go2" data-pays="'+i.c[0]+'">'+T('Voir tous les articles : {p}',{p:esc(c[0])})+'</button>':'')+liens(i.id,4)+'</div>');
-  route=r;fitRoute();draw()}
+  route=r;fitRoute();draw();loadBios()}
+/* Biographies par étapes (wikipedis/bios.js, généré), chargées avec la première personne touchée. Bloc « et » : numéro de l'étape, 0 = introduction et naissance. */
+let bios=null,biosOk=false;
+function loadBios(){if(!bios)bios=new Promise(ok=>{const s=document.createElement('script');s.src='../wikipedis/bios'+(LANG==='fr'?'':'-'+LANG)+'.js';s.onload=s.onerror=()=>{biosOk=true;ok()};document.head.append(s)});return bios}
+const bioOf=(id,k)=>((window.wkBios&&window.wkBios[id]||{}).blocks||[]).filter(b=>b.t==='p'&&b.et===k);
+const runs=b=>Array.isArray(b.r)?b.r.map(([t,s,id])=>{const x=/b/.test(s||'')?'<strong>'+esc(t)+'</strong>':esc(t);return id?'<a href="../wikipedis/#'+esc(id)+'" data-read="'+esc(id)+'" data-t="'+esc(t)+'">'+x+'</a>':x}).join(''):esc(b.x);
+/* Une étape seule : son paragraphe, puis les liens vers la biographie complète, la bataille ou l'œuvre (les personnes citées sont déjà des liens dans le texte). */
+function showStep(k){const i=pick,rt=route,n=rt.p.length,q=rt.p[k],B=bioOf(i.id,k),lk=new Map();if(q.lk)lk.set(q.lk.id,q.lk.t);
+  for(const b of B)for(const [t,,id] of b.r||[])if(id&&id!==i.id&&!lk.has(id)&&!/^(hist|pers|philo)-/.test(id))lk.set(id,(byId.get(id)||{t}).t);
+  open(q.n,'<span class="kd"><i class="sg" style="--c:'+SIGN[q.s][0]+'">'+signSvg(q.s)+'<em>'+(k+1)+'</em></i><span>'+esc([yr(q.a),k?q.w:T(i.k==='plante'?'origine':'naissance')].filter(Boolean).join(' · '))+'<small>'+esc(i.t)+'</small></span></span>',
+    '<div class="one stp">'+B.map(b=>'<p>'+runs(b)+'</p>').join('')+'<button class="go" data-read="'+esc(i.id)+'">'+T(i.k==='plante'?'Lire l’article':'Lire la biographie complète')+'</button>'
+    +[...lk].map(([id,t])=>{const j=byId.get(id);return '<button class="sl" data-read="'+esc(id)+'" data-t="'+esc(t)+'" style="--c:'+(j?KIND[kk(j)].c:'#6E5B4B')+'">'+(j?svg(kk(j)):'')+'<span>'+esc(t)+'</span></button>'}).join('')
+    +'<div class="sn"><button data-go="'+(k-1)+'"'+(k?'':' disabled')+'>'+T('← Avant')+'</button><button data-life>'+T('Toutes les étapes')+'</button><button data-go="'+(k+1)+'"'+(k<n-1?'':' disabled')+'>'+T('Après →')+'</button></div></div>');
+  route=rt;route.on=k;draw();
+  if(!biosOk)loadBios().then(()=>{if(route===rt&&rt.on===k&&!panel.hidden&&panel.querySelector('.stp'))showStep(k)})}
 function fitRoute(){const b=routeBox(),m=46/S(Math.max(minZ(),2));/* Sur téléphone, on laisse la place des boutons de zoom, à droite. */
   const d=W<700?Math.min(m*1.3,(b[2]-b[0])*.2):0;fit([b[0],b[1]-Math.min(m,(b[3]-b[1])*.12),b[2]+d,b[3]],7)}
 function close(){if(panel.hidden&&!sel&&!pick&&!emp)return;panel.hidden=true;sel=pick=view=route=emp=null;stops=[];sheet();clamp();draw()}
-panel.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+panel.addEventListener('click',e=>{const t=e.target.closest('button,a[data-read]');if(!t)return;if(t.tagName==='A')e.preventDefault();
   if(t.classList.contains('x'))close();
   else if(t.dataset.st==='all'){markStop(-1);fitRoute()}
   else if(t.dataset.st)goStop(+t.dataset.st);
   else if(t.dataset.id)read(t.dataset.id);
   else if(t.dataset.oe)read(t.dataset.oe,t.dataset.t);
-  else if(t.dataset.read)read(t.dataset.read);
+  else if(t.dataset.read)read(t.dataset.read,t.dataset.t);
+  else if(t.dataset.go)goStop(+t.dataset.go);
+  else if('life' in t.dataset)showOne(pick);
   else if(t.dataset.one)showOne({id:t.dataset.one},true);
   else if(t.dataset.emp)showEmpire(reigns.by.get(t.dataset.emp),true);
   else if(t.dataset.an)showYear();
@@ -484,21 +499,39 @@ panel.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)retu
     setTimeout(sheet,260)};
   panel.addEventListener('pointerup',end);panel.addEventListener('pointercancel',end)}
 
-/* ----- Lecture : la page Wikipedis, par-dessus la carte ----- */
-const rd=$('#read');let fr=null,ret=null;
-function read(id,t){const i=byId.get(id)||(t&&{t});if(!i)return;ret=document.activeElement;$('#rt').textContent=i.t;rd.hidden=false;
-  if(!fr){fr=document.createElement('iframe');fr.title=T('Article de Wikipedis');fr.src='../wikipedis/#'+id;
-    fr.onload=()=>{try{const d=fr.contentDocument,s=d.createElement('style');s.textContent='.top .home,.top .dbl{display:none!important}.top{padding-top:10px!important}';d.head.append(s);
-      fr.contentWindow.addEventListener('hashchange',()=>{const j=byId.get(decodeURIComponent(fr.contentWindow.location.hash.slice(1)));$('#rt').textContent=j?j.t:'Wikipedis'});
-      d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&!e.target.isContentEditable)leave()})}catch(x){}};
-    $('#rf').append(fr)}
-  else try{fr.contentWindow.location.replace(new URL('../wikipedis/#'+id,location.href).href);fr.contentWindow.scrollTo(0,0)}catch(x){fr.src='../wikipedis/#'+id}
-  if(!(history.state&&history.state.lire))history.pushState({lire:id},'');
-  $('#back').focus({preventScroll:true})}
+/* ----- Lecture : l'article dans une fenêtre de Géopolitis -----
+   La page Wikipedis est dans un cadre, sans son en-tête ni ses boutons. Ses liens restent dans la fenêtre : chaque article ouvert
+   est une étape de l'historique, donc « Retour » (ou le retour du téléphone) revient à l'article d'avant, puis à la carte. */
+const rd=$('#read'),RCSS=':root{--accent:#0066FF;--accent-2:#1F7CFF;--bg:#F3F7FB}.top,.crumb,.msed,.mnote.add{display:none!important}body{padding-top:0!important}';
+let fr=null,ret=null,ready=false;
+const page=id=>new URL('../wikipedis/#'+(id.startsWith('auteur/')?'auteur/'+encodeURIComponent(id.slice(7)):id),location.href).href;
+const lire=()=>history.state&&history.state.lire?history.state:null;
+function title(){const s=lire();if(!s)return;const j=byId.get(s.lire);$('#rt').textContent=j?j.t:s.t||(ready?fr.contentDocument.title.replace(/ · Wikipedis$/,''):'')}
+/* Montre l'article de l'étape courante de l'historique. */
+function turn(){const s=lire();if(!s)return;rd.hidden=false;$('#map0').hidden=s.n<2;title();
+  if(!fr){fr=document.createElement('iframe');fr.title=T('Article');fr.style.opacity=0;fr.src=page(s.lire);fr.onload=dress;$('#rf').append(fr);return}
+  if(!ready)return;
+  const w=fr.contentWindow,go=()=>{title();w.scrollTo(0,s.y||0)};
+  if(w.location.href===page(s.lire))go();else{w.addEventListener('hashchange',()=>setTimeout(go),{once:true});w.location.replace(page(s.lire))}}
+function dress(){let d;try{d=fr.contentDocument;const s=d.createElement('style');s.textContent=RCSS;d.head.append(s)}catch(x){fr.style.opacity=1;return}
+  ready=true;fr.style.opacity=1;
+  d.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),m=/^\.\.\/geographis\/#(.+)/.exec(h);
+    if(m){e.preventDefault();const id=decodeURIComponent(m[1]);shut(()=>{location.hash='#'+id});return}
+    if(h[0]!=='#')return;e.preventDefault();e.stopPropagation();const id=decodeURIComponent(h.slice(1));if(id)read(id,a.textContent.trim())},true);
+  d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&!e.target.isContentEditable)history.back()});
+  turn()}
+function read(id,t){const s=rd.hidden?null:lire();
+  if(s){if(s.lire===id)return;if(ready)history.replaceState({...s,y:fr.contentWindow.scrollY},'')}else ret=document.activeElement;
+  history.pushState({lire:id,t:byId.has(id)||id.startsWith('auteur/')?'':t||'',n:s?s.n+1:1},'');turn();if(!s)$('#back').focus({preventScroll:true})}
 function leave(){if(rd.hidden)return;rd.hidden=true;if(ret&&ret.isConnected)ret.focus({preventScroll:true})}
-$('#back').onclick=leave;
-addEventListener('popstate',e=>{if(!(e.state&&e.state.lire))leave()});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!rd.hidden)leave();else if(!$('#res').hidden)hideRes();else if(game)game.quit();else close()});
+/* Retour direct à la carte, quel que soit le nombre d'articles ouverts. */
+let after=null;
+if(lire())history.replaceState(null,'');/* page rechargée pendant une lecture */
+function shut(f){const s=lire();after=f||null;if(s)history.go(-s.n);else leave()}
+$('#back').onclick=()=>lire()?history.back():leave();$('#map0').onclick=()=>shut();
+rd.addEventListener('click',e=>{if(e.target===rd)shut()});
+addEventListener('popstate',()=>{if(lire())turn();else{leave();const f=after;after=null;if(f)f()}});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!rd.hidden)$('#back').click();else if(!$('#res').hidden)hideRes();else if(game)game.quit();else close()});
 
 /* ----- Filtres ----- */
 const chips=$('#chips');
