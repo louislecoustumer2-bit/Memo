@@ -148,6 +148,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .it b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;line-height:1.25}
 .it small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:.86rem;line-height:1.35}
 .it>span:last-child{min-width:0}
+a.it{color:inherit;text-decoration:none}.it.lk{align-items:flex-start}.it.lk .th{background:#6E5B4B}.it.lk .th.ws{width:92px}.it.lk .th.ws img{object-position:50% 50%}.it.lk .th em{font:700 .7rem/1.1 inherit;font-style:normal;text-align:center;padding:4px;overflow:hidden}.it.lk small.pn{-webkit-line-clamp:3;color:inherit}
+.sec .bk{width:22px;height:22px;flex:none;color:#6E5B4B}
 .rgm{margin:8px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .rgm summary{display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer;list-style:none;border-radius:16px}
 .rgm summary::-webkit-details-marker{display:none}
@@ -262,8 +264,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <section class="panel" id="panel" aria-labelledby="pt" hidden></section>
 <section class="read" id="read" role="dialog" aria-modal="true" aria-label="Article de Wikipedis" hidden><div class="rb"><button id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg><b data-t>Carte</b></button><span id="rt"></span></div><div class="rf" id="rf"><p data-t>Ouverture de l’article…</p></div></section>
 <script>/* Même langue que Wikipedis ; ses textes ne sont chargés que si elle n'est pas le français. */
-(()=>{let l='';try{l=localStorage.getItem('wikipedis-langue')||''}catch(e){}if(l==='en'||l==='es'){window.geoLang=l;document.write('<script src="textes-'+l+'.js"><\/script>')}})();</script>
+(()=>{let l='';try{l=localStorage.getItem('wikipedis-langue')||''}catch(e){}if(l==='en'||l==='es'){window.geoLang=l;document.write('<script src="textes-'+l+'.js"><\/script><script src="../wikipedis/liens-'+l+'.js"><\/script>')}})();</script>
 <script src="donnees.js"></script>
+<script src="../wikipedis/liens.js"></script>
 <script src="../polatouche.js"></script>
 <script src="../carte-liens.js"></script>
 <script src="carte.js"></script>

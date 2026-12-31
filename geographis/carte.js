@@ -387,8 +387,17 @@ panel.addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;
   /* Vignette refusée : la taille au-dessus, puis l'image d'origine, puis le signe de la sorte. */
   const u=m.getAttribute('src'),n=/([?&]width=|\/)250(px-)?/.test(u)?u.replace(/([?&]width=)250/,'$1500').replace(/\/250px-/,'/500px-'):/\/thumb\/.*\/\d+px-[^/]+$/.test(u)?u.replace('thumb.wikimedia.org','upload.wikimedia.org').replace('/thumb/','/').replace(/\/[^/]+$/,''):'';
   if(n&&n!==u){m.src=n;return}
-  if(m.closest('.big'))m.closest('.big').remove();else m.outerHTML=svg(m.dataset.k)},true);
+  if(m.closest('.big'))m.closest('.big').remove();else m.outerHTML=m.dataset.lk?'<em>'+m.dataset.lk+'</em>':svg(m.dataset.k)},true);
 const row=i=>'<button class="it" data-id="'+esc(i.id)+'">'+thumb(i)+'<span><b>'+esc(i.t)+'</b><small>'+esc(i.s)+'</small><small>'+esc(i.n)+'</small></span></button>';
+/* Livres, tableaux et films associés (wikipedis/liens.js) : une liste dans le panneau, jamais de point sur la carte. */
+const LK=window.wkLiens||{o:{},r:[],a:{}},LKT=window.wkLiensTr||{o:{},r:[]},LKK={C:'Film',T:'Tableau',L:'Livre',O:'Musique et scène'};
+function lien(i){const r=LK.r[i],o=LK.o[r[0]],t=LKT.o[r[0]]||[],n=LKT.r[i]||[],own=!/^x:/.test(r[0]),title=t[0]||o[1],who=n[1]||r[2],l=LANG==='fr'&&o[6]?'fr':LANG==='es'&&o[7]?'es':o[5]?'en':'fr';
+  const im=r[3]||(own&&byId.get(r[0])&&byId.get(r[0]).im?img(byId.get(r[0]),250):o[4]),u=l==='fr'?o[6]:l==='es'?o[7]:o[5];
+  return (own?'<button class="it lk" data-oe="'+esc(r[0])+'" data-t="'+esc(title)+'">':'<a class="it lk" href="https://'+l+'.wikipedia.org/wiki/'+encodeURIComponent(u.replace(/ /g,'_'))+'" target="_blank" rel="noopener">')
+    +'<span class="th'+(r[3]&&/ytimg/.test(r[3])?' ws':'')+'">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-lk="'+esc(T(LKK[o[0]]))+'">':'<em>'+T(LKK[o[0]])+'</em>')+'</span><span><b>'+esc(who?who+' · '+title:title)+'</b><small>'+esc([T(LKK[o[0]]),t[1]||o[2],t[2]||o[3]].filter(Boolean).join(' · '))+(own?'':' ↗')+'</small><small class="pn">'+esc(n[0]||r[1])+'</small></span>'+(own?'</button>':'</a>')}
+/* k : combien en montrer d'abord. */
+function liens(id,k){const a=LK.a[id];if(!a||!a.length)return '';more.lk=a;const n=a.length<=k+2?a.length:k;
+  return '<h3 class="sec"><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500C7 18 10 18.500 12 20c2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><span>'+T('Livres, tableaux et films')+'</span><span>'+fmt(a.length)+'</span></h3>'+a.slice(0,n).map(lien).join('')+(n<a.length?'<button class="more" data-more="lk" data-n="'+n+'">'+T('Voir les {n} suivants',{n:fmt(a.length-n)})+'</button>':'')}
 function open(title,sub,body){hint();route=null;emp=null;stops=[];panel.classList.remove('full');panel.hidden=false;panel.innerHTML='<button class="grab" aria-label="'+T('Agrandir ou réduire la liste')+'"></button><div class="ph"><div><h2 id="pt" tabindex="-1">'+esc(title)+'</h2><p>'+sub+'</p></div><button class="x" aria-label="'+T('Fermer')+'">'+X+'</button></div><div class="pb">'+body+'</div>';
   sheet()}
 /* Hauteur du panneau sur téléphone, une fois son mouvement fini (mêmes valeurs que dans la feuille de style). */
@@ -429,8 +438,9 @@ const count=n=>n?T(n>1?'{n} articles':'{n} article',{n:fmt(n)}):T('Aucun article
 let view=null;
 function showCountry(c,keep){const p=G.pays[c];if(!p)return;sel=c;pick=null;const all=byCountry.get(c)||[],l=all.filter(i=>listed(i));
   view=()=>showCountry(c,true);more={};const g=regimes(c,l.filter(i=>!symb(i,c))),rest=g?all.filter(i=>!g.seen.has(i.id)):all,sup=g?[...g.seen].filter(i=>!l.some(x=>x.id===i)).length:0,h=!g||rest.some(i=>listed(i))?list(rest,c):'';
+  const lk=liens(LK.a['pays-'+c]?'pays-'+c:'emp-p'+c,6);
   const cut=g&&/^<h3 class="sec"><span class="dot" style="--c:#B8860B">/.test(h)?h.indexOf('<h3 class="sec">',5):0;/* Le symbole du pays reste en premier. */
-  open(p[0],count(l.length+sup)+(l.length<all.length&&l.length?' '+T('sur {n}',{n:fmt(all.length+sup)}):''),g?(cut>0?h.slice(0,cut)+g.h+h.slice(cut):cut<0?h+g.h:g.h+h):h);
+  open(p[0],count(l.length+sup)+(l.length<all.length&&l.length?' '+T('sur {n}',{n:fmt(all.length+sup)}):''),g?(cut>0?h.slice(0,cut)+g.h+lk+h.slice(cut):cut<0?h+g.h+lk:g.h+lk+h):h+lk);
   if(!keep){const s=(fine||base).by.get(c);if(s)fit(s.main,6.5)}draw()}
 function showPlace(m){/* Carte Culture : les tableaux et les livres d'ici viennent avec. */
   if(map==='culture'&&an==null){const R=Math.max(26/S(),.35),has=new Set(m.map(i=>i.id));m=m.concat(items.filter(i=>mute(i)&&listed(i)&&!has.has(i.id)&&m.some(j=>Math.abs(j.x-i.x)<R&&Math.abs(j.y-i.y)<R)))}
@@ -439,7 +449,7 @@ function showPlace(m){/* Carte Culture : les tableaux et les livres d'ici vienne
 function showOne(i,go){i=byId.get(i.id);pick=i;sel=null;view=null;const c=i.c.length===1&&G.pays[i.c[0]];
   if(G.trajets[i.id]){showLife(i,c);return}
   open(i.t,'<span style="display:inline-flex;align-items:center;gap:7px;vertical-align:middle">'+dot(kk(i))+KIND[i.k==='danse'?'danse':kk(i)].un+'</span>','<div class="one">'+(i.im?'<div class="big"><img src="'+esc(img(i,500))+'" alt="" referrerpolicy="no-referrer"></div>':'')+(i.s?'<p style="margin:0 0 12px">'+esc(i.s)+'</p>':'')
-    +'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 4.7 7 13 7 13s7-8.3 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg><span><small>'+KIND[i.k].ou+'</small>'+esc(i.n)+'</span></p>'+(G.musees[i.id]?'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+KIND.monument.d+'"/></svg><span><small>'+T('Où le voir aujourd’hui')+'</small>'+esc(G.musees[i.id])+'</span></p>':'')+(G.symboles[i.id]?'<p class="where sy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg><span><small>'+T('Symbole de')+'</small>'+G.symboles[i.id].map(c=>esc(G.pays[c][0])).join(', ')+'</span></p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button>'+(c?'<button class="go2" data-pays="'+i.c[0]+'">'+T('Voir tous les articles : {p}',{p:esc(c[0])})+'</button>':'')+'</div>');
+    +'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 4.7 7 13 7 13s7-8.3 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg><span><small>'+KIND[i.k].ou+'</small>'+esc(i.n)+'</span></p>'+(G.musees[i.id]?'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+KIND.monument.d+'"/></svg><span><small>'+T('Où le voir aujourd’hui')+'</small>'+esc(G.musees[i.id])+'</span></p>':'')+(G.symboles[i.id]?'<p class="where sy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg><span><small>'+T('Symbole de')+'</small>'+G.symboles[i.id].map(c=>esc(G.pays[c][0])).join(', ')+'</span></p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button>'+(c?'<button class="go2" data-pays="'+i.c[0]+'">'+T('Voir tous les articles : {p}',{p:esc(c[0])})+'</button>':'')+liens(i.id,4)+'</div>');
   if(go){const z=G.zones[i.id];if(z){const b=[1e9,1e9,-1e9,-1e9];for(const q of z)for(const p of q){const x=px(p[0]),y=py(p[1]);b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}fit(b,5)}else fit([i.x,i.y,i.x,i.y],5.4)}
   else{const p=toScreen(i.x,i.y),r=room();let x=p[0];const wd=U*S();while(x<0)x+=wd;while(x>W)x-=wd;if(p[1]>r.b-10||p[1]<r.t+50||x<r.l||x>r.r)fit([i.x,i.y,i.x,i.y],cam.z)}
   draw()}
@@ -447,7 +457,7 @@ function showOne(i,go){i=byId.get(i.id);pick=i;sel=null;view=null;const c=i.c.le
 function showLife(i,c){const r=makeRoute(i),st=(k,q,w)=>'<li><button class="st" data-st="'+k+'"><i style="--c:'+SIGN[q.s][0]+'">'+signSvg(q.s)+'<em>'+(k+1)+'</em></i><span><b>'+esc(q.n)+'</b><small>'+esc([yr(q.a),w].filter(Boolean).join(' · '))+'</small></span></button>'+(q.lk?'<button class="sl" data-read="'+esc(q.lk.id)+'" style="--c:'+KIND[kk(q.lk)].c+'">'+svg(kk(q.lk))+'<span>'+esc(q.lk.t)+'</span></button>':'')+'</li>';
   open(i.t,'<span class="kd">'+dot(kk(i))+KIND[kk(i)].un+'</span>','<div class="one"><div class="who">'+thumb(i)+'<div>'+(i.s?'<p>'+esc(i.s)+'</p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button></div></div>'+(G.regnes[i.id]?'<p class="rg"><span class="cr"></span><span><b>'+esc(G.regnes[i.id][2])+'</b><small>'+span(G.regnes[i.id])+'</small></span></p>':'')
     +'<div class="lh"><h3>'+T(i.k==='plante'?'Son voyage':'Les étapes de sa vie')+'</h3><button data-st="all">'+T('Tout le trajet')+'</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q,k?q.w:T(i.k==='plante'?'origine':'naissance'))).join('')+'</ol>'
-    +(c?'<button class="go2" data-pays="'+i.c[0]+'">'+T('Voir tous les articles : {p}',{p:esc(c[0])})+'</button>':'')+'</div>');
+    +(c?'<button class="go2" data-pays="'+i.c[0]+'">'+T('Voir tous les articles : {p}',{p:esc(c[0])})+'</button>':'')+liens(i.id,4)+'</div>');
   route=r;fitRoute();draw()}
 function fitRoute(){const b=routeBox(),m=46/S(Math.max(minZ(),2));/* Sur téléphone, on laisse la place des boutons de zoom, à droite. */
   const d=W<700?Math.min(m*1.3,(b[2]-b[0])*.2):0;fit([b[0],b[1]-Math.min(m,(b[3]-b[1])*.12),b[2]+d,b[3]],7)}
@@ -457,12 +467,13 @@ panel.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)retu
   else if(t.dataset.st==='all'){markStop(-1);fitRoute()}
   else if(t.dataset.st)goStop(+t.dataset.st);
   else if(t.dataset.id)read(t.dataset.id);
+  else if(t.dataset.oe)read(t.dataset.oe,t.dataset.t);
   else if(t.dataset.read)read(t.dataset.read);
   else if(t.dataset.one)showOne({id:t.dataset.one},true);
   else if(t.dataset.emp)showEmpire(reigns.by.get(t.dataset.emp),true);
   else if(t.dataset.an)showYear();
   else if(t.dataset.pays){if(an!=null)setYear(null);showCountry(t.dataset.pays)}
-  else if(t.dataset.more){const a=more[t.dataset.more],n=+t.dataset.n,m=Math.min(a.length,n+40),h=a.slice(n,m).map('euk'.includes(t.dataset.more)?swatch:/(^|:)o$/.test(t.dataset.more)?who:row).join('');t.insertAdjacentHTML('beforebegin',h);if(m<a.length){t.dataset.n=m;t.textContent=T('Voir les {n} suivants',{n:fmt(a.length-m)})}else t.remove()}});
+  else if(t.dataset.more){const a=more[t.dataset.more],n=+t.dataset.n,m=Math.min(a.length,n+40),h=a.slice(n,m).map(t.dataset.more==='lk'?lien:'euk'.includes(t.dataset.more)?swatch:/(^|:)o$/.test(t.dataset.more)?who:row).join('');t.insertAdjacentHTML('beforebegin',h);if(m<a.length){t.dataset.n=m;t.textContent=T('Voir les {n} suivants',{n:fmt(a.length-m)})}else t.remove()}});
 /* Téléphone : tirer la poignée agrandit, réduit ou ferme la liste. */
 {let y0=null,h0=0;
   panel.addEventListener('pointerdown',e=>{if(!e.target.closest('.grab,.ph')||e.target.closest('.x')||panel.offsetWidth<W*.8)return;y0=e.clientY;h0=panel.offsetHeight;e.target.setPointerCapture(e.pointerId);panel.style.transition='none'});
@@ -474,7 +485,7 @@ panel.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)retu
 
 /* ----- Lecture : la page Wikipedis, par-dessus la carte ----- */
 const rd=$('#read');let fr=null,ret=null;
-function read(id){const i=byId.get(id);if(!i)return;ret=document.activeElement;$('#rt').textContent=i.t;rd.hidden=false;
+function read(id,t){const i=byId.get(id)||(t&&{t});if(!i)return;ret=document.activeElement;$('#rt').textContent=i.t;rd.hidden=false;
   if(!fr){fr=document.createElement('iframe');fr.title=T('Article de Wikipedis');fr.src='../wikipedis/#'+id;
     fr.onload=()=>{try{const d=fr.contentDocument,s=d.createElement('style');s.textContent='.top .home,.top .dbl{display:none!important}.top{padding-top:10px!important}';d.head.append(s);
       fr.contentWindow.addEventListener('hashchange',()=>{const j=byId.get(decodeURIComponent(fr.contentWindow.location.hash.slice(1)));$('#rt').textContent=j?j.t:'Wikipedis'});
@@ -640,7 +651,7 @@ function showEmpire(e,go){if(!e)return;sel=pick=null;more={};if(an==null||an<e.a
   /* Un empire qui correspond à un pays : ses régimes, celui de la date choisie en premier. Un État actuel montre toute l'histoire du pays. */
   const pc=map!=='culture'&&regs&&Object.keys(regs).find(c=>regs[c].e.includes(e.id)),g=pc&&regimes(pc,[...new Set((byCountry.get(pc)||[]).concat(d,v))].filter(i=>listed(i)&&inPast(i)&&(e.b==null||e.b>=9e3||activeAt(i)>=e.a&&activeAt(i)<e.b)),an,e.b==null||e.b>=9e3?null:e.a,e.b),art=byId.get('emp-'+e.id);
   open(e.n,when(e)+' · '+T('ici en {y}',{y:yy(an)}),(art?'<button class="go" data-read="'+esc(art.id)+'">'+T('Lire l’article')+'</button>':'')+(up?sec(T('Fait partie de'),swatch(up)):'')+sec(T('Au pouvoir à cette date'),t.map(who).join(''))+(g?g.h:sec(T('Ses autres dirigeants'),some('o',others,who),others.length)+sec(T('Ils y vivent à cette date'),some('v',v),v.length)+sec(T(map==='culture'?'Œuvres, plats et traditions nés ici':'Ce qui s’y est passé'),some('d',d),d.length))
-    +(g||t.length+others.length+v.length+d.length?'':'<p class="none">'+T(e.k==='e'?'Wikipedis n’a pas encore d’article sur cet empire.':'Wikipedis n’a pas encore d’article ici à cette époque.')+'</p>')+'<button class="go2" data-an="1">'+T('Voir tout le monde en {y}',{y:yy(an)})+'</button>'+note());
+    +(g||t.length+others.length+v.length+d.length?'':'<p class="none">'+T(e.k==='e'?'Wikipedis n’a pas encore d’article sur cet empire.':'Wikipedis n’a pas encore d’article ici à cette époque.')+'</p>')+liens('emp-'+e.id,6)+'<button class="go2" data-an="1">'+T('Voir tout le monde en {y}',{y:yy(an)})+'</button>'+note());
   emp=e;view=null;if(go){const b=[1e9,1e9,-1e9,-1e9];for(const p of e.paths(base)){const x=p.main||p.box;b[0]=Math.min(b[0],x[0]);b[1]=Math.min(b[1],x[1]);b[2]=Math.max(b[2],x[2]);b[3]=Math.max(b[3],x[3])}fit(b,6)}draw()}
 
 /* ----- Recherche ----- */

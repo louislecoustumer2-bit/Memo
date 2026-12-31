@@ -50,6 +50,9 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 .ck{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .ct{font-weight:750;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cm{font-size:.86rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk .cm{white-space:normal}.lk .cn{font-size:.88rem;line-height:1.35;margin-top:3px}.lk .cx{font-size:.78rem;font-weight:700;color:var(--accent);margin-top:2px}
+.lk .cv.ws img{object-fit:contain;background:var(--soft)}
+.lkm{margin-top:18px}.lkm summary{list-style:none}.lkm summary::-webkit-details-marker{display:none}.lkm[open] summary{display:none}
 .more{display:flex;justify-content:center;margin:24px 0 0}
 .btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -233,10 +236,11 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 <script src="musiciens.js"></script>
 <script src="oeuvres.js"></script>
 <script src="acteurs.js"></script>
+<script src="liens.js"></script>
 <script>
 /* Langue choisie sur cet appareil : ses traductions ne sont chargées que si elle n'est pas le français. */
 (()=>{let l='';try{l=new URLSearchParams(location.search).get('l')||localStorage.getItem('wikipedis-langue')||''}catch(e){}
-  if(l==='en'||l==='es'){window.wkLang=l;document.write('<script src="traductions/'+l+'.js"><\/script>')}})();
+  if(l==='en'||l==='es'){window.wkLang=l;document.write('<script src="traductions/'+l+'.js"><\/script><script src="liens-'+l+'.js"><\/script>')}})();
 </script>
 <script src="reponses.js"></script>
 <script>if(window.wkLang)window.wkAnswers?.build()</script>
@@ -389,6 +393,18 @@ const sec=(h,body)=>body?'<h2>'+esc(T(h))+'</h2>'+body:'';
 const authorLinks=m=>{const n=names(m);return (n.length?n:[m]).filter(Boolean).map(x=>'<a href="#auteur/'+encodeURIComponent(x)+'">'+esc(x)+'</a>').join(', ')};
 function runs(b){if(!Array.isArray(b.r))return esc(b.x);return b.r.map(([t,s])=>/b/.test(s)?'<strong>'+esc(t)+'</strong>':esc(t)).join('')}
 function relHTML(title,list){return list.length?'<section class="rel"><h2>'+esc(T(title))+'</h2><div class="grid">'+list.map(cardHTML).join('')+'</div></section>':''}
+/* Livres, tableaux et films associés à une fiche : liens.js (généré). Une œuvre qui a sa fiche s'ouvre ici, les autres s'ouvrent sur Wikipédia. */
+const LK=window.wkLiens||{o:{},r:[],a:{}},LKT=window.wkLiensTr||{o:{},r:[]},LKK={C:['Film','cinema'],T:['Tableau','peinture'],L:['Livre','livres'],O:['Musique et scène','livres']};
+const lkPage=o=>{const l=LG==='fr'&&o[6]?'fr':LG==='es'&&o[7]?'es':o[5]?'en':'fr',t=l==='fr'?o[6]:l==='es'?o[7]:o[5];return 'https://'+l+'.wikipedia.org/wiki/'+encodeURIComponent(t.replace(/ /g,'_'))};
+function lkCard(i){const r=LK.r[i],o=LK.o[r[0]],t=LKT.o[r[0]]||[],n=LKT.r[i]||[],own=!/^x:/.test(r[0]),x=own&&byId.get(r[0]);if(own&&!x)return '';
+  const title=x?x.title:t[0]||o[1],who=n[1]||r[2],kind=LKK[o[0]],u=r[3],p={cat:kind[1],title:who||title};
+  const cv=u?imgTag(u,false,who||title,p,false):x?coverHTML(x):o[4]?imgTag(o[4],false,title,p,false):ph(p);
+  return '<a class="card lk" '+(x?'href="#'+esc(r[0])+'"':'href="'+esc(lkPage(o))+'" target="_blank" rel="noopener"')+'><span class="cv'+(u&&/ytimg/.test(u)?' ws':o[0]==='T'?' pt':'')+'">'+cv+'</span><span class="cb"><span class="ck">'+T(kind[0])+((t[2]||o[3])?' · '+esc(t[2]||o[3]):'')+'</span><span class="ct">'+esc(who?who+' · '+title:title)+'</span><span class="cm">'+esc(t[1]||o[2])+'</span><span class="cn">'+esc(n[0]||r[1])+'</span>'+(x?'':'<span class="cx">Wikipédia ↗</span>')+'</span></a>'}
+function linksHTML(id){const h=(LK.a[id]||[]).map(lkCard).filter(Boolean);if(!h.length)return '';
+  return '<section class="rel lks"><h2>'+T('Dans les livres, les tableaux et les films')+'</h2><div class="grid">'+h.slice(0,12).join('')+'</div>'+(h.length>12?'<details class="lkm"><summary class="btn">'+T('Voir tout')+' ('+h.length+')</summary><div class="grid">'+h.slice(12).join('')+'</div></details>':'')+'</section>'}
+/* Dans l'autre sens : les fiches que raconte une œuvre. */
+let lkBack=null;function aboutHTML(id){if(!lkBack){lkBack=new Map();for(const a in LK.a)for(const i of LK.a[a]){const w=LK.r[i][0];if(byId.has(a)&&byId.has(w)){if(!lkBack.has(w))lkBack.set(w,new Set());lkBack.get(w).add(a)}}}
+  return relHTML('Ce que raconte cette œuvre',[...(lkBack.get(id)||[])].map(a=>byId.get(a)))}
 function workMates(w){const seen=new Set([w.id]),out=[];for(const n of new Set([w.maker,...names(w.maker)]))for(const x of byMaker.get(key(n))||[])if(!seen.has(x.id)){seen.add(x.id);out.push(x)}return out}
 /* Acteurs et photos des films : acteurs.js (page Wikipédia et portrait de chaque acteur, photos libres de chaque film). */
 const commonsImg=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f).replace(/'/g,'%27')+'?width='+w;
@@ -425,7 +441,7 @@ function viewWork(w){const d=w.d,cat=w.cat,pics=cat==='cinema'&&(window.wkFilmPh
   document.title=w.title+' · Wikipedis';
   const mates=workMates(w),ad=cat==='livres'?(adapted.get(w.id)||[]):[];
   main.innerHTML=CRUMB()+'<div class="fiche"><article class="f-main"><p class="f-kind">'+KIND[cat]+'</p><h1>'+esc(w.title)+'</h1><p class="f-sub">'+(w.maker?authorLinks(w.maker):'')+(d.year?' · '+esc(d.year):'')+'</p>'+body+'</article>'+box+'</div>'
-    +relHTML('Adapté au cinéma',ad)+relHTML(mates.length>1?'Du même auteur dans Wikipedis':'Du même auteur',mates.slice(0,24));
+    +aboutHTML(w.id)+relHTML('Adapté au cinéma',ad)+relHTML(mates.length>1?'Du même auteur dans Wikipedis':'Du même auteur',mates.slice(0,24));
   look()}
 /* Vidéo YouTube : l'affiche d'abord, puis la lecture sur place, sans quitter la fiche. */
 function ytHTML(b){if(!/^[\w-]{11}$/.test(b.v))return '';
@@ -596,7 +612,8 @@ function route(){MINE.commit();const raw=location.hash.slice(1);
   if(h.startsWith('auteur/'))viewAuthor(h.slice(7));
   else{const x=byId.get(h);if(!x){location.hash='';return}showCard(x)}
   scrollTo(0,0)}
-function showCard(x){x.cat==='person'?viewPerson(x):x.cat==='date'?viewEvent(x):x.cat==='invention'?viewInvention(x):x.cat==='animal'||x.cat==='plante'?viewAnimal(x):x.cat==='plat'?viewDish(x):x.cat==='danse'||x.cat==='tradition'?viewCustom(x):x.cat==='lieu'?viewPlace(x):viewWork(x);MINE.decorate(x.id)}
+function showCard(x){x.cat==='person'?viewPerson(x):x.cat==='date'?viewEvent(x):x.cat==='invention'?viewInvention(x):x.cat==='animal'||x.cat==='plante'?viewAnimal(x):x.cat==='plat'?viewDish(x):x.cat==='danse'||x.cat==='tradition'?viewCustom(x):x.cat==='lieu'?viewPlace(x):viewWork(x);
+  const f=main.querySelector('.fiche'),h=f&&linksHTML(x.id);if(h)f.insertAdjacentHTML('afterend',h);MINE.decorate(x.id)}
 /* Après une note ou une modification : la même fiche, au même endroit. */
 MINE.on(()=>{textIdx=null;const x=byId.get(cur);if(!x)return;const y=scrollY;showCard(x);scrollTo(0,y)});
 addEventListener('hashchange',route);

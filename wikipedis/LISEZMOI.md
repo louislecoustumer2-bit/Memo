@@ -52,3 +52,7 @@ Ces fichiers sont générés : ne les modifie pas à la main, demande plutôt un
 - `lieux.js` : 40 lieux emblématiques du monde (`window.wkPlaces`, identifiants `lieu-*`), avec leur histoire ; affichés aussi dans Memoris et sur la carte Géopolitis.
 - `plats.js` : 248 plats, desserts, cocktails et alcools du monde (`window.wkDishes`, identifiants `plat-*`) ; affichés aussi dans Memoris et sur la carte Géopolitis.
 - `animaux.js` : les fiches d’animaux (`window.wkAnimals`, identifiants `an-*`), affichées aussi dans Memoris.
+
+## Livres, tableaux et films associés (liens.js)
+
+`liens.js` (œuvres, phrases, articles concernés), `liens-en.js` et `liens-es.js` sont générés par `wikipedis-liens/build.mjs` (fichiers du projet) : ne pas les modifier à la main. Wikipedis et Géopolitis les lisent tous les deux. Un lien vers un article qui n'existe pas encore reste caché, puis apparaît tout seul.
