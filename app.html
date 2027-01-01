@@ -2831,7 +2831,9 @@ function lxPlan(uid,pack,decks,rows){
    const id='wm73-'+Array.from(a,c=>c.codePointAt(0).toString(16)).join('');
    if(!okId(id))throw Error('Identifiant trop long · '+a);
    if(ids.has(id)||seen.has(a))continue;
-   const o=seq.get(d.id)||0,data={f:face(a,t,img),b:{t:f,r:[[f,'b']],img:''},o,c:now,lgLevel:0};
+   const front=face(a,t,img),pair=pack.versos[esKey(front.t)];
+   if(!pair||!esFull(esBack(...pair).t))throw Error('Traductions manquantes pour '+a);
+   const o=seq.get(d.id)||0,data={f:front,b:esBack(...pair,{img:''}),o,c:now,lgLevel:0};
    if(Bin.blocked(d,{id,...data}))continue;
    seen.add(a);seq.set(d.id,o+1);
    plan.es.push({user_id:uid,id,app:'languis',deck:d.id,data,deleted:false});
@@ -2851,6 +2853,7 @@ async function lgFrequencyDialog(){
   const res=await fetch('languis/vocabulary-31.json',{cache:'no-store'});
   if(!res.ok)throw Error('Liste indisponible.');
   const pack=await res.json();
+  pack.versos=await fetch('languis/versos-es.json',{cache:'no-store'}).then(r=>r.json());
   async function read(){
    check();
    const decks=(await Sync.fetchAll('decks','id,title,descr,lang,access,app,deleted,updated_at',null)).filter(d=>setLang(d)==='es'||d.id==='wiki-es'||(setLang(d)==='en'&&lgFixedKind(d)));
