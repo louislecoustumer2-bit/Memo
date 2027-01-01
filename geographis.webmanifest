@@ -4,7 +4,7 @@
   "description": "La carte du monde des articles de Wikipedis",
   "lang": "fr",
   "start_url": "./geographis/",
-  "scope": "./",
+  "scope": "./geographis/",
   "display": "standalone",
   "background_color": "#D2E2F6",
   "theme_color": "#0066FF",

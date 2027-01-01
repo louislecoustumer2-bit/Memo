@@ -1,0 +1,35 @@
+{
+  "name": "Artis",
+  "short_name": "Artis",
+  "description": "Vidéos, classements et avis sur les films, livres et tableaux",
+  "lang": "fr",
+  "start_url": "./artis/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF6F2",
+  "theme_color": "#FF5A2B",
+  "icons": [
+    {
+      "src": "artis-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "artis-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "artis-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "artis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "./artis/"
+}

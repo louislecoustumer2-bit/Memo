@@ -4,7 +4,7 @@
   "description": "Flashcards, extraits vidéos et articles",
   "lang": "fr",
   "start_url": "./memoris/",
-  "scope": "./",
+  "scope": "./memoris/",
   "display": "standalone",
   "background_color": "#F0F8F2",
   "theme_color": "#25D366",

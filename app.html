@@ -26,7 +26,10 @@ document.title = appName;
 document.querySelector('[name="apple-mobile-web-app-title"]').content = appName;
 document.querySelector('[name="theme-color"]').content =
   {memoris:'#25D366',languis:'#FF9900',artis:'#FF5A2B',databasis:'#3B4A61'}[appId];
-for (const [rel,suffix] of [['manifest','.webmanifest'],['icon','.svg'],['apple-touch-icon','-180.png']]) {
+// Android : chaque appli ne couvre que son dossier, sinon une appli installée s'ouvre à la place des autres et bloque leur installation.
+// iPhone : zone commune (-ios), sinon une barre de navigateur apparaît en passant d'une appli à l'autre.
+const zoneIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform==='MacIntel' && navigator.maxTouchPoints>1;
+for (const [rel,suffix] of [['manifest',zoneIOS?'-ios.webmanifest':'.webmanifest'],['icon','.svg'],['apple-touch-icon','-180.png']]) {
   const link=document.createElement('link');
   link.rel=rel;
   link.href=appId+suffix;
@@ -4479,7 +4482,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2027-01-01-vs1';
+const MEMO_V='2027-01-01a';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
