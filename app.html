@@ -2252,42 +2252,6 @@ function vHome(){if(!isDatabasis)return vSetList();
 }
 function avail(id){const cs=M.by.get(id)||[];const dist=k=>new Set(cs.map(c=>qAns(c[k])).filter(Boolean).map(t=>simp(t,true))).size;const ans=prefs.dir==='fb'?['b']:prefs.dir==='bf'?['f']:['b','f'];
   return {flip:cs.length>0,quiz:ans.some(k=>dist(k)>=2)}}
-async function starReview(d){
- if(!isDatabasis||!/^a star is born$/i.test(d.title.trim())||!Sync.on()||Sync.busy||Sync.state!=='ok'){toast('Attends la synchronisation.');return}
- const uid=Sync.user.id;
- openDlg('<div class="dlg"><h2>Recto et verso · A Star is Born</h2><p role="status" id="starStatus">Lecture…</p><pre style="max-height:42vh;overflow:auto;white-space:pre-wrap" id="starRows"></pre><label>Numéros à inverser (ex. 1-3,5)<input id="starNums" type="text"></label><div class="row-btns"><button class="btn" data-close>Fermer</button><button class="btn primary" disabled id="starGo">Inverser</button></div></div>',null,'Recto et verso');
- const info=$('#starStatus'),go=$('#starGo'),nums=$('#starNums'),close=dlg.querySelector('[data-close]');
- const read=async()=> (await Sync.fetchIn('cards','id,deck,data,deleted,updated_at','deck',[d.id])).filter(r=>!r.deleted).sort((a,b)=>a.id.localeCompare(b.id));
- const fmt=x=>[x.t||'',x.img?'[image]':''].join(' ').trim().replace(/\s+/g,' ').slice(0,160);
- try{
- const rows=await read();
- const show=rs=>{$('#starRows').textContent=rs.map(({data:v},i)=>{let c=readFaces(d.id,v);return (i+1)+' '+fmt(c.f)+' → '+fmt(c.b)+(c!==v?' (inversion à la lecture)':'')}).join('\n')};
- show(rows);
- let sel=[];
- nums.oninput=()=>{sel=[];go.disabled=true;const ids=new Set();
- for(const x of nums.value.split(',')){if(!/^\d+(-\d+)?$/.test(x))continue;let [a,b=a]=x.split('-').map(Number);if(a<1||b>rows.length||b<a)return;for(let i=a;i<=b;i++)ids.add(i-1)}
- sel=[...ids].map(i=>rows[i]);info.textContent=rows.length+' cartes · '+rows.filter(r=>r.data.definitionFirst).length+' marquées · '+sel.length+' à inverser';go.disabled=!sel.length};nums.oninput();
- go.onclick=async()=>{
- if(!Sync.on()||Sync.user.id!==uid||Sync.busy||Sync.state!=='ok')return;
- const lock=e=>e.preventDefault();dlg.addEventListener('cancel',lock);Sync.busy=true;go.disabled=nums.disabled=close.disabled=true;
- try{
- const current=new Map((await read()).map(r=>[r.id,r]));
- const work=sel.map(r=>{if(current.get(r.id)?.updated_at!==r.updated_at||Sync.meta.dC[r.id]||Sync.meta.tC[r.id])throw Error('Relance le contrôle.');
- const c=readFaces(d.id,r.data);return {...r,data:{...c,f:c.b,b:c.f,definitionFirst:true}}});
- let count=0;
- for(let i=0;i<work.length;i+=6){
- await Promise.all(work.slice(i,i+6).map(async r=>{
- const res=await Sync.sb.from('cards').update({data:r.data}).eq('user_id',uid).eq('deck',d.id).eq('id',r.id).eq('updated_at',r.updated_at).eq('deleted',false).select('id');
- if(res.error||res.data.length!==1)throw Error(res.error?.message||'Modification simultanée');
- info.textContent=++count+' / '+work.length;
- }))}const after=await read(),m=new Map(after.map(r=>[r.id,r.data]));
- show(after);
- if(work.some(r=>JSON.stringify(m.get(r.id)?.f)!==JSON.stringify(r.data.f)||JSON.stringify(m.get(r.id)?.b)!==JSON.stringify(r.data.b)))throw Error('Contrôle à reprendre');
- info.textContent=count+' cartes inversées et vérifiées sur '+after.length;
- }catch(e){info.textContent=e.message}finally{Sync.busy=false;close.disabled=false;dlg.removeEventListener('cancel',lock);Sync.soon(10)}
- }
- }catch(e){info.textContent=e.message}
-}
 function vDeck(){
   const d=M.deck.get(ui.deckId);if(!d){ui.view='home';return vHome()}
   if(isDatabasis||manualDeck(d.id))ui.scope='all';
@@ -2298,7 +2262,6 @@ function vDeck(){
   +'<section class="deck-head"'+lgTint(d)+'><div class="dh-t"><p class="mono">Set · '+pl(n,'carte')+(d.id===STAR_DECK&&levelKey(d.id)==='memoLevel'&&n&&cs.every(c=>(c.memoLevel??3)===3)?' · ✦✦ Super rare':'')+'</p>'
   +'<h1>'+deckLogo(d)+(w?'<button class="ttl" type="button" data-act="ttl-edit" title="Toucher pour renommer le set" aria-label="Renommer le set « '+esc(d.title)+' »">'+esc(d.title)+'<span class="pen" aria-hidden="true">'+PEN+'</span></button>':esc(d.title))+'</h1>'
   +(w?'<p class="sub"><button class="dsc'+(d.desc?'':' ph')+'" type="button" data-act="desc-edit" title="Toucher pour modifier la description">'+(d.desc?esc(d.desc):'Ajouter une description')+'</button></p>':(d.desc?'<p class="sub">'+esc(d.desc)+'</p>':''))+(isDatabasis?accChips(deckAcc(d),DB_SECTIONS.d)+'<p><button class="btn sm" type="button" data-act="db-acc" data-k="d" data-id="'+esc(d.id)+'">Accès et langue</button></p>':'')+'</div></section>'
-  +(isDatabasis&&/^a star is born$/i.test(d.title.trim())?'<button class="btn" data-act="star-review">Vérifier recto et verso</button>':'')
   +(ui.notice?'<p class="note" role="alert">'+esc(ui.notice)+'</p>':'')
   +'<div class="add-row"><button class="btn primary add-big" type="button" data-act="add-card"'+dis()+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter une carte</button>'+(isDatabasis?'<button class="btn" type="button" data-act="import"'+dis()+'>Importer</button>':'')+'</div>'
   +(cardReader&&n?'<div class="row-btns"><button class="btn primary" type="button" data-act="start" data-mode="flip">'+(ui.scope==='fav'?'Réviser mes favoris':'Réviser ce set')+'</button></div>':'')
@@ -3612,6 +3575,8 @@ async function memoSpotifyTrack(target,q,question){
 /* Les deux applications résolvent le sujet dans leur propre catalogue.
    Le fragment reste dans le navigateur, sans modifier la carte synchronisée. */
 function memoRefs(c,d){
+  // Dans A Star is Born, le terme à rechercher est maintenant au recto.
+  if(d?.id===STAR_DECK&&!c.b.img)c={...c,f:c.b,b:c.f};
   if(!isMemoris&&!(isDatabasis&&deckAcc(d).includes('memoris:flashcards')))return '';
   const links=[...(c.b.l||[]),...(c.f.l||[])],article=links.find(l=>l.k==='art');
   const wiki=links.find(l=>l.k==='wp');
@@ -4440,7 +4405,6 @@ document.addEventListener('click',async e=>{
     case 'scope':ui.scope=el.dataset.v;ui.notice='';render();break;
     case 'dir':prefs.dir=el.dataset.v==='bf'?'bf':'fb';savePrefs();ui.notice='';render();break;
     case 'start':ui.studyFrom='deck';launch(el.dataset.mode);break;
-    case 'star-review':if(d)starReview(d);break;
     case 'add-card':if(d)cardDialog(d.id,null);break;
     case 'edit-card':{const c=M.cards.get(el.dataset.id);if(c)cardDialog(c.deck,c)}break;
     case 'del-card':{const c=M.cards.get(el.dataset.id);if(c&&(isMemoris||await confirmBox('Supprimer cette carte ?'))){if(await S.deleteCard(c.id))toast('Carte supprimée.')}}break;
