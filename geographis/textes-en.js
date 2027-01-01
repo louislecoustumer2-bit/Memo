@@ -1,5 +1,5 @@
 /* Fabriqué par textes.py : ne pas modifier à la main. */
-window.geoTr={"Les dirigeants":"The rulers","Les autres figures clés":"Other key figures","Les guerres et batailles":"Wars and battles","Les penseurs et artistes":"Thinkers and artists","Les œuvres":"Works","Films":"Films","Les plats et traditions":"Dishes and traditions","Les autres grandes dates":"Other key dates","Les inventions":"Inventions","Les monuments":"Monuments","Règne : {d}":"Reign: {d}",
+window.geoTr={"Jack l’Éventreur":"Jack the Ripper","31 août au 9 novembre 1888":"31 August to 9 November 1888","Whitechapel, Londres":"Whitechapel, London","Affaire criminelle":"Criminal case","Affaires criminelles":"Criminal cases","Hors sujet":"Off topic","HS":"HS","Revoir la recherche et les autres boutons":"Show the search and the other buttons again","Les dirigeants":"The rulers","Les autres figures clés":"Other key figures","Les guerres et batailles":"Wars and battles","Les penseurs et artistes":"Thinkers and artists","Les œuvres":"Works","Films":"Films","Les plats et traditions":"Dishes and traditions","Les autres grandes dates":"Other key dates","Les inventions":"Inventions","Les monuments":"Monuments","Règne : {d}":"Reign: {d}",
 "Au pouvoir : {d}":"In power: {d}",
 "Nobel Littérature":"Nobel Prize in Literature",
 "Nobel Paix":"Nobel Peace Prize",

@@ -43,7 +43,8 @@ const KIND={
   plat:{un:'Plat',n:'Plats',c:'#D1495B',ou:'Berceau',d:'M6 2.500h1.300v6h1v-6h1.400v6h1v-6H12v7.200c0 1.500-.9 2.500-2.100 2.900V21.500H8.100V12.600C6.900 12.200 6 11.200 6 9.700zM17.800 2.500v19h-1.900v-7h-2.100V8c0-3 1.600-5.200 4-5.500z'},
   boisson:{un:'Boisson',n:'Boissons',c:'#0F7F6E',ou:'Berceau',d:'M3.500 3h17l-7.300 8.700v6.800H17v2.500H7v-2.500h3.800v-6.800zM7.700 5l1.700 2h5.200l1.700-2z'},
   danse:{un:'Danse',n:'Danses',c:'#7B4FC9',ou:'Berceau',d:'M13 2.200a2.100 2.100 0 1 1 0 4.200 2.100 2.100 0 0 1 0-4.200zM4 6.500l1.500-1.300 4.300 2.600 4.700-.2 4.800-3.200 1.200 1.500-5.200 4-1 4.600 3.200 6.800-2 1-3.700-6.600-4.600 5.600-1.600-1.500 3.700-5.400.7-4.500z'},
-  tradition:{un:'Tradition',n:'Traditions',c:'#B87A00',ou:'Où la vivre',d:'M3 5c3 1 6 1 9-.5C15 6 18 6 21 5c.5 7-2 14-9 15.500C5 19 2.500 12 3 5zM6 9.500c1 1.800 3 2 4.300.8C9.300 8.800 7.300 8.500 6 9.500zM18 9.500c-1.300-1-3.300-.7-4.300.8 1.300 1.200 3.300 1 4.300-.8zM8 14c1 2.500 2.500 3.300 4 3.300s3-.8 4-3.300c-2.500 1-5.500 1-8 0z'}
+  tradition:{un:'Tradition',n:'Traditions',c:'#B87A00',ou:'Où la vivre',d:'M3 5c3 1 6 1 9-.5C15 6 18 6 21 5c.5 7-2 14-9 15.500C5 19 2.500 12 3 5zM6 9.500c1 1.800 3 2 4.300.8C9.300 8.800 7.300 8.500 6 9.500zM18 9.500c-1.300-1-3.300-.7-4.300.8 1.300 1.200 3.300 1 4.300-.8zM8 14c1 2.500 2.500 3.300 4 3.300s3-.8 4-3.300c-2.500 1-5.500 1-8 0z'},
+  crime:{un:'Affaire criminelle',n:'Affaires criminelles',c:'#1B1B1F',ou:'Lieu',d:'M10.300 2.800a7.500 7.500 0 1 1 0 15 7.500 7.500 0 0 1 0-15zM10.300 5.500a4.800 4.800 0 1 0 0 9.600 4.800 4.800 0 0 0 0-9.600zM15 16.900l1.900-1.900 5 5-1.900 1.900z'}
 };
 for(const k in KIND)for(const a of ['un','n','ou'])KIND[k][a]=T(KIND[k][a]);
 const ORDER=Object.keys(KIND).filter(k=>G.articles.some(a=>a[1]===k)),ICON={};
@@ -52,14 +53,14 @@ const svg=k=>'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" a
 const dot=k=>'<span class="dot" style="--c:'+KIND[k].c+'">'+svg(k)+'</span>';
 
 /* ----- Les cartes : chacune ses sortes d'articles. « monde » : aucun bouton choisi, tout est montré ----- */
-const MAPS={monde:['',ORDER],histoire:['Histoire',['person','empire','monument','date','invention']],nature:['Nature',['lieu','animal','plante']],culture:['Culture',['plat','boisson','danse','tradition','tableau','artiste','musicien','ecrivain','livre']]};
+const MAPS={monde:['',ORDER],histoire:['Histoire',['person','empire','monument','date','invention']],nature:['Nature',['lieu','animal','plante']],culture:['Culture',['plat','boisson','danse','tradition','tableau','artiste','musicien','ecrivain','livre']],hs:['HS',['crime']]};
 for(const m in MAPS)MAPS[m][1]=MAPS[m][1].filter(k=>ORDER.includes(k)||k==='person');
 /* Sans bouton de filtre : les danses vont avec les traditions, les tableaux et les livres se lisent en touchant un lieu. */
 const QUIET=new Set(['tableau','livre']),TIMED=new Set(['histoire','culture']);
 let map='monde';
 const PERS=new Set(['person','artiste','musicien','ecrivain']);
 /* Voltaire est à la fois sur la carte Culture et sur la carte Histoire (G.aussi) ; il y prend la couleur de la carte. */
-const inMap=(i,m=map)=>MAPS[m][1].includes(i.k)||!!G.aussi[i.id]&&G.aussi[i.id]===m[0];
+const inMap=(i,m=map)=>MAPS[m][1].includes(i.k)||m!=='hs'&&!!G.aussi[i.id]&&G.aussi[i.id]===m[0];
 const kk=i=>map==='histoire'&&PERS.has(i.k)?'person':map==='culture'&&i.k==='person'?'ecrivain':i.k==='danse'?'tradition':i.k;
 const kinds=()=>MAPS[map][1].filter(k=>k!=='danse'&&!(map==='culture'&&QUIET.has(k))),full=()=>kinds().every(k=>on.has(k));
 /* Article à lister dans un pays ou un lieu ; mute : sur la carte Culture, il n'a pas de point. */
@@ -541,28 +542,34 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!rd.hidden)$('#back
 /* ----- Filtres ----- */
 const chips=$('#chips');
 let sub=false;                 // sous-menu ouvert
-function drawChips(){const all=full();chips.hidden=map==='monde'||!sub;drawMaps();
-  chips.innerHTML='<button class="chip all" data-f="" aria-pressed="'+all+'">'+T('Tout')+'</button>'+kinds().map(k=>'<button class="chip" data-f="'+k+'" aria-pressed="'+on.has(k)+'">'+dot(k)+KIND[k].n+'</button>').join('')}
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.f,x=chips.scrollLeft,K=kinds();
-  if(!k)K.forEach(i=>on.add(i));else if(full()){K.forEach(i=>on.delete(i));on.add(k)}else{on.has(k)?on.delete(k):on.add(k);if(!K.some(i=>on.has(i)))K.forEach(i=>on.add(i))}
-  cache.clear();drawChips();chips.scrollLeft=x;const n=chips.querySelector('[data-f="'+k+'"]');if(n)n.focus({preventScroll:true});if(view)view();draw()});
+let fold=false,choix=null;     // menu replié sur le bouton choisi ; sous-thème choisi
+function choose(k){choix=k;kinds().forEach(i=>!k||i===k?on.add(i):on.delete(i));cache.clear()}
+function drawChips(){const all=!choix;chips.hidden=map==='monde'||!sub;drawMaps();
+  chips.innerHTML='<button class="chip all" data-f="" aria-pressed="'+all+'">'+T('Tout')+'</button>'+kinds().map(k=>'<button class="chip" data-f="'+k+'" aria-pressed="'+(all||k===choix)+'">'+dot(k)+KIND[k].n+'</button>').join('')}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;choose(b.dataset.f||null);
+  /* Un sous-thème choisi : le menu se replie, il reste le thème et le sous-thème. */
+  sub=false;fold=true;drawChips();top_();maps.querySelector(choix?'.sk':'[aria-pressed=true]').focus({preventScroll:true});if(view)view();draw()});
 
 /* ----- Choix de la carte ----- */
 const maps=$('#maps');
 /* Sablier, feuille, masque. */
-const MI={histoire:'M6 2.500h12v2h-1.200v2.700c0 1.900-1.300 3.300-2.900 4.800 1.600 1.500 2.900 2.900 2.900 4.800v2.700H18v2H6v-2h1.200v-2.700c0-1.900 1.300-3.300 2.900-4.800-1.600-1.500-2.900-2.900-2.900-4.800V4.500H6z',nature:KIND.plante.d,culture:KIND.tradition.d};
+const MI={histoire:'M6 2.500h12v2h-1.200v2.700c0 1.900-1.300 3.300-2.900 4.800 1.600 1.500 2.900 2.900 2.900 4.800v2.700H18v2H6v-2h1.200v-2.700c0-1.900 1.300-3.300 2.900-4.800-1.600-1.500-2.900-2.900-2.900-4.800V4.500H6z',nature:KIND.plante.d,culture:KIND.tradition.d,hs:''};
 const AR='<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></span>';
 function drawMaps(){
-  if(!maps.firstChild)maps.innerHTML=Object.keys(MI).map(m=>'<button data-m="'+m+'"><svg class="mi" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+MI[m]+'"/></svg><span class="ml">'+T(MAPS[m][0])+'</span>'+AR+'</button>').join('');
-  for(const b of maps.children){const o=b.dataset.m===map;b.setAttribute('aria-pressed',o);b.setAttribute('aria-expanded',o&&sub);b.classList.toggle('fil',o&&!full());b.title=T('Flèche : choisir ce qui est montré')}}
+  if(!maps.firstChild)maps.innerHTML=Object.keys(MI).map(m=>'<button data-m="'+m+'"'+(m==='hs'?' aria-label="'+T('Hors sujet')+'"':'')+'>'+(MI[m]?'<svg class="mi" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+MI[m]+'"/></svg>':'')+'<span class="ml">'+T(MAPS[m][0])+'</span>'+AR+'</button>').join('')+'<button class="sk" hidden></button>';
+  for(const b of maps.querySelectorAll('[data-m]')){const o=b.dataset.m===map;b.setAttribute('aria-pressed',o);b.setAttribute('aria-expanded',o&&sub);b.classList.toggle('fil',o&&!!choix&&!fold);b.title=o&&fold?T('Revoir la recherche et les autres boutons'):b.dataset.m==='hs'?T('Hors sujet'):T('Flèche : choisir ce qui est montré')}
+  const s=maps.lastChild;s.hidden=!(fold&&choix);s.setAttribute('aria-expanded',sub);if(choix)s.innerHTML=dot(choix)+'<span class="ml">'+KIND[choix].n+'</span>'+AR;
+  $('.top').classList.toggle('fold',fold);if(fold)hideRes()}
 /* Changer de carte. La date choisie reste quand les deux cartes ont une frise. */
-function setMap(m,keep){if(!MAPS[m])return;map=m;ORDER.forEach(k=>on.add(k));people=null;cache.clear();
+function setMap(m,keep){if(!MAPS[m])return;map=m;fold=m!=='monde';choix=null;ORDER.forEach(k=>on.add(k));people=null;cache.clear();
   if(!TIMED.has(m)){an=null;bar='';setEp(null);sub=sub&&m!=='monde'}else wantEmpires();
   drawTime();drawChips();chips.scrollLeft=0;top_();if(!keep)close();address();draw()}
-function toggleSub(m){if(map!==m){sub=true;setMap(m)}else{sub=!sub;drawChips();top_()}}
+function toggleSub(m){if(map!==m){sub=true;setMap(m)}else{sub=!sub;fold=true;drawChips();top_()}}
 maps.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hint();stop();const m=b.dataset.m;
-  if(e.target.closest('.ar'))toggleSub(m);else if(map===m){sub=false;setMap('monde')}else setMap(m)});
-maps.addEventListener('keydown',e=>{const b=e.target.closest('button');if(b&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();if(e.key==='ArrowDown'?!(sub&&map===b.dataset.m):sub&&map===b.dataset.m)toggleSub(b.dataset.m)}});
+  if(!m||e.target.closest('.ar'))toggleSub(m||map);
+  else if(map===m&&fold){fold=sub=false;drawChips();top_()}   // le menu se redéploie
+  else if(map===m)setMap('monde');else{sub=false;setMap(m)}});
+maps.addEventListener('keydown',e=>{const b=e.target.closest('[data-m]');if(b&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();if(e.key==='ArrowDown'?!(sub&&map===b.dataset.m):sub&&map===b.dataset.m)toggleSub(b.dataset.m)}});
 let wait=0;
 function address(now){clearTimeout(wait);const f=()=>{try{history.replaceState(history.state,'',map==='monde'?location.pathname+location.search:'#'+(map==='histoire'&&ep||map)+(an!=null?'-'+an:''))}catch(e){}};now?f():wait=setTimeout(f,300)}
 function top_(){document.documentElement.style.setProperty('--top',Math.round($('.top').getBoundingClientRect().bottom)+'px');document.documentElement.style.setProperty('--tl',tlH()+'px')}
@@ -771,13 +778,13 @@ q.addEventListener('input',search);q.addEventListener('focus',search);
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=res.querySelector('button');if(b&&!res.hidden)b.click()}else if(e.key==='ArrowDown'){const b=res.querySelector('button');if(b){b.focus();e.preventDefault()}}});
 res.addEventListener('keydown',e=>{const b=document.activeElement;if(e.key==='ArrowDown'&&b.nextElementSibling){b.nextElementSibling.focus();e.preventDefault()}if(e.key==='ArrowUp'){(b.previousElementSibling||q).focus();e.preventDefault()}});
 res.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hideRes();q.value='';q.blur();hint();goTo(b.dataset.c?'pays-'+b.dataset.c:b.dataset.i)});
-function goTo(h){const m=/^(monde|histoire|arts|nature|culture)(?:-(-?\d+))?$/.exec(h);
+function goTo(h){const m=/^(monde|histoire|arts|nature|culture|hs)(?:-(-?\d+))?$/.exec(h);
   {const k=/^(prehistoire|antiquite|moyen-age|temps-modernes|epoque-contemporaine)(?:-(-?\d+))?$/.exec(h);
     if(k){const y=k[2]==null?EPOQUES[k[1]].at:+k[2];setMap('histoire');FRISE[k[1]]?openBar(k[1],y):k[1]==='prehistoire'?openEp(k[1],y):openBar('milieu',y);return}}
   if(m){const c=m[1]==='arts'?'culture':m[1],y=m[2]==null?null:+m[2];if(y==null&&bar)closeBar();setMap(c);
     if(y!=null&&TIMED.has(c)){if(c==='culture'&&y>=-3000)openBar(y<476?'antiquite':y<1789?'milieu':'epoque-contemporaine',y);else openBar('tout',y)}return}
   if(h.startsWith('pays-')){if(an!=null)setYear(null);showCountry(h.slice(5));return}
-  const i=byId.get(h);if(!i)return;if(!inMap(i))setMap('monde',true);if(!on.has(kk(i))&&!mute(i)){on.add(kk(i));cache.clear();drawChips()}showOne(i,true)}
+  const i=byId.get(h);if(!i)return;if(!inMap(i))setMap('monde',true);if(!on.has(kk(i))&&!mute(i)){choose(null);drawChips()}showOne(i,true)}
 
 /* ----- Démarrage ----- */
 {const l=$('#lang');l.value=LANG;l.onchange=()=>{try{localStorage.setItem('wikipedis-langue',l.value)}catch(e){}location.reload()}}

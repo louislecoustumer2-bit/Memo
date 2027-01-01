@@ -57,7 +57,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* Choix de la carte */
 .maps{display:flex;gap:8px;width:min(100%,560px)}
 .maps button{--b:#FF9900;--t:#231500;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;border:0;border-radius:15px;height:46px;padding:0 0 0 10px;background:var(--b);color:var(--t);font-weight:750;font-size:1rem;letter-spacing:-.01em;box-shadow:0 4px 14px #16292d30,inset 0 1px 0 #ffffff59;transition:background .2s,color .2s}
-.maps [data-m=nature]{--b:#34A853;--t:#03200C}.maps [data-m=culture]{--b:#DB3A2C;--t:#fff}
+.maps [data-m=nature]{--b:#34A853;--t:#03200C}.maps [data-m=culture]{--b:#DB3A2C;--t:#fff}.maps [data-m=hs]{--b:#111;--t:#fff;flex-grow:0}
+/* Menu replié : il ne reste que le thème choisi, et son sous-thème, en haut à gauche */
+.fold .bar,.fold .maps [data-m][aria-pressed=false]{display:none}.fold .maps{width:max-content;max-width:100%}.fold .maps button{flex:0 0 auto;font-size:1rem;gap:7px;padding-left:11px}.fold .maps .ar{width:33px}
+.maps .sk{background:#fff;color:var(--ink);padding-left:9px}
 .maps button:hover{filter:brightness(1.05)}
 .maps button[aria-pressed="false"]{background:#fff;color:var(--ink);box-shadow:0 2px 9px #16292d26}
 .maps button[aria-pressed="false"] .mi{color:var(--b)}
@@ -243,13 +246,16 @@ a.it{color:inherit;text-decoration:none}.it.lk{align-items:flex-start}.it.lk .th
   .hint{font-size:.86rem;transform:none;left:auto;right:12px;display:none}
   .gm h2{font-size:1.04rem}
 }
-@media(max-width:385px){html[lang=es] .maps .mi{display:none}}
+/* Quatre boutons sur un petit écran : sans logo tant que le menu est ouvert */
+@media(max-width:445px){.top:not(.fold) .maps{gap:4px}.top:not(.fold) .maps button,html[lang] .top:not(.fold) .maps button{font-size:.85rem;padding-left:6px;gap:3px;min-width:max-content}html[lang] .top:not(.fold) .ar{width:22px}.top:not(.fold) .mi{width:16px;height:16px}html[lang=es] .top:not(.fold) .mi{display:none}}
+@media(max-width:388px){.top:not(.fold) .mi{display:none}html[lang=es] .top:not(.fold) .maps{gap:4px}html[lang=es] .top:not(.fold) .maps button{font-size:.83rem;padding-left:6px;gap:3px}html[lang=es] .top:not(.fold) .ar{width:21px}}
 @media(max-width:380px){html:not([lang=es]) .maps button{font-size:.87rem;padding-left:7px;gap:4px;min-width:max-content}html:not([lang=es]) .ar{width:25px}}
 @media(max-height:540px) and (orientation:landscape){
   .panel{left:max(12px,env(safe-area-inset-left));right:auto;width:340px;top:calc(max(6px,var(--safe-t)) + 60px);bottom:auto;max-height:calc(100dvh - 74px);height:auto;border-radius:18px}
   .grab{display:none}.ph{padding-top:12px}
   .own .tl{left:calc(max(12px,env(safe-area-inset-left)) + 350px);width:auto}
   .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px}.chips,.res{grid-column:1/-1}.res{order:3}.chips{order:4}
+  .top:not(.fold) .maps{gap:5px}.top:not(.fold) .mi{display:none}.top:not(.fold) .maps button{font-size:.88rem;padding-left:8px;gap:4px;min-width:max-content}.top:not(.fold) .ar{width:25px}
   .tk{display:none}.tl:not(.mini){display:flex;align-items:center;gap:10px}.tl:not(.mini) .fz{margin:0;flex:none;width:210px;grid-template-columns:repeat(4,1fr)}.tl.mini .fz span{display:none}.th1{flex:none}.yt small{display:none}
 }
 @media(prefers-reduced-motion:reduce){.panel,.zoom,.hint{transition:none}}
