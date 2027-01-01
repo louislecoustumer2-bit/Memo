@@ -2189,7 +2189,7 @@ function dbForOk(acc){return !ui.dbFor||acc.some(a=>a.startsWith(ui.dbFor+':'))}
 function dbBar(kind){const apps=kind==='d'?['memoris','languis']:['memoris','languis','artis'];
   return '<div class="dbbar"><div class="seg dbfor" role="group" aria-label="Filtrer par appli">'+[['','Toutes les applis']].concat(apps.map(a=>[a,ACC_NAME[a]])).map(([v,l])=>'<button type="button" data-act="db-for" data-v="'+v+'" aria-pressed="'+((ui.dbFor||'')===v)+'">'+l+'</button>').join('')+'</div>'
     +(isDatabasis&&kind==='d'?'<button class="btn sm" type="button" data-act="db-trash">Corbeille</button>':'')
-    +(isDatabasis&&kind==='d'&&ui.dbFor==='languis'&&L.d('lg-theme-en-daily')?'<button class="btn sm" type="button" data-act="db-frequency">Vocabulaire illustré</button>':'')
+    +(isDatabasis&&kind==='d'&&ui.dbFor==='languis'&&L.d('lg-theme-en-daily')?'<button class="btn sm" type="button" data-act="db-frequency">Vocabulaire illustré</button><button type="button" class="btn sm" data-act="es-check">Versos espagnols</button>':'')
     +(isDatabasis&&kind==='d'&&ui.dbFor==='languis'&&lgSources().length?'<button class="btn sm" type="button" data-act="db-topics">Répartir par thème</button>':'')
     +'<button class="btn sm" type="button" data-act="db-merge" data-k="'+kind+'">Fusionner des sets</button></div>'}
 function langField(v){return '<div class="field"><label class="f" for="acc-lang">Langue (bulles 🇬🇧 🇪🇸 de Languis)</label><select id="acc-lang"><option value=""'+(v?'':' selected')+'>Aucune</option>'+LANG_ORDER.map(l=>'<option value="'+l+'"'+(v===l?' selected':'')+'>'+LANGS[l]+'</option>').join('')+'<option value="xx"'+(v==='xx'?' selected':'')+'>Autre langue</option></select></div>'}
@@ -2718,6 +2718,82 @@ async function lgCommitPlan(uid,plan,progress){
     if(res.error)throw res.error;
     if(res.data?.length!==1)throw Error('La liste a changé pendant la copie. Vérifie son accès à Languis.');
   }
+}
+function esFull(t){
+ const m=/^([^\n]+)\n\n\((.+)\)$/u.exec((t||'').trim().replace(/\r/g,''));
+ return !!m&&m.slice(1).every(s=>s.trim().split(/\s+/).length>=2&&/[.!?…»”]$/.test(s.trim()));
+}
+function esKey(s){return lgNormal(s||'').replace(/\s+\([^()]*\)(?=[.,!?;:]| |$)/g,'').trim()}
+function esBack(fr,en,b={}){
+ const r=[];function add(s){s.split('*').forEach((v,i)=>{if(v)r.push([v,i%2?'b':''])})}
+ add(fr);r.push(['\n\n(','']);add(en);r.push([')','']);
+ return {...b,t:r.map(x=>x[0]).join(''),r};
+}
+async function esCheck(){
+ if(!isDatabasis||dlg.open)return;
+ if(!Sync.on()||Sync.busy||Sync.state!=='ok'){toast('Attends la synchronisation.');return}
+ const uid=Sync.user.id;
+ openDlg('<div class="dlg"><h2>Versos espagnols</h2><p>Phrase française puis phrase anglaise entre parenthèses, séparées par une ligne vide.</p><p id="es-state" role="status">Lecture des sets actifs…</p><details><summary>Détail par set</summary><pre style="white-space:pre-wrap;max-height:30vh;overflow:auto" id="es-totals"></pre></details><details><summary>Cartes à compléter</summary><pre style="white-space:pre-wrap;max-height:27vh;overflow:auto" id="es-list"></pre></details><details><summary>Ajouter des traductions</summary><label>Une ligne par carte · numéro | français | anglais<textarea class="input" style="width:100%" rows="4" id="es-lines"></textarea></label></details><div class="actions"><button type="button" class="btn" data-close>Fermer</button><button type="button" class="btn primary" id="es-save" disabled>Compléter les versos</button></div></div>',null,'Versos espagnols');
+ const info=$('#es-state'),list=$('#es-list'),totals=$('#es-totals'),txt=$('#es-lines'),go=$('#es-save'),close=dlg.querySelector('[data-close]');
+ const check=()=>{if(!Sync.on()||Sync.user.id!==uid)throw Error('Compte déconnecté.')};
+ async function read(){
+  check();
+  const decks=(await Sync.fetchAll('decks','id,title,lang,access,app,deleted,updated_at',null)).filter(d=>!d.deleted&&d.access?.includes(lgAccess)&&setLang(d)==='es');
+  const rows=(await Sync.fetchIn('cards','id,deck,app,data,deleted,updated_at','deck',decks.map(d=>d.id))).filter(r=>!r.deleted&&r.data?.f&&r.data?.b);
+  check();return {decks,rows};
+ }
+ try{
+  const dict=await fetch('languis/versos-es.json',{cache:'no-store'}).then(r=>r.json());
+  function audit({decks,rows}){
+   const todo=rows.filter(r=>!esFull(r.data.b.t)).sort((a,b)=>a.id.localeCompare(b.id));
+   totals.textContent=decks.map(d=>d.title+' · '+todo.filter(r=>r.deck===d.id).length+' / '+rows.filter(r=>r.deck===d.id).length).join('\n');
+   const found=[],manual=[];
+   for(const r of todo){
+    const src=r.data.f.t||r.data.b.t,key=esKey(src);
+    const v=Object.hasOwn(dict,key)&&dict[key];
+    if(v&&esFull(esBack(...v).t))found.push([r,v]);else manual.push(r);
+   }
+   list.textContent=manual.map((r,i)=>(i+1)+' '+(r.data.f.t||r.data.b.t).replace(/\s+/g,' ')).join('\n');
+   return {found,manual,n:rows.length,d:decks.length};
+  }
+  let state=audit(await read()),plan=[];
+  function prepare(){
+   plan=[];go.disabled=true;
+   const {found,manual,n,d}=state,extra=new Map();
+   for(const line of txt.value.split('\n').filter(l=>l.trim())){
+    const [i,fr,en,...rest]=line.split('|').map(v=>v.trim());
+    if(!manual[i-1]||extra.has(+i)||!fr||!en||rest.length||!esFull(esBack(fr,en).t)){info.textContent='Ligne à corriger · '+i;return}
+    extra.set(+i,[manual[i-1],[fr,en]]);
+   }
+   plan=found.concat([...extra.values()]);
+   info.textContent=d+' sets · '+n+' cartes · '+(found.length+manual.length)+' versos incomplets · '+plan.length+' prêts · '+(manual.length-extra.size)+' à traduire.';
+   go.disabled=!plan.length;
+  }
+  txt.oninput=prepare;prepare();
+  go.onclick=async()=>{
+   if(Sync.busy||Sync.state!=='ok'){toast('Attends la synchronisation.');return}
+   const lock=e=>e.preventDefault();dlg.addEventListener('cancel',lock);Sync.busy=true;go.disabled=close.disabled=txt.disabled=true;
+   try{
+    info.textContent='Contrôle des dernières modifications…';
+    const current=new Map((await read()).rows.map(r=>[r.id,r]));
+    const work=plan.map(([r,pair])=>{
+     const x=current.get(r.id);
+     if(!x||x.updated_at!==r.updated_at||x.deck!==r.deck||Sync.meta.dC[r.id]||Sync.meta.tC[r.id])throw Error('Cartes modifiées. Relance le contrôle.');
+     return {id:x.id,user_id:uid,app:x.app,deck:x.deck,deleted:false,data:{...x.data,b:esBack(...pair,x.data.b)}};
+    });
+    for(let i=0;i<work.length;i+=75){
+     check();const batch=work.slice(i,i+75);
+     const res=await Sync.sb.from('cards').upsert(batch,{onConflict:'user_id,id'}).select('id');
+     if(res.error)throw res.error;
+     info.textContent=Math.min(i+75,work.length)+' / '+work.length+' enregistrés';
+    }
+    const after=await read(),saved=new Map(after.rows.map(r=>[r.id,r]));
+    if(work.some(r=>saved.get(r.id)?.data.b.t!==r.data.b.t))throw Error('Enregistrement partiel. Relance le contrôle.');
+    state=audit(after);txt.value='';prepare();info.textContent=work.length+' versos corrigés et vérifiés. '+info.textContent;
+   }catch(e){info.textContent=e.message}
+   finally{Sync.busy=false;dlg.removeEventListener('cancel',lock);close.disabled=txt.disabled=false;Sync.soon(10)}
+  };
+ }catch(e){info.textContent=e.message}
 }
 function lxPlan(uid,pack,decks,rows){
  const active=new Map(decks.filter(d=>!d.deleted&&d.access?.includes(lgAccess)&&lgFixedKind(d)).map(d=>[d.id,d]));
@@ -4305,6 +4381,7 @@ document.addEventListener('click',async e=>{
     case 'lg-label':lgEditLabel(el.dataset.id);break;
     case 'db-acc':dbAccDialog(el.dataset.k,el.dataset.id);break;
     case 'db-trash':Bin.show();break;
+    case 'es-check':esCheck();break;
     case 'db-frequency':lgFrequencyDialog();break;
     case 'db-topics':lgDistributeDialog();break;
     case 'db-merge':dbMergeDialog(el.dataset.k);break;
@@ -4397,7 +4474,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2026-12-31j';
+const MEMO_V='2027-01-01-vs1';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
