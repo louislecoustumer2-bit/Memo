@@ -464,7 +464,7 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
 /* Langue du recto et réglage de la rareté dans Languis */
 [data-app=languis] :is(.srow,.deck-head){border-inline-start:5px solid var(--tone);padding-inline-start:12px}
 [data-app=languis] .card-reader .fill{background:var(--tone)}
-[data-app=languis] .card-reader .lr-story:is(.lang,[data-act=open]) i{outline:2px solid color-mix(in srgb,var(--tone) 65%,var(--surface))}
+[data-app=languis] .card-reader .lr-story:is(.lang,[data-act=open]) i{outline:2px solid color-mix(in srgb,var(--tone) 88%,var(--surface))}
 [data-app=languis] .card-reader .lr-story:is(.lang,[data-act=open])[aria-pressed=true] i{outline:3px solid var(--tone);border-color:var(--bg)}
 [data-app=languis] .card-reader .lr-story[aria-pressed=true]{color:color-mix(in srgb,var(--tone) 44%,var(--ink))}
 [data-app=languis] .card-reader .flip:not([data-finish]) .face{border:2px solid color-mix(in srgb,var(--tone) 44%,white)}
@@ -503,7 +503,7 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
   [data-app=languis] .card-reader .lg-badge{font-size:.76rem;margin:0 10px 6px;padding:2px 8px}
   [data-app=languis] .card-reader .scene{margin-bottom:4px}
 }
-.lg-rank{--lg-dark:color-mix(in srgb,var(--tone) 52%,#251811);display:inline-grid;flex:none;grid-template-columns:repeat(2,44px);align-items:center;border-radius:14px;background:color-mix(in srgb,var(--tone) 13%,white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 43%,white);color:var(--lg-dark)}
+.lg-rank{--lg-dark:color-mix(in srgb,var(--tone) var(--lg-mix,52%),#251811);display:inline-grid;flex:none;grid-template-columns:repeat(2,44px);align-items:center;border-radius:14px;background:color-mix(in srgb,var(--tone) 13%,white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 43%,white);color:var(--lg-dark)}
 .lg-rank button{cursor:pointer;display:grid;place-items:center;min-height:44px;padding:0;border:0;background:transparent;border-radius:13px;color:inherit;touch-action:manipulation}
 .lg-rank button:disabled{opacity:.3;cursor:default}
 .lg-rank button:enabled:is(:hover,:active){background:color-mix(in srgb,var(--tone) 20%,transparent)}
@@ -608,7 +608,11 @@ img.broken{width:120px;height:80px;background:#EEF1EF;border-radius:8px}
   .set-chip{--fill:color-mix(in srgb,var(--tone) 92%,#11251f)}
 }
 .set-chip.bright-set{--fill:var(--tone);color:#301d00}
-.set-chip.bright-set[aria-pressed=true] i{color:inherit}
+/* Couleurs vives : texte foncé, sans assombrissement en mode sombre. */
+.set-chip.vivid-set{--fill:var(--tone);color:#14202b}
+.set-chip.vivid-set i{background:#ffffff66}
+.set-chip.vivid-set[aria-pressed=true] i{background:white}
+.set-chip:is(.bright-set,.vivid-set)[aria-pressed=true] i{color:inherit}
 .set-chip span{overflow:hidden;text-overflow:ellipsis}
 .set-chip i{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#ffffff24}
 .set-chip i svg{display:block;width:17px;height:17px}
@@ -2397,19 +2401,19 @@ const lgNames={
  en:{all:'All',food:'Food',animals:'Animals and nature',verbs:'Verbs',adjectives:'Adjectives',daily:'Everyday objects',health:'Body and health',leisure:'Sports and leisure',work:'Work',culture:'Culture',society:'Society',science:'Science and technology',life:'Life and emotions',other:'Unclassified'}
 };
 const lgThemes={
-  food:['Nourriture','#b24915',/^(?:nourriture|couverts?|cuisine|kitchen|cocina|cubiertos|cutlery|aliments?|food|comida|alimentos?|fruits?|frutas?|légumes?|vegetables?|verduras?|viandes?|meat|carnes?)(?:\b|$)/i,'<path d="M3 12h18a9 9 0 0 1-18 0ZM8 9c-3-3 2-3 0-6m5 6c-3-3 2-3 0-6m5 6c-3-3 2-3 0-6"/>'],
-  animals:['Animaux et nature','#287543',/^(?:animaux|animals?|animales|faune|nature|naturaleza|environnement)\b/i,'<ellipse cx="5" cy="10" rx="1.7" ry="2.4"/><ellipse cx="9.5" cy="6" rx="1.7" ry="2.5"/><ellipse cx="14.5" cy="6" rx="1.7" ry="2.5"/><ellipse cx="19" cy="10" rx="1.7" ry="2.4"/><path d="M6 17c0-2 4-6 6-6s6 4 6 6-1 4-4 3l-2-.5-2 .5c-3 1-4-1-4-3Z"/>'],
-  verbs:['Verbes','#b43354',/^(?:(?:phrasal |irregular )?verbs?|verbes?|verbos?)\b/i,'<path d="m13 2-9 12h7l-1 8 10-13h-8Z"/>'],
-  adjectives:['Adjectifs','#6650b7',/^(?:adjectifs?|adjectives?|adjetivos?)\b/i,'<path d="m3 3 10 1 9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/>'],
-  daily:['Objets du quotidien','#2364ad',/^(?:quotidien|objets?|objects?|everyday|objetos?|vêtements?|clothes|clothing|ropa|meubles?|furniture|muebles?|bricolage|outils?|tools?|bricolaje|salle de bains?|bathroom|baño)\b/i,'<path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-7h4v7"/>'],
-  health:['Corps et santé','#b13342',/^(?:corps|santé|health|salud|cuerpo|body)(?:\b|$)/i,'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/>'],
-  leisure:['Sports et loisirs','#086d85',/^(?:sports?|loisirs|deportes|ocio)\b/i,'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5 6q6 6 0 12M19 6q-6 6 0 12"/>'],
-  work:['Travail','#805a35',/^(?:travail|métiers|work|trabajo)\b/i,'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V3h8v4M2 12q10 4 20 0M12 12v4"/>'],
-  culture:['Culture','#95453b',/^(?:arts?|culture|cultura)\b/i,'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>'],
-  society:['Société','#4c6078',/^(?:société|sociedad|society)(?:\b|$)/i,'<path d="M2 9 12 3l10 6H2Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/>'],
-  science:['Sciences et techniques','#006b91',/^(?:sciences?|ciencias|technologie)\b/i,'<path d="M8 3h8m-6 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10"/>'],
-  life:['Vie et émotions','#a03567',/^(?:vie et émotions|émotions?|emociones|emotions)\b/i,'<path d="M12 21 4 13C-2 6 7 0 12 7c5-7 14-1 8 6Z"/>'],
-  other:['À classer','#546275',null,'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 1-1 2m0 3v.1"/>']
+  food:['Nourriture','#FF9A3D',/^(?:nourriture|couverts?|cuisine|kitchen|cocina|cubiertos|cutlery|aliments?|food|comida|alimentos?|fruits?|frutas?|légumes?|vegetables?|verduras?|viandes?|meat|carnes?)(?:\b|$)/i,'<path d="M3 12h18a9 9 0 0 1-18 0ZM8 9c-3-3 2-3 0-6m5 6c-3-3 2-3 0-6m5 6c-3-3 2-3 0-6"/>'],
+  animals:['Animaux et nature','#5FDD6B',/^(?:animaux|animals?|animales|faune|nature|naturaleza|environnement)\b/i,'<ellipse cx="5" cy="10" rx="1.7" ry="2.4"/><ellipse cx="9.5" cy="6" rx="1.7" ry="2.5"/><ellipse cx="14.5" cy="6" rx="1.7" ry="2.5"/><ellipse cx="19" cy="10" rx="1.7" ry="2.4"/><path d="M6 17c0-2 4-6 6-6s6 4 6 6-1 4-4 3l-2-.5-2 .5c-3 1-4-1-4-3Z"/>'],
+  verbs:['Verbes','#FF7EB6',/^(?:(?:phrasal |irregular )?verbs?|verbes?|verbos?)\b/i,'<path d="m13 2-9 12h7l-1 8 10-13h-8Z"/>'],
+  adjectives:['Adjectifs','#B79CFF',/^(?:adjectifs?|adjectives?|adjetivos?)\b/i,'<path d="m3 3 10 1 9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/>'],
+  daily:['Objets du quotidien','#5CB8FF',/^(?:quotidien|objets?|objects?|everyday|objetos?|vêtements?|clothes|clothing|ropa|meubles?|furniture|muebles?|bricolage|outils?|tools?|bricolaje|salle de bains?|bathroom|baño)\b/i,'<path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-7h4v7"/>'],
+  health:['Corps et santé','#FF7B72',/^(?:corps|santé|health|salud|cuerpo|body)(?:\b|$)/i,'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/>'],
+  leisure:['Sports et loisirs','#2ED9C3',/^(?:sports?|loisirs|deportes|ocio)\b/i,'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5 6q6 6 0 12M19 6q-6 6 0 12"/>'],
+  work:['Travail','#FFC04D',/^(?:travail|métiers|work|trabajo)\b/i,'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V3h8v4M2 12q10 4 20 0M12 12v4"/>'],
+  culture:['Culture','#F58BF0',/^(?:arts?|culture|cultura)\b/i,'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>'],
+  society:['Société','#8FA8FF',/^(?:société|sociedad|society)(?:\b|$)/i,'<path d="M2 9 12 3l10 6H2Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/>'],
+  science:['Sciences et techniques','#35D6F2',/^(?:sciences?|ciencias|technologie)\b/i,'<path d="M8 3h8m-6 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10"/>'],
+  life:['Vie et émotions','#FF93A8',/^(?:vie et émotions|émotions?|emociones|emotions)\b/i,'<path d="M12 21 4 13C-2 6 7 0 12 7c5-7 14-1 8 6Z"/>'],
+  other:['À classer','#C3E64A',null,'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 1-1 2m0 3v.1"/>']
 };
 const lgVocabulary=(isLanguis||isDatabasis)?{
   "en": {
@@ -2526,7 +2530,7 @@ function lgBadge(d,c){
   if(!theme&&!c)return deckLogo(d)+esc(d.title);
   const name=theme?lgThemeName(lang,k,d):d.title;
   const icon=theme?lrIcon(theme[3]):ICV.cards;
-  return '<span class="set-chip lg-current" lang="'+lang+'" title="'+esc(name)+'" style="--tone:'+(theme?.[1]||'#255bb6')+'"><i aria-hidden="true">'+icon+'</i><span>'+esc(name)+'</span></span>';
+  return '<span class="set-chip vivid-set lg-current" lang="'+lang+'" title="'+esc(name)+'" style="--tone:'+(theme?.[1]||'#5CB8FF')+'"><i aria-hidden="true">'+icon+'</i><span>'+esc(name)+'</span></span>';
 }
 function lgTopics(lang,decks){
   // Les sets thématiques sont prioritaires pendant une copie ou une resynchronisation.
@@ -2580,9 +2584,9 @@ function lgLabel(d){
 }
 function lgChips(s,lang){
   const decks=lgDecks(lang),topics=lgTopics(lang,decks);
-  const chip=(name,color,icon,attrs,on,title=name)=>'<button type="button" class="set-chip" style="--tone:'+color+'" '+attrs+' aria-pressed="'+on+'" title="'+esc(title)+'" aria-label="'+esc(name)+'"><i aria-hidden="true">'+icon+'</i><span>'+esc(name)+'</span></button>';
+  const chip=(name,color,icon,attrs,on,title=name)=>'<button type="button" class="set-chip vivid-set" style="--tone:'+color+'" '+attrs+' aria-pressed="'+on+'" title="'+esc(title)+'" aria-label="'+esc(name)+'"><i aria-hidden="true">'+icon+'</i><span>'+esc(name)+'</span></button>';
   const selected=lgSelected(s,lang);
-  const items=[chip(lgNames[lang].all,'#465569',ICV.shuffle,'data-act="card-lang" data-lang="'+lang+'"',!selected.length,'Tout le vocabulaire en '+LANGS[lang].toLowerCase())];
+  const items=[chip(lgNames[lang].all,'#FFD84D',ICV.shuffle,'data-act="card-lang" data-lang="'+lang+'"',!selected.length,'Tout le vocabulaire en '+LANGS[lang].toLowerCase())];
   const add=(key,name,color,icon)=>{
     const cards=topics.get(key);
     if(!cards?.length)return;
@@ -2594,7 +2598,7 @@ function lgChips(s,lang){
     if(k&&(!named.has(k)||lgFixedKind(d)))named.set(k,d);
   }
   for(const [key,[,color,,icon]] of Object.entries(lgThemes))add(key,lgThemeName(lang,key,named.get(key)),color,lrIcon(icon));
-  for(const d of decks)if(!lgMain(d)&&!lgKind(d))add('deck-'+d.id,lgLabel(d),'#255bb6',memorisChipIcon('langue'));
+  for(const d of decks)if(!lgMain(d)&&!lgKind(d))add('deck-'+d.id,lgLabel(d),'#5CB8FF',memorisChipIcon('langue'));
   return '<nav class="set-chips lg-topics" lang="'+lang+'" data-lang="'+lang+'" aria-label="Vocabulaire · '+LANGS[lang]+'">'+[0,1].slice(0,items.length).map(n=>'<div class="lg-row">'+items.filter((_,i)=>i%2===n).join('')+'</div>').join('')+'</nav>';
 }
 // Databasis : action explicite sur les listes générales encore ouvertes à Languis.
@@ -2997,7 +3001,7 @@ function brightSet(tone){return tone===STAR_YELLOW||tone===LANGUIS_ORANGE}
 function memorisPalette(){
   // Réserver d'abord les couleurs des anciens sets, indépendamment du dernier set ouvert.
   const decks=(isDatabasis?M.decks.filter(d=>deckAcc(d).includes('memoris:flashcards')):M.decks.slice()).sort((a,b)=>b.created-a.created||b.id.localeCompare(a.id));
-  const colors=['#255bb6','#ae3a57','#087679','#7444b0','#aa4b11','#416c23','#a83285','#176b96','#9a6207','#5149b5','#b3392c','#25704e'];
+  const colors=['#6FA8FF','#FF6F91','#2ED9C3','#B48CFF','#FF8A65','#A6E22E','#FF7AD1','#35D6F2','#FF9FB2','#93A5FF','#FF7B72','#5FDD6B'];
   const tones=new Map(),used=new Set();
   for(let i=decks.length-1;i>=0;i--){
     const id=decks[i].id;
@@ -3006,12 +3010,12 @@ function memorisPalette(){
     let n=seed%colors.length;
     while(used.size<colors.length&&used.has(n))n=(n+1)%colors.length;
     if(used.size<colors.length){used.add(n);tones.set(id,colors[n])}
-    else tones.set(id,'oklch(49% 0.14 '+(seed*137.508%360).toFixed(2)+')');
+    else tones.set(id,'oklch(80% 0.15 '+(115+seed*137.508%275).toFixed(2)+')');
   }
   for(const d of decks){
     const category=d.title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-    if(/^arts?\b/.test(category))tones.set(d.id,'#C49A00');
-    if(/^sciences?\b/.test(category))tones.set(d.id,'#49A9DF');
+    if(/^arts?\b/.test(category))tones.set(d.id,'#F58BF0');
+    if(/^sciences?\b/.test(category))tones.set(d.id,'#4CC3FF');
     if(d.id===STAR_DECK||/^a\s+star\s+is\s+born\b/.test(category))tones.set(d.id,STAR_YELLOW);
     else if(/^everything\s+everywhere\b/.test(category))tones.set(d.id,LANGUIS_ORANGE);
   }
@@ -3042,7 +3046,7 @@ function lgFrontLang(d){
 function lgTint(d){return isLanguis?' style="--tone:'+lgTone(lgFrontLang(d))+'"':''}
 function levelTint(c,palette){
   const tone=palette?(palette.tones.get(c.deck)||'#3B4A61'):lgTone(lgFrontLang(M.deck.get(c.deck)));
-  return ' style="--tone:'+tone+(brightSet(tone)?';--lg-dark:#553300':'')+'"';
+  return ' style="--tone:'+tone+(brightSet(tone)?';--lg-dark:#553300':palette?';--lg-mix:30%':'')+'"';
 }
 function levelArrows(c,palette){
   const level=manualLevel(c);
@@ -3071,8 +3075,8 @@ function refreshLevel(){
   group.style.setProperty('--tone',tone);
   if(isMemoris){
     fc.style.setProperty('--tone',tone);
-    fc.style.setProperty('--label-mix',brightSet(tone)?'32%':'');
-    group.style.setProperty('--lg-dark',brightSet(tone)?'#553300':'');
+    fc.style.setProperty('--label-mix',isMemoris||brightSet(tone)?'32%':'');
+    group.style.setProperty('--lg-dark',brightSet(tone)?'#553300':'');group.style.setProperty('--lg-mix',isMemoris&&!brightSet(tone)?'30%':'');
   }
   else fc.closest('.card-reader').style.setProperty('--tone',tone);
   if(finish)fc.dataset.finish=finish;else delete fc.dataset.finish;
@@ -3094,7 +3098,7 @@ function memorisFinish(c,palette){
   if(isLanguis)return finish?' data-finish="'+finish+'"':'';
   if(!finish)return '';
   const tone=palette.tones.get(c.deck);
-  return ' data-finish="'+finish+'" style="--tone:'+tone+(brightSet(tone)?';--label-mix:32%':'')+'"';
+  return ' data-finish="'+finish+'" style="--tone:'+tone+';--label-mix:32%'+'"';
 }
 function memorisSetChips(s,{decks,tones}){
   const rows=[
@@ -3103,9 +3107,7 @@ function memorisSetChips(s,{decks,tones}){
   ];
   decks.forEach((d,i)=>{
     const tone=tones.get(d.id);
-    // Garder le bleu ciel et le jaune des cartes, avec un fond plus soutenu sous les libellés blancs.
-    const fill=tone==='#49A9DF'?'#0875a9':tone==='#C49A00'?'#916900':tone;
-    rows[i%2]+='<button type="button" class="set-chip'+(brightSet(tone)?' bright-set':'')+'" style="--tone:'+fill+'" data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+memorisChipIcon(d.title)+'</i><span>'+esc(d.title)+'</span></button>';
+    rows[i%2]+='<button type="button" class="set-chip'+(brightSet(tone)?' bright-set':' vivid-set')+'" style="--tone:'+tone+'" data-act="open" data-id="'+esc(d.id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===d.id)+'"><i aria-hidden="true">'+memorisChipIcon(d.title)+'</i><span>'+esc(d.title)+'</span></button>';
   });
   return '<nav class="lr-sets set-chips" aria-label="Sets de flashcards">'+rows.map(row=>'<div class="set-chip-row">'+row+'</div>').join('')+'</nav>';
 }
@@ -4482,7 +4484,7 @@ seltb.querySelectorAll('[data-sf]').forEach(bt=>{bt.addEventListener('pointerdow
 document.addEventListener('selectionchange',selSoon);addEventListener('scroll',()=>{if(!seltb.hidden)selSoon()},true);addEventListener('resize',()=>{if(!seltb.hidden)selSoon()});
 
 /* ===== Compte Google et synchronisation (version site) ===== */
-const MEMO_V='2027-01-01a';
+const MEMO_V='2027-01-01b';
 /* Mise à jour automatique : un onglet resté ouvert recharge la nouvelle version quand on y revient. */
 const Upd={nv:'',last:0,
   async check(force){if(!/^https:$/.test(location.protocol)&&location.hostname!=='127.0.0.1')return;const now=Date.now();if(!force&&now-this.last<15000)return;this.last=now;
