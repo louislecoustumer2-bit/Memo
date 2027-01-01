@@ -2392,9 +2392,9 @@ function vLData(){
 document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('[data-ld-lang]'))return;const v=okLang(t.value),id=t.dataset.id;
   if(t.dataset.k==='d'){const d=L.d(id);if(d){d.lang=v;L.save();L.model();Sync.mark('d',id)}}else VS.updateSet(id,{lang:v});
   render();const l=setLang(t.dataset.k==='d'?M.deck.get(id):VM.set.get(id));toast(l?'Langue : '+LANGS[l]+'.':'Langue : autre.')});
-/* Languis : seuls les trois sets épinglés ont une bulle à côté des langues.
+/* Languis : seuls les sets épinglés ont une bulle à côté des langues.
    Les listes générales et les sets thématiques partagent le même classement. */
-const lgPins=['wiki-es','wiki-en','s3gjxhdjjpc5'];
+const lgPins=['wiki-es','wiki-en','artis-es','artis-en','s3gjxhdjjpc5'];
 const lgNative={es:'Español',en:'English'};
 const lgNames={
  es:{all:'Todos',food:'Comida',animals:'Animales y naturaleza',verbs:'Verbos',adjectives:'Adjetivos',daily:'Objetos cotidianos',health:'Cuerpo y salud',leisure:'Deportes y ocio',work:'Trabajo',culture:'Cultura',society:'Sociedad',science:'Ciencia y tecnología',life:'Vida y emociones',other:'Sin clasificar'},
@@ -2948,7 +2948,7 @@ function lgSections(s){
   const buttons=['es','en'].map(l=>'<button class="lr-story lang" style="--tone:'+lgTone(l)+'" type="button" data-act="card-lang" data-lang="'+l+'" aria-pressed="'+(lang===l)+'"><i class="flag" aria-hidden="true">'+FLAG[l]+'</i><span>'+lgNative[l]+'</span></button>');
   for(const id of lgPins){
     const d=M.deck.get(id);if(!d)continue;
-    const src=deckLogos.get(id)||(id==='wiki-es'?'wikipedis-es.svg':'wikipedis-en.svg');
+    const src=deckLogos.get(id)||id.replace('wiki-','wikipedis-')+'.svg';
     const label=deckLogos.has(id)?d.title.replace('🇬🇧','').trim():d.title;
     buttons.push('<button type="button" class="lr-story"'+lgTint(d)+' data-act="open" data-id="'+esc(id)+'" title="'+esc(d.title)+'" aria-label="'+esc(d.title)+'" aria-pressed="'+(s.deckId===id)+'"><i aria-hidden="true"><img src="'+src+'" alt=""></i><span>'+esc(label)+'</span></button>');
   }
