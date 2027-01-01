@@ -21,6 +21,7 @@ if(LANG!=='fr'){
   for(const c in G.pays)G.pays[c][0]=PA[c]||T(G.pays[c][0]);
   for(const v of G.villes)v[0]=T(v[0]);
   for(const i in G.trajets)for(const e of G.trajets[i]){e[0]=T(e[0]);e[4]=T(e[4])}
+  for(const i in G.depart)for(const k of [0,4])G.depart[i][k]=T(G.depart[i][k]);
   for(const i in G.musees)G.musees[i]=T(G.musees[i]);
   for(const i in G.regnes){G.regnes[i][2]=T(G.regnes[i][2]);if(G.regnes[i][4])G.regnes[i][4]=T(G.regnes[i][4])}}
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -44,7 +45,9 @@ const KIND={
   boisson:{un:'Boisson',n:'Boissons',c:'#0F7F6E',ou:'Berceau',d:'M3.500 3h17l-7.300 8.700v6.800H17v2.500H7v-2.500h3.800v-6.800zM7.700 5l1.700 2h5.200l1.700-2z'},
   danse:{un:'Danse',n:'Danses',c:'#7B4FC9',ou:'Berceau',d:'M13 2.200a2.100 2.100 0 1 1 0 4.200 2.100 2.100 0 0 1 0-4.200zM4 6.500l1.500-1.300 4.300 2.600 4.700-.2 4.800-3.200 1.200 1.500-5.200 4-1 4.600 3.200 6.800-2 1-3.700-6.600-4.600 5.600-1.600-1.500 3.700-5.400.7-4.500z'},
   tradition:{un:'Tradition',n:'Traditions',c:'#B87A00',ou:'Où la vivre',d:'M3 5c3 1 6 1 9-.5C15 6 18 6 21 5c.5 7-2 14-9 15.500C5 19 2.500 12 3 5zM6 9.500c1 1.800 3 2 4.300.8C9.300 8.800 7.300 8.500 6 9.500zM18 9.500c-1.300-1-3.300-.7-4.300.8 1.300 1.200 3.300 1 4.300-.8zM8 14c1 2.500 2.500 3.300 4 3.300s3-.8 4-3.300c-2.500 1-5.500 1-8 0z'},
-  crime:{un:'Affaire criminelle',n:'Affaires criminelles',c:'#1B1B1F',ou:'Lieu',d:'M12 2C6.800 2 3 5.600 3 10.300c0 2.900 1.400 5.200 3.600 6.600V20c0 .9.700 1.600 1.600 1.600h1.300v-2.400h1.700v2.400h1.600v-2.400h1.700v2.400h1.300c.9 0 1.600-.7 1.600-1.600v-3.100c2.200-1.400 3.600-3.700 3.600-6.600C21 5.600 17.200 2 12 2zM8.300 8.700a2.400 2.400 0 1 1 0 4.800 2.400 2.400 0 0 1 0-4.800zM15.700 8.700a2.400 2.400 0 1 1 0 4.800 2.400 2.400 0 0 1 0-4.800zM12 13.600l1.500 2.900h-3z'}
+/* Affaires criminelles : même tête de mort, noire si l'affaire est résolue, rouge si elle ne l'est pas. */
+  crime:{un:'Affaire criminelle non résolue',n:'Affaires non résolues',c:'#C5161D',ou:'Lieu',d:'M12 2C6.800 2 3 5.600 3 10.300c0 2.900 1.400 5.200 3.600 6.600V20c0 .9.700 1.600 1.600 1.600h1.300v-2.400h1.700v2.400h1.600v-2.400h1.700v2.400h1.300c.9 0 1.600-.7 1.600-1.600v-3.100c2.200-1.400 3.600-3.700 3.600-6.600C21 5.600 17.200 2 12 2zM8.300 8.700a2.400 2.400 0 1 1 0 4.800 2.400 2.400 0 0 1 0-4.800zM15.700 8.700a2.400 2.400 0 1 1 0 4.800 2.400 2.400 0 0 1 0-4.800zM12 13.600l1.500 2.900h-3z'},
+  resolu:{un:'Affaire criminelle résolue',n:'Affaires résolues',c:'#1B1B1F',ou:'Lieu',d:'M12 2C6.800 2 3 5.600 3 10.300c0 2.900 1.400 5.200 3.600 6.600V20c0 .9.700 1.600 1.600 1.600h1.300v-2.400h1.700v2.400h1.600v-2.400h1.700v2.400h1.300c.9 0 1.600-.7 1.600-1.600v-3.100c2.200-1.400 3.600-3.700 3.600-6.600C21 5.600 17.200 2 12 2zM8.300 8.700a2.400 2.400 0 1 1 0 4.800 2.400 2.400 0 0 1 0-4.800zM15.700 8.700a2.400 2.400 0 1 1 0 4.800 2.400 2.400 0 0 1 0-4.800zM12 13.600l1.500 2.900h-3z'}
 };
 for(const k in KIND)for(const a of ['un','n','ou'])KIND[k][a]=T(KIND[k][a]);
 const ORDER=Object.keys(KIND).filter(k=>G.articles.some(a=>a[1]===k)),ICON={};
@@ -53,12 +56,12 @@ const svg=k=>'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" a
 const dot=k=>'<span class="dot" style="--c:'+KIND[k].c+'">'+svg(k)+'</span>';
 
 /* ----- Les cartes : chacune ses sortes d'articles. « monde » : aucun bouton choisi, tout est montré ----- */
-const MAPS={monde:['',ORDER],histoire:['Histoire',['person','empire','monument','date','invention']],nature:['Nature',['lieu','animal','plante']],culture:['Culture',['plat','boisson','danse','tradition','tableau','artiste','musicien','ecrivain','livre']],hs:['HS',['crime']]};
+const MAPS={monde:['',ORDER],histoire:['Histoire',['person','empire','monument','date','invention']],nature:['Nature',['lieu','animal','plante']],culture:['Culture',['plat','boisson','danse','tradition','tableau','artiste','musicien','ecrivain','livre']],hs:['HS',['resolu','crime']]};
 for(const m in MAPS)MAPS[m][1]=MAPS[m][1].filter(k=>ORDER.includes(k)||k==='person');
 /* Sans bouton de filtre : les danses vont avec les traditions, les tableaux et les livres se lisent en touchant un lieu. */
 const QUIET=new Set(['tableau','livre']),TIMED=new Set(['histoire','culture']);
 let map='monde';
-const PERS=new Set(['person','artiste','musicien','ecrivain']);
+const PERS=new Set(['person','artiste','musicien','ecrivain']),CRIME=new Set(['crime','resolu']);
 /* Voltaire est à la fois sur la carte Culture et sur la carte Histoire (G.aussi) ; il y prend la couleur de la carte. */
 const inMap=(i,m=map)=>MAPS[m][1].includes(i.k)||m!=='hs'&&!!G.aussi[i.id]&&G.aussi[i.id]===m[0];
 const kk=i=>map==='histoire'&&PERS.has(i.k)?'person':map==='culture'&&i.k==='person'?'ecrivain':i.k==='danse'?'tradition':i.k;
@@ -103,17 +106,18 @@ function wantFine(){if(fineAsked)return;fineAsked=true;
 let W=0,H=0,dpr=1,dirty=false;
 const cam={x:px(12),y:py(38),z:2};
 const S=(z=cam.z)=>TILE*Math.pow(2,z)/U;          // pixels par unité
-const MAXZ=12,minZ=()=>Math.max(0,Math.log2(route?W/TILE*.5:Math.max(W/TILE*.98,Math.min(H,900)/TILE*.62)));
-function clamp(){cam.z=Math.max(minZ(),Math.min(MAXZ,cam.z));cam.x=((cam.x%U)+U)%U;
+/* Les victimes de Jack l'Éventreur sont à quelques rues les unes des autres : on s'approche plus près. */
+const MAXZ=12,maxZ=()=>route&&pick&&CRIME.has(pick.k)?17:MAXZ,minZ=()=>Math.max(0,Math.log2(route?W/TILE*.5:Math.max(W/TILE*.98,Math.min(H,900)/TILE*.62)));
+function clamp(){cam.z=Math.max(minZ(),Math.min(maxZ(),cam.z));cam.x=((cam.x%U)+U)%U;
   /* Trajet affiché : la carte peut monter plus haut, au-dessus du panneau. */
   if(route){cam.y=Math.max(0,Math.min(U*1.25,cam.y));return}
   const h=H/2/S(),pad=h*.55;cam.y=2*(h-pad)>=U?U/2:Math.max(h-pad,Math.min(U-h+pad,cam.y))}
 function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(3,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);clamp();draw()}
 const toScreen=(x,y)=>[(x-cam.x)*S()+W/2,(y-cam.y)*S()+H/2];
 const toWorld=(sx,sy)=>[(sx-W/2)/S()+cam.x,(sy-H/2)/S()+cam.y];
-function zoomAt(sx,sy,z){const a=toWorld(sx,sy);cam.z=Math.max(minZ(),Math.min(MAXZ,z));const b=toWorld(sx,sy);cam.x+=a[0]-b[0];cam.y+=a[1]-b[1];clamp();draw()}
+function zoomAt(sx,sy,z){const a=toWorld(sx,sy);cam.z=Math.max(minZ(),Math.min(maxZ(),z));const b=toWorld(sx,sy);cam.x+=a[0]-b[0];cam.y+=a[1]-b[1];clamp();draw()}
 let anim=0;
-function fly(x,y,z,ms=650){cancelAnimationFrame(anim);z=Math.max(minZ(),Math.min(MAXZ,z));
+function fly(x,y,z,ms=650){cancelAnimationFrame(anim);z=Math.max(minZ(),Math.min(maxZ(),z));
   let dx=x-cam.x;if(dx>U/2)dx-=U;if(dx<-U/2)dx+=U;
   const f={...cam},t0=performance.now();if(calm.matches)ms=0;
   const far=Math.hypot(dx,y-f.y)*S(Math.min(z,f.z))/Math.max(W,H),dip=ms&&far>1.2?Math.min(2.5,Math.log2(far)+.6):0;
@@ -280,15 +284,17 @@ const SIGN={
   batir:['#7A6A3A','M3 21V9h4V3h10v7h4v11h-7.500v-4h-3v4zM9.500 5.500v2h1.800v-2zM12.800 5.500v2h1.800v-2zM9.500 9.500v2h1.800v-2zM12.800 9.500v2h1.800v-2zM9.500 13.500v2h1.800v-2zM12.800 13.500v2h1.800v-2zM17.500 13v2H19v-2zM5 13v2h1.500v-2z'],
   maison:['#4C8C4A','M12 3l10 8.500-1.300 1.500L19 11.600V21h-5v-6h-4v6H5v-9.400L3.300 13 2 11.500z'],
   travail:['#8C5A3C','M9 3.500h6V7h6v5.500H3V7h6zM10.800 5.300V7h2.400V5.300zM3 14h7.500v1.800h3V14H21v6.500H3z'],
-  plante:['#8A7D00',KIND.plante.d],point:['#1D3F87','M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z']};
+  plante:['#8A7D00',KIND.plante.d],victime:['#1B1B1F',KIND.crime.d],point:['#1D3F87','M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z']};
 for(const k in SIGN)SIGN[k][2]=new Path2D(SIGN[k][1]);
-const signOf=(i,k)=>{const [s,a]=((G.signes[i.id]||[])[k]||(k?'point':'naissance')+'|').split('|');return {s:SIGN[s]?s:'point',a:byId.get(a)||null}};
+const signOf=(i,k)=>{if(CRIME.has(i.k))return {s:'victime',a:null};const [s,a]=((G.signes[i.id]||[])[k]||(k?'point':'naissance')+'|').split('|');return {s:SIGN[s]?s:'point',a:byId.get(a)||null}};
 const signSvg=s=>'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+SIGN[s][1]+'"/></svg>';
+/* Le texte d'une étape : la première est la naissance, sauf pour une plante ou une affaire criminelle. */
+const said=(i,q,k)=>k||q.w?q.w:T(i.k==='plante'?'origine':'naissance');
 const RC='#1D3F87',yr=y=>!y?'':y<0?-y+' '+T('av. J.-C.'):String(y);
 /* La longitude avance d'une étape à l'autre par le chemin le plus court, quitte à passer la ligne des 180°. */
 const link=o=>({s:o.s,lk:o.a});
 function makeRoute(i){const t=G.trajets[i.id];if(!t)return null;
-  const p=[{x:i.x,y:i.y,n:i.n,...link(signOf(i,0))}];t.forEach((a,k)=>{const f=a[5]===undefined?k:a[5],x=p[f].x;let u=px(a[2]);while(u-x>U/2)u-=U;while(u-x<-U/2)u+=U;p.push({x:u,y:py(a[1]),n:a[0],a:a[3],w:a[4],f,...link(signOf(i,k+1))})});
+  const o=(G.depart||{})[i.id],p=[o?{x:px(o[2]),y:py(o[1]),n:o[0],a:o[3],w:o[4],...link(signOf(i,0))}:{x:i.x,y:i.y,n:i.n,...link(signOf(i,0))}];t.forEach((a,k)=>{const f=a[5]===undefined?k:a[5],x=p[f].x;let u=px(a[2]);while(u-x>U/2)u-=U;while(u-x<-U/2)u+=U;p.push({x:u,y:py(a[1]),n:a[0],a:a[3],w:a[4],f,...link(signOf(i,k+1))})});
   return {p,t0:performance.now()+(calm.matches?-1e6:750),ms:Math.max(200,Math.min(480,3200/t.length))}}
 function routeBox(){const b=[1e9,1e9,-1e9,-1e9];for(const q of route.p){b[0]=Math.min(b[0],q.x);b[1]=Math.min(b[1],q.y);b[2]=Math.max(b[2],q.x);b[3]=Math.max(b[3],q.y)}return b}
 const DW=31;                   // largeur d'une pastille
@@ -339,9 +345,9 @@ function number(x,y,i){const t=String(i+1),w=Math.max(16,t.length*7+8),u=x-11,v=
 const bub=$('#bub');
 function tip(){const i=null,h=i==null?null:stops.find(s=>s.i===i);if(!h){bub.hidden=true;return}
   if(+bub.dataset.i!==i||bub.dataset.p!==pick.id){const q=route.p[i];bub.dataset.i=i;bub.dataset.p=pick.id;bub.style.setProperty('--c',SIGN[q.s][0]);
-    bub.innerHTML='<b>'+(i+1)+'. '+esc(q.n)+'</b><small>'+esc([yr(q.a),i?q.w:T(pick.k==='plante'?'origine':'naissance')].filter(Boolean).join(' · '))+'</small>'}
+    bub.innerHTML='<b>'+(i+1)+'. '+esc(q.n)+'</b><small>'+esc([yr(q.a),said(pick,q,i)].filter(Boolean).join(' · '))+'</small>'}
   bub.hidden=false;const w=bub.offsetWidth,k=bub.offsetHeight,up=h.sy-k-28>(game?game.el:$('.top')).getBoundingClientRect().bottom;bub.style.transform='translate('+Math.round(Math.max(8,Math.min(W-w-8,h.sx-w/2)))+'px,'+Math.round(up?h.sy-k-26:h.sy+24)+'px)'}
-function goStop(i){const q=route.p[i];fit([q.x,q.y,q.x,q.y],Math.max(7,Math.min(9,cam.z)));markStop(i);if(!game)showStep(i);else game.stop(i)}
+function goStop(i){const q=route.p[i];fit([q.x,q.y,q.x,q.y],Math.max(7,Math.min(CRIME.has(pick.k)?17:9,cam.z)));markStop(i);if(!game)showStep(i);else game.stop(i)}
 function markStop(i){if(route){route.on=i<0?null:i;draw()}for(const b of panel.querySelectorAll('.st'))b.classList.toggle('on',+b.dataset.st===i);const b=panel.querySelector('.st.on');if(b)b.scrollIntoView({block:'nearest'})}
 
 /* ----- Gestes ----- */
@@ -461,7 +467,7 @@ function showOne(i,go){i=byId.get(i.id);pick=i;sel=null;view=null;const c=i.c.le
 /* Une personne : son trajet sur la carte, et ses étapes dans le panneau. */
 function showLife(i,c){const r=makeRoute(i),st=(k,q,w)=>'<li><button class="st" data-st="'+k+'"><i style="--c:'+SIGN[q.s][0]+'">'+signSvg(q.s)+'<em>'+(k+1)+'</em></i><span><b>'+esc(q.n)+'</b><small>'+esc([yr(q.a),w].filter(Boolean).join(' · '))+'</small></span></button>'+(q.lk?'<button class="sl" data-read="'+esc(q.lk.id)+'" style="--c:'+KIND[kk(q.lk)].c+'">'+svg(kk(q.lk))+'<span>'+esc(q.lk.t)+'</span></button>':'')+'</li>';
   open(i.t,'<span class="kd">'+dot(kk(i))+KIND[kk(i)].un+'</span>','<div class="one"><div class="who">'+thumb(i)+'<div>'+(i.s?'<p>'+esc(i.s)+'</p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button></div></div>'+(G.regnes[i.id]?'<p class="rg"><span class="cr"></span><span><b>'+esc(G.regnes[i.id][2])+'</b><small>'+span(G.regnes[i.id])+'</small></span></p>':'')
-    +'<div class="lh"><h3>'+T(i.k==='plante'?'Son voyage':'Les étapes de sa vie')+'</h3><button data-st="all">'+T('Tout le trajet')+'</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q,k?q.w:T(i.k==='plante'?'origine':'naissance'))).join('')+'</ol>'
+    +'<div class="lh"><h3>'+T(i.k==='plante'?'Son voyage':CRIME.has(i.k)?'Les victimes, dans l’ordre':'Les étapes de sa vie')+'</h3><button data-st="all">'+T('Tout le trajet')+'</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q,said(i,q,k))).join('')+'</ol>'
     +(c?'<button class="go2" data-pays="'+i.c[0]+'">'+T('Voir tous les articles : {p}',{p:esc(c[0])})+'</button>':'')+liens(i.id,4)+'</div>');
   route=r;fitRoute();draw();loadBios()}
 /* Biographies par étapes (wikipedis/bios.js, généré), chargées avec la première personne touchée. Bloc « et » : numéro de l'étape, 0 = introduction et naissance. */
@@ -472,14 +478,14 @@ const runs=b=>Array.isArray(b.r)?b.r.map(([t,s,id])=>{const x=/b/.test(s||'')?'<
 /* Une étape seule : son paragraphe, puis les liens vers la biographie complète, la bataille ou l'œuvre (les personnes citées sont déjà des liens dans le texte). */
 function showStep(k){const i=pick,rt=route,n=rt.p.length,q=rt.p[k],B=bioOf(i.id,k),lk=new Map();if(q.lk)lk.set(q.lk.id,q.lk.t);
   for(const b of B)for(const [t,,id] of b.r||[])if(id&&id!==i.id&&!lk.has(id)&&!/^(hist|pers|philo)-/.test(id))lk.set(id,(byId.get(id)||{t}).t);
-  open(q.n,'<span class="kd"><i class="sg" style="--c:'+SIGN[q.s][0]+'">'+signSvg(q.s)+'<em>'+(k+1)+'</em></i><span>'+esc([yr(q.a),k?q.w:T(i.k==='plante'?'origine':'naissance')].filter(Boolean).join(' · '))+'<small>'+esc(i.t)+'</small></span></span>',
-    '<div class="one stp">'+B.map(b=>'<p>'+runs(b)+'</p>').join('')+'<button class="go" data-read="'+esc(i.id)+'">'+T(i.k==='plante'?'Lire l’article':'Lire la biographie complète')+'</button>'
+  open(q.n,'<span class="kd"><i class="sg" style="--c:'+SIGN[q.s][0]+'">'+signSvg(q.s)+'<em>'+(k+1)+'</em></i><span>'+esc([yr(q.a),said(i,q,k)].filter(Boolean).join(' · '))+'<small>'+esc(i.t)+'</small></span></span>',
+    '<div class="one stp">'+B.map(b=>'<p>'+runs(b)+'</p>').join('')+'<button class="go" data-read="'+esc(i.id)+'">'+T(i.k==='plante'?'Lire l’article':CRIME.has(i.k)?'Lire l’article complet':'Lire la biographie complète')+'</button>'
     +[...lk].map(([id,t])=>{const j=byId.get(id);return '<button class="sl" data-read="'+esc(id)+'" data-t="'+esc(t)+'" style="--c:'+(j?KIND[kk(j)].c:'#6E5B4B')+'">'+(j?svg(kk(j)):'')+'<span>'+esc(t)+'</span></button>'}).join('')
     +'<div class="sn"><button data-go="'+(k-1)+'"'+(k?'':' disabled')+'>'+T('← Avant')+'</button><button data-life>'+T('Toutes les étapes')+'</button><button data-go="'+(k+1)+'"'+(k<n-1?'':' disabled')+'>'+T('Après →')+'</button></div></div>');
   route=rt;route.on=k;draw();
   if(!biosOk)loadBios().then(()=>{if(route===rt&&rt.on===k&&!panel.hidden&&panel.querySelector('.stp'))showStep(k)})}
 function fitRoute(){const b=routeBox(),m=46/S(Math.max(minZ(),2));/* Sur téléphone, on laisse la place des boutons de zoom, à droite. */
-  const d=W<700?Math.min(m*1.3,(b[2]-b[0])*.2):0;fit([b[0],b[1]-Math.min(m,(b[3]-b[1])*.12),b[2]+d,b[3]],7)}
+  const d=W<700?Math.min(m*1.3,(b[2]-b[0])*.2):0;fit([b[0],b[1]-Math.min(m,(b[3]-b[1])*.12),b[2]+d,b[3]],CRIME.has(pick.k)?15:7)}
 function close(){if(panel.hidden&&!sel&&!pick&&!emp&&!own)return;panel.hidden=true;sel=pick=view=route=emp=null;stops=[];unown();sheet();clamp();draw()}
 panel.addEventListener('click',e=>{const t=e.target.closest('button,a[data-read]');if(!t)return;if(t.tagName==='A')e.preventDefault();
   if(t.classList.contains('x'))close();

@@ -292,7 +292,8 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 const key=s=>norm(s).replace(/[^\p{L}\p{N}]/gu,'');
 const CAT={l:'livres',p:'peinture',c:'cinema'};
 /* Affaires criminelles : rangées avec les dates, mais sous leur propre nom (thème HS de Géopolitis). */
-const CRIMES=new Set(['ev-jack-eventreur']),evKind=id=>T(CRIMES.has(id)?'Affaire criminelle':'Date');
+/* Affaires criminelles (thème HS de Géopolitis) : résolues, puis non résolues. */
+const CR1=new Set('burke-hare holmes crippen landru raya-sakina bebe-lindbergh daisy-de-melker petiot nanavati manson bundy sobhraj chikatilo hwaseong fortaleza'.split(' ')),CR0=new Set('jack-eventreur lizzie-borden pamela-werner dahlia-noir somerton zodiac db-cooper glico-morinaga assassinat-palme vol-gardner'.split(' ')),evKind=id=>{const k=id.slice(3);return T(CR1.has(k)?'Affaire criminelle résolue':CR0.has(k)?'Affaire criminelle non résolue':'Date')};
 const KIND={livres:T('Livre'),peinture:T('Tableau'),cinema:T('Film'),person:T('Personne'),date:T('Date'),invention:T('Invention'),animal:T('Animal'),plante:T('Plante'),lieu:T('Lieu'),plat:T('Cuisine'),danse:T('Danse'),tradition:T('Tradition'),empire:T('Empire')};
 const WHO={livres:T('Auteur'),peinture:T('Artiste'),cinema:T('Réalisation')};
 const fmt=n=>Number(n).toLocaleString({fr:'fr-FR',en:'en-GB',es:'es-ES'}[LG]);
