@@ -1,0 +1,27 @@
+/* Logos des étapes de vie, les mêmes que sur la carte de Géopolitis (fichier généré par wikipedis-bios/build.js). sorte : [couleur, dessin, nom fr, en, es] */
+window.wkSteps={
+naissance:["#D6457A","M9 2.500h6v2l-1 1.200v1.800c2 .8 3.500 2.600 3.500 5V20a1.800 1.800 0 0 1-1.800 1.800H8.300A1.800 1.800 0 0 1 6.500 20v-7.500c0-2.400 1.500-4.200 3.500-5V5.700L9 4.500zM8.500 13v1.800h3V16.500h-3V18.300h3V20h4V13z","Naissance et enfance","Birth and childhood","Nacimiento e infancia"],
+mort:["#4A5560","M10 2.500h4V7h4.500v4H14v10.500h-4V11H5.500V7H10z","Mort","Death","Muerte"],
+prison:["#6A4C93","M3 3h18v2.500h-1.500V18.500H21V21H3v-2.500h1.500V5.500H3zM6.500 5.500v13H8.300v-13zM11 5.500v13h2v-13zM15.700 5.500v13h1.800v-13z","Prison ou captivité","Prison or captivity","Prisión o cautiverio"],
+bataille:["#B3261E","M3 2.500l4.500 1 5 6.300 4.800-6.300 3.700-1-.9 4.300-6 6 2.600 2.900 1.800-1.400 1.300 1.500-1.900 1.900 2.600 2.600-1.900 1.900-2.600-2.700-1.700 1.700-1.300-1.400 1.200-1.700-2.700-2.700-2.700 2.700 1.200 1.700L8.700 21 7 19.300 4.400 22l-1.900-1.900 2.600-2.600L3.200 15.600l1.300-1.500 1.800 1.400L9 12.700 3.900 7z","Guerre et combats","War and fighting","Guerra y combates"],
+traite:["#3D6B8C","M6 2.500h9l4.500 4.500v14.500H6zM14 4.500V8h3.500zM8.500 10.500V12h8.500v-1.500zM8.500 13.700v1.500h8.500v-1.500zM8.500 17v1.500h5V17z","Accord ou déclaration","Agreement or declaration","Acuerdo o declaración"],
+prix:["#B8860B","M12 2l2.200 2 3-.2.6 2.900 2.500 1.600-1.200 2.700 1.200 2.700-2.500 1.600-.6 2.900-3-.2-2.200 2-2.200-2-3 .2-.6-2.900-2.500-1.600 1.200-2.700L3.700 8.300l2.500-1.600.6-2.900 3 .2zM12 7.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z","Récompense","Award","Premio"],
+couronne:["#C08A00","M2.500 7l5 4L12 4l4.500 7 5-4-2 10.500h-15zM4.500 19h15v2.200h-15z","Pouvoir et cour","Throne and court","Trono y corte"],
+coeur:["#D6336C","M12 21C5 15.500 2.500 12 2.500 8.300A4.900 4.900 0 0 1 12 6.500a4.900 4.900 0 0 1 9.500 1.800C21.500 12 19 15.500 12 21z","Amour et rencontres","Love and encounters","Amor y encuentros"],
+foi:["#7C5CBF","M11 1.500h2v2.300h2.300v2H13V8.200l5 4.300V21h-4v-4a2 2 0 0 0-4 0v4H6v-8.500l5-4.300V5.800H8.700v-2H11zM2 15l3-2v8H2zM22 15l-3-2v8h3z","Religion","Religion","Religión"],
+etude:["#2F6F4F","M12 3.500L23 9l-11 5.500L3.500 10.200V16H1.700V9zM5.500 13l6.500 3.300 6.500-3.300v4.200c-1.700 1.900-4 2.800-6.500 2.800s-4.800-.9-6.500-2.800z","Études","Studies","Estudios"],
+musique:["#5B4BD6","M9 4.500l11-2v13.300a3.200 2.600 0 1 1-2-2.400V7l-7 1.300v9.500a3.200 2.600 0 1 1-2-2.400z","Musique","Music","Música"],
+film:["#444B9E","M3 5h2v2h2V5h10v2h2V5h2v14h-2v-2h-2v2H7v-2H5v2H3zM5 9v2h2V9zM5 13v2h2v-2zM17 9v2h2V9zM17 13v2h2v-2zM10 9v6l5-3z","Cinéma et théâtre","Film and theatre","Cine y teatro"],
+peinture:["#C2347F","M12 3C6.500 3 2.500 6.800 2.500 11.500S6.500 20 11 20c1.500 0 2-.9 1.700-2-.5-1.600.3-2.800 2-2.800h2.800c2.400 0 4-1.500 4-4C21.500 6.500 17.500 3 12 3zM7 9.200a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3zM10.500 5.800a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3zM15.500 6.500a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3z","Art","Art","Arte"],
+livre:["#8A4B22","M11.2 6C9 4.4 6 4 3 4.4v13.8c3-.4 6 0 8.2 1.6zM12.8 6C15 4.4 18 4 21 4.4v13.8c-3-.4-6 0-8.2 1.6z","Écriture","Writing","Escritura"],
+science:["#0F7F6E","M8.500 2.500h7v2h-1.200v5l5.500 9.300a1.800 1.800 0 0 1-1.600 2.700H5.800a1.800 1.800 0 0 1-1.600-2.700l5.500-9.300v-5H8.500zM11.500 4.500v5.600L9 14.500h6l-2.500-4.400V4.500z","Science et médecine","Science and medicine","Ciencia y medicina"],
+bateau:["#1F6FA8","M11 2h1.800v2l6 8H12.800v2H21l-2.500 5.500c-1 0-1.700-.8-2.200-.8-.8 0-1.300 1.300-2.800 1.300s-1.700-1.300-2.700-1.300S9.500 20 8 20s-1.700-1.300-2.500-1.300L3 14h8v-2H5z","Mer","Sea","Mar"],
+avion:["#2B7BB9","M10.300 3.500c0-1 .7-2 1.700-2s1.700 1 1.700 2v5l8 5v2.200l-8-2.400v4.600l2.300 1.800v1.800L12 20.400l-4 1.100v-1.800l2.300-1.800v-4.600l-8 2.400v-2.200l8-5z","Aviation et espace","Aviation and space","Aviación y espacio"],
+voyage:["#C2621B","M8.500 3h7v3.500H20v13.800H4V6.500h4.500zM10.300 4.800v1.700h3.400V4.800zM6.500 9v8.800h1.700V9zM15.800 9v8.800h1.700V9z","Voyage ou exil","Travel or exile","Viaje o exilio"],
+etat:["#33568A","M12 2.500L22 8v2H2V8zM4.500 11.500H7v6H4.500zM10.700 11.500h2.600v6h-2.600zM17 11.500h2.500v6H17zM3 18.800h18v2.700H3z","Politique","Politics","Política"],
+batir:["#7A6A3A","M3 21V9h4V3h10v7h4v11h-7.500v-4h-3v4zM9.500 5.500v2h1.800v-2zM12.800 5.500v2h1.800v-2zM9.500 9.500v2h1.800v-2zM12.800 9.500v2h1.800v-2zM9.500 13.500v2h1.800v-2zM12.800 13.500v2h1.800v-2zM17.500 13v2H19v-2zM5 13v2h1.500v-2z","Construction","Building","Construcción"],
+maison:["#4C8C4A","M12 3l10 8.500-1.300 1.500L19 11.600V21h-5v-6h-4v6H5v-9.400L3.300 13 2 11.500z","Lieu de vie","Home","Hogar"],
+travail:["#8C5A3C","M9 3.500h6V7h6v5.500H3V7h6zM10.800 5.300V7h2.400V5.300zM3 14h7.500v1.800h3V14H21v6.500H3z","Travail","Work","Trabajo"],
+plante:["#8A7D00","M20.5 3.5C11 3 4.5 7 4.5 13.5c0 1.6.4 3 1.1 4.1L3 20.3l1.6 1.4 2.6-2.8c1.1.6 2.4 1 3.8 1C17.500 19.900 21 13.500 20.500 3.500zM16.500 8c-3 2-6 4.900-8.200 8.300l-1.300-1.200C9.300 11.900 12.700 9.300 16.500 8z","Plante","Plant","Planta"],
+point:["#1D3F87","M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z","Étape","Stop","Etapa"]
+};

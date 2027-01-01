@@ -81,6 +81,8 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 .lead{font:italic 1.14rem/1.55 var(--serif);margin:18px 0 0;padding-left:14px;border-left:3px solid var(--accent-2)}
 .f-main h2{font:700 1.42rem/1.25 var(--serif);margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .f-main p{margin:0 0 12px;white-space:pre-line}
+.slogo{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;color:#fff}.slogo svg{width:18px;height:18px;display:block}
+.f-main h2.et,.f-main h2.bio{display:flex;align-items:center;justify-content:flex-start!important;gap:10px}.f-main h2.et>button,.f-main h2.bio>button{margin-left:auto}
 .f-main h2.et{font-size:1.16rem;margin:24px 0 8px;padding-bottom:4px}
 .f-main blockquote{margin:12px 0 0;border-left:3px solid var(--accent-2);padding:4px 0 4px 14px;font:italic 1.1rem/1.5 var(--serif)}
 .note{font-size:.86rem;color:var(--muted)}
@@ -251,6 +253,7 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 <script src="prix.js"></script>
 <script src="musiciens.js"></script>
 <script src="bios.js"></script>
+<script src="etapes.js"></script>
 <script src="oeuvres.js"></script>
 <script src="acteurs.js"></script>
 <script src="liens.js"></script>
@@ -467,12 +470,15 @@ function viewWork(w){const d=w.d,cat=w.cat,pics=cat==='cinema'&&(window.wkFilmPh
 /* Vidéo YouTube : l'affiche d'abord, puis la lecture sur place, sans quitter la fiche. */
 function ytHTML(b){if(!/^[\w-]{11}$/.test(b.v))return '';
   return '<figure class="yt"><div class="yt-f"><button type="button" data-yt="'+b.v+'" aria-label="'+esc(T('Lire la vidéo :')+' '+(b.x||''))+'"><img src="https://i.ytimg.com/vi/'+b.v+'/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#4A3426"/><path d="M29 23l21 13-21 13z" fill="#FAF6EF"/></svg></button></div>'+(b.x?'<figcaption>'+esc(b.x)+'</figcaption>':'')+'</figure>'}
+/* Logo de couleur devant chaque étape d'une biographie, le même que sur la carte de Géopolitis (etapes.js). */
+function stepLogo(k){const s=(window.wkSteps||{})[k];if(!s)return '';const n=esc(s[{en:3,es:4}[window.wkLang]||2]);
+  return '<i class="slogo" style="background:'+s[0]+'" role="img" aria-label="'+n+'" title="'+n+'"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+s[1]+'"/></svg></i>'}
 function blocksHTML(blocks){let body='';
   let two=false;
   for(const b of blocks||[]){
     if(b.t==='img'){if(b.nx){two=true;body+='<div class="duo">'}body+='<figure class="fig"><img src="'+esc(b.v)+'" alt="'+esc(b.cap||'')+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.hidden=true">'+(b.cap?'<figcaption>'+esc(b.cap)+'</figcaption>':'')+'</figure>';if(two&&!b.nx){two=false;body+='</div>'}continue}
     if(b.t==='ln'&&b.k==='yt'){body+=ytHTML(b);continue}
-    if(b.t==='h')body+=(b.et?'<h2 class="et" data-et="'+b.et+'">':'<h2>')+esc(b.x)+'</h2>';
+    if(b.t==='h')body+=(b.et?'<h2 class="et" data-et="'+b.et+'">':b.sg?'<h2 class="bio">':'<h2>')+stepLogo(b.sg)+esc(b.x)+'</h2>';
     else if(b.t==='p')body+='<p>'+runs(b)+'</p>';
     else if(b.t==='ln'){const href=b.k==='art'?'#'+b.v:b.v,ext=b.k!=='art';body+='<div class="ilinks"><a href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(b.x||b.v)+(ext?' ↗':'')+'</a></div>'}}
   return body.replace(/<\/div><div class="ilinks">/g,'')}
