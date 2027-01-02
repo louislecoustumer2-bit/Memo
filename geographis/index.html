@@ -293,8 +293,11 @@ a.it{color:inherit;text-decoration:none}.it.lk{align-items:flex-start}.it.lk .th
 <script>/* Même langue que Wikipedis ; ses textes ne sont chargés que si elle n'est pas le français. */
 (()=>{let l='';try{l=localStorage.getItem('wikipedis-langue')||''}catch(e){}if(l==='en'||l==='es'){window.geoLang=l;document.write('<script src="textes-'+l+'.js"><\/script><script src="../wikipedis/liens-'+l+'.js"><\/script>')}})();</script>
 <script src="donnees.js"></script>
+<script src="philosophie.js"></script>
 <script src="../wikipedis/liens.js"></script>
 <script src="../polatouche.js"></script>
+<script>/* Arrivée depuis une carte de Memoris : le moteur qui reconnaît les fiches citées dans la question. */
+if(location.hash.startsWith('#carte?'))document.write('<script src="../wikipedis/questions-regles.js"><\/script><script src="../wikipedis/questions.js"><\/script>')</script>
 <script src="../carte-liens.js"></script>
 <script src="carte.js"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});</script>

@@ -30,9 +30,10 @@
   const matches=[],surnames=[];
   for(const r of rows){
     const t=norm(r.t);
-    if(t===key||bare(t)===subject)matches.push({...r,exact:t===key});
+    const also=(window.geoAlias?.[r.id]||[]).some(x=>bare(norm(x))===subject);
+    if(t===key||bare(t)===subject||also)matches.push({...r,exact:t===key});
     else if(['person','artiste','ecrivain','musicien'].includes(r.k)&&subject.length>=5&&
-      !subject.includes(' ')&&t.endsWith(' '+subject))surnames.push(r);
+      !subject.includes(' ')&&t.endsWith(' '+subject)&&(!window.geoRegles?.[r.id]||window.geoRegles[r.id].some(x=>norm(x)===subject)))surnames.push(r);
   }
   if(G){
     const country=Object.keys(G.pays).filter(code=>bare(norm(G.pays[code][0]))===subject);
@@ -57,5 +58,29 @@
   if(!matches.length&&surnames.length===1)return canonical(surnames[0].id);
   if(!matches.length&&['napoleon','napoleon ier','napoleon 1er'].includes(subject)&&rows.some(r=>r.id==='hist-napoleon'))
     return canonical('hist-napoleon');
+  /* Une phrase, ou un nom sans point sur la carte : la fiche citée dans la réponse, sinon dans la question (moteur de wikipedis/questions.js). */
+  if(G&&!matches.length){
+    const hit=cited();
+    if(hit)return canonical(hit);
+  }
   window.memoSearch=q;
+  function cited(){
+    const M=window.wkMatch;
+    if(!M)return '';
+    const W={wkPersons:{},wkEvents:{},wkInventions:{},wkAnimals:{},wkPlaces:{},wkDishes:{},wkCustoms:{},wkEmpires:{},wkIndex:[]};
+    const db=[[/^(?:hist|pers|philo)-/,'wkPersons'],[/^ev-/,'wkEvents'],[/^inv-/,'wkInventions'],[/^(?:an|pl)-/,'wkAnimals'],[/^lieu-/,'wkPlaces'],
+      [/^plat-/,'wkDishes'],[/^(?:dan|tra)-/,'wkCustoms'],[/^emp-/,'wkEmpires']];
+    for(const [id,,t,s] of G.articles){
+      if(/^[lpc]\d+$/.test(id)){W.wkIndex.push([id,t,String(s||'').split(' · ')[0],window.geoAlias?.[id]]);continue}
+      const k=db.find(x=>x[0].test(id));
+      if(k)W[k[1]][id]={title:t,name:t,regle:window.geoRegles?.[id]};
+    }
+    const known=new Set(rows.map(r=>r.id)),engine=M.build(W,window.wkQRules||{});
+    const ask=params.get('ctx')||params.get('question')||'';
+    const inA=[...M.match(engine,{q:'',a:q}).keys()],all=[...M.match(engine,{id:params.get('carte')||'',q:ask,a:q}).keys()];
+    /* Un livre est placé dans la ville de son auteur : la personne, quand elle est citée aussi, passe devant. */
+    const list=[...new Set([...all.filter(x=>inA.includes(x)),...all,params.get('recto')])].filter(x=>known.has(x));
+    const book=list[0]&&/^l\d/.test(list[0]),by=book&&list.find(x=>/^(?:hist|pers|philo)-/.test(x));
+    return by||list[0]||'';
+  }
 })();

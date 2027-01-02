@@ -29,6 +29,8 @@ function build(W,R){
   const last=new Map();
   for(const [id,x] of Object.entries(W.wkPersons||{})){const w=words(title(x));const l=w.at(-1);if(w.length>1&&l){if(!last.has(l[0]))last.set(l[0],[]);last.get(l[0]).push(id)}}
   for(const [id,x] of Object.entries(W.wkPersons||{})){if(own[id])continue;
+    /* Fiches de philosophie.js : leurs règles sont écrites avec elles. */
+    if(x.regle){for(const t of x.regle){const r=rule(t,'n');if(r){if(r.w.length===1)r.k='m';add(id,r)}}continue}
     for(const n of new Set([title(x),x.name,...(x.makers||[])])){if(!n)continue;const w=words(n.replace(/\s*\(.*$/,''));if(!w.length)continue;
       if(w.length===1){add(id,rule(n,'m'));continue}
       add(id,rule(n.replace(/\s*\(.*$/,''),'n'));
@@ -36,9 +38,9 @@ function build(W,R){
         const r=rule(n.match(/[\p{L}\p{M}\p{N}]+$/u)?.[0]||l[0],'s');if(r){r.first=w.slice(0,-1).map(y=>y[0]);add(id,r)}}}}
   /* Œuvres : un titre court ou banal demande l'auteur, ou le titre en réponse avec le bon genre de question. */
   const same=new Map();for(const [id,t] of W.wkIndex||[]){const k=words(bare(t)).map(y=>y[0]).join(' ');same.set(k,(same.get(k)||0)+1)}
-  for(const [id,t,maker] of W.wkIndex||[]){if(own[id])continue;const mk=String(maker||'').split(/\s*(?:,|&|\set\s)\s*/).map(n=>words(n).at(-1)?.[0]).filter(y=>y&&y.length>2);
+  for(const [id,t,maker,also] of W.wkIndex||[]){if(own[id])continue;const mk=String(maker||'').split(/\s*(?:,|&|\set\s)\s*/).map(n=>words(n).at(-1)?.[0]).filter(y=>y&&y.length>2);
     const kind=new RegExp('(?:^| )(?:'+({c:FILM,l:BOOK,p:ART_})[id[0]]+')');
-    for(const n of [t]){const w=words(bare(n.replace(/\s*\([^()]*\)\s*$/,'')));if(!w.length)continue;const k=w.map(y=>y[0]).join(' ');
+    for(const n of new Set([t,...(also||[])])){const w=words(bare(n.replace(/\s*\([^()]*\)\s*$/,'')));if(!w.length)continue;const k=w.map(y=>y[0]).join(' ');
       const big=w.filter(y=>y[0].length>3).length;const r=rule(bare(n.replace(/\s*\([^()]*\)\s*$/,'')),'o');if(!r)continue;
       r.mk=mk;r.kind=kind;r.weak=big<2||k.length<11||same.get(k)>1||id==='p433';r.twin=same.get(k)>1;r.art=/^(?:Le |La |Les |L[’'])/.test(n)?fold(n.split(/[ ’']/)[0]):'';r.cat=id[0];r.c=r.c.map((c,i)=>i===0);add(id,r)}}
   /* Dates et empires : titre, et ce qui précède la virgule s'il y a au moins deux mots. */
@@ -87,14 +89,15 @@ return {build,match,words,fold};
    navigateur (IndexedDB « wikipedis-questions ») : ensuite, seules les cartes changées sont relues. Rien ne s'affiche sans connexion. */
 window.wkQuestions=(()=>{
 'use strict';
+if(window.geoData)return null;/* Géopolitis n'utilise que le moteur. */
 const AUTH=['sb-hybxysgsfdrcslooyynk-auth-token','languis-sb-auth-v1','artis-sb-auth-v1'],STAR='pemm9hyijh2q',FIRST=10;
 const LG=window.wkLang||'fr',W={fr:{h:'Questions',all:'Voir toutes les questions',pic:'Quelle est cette œuvre ?'},en:{h:'Questions',all:'See all questions',pic:'What is this artwork?'},es:{h:'Preguntas',all:'Ver todas las preguntas',pic:'¿Qué obra es esta?'}}[LG];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Les titres français, gardés avant que langue.js ne les traduise. */
 const DBS=['wkPersons','wkEvents','wkInventions','wkAnimals','wkPlaces','wkDishes','wkCustoms','wkEmpires'];
-const SN={wkIndex:(window.wkIndex||[]).map(x=>x.slice(0,3))};let size=SN.wkIndex.length;
-for(const k of DBS){const o=SN[k]={};for(const id in window[k]||{}){const x=window[k][id];o[id]={title:x.title,name:x.name,makers:x.makers,sci:x.sci};size++}}
-const VER=(window.wkQRules||{}).v+'.'+size;
+const SN={wkIndex:(window.wkIndex||[]).map(x=>x.slice(0,4))};window.wkFrench=SN;let size=SN.wkIndex.length;
+for(const k of DBS){const o=SN[k]={};for(const id in window[k]||{}){const x=window[k][id];o[id]={title:x.title,name:x.name,makers:x.makers,sci:x.sci,regle:x.regle};size++}}
+const VER=(window.wkQRules||{}).v+'.2.'+size;
 let S=null,sb=null,user=null,cur='',idx=null,M=null;/* S = {uid,v,last,decks,c:{carte:{d,q,a,i,j,m:[fiches]}}} */
 
 /* ----- Rangement : IndexedDB peut ne jamais répondre sur certains iPhone, chaque demande a un délai. */

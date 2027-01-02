@@ -1,0 +1,200 @@
+@francis-bacon|Francis Bacon|Savoir, c’est pouvoir|Philosophe et homme d’État anglais|1561|1626|1561–1626|Londres|GBR|Francis Bacon (philosophe)|Francis Bacon (philosophe)
+B Fils d’un garde des sceaux, Bacon devient grand chancelier d’Angleterre. En 1621, il avoue avoir reçu des cadeaux de plaideurs et perd ses charges. Il consacre ses dernières années à la science.
+I **L’induction.** Il faut partir des faits, les comparer, puis monter peu à peu vers les lois, au lieu de déduire à partir d’idées toutes faites. **Les idoles.** Quatre sortes d’illusions nous trompent : celles de l’espèce, de l’individu, du langage et des systèmes.
+R Son « Novum organum » (1620) fait de lui le héraut de la science expérimentale. « La Nouvelle Atlantide » imagine un institut de recherche, et inspire la Royal Society.
+A Il serait mort d’un refroidissement pris en bourrant une poule de neige, pour voir si le froid conserve la viande. Un peintre irlandais du XXe siècle porte exactement le même nom.
+@hobbes|Thomas Hobbes|L’homme est un loup pour l’homme|Philosophe anglais|1588|1679|1588–1679|Malmesbury|GBR|Thomas Hobbes|
+B Fils d’un pasteur, Hobbes est précepteur d’une grande famille et voyage en Europe, où il rencontre Galilée. Fuyant la guerre civile anglaise, il passe onze ans à Paris et y écrit le « Léviathan » (1651). Il meurt à quatre-vingt-onze ans.
+I **L’état de nature.** Sans pouvoir commun, c’est la guerre de chacun contre chacun, et la vie est « solitaire, misérable, dangereuse, animale et brève ». **Le contrat.** Par peur de la mort, chacun cède son droit à un souverain, qui garantit la paix.
+R Il fonde la politique moderne : l’État n’est plus voulu par Dieu, mais fabriqué par les hommes. Locke et Rousseau lui répondront.
+A Sa mère accoucha en apprenant l’arrivée de l’Invincible Armada : « Elle mit au monde des jumeaux, moi et la peur. » Le tigre en peluche de la bande dessinée « Calvin et Hobbes » lui doit son nom.
+@grotius|Hugo Grotius|Un droit même pour la guerre|Juriste et philosophe néerlandais|1583|1645|1583–1645|Delft|NLD|Hugo Grotius|Hugo de Groot
+B Enfant prodige, Grotius entre à l’université à onze ans. Henri IV l’appelle « le miracle de Hollande ». Pris dans une querelle religieuse, il est condamné en 1619 à la prison à vie, s’évade et se réfugie à Paris.
+I **Le droit naturel.** Il s’impose à tous les peuples, et vaudrait même si Dieu n’existait pas. **La guerre a des règles.** Elle doit avoir une cause juste et épargner les innocents. **La mer est libre.** Nul État ne peut se l’approprier.
+R « Le Droit de la guerre et de la paix » (1625) fait de lui l’un des pères du droit international.
+A Il s’évada du château de Loevestein caché dans un coffre à livres, sur une idée de sa femme.
+@gassendi|Pierre Gassendi|Épicure réconcilié avec l’Église|Prêtre, philosophe et astronome français|1592|1655|1592–1655|Champtercier, près de Digne|FRA|Pierre Gassendi|
+B Prêtre provençal, Gassendi enseigne les mathématiques au Collège royal. En 1631, il est le premier à observer le passage de Mercure devant le Soleil, prédit par Kepler.
+I **Un atomisme chrétien.** Le monde est fait d’atomes et de vide, mais c’est Dieu qui les a créés. **Contre Descartes.** Nos idées viennent des sens, et le « je pense » ne prouve pas que l’âme soit sans matière.
+R Il réhabilite Épicure et prépare l’empirisme de Locke. Cyrano de Bergerac fut de ses proches, et la tradition y ajoute Molière.
+A Dans leurs échanges, il appelait ironiquement Descartes « ô Esprit ! » ; l’autre répondait « ô Chair ! ».
+@malebranche|Nicolas Malebranche|Voir toutes choses en Dieu|Prêtre et philosophe français|1638|1715|1638–1715|Paris|FRA|Nicolas Malebranche|
+B De santé fragile, Malebranche entre à l’Oratoire. En 1664, il ouvre par hasard un traité de Descartes : son cœur bat si fort qu’il doit interrompre sa lecture. Il consacre dix ans à l’étudier.
+I **L’occasionalisme.** L’âme ne peut pas mouvoir le corps, ni une bille en pousser une autre : ces événements ne sont que des occasions, et seul Dieu agit. **La vision en Dieu.** Nos idées ne viennent pas des choses, mais de la raison divine, où nous les contemplons.
+R « De la recherche de la vérité » (1674-1675) lui vaut une gloire européenne. Leibniz, Berkeley et Hume l’ont discuté.
+A Il définissait l’attention comme « la prière naturelle de l’âme ».
+@la-rochefoucauld|François de La Rochefoucauld|Nos vertus sont des vices déguisés|Moraliste français|1613|1680|1613–1680|Paris|FRA|François de La Rochefoucauld (1613-1680)|La Rochefoucauld
+B Grand seigneur, La Rochefoucauld complote contre Richelieu et se bat pendant la Fronde, où une blessure au visage manque de le rendre aveugle. Déçu de l’action, il fréquente les salons, et devient l’ami intime de Madame de La Fayette.
+I **L’amour-propre.** Sous nos belles actions se cache presque toujours l’intérêt. « L’hypocrisie est un hommage que le vice rend à la vertu. »
+R Ses « Maximes » (1665) ont porté à la perfection l’art de la phrase courte. Nietzsche le range parmi ses maîtres en psychologie.
+A La maxime naît alors comme un jeu de société : chez Madame de Sablé, on proposait une sentence, et chacun la polissait.
+@la-bruyere|Jean de La Bruyère|Le peintre des caractères|Moraliste français|1645|1696|1645–1696|Paris|FRA|Jean de La Bruyère|Jean de la Bruyère
+B Bourgeois parisien, La Bruyère devient précepteur du petit-fils du Grand Condé. À Chantilly et à Versailles, il observe en silence des courtisans qui le méprisent, et prend des notes.
+I **Les hommes sous le masque.** Son unique livre, « Les Caractères » (1688), mêle maximes et portraits : le riche Giton, le pauvre Phédon, le distrait Ménalque. Il y dénonce l’argent roi, la comédie de la cour et la misère des paysans.
+R Son livre connaît neuf éditions en huit ans. Chacun y cherchait ses voisins, et des « clés » circulaient pour reconnaître les modèles.
+A Il commence par l’une des premières phrases les plus célèbres de la littérature : « Tout est dit, et l’on vient trop tard. »
+@bayle|Pierre Bayle|Une société d’athées peut être honnête|Philosophe et écrivain français|1647|1706|1647–1706|Le Carla, aujourd’hui Carla-Bayle|FRA|Pierre Bayle|
+B Fils d’un pasteur de l’Ariège, Bayle se convertit un temps au catholicisme, puis revient au protestantisme, ce qui l’oblige à fuir la France. Il enseigne à Rotterdam. Son frère meurt en prison pour sa foi.
+I **La tolérance.** Forcer les consciences est un crime, et même la conscience qui se trompe a droit au respect. **Morale sans religion.** Un athée peut être vertueux, un croyant criminel.
+R Son « Dictionnaire historique et critique » (1697), dont les notes sont plus audacieuses que les articles, a été l’arsenal des Lumières.
+A Dans les bibliothèques privées du XVIIIe siècle, son énorme dictionnaire était l’un des livres les plus répandus.
+@berkeley|George Berkeley|Être, c’est être perçu|Évêque et philosophe irlandais|1685|1753|1685–1753|Comté de Kilkenny|IRL|George Berkeley|
+B Né en Irlande, Berkeley publie ses grandes œuvres avant trente ans. Il part en Amérique fonder un collège aux Bermudes, mais l’argent promis n’arrive jamais. Il devient évêque de Cloyne.
+I **L’immatérialisme.** Une pomme, c’est une couleur, une odeur, un goût : ôtez ces perceptions, que reste-t-il ? La « matière » est un mot vide. « Être, c’est être perçu, ou percevoir. » Les choses continuent d’exister quand nous fermons les yeux, car Dieu les voit toujours.
+R Hume et Kant partent de lui. L’université de Californie, à Berkeley, porte son nom.
+A L’écrivain Samuel Johnson crut le réfuter en donnant un coup de pied dans une grosse pierre : « Voilà ma réfutation ! »
+@hume|David Hume|Le soleil se lèvera-t-il demain ?|Philosophe et historien écossais|1711|1776|1711–1776|Édimbourg|GBR|David Hume|
+B À vingt-six ans, Hume achève en France, à La Flèche, son « Traité de la nature humaine ». Le livre, dit-il, « tomba mort-né de la presse ». Il gagne la gloire par ses essais et son histoire de l’Angleterre. Réputé athée, il n’obtient jamais de chaire.
+I **La cause est une habitude.** Nous voyons une bille suivre le choc d’une autre, jamais un lien nécessaire. Cent levers de soleil ne prouvent pas le suivant. **La raison, esclave des passions.** Nos jugements moraux naissent du sentiment.
+R Kant dira qu’il l’a réveillé de son « sommeil dogmatique ». Son ami Adam Smith lui doit beaucoup.
+A Il accueillit Rousseau en Angleterre ; celui-ci, persuadé d’un complot, rompit avec éclat. À Paris, on surnommait Hume « le bon David ».
+@vico|Giambattista Vico|L’histoire a ses lois|Philosophe italien|1668|1744|1668–1744|Naples|ITA|Giambattista Vico|
+B Fils d’un petit libraire de Naples, Vico enseigne la rhétorique, mal payé, dans l’ombre. Il doit vendre une bague pour publier « La Science nouvelle » (1725).
+I **Le vrai est le fait.** On ne connaît bien que ce que l’on a fabriqué : nous comprenons donc mieux l’histoire, œuvre des hommes, que la nature, œuvre de Dieu. **Les trois âges.** Chaque peuple passe par l’âge des dieux, des héros, puis des hommes, avant de retomber et de recommencer.
+R Ignoré de son vivant, il est découvert par Michelet. Il annonce les sciences humaines.
+A Enfant, il tomba d’une échelle la tête la première. Le médecin prédit qu’il mourrait ou serait idiot ; il en garda, écrit-il, un tempérament mélancolique.
+@mandeville|Bernard Mandeville|Les vices privés font le bien public|Médecin et philosophe anglo-néerlandais|1670|1733|1670–1733|Rotterdam|NLD|Bernard Mandeville|Bernard de Mandeville
+B Médecin né aux Pays-Bas, Mandeville s’établit à Londres. Son poème satirique de 1705, devenu « La Fable des abeilles », est poursuivi devant un tribunal en 1723.
+I **La ruche prospère.** Des abeilles avides, vaniteuses et dépensières font vivre une ruche florissante. Un jour, elles deviennent honnêtes : plus de luxe, plus de métiers, et la ruche se vide. L’égoïsme et la vanité font tourner la société.
+R Il scandalise l’Europe et prépare Adam Smith, qui le critique tout en lui empruntant. Voltaire, Rousseau et Keynes l’ont discuté.
+A Ses ennemis jouèrent sur son nom : « Man-devil », l’homme-diable.
+@la-mettrie|Julien Offray de La Mettrie|L’homme est une machine|Médecin et philosophe français|1709|1751|1709–1751|Saint-Malo|FRA|Julien Offray de La Mettrie|La Mettrie
+B Médecin militaire né à Saint-Malo, La Mettrie remarque, pendant une fièvre, que ses pensées dépendent de l’état de son corps. Ses livres sont brûlés en France ; il doit même fuir la Hollande. Frédéric II l’accueille à Berlin.
+I **Le matérialisme.** Il n’y a pas d’âme séparée : l’homme est une machine qui remonte elle-même ses ressorts. Entre l’animal et nous, la différence n’est que de degré. Le remords est inutile, le plaisir légitime.
+R Il va si loin que les autres philosophes des Lumières prennent leurs distances.
+A Il mourut à quarante et un ans, dit-on, d’une indigestion de pâté aux truffes ; ses adversaires y virent la punition de sa philosophie.
+@helvetius|Claude-Adrien Helvétius|L’éducation peut tout|Philosophe français|1715|1771|1715–1771|Paris|FRA|Claude-Adrien Helvétius|Helvétius
+B Fermier général à vingt-trois ans, donc très riche, Helvétius quitte sa charge pour philosopher. Son livre « De l’esprit » (1758) est condamné par le pape, le parlement et la Sorbonne, puis brûlé. Il doit se rétracter.
+I **L’intérêt.** Nos actes visent le plaisir et fuient la douleur ; de bonnes lois doivent donc accorder l’intérêt de chacun et celui de tous. **L’égalité des esprits.** À la naissance, nous nous valons ; l’éducation fait la différence.
+R Il inspire Bentham et les premiers socialistes.
+A Le salon de sa femme, à Auteuil, survécut à sa mort : Benjamin Franklin, veuf, la demanda en mariage. Elle refusa.
+@d-holbach|Paul-Henri Thiry d’Holbach|L’athée le plus franc des Lumières|Philosophe et savant français d’origine allemande|1723|1789|1723–1789|Edesheim, dans le Palatinat|DEU|Paul Henri Thiry d'Holbach|D'Holbach;Baron d'Holbach;Paul Henri Thiry d'Holbach
+B Baron fortuné, d’Holbach reçoit deux fois par semaine, à Paris, Diderot, Hume et tous les esprits libres d’Europe. Il donne des centaines d’articles de chimie à l’« Encyclopédie ».
+I **Une nature sans Dieu.** L’univers n’est que matière et mouvement, soumis à des lois nécessaires. L’ignorance et la peur ont créé les dieux, et les prêtres en profitent. La morale n’a besoin que de l’homme, être sensible et sociable.
+R Le « Système de la nature » (1770) effraie jusqu’à Voltaire et Frédéric II. Il paraît sous le nom d’un mort, et son auteur reste un secret bien gardé.
+A À sa table, Hume dit un jour n’avoir jamais vu d’athée. Nous sommes dix-huit, lui répondit le baron : quinze le sont, et les trois autres ne savent qu’en penser.
+@condillac|Étienne Bonnot de Condillac|La statue qui apprend à sentir|Philosophe français|1714|1780|1714–1780|Grenoble|FRA|Étienne Bonnot de Condillac|Condillac
+B Abbé sans vocation, ami de Rousseau et de Diderot, Condillac introduit Locke en France. Il est neuf ans précepteur du prince de Parme, puis se retire dans son château près de Beaugency.
+I **Le sensualisme.** Imaginons une statue de marbre à qui l’on donne l’odorat : elle devient odeur de rose. Ajoutez la mémoire, la comparaison, le toucher, et toute la pensée naît des sensations. **Le langage.** Penser, c’est parler avec ordre : « une science bien traitée n’est qu’une langue bien faite ».
+R Lavoisier s’en réclame pour réformer le vocabulaire de la chimie.
+A Enfant, il voyait si mal et parlait si peu qu’on le croyait borné.
+@d-alembert|Jean Le Rond d’Alembert|Le géomètre de l’Encyclopédie|Mathématicien et philosophe français|1717|1783|1717–1783|Paris|FRA|Jean Le Rond D'Alembert|D'Alembert;Jean le Rond d'Alembert
+B Enfant abandonné sur les marches de l’église Saint-Jean-le-Rond, à Paris, d’où son prénom, il est le fils naturel de Madame de Tencin. À vingt-trois ans, il entre à l’Académie des sciences. Avec Diderot, il dirige l’« Encyclopédie » jusqu’en 1758.
+I **L’arbre des connaissances.** Dans le « Discours préliminaire » de 1751, il classe tous les savoirs selon trois facultés : mémoire, raison, imagination. Il y fait l’éloge de Bacon, de Newton et de Locke.
+R En physique, un principe de dynamique porte son nom. Il est aussi l’une des grandes voix des Lumières.
+A Il resta fidèle à la vitrière qui l’avait élevé, et vécut chez elle jusqu’à quarante-huit ans.
+@beccaria|Cesare Beccaria|Contre la torture et la peine de mort|Juriste et philosophe italien|1738|1794|1738–1794|Milan|ITA|Cesare Beccaria|
+B Jeune marquis milanais timide, Beccaria est poussé par ses amis à écrire sur la justice. « Des délits et des peines » paraît sans nom d’auteur en 1764. Il a vingt-six ans. Le livre fait le tour de l’Europe.
+I **La juste mesure.** Une peine doit être utile, prompte, proportionnée et la même pour tous. Mieux vaut un châtiment certain que cruel. **La peine de mort est absurde.** L’État ne peut interdire le meurtre en tuant.
+R Voltaire le commente. La Toscane abolit la peine capitale en 1786, sous son influence. Il est à la source du droit pénal moderne.
+A Invité à Paris en héros, il eut si vite le mal du pays qu’il abrégea son séjour. Sa fille Giulia fut la mère de l’écrivain Alessandro Manzoni.
+@burke|Edmund Burke|Le père du conservatisme|Philosophe et homme politique irlandais|1729|1797|1729–1797|Dublin|IRL|Edmund Burke|
+B Né à Dublin, Burke siège près de trente ans à la Chambre des communes. Il défend les colons d’Amérique et attaque les abus de la Compagnie des Indes. En 1790, il surprend ses amis en condamnant la Révolution française.
+I **La société est un contrat entre les générations.** Elle unit les vivants, les morts et ceux qui vont naître. On peut réformer, jamais faire table rase. **Le sublime.** Il naît de la terreur vécue à distance.
+R Ses « Réflexions sur la Révolution de France », qui prédisent la violence et l’arrivée d’un général au pouvoir, fondent le conservatisme moderne.
+A Il y écrit son regret de n’avoir vu dix mille épées sortir du fourreau pour venger Marie-Antoinette : « Le temps de la chevalerie est passé. »
+@thomas-paine|Thomas Paine|L’écrivain de deux révolutions|Philosophe et révolutionnaire anglo-américain|1737|1809|1737–1809|Thetford, en Angleterre|GBR|Thomas Paine|
+B Fabricant de corsets ruiné, Paine débarque en Amérique en 1774, recommandé par Franklin. Son pamphlet « Le Sens commun » (1776) convertit les colons à l’indépendance. Élu à la Convention en France, il vote contre la mort du roi, et est emprisonné sous la Terreur.
+I **Les droits de l’homme.** Ils appartiennent à chaque génération, et non aux morts. La monarchie héréditaire est aussi absurde qu’un mathématicien héréditaire. Il propose des pensions de retraite et des aides aux familles.
+R Il a mis la philosophie politique dans la langue de tous.
+A Il échappa à la guillotine par chance : la marque fut tracée sur la face intérieure de sa porte, restée ouverte, et disparut quand on la ferma.
+@wollstonecraft|Mary Wollstonecraft|Les droits de la femme|Philosophe et écrivaine anglaise|1759|1797|1759–1797|Londres|GBR|Mary Wollstonecraft|
+B Fille d’un père violent, Mary Wollstonecraft gagne sa vie comme gouvernante, puis par sa plume. Elle vit à Paris pendant la Révolution. Elle épouse le philosophe William Godwin et meurt à trente-huit ans, onze jours après avoir mis au monde la future Mary Shelley.
+I **L’égalité par l’éducation.** Les femmes ne sont pas frivoles par nature : on les élève pour plaire. Donnez-leur la même instruction, et elles seront des citoyennes. « Je ne souhaite pas qu’elles aient du pouvoir sur les hommes, mais sur elles-mêmes. »
+R « Défense des droits de la femme » (1792) est l’un des textes fondateurs du féminisme.
+A Les mémoires trop sincères publiés par son mari firent scandale, et l’éclipsèrent pendant un siècle.
+@herder|Johann Gottfried Herder|Chaque peuple a sa voix|Philosophe et écrivain allemand|1744|1803|1744–1803|Mohrungen, aujourd’hui Morąg|POL|Johann Gottfried von Herder|Johann Gottfried von Herder
+B Élève de Kant à Königsberg, pasteur, Herder rencontre à Strasbourg le jeune Goethe, qu’il initie à Shakespeare et aux chants populaires. Goethe le fait venir à Weimar.
+I **La diversité des cultures.** Chaque peuple a son centre de bonheur en lui-même, et ne se juge pas à l’aune d’un autre. **La langue.** Elle n’est pas un simple outil : elle forme la pensée d’un peuple.
+R Il inspire le romantisme, l’étude du folklore et l’éveil des nations d’Europe centrale. On l’a aussi, à tort, enrôlé dans un nationalisme agressif qu’il rejetait.
+A Il a recueilli des chansons populaires de toute l’Europe, de la Laponie à l’Espagne.
+@bentham|Jeremy Bentham|Le plus grand bonheur du plus grand nombre|Philosophe et juriste anglais|1748|1832|1748–1832|Londres|GBR|Jeremy Bentham|
+B Enfant, Bentham lit le latin à trois ou quatre ans. Dégoûté par le droit anglais, il passe sa vie à vouloir le réformer. Il défend l’abolition de l’esclavage, les droits des femmes et la protection des animaux.
+I **L’utilitarisme.** Une action est bonne si elle augmente le bonheur de tous ceux qu’elle touche. On peut calculer les plaisirs : intensité, durée, certitude. **Le panoptique.** Il dessine une prison où un seul gardien peut voir tous les détenus sans être vu.
+R John Stuart Mill affine sa morale ; Foucault fait du panoptique l’image de nos sociétés de surveillance.
+A Il fit don de son corps. Son squelette habillé, l’« auto-icône », est toujours exposé à l’University College de Londres.
+@mill|John Stuart Mill|La liberté jusqu’à celle des autres|Philosophe et économiste anglais|1806|1873|1806–1873|Londres|GBR|John Stuart Mill|
+B Élevé par un père qui lui fait apprendre le grec à trois ans, Mill connaît une grave dépression à vingt ans ; la poésie le sauve. Il travaille à la Compagnie des Indes, puis devient député. Sa pensée doit beaucoup à sa femme, Harriet Taylor.
+I **Le principe de non-nuisance.** On ne peut contraindre quelqu’un que pour l’empêcher de nuire à autrui. **La qualité des plaisirs.** « Mieux vaut être Socrate insatisfait qu’un imbécile satisfait. » **L’égalité des sexes.**
+R « De la liberté » (1859) reste le grand manifeste libéral. En 1866, il présente au Parlement une pétition pour le vote des femmes.
+A Il repose à Avignon, près d’Harriet. Il y avait acheté une maison d’où il voyait sa tombe.
+@fichte|Johann Gottlieb Fichte|Le Moi se pose lui-même|Philosophe allemand|1762|1814|1762–1814|Rammenau, en Saxe|DEU|Johann Gottlieb Fichte|
+B Fils de tisserand, Fichte doit ses études à un baron qu’il avait ébloui, enfant, en lui répétant un sermon de mémoire. Son premier livre, paru sans nom, est pris pour une œuvre de Kant. Accusé d’athéisme, il perd sa chaire à Iéna.
+I **Le Moi.** La conscience n’est pas une chose, mais un acte : elle se pose elle-même, puis rencontre le monde comme un obstacle à vaincre. **La liberté.** Nous ne devenons libres que reconnus par d’autres.
+R Il ouvre l’idéalisme allemand. Ses « Discours à la nation allemande », prononcés à Berlin sous l’occupation française, ont marqué le nationalisme allemand.
+A Il mourut du typhus, attrapé auprès de sa femme, qui soignait les soldats blessés.
+@schelling|Friedrich Schelling|La nature est l’esprit visible|Philosophe allemand|1775|1854|1775–1854|Leonberg|DEU|Friedrich Wilhelm Joseph von Schelling|Friedrich Wilhelm Joseph von Schelling;Friedrich Wilhelm Joseph Schelling
+B À Tübingen, Schelling partage la chambre de Hegel et de Hölderlin. Professeur à Iéna à vingt-trois ans, il est le philosophe des romantiques. Dépassé par la gloire de Hegel, il publie peu ensuite.
+I **La philosophie de la nature.** La nature n’est pas une machine morte : elle est l’esprit encore endormi, et l’homme est le lieu où elle s’éveille. **L’art.** Il réunit ce que la pensée sépare.
+R En 1841, la Prusse l’appelle à Berlin pour combattre l’influence de Hegel. Dans la salle sont assis Kierkegaard, Engels et Bakounine.
+A Hegel se moqua de son absolu, « la nuit où toutes les vaches sont noires ». Leur amitié n’y survécut pas.
+@saint-simon-philosophe|Henri de Saint-Simon|Le prophète de l’industrie|Philosophe et économiste français|1760|1825|1760–1825|Paris|FRA|Claude-Henri de Rouvroy de Saint-Simon|Claude-Henri de Rouvroy de Saint-Simon;Comte de Saint-Simon
+B Parent du célèbre mémorialiste, le comte de Saint-Simon combat pour l’indépendance américaine, s’enrichit sous la Révolution, puis se ruine. Auguste Comte est son secrétaire pendant sept ans.
+I **Le pouvoir aux producteurs.** Si la France perdait ses princes et ses ministres, rien ne changerait ; si elle perdait ses savants, ses artisans et ses banquiers, elle serait un corps sans âme. La politique doit devenir la science de la production, au service des plus pauvres.
+R Ses disciples ont lancé des banques, des chemins de fer et rêvé le canal de Suez. Il inspire à la fois le socialisme et la technocratie.
+A Son valet avait ordre de le réveiller par ces mots : « Levez-vous, monsieur le comte, vous avez de grandes choses à faire. »
+@fourier-philosophe|Charles Fourier|Le rêveur des phalanstères|Philosophe français|1772|1837|1772–1837|Besançon|FRA|Charles Fourier|
+B Fils de marchand, Fourier déteste le commerce, où il gagne pourtant sa vie. Il vit seul, entouré de fleurs et de chats, et attend chaque jour à midi le mécène qui financera son projet. Personne ne vient.
+I **L’attraction passionnée.** Il ne faut pas réprimer nos passions, mais les combiner. Dans un phalanstère de mille six cents personnes, chacun change de tâche plusieurs fois par jour, et le travail devient un jeu. **Les femmes.** Le progrès d’une société se mesure à leur liberté.
+R Le Familistère de Godin, à Guise, et plusieurs communautés américaines s’en inspirent. Marx et Engels le critiquent et l’admirent ; André Breton lui dédie une ode.
+A Il prédisait que, dans le monde harmonieux, la mer aurait un goût de limonade.
+@joseph-de-maistre|Joseph de Maistre|L’ennemi de la Révolution|Philosophe et diplomate savoyard|1753|1821|1753–1821|Chambéry|FRA|Joseph de Maistre|
+B Magistrat de Chambéry, alors dans le royaume de Sardaigne, Maistre fuit l’invasion française de 1792. Il représente son roi pendant quatorze ans à Saint-Pétersbourg, presque sans argent.
+I **La contre-révolution.** La Révolution est un châtiment de Dieu. L’« homme » des droits de l’homme n’existe pas : « J’ai vu des Français, des Italiens, des Russes ; quant à l’homme, je ne l’ai rencontré de ma vie. » L’ordre repose sur l’autorité, le sacré et la crainte.
+R Il est une source majeure de la pensée réactionnaire. Baudelaire disait avoir appris de lui à raisonner.
+A Son frère Xavier, tout différent, a écrit le délicieux « Voyage autour de ma chambre ».
+@feuerbach|Ludwig Feuerbach|L’homme a créé Dieu à son image|Philosophe allemand|1804|1872|1804–1872|Landshut|DEU|Ludwig Feuerbach|Ludwig Feuerback
+B Élève de Hegel, Feuerbach ruine sa carrière universitaire par un livre anonyme contre l’immortalité de l’âme. Il vit à la campagne grâce à la petite fabrique de porcelaine de sa femme, qui finit par faire faillite.
+I **La religion est une projection.** L’homme place dans le ciel ses propres qualités, la raison, l’amour, la volonté, puis s’agenouille devant elles. C’est l’aliénation. Il faut reprendre ce qui nous appartient, et faire de l’homme un dieu pour l’homme.
+R « L’Essence du christianisme » (1841) bouleverse Marx et Engels, qui lui reprocheront ensuite d’oublier l’histoire et l’action.
+A On lui doit un jeu de mots allemand intraduisible : « Der Mensch ist, was er isst », l’homme est ce qu’il mange.
+@stirner|Max Stirner|Rien n’est au-dessus de moi|Philosophe allemand|1806|1856|1806–1856|Bayreuth|DEU|Max Stirner|Johann Kaspar Schmidt
+B De son vrai nom Johann Kaspar Schmidt, Stirner enseigne dans un pensionnat de jeunes filles à Berlin et fréquente un cercle d’hégéliens tapageurs. Après son unique grand livre, il ouvre une crémerie, fait faillite, connaît la prison pour dettes et meurt oublié d’une piqûre d’insecte infectée.
+I **L’Unique.** Dieu, l’État, l’Humanité, la Morale sont des fantômes auxquels nous nous sacrifions. Je ne dois rien à personne : « Je n’ai fondé ma cause sur rien. »
+R « L’Unique et sa propriété » (1844) irrite Marx, qui lui consacre des centaines de pages. Il inspire l’anarchisme individualiste.
+A On ne connaît son visage que par un croquis de mémoire, griffonné par Engels.
+@proudhon|Pierre-Joseph Proudhon|La propriété, c’est le vol|Philosophe et économiste français|1809|1865|1809–1865|Besançon|FRA|Pierre-Joseph Proudhon|
+B Fils d’un tonnelier et d’une cuisinière, Proudhon apprend le métier d’imprimeur. Député en 1848, il est emprisonné pour ses attaques contre Louis-Napoléon Bonaparte.
+I **Contre la rente.** La propriété qui permet de vivre du travail d’autrui est un vol ; la possession de ce que l’on utilise est légitime. **Le mutualisme.** Des travailleurs libres s’associent, échangent et se prêtent sans intérêt, sans État au-dessus d’eux.
+R Il est le premier à se dire « anarchiste » dans un sens positif. Il inspire le mouvement ouvrier français, les coopératives et le fédéralisme. Ses pages contre les femmes et les Juifs ternissent son héritage.
+A Il fut l’ami de Marx, puis sa cible : à sa « Philosophie de la misère », Marx répondit par « Misère de la philosophie ».
+@bakounine|Mikhaïl Bakounine|Ni Dieu ni maître|Philosophe et révolutionnaire russe|1814|1876|1814–1876|Priamoukhino|RUS|Mikhaïl Bakounine|
+B Noble russe et officier, Bakounine se jette dans toutes les insurrections d’Europe. Condamné à mort deux fois, livré au tsar, il passe des années en forteresse. Déporté en Sibérie, il s’évade en 1861 par le Japon et l’Amérique.
+I **L’anarchisme collectiviste.** L’État, même ouvrier, crée une nouvelle classe de maîtres. « Je ne suis vraiment libre que lorsque tous les êtres humains qui m’entourent sont également libres. »
+R Son duel avec Marx fait éclater la Première Internationale en 1872. Il marque l’anarchisme espagnol et italien.
+A Il prédit que le meilleur révolutionnaire, placé sur le trône de Russie, deviendrait en un an pire que le tsar.
+@kropotkine|Pierre Kropotkine|L’entraide contre la lutte|Géographe et philosophe anarchiste russe|1842|1921|1842–1921|Moscou|RUS|Pierre Kropotkine|
+B Prince et géographe, Kropotkine explore la Sibérie, puis rejoint les révolutionnaires. Il s’évade d’un hôpital-prison de Saint-Pétersbourg, connaît la prison en France, et vit trente ans en Angleterre. Il rentre en Russie en 1917, et se désole du pouvoir bolchevique.
+I **L’entraide.** Dans la nature, les espèces qui survivent le mieux sont souvent celles qui coopèrent. **Le communisme libertaire.** À chacun selon ses besoins, dans des communes libres et fédérées.
+R « L’Entr’aide » (1902) répond au darwinisme social et trouve un écho chez des biologistes d’aujourd’hui.
+A Son enterrement, en 1921, réunit une foule immense : ce fut la dernière grande manifestation anarchiste à Moscou.
+@lafargue|Paul Lafargue|Le droit à la paresse|Écrivain et militant socialiste français|1842|1911|1842–1911|Santiago de Cuba|CUB|Paul Lafargue|
+B Né à Cuba, Lafargue étudie la médecine et devient le gendre de Karl Marx en épousant sa fille Laura. Il fonde avec Jules Guesde le Parti ouvrier français et est élu député de Lille en 1891.
+I **Contre l’amour du travail.** La « folie » du travail ruine les corps et crée des marchandises invendues. Les machines devraient libérer les hommes : trois heures par jour suffiraient, et le reste serait donné à la fête et aux loisirs.
+R Il fait connaître le marxisme en France. Son pamphlet, « Le Droit à la paresse », écrit en partie en prison, n’a cessé d’être relu.
+A Marx, agacé par les raccourcis de ses gendres et des marxistes français, aurait lâché : « Ce qu’il y a de certain, c’est que moi, je ne suis pas marxiste. »
+@thoreau|Henry David Thoreau|Une cabane et la désobéissance|Philosophe et écrivain américain|1817|1862|1817–1862|Concord, dans le Massachusetts|USA|Henry David Thoreau|Henry Thoreau
+B Le 4 juillet 1845, Thoreau s’installe dans une cabane qu’il a bâtie au bord de l’étang de Walden, sur un terrain de son ami Emerson. Il y vit deux ans, deux mois et deux jours. Il meurt de la tuberculose à quarante-quatre ans.
+I **Vivre délibérément.** Le prix d’une chose, c’est la quantité de vie qu’on échange contre elle : simplifions. **La désobéissance civile.** Si la loi vous oblige à être l’instrument de l’injustice envers autrui, alors enfreignez-la.
+R Gandhi et Martin Luther King l’ont lu. Il est aussi un père de la pensée écologique.
+A Il passa une nuit en prison pour avoir refusé l’impôt d’un État esclavagiste en guerre contre le Mexique. Une parente paya, à son grand agacement.
+@emerson|Ralph Waldo Emerson|Aie confiance en toi|Philosophe et essayiste américain|1803|1882|1803–1882|Boston|USA|Ralph Waldo Emerson|
+B Pasteur à Boston, Emerson perd sa jeune femme, puis sa foi dans les rites, et démissionne. Il devient un conférencier célèbre. À Concord, il réunit autour de lui Thoreau, Margaret Fuller et Hawthorne.
+I **La confiance en soi.** « Une sotte constance est le lutin des petits esprits » : pense par toi-même, quitte à te contredire. **Le transcendantalisme.** Une même âme traverse la nature et les hommes, et chacun peut la sentir directement.
+R Il déclare l’indépendance intellectuelle de l’Amérique. Nietzsche l’a lu et annoté toute sa vie.
+A Dans ses dernières années, sa mémoire l’abandonna. À l’enterrement du poète Longfellow, il aurait dit : « Cet homme était une belle âme, mais j’ai oublié son nom. »
+@spencer|Herbert Spencer|La survie du plus apte|Philosophe et sociologue anglais|1820|1903|1820–1903|Derby|GBR|Herbert Spencer|
+B Ingénieur des chemins de fer et autodidacte, Spencer entreprend un « Système de philosophie synthétique » en dix volumes. Il est, de son vivant, l’un des philosophes les plus lus du monde.
+I **L’évolution partout.** Du cosmos aux sociétés, tout va du simple au complexe. **Le moins d’État possible.** Aider les faibles par la loi entrave le progrès, tandis que la charité privée reste permise.
+R C’est lui, et non Darwin, qui forge l’expression « survie du plus apte ». Le « darwinisme social » qu’on lui attache l’a fait tomber dans l’oubli.
+A Il portait des bouchons d’oreilles et les mettait quand une conversation l’ennuyait ou l’agitait.
+@peirce|Charles Sanders Peirce|Une idée, ce sont ses effets|Philosophe et logicien américain|1839|1914|1839–1914|Cambridge, dans le Massachusetts|USA|Charles Sanders Peirce|
+B Fils d’un grand mathématicien de Harvard, Peirce travaille trente ans pour le service géodésique américain. Son caractère et son remariage scandalisent ; il n’obtient pas de chaire durable et finit dans la pauvreté, aidé par William James.
+I **Le pragmatisme.** Pour éclaircir une idée, demandez quels effets pratiques on peut en attendre. **Les signes.** Il distingue l’icône, qui ressemble, l’indice, qui pointe, comme la fumée, et le symbole, qui repose sur une convention.
+R Il fonde le pragmatisme et la sémiotique, et décrit l’abduction, le raisonnement du détective.
+A Mécontent de la façon dont on utilisait « son » mot, il le rebaptisa « pragmaticisme », un nom « assez laid pour être à l’abri des voleurs ».
+@william-james|William James|Le vrai, c’est ce qui marche|Philosophe et psychologue américain|1842|1910|1842–1910|New York|USA|William James|
+B Frère aîné du romancier Henry James, William hésite entre peinture et médecine, puis enseigne à Harvard. À vingt-huit ans, au fond de la dépression, il note : « Mon premier acte de libre arbitre sera de croire au libre arbitre. »
+I **Le pragmatisme.** Une idée est vraie si elle nous guide bien dans l’expérience. **Le courant de conscience.** La pensée n’est pas une chaîne, mais un fleuve. **L’émotion.** Nous ne tremblons pas parce que nous avons peur ; nous avons peur parce que nous tremblons.
+R Il est l’un des fondateurs de la psychologie scientifique. Le « courant de conscience » passe dans le roman avec Joyce et Woolf.
+A On disait de lui qu’il écrivait la psychologie comme un romancier, et de son frère qu’il écrivait des romans comme un psychologue.

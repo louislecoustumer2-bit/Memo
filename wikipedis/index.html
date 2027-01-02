@@ -268,6 +268,7 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 <script src="bios.js"></script>
 <script src="etapes.js"></script>
 <script src="oeuvres.js"></script>
+<script src="philosophie.js"></script>
 <script src="acteurs.js"></script>
 <script src="liens.js"></script>
 <script>
@@ -367,7 +368,10 @@ function imgOf(x){
   if(x.cat==='person'){
     const pt=portraitOf(x);
     if(pt.file)return {u:'portraits/'+pt.file+'.webp',local:true};
-    return isUrl(pt.v)?{u:pt.v}:null}
+    if(isUrl(pt.v))return {u:pt.v};
+    if(!x.p.wiki)return null;
+    let c='';try{c=localStorage.getItem('artimg3:'+x.id)||''}catch(e){}
+    return isUrl(c)?{u:c}:{wait:true}}
   if(x.e)return x.e.img&&isUrl(x.e.img.v)?{u:x.e.img.v}:null;
   const id=x.id,d=x.d;
   if(/^[lpc]([1-9]|[1-4]\d|50)$/.test(id))return {u:'../artis/images/'+id+'.webp',local:true};
@@ -379,7 +383,7 @@ function imgOf(x){
   if(isUrl(c))return {u:c};
   if(c.startsWith('none'))return null;
   return refOf(x)?{wait:true}:null}
-function refOf(x){const d=x.d,m=/^(fr|en|es|it|de):(.+)$/.exec(String(d.imgw||''));if(m)return {host:m[1]+'.wikipedia.org',t:m[2]};return d.wiki?{host:'en.wikipedia.org',t:d.wiki}:null}
+function refOf(x){if(x.p)return {host:'fr.wikipedia.org',t:x.p.wiki};const d=x.d,m=/^(fr|en|es|it|de):(.+)$/.exec(String(d.imgw||''));if(m)return {host:m[1]+'.wikipedia.org',t:m[2]};return d.wiki?{host:'en.wikipedia.org',t:d.wiki}:null}
 const asked=new Set();let lookT=0;
 function look(){clearTimeout(lookT);lookT=setTimeout(async()=>{
   const ids=[...document.querySelectorAll('[data-wait]')].map(e=>e.dataset.wait).filter(id=>!asked.has(id)).slice(0,100);if(!ids.length||!navigator.onLine)return;
@@ -390,7 +394,7 @@ function look(){clearTimeout(lookT);lookT=setTimeout(async()=>{
       for(const [id,t] of chunk){let k=nm.get(t)||t;k=rd.get(k)||k;const p=pg.get(k);
         const u=p&&!p.missing&&!(p.pageprops&&'disambiguation' in p.pageprops)&&p.thumbnail?String(p.thumbnail.source||'').replace(/'/g,'%27').replace(/"/g,'%22'):'';
         if(isUrl(u)){try{localStorage.setItem('artimg3:'+id,u)}catch(e){}}
-        document.querySelectorAll('[data-wait="'+id+'"]').forEach(el=>{if(u){const big=el.dataset.big==='1';el.innerHTML=imgTag(u,big,'',byId.get(id),big);el.removeAttribute('data-wait')}})}}
+        document.querySelectorAll('[data-wait="'+id+'"]').forEach(el=>{if(u){const big=el.dataset.big==='1';el.innerHTML=imgTag(u,big,'',byId.get(id),big);el.removeAttribute('data-wait');if(el.parentElement.matches('.pfig'))el.parentElement.hidden=false}})}}
     catch(e){}}
   if(document.querySelector('[data-wait]'))look()},150)}
 function ph(x){const t=x.cat==='person'?x.title:x.title;return '<span class="ph '+(x.cat==='person'?'person':x.cat)+'">'+esc(t.length>60?t.slice(0,57)+'…':t)+'</span>'}
@@ -515,7 +519,7 @@ function viewPerson(x){const pt=portraitOf(x),im=imgOf(x),body=blocksHTML((x.p.b
   const source=pt.src?'<a href="'+esc(pt.src)+'" target="_blank" rel="noopener">Source ↗</a>':'';
   const license=pt.license?' · <a href="https://creativecommons.org/licenses/by-sa/'+pt.license+'/" target="_blank" rel="noopener">CC BY-SA '+pt.license+'</a>':'';
   const caption=esc(pt.cap).replace(/, CC BY-SA [34]\.0\.$/,'.');
-  const fig=im&&im.u?'<figure class="fig pfig"><img src="'+esc(im.u)+'" alt="'+esc(T('Portrait de')+' '+x.title)+'" decoding="async" referrerpolicy="no-referrer" onerror="if(!originalPortrait(this))this.parentElement.hidden=true"><figcaption>'+[caption,source+license].filter(Boolean).join(' ')+'</figcaption></figure>':'';
+  const fig=im&&im.u?'<figure class="fig pfig"><img src="'+esc(im.u)+'" alt="'+esc(T('Portrait de')+' '+x.title)+'" decoding="async" referrerpolicy="no-referrer" onerror="if(!originalPortrait(this))this.parentElement.hidden=true"><figcaption>'+[caption,source+license].filter(Boolean).join(' ')+'</figcaption></figure>':im&&im.wait?'<figure class="fig pfig" hidden>'+coverHTML(x,true)+'</figure>':'';
   document.title=x.title+' · Wikipedis';
   main.innerHTML=CRUMB()+'<div class="fiche solo"><article class="f-main">'+'<h1>'+esc(x.title)+'</h1>'+prixHTML(x.p.prix)+(x.sub?'<p class="f-sub">'+esc(x.sub)+'</p>':'')+fig+body+'</article></div>'
     +relHTML(ws.length>1?'Ses œuvres dans Wikipedis':'Son œuvre dans Wikipedis',ws);
@@ -617,8 +621,10 @@ function viewAuthor(name){const p=personOf.get(key(name));if(p){history.replaceS
 /* Une adresse stable par réponse, y compris si aucune fiche n'est encore au catalogue. */
 function viewAnswer(params){
   const q=(params.get('q')||'').trim().slice(0,150);
-  const question=(params.get('question')||'').trim().slice(0,400);
+  const question=(params.get('question')||'').trim().slice(0,400),asked=question||(params.get('ctx')||'').trim().slice(0,400);
   const matches=(window.wkAnswers?.find(params)||[]).map(id=>byId.get(id)).filter(Boolean);
+  /* La réponse est une phrase, ou un nom sans fiche : on montre les fiches qu'elle cite, et celles que cite la question. */
+  const near=matches.length?[]:(window.wkAnswers?.related?.(params)||[]).map(id=>byId.get(id)).filter(Boolean);
   if(matches.length===1){
     const x=matches[0];
     cur=x.id;
@@ -633,14 +639,14 @@ function viewAnswer(params){
   const url=base+'w/index.php?search='+encodeURIComponent(plain||subject)+'&go=Go';
   main.innerHTML=CRUMB()+'<div class="fiche solo"><article class="f-main" style="overflow-wrap:anywhere">'+
     '<p class="f-kind">Memoris</p><h1>'+esc(subject||'Réponse en image')+'</h1>'+
-    (question?'<p class="f-sub">'+esc(question)+'</p>':'')+
+    (asked?'<p class="f-sub">'+esc(asked)+'</p>':'')+
     (matches.length?'<p>Plusieurs fiches portent ce titre.</p>':'<div id="answer-text" aria-live="polite"></div>')+
     (subject?'<div class="ilinks"><a id="answer-source" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(subject)+' sur Wikipédia ↗</a></div>':'')+
-    '</article></div>'+relHTML('Fiches correspondantes',matches);
+    '</article></div>'+relHTML('Fiches correspondantes',matches)+relHTML(near.length>1?'Les fiches liées à cette question':'La fiche liée à cette question',near);
   look();
   if(matches.length)return;
   const box=$('#answer-text'),source=$('#answer-source');
-  const unavailable=()=>{box.innerHTML='<p class="note">Cette réponse n’a pas encore de fiche dans Wikipédis.</p>'};
+  const unavailable=()=>{box.innerHTML=near.length?'':'<p class="note">Cette réponse n’a pas encore de fiche dans Wikipédis.</p>'};
   // Pour les quiz publics uniquement, demander le titre encyclopédique, jamais la question.
   if(!question||!subject||subject.length>100||/[|@<>:\n]/.test(subject)){unavailable();return}
   box.innerHTML='<p class="note">Chargement de l’article…</p>';

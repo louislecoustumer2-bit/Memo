@@ -7,6 +7,7 @@ Wikipedis est la base de fiches commune aux applications d’Ourodoris : des ré
 | `index.html` | La page Wikipedis (accueil d’Ourodoris → Wikipedis) : recherche, filtres, fiches, pages d’auteur | — |
 | `oeuvres.js` | 414 livres, 495 tableaux et 319 films : résumé, citations et leur sens, biographie, explication du tableau, repères et enseignements de certains livres, image | `window.artCatalogue` (clé : `l13`, `p1`, `c20`…) et `window.wkIndex` (titre et auteur de chaque œuvre) |
 | `personnes.js` | Fiches biographiques (974 philosophes, écrivains, peintres et personnages historiques) : biographie, ouvrages, concepts clés, héritage | `window.wkPersons` (clé : `philo-camus`…) |
+| `philosophie.js` | 181 philosophes (`philo-hobbes`…) et 175 ouvrages de philosophie (`l1001`…) ajoutés aux deux fichiers ci-dessus. Fabriqué par `scripts/philosophie/build.js` à partir des textes du même dossier, avec les points de Géopolitis (`geographis/philosophie.js`) et les titres d’`artSeed` | complète `wkPersons`, `artCatalogue` et `wkIndex` |
 | `questions.js`, `questions-regles.js` | La section « Questions » de chaque fiche : les cartes de Memoris en lien avec elle, lues dans le compte connecté et reliées sur l’appareil (aucune carte n’est écrite dans le dépôt). Règles générées, à ne pas modifier à la main | `window.wkMatch`, `window.wkQuestions`, `window.wkQRules` |
 | `dates.js` | Les 356 grandes dates de l’histoire (France et monde) : contexte, suites, récit, dates clés, liens vers les personnes | `window.wkEvents` (clé : `ev-bastille`…) |
 | `prix.js` | Les lauréats : 126 fiches (Nobel, médaille Fields, prix Pritzker), la raison du prix ajoutée à 21 fiches de `personnes.js`, et les étiquettes des noms sans fiche (« 2 Oscars Réalisateur »). À charger après `personnes.js` et `inventions.js` | complète `window.wkPersons` ; `window.wkPrix` (clé : le nom) |
@@ -59,3 +60,11 @@ Ces fichiers sont générés : ne les modifie pas à la main, demande plutôt un
 ## Livres, tableaux et films associés (liens.js)
 
 `liens.js` (œuvres, phrases, articles concernés), `liens-en.js` et `liens-es.js` sont générés par `wikipedis-liens/build.mjs` (fichiers du projet) : ne pas les modifier à la main. Wikipedis et Géopolitis les lisent tous les deux. Un lien vers un article qui n'existe pas encore reste caché, puis apparaît tout seul.
+
+## Liens depuis les cartes de Memoris
+
+`#reponse?q=…` (Wikipedis) et `#carte?q=…` (Géopolitis) portent la réponse de la carte et sa question (`ctx`, ou `question` pour les quiz). Le fragment ne quitte pas le navigateur.
+
+1. La réponse est le titre exact, un autre titre ou un nom de famille : la fiche s’ouvre (`reponses.js`, `carte-liens.js`).
+2. Sinon, le moteur de `questions.js` cherche les fiches citées dans la réponse, puis dans la question. Wikipedis en montre la liste ; Géopolitis ouvre la première, la personne avant son livre.
+3. Sinon, Wikipédia (Wikipedis) ou la recherche (Géopolitis).

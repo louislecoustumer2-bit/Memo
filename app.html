@@ -3599,18 +3599,21 @@ function memoRefs(c,d){
   else if(/\b(?:quel|ce|du|un|le) (?:film|long metrage)\b/.test(question))params.set('type','film');
   else if(/\b(tableau|toile|peinture)\b/.test(question))params.set('type','tableau');
   else if(/\b(roman|livre|ouvrage)\b/.test(question))params.set('type','livre');
-  const geo='#carte?'+params;
   // Seul le verso peut imposer un article. Un lien du recto illustre souvent la question.
   const backArticle=c.b.l?.find(l=>l.k==='art');
-  if(answer&&!backArticle)params.delete('id');
+  if(answer&&!backArticle){if(params.has('id'))params.set('recto',params.get('id'));params.delete('id')}
   const quiz=/^La Table des Savoirs · /i.test(d?.desc||'')&&answerRate(c.f.rate)!==null;
   if(quiz&&answer)params.set('question',c.f.t.trim().slice(0,400));
+  /* La question reste dans le navigateur : elle sert à trouver les fiches qu'elle cite quand la réponse n'a pas la sienne. */
+  else if(answer&&c.f.t.trim())params.set('ctx',c.f.t.trim().slice(0,700));
+  if(answer&&c.id)params.set('carte',c.id);
   if(!params.has('type')){
     const name=simp(d?.title);
     if(/^films?\b/.test(name))params.set('type','film');
     if(/^livres?\b/.test(name))params.set('type','livre');
     if(/^tableaux?\b/.test(name))params.set('type','tableau');
   }
+  const geo='#carte?'+params;
   const ids=WK.answersReady?window.wkAnswers.find(params):[];
   const wk=ids.length===1?'#'+encodeURIComponent(ids[0]):'#reponse?'+params;
   const link=(app,name,target)=>'<a href="'+app+'/'+esc(target)+'" target="_blank" rel="noopener noreferrer"><img src="'+app+'.svg" alt="" width="22" height="22">'+name+'</a>';
@@ -6595,14 +6598,17 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
   known(id){return /^wk-[lp]\d{1,4}$/.test(id)||this.byId.has(id)},
   load(){if(this.on)return;this.on=true;const self=this;
     const get=src=>new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.append(s)});
-    (async()=>{await Promise.all([get('wikipedis/reponses.js'),get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),get('wikipedis/plats.js'),get('wikipedis/coutumes.js'),get('wikipedis/empires.js'),get('wikipedis/lieux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');await get('wikipedis/musiciens.js');await get('wikipedis/bios.js');await get('wikipedis/plantes.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');try{
+    (async()=>{await Promise.all([get('wikipedis/reponses.js'),get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),get('wikipedis/plats.js'),get('wikipedis/coutumes.js'),get('wikipedis/empires.js'),get('wikipedis/lieux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');await get('wikipedis/musiciens.js');await get('wikipedis/bios.js');await get('wikipedis/plantes.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');await get('wikipedis/philosophie.js');try{
       self.build();
       if(window.wkAnswers&&window.wkIndex&&window.wkPersons){
         window.wkAnswers.build();self.answersReady=true;
         const fc=$('#fc');
         if(fc&&fc.classList.contains('on')&&session){fc.querySelector('.memo-refs')?.remove();memoBackLinks(fc)}
       }
-    }catch(e){console.warn('Wikipedis',e);return}A.model()})()},
+    }catch(e){console.warn('Wikipedis',e);return}A.model();self.faces()})()},
+  /* Portraits des fiches de philosophie.js : l'image principale de leur page Wikipédia, cherchée une fois puis gardée sur l'appareil. */
+  async faces(){const P=window.wkPersons||{},ids=Object.keys(P).filter(id=>P[id].wiki&&!(P[id].portrait||{}).v&&!artImgGet(id));if(!ids.length||!navigator.onLine)return;
+    try{const r=await wikiLeadImages('fr.wikipedia.org',ids.map(id=>P[id].wiki));let n=0;for(const id of ids){const u=String(r.get(P[id].wiki)||'').replace(/'/g,'%27').replace(/"/g,'%22');if(isUrl(u)){artImgSet(id,u);n++}}if(n){this.build();A.model()}}catch(e){}},
   /* Une copie gardée sans modification (favori, ou article importé jamais retouché) s'affiche avec le contenu à jour. */
   view(a){const v=this.byId.get(a.id);if(!v)return a;const P=window.wkPersons&&window.wkPersons[a.id];
     if(a.wk===true||(P&&!a.wk&&a.updated===P.u&&a.created===P.u))return Object.assign({},v,a.fav?{fav:true}:{});return a},
@@ -6616,7 +6622,7 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
     const L=(artSeed.livres||[]).filter(x=>C[x[0]]),Pt=(artSeed.peinture||[]).filter(x=>C[x[0]]),works=[];
     for(let i=0;i<Math.max(L.length,Pt.length);i++){if(L[i])works.push(['livres',...L[i]]);if(Pt[i])works.push(['peinture',...Pt[i]])}
     for(const w of works){const pid=pOf.get(artNormalize(w[3]||''));if(pid){if(!byP.has(pid))byP.set(pid,[]);byP.get(pid).push(w)}}
-    const face=pid=>{const p=P[pid];return p&&window.wkPortraitOf?window.wkPortraitOf({id:pid,title:p.name||p.title,p}):p&&p.portrait};
+    const face=pid=>{const p=P[pid];if(p&&p.wiki&&!p.portrait){const u=artImgGet(pid);return isUrl(u)?{v:u,cap:p.name}:null}return p&&window.wkPortraitOf?window.wkPortraitOf({id:pid,title:p.name||p.title,p}):p&&p.portrait};
     const E=window.wkEvents||{};
     for(const id of Object.keys(E).sort((a,b)=>E[a].y-E[b].y)){const e=E[id],B=(e.blocks||[]).map(b=>Object.assign({},b)),t=stamp();
       B.unshift({t:'p',x:e.date+' · '+e.lieu,r:[[e.date,'b'],[' · '+e.lieu,'']]});
@@ -8020,7 +8026,184 @@ livres: [
   ["l411", "Power : les 48 lois du pouvoir", "Robert Greene"],
   ["l412", "Lettres à Lucilius", "Sénèque"],
   ["l413", "Système 1 / Système 2", "Daniel Kahneman"],
-  ["l414", "Antifragile", "Nassim Nicholas Taleb"]
+  ["l414", "Antifragile", "Nassim Nicholas Taleb"],
+  /* philosophie : début (scripts/philosophie/build.js) */
+  ["l1001", "La République", "Platon"],
+  ["l1002", "Le Banquet", "Platon"],
+  ["l1003", "Phédon", "Platon"],
+  ["l1004", "Phèdre (Platon)", "Platon"],
+  ["l1005", "Gorgias (Platon)", "Platon"],
+  ["l1006", "Ménon", "Platon"],
+  ["l1007", "Timée", "Platon"],
+  ["l1008", "Criton", "Platon"],
+  ["l1009", "Métaphysique", "Aristote"],
+  ["l1010", "Poétique", "Aristote"],
+  ["l1011", "Rhétorique", "Aristote"],
+  ["l1012", "Lettre à Ménécée", "Épicure"],
+  ["l1013", "De la nature", "Lucrèce"],
+  ["l1014", "Des devoirs", "Cicéron"],
+  ["l1015", "De la brièveté de la vie", "Sénèque"],
+  ["l1016", "De la vie heureuse", "Sénèque"],
+  ["l1017", "Manuel", "Épictète"],
+  ["l1018", "Entretiens (Épictète)", "Épictète"],
+  ["l1019", "Ennéades", "Plotin"],
+  ["l1020", "Consolation de Philosophie", "Boèce"],
+  ["l1021", "Les Confessions (saint Augustin)", "Saint Augustin"],
+  ["l1022", "La Cité de Dieu", "Saint Augustin"],
+  ["l1023", "Mémorables", "Xénophon"],
+  ["l1024", "Entretiens (Confucius)", "Confucius"],
+  ["l1025", "Tao Te King", "Lao Tseu"],
+  ["l1026", "Zhuangzi", "Tchouang-tseu"],
+  ["l1027", "Bhagavad-Gita", "Anonyme"],
+  ["l1028", "Proslogion", "Anselme de Cantorbéry"],
+  ["l1029", "Discours décisif", "Averroès"],
+  ["l1030", "Le Guide des égarés", "Maïmonide"],
+  ["l1031", "Somme théologique", "Thomas d’Aquin"],
+  ["l1032", "Muqaddima", "Ibn Khaldoun"],
+  ["l1033", "Éloge de la folie", "Érasme"],
+  ["l1034", "L’Utopie", "Thomas More"],
+  ["l1035", "Discours de la servitude volontaire", "Étienne de La Boétie"],
+  ["l1036", "Les Six Livres de la République", "Jean Bodin"],
+  ["l1037", "Discours sur la première décade de Tite-Live", "Nicolas Machiavel"],
+  ["l1038", "L’Homme de cour", "Baltasar Gracián"],
+  ["l1039", "Novum organum", "Francis Bacon (philosophe)"],
+  ["l1040", "Léviathan", "Thomas Hobbes"],
+  ["l1041", "Le Droit de la guerre et de la paix", "Hugo Grotius"],
+  ["l1042", "Méditations métaphysiques", "René Descartes"],
+  ["l1043", "Les Passions de l’âme", "René Descartes"],
+  ["l1044", "Éthique", "Baruch Spinoza"],
+  ["l1045", "Traité théologico-politique", "Baruch Spinoza"],
+  ["l1046", "La Monadologie", "Gottfried Leibniz"],
+  ["l1047", "Essais de théodicée", "Gottfried Leibniz"],
+  ["l1048", "Traité du gouvernement civil", "John Locke"],
+  ["l1049", "Essai sur l’entendement humain", "John Locke"],
+  ["l1050", "Les Provinciales", "Blaise Pascal"],
+  ["l1051", "De la recherche de la vérité", "Nicolas Malebranche"],
+  ["l1052", "Les Caractères", "Jean de La Bruyère"],
+  ["l1053", "Principes de la connaissance humaine", "George Berkeley"],
+  ["l1054", "Traité de la nature humaine", "David Hume"],
+  ["l1055", "Enquête sur l’entendement humain", "David Hume"],
+  ["l1056", "De l’esprit des lois", "Montesquieu"],
+  ["l1057", "Discours sur l’inégalité", "Jean-Jacques Rousseau"],
+  ["l1058", "Les Rêveries du promeneur solitaire", "Jean-Jacques Rousseau"],
+  ["l1059", "Traité sur la tolérance", "Voltaire"],
+  ["l1060", "Dictionnaire philosophique", "Voltaire"],
+  ["l1061", "Lettre sur les aveugles", "Denis Diderot"],
+  ["l1062", "Le Neveu de Rameau", "Denis Diderot"],
+  ["l1063", "Encyclopédie", "Denis Diderot et Jean Le Rond d’Alembert"],
+  ["l1064", "L’Homme machine", "Julien Offray de La Mettrie"],
+  ["l1065", "De l’esprit", "Claude-Adrien Helvétius"],
+  ["l1066", "Système de la nature", "Paul-Henri Thiry d’Holbach"],
+  ["l1067", "Des délits et des peines", "Cesare Beccaria"],
+  ["l1068", "La Richesse des nations", "Adam Smith"],
+  ["l1069", "Théorie des sentiments moraux", "Adam Smith"],
+  ["l1070", "Réflexions sur la Révolution de France", "Edmund Burke"],
+  ["l1071", "Les Droits de l’homme", "Thomas Paine"],
+  ["l1072", "Défense des droits de la femme", "Mary Wollstonecraft"],
+  ["l1073", "Critique de la raison pure", "Emmanuel Kant"],
+  ["l1074", "Critique de la raison pratique", "Emmanuel Kant"],
+  ["l1075", "Critique de la faculté de juger", "Emmanuel Kant"],
+  ["l1076", "Fondements de la métaphysique des mœurs", "Emmanuel Kant"],
+  ["l1077", "Vers la paix perpétuelle", "Emmanuel Kant"],
+  ["l1078", "Qu’est-ce que les Lumières ?", "Emmanuel Kant"],
+  ["l1079", "Esquisse d’un tableau historique des progrès de l’esprit humain", "Condorcet"],
+  ["l1080", "Introduction aux principes de morale et de législation", "Jeremy Bentham"],
+  ["l1081", "De la liberté", "John Stuart Mill"],
+  ["l1082", "L’Utilitarisme", "John Stuart Mill"],
+  ["l1083", "L’Asservissement des femmes", "John Stuart Mill"],
+  ["l1084", "Discours à la nation allemande", "Johann Gottlieb Fichte"],
+  ["l1085", "Phénoménologie de l’esprit", "Georg Wilhelm Friedrich Hegel"],
+  ["l1086", "Principes de la philosophie du droit", "Georg Wilhelm Friedrich Hegel"],
+  ["l1087", "Le Monde comme volonté et comme représentation", "Arthur Schopenhauer"],
+  ["l1088", "L’Art d’avoir toujours raison", "Arthur Schopenhauer"],
+  ["l1089", "Ou bien… ou bien", "Søren Kierkegaard"],
+  ["l1090", "Crainte et Tremblement", "Søren Kierkegaard"],
+  ["l1091", "Traité du désespoir", "Søren Kierkegaard"],
+  ["l1092", "Cours de philosophie positive", "Auguste Comte"],
+  ["l1093", "De la démocratie en Amérique", "Alexis de Tocqueville"],
+  ["l1094", "L’Ancien Régime et la Révolution", "Alexis de Tocqueville"],
+  ["l1095", "L’Essence du christianisme", "Ludwig Feuerbach"],
+  ["l1096", "L’Unique et sa propriété", "Max Stirner"],
+  ["l1097", "Qu’est-ce que la propriété ?", "Pierre-Joseph Proudhon"],
+  ["l1098", "Manifeste du parti communiste", "Karl Marx et Friedrich Engels"],
+  ["l1099", "Le Capital", "Karl Marx"],
+  ["l1100", "Manuscrits de 1844", "Karl Marx"],
+  ["l1101", "Walden", "Henry David Thoreau"],
+  ["l1102", "La Désobéissance civile", "Henry David Thoreau"],
+  ["l1103", "La Confiance en soi", "Ralph Waldo Emerson"],
+  ["l1104", "La Naissance de la tragédie", "Friedrich Nietzsche"],
+  ["l1105", "Humain, trop humain", "Friedrich Nietzsche"],
+  ["l1106", "Aurore", "Friedrich Nietzsche"],
+  ["l1107", "Ainsi parlait Zarathoustra", "Friedrich Nietzsche"],
+  ["l1108", "Par-delà le bien et le mal", "Friedrich Nietzsche"],
+  ["l1109", "Généalogie de la morale", "Friedrich Nietzsche"],
+  ["l1110", "L’Antéchrist", "Friedrich Nietzsche"],
+  ["l1111", "Ecce homo", "Friedrich Nietzsche"],
+  ["l1112", "Le Droit à la paresse", "Paul Lafargue"],
+  ["l1113", "Le Pragmatisme", "William James"],
+  ["l1114", "Essai sur les données immédiates de la conscience", "Henri Bergson"],
+  ["l1115", "Matière et Mémoire", "Henri Bergson"],
+  ["l1116", "Le Rire", "Henri Bergson"],
+  ["l1117", "L’Évolution créatrice", "Henri Bergson"],
+  ["l1118", "Les Deux Sources de la morale et de la religion", "Henri Bergson"],
+  ["l1119", "Malaise dans la civilisation", "Sigmund Freud"],
+  ["l1120", "L’Éthique protestante et l’esprit du capitalisme", "Max Weber"],
+  ["l1121", "Le Suicide", "Émile Durkheim"],
+  ["l1122", "Du sentiment tragique de la vie", "Miguel de Unamuno"],
+  ["l1123", "La Révolte des masses", "José Ortega y Gasset"],
+  ["l1124", "Méditations cartésiennes", "Edmund Husserl"],
+  ["l1125", "Être et Temps", "Martin Heidegger"],
+  ["l1126", "Tractatus logico-philosophicus", "Ludwig Wittgenstein"],
+  ["l1127", "Recherches philosophiques", "Ludwig Wittgenstein"],
+  ["l1128", "La Formation de l’esprit scientifique", "Gaston Bachelard"],
+  ["l1129", "Propos sur le bonheur", "Alain (philosophe)"],
+  ["l1130", "L’Être et le Néant", "Jean-Paul Sartre"],
+  ["l1131", "L’Homme révolté", "Albert Camus"],
+  ["l1132", "Pour une morale de l’ambiguïté", "Simone de Beauvoir"],
+  ["l1133", "Phénoménologie de la perception", "Maurice Merleau-Ponty"],
+  ["l1134", "L’Enracinement", "Simone Weil"],
+  ["l1135", "La Pesanteur et la Grâce", "Simone Weil"],
+  ["l1136", "Les Origines du totalitarisme", "Hannah Arendt"],
+  ["l1137", "Condition de l’homme moderne", "Hannah Arendt"],
+  ["l1138", "Eichmann à Jérusalem", "Hannah Arendt"],
+  ["l1139", "La Société ouverte et ses ennemis", "Karl Popper"],
+  ["l1140", "La Logique de la découverte scientifique", "Karl Popper"],
+  ["l1141", "La Dialectique de la raison", "Max Horkheimer et Theodor W. Adorno"],
+  ["l1142", "L’Œuvre d’art à l’époque de sa reproductibilité technique", "Walter Benjamin"],
+  ["l1143", "L’Homme unidimensionnel", "Herbert Marcuse"],
+  ["l1144", "L’Art d’aimer", "Erich Fromm"],
+  ["l1145", "Totalité et Infini", "Emmanuel Levinas"],
+  ["l1146", "Le Je-ne-sais-quoi et le Presque-rien", "Vladimir Jankélévitch"],
+  ["l1147", "Précis de décomposition", "Emil Cioran"],
+  ["l1148", "De l’inconvénient d’être né", "Emil Cioran"],
+  ["l1149", "Tristes Tropiques", "Claude Lévi-Strauss"],
+  ["l1150", "Histoire de la folie à l’âge classique", "Michel Foucault"],
+  ["l1151", "Les Mots et les Choses", "Michel Foucault"],
+  ["l1152", "Surveiller et Punir", "Michel Foucault"],
+  ["l1153", "Différence et Répétition", "Gilles Deleuze"],
+  ["l1154", "L’Anti-Œdipe", "Gilles Deleuze et Félix Guattari"],
+  ["l1155", "Mille Plateaux", "Gilles Deleuze et Félix Guattari"],
+  ["l1156", "De la grammatologie", "Jacques Derrida"],
+  ["l1157", "La Société du spectacle", "Guy Debord"],
+  ["l1158", "La Société de consommation", "Jean Baudrillard"],
+  ["l1159", "Mythologies", "Roland Barthes"],
+  ["l1160", "La Distinction", "Pierre Bourdieu"],
+  ["l1161", "La Violence et le Sacré", "René Girard"],
+  ["l1162", "La Structure des révolutions scientifiques", "Thomas Kuhn"],
+  ["l1163", "Théorie de la justice", "John Rawls"],
+  ["l1164", "Anarchie, État et utopie", "Robert Nozick"],
+  ["l1165", "Le Principe responsabilité", "Hans Jonas"],
+  ["l1166", "La Libération animale", "Peter Singer"],
+  ["l1167", "Trouble dans le genre", "Judith Butler"],
+  ["l1168", "Peau noire, masques blancs", "Frantz Fanon"],
+  ["l1169", "Les Damnés de la terre", "Frantz Fanon"],
+  ["l1170", "La Grève", "Ayn Rand"],
+  ["l1171", "La Condition postmoderne", "Jean-François Lyotard"],
+  ["l1172", "Soi-même comme un autre", "Paul Ricœur"],
+  ["l1173", "L’Opium des intellectuels", "Raymond Aron"],
+  ["l1174", "La Société de la fatigue", "Byung-Chul Han"],
+  ["l1175", "Critique de la raison cynique", "Peter Sloterdijk"]
+  /* philosophie : fin */
 ],
 peinture: [
   ["p1", "La Nuit étoilée", "Vincent van Gogh"],
@@ -9029,7 +9212,10 @@ function artInit(){
   const refresh=()=>{const id=$('.art-details:not(.aw) [data-art-image]')?.dataset.artImage;if(id&&dlg.open)artDetails(id)};
   const catalog=document.createElement('script');
   catalog.src='wikipedis/oeuvres.js';
+  /* Philosophes et ouvrages : à charger après les deux fichiers qu'il complète. */
+  let left=2;const philo=()=>{if(--left)return;const s=document.createElement('script');s.src='wikipedis/philosophie.js';s.onload=refresh;document.head.append(s)};
   catalog.onload=()=>{
+    philo();
     if(V.ready)V.model();
     if(ui.view==='art')render();
     refresh();
@@ -9037,7 +9223,7 @@ function artInit(){
   const people=document.createElement('script');
   people.src='wikipedis/personnes.js';
   /* Les prix (Nobel, Fields, Pritzker) complètent les fiches : à charger après elles. */
-  people.onload=()=>{refresh();const prix=document.createElement('script');prix.src='wikipedis/prix.js';prix.onload=refresh;const mus=document.createElement('script');mus.src='wikipedis/musiciens.js';mus.onload=refresh;document.head.append(prix,mus)};
+  people.onload=()=>{refresh();philo();const prix=document.createElement('script');prix.src='wikipedis/prix.js';prix.onload=refresh;const mus=document.createElement('script');mus.src='wikipedis/musiciens.js';mus.onload=refresh;document.head.append(prix,mus)};
   const faces=document.createElement('script');faces.src='wikipedis/portraits.js';faces.onload=refresh;document.head.appendChild(faces);
   document.head.append(catalog,people);
   document.addEventListener('error',e=>{

@@ -1,0 +1,146 @@
+Abdère|40.95,24.98
+Agen|44.2,.62
+Agrigente|37.31,13.58
+Akron, dans l’Ohio|41.08,-81.52
+Ales, en Sardaigne|39.77,8.82
+Alexandrie|31.2,29.9
+Alger|36.75,3.06
+Angers|47.47,-.55
+Aoste|45.74,7.32
+Argentan|48.74,-.02
+Athènes|37.98,23.73
+Avignon|43.95,4.81
+Baltimore|39.29,-76.61
+Bar-sur-Aube|48.23,4.71
+Bay Shore, près de New York|40.73,-73.25
+Bayreuth|49.95,11.58
+Beaune|47.02,4.84
+Belgrade|44.82,20.46
+Belmonte, près de Calatayud|41.32,-1.58
+Berlin|52.52,13.4
+Bermersheim vor der Höhe|49.78,8.1
+Besançon|47.24,6.02
+Bilbao|43.26,-2.93
+Billom, en Auvergne|45.72,3.34
+Birmandreis, près d’Alger|36.74,3.05
+Bordeaux|44.84,-.58
+Boston|42.36,-71.06
+Bourges|47.08,2.4
+Breslau, aujourd’hui Wrocław|51.11,17.03
+Brighton|50.82,-.14
+Budapest|47.5,19.04
+Burlington, dans le Vermont|44.48,-73.21
+Cambridge, dans le Massachusetts|42.37,-71.11
+Carteret, dans la Manche|49.37,-1.79
+Castelnaudary|43.32,1.95
+Chambéry|45.57,5.92
+Champtercier, près de Digne|44.09,6.14
+Cherbourg|49.64,-1.62
+Chicago|41.88,-87.63
+Cincinnati|39.1,-84.51
+Citium, à Chypre|34.92,33.63
+Clazomènes, près d’Izmir|38.36,26.77
+Cleveland|41.5,-81.69
+Comté de Kilkenny|52.54,-7.2
+Concord, dans le Massachusetts|42.46,-71.35
+Constantinople, aujourd’hui Istanbul|41.01,28.98
+Cordoue|37.88,-4.78
+Delft|52.01,4.36
+Denguin, dans le Béarn|43.36,-.51
+Denver|39.74,-104.99
+Derby|52.92,-1.48
+Dublin|53.35,-6.26
+Duns, en Écosse|55.78,-2.34
+Düsseldorf|51.23,6.78
+Edesheim, dans le Palatinat|49.26,8.13
+El Biar, près d’Alger|36.77,3.03
+Erfurt|50.98,11.03
+Figline Valdarno|43.62,11.47
+Fort-de-France|14.6,-61.07
+Francfort-sur-le-Main|50.11,8.68
+Glasgow|55.86,-4.25
+Grenoble|45.19,5.72
+Ilchester, en Angleterre|51,-2.68
+Kahoku, dans la préfecture d’Ishikawa|36.72,136.71
+Kaladi, au Kerala|10.17,76.44
+Karlsruhe|49.01,8.4
+Kaunas|54.9,23.9
+Kirchhain, en Hesse|50.83,8.93
+Koufa|32.03,44.4
+Lancaster|54.05,-2.8
+Landshut|48.54,12.15
+Lauingen, en Bavière|48.57,10.43
+Le Carla, aujourd’hui Carla-Bayle|43.15,1.39
+Lentini, en Sicile|37.29,15
+Leonberg|48.8,9.01
+Limerick|52.66,-8.63
+Ljubljana|46.05,14.51
+Londres|51.51,-.13
+Lycopolis, aujourd’hui Assiout|27.18,31.18
+Madrid|40.42,-3.7
+Malmesbury|51.58,-2.1
+Marbourg|50.81,8.77
+Melbourne|-37.81,144.96
+Meng, aujourd’hui Shangqiu|34.41,115.66
+Messkirch|47.99,9.11
+Milan|45.46,9.19
+Milet|37.53,27.28
+Minneapolis|44.98,-93.27
+Mirandola|44.89,11.07
+Mohrungen, aujourd’hui Morąg|53.92,19.93
+Montréal|45.5,-73.57
+Mortagne-au-Perche|48.52,.55
+Moscou|55.76,37.62
+Munich|48.14,11.58
+Murcie|37.99,-1.13
+Mönchengladbach|51.19,6.44
+Naples|40.85,14.27
+New York|40.71,-74.01
+Nola, près de Naples|40.93,14.53
+Ockham, dans le Surrey|51.29,-.46
+Oldenbourg|53.14,8.21
+Paris|48.86,2.35
+Pescasseroli|41.8,13.79
+Philadelphie|39.95,-75.17
+Plettenberg|51.21,7.87
+Priamoukhino|57.28,34.93
+Prossnitz, aujourd’hui Prostějov|49.47,17.11
+Près de Gotha, en Thuringe|50.95,10.7
+Rabat|34.02,-6.84
+Rammenau, en Saxe|51.15,14.14
+Ramsgate|51.34,1.42
+Reims|49.26,4.03
+Rochefort|45.94,-.96
+Rome|41.89,12.48
+Ronsdorf, aujourd’hui Wuppertal|51.23,7.2
+Rotterdam|51.92,4.48
+Royaume de Zhao, aujourd’hui le Shanxi|36.6,113
+Région de Farab|42.85,68.3
+Rășinari, en Transylvanie|45.7,24.07
+Saint-Malo|48.65,-2.01
+Saint-Pétersbourg|59.94,30.31
+Santiago de Cuba|20.02,-75.83
+Sarlat|44.89,1.22
+Sinope|42.03,35.15
+Soles, en Cilicie|36.74,34.54
+Stuttgart|48.78,9.18
+Sud de l’Inde|16.5,79.6
+Sydney|-33.87,151.21
+Séoul|37.57,126.98
+Thetford, en Angleterre|52.41,.75
+Tus, près de Machhad|36.47,59.52
+Valence|44.93,4.89
+Versailles|48.8,2.13
+Vienne|48.21,16.37
+Villeneuve-les-Sablons|49.24,2.08
+Wismar|53.89,11.46
+Xinzheng|34.4,113.74
+Youxi, dans le Fujian|26.17,118.19
+Yuyao, dans le Zhejiang|30.04,121.15
+Zou, dans le Shandong|35.4,117
+Édimbourg|55.95,-3.19
+Élis|37.89,21.37
+Élée, aujourd’hui Ascea|40.16,15.15
+Éphèse|37.94,27.34
+Épinal|48.17,6.45
+État de Lu, aujourd’hui le Shandong|35.6,117

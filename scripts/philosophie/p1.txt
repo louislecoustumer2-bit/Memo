@@ -1,0 +1,245 @@
+@thales|Thalès|Le premier philosophe|Philosophe et savant grec|-625|-547|vers 625 – vers 547 av. J.-C.|Milet|TUR|Thalès|Thalès de Milet
+B Thalès vit à Milet, un port grec d’Asie Mineure où se croisent marchands, marins et savants venus d’Égypte et de Babylone. On le compte parmi les Sept Sages. Il n’a laissé aucun écrit : tout ce que l’on sait de lui vient d’Aristote, d’Hérodote et d’auteurs plus tardifs.
+I **Tout vient de l’eau.** La réponse paraît naïve, mais la question est neuve : au lieu d’invoquer la colère ou l’amour des dieux, Thalès cherche dans la nature elle-même un principe unique qui explique toutes choses.
+R Aristote fait commencer la philosophie avec lui. Son nom est resté à un théorème de géométrie, sans doute connu avant lui des Babyloniens.
+A Platon raconte que Thalès, en regardant les étoiles, tomba dans un puits, et qu’une servante se moqua de lui. Aristote réplique par une autre histoire : prévoyant une belle récolte d’olives, il loua tous les pressoirs de la région et fit fortune.
+@anaximandre|Anaximandre|L’homme qui suspendit la Terre dans le vide|Philosophe et savant grec|-610|-546|vers 610 – vers 546 av. J.-C.|Milet|TUR|Anaximandre|Anaximandre de Milet
+B Compatriote et sans doute élève de Thalès, Anaximandre est l’un des premiers Grecs à écrire un livre en prose sur la nature. Il n’en reste qu’une phrase. La tradition lui attribue aussi l’une des premières cartes du monde habité.
+I **L’apeiron, l’illimité.** L’origine du monde n’est ni l’eau ni le feu, mais quelque chose d’indéterminé et d’infini, d’où tout sort et où tout retourne. **Une Terre sans support.** Elle flotte au centre de l’univers et ne tombe pas, car elle n’a aucune raison d’aller d’un côté plutôt que d’un autre.
+R En se passant de tout pilier et de tout dieu pour tenir la Terre, il fait un pas immense vers la cosmologie scientifique.
+A Il supposait que les premiers humains étaient sortis d’animaux semblables à des poissons, car un nouveau-né livré à lui-même n’aurait jamais survécu.
+@heraclite|Héraclite|Tout s’écoule|Philosophe grec|-544|-480|vers 544 – vers 480 av. J.-C.|Éphèse|TUR|Héraclite|Héraclite d'Éphèse
+B Héraclite naît dans une grande famille d’Éphèse. Il aurait laissé à son frère les honneurs qui lui revenaient pour vivre à l’écart des foules, qu’il méprisait. Il aurait déposé son livre dans le temple d’Artémis. Il en reste une centaine de fragments, si denses que l’Antiquité l’appelait « l’Obscur ».
+I **Le devenir.** On n’entre pas deux fois dans le même fleuve : l’eau a changé, et nous aussi. **L’unité des contraires.** La route qui monte et celle qui descend sont la même ; le conflit est le père de toutes choses. **Le logos.** Sous ce changement règne une loi commune, que la plupart des hommes n’entendent pas.
+R Hegel, Nietzsche et Heidegger ont vu en lui un ancêtre.
+A La tradition l’oppose à Démocrite : Héraclite pleure sur la folie des hommes, Démocrite en rit. Les peintres ont souvent représenté les deux sages côte à côte.
+@parmenide|Parménide|L’être est, le non-être n’est pas|Philosophe grec|-515|-450|vers 515 – vers 450 av. J.-C.|Élée, aujourd’hui Ascea|ITA|Parménide|Parménide d'Élée
+B Parménide vit à Élée, une colonie grecque du sud de l’Italie, dont il aurait rédigé les lois. Il expose sa pensée dans un poème : un char l’emporte au-delà des portes du jour et de la nuit, jusqu’à une déesse qui lui révèle la vérité.
+I **Deux chemins.** Celui de la vérité dit que l’être est, unique, immobile et éternel, car rien ne peut naître de rien. Celui de l’opinion croit au changement que montrent nos sens. Il faut suivre la raison, même quand elle contredit les yeux.
+R Il fonde l’ontologie, l’étude de ce qui est. Platon l’appelait « vénérable et redoutable », et lui a consacré un dialogue.
+A Selon Platon, le vieux Parménide serait venu à Athènes discuter avec Socrate, encore tout jeune homme.
+@zenon-elee|Zénon d’Élée|Achille et la tortue|Philosophe grec|-490|-430|vers 490 – vers 430 av. J.-C.|Élée, aujourd’hui Ascea|ITA|Zénon d'Élée|
+B Élève préféré de Parménide, Zénon défend son maître contre les moqueurs. On jugeait absurde de nier le mouvement ; il montre qu’il est tout aussi absurde de l’admettre.
+I **Les paradoxes.** Achille ne rattrape jamais la tortue : quand il atteint le point où elle était, elle a déjà un peu avancé, et ainsi de suite à l’infini. La flèche en vol, à chaque instant, occupe un lieu précis : elle est donc immobile.
+R Aristote voit en lui l’inventeur de la dialectique. Il a fallu attendre les mathématiques de l’infini, aux XVIIe et XIXe siècles, pour répondre vraiment à ses énigmes.
+A On raconte qu’arrêté pour avoir comploté contre un tyran, il se coupa la langue avec les dents et la lui cracha au visage plutôt que de dénoncer ses amis.
+@empedocle|Empédocle|Les quatre éléments, l’amour et la haine|Philosophe, poète et médecin grec|-490|-430|vers 490 – vers 430 av. J.-C.|Agrigente|ITA|Empédocle|Empédocle d'Agrigente
+B Empédocle est une figure flamboyante de Sicile : orateur, médecin, poète, défenseur de la démocratie. Il se promenait, dit-on, en robe pourpre et couronne, et laissait croire qu’il était un dieu.
+I **Quatre racines.** Terre, eau, air et feu se mélangent pour former toutes choses. **Deux forces.** L’Amour les unit, la Haine les sépare, dans un cycle sans fin. Naître et mourir ne sont que des noms donnés au mélange et à la séparation.
+R Sa théorie des quatre éléments a dominé la physique et la médecine d’Occident pendant deux mille ans.
+A Selon la légende, il se jeta dans l’Etna pour faire croire qu’il avait rejoint les dieux ; mais le volcan recracha l’une de ses sandales de bronze.
+@anaxagore|Anaxagore|L’Esprit met le monde en ordre|Philosophe grec|-500|-428|vers 500 – 428 av. J.-C.|Clazomènes, près d’Izmir|TUR|Anaxagore|Anaxagore de Clazomènes
+B Né en Ionie, Anaxagore s’installe à Athènes et y fait entrer la philosophie. Il devient l’ami et le maître de Périclès. Les ennemis de celui-ci le font accuser d’impiété, et il finit ses jours en exil à Lampsaque.
+I **Tout est dans tout.** Chaque chose contient une parcelle de toutes les autres. **Le Noûs.** Une Intelligence a mis en mouvement le mélange primitif et l’a ordonné.
+R Il explique les éclipses, et soutient que le Soleil n’est pas un dieu mais une pierre enflammée, plus grande que le Péloponnèse. C’est ce qui lui vaut son procès.
+A Les habitants de Lampsaque lui demandèrent quel honneur il désirait. Il répondit : un jour de congé pour les enfants, chaque année, au mois de sa mort. La coutume dura longtemps.
+@democrite|Démocrite|Des atomes et du vide|Philosophe grec|-460|-370|vers 460 – vers 370 av. J.-C.|Abdère|GRC|Démocrite|Démocrite d'Abdère
+B Né à Abdère, en Thrace, Démocrite aurait dépensé son héritage à voyager en Égypte et en Perse. Élève de Leucippe, il écrit sur tout : physique, morale, musique, mathématiques. Presque rien n’a survécu.
+I **L’atomisme.** Il n’existe que des atomes, minuscules et insécables, et le vide où ils se meuvent. Le doux, l’amer, le chaud et la couleur ne sont que des effets sur nos sens. **La joie tranquille.** Le bonheur vient de la mesure, non des possessions.
+R Épicure et Lucrèce reprennent son atomisme. La science moderne lui donnera en partie raison, plus de deux mille ans plus tard.
+A On l’appelait « le philosophe qui rit ». Platon, dit-on, aurait voulu brûler tous ses livres, et ne le cite jamais.
+@protagoras|Protagoras|L’homme est la mesure de toutes choses|Sophiste grec|-490|-420|vers 490 – vers 420 av. J.-C.|Abdère|GRC|Protagoras|
+B Né à Abdère, Protagoras est le plus célèbre des sophistes, ces professeurs itinérants qui vendent leurs leçons de parole et de politique. Ami de Périclès, il fait fortune à Athènes.
+I **Le relativisme.** « L’homme est la mesure de toutes choses » : le vent est froid pour celui qui frissonne, tiède pour l’autre, et nul n’a tort. **Deux discours.** Sur tout sujet, on peut soutenir une thèse et son contraire. **L’agnosticisme.** Des dieux, on ne peut savoir ni s’ils sont, ni comment ils sont.
+R Platon a fait de lui l’adversaire de Socrate dans un dialogue qui porte son nom. On le relit aujourd’hui comme un penseur de la démocratie.
+A Un élève, Euathlos, ne devait le payer qu’après son premier procès gagné. Il n’en plaida aucun. Protagoras menaça de l’attaquer : vainqueur, il serait payé par jugement ; vaincu, par contrat.
+@gorgias|Gorgias|Le pouvoir des mots|Sophiste grec|-483|-375|vers 483 – vers 375 av. J.-C.|Lentini, en Sicile|ITA|Gorgias|Gorgias de Léontinoi
+B Envoyé à Athènes en 427 av. J.-C. pour demander de l’aide, Gorgias éblouit l’assemblée par son éloquence. Il devient un professeur de rhétorique très riche, et aurait vécu plus de cent ans.
+I **La parole est un puissant maître.** Dans son « Éloge d’Hélène », il innocente la plus coupable des femmes : si des mots l’ont persuadée, elle n’y pouvait rien, comme sous l’effet d’une drogue. **Le nihilisme.** Rien n’existe ; si quelque chose existait, on ne pourrait le connaître ; si on le connaissait, on ne pourrait le communiquer.
+R Platon l’attaque dans le dialogue qui porte son nom : la rhétorique flatte, elle ne soigne pas. La question de la manipulation par les mots ne nous a plus quittés.
+A Il aurait consacré à Delphes une statue de lui-même en or.
+@xenophon|Xénophon|Le soldat de Socrate|Philosophe, historien et chef militaire grec|-430|-355|vers 430 – vers 355 av. J.-C.|Athènes|GRC|Xénophon|Xénophon d'Athènes
+B Jeune aristocrate athénien, Xénophon suit Socrate. En 401 av. J.-C., il s’engage comme mercenaire auprès du prince perse Cyrus. Le prince est tué, les généraux grecs sont assassinés : Xénophon ramène une armée de dix mille hommes à travers l’Arménie enneigée. Il en tire l’« Anabase ». Banni d’Athènes, il vit longtemps près d’Olympie.
+I **Un Socrate pratique.** Dans les « Mémorables », son maître donne des conseils de bon sens sur l’amitié, la maîtrise de soi et le commandement.
+R Avec Platon, il est notre principal témoin de Socrate. Il a aussi écrit sur l’économie, la chasse et l’équitation.
+A Quand les Dix Mille aperçurent enfin la mer Noire, ils crièrent « Thalassa ! Thalassa ! » : la mer, la mer.
+@antisthene|Antisthène|Le père des cyniques|Philosophe grec|-445|-365|vers 445 – vers 365 av. J.-C.|Athènes|GRC|Antisthène|
+B Élève de Gorgias, puis disciple fervent de Socrate, Antisthène marchait chaque jour depuis Le Pirée pour l’entendre. Après la mort du maître, il enseigne au gymnase du Cynosarge, d’où vient peut-être le nom de « cynique ».
+I **La vertu suffit au bonheur.** Elle réside dans les actes, et n’a pas besoin de longs discours. Le plaisir asservit, l’effort libère : Héraclès est son modèle.
+R Il annonce Diogène, et par lui les stoïciens.
+A Voyant les trous de son manteau, qu’il montrait volontiers, Socrate lui lança : « Je vois ta vanité à travers ton manteau. »
+@diogene|Diogène|Ôte-toi de mon soleil|Philosophe cynique grec|-413|-323|vers 413 – 323 av. J.-C.|Sinope|TUR|Diogène de Sinope|Diogène de Sinope;Diogène le Cynique
+B Chassé de Sinope, sur la mer Noire, pour une affaire de fausse monnaie, Diogène arrive à Athènes et choisit de vivre comme un chien, « kyôn » en grec, d’où le mot « cynique ». Il dort dans une grande jarre, et non dans un tonneau, mendie, et se moque des puissants. Il meurt à Corinthe.
+I **Vivre selon la nature.** Les conventions, la richesse et la gloire sont des chaînes. Il faut s’endurcir, se contenter de peu et dire la vérité à tous. **Citoyen du monde.** Quand on lui demande d’où il vient, il se dit cosmopolite.
+R Il prouve la philosophie par les gestes plutôt que par les livres. Les stoïciens lui doivent beaucoup.
+A Alexandre le Grand lui offrit ce qu’il voulait : « Ôte-toi de mon soleil. » Il se promenait en plein jour avec une lanterne, disant : « Je cherche un homme. » Ces histoires sont sans doute embellies.
+@pyrrhon|Pyrrhon|Suspendre son jugement|Philosophe grec|-360|-275|vers 360 – vers 275 av. J.-C.|Élis|GRC|Pyrrhon d'Élis|Pyrrhon d'Élis
+B Peintre de métier, Pyrrhon suit l’expédition d’Alexandre jusqu’en Inde, où il rencontre des sages nus et impassibles. De retour à Élis, il mène une vie simple et respectée. Il n’écrit rien ; son élève Timon transmet ses idées.
+I **Le scepticisme.** Nous ne savons pas comment sont les choses en elles-mêmes, seulement comment elles nous apparaissent. Mieux vaut donc suspendre son jugement : c’est l’épochè. Alors vient la paix de l’âme.
+R Il donne son nom au pyrrhonisme. Montaigne, grand lecteur des sceptiques, en fait sa méthode.
+A Dans une tempête, alors que les passagers paniquaient, il leur montra un petit cochon qui mangeait tranquillement sur le pont : voilà le calme du sage.
+@zenon-citium|Zénon de Citium|Le fondateur du stoïcisme|Philosophe grec|-334|-262|vers 334 – vers 262 av. J.-C.|Citium, à Chypre|CYP|Zénon de Kition|Zénon de Kition;Zénon de Cittium
+B Marchand de Chypre, Zénon perd sa cargaison dans un naufrage et échoue à Athènes. Chez un libraire, il lit un texte sur Socrate et demande où trouver de tels hommes. On lui montre Cratès le cynique, qui passait : il le suit. Vers 300 av. J.-C., il ouvre son école sous un portique peint, la Stoa, d’où le mot « stoïcisme ».
+I **Vivre en accord avec la nature.** Le monde est gouverné par la raison. Seule la vertu est un bien ; la santé, l’argent et la gloire sont indifférents.
+R Son école durera cinq siècles et comptera un esclave, Épictète, et un empereur, Marc Aurèle.
+A « J’ai fait une bonne traversée le jour où j’ai fait naufrage », aimait-il dire.
+@chrysippe|Chrysippe|Le second fondateur du stoïcisme|Philosophe grec|-280|-206|vers 280 – vers 206 av. J.-C.|Soles, en Cilicie|TUR|Chrysippe de Soles|Chrysippe de Soles
+B Ancien coureur de fond, Chrysippe devient le troisième chef de l’école stoïcienne. Travailleur acharné, il aurait écrit plus de sept cents ouvrages, tous perdus à l’exception de fragments.
+I **Le destin et la liberté.** Un cylindre roule parce qu’on l’a poussé, mais aussi parce qu’il est rond : de même, les événements nous poussent, mais notre réponse dépend de notre caractère. **Une logique nouvelle.** Il étudie les liens entre propositions : « si…, alors… ».
+R « Sans Chrysippe, pas de Portique », disait-on. Sa logique n’a été vraiment comprise qu’au XXe siècle.
+A Il serait mort de rire en voyant un âne manger ses figues, après avoir demandé qu’on lui serve du vin pour les faire passer.
+@lucrece|Lucrèce|L’épicurisme en vers|Poète et philosophe romain|-98|-55|vers 98 – vers 55 av. J.-C.|Rome|ITA|Lucrèce|Titus Lucretius Carus
+B On ne sait presque rien de Lucrèce, sinon qu’il vit à Rome dans le siècle violent des guerres civiles, et qu’il laisse un seul poème, « De la nature », que Cicéron a lu en 54 av. J.-C. Le récit de sa folie, causée par un philtre d’amour, vient de saint Jérôme, un adversaire.
+I **Délivrer de la peur.** Les dieux ne s’occupent pas de nous, l’âme meurt avec le corps, tout est fait d’atomes : nous n’avons donc rien à craindre de la mort. **Le clinamen.** Une légère déviation des atomes rend possibles le monde et la liberté.
+R Il met la doctrine d’Épicure en musique, « comme on enduit de miel le bord d’une coupe » de remède amer. Molière, Diderot et Marx l’ont lu de près.
+A Son poème faillit disparaître : en 1417, le chasseur de manuscrits Poggio Bracciolini en retrouva une copie dans un monastère.
+@philon|Philon d’Alexandrie|Quand la Bible rencontre Platon|Philosophe juif de langue grecque|-20|45|vers 20 av. J.-C. – vers 45 apr. J.-C.|Alexandrie|EGY|Philon d'Alexandrie|
+B Philon appartient à la plus riche famille juive d’Alexandrie. En 39, après de violentes émeutes contre les Juifs, il conduit une délégation à Rome auprès de l’empereur Caligula, qui la reçoit avec moquerie.
+I **L’allégorie.** Les récits de Moïse cachent un sens philosophique : Adam, c’est l’esprit ; Ève, la sensation. **Le Logos.** Entre un Dieu inaccessible et le monde, il place la Parole, modèle et instrument de la création.
+R Il est le premier à unir la Bible et la philosophie grecque. Les Pères de l’Église l’ont abondamment lu et recopié, et c’est grâce à eux que ses livres ont survécu.
+A Il a laissé le récit de son ambassade : pendant qu’ils plaidaient, Caligula courait de pièce en pièce en donnant des ordres de décoration.
+@plotin|Plotin|Remonter vers l’Un|Philosophe grec de l’Empire romain|205|270|vers 205 – 270|Lycopolis, aujourd’hui Assiout|EGY|Plotin|
+B Né en Égypte, Plotin étudie à Alexandrie, puis suit une expédition romaine en Perse pour connaître les sages d’Orient. Il ouvre une école à Rome, fréquentée par des sénateurs et par l’empereur Gallien. Son élève Porphyre réunit ses traités en six groupes de neuf : les « Ennéades ».
+I **L’Un.** Tout déborde d’un principe unique, comme la lumière du soleil : l’Un, puis l’Intelligence, puis l’Âme, puis la matière. **Le retour.** En se purifiant, l’âme peut remonter et s’unir à l’Un.
+R Il fonde le néoplatonisme, qui a nourri saint Augustin, la mystique musulmane et la Renaissance.
+A Selon Porphyre, il semblait « avoir honte d’être dans un corps », et refusa que l’on fasse son portrait.
+@hypatie|Hypatie|La savante d’Alexandrie|Philosophe et mathématicienne grecque|360|415|vers 360 – 415|Alexandrie|EGY|Hypatie|Hypatie d'Alexandrie
+B Fille du mathématicien Théon, Hypatie enseigne à Alexandrie la philosophie de Platon et de Plotin, les mathématiques et l’astronomie. Ses élèves, païens et chrétiens, occupent des postes élevés. En mars 415, prise dans la querelle entre le préfet Oreste et l’évêque Cyrille, elle est massacrée par une foule de chrétiens.
+I **Un savoir commenté.** Ses livres sont perdus. On sait qu’elle a travaillé sur les coniques d’Apollonius et l’arithmétique de Diophante.
+R Elle est devenue un symbole : martyre de la raison pour Voltaire, figure de la science au féminin pour le XXe siècle. Le film « Agora » (2009) raconte sa vie.
+A Ses contemporains la décrivent traversant la ville dans le manteau des philosophes, pour expliquer Platon à qui voulait l’entendre.
+@sextus-empiricus|Sextus Empiricus|L’arsenal des sceptiques|Médecin et philosophe grec|160|210|vers 160 – vers 210|lieu inconnu|GRC|Sextus Empiricus|
+B On ignore presque tout de la vie de Sextus, médecin de l’école empirique. Mais ses livres, les « Esquisses pyrrhoniennes » et « Contre les savants », ont survécu, et c’est par eux que nous connaissons le scepticisme antique.
+I **Dix raisons de douter.** Le miel semble doux à l’un, amer au malade ; une tour carrée paraît ronde de loin. À tout argument s’oppose un argument de force égale. On suspend alors son jugement, et la tranquillité suit, par surprise.
+R Traduit en latin en 1562, il provoque une crise du doute dans toute l’Europe. Montaigne fait peindre ses formules sur les poutres de sa bibliothèque.
+A Il compare le sceptique au peintre Apelle : désespérant de rendre l’écume d’un cheval, celui-ci jeta son éponge sur le tableau, et obtint l’effet parfait.
+@boece|Boèce|Philosopher dans la cellule d’un condamné|Philosophe et homme d’État romain|480|524|vers 480 – 524|Rome|ITA|Boèce|
+B Issu d’une grande famille romaine, Boèce veut traduire en latin tout Platon et tout Aristote. Il devient le ministre de Théodoric, roi ostrogoth d’Italie. Accusé de trahison, il est emprisonné à Pavie, puis exécuté.
+I **La roue de la Fortune.** Richesse, pouvoir et gloire ne nous appartiennent pas : la Fortune ne fait que les prêter. Le vrai bonheur est en Dieu, le souverain bien. **Liberté et prescience.** Dieu voit tout dans un éternel présent ; savoir n’est pas contraindre.
+R « La Consolation de Philosophie », écrite en prison, fut l’un des livres les plus lus du Moyen Âge. Ses traductions ont transmis la logique d’Aristote à l’Occident.
+A Dans son livre, la Philosophie lui apparaît sous les traits d’une femme majestueuse, et commence par chasser les Muses qui le font pleurer.
+@mencius|Mencius|L’homme est naturellement bon|Philosophe chinois|-372|-289|vers 372 – vers 289 av. J.-C.|Zou, dans le Shandong|CHN|Mencius|Mengzi;Meng Tseu
+B Mencius, ou Mengzi, vit à l’époque des Royaumes combattants. Il va de cour en cour conseiller les princes, sans grand succès, puis se retire avec ses disciples.
+I **La bonté naturelle.** Quiconque voit un enfant sur le point de tomber dans un puits est saisi d’effroi : la compassion est un germe présent en tous, qu’il faut cultiver. **Le mandat du Ciel.** Le peuple passe avant le souverain ; un tyran qui l’écrase perd son droit à régner.
+R On l’appelle « le second sage », après Confucius. Son livre fut l’une des bases des examens impériaux.
+A Sa mère déménagea trois fois pour l’élever : près d’un cimetière il jouait aux funérailles, près d’un marché au marchand, près d’une école il se mit enfin à étudier.
+@tchouang-tseu|Tchouang-tseu|Le rêve du papillon|Philosophe taoïste chinois|-369|-288|vers 369 – vers 288 av. J.-C.|Meng, aujourd’hui Shangqiu|CHN|Tchouang-tseu|Zhuangzi;Tchouang Tseu
+B Petit fonctionnaire d’un jardin de laques, Tchouang-tseu, ou Zhuangzi, aurait refusé d’être Premier ministre : il préférait, disait-il, être une tortue vivante qui traîne sa queue dans la boue plutôt qu’une tortue sacrée, morte dans un coffret.
+I **Suivre le cours des choses.** Le boucher Ding découpe un bœuf sans user son couteau, car il passe là où il y a du vide : agir sans forcer, voilà la sagesse. **Relativité des points de vue.** Le grand et le petit, l’utile et l’inutile dépendent de qui regarde.
+R Avec Lao Tseu, il est le grand maître du taoïsme, et l’un des plus beaux écrivains de la Chine.
+A Il rêva qu’il était un papillon. Au réveil, il se demanda s’il était Tchouang-tseu qui avait rêvé d’un papillon, ou un papillon en train de rêver qu’il était Tchouang-tseu.
+@xunzi|Xunzi|La nature humaine est mauvaise|Philosophe confucéen chinois|-310|-235|vers 310 – vers 235 av. J.-C.|Royaume de Zhao, aujourd’hui le Shanxi|CHN|Xun Zi|Xun Zi;Siun Tseu
+B Né dans le royaume de Zhao, Xunzi enseigne à l’académie Jixia, la plus brillante de Chine, avant de devenir magistrat dans le sud.
+I **Redresser l’homme.** Contre Mencius, il affirme que nous naissons égoïstes et envieux. Comme un bois tordu se redresse à la vapeur, l’être humain devient bon par les rites, l’étude et les maîtres. **Le Ciel est indifférent.** La nature suit ses lois et ne récompense personne.
+R Ses deux élèves les plus célèbres, Han Fei et Li Si, ont abandonné le confucianisme pour servir l’État autoritaire des Qin.
+A On dit encore en Chine « le bleu sort de l’indigo et le surpasse » : l’image, tirée de son livre, désigne l’élève qui dépasse son maître.
+@han-fei|Han Fei|La loi plutôt que la vertu|Philosophe légiste chinois|-280|-233|vers 280 – 233 av. J.-C.|Xinzheng|CHN|Han Fei|Han Fei Zi;Han Feizi
+B Prince du royaume de Han, Han Fei est bègue : il écrit donc ce qu’il ne peut dire. Ses textes émerveillent le roi de Qin, futur premier empereur. Mais Li Si, son ancien condisciple, jaloux, le fait emprisonner et le pousse à s’empoisonner.
+I **Le légisme.** Compter sur la bonté des hommes est une folie. Il faut des lois claires, les mêmes pour tous, des récompenses et des châtiments certains. Le prince, lui, doit cacher ses désirs pour ne pas être manipulé.
+R Sa doctrine a servi à unifier la Chine en 221 av. J.-C. On le compare souvent à Machiavel.
+A Un paysan vit un lièvre se tuer contre une souche ; il abandonna sa charrue pour attendre le prochain. C’est, dit Han Fei, ce que font ceux qui gouvernent avec les recettes du passé.
+@mozi|Mozi|L’amour universel|Philosophe chinois|-479|-391|vers 479 – vers 391 av. J.-C.|État de Lu, aujourd’hui le Shandong|CHN|Mozi|Mo Tseu;Mo-tseu
+B Peut-être artisan de métier, Mozi fonde une communauté disciplinée, experte en fortifications, qui se porte au secours des petits États attaqués.
+I **Aimer sans distinction.** Les guerres viennent de ce que chacun préfère sa famille et son pays. Il faut aimer celui d’autrui comme le sien. **L’utilité.** Une pratique se juge à ses effets sur le peuple : Mozi condamne les guerres de conquête, les funérailles ruineuses et même la musique de cour.
+R Rival majeur du confucianisme pendant deux siècles, le moïsme disparaît presque après l’unification de la Chine. Il est redécouvert à l’époque moderne.
+A Apprenant qu’un ingénieur préparait l’attaque d’une ville, il aurait marché dix jours pour le défier sur une maquette. Il repoussa neuf assauts, et la guerre n’eut pas lieu.
+@nagarjuna|Nagarjuna|La vacuité|Philosophe bouddhiste indien|150|250|IIe – IIIe siècle|Sud de l’Inde|IND|Nagarjuna|Nāgārjuna
+B On sait peu de choses sûres de Nagarjuna, moine du sud de l’Inde entouré de légendes. Il fonde l’école Madhyamaka, la « voie du milieu ».
+I **La vacuité.** Rien n’existe par soi-même : tout dépend d’autre chose, comme le feu du combustible. Dire que les choses sont vides, ce n’est pas dire qu’elles ne sont rien, mais qu’elles n’ont pas d’essence propre. **Deux vérités.** L’une, courante, suffit à la vie ; l’autre, ultime, dissout tous les concepts.
+R Il est la référence des bouddhismes du Tibet, de Chine et du Japon. Certains le rapprochent des sceptiques grecs et de Wittgenstein.
+A Son nom mêle « naga », le serpent, et « arjuna », un héros. La légende veut que des serpents lui aient confié, au fond de la mer, des textes cachés du Bouddha.
+@shankara|Shankara|Tout est un|Philosophe indien|700|750|VIIIe siècle|Kaladi, au Kerala|IND|Adi Shankara|Adi Shankara;Çankara
+B Né au Kerala, Shankara renonce au monde encore enfant, selon la tradition, et parcourt l’Inde en débattant avec les maîtres des autres écoles. Il serait mort à trente-deux ans.
+I **L’Advaita, la non-dualité.** L’âme individuelle, atman, et l’absolu, brahman, sont une seule et même réalité. Nous croyons être séparés par ignorance, comme on prend, dans la pénombre, une corde pour un serpent. La connaissance fait disparaître l’illusion.
+R Ses commentaires des Upanishad et de la Bhagavad-Gita font de lui le philosophe le plus influent de l’hindouisme. On lui attribue la fondation de quatre grands monastères, aux quatre coins de l’Inde.
+A Sa mère refusait de le laisser devenir moine. Un crocodile le saisit dans la rivière ; il lui demanda sa permission pour mourir libre. Elle céda, et l’animal le lâcha.
+@zhu-xi|Zhu Xi|Le grand ordonnateur du confucianisme|Philosophe chinois|1130|1200|1130–1200|Youxi, dans le Fujian|CHN|Zhu Xi|Tchou Hi
+B Lettré et fonctionnaire de la dynastie Song, Zhu Xi dénonce la corruption et passe une grande partie de sa vie loin du pouvoir, à enseigner. Ses idées sont condamnées à la fin de sa vie, puis deviennent la doctrine officielle.
+I **Le li et le qi.** Toute chose unit un principe, li, et une énergie matérielle, qi. **L’étude des choses.** En examinant patiemment le monde et les classiques, on comprend un jour, d’un coup, le principe qui les relie.
+R Il choisit les « Quatre Livres » et les commente. Ils serviront de programme aux examens impériaux de 1313 à 1905, et marqueront aussi la Corée et le Japon.
+A Il a relevé l’académie de la Grotte du cerf blanc, dont le règlement fut copié dans toute l’Asie orientale.
+@wang-yangming|Wang Yangming|Savoir, c’est agir|Philosophe et général chinois|1472|1529|1472–1529|Yuyao, dans le Zhejiang|CHN|Wang Yangming|Wang Shouren
+B Fonctionnaire sous les Ming, Wang Yangming défend des innocents, est battu publiquement et exilé dans un village perdu du Guizhou. Là, une nuit, il a une illumination. Revenu en grâce, il devient un général victorieux.
+I **L’unité du savoir et de l’action.** Celui qui sait ce qu’est la piété filiale et ne la pratique pas ne la connaît pas encore. **Le savoir inné.** Chacun porte en soi la connaissance du bien ; il suffit de la dégager de l’égoïsme.
+R Il est le grand rival de Zhu Xi. Ses idées ont inspiré des réformateurs japonais du XIXe siècle.
+A Jeune homme, pour appliquer la méthode de Zhu Xi, il contempla des bambous pendant sept jours afin d’en saisir le principe. Il ne trouva rien, et tomba malade.
+@al-kindi|Al-Kindi|Le premier philosophe des Arabes|Philosophe et savant arabe|801|873|vers 801 – vers 873|Koufa|IRQ|Al-Kindi|Alkindi
+B Issu d’une noble tribu arabe, Al-Kindi travaille à Bagdad auprès des califes abbassides, autour de la Maison de la sagesse, où l’on traduit les Grecs. Un calife moins favorable le fait fouetter et lui confisque sa bibliothèque.
+I **Accueillir la vérité d’où qu’elle vienne.** Il ne faut pas rougir de la prendre chez des peuples étrangers. **Foi et raison.** La philosophie et la révélation visent le même Dieu unique, créateur du monde.
+R Il crée le vocabulaire philosophique arabe et écrit sur l’optique, la musique et la médecine.
+A Il est l’auteur du plus ancien traité connu de déchiffrement par l’analyse des fréquences : compter les lettres d’un message secret pour deviner le code.
+@al-farabi|Al-Farabi|Le second maître|Philosophe musulman|872|950|vers 872 – 950|Région de Farab|KAZ|Al-Farabi|Alfarabi
+B Né en Asie centrale, Al-Farabi étudie à Bagdad auprès de chrétiens spécialistes d’Aristote, puis finit sa vie en Syrie, à la cour d’Alep et à Damas. Il vit sobrement, dans un habit de soufi.
+I **La cité vertueuse.** Comme le corps a un cœur, la cité a besoin d’un chef sage, à la fois philosophe et prophète, qui guide chacun vers le bonheur. **Accorder Platon et Aristote.** Leurs différences cachent une même vérité.
+R Les penseurs arabes l’appelaient « le second maître », le premier étant Aristote. Avicenne et Maïmonide lui doivent beaucoup.
+A Avicenne avait lu quarante fois la « Métaphysique » d’Aristote sans la comprendre. Un petit livre d’Al-Farabi, acheté presque malgré lui au marché, l’éclaira enfin ; de joie, il fit l’aumône aux pauvres.
+@al-ghazali|Al-Ghazali|Le professeur qui cessa de croire aux preuves|Théologien et philosophe persan|1058|1111|1058–1111|Tus, près de Machhad|IRN|Al-Ghazali|Algazel;Abu Hamid al-Ghazali
+B Al-Ghazali enseigne à Bagdad, au sommet de la gloire, quand une crise l’atteint en 1095 : il perd littéralement la parole. Il quitte tout, part en pèlerin à Damas, Jérusalem et La Mecque, et se tourne vers le soufisme.
+I **Les limites de la raison.** Dans « L’Incohérence des philosophes », il attaque Avicenne. La cause et l’effet ne sont pas liés par nécessité : le coton brûle près du feu parce que Dieu le veut ainsi. **L’expérience intérieure.** Savoir ce qu’est l’ivresse n’est pas être ivre ; de même, la foi se goûte.
+R Averroès lui répondra par « L’Incohérence de l’Incohérence ». Sa critique de la cause annonce celle de Hume.
+A Des brigands lui volèrent ses notes. « Comment prétends-tu savoir, lui dit leur chef, si nous t’enlevons ton savoir en prenant un sac ? » Il apprit dès lors tout par cœur.
+@ibn-arabi|Ibn Arabi|Le plus grand des maîtres|Mystique et philosophe andalou|1165|1240|1165–1240|Murcie|ESP|Ibn Arabi|Ibn 'Arabî
+B Né à Murcie, formé à Séville, Ibn Arabi voyage toute sa vie, de Tunis à La Mecque et à l’Anatolie, avant de s’établir à Damas. Il laisse des centaines d’ouvrages, dont les immenses « Illuminations de La Mecque ».
+I **L’unicité de l’être.** Seul Dieu existe vraiment ; le monde est le miroir où il se contemple. **L’homme parfait.** L’être humain accompli réunit tous les noms divins. **La religion de l’amour.** Son cœur, dit-il dans un poème, peut accueillir toutes les formes.
+R Les soufis le nomment « le plus grand maître » ; des juristes l’ont jugé hérétique.
+A Tout jeune, il rencontra le vieil Averroès. Le philosophe lui demanda si l’illumination donnait la même vérité que la raison. « Oui et non », répondit l’adolescent, et Averroès pâlit.
+@maimonide|Maïmonide|Le guide des égarés|Philosophe, médecin et rabbin|1138|1204|1138–1204|Cordoue|ESP|Moïse Maïmonide|Moïse Maïmonide;Rambam
+B Né à Cordoue, Maïmonide fuit avec sa famille la persécution des Almohades. Après Fès et la Palestine, il s’établit au Caire, où il devient médecin à la cour de Saladin et chef de la communauté juive. Il soigne le jour, écrit la nuit.
+I **Dire Dieu par la négative.** On ne peut dire ce que Dieu est, seulement ce qu’il n’est pas. **Accorder la Loi et la raison.** Quand la Bible contredit une vérité démontrée, c’est qu’il faut la lire comme une image.
+R Son « Guide des égarés », écrit en arabe, a marqué Thomas d’Aquin, Spinoza et Leibniz. Son code de la loi juive fait toujours autorité.
+A Un dicton dit : « De Moïse à Moïse, nul ne fut comme Moïse. »
+@anselme|Anselme de Cantorbéry|Prouver Dieu par son idée|Moine, théologien et philosophe|1033|1109|1033–1109|Aoste|ITA|Anselme de Cantorbéry|Saint Anselme;Anselme de Canterbury
+B Né à Aoste, Anselme devient moine puis abbé au Bec, en Normandie. Nommé archevêque de Cantorbéry en 1093, il s’oppose aux rois d’Angleterre sur les droits de l’Église et connaît deux fois l’exil.
+I **L’argument ontologique.** Dieu est « ce dont on ne peut rien penser de plus grand ». S’il n’existait que dans l’esprit, on pourrait penser plus grand encore : il existe donc. **La foi cherche l’intelligence.** Il ne s’agit pas de comprendre pour croire, mais de croire pour comprendre.
+R Repris par Descartes, réfuté par Kant, son argument n’a jamais cessé d’être discuté.
+A Le moine Gaunilon lui répondit aussitôt : avec ce raisonnement, on prouverait l’existence d’une île parfaite. Anselme fit copier l’objection à la suite de son livre.
+@albert-le-grand|Albert le Grand|Le maître qui voulut tout savoir|Dominicain, philosophe et naturaliste|1200|1280|vers 1200 – 1280|Lauingen, en Bavière|DEU|Albert le Grand|Albertus Magnus
+B Dominicain d’origine souabe, Albert enseigne à Paris et à Cologne. Il est le maître de Thomas d’Aquin, qu’il défend contre ceux qui l’appellent « le bœuf muet ». Il est brièvement évêque de Ratisbonne.
+I **Rendre Aristote accessible.** Il commente toute son œuvre et la complète par ses propres observations : plantes, minéraux, faucons, abeilles. Dans l’étude de la nature, dit-il, on ne cherche pas le miracle, mais les causes.
+R On le surnomme « le Docteur universel ». Il est le saint patron des savants.
+A Sa réputation fit de lui un magicien : la légende lui attribue une tête de bronze parlante, que Thomas d’Aquin aurait brisée, lassé de ses bavardages.
+@roger-bacon|Roger Bacon|Sans expérience, rien ne se sait vraiment|Franciscain, philosophe et savant anglais|1220|1292|vers 1220 – vers 1292|Ilchester, en Angleterre|GBR|Roger Bacon|
+B Formé à Oxford et à Paris, Roger Bacon devient franciscain. Le pape Clément IV lui demande ses idées : il lui envoie en 1267 l’« Opus majus ». Selon une tradition incertaine, son ordre l’aurait ensuite emprisonné.
+I **L’expérience.** Le raisonnement conclut, mais ne rassure pas l’esprit ; seul l’essai apporte la certitude. Il faut aussi apprendre les langues et les mathématiques.
+R Il étudie l’optique et décrit la poudre à canon, l’un des premiers en Europe. On en a fait un précurseur de la science moderne, avec un peu d’exagération.
+A Il imaginait des navires sans rameurs, des chars sans chevaux et des machines volantes.
+@duns-scot|Duns Scot|Le Docteur subtil|Franciscain, théologien et philosophe écossais|1266|1308|vers 1266 – 1308|Duns, en Écosse|GBR|Jean Duns Scot|Jean Duns Scot;John Duns Scotus
+B Franciscain écossais, Duns Scot enseigne à Oxford, à Paris et à Cologne, où il meurt vers quarante-deux ans. Il est chassé de Paris en 1303 pour avoir refusé de soutenir Philippe le Bel contre le pape.
+I **L’univocité de l’être.** Le mot « être » a le même sens pour Dieu et pour ses créatures. **L’heccéité.** Ce qui fait que Socrate est lui, et pas seulement un homme, est une réalité propre, sa singularité. **La volonté.** Elle est libre, et non soumise à l’intelligence.
+R Il est le grand rival de Thomas d’Aquin. Heidegger et Deleuze s’en sont nourris.
+A En anglais, les humanistes de la Renaissance, lassés de ses disciples, ont tiré de son nom le mot « dunce », cancre.
+@ockham|Guillaume d’Ockham|Le rasoir|Franciscain et philosophe anglais|1287|1347|vers 1287 – 1347|Ockham, dans le Surrey|GBR|Guillaume d'Ockham|William of Ockham;Guillaume d'Occam
+B Franciscain anglais, Ockham est convoqué en Avignon pour hérésie. Il y conclut que c’est le pape qui se trompe, sur la pauvreté du Christ. En 1328, il s’enfuit de nuit et se réfugie auprès de l’empereur, à Munich.
+I **Le nominalisme.** Seuls les individus existent ; « l’homme » ou « la rose » en général ne sont que des mots et des signes dans l’esprit. **Le rasoir d’Ockham.** Il ne faut pas multiplier les êtres sans nécessité : entre deux explications, mieux vaut d’abord la plus simple.
+R Il sépare la foi de la raison et le pouvoir du pape de celui de l’empereur, ouvrant la voie aux modernes.
+A Il inspire Guillaume de Baskerville, le moine enquêteur du « Nom de la rose » d’Umberto Eco.
+@eckhart|Maître Eckhart|Devenir vide pour accueillir Dieu|Théologien et mystique allemand|1260|1328|vers 1260 – 1328|Près de Gotha, en Thuringe|DEU|Maître Eckhart|Johannes Eckhart
+B Dominicain, professeur à Paris, Eckhart prêche en allemand aux religieuses et aux laïcs de Strasbourg et de Cologne. Accusé d’hérésie, il se défend, mais meurt avant que le pape condamne une partie de ses propositions, en 1329.
+I **Le détachement.** Il faut se vider de tout, même de ses désirs pieux, pour que Dieu naisse dans l’âme. « L’œil par lequel je vois Dieu est l’œil par lequel Dieu me voit. »
+R Il forge une partie du vocabulaire philosophique allemand. Schopenhauer l’a rapproché du bouddhisme, et Heidegger lui doit l’idée de sérénité.
+A « La rose est sans pourquoi » : le vers du poète Silesius, trois siècles plus tard, vient en droite ligne de lui.
+@hildegarde|Hildegarde de Bingen|La voyante aux mille talents|Abbesse, mystique et savante allemande|1098|1179|1098–1179|Bermersheim vor der Höhe|DEU|Hildegarde de Bingen|
+B Confiée enfant à un monastère, Hildegarde devient abbesse. À quarante-deux ans, elle se sent appelée à écrire ses visions. Le pape l’approuve. Elle fonde son propre couvent près de Bingen, prêche en public et écrit aux empereurs.
+I **La viriditas.** Une force verte, la vigueur de la création, circule dans les plantes, les corps et les âmes. L’être humain est un petit monde relié au grand.
+R Elle laisse des livres de visions, des traités sur les plantes et la médecine, et plus de soixante-dix chants, parmi les plus beaux du Moyen Âge. Elle est docteur de l’Église depuis 2012.
+A Elle inventa une langue secrète d’un millier de mots, avec son alphabet, dont on ignore toujours l’usage.
+@pic-de-la-mirandole|Jean Pic de la Mirandole|La dignité de l’homme|Philosophe italien|1463|1494|1463–1494|Mirandola|ITA|Jean Pic de la Mirandole|Pic de La Mirandole;Giovanni Pico della Mirandola
+B Prince riche et prodige, Pic apprend le latin, le grec, l’hébreu et l’arabe. À vingt-trois ans, il propose de débattre à Rome de neuf cents thèses avec tous les savants d’Europe. Le pape l’interdit. Protégé par Laurent de Médicis, il meurt à Florence à trente et un ans, empoisonné à l’arsenic, semble-t-il.
+I **L’homme sans place fixe.** Dieu n’a donné à l’homme aucune nature déterminée : il peut descendre au rang des bêtes ou s’élever jusqu’au divin. Sa dignité, c’est de se façonner lui-même.
+R Son « Discours sur la dignité de l’homme » est le manifeste de l’humanisme.
+A Sa mémoire est restée proverbiale : on disait qu’il pouvait réciter un poème à l’envers après l’avoir entendu une fois.
+@ficin|Marsile Ficin|Platon revient à Florence|Philosophe italien|1433|1499|1433–1499|Figline Valdarno|ITA|Marsile Ficin|Marsilio Ficino
+B Fils d’un médecin des Médicis, Ficin reçoit de Cosme une villa à Careggi et des manuscrits grecs. Il est le premier à traduire en latin tous les dialogues de Platon, puis Plotin.
+I **L’amour platonique.** L’expression vient de lui : la beauté d’un être éveille le désir de remonter jusqu’à la Beauté divine. **L’âme au centre.** Elle relie le monde des corps et celui de Dieu.
+R Autour de lui se forme l’« Académie platonicienne », qui inspire Botticelli et Michel-Ange.
+A Cosme mourant lui demanda de mettre Platon de côté et de traduire d’abord les textes d’Hermès Trismégiste, qu’il voulait lire avant de mourir.
+@la-boetie|Étienne de La Boétie|Pourquoi obéissons-nous ?|Écrivain et magistrat français|1530|1563|1530–1563|Sarlat|FRA|Étienne de La Boétie|
+B Né à Sarlat, orphelin jeune, La Boétie écrit à seize ou dix-huit ans son « Discours de la servitude volontaire ». Conseiller au parlement de Bordeaux, il y rencontre Montaigne. Il meurt à trente-deux ans, sans doute de la peste ou de la dysenterie.
+I **La servitude volontaire.** Un tyran est seul, et nous sommes des milliers : il n’a que le pouvoir que nous lui donnons. L’habitude, les divertissements et l’intérêt de quelques complices nous tiennent. « Soyez résolus de ne servir plus, et vous voilà libres. »
+R Son texte a nourri les protestants, les anarchistes et les penseurs de la désobéissance civile.
+A Montaigne expliqua leur amitié par une phrase : « Parce que c’était lui, parce que c’était moi. »
+@bodin|Jean Bodin|L’inventeur de la souveraineté|Juriste et philosophe français|1530|1596|vers 1530 – 1596|Angers|FRA|Jean Bodin|
+B Juriste né à Angers, Bodin vit les guerres de Religion. Il échappe de peu au massacre de la Saint-Barthélemy. Député du tiers état en 1576, il plaide pour la paix religieuse, au prix de la faveur du roi.
+I **La souveraineté.** Elle est « la puissance absolue et perpétuelle d’une république » : une seule autorité fait la loi, au-dessus des factions. Mais elle respecte la loi divine, la loi naturelle et la propriété.
+R Ses « Six Livres de la République » (1576) ont façonné l’État moderne. Il est aussi l’un des premiers à relier la hausse des prix à l’or venu d’Amérique.
+A Le même homme, défenseur de la tolérance, a écrit un manuel redoutable pour chasser les sorcières.
+@giordano-bruno|Giordano Bruno|Des mondes à l’infini|Philosophe italien|1548|1600|1548–1600|Nola, près de Naples|ITA|Giordano Bruno|
+B Dominicain à Naples, Bruno s’enfuit en 1576, soupçonné d’hérésie. Il enseigne à Genève, Paris, Londres, Wittenberg. De retour à Venise, il est livré à l’Inquisition. Après huit ans de prison, il refuse de se rétracter et est brûlé vif à Rome le 17 février 1600.
+I **L’univers infini.** Il n’a ni centre ni bord ; les étoiles sont des soleils entourés d’autres terres, peut-être habitées. **Dieu dans la nature.** Une même âme anime toutes choses.
+R On en a fait un martyr de la libre pensée. Sa condamnation visait surtout ses idées sur la Trinité et le Christ, mais aussi la pluralité des mondes.
+A Il aurait dit à ses juges : « Vous avez plus peur en prononçant cette sentence que moi en la recevant. »
+@gracian|Baltasar Gracián|L’art de réussir dans un monde de masques|Jésuite et écrivain espagnol|1601|1658|1601–1658|Belmonte, près de Calatayud|ESP|Baltasar Gracián|Baltasar Gracian
+B Jésuite aragonais, Gracián publie sans l’accord de ses supérieurs, souvent sous le nom de son frère. Son roman « Le Criticon » lui vaut d’être privé de sa chaire, mis au pain et à l’eau et exilé.
+I **La prudence.** Dans un monde d’apparences, il faut savoir attendre, cacher son jeu, ne pas éclipser son maître et soigner la fin autant que le début. « Ce qui est bon, s’il est court, est deux fois bon. »
+R Traduit dans toute l’Europe, il inspire La Rochefoucauld. Schopenhauer le traduit en allemand, et Nietzsche l’admire.
+A Ses maximes connaissent une seconde vie dans les manuels de stratégie d’entreprise.

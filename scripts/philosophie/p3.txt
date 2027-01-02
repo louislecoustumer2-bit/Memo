@@ -1,0 +1,195 @@
+@husserl|Edmund Husserl|Retour aux choses mêmes|Philosophe allemand d’origine autrichienne|1859|1938|1859–1938|Prossnitz, aujourd’hui Prostějov|CZE|Edmund Husserl|
+B Mathématicien de formation, né en Moravie dans une famille juive, Husserl enseigne à Göttingen puis à Fribourg. En 1933, les lois nazies l’excluent de l’université, où son élève Heidegger est devenu recteur.
+I **La phénoménologie.** Mettons entre parenthèses nos croyances sur le monde, et décrivons comment les choses nous apparaissent. **L’intentionnalité.** Toute conscience est conscience de quelque chose : elle n’est pas une boîte, mais un mouvement vers l’objet.
+R Heidegger, Sartre, Merleau-Ponty et Levinas partent de lui.
+A En 1938, un franciscain belge, le père Van Breda, sauva des nazis ses quarante mille pages de notes en les envoyant à Louvain par la valise diplomatique.
+@frege|Gottlob Frege|Une logique pour les mathématiques|Mathématicien et philosophe allemand|1848|1925|1848–1925|Wismar|DEU|Gottlob Frege|
+B Frege enseigne toute sa vie à Iéna, presque inconnu. Il veut prouver que l’arithmétique n’est que de la logique. En 1902, alors que son grand livre est sous presse, Bertrand Russell lui écrit qu’il contient une contradiction.
+I **Une écriture des concepts.** Son langage symbolique de 1879 remplace la logique d’Aristote. **Sens et référence.** « L’étoile du matin » et « l’étoile du soir » désignent la même planète, Vénus, mais sous deux sens différents.
+R Il est le père de la logique moderne et de la philosophie analytique.
+A Il ajouta à son livre un appendice d’une honnêteté rare : rien n’est plus fâcheux, écrit-il, que de voir ébranler les fondations de l’édifice quand le travail s’achève.
+@whitehead|Alfred North Whitehead|Le monde est un processus|Mathématicien et philosophe anglais|1861|1947|1861–1947|Ramsgate|GBR|Alfred North Whitehead|
+B Professeur à Cambridge, Whitehead passe dix ans avec son élève Bertrand Russell à écrire les « Principia Mathematica ». À soixante-trois ans, il part enseigner à Harvard et y commence une deuxième carrière, en métaphysique.
+I **La philosophie du processus.** La réalité n’est pas faite de choses, mais d’événements reliés. **Le concret mal placé.** Notre erreur est de prendre nos abstractions pour la réalité.
+R Il influence la théologie, l’écologie et des penseurs comme Deleuze et Latour.
+A On lui doit la formule selon laquelle toute la philosophie européenne est une suite de notes en bas de page à Platon. Dans les « Principia », il faut des centaines de pages pour établir que 1 + 1 = 2.
+@dewey|John Dewey|Apprendre en faisant|Philosophe et pédagogue américain|1859|1952|1859–1952|Burlington, dans le Vermont|USA|John Dewey|
+B Professeur à Chicago, puis à Columbia, Dewey ouvre en 1896 une école-laboratoire où les enfants cuisinent, tissent et bricolent pour comprendre. Il s’engage dans tous les débats de son pays jusqu’à plus de quatre-vingt-dix ans.
+I **Penser, c’est résoudre des problèmes.** Les idées sont des outils. **L’école, une société en miniature.** On y apprend la démocratie en la vivant, car elle n’est pas seulement un régime, mais une manière de vivre ensemble.
+R Il marque l’éducation nouvelle dans le monde entier, et la philosophie de l’art avec « L’Art comme expérience » (1934).
+A En 1937, à soixante-dix-huit ans, il présida à Mexico la commission qui examina les accusations de Staline contre Trotski, et conclut à son innocence.
+@max-weber|Max Weber|Le désenchantement du monde|Sociologue et philosophe allemand|1864|1920|1864–1920|Erfurt|DEU|Max Weber|
+B Juriste et économiste brillant, Weber s’effondre en 1897, peu après une dispute avec son père, mort ensuite sans réconciliation. Il ne reprend vraiment l’enseignement qu’à la fin de sa vie, et meurt de la grippe espagnole.
+I **Le désenchantement.** La science et le calcul chassent la magie du monde, et nous enferment dans une « cage d’acier ». **Trois autorités.** On obéit par tradition, par charisme ou par la loi. **Deux éthiques.** Celle de la conviction suit ses principes, celle de la responsabilité répond des conséquences.
+R Il est l’un des fondateurs de la sociologie. Sa définition de l’État, détenteur du monopole de la violence légitime, est partout citée.
+A Sa femme, Marianne, philosophe et féministe, a publié une grande partie de son œuvre après sa mort.
+@durkheim|Émile Durkheim|La société est plus que ses membres|Sociologue et philosophe français|1858|1917|1858–1917|Épinal|FRA|Émile Durkheim|
+B Fils et petit-fils de rabbins, Durkheim choisit l’École normale et la République. Il crée à Bordeaux, puis à la Sorbonne, l’enseignement de la sociologie. Son fils André meurt à la guerre en 1915 ; il ne s’en remet pas.
+I **Les faits sociaux.** Il faut les traiter « comme des choses » : ils s’imposent à nous de l’extérieur. **L’anomie.** Quand les règles s’effacent, les individus se perdent. **La religion.** À travers ses dieux, c’est elle-même que la société adore.
+R Il fait de la sociologie une science, avec « Le Suicide » (1897) pour modèle.
+A Il fut camarade de Jaurès et de Bergson à l’École normale, où l’on surnommait ce jeune homme grave « le métaphysicien ».
+@simmel|Georg Simmel|Le philosophe de la grande ville|Philosophe et sociologue allemand|1858|1918|1858–1918|Berlin|DEU|Georg Simmel|
+B Né au cœur de Berlin, Simmel attire des foules à ses cours, mais l’antisémitisme lui barre longtemps une vraie chaire. Il n’est nommé professeur qu’à cinquante-six ans, à Strasbourg.
+I **L’homme blasé.** Dans la métropole, trop d’images nous assaillent : nous nous protégeons par l’indifférence. **L’argent.** Il nous libère des personnes, mais réduit toute chose à une quantité. **La mode.** Elle permet d’imiter et de se distinguer à la fois.
+R Il étudie la vie quotidienne, le repas, le secret, l’étranger, comme personne avant lui.
+A « Je sais que je mourrai sans héritier spirituel », écrit-il : son héritage, comme de l’argent liquide, serait dépensé par chacun à sa façon.
+@scheler|Max Scheler|L’ordre du cœur|Philosophe allemand|1874|1928|1874–1928|Munich|DEU|Max Scheler|
+B Personnalité brûlante, Scheler perd deux postes à cause de scandales amoureux. Converti au catholicisme, il s’en éloigne plus tard. Il meurt d’une crise cardiaque juste après sa nomination à Francfort.
+I **Les valeurs se sentent.** Contre Kant, il soutient que l’émotion nous révèle un ordre réel des valeurs, de l’agréable au sacré. **Le ressentiment.** Reprenant Nietzsche, il le décrit comme un auto-empoisonnement de l’âme. **L’homme.** Il est l’animal qui peut dire non.
+R Il fonde l’anthropologie philosophique. Karol Wojtyła, futur Jean-Paul II, lui a consacré une thèse.
+A À sa mort, Heidegger salua en lui la force philosophique la plus puissante de l’Allemagne d’alors.
+@unamuno|Miguel de Unamuno|Le sentiment tragique de la vie|Philosophe et écrivain espagnol|1864|1936|1864–1936|Bilbao|ESP|Miguel de Unamuno|
+B Recteur de l’université de Salamanque, Unamuno est exilé par la dictature en 1924, puis revient en héros. D’abord favorable au soulèvement de 1936, il s’en détache, et meurt assigné à résidence, le 31 décembre.
+I **La faim d’immortalité.** La raison nous dit que nous mourrons, le cœur refuse : vivre, c’est habiter ce conflit. La foi est un doute qui lutte. Don Quichotte, qui préfère l’idéal au ridicule, est son saint.
+R « Du sentiment tragique de la vie » (1913) annonce l’existentialisme. Son roman « Brouillard » fait discuter un personnage avec son auteur.
+A Le 12 octobre 1936, face aux franquistes, il aurait lancé : « Vous vaincrez, mais vous ne convaincrez pas. » Les mots exacts sont discutés, mais non l’affrontement.
+@ortega-y-gasset|José Ortega y Gasset|Je suis moi et ma circonstance|Philosophe espagnol|1883|1955|1883–1955|Madrid|ESP|José Ortega y Gasset|Ortega y Gasset
+B Né dans une famille de journalistes de Madrid, formé en Allemagne, Ortega ouvre l’Espagne aux idées d’Europe avec sa « Revista de Occidente ». Député de la République, il s’exile quand éclate la guerre civile.
+I **La vie d’abord.** « Je suis moi et ma circonstance, et si je ne la sauve pas, je ne me sauve pas. » On ne pense jamais hors d’une situation. **L’homme-masse.** Satisfait de lui-même, il jouit de la civilisation sans savoir ce qu’elle coûte, dans toutes les classes sociales.
+R « La Révolte des masses » (1930) en fait un penseur lu dans le monde entier. Il y appelle à des États-Unis d’Europe.
+A Il écrivait souvent ses livres en feuilleton dans les journaux, disant que la clarté est la politesse du philosophe.
+@croce|Benedetto Croce|Toute histoire est contemporaine|Philosophe et historien italien|1866|1952|1866–1952|Pescasseroli|ITA|Benedetto Croce|
+B À dix-sept ans, Croce survit au tremblement de terre d’Ischia, qui tue ses parents et sa sœur, et le laisse des heures sous les décombres. Riche et indépendant, il vit à Naples parmi ses livres. Sous Mussolini, il devient la voix de l’opposition libérale.
+I **L’art est intuition.** Il n’est ni morale ni science, mais expression. **L’histoire.** Nous interrogeons le passé à partir de nos questions d’aujourd’hui. Elle est le récit de la liberté.
+R Il domine la culture italienne pendant un demi-siècle. Gramsci l’a lu et combattu en prison.
+A En 1925, il rédigea le « Manifeste des intellectuels antifascistes ». Trop célèbre pour être arrêté, il fut surveillé, et sa maison saccagée.
+@gramsci|Antonio Gramsci|Conquérir les esprits avant le pouvoir|Philosophe et homme politique italien|1891|1937|1891–1937|Ales, en Sardaigne|ITA|Antonio Gramsci|
+B Sarde, pauvre et bossu depuis l’enfance, Gramsci cofonde le Parti communiste italien en 1921. Mussolini le fait arrêter en 1926. En prison, malade, il remplit trente-trois cahiers. Il meurt quelques jours après sa libération.
+I **L’hégémonie culturelle.** Une classe domine moins par la force que par les idées qu’elle fait passer pour évidentes, à l’école, dans la presse, à l’église. Il faut donc gagner la bataille de la culture. **Tous les hommes sont philosophes.**
+R Ses « Cahiers de prison » sont lus aujourd’hui à gauche comme à droite.
+A Il avait fait sienne une devise : « Pessimisme de l’intelligence, optimisme de la volonté. »
+@lukacs|György Lukács|La conscience de classe|Philosophe hongrois|1885|1971|1885–1971|Budapest|HUN|Georg Lukács|Georg Lukács
+B Fils d’un banquier de Budapest, Lukács passe de l’esthétique au communisme en 1918. Commissaire du peuple, exilé, il survit aux purges à Moscou. Ministre pendant l’insurrection de 1956, il est déporté en Roumanie, puis autorisé à rentrer.
+I **La réification.** Dans le capitalisme, les relations humaines prennent l’apparence de rapports entre des choses. **Le roman.** Il est l’épopée d’un monde abandonné par les dieux.
+R « Histoire et conscience de classe » (1923) fonde le marxisme occidental, que le parti l’obligea pourtant à renier.
+A Arrêté en 1956, on lui demanda s’il était armé : il aurait tendu son stylo.
+@cassirer|Ernst Cassirer|L’homme, animal symbolique|Philosophe allemand|1874|1945|1874–1945|Breslau, aujourd’hui Wrocław|POL|Ernst Cassirer|
+B Professeur à Hambourg, Cassirer est l’un des premiers recteurs juifs d’une université allemande. Dès 1933, il s’exile : Oxford, la Suède, puis les États-Unis.
+I **Les formes symboliques.** Nous ne vivons pas dans un monde de choses, mais dans un réseau de symboles : le langage, le mythe, l’art, la science. Chacun est une façon de donner forme au réel.
+R Son « Essai sur l’homme » (1944) est un classique. « Le Mythe de l’État » analyse la fabrique nazie des mythes.
+A En 1929, à Davos, il débat avec Heidegger devant de jeunes philosophes, dont Levinas. Beaucoup y virent le choc de deux époques.
+@jaspers|Karl Jaspers|Les situations limites|Psychiatre et philosophe allemand|1883|1969|1883–1969|Oldenbourg|DEU|Karl Jaspers|
+B Psychiatre, puis philosophe à Heidelberg, Jaspers est exclu de l’université par les nazis, car sa femme est juive. Le couple garde du poison sur lui. Leur déportation était fixée au 14 avril 1945 ; les Américains arrivent le 1er.
+I **Les situations limites.** La mort, la souffrance, la faute, la lutte : on ne peut les éviter, et c’est en les affrontant que l’on devient soi. **L’âge axial.** Entre 800 et 200 av. J.-C., la Chine, l’Inde, la Perse, Israël et la Grèce inventent ensemble la pensée réflexive.
+R « La Culpabilité allemande » (1946) distingue quatre formes de faute, et aide un pays à se regarder.
+A Il dirigea la thèse de Hannah Arendt, et resta son ami jusqu’à sa mort.
+@heidegger|Martin Heidegger|La question de l’être|Philosophe allemand|1889|1976|1889–1976|Messkirch|DEU|Martin Heidegger|
+B Fils d’un sacristain souabe, Heidegger devient célèbre avec « Être et Temps » (1927). En 1933, il est recteur de Fribourg et adhère au parti nazi. Interdit d’enseigner après la guerre, il ne s’expliquera jamais vraiment. Ses « Cahiers noirs », publiés depuis 2014, contiennent des passages antisémites.
+I **Le Dasein.** L’homme est l’être pour qui son propre être est une question. Jeté dans le monde, il se perd dans le « on ». L’angoisse et la pensée de sa mort le rappellent à lui-même. **La technique.** Elle nous fait voir la nature comme un simple stock.
+R Il a marqué Sartre, Arendt, Gadamer, Levinas et Derrida. Peut-on séparer l’œuvre de l’engagement ? Le débat reste ouvert.
+A Il écrivait dans une hutte sans confort de la Forêt-Noire, à Todtnauberg.
+@wittgenstein|Ludwig Wittgenstein|Les limites de mon langage|Philosophe autrichien, puis britannique|1889|1951|1889–1951|Vienne|AUT|Ludwig Wittgenstein|
+B Né dans l’une des familles les plus riches d’Autriche, Wittgenstein donne son héritage. Il écrit le « Tractatus » dans les tranchées, puis, croyant avoir tout résolu, devient instituteur de village et jardinier. Il revient à Cambridge en 1929 et critique sa première pensée.
+I **Premier Wittgenstein.** Le langage est un tableau du monde ; sur ce qu’on ne peut dire clairement, il faut garder le silence. **Second Wittgenstein.** Le sens d’un mot, c’est son usage dans des « jeux de langage ». La philosophie soigne les crampes de l’esprit.
+R Il a inspiré deux écoles opposées, ce qui est unique.
+A Lors de son examen de doctorat, il tapota l’épaule de ses juges, Russell et Moore : « Ne vous en faites pas, je sais que vous ne comprendrez jamais. »
+@carnap|Rudolf Carnap|Chasser la métaphysique|Philosophe et logicien allemand, puis américain|1891|1970|1891–1970|Ronsdorf, aujourd’hui Wuppertal|DEU|Rudolf Carnap|
+B Élève de Frege, Carnap rejoint le Cercle de Vienne, qui veut unir les sciences par la logique. Il fuit le nazisme pour les États-Unis en 1935, et enseigne à Chicago puis à Los Angeles.
+I **Le vérificationnisme.** Une phrase a un sens si l’on sait comment la vérifier. « Le néant néantise », de Heidegger, n’est ni vrai ni faux, mais vide. **La tolérance.** En logique, il n’y a pas de morale : chacun construit le langage qu’il veut, à condition d’en donner les règles.
+R Il est la figure centrale du positivisme logique.
+A Pour lui, les métaphysiciens sont « des musiciens sans talent musical » : ils expriment un sentiment de la vie, mais avec le mauvais instrument.
+@bachelard|Gaston Bachelard|La science et la rêverie|Philosophe français|1884|1962|1884–1962|Bar-sur-Aube|FRA|Gaston Bachelard|
+B Petit-fils de cordonnier, Bachelard est employé des postes, puis professeur de physique-chimie dans son collège de Bar-sur-Aube. Veuf très tôt, il élève seul sa fille Suzanne. Il arrive à la Sorbonne à cinquante-six ans.
+I **L’obstacle épistémologique.** On connaît contre une connaissance antérieure : la science avance en corrigeant ses erreurs et ses évidences. **L’imagination matérielle.** L’eau, le feu, l’air et la terre nourrissent nos rêves et nos poèmes.
+R Il influence Canguilhem, Foucault et Bourdieu d’un côté, la critique littéraire de l’autre.
+A Il commençait, dit-on, ses journées par la poésie. Devant une liste de livres annoncés, il priait : « Donnez-nous aujourd’hui notre faim quotidienne. »
+@alain|Alain (philosophe)|Penser, c’est dire non|Philosophe et professeur français|1868|1951|1868–1951|Mortagne-au-Perche|FRA|Alain (philosophe)|Émile-Auguste Chartier;Émile Chartier
+B Émile Chartier, dit Alain, fils de vétérinaire, enseigne au lycée Henri-IV à des générations d’élèves, dont Simone Weil, Georges Canguilhem et Raymond Aron. Pacifiste, il s’engage pourtant à quarante-six ans comme simple artilleur en 1914.
+I **Le citoyen contre les pouvoirs.** Obéir, mais ne pas adorer : tout pouvoir corrompt s’il n’est pas surveillé. **Le bonheur se décide.** « Le pessimisme est d’humeur ; l’optimisme est de volonté. »
+R Il a écrit environ cinq mille « Propos », de courts textes de journal, dont les « Propos sur le bonheur ». La publication de son journal intime, en 2018, a révélé des pages antisémites qui ont choqué.
+A Il écrivait chaque propos d’un trait, sans rature, sur deux pages.
+@gabriel-marcel|Gabriel Marcel|Être plutôt qu’avoir|Philosophe et dramaturge français|1889|1973|1889–1973|Paris|FRA|Gabriel Marcel|
+B Fils unique, Marcel perd sa mère à quatre ans. Pendant la Grande Guerre, il recherche les soldats disparus pour la Croix-Rouge, et doit annoncer les morts aux familles. Il se convertit au catholicisme en 1929.
+I **Problème et mystère.** Un problème est devant moi, je peux le résoudre ; un mystère, comme l’amour ou la mort, m’enveloppe. **Être et avoir.** Ce que nous possédons finit par nous posséder. **L’espérance.** Aimer quelqu’un, c’est lui dire : « toi, tu ne mourras pas ».
+R On le présente comme un existentialiste chrétien, étiquette qu’il refusa ensuite. Ricœur fut de ses élèves.
+A Il était aussi auteur de théâtre, critique et compositeur.
+@walter-benjamin|Walter Benjamin|L’aura perdue|Philosophe et critique allemand|1892|1940|1892–1940|Berlin|DEU|Walter Benjamin|
+B Né dans une famille juive aisée de Berlin, Benjamin échoue à entrer à l’université et vit de sa plume. Exilé à Paris, il accumule des notes sur les passages couverts de la ville. En septembre 1940, arrêté à la frontière espagnole, à Port-Bou, il se donne la mort.
+I **L’aura.** L’œuvre unique avait une présence ; la photo et le cinéma la multiplient et changent notre regard. **L’ange de l’histoire.** Il voudrait réparer les ruines du passé, mais une tempête le pousse vers l’avenir : c’est ce que nous appelons le progrès.
+R Presque inconnu à sa mort, il est l’un des auteurs les plus cités des sciences humaines.
+A Il portait dans sa fuite une lourde serviette noire contenant, disait-il, un manuscrit plus important que sa vie. On ne l’a jamais retrouvé.
+@horkheimer|Max Horkheimer|La raison devenue instrument|Philosophe et sociologue allemand|1895|1973|1895–1973|Stuttgart|DEU|Max Horkheimer|
+B Fils d’un industriel juif de Stuttgart, Horkheimer dirige dès 1930 l’Institut de recherche sociale de Francfort. Il a la prudence de placer ses fonds à l’étranger, et transfère l’Institut à New York. Il revient en Allemagne en 1949.
+I **La théorie critique.** La théorie ne doit pas seulement décrire le monde, mais dénoncer l’injustice. **La raison instrumentale.** Elle calcule parfaitement les moyens, mais ne dit plus rien des buts.
+R Il fonde ce qu’on appellera l’école de Francfort, et écrit avec Adorno « La Dialectique de la raison ».
+A « Celui qui ne veut pas parler du capitalisme doit aussi se taire sur le fascisme », écrit-il en 1939.
+@adorno|Theodor W. Adorno|Penser après Auschwitz|Philosophe et musicologue allemand|1903|1969|1903–1969|Francfort-sur-le-Main|DEU|Theodor W. Adorno|Theodor Adorno
+B Pianiste et compositeur, élève d’Alban Berg à Vienne, Adorno s’exile à Oxford, puis en Amérique. Il conseille Thomas Mann pour la musique du « Docteur Faustus ». De retour à Francfort, il est une conscience de l’Allemagne d’après-guerre.
+I **L’industrie culturelle.** Films et chansons fabriqués en série nous apprennent à nous soumettre en nous divertissant. **La dialectique négative.** Penser, c’est respecter ce qui échappe au concept. « Il n’y a pas de vraie vie dans la fausse. »
+R Il est, avec Horkheimer, le visage de l’école de Francfort.
+A En 1969, des étudiants qui le trouvaient trop peu révolutionnaire interrompirent son cours. Il mourut quelques mois plus tard, en vacances en Suisse.
+@marcuse|Herbert Marcuse|L’homme unidimensionnel|Philosophe allemand, puis américain|1898|1979|1898–1979|Berlin|DEU|Herbert Marcuse|
+B Élève de Heidegger, membre de l’école de Francfort, Marcuse fuit le nazisme. Aux États-Unis, il travaille pendant la guerre pour les services de renseignement contre Hitler, puis enseigne en Californie, où Angela Davis est son élève.
+I **Une servitude confortable.** La société d’abondance crée de faux besoins et avale toute critique : l’homme n’a plus qu’une dimension. **Éros.** Le progrès pourrait libérer nos désirs au lieu de les réprimer.
+R À soixante-dix ans, il devient l’idole des révoltes étudiantes de 1968. Des banderoles réunissaient « Marx, Mao, Marcuse ».
+A Menacé de mort en Californie, il fut protégé par ses propres étudiants, qui gardaient sa maison.
+@erich-fromm|Erich Fromm|Aimer est un art|Psychanalyste et philosophe allemand, puis américain|1900|1980|1900–1980|Francfort-sur-le-Main|DEU|Erich Fromm|
+B Issu d’une famille juive très pieuse, Fromm devient psychanalyste et rejoint l’école de Francfort. Exilé en 1934, il enseigne à New York et au Mexique, et milite contre l’arme nucléaire.
+I **La peur de la liberté.** Libérés de leurs liens, les hommes se sentent seuls et fuient vers l’obéissance ou le conformisme. **Avoir ou être.** On peut vivre pour posséder, ou pour devenir. **L’amour.** Ce n’est pas un coup de chance, mais un art, qui demande effort, attention et courage.
+R « L’Art d’aimer » (1956) s’est vendu à des millions d’exemplaires.
+A Il trouvait curieux que l’on cherche toujours comment être aimé, et jamais comment aimer.
+@popper|Karl Popper|Une théorie doit pouvoir être réfutée|Philosophe autrichien, puis britannique|1902|1994|1902–1994|Vienne|AUT|Karl Popper|
+B Jeune Viennois, Popper voit Einstein risquer sa théorie sur une éclipse, alors que marxistes et psychanalystes expliquent tout après coup. Il s’exile en Nouvelle-Zélande en 1937, puis enseigne à Londres.
+I **La réfutabilité.** Mille cygnes blancs ne prouvent pas que tous le sont ; un seul noir suffit à montrer le contraire. Une théorie scientifique est celle que l’on peut mettre en échec. **La société ouverte.** La démocratie n’est pas le règne des meilleurs, mais le moyen de renvoyer les mauvais sans violence.
+R Savants et financiers s’en réclament, de Peter Medawar à George Soros.
+A En 1946, à Cambridge, Wittgenstein aurait agité un tisonnier en lui demandant un exemple de règle morale. « Ne pas menacer les conférenciers avec un tisonnier », répondit-il, selon son récit.
+@merleau-ponty|Maurice Merleau-Ponty|Je suis mon corps|Philosophe français|1908|1961|1908–1961|Rochefort|FRA|Maurice Merleau-Ponty|
+B Né à Rochefort, Merleau-Ponty fonde « Les Temps modernes » avec Sartre, puis rompt avec lui sur le communisme. Il est le plus jeune professeur de philosophie élu au Collège de France. Il meurt à cinquante-trois ans, devant un livre de Descartes.
+I **Le corps vécu.** Je n’ai pas un corps comme j’ai un outil : je suis mon corps. C’est lui qui comprend le monde avant toute réflexion, comme la main du pianiste. **La chair.** Celui qui touche est aussi touché.
+R « Phénoménologie de la perception » (1945) dialogue aujourd’hui avec les neurosciences, la danse et la psychologie.
+A Cézanne était son peintre : il montrait, selon lui, le monde en train d’apparaître.
+@levinas|Emmanuel Levinas|Le visage de l’autre|Philosophe français d’origine lituanienne|1906|1995|1906–1995|Kaunas|LTU|Emmanuel Levinas|Emmanuel Lévinas
+B Né en Lituanie, Levinas étudie à Strasbourg, puis auprès de Husserl et de Heidegger. Prisonnier de guerre en Allemagne, il survit ; presque toute sa famille restée en Lituanie est assassinée. Il dirige ensuite une école juive à Paris.
+I **Le visage.** Devant le visage nu de l’autre, j’entends un ordre : « Tu ne tueras point. » Ma responsabilité passe avant ma liberté, et je n’attends rien en retour. **L’éthique, philosophie première.** Avant de savoir ce qui est, il faut répondre de quelqu’un.
+R Il a changé la façon de penser le soin, l’accueil et la justice.
+A Au camp, un chien errant que les prisonniers appelaient Bobby les saluait joyeusement : « pour lui, nous fûmes des hommes ».
+@ricoeur|Paul Ricœur|Se raconter pour se comprendre|Philosophe français|1913|2005|1913–2005|Valence|FRA|Paul Ricœur|Paul Ricoeur
+B Orphelin, pupille de la nation, Ricœur est prisonnier pendant la Seconde Guerre mondiale. Doyen de Nanterre, il est malmené par des étudiants en 1970 et démissionne. Il enseigne longtemps à Chicago.
+I **L’identité narrative.** Nous sommes l’histoire que nous racontons de nous-mêmes : je change, mais je tiens mes promesses. **Les maîtres du soupçon.** C’est ainsi qu’il nomme Marx, Nietzsche et Freud. **L’éthique.** Viser la vie bonne, avec et pour les autres, dans des institutions justes.
+R Il fait dialoguer la Bible, la psychanalyse, l’histoire et la philosophie analytique.
+A Le jeune Emmanuel Macron l’aida à préparer « La Mémoire, l’histoire, l’oubli » (2000).
+@jankelevitch|Vladimir Jankélévitch|Le presque-rien|Philosophe et musicologue français|1903|1985|1903–1985|Bourges|FRA|Vladimir Jankélévitch|
+B Fils d’un médecin juif d’Odessa, premier traducteur de Freud en français, Jankélévitch est révoqué par Vichy et entre dans la Résistance à Toulouse. Il occupe ensuite, à la Sorbonne, la chaire de morale.
+I **Le je-ne-sais-quoi.** Le charme, l’instant, l’amour : ce qui compte le plus se laisse à peine dire. **L’irréversible.** On ne revit jamais un moment, mais rien ne peut faire qu’il n’ait pas eu lieu. **Le pardon.** Il est un don gratuit, et il ne peut être accordé au nom des morts des camps.
+R Il a inspiré Comte-Sponville et la réflexion sur l’imprescriptible.
+A Après la guerre, il refusa de lire, de citer ou de jouer quoi que ce soit d’allemand. Il pianotait Fauré, Ravel et Debussy.
+@cioran|Emil Cioran|L’élégance du désespoir|Philosophe et écrivain roumain de langue française|1911|1995|1911–1995|Rășinari, en Transylvanie|ROU|Emil Cioran|Émile Cioran;E. M. Cioran
+B Fils d’un prêtre orthodoxe, Cioran s’enflamme dans sa jeunesse pour l’extrême droite roumaine, ce qu’il regrettera. Il s’installe à Paris en 1937, abandonne sa langue et vit dans une mansarde, sans métier, mangeant au restaurant universitaire jusqu’à quarante ans.
+I **La lucidité sans consolation.** Dieu, le progrès, l’histoire : toutes nos certitudes sont des fanatismes en puissance. Reste l’ironie, et la musique : « S’il y a quelqu’un qui doit tout à Bach, c’est bien Dieu. »
+R Il est l’un des plus grands stylistes du français, avec des aphorismes noirs et drôles à la fois.
+A Insomniaque, il marchait la nuit des heures durant. Ses amis le décrivent pourtant comme un homme très gai.
+@canguilhem|Georges Canguilhem|Le normal et le pathologique|Philosophe et médecin français|1904|1995|1904–1995|Castelnaudary|FRA|Georges Canguilhem|
+B Élève d’Alain, philosophe devenu médecin, Canguilhem refuse de servir Vichy. Résistant en Auvergne, il soigne les maquisards du mont Mouchet sous le feu. Il succède à Bachelard à la Sorbonne.
+I **La santé.** Le malade n’est pas un écart à une moyenne : c’est un vivant qui a d’autres règles, plus étroites. Être en bonne santé, c’est pouvoir tomber malade et s’en relever, inventer de nouvelles normes.
+R Sa thèse de médecine, « Le Normal et le Pathologique » (1943), a marqué Foucault et toute l’histoire des sciences.
+A Inspecteur, puis président du jury d’agrégation, il était redouté de toute une génération de philosophes.
+@raymond-aron|Raymond Aron|Le spectateur engagé|Philosophe, sociologue et journaliste français|1905|1983|1905–1983|Paris|FRA|Raymond Aron|
+B Camarade de Sartre à l’École normale, Aron voit à Berlin, en 1933, brûler les livres. Il rejoint Londres en juin 1940. Professeur et éditorialiste au « Figaro » pendant trente ans, il défend les démocraties face à l’URSS.
+I **La politique du raisonnable.** On ne choisit pas entre le bien et le mal, mais entre le préférable et le détestable. « Les hommes font l’histoire, mais ils ne savent pas l’histoire qu’ils font. »
+R « L’Opium des intellectuels » (1955) le brouille avec la gauche intellectuelle. Sur la guerre froide et l’arme nucléaire, ses analyses restent des références.
+A En 1932, devant un cocktail à l’abricot, il expliqua la phénoménologie à Sartre : « On peut faire de la philosophie avec ce verre. » Sartre en pâlit d’émotion. Ils se retrouvèrent en 1979 pour les boat people.
+@leo-strauss|Leo Strauss|Lire entre les lignes|Philosophe allemand, puis américain|1899|1973|1899–1973|Kirchhain, en Hesse|DEU|Leo Strauss|
+B Né dans une famille juive de la campagne allemande, Strauss quitte son pays en 1932. Il enseigne à New York puis à Chicago, où il forme des générations d’élèves.
+I **L’écriture sous la persécution.** Menacés, les philosophes ont caché leurs idées dangereuses entre les lignes, pour quelques lecteurs attentifs. **Retour aux Anciens.** Les modernes ont réduit la politique à la technique ; il faut reposer la question de Socrate : quelle est la vie bonne ?
+R Son influence sur les conservateurs américains est réelle, mais souvent exagérée.
+A On vit dans certains de ses élèves les inspirateurs de la guerre d’Irak de 2003, trente ans après sa mort. Les spécialistes en débattent encore.
+@carl-schmitt|Carl Schmitt|L’ami et l’ennemi|Juriste et philosophe allemand|1888|1985|1888–1985|Plettenberg|DEU|Carl Schmitt|
+B Juriste brillant de la république de Weimar, Schmitt adhère au parti nazi en 1933 et justifie les crimes du régime. Écarté en 1936 par des rivaux SS, il est interrogé à Nuremberg sans être jugé, et ne se repent jamais.
+I **L’exception.** « Est souverain celui qui décide de la situation exceptionnelle. » **La politique.** Elle commence quand on distingue l’ami de l’ennemi. **La théologie cachée.** Nos grands concepts politiques sont des idées religieuses laïcisées.
+R Lu avec méfiance, il l’est à droite comme à gauche : Benjamin, Derrida ou Agamben l’ont discuté.
+A Les éloges qu’il fit des purges de 1934, sous le titre « Le Führer protège le droit », ont définitivement entaché son nom.
+@hans-jonas|Hans Jonas|Le principe responsabilité|Philosophe allemand, puis américain|1903|1993|1903–1993|Mönchengladbach|DEU|Hans Jonas|
+B Ami de Hannah Arendt, élève de Heidegger, Jonas quitte l’Allemagne en 1933 en jurant de n’y revenir qu’en soldat d’une armée victorieuse. Il tient parole en 1945, dans la Brigade juive britannique. Sa mère a été assassinée à Auschwitz.
+I **Une éthique pour l’avenir.** La technique nous donne le pouvoir de détruire les conditions de la vie. « Agis de façon que les effets de ton action soient compatibles avec la permanence d’une vie authentiquement humaine sur terre. » Nous avons des devoirs envers ceux qui ne sont pas nés.
+R « Le Principe responsabilité » (1979) a inspiré l’écologie et la réflexion sur le principe de précaution.
+A Il est aussi un grand spécialiste de la gnose, ces religions où le monde est une prison.
+@gunther-anders|Günther Anders|L’homme dépassé par ses machines|Philosophe et essayiste allemand|1902|1992|1902–1992|Breslau, aujourd’hui Wrocław|POL|Günther Anders|
+B De son vrai nom Stern, Anders est le premier mari de Hannah Arendt. Exilé, il travaille en usine et dans les réserves de costumes de Hollywood. Il consacre sa vie à combattre l’arme atomique.
+I **La honte prométhéenne.** Devant la perfection de nos machines, nous avons honte d’être nés et non fabriqués. **Le décalage.** Nous pouvons produire bien plus que ce que nous sommes capables d’imaginer : tuer cent mille personnes, mais pas les pleurer.
+R « L’Obsolescence de l’homme » (1956) annonce les débats sur les écrans et l’intelligence artificielle.
+A Il entretint une correspondance avec Claude Eatherly, un pilote de la mission d’Hiroshima rongé par le remords. Son pseudonyme signifie « autrement ».
+@gadamer|Hans-Georg Gadamer|Comprendre, c’est dialoguer|Philosophe allemand|1900|2002|1900–2002|Marbourg|DEU|Hans-Georg Gadamer|
+B Élève de Heidegger, recteur de Leipzig après la guerre, Gadamer enseigne à Heidelberg. Il publie son grand livre à soixante ans et vit jusqu’à cent deux ans.
+I **L’herméneutique.** Nous abordons un texte avec nos préjugés ; ils ne sont pas un mur, mais un point de départ. Comprendre, c’est laisser se rencontrer deux horizons, celui de l’œuvre et le nôtre. **La conversation.** L’autre pourrait avoir raison : voilà ce qu’il faut pouvoir admettre.
+R « Vérité et Méthode » (1960) a transformé l’histoire, le droit et la critique littéraire.
+A Son père, chimiste, méprisait les « professeurs de bavardage » que son fils fréquentait.
