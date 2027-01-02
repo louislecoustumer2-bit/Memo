@@ -42,7 +42,7 @@ function build(W,R){
     const kind=new RegExp('(?:^| )(?:'+({c:FILM,l:BOOK,p:ART_})[id[0]]+')');
     for(const n of new Set([t,...(also||[])])){const w=words(bare(n.replace(/\s*\([^()]*\)\s*$/,'')));if(!w.length)continue;const k=w.map(y=>y[0]).join(' ');
       const big=w.filter(y=>y[0].length>3).length;const r=rule(bare(n.replace(/\s*\([^()]*\)\s*$/,'')),'o');if(!r)continue;
-      r.mk=mk;r.kind=kind;r.weak=big<2||k.length<11||same.get(k)>1||id==='p433';r.twin=same.get(k)>1;r.art=/^(?:Le |La |Les |L[’'])/.test(n)?fold(n.split(/[ ’']/)[0]):'';r.cat=id[0];r.c=r.c.map((c,i)=>i===0);add(id,r)}}
+      r.mk=mk;r.kind=kind;r.weak=big<2||k.length<11||same.get(k)>1||id==='p433';/* Films de films.js : beaucoup de titres sont aussi des chansons ou des livres, la carte doit parler de cinéma. */r.twin=same.get(k)>1||/^c1\d{3}$/.test(id);r.art=/^(?:Le |La |Les |L[’'])/.test(n)?fold(n.split(/[ ’']/)[0]):'';r.cat=id[0];r.c=r.c.map((c,i)=>i===0);add(id,r)}}
   /* Dates et empires : titre, et ce qui précède la virgule s'il y a au moins deux mots. */
   for(const db of [W.wkEvents,W.wkEmpires])for(const [id,x] of Object.entries(db||{})){if(own[id])continue;const t=bare(title(x).replace(/[«»]/g,'').trim());
     const seen=new Set([t,t.split(/,| : /)[0]]);/* « Égypte : … » : le nom du pays seul serait trop large. */if(db===W.wkEmpires&&/ : /.test(t))seen.delete(t.split(' : ')[0]);for(const n of seen)if(words(n).length>1){const r=rule(n,'n');if(r){r.c[0]=false;add(id,r)}}else if(db===W.wkEmpires)add(id,rule(n,'n'))}

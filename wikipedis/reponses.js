@@ -5,7 +5,7 @@
     .replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const bare=s=>s.replace(/^(?:le|la|les|l|un|une|des|du) /,'');
   const simple=s=>bare(norm(s.replace(/\s*\([^()]*\)\s*$/,'')));
-  const titles=new Map(),aliases=new Map(),surnames=new Map(),kinds=new Map(),banal=new Map(),indice=new Map(),author=new Map();
+  const titles=new Map(),aliases=new Map(),surnames=new Map(),kinds=new Map(),banal=new Map(),indice=new Map(),filmSeul=new Map(),author=new Map();
   function add(map,key,id){
     if(!key)return;
     if(!map.has(key))map.set(key,new Set());
@@ -33,6 +33,8 @@
       const w=window.artCatalogue?.[id];
       entry(id,({c:'film',p:'tableau',l:'livre'})[id[0]],title,[w?.wiki,...(also||[])]);
       if(id[0]==='l')author.set(id,maker);
+      /* « Magnolia », « Napoléon » ou « Jersey » : un titre de film d'un seul mot demande une question de cinéma ou son réalisateur. */
+      if(/^c1\d{3}$/.test(id)&&!simple(title).includes(' '))filmSeul.set(id,norm(maker).split(' ').at(-1));
       if(w?.philo&&!simple(title).includes(' '))banal.set(id,norm(maker).split(' ').at(-1));
     }
     for(const [kind,db] of [['person',window.wkPersons],['date',window.wkEvents],['invention',window.wkInventions],
@@ -48,10 +50,11 @@
     build();
     const id=params.get('id'),type=params.get('type');
     const q=params.get('q')||'',key=simple(q);
-    let list=[...(titles.get(norm(q))||aliases.get(key)||surnames.get(key)||[])];
+    const ctx=norm([params.get('ctx'),params.get('question')].join(' ')),film=type==='film'||!ctx||/\b(?:fill?ms?|cinema|realis\w*|palme|oscars?|long metrage|cineaste)\b/.test(ctx);
+    const pick=s=>{const l=[...(s||[])].filter(i=>!filmSeul.has(i)||film||params.get('id')===i||ctx.includes(filmSeul.get(i)));return l.length?l:null};
+    let list=pick(titles.get(norm(q)))||pick(aliases.get(key))||pick(surnames.get(key))||[];
     if(type&&list.some(i=>kinds.get(i)===type))list=list.filter(i=>kinds.get(i)===type);
     /* « Aurore » ou « Éthique » : un titre d'un seul mot ne suffit pas, la question doit parler du livre ou de son auteur. */
-    const ctx=norm([params.get('ctx'),params.get('question')].join(' '));
     list=list.filter(i=>!banal.has(i)||type==='livre'||ctx.includes(banal.get(i))||/\b(?:livres?|ouvrages?|traites?|essais?|oeuvres?|philosoph\w*)\b/.test(ctx));
     if(ctx)list=list.filter(i=>!indice.has(i)||indice.get(i).test(ctx));
     if(list.includes(id)||(!list.length&&kinds.has(id)))return [id];
