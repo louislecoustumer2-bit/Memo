@@ -38,8 +38,9 @@ if(TR){
 const UI=TR&&TR.ui||{},T=s=>UI[s]===undefined?s:UI[s];
 /* Prix : « Nobel Physique 1903 », « 2 Oscars Acteur », « Médaille Fields 1966 (refusée) ». */
 const prix=s=>{if(!TR)return s;const m=/^(?:(\d+) )?(.*?)( \d{4})?( \(.*\))?$/.exec(s);return T(m[2])===m[2]?s:(m[1]?m[1]+' ':'')+T(m[2])+(m[3]||'')+(m[4]?' '+T(m[4].trim()):'')};
-const pick=()=>'<div class="lang" role="group" aria-label="'+T('Langue')+'">'+[['fr','Français'],['en','English'],['es','Español']].map(([l,n])=>'<button type="button" lang="'+l+'" data-lang="'+l+'" aria-pressed="'+(l===L)+'">'+n+'</button>').join('')+'</div>';
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(!b||b.dataset.lang===L)return;try{localStorage.setItem(LS,b.dataset.lang)}catch(x){}
+/* Choix de la langue, dans la barre du haut. */
+const menu=()=>'<label class="lg" title="'+T('Langue')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span aria-hidden="true">'+L.toUpperCase()+'</span><select data-langs aria-label="'+T('Langue')+'">'+[['fr','Français'],['en','English'],['es','Español']].map(([l,n])=>'<option value="'+l+'" lang="'+l+'"'+(l===L?' selected':'')+'>'+n+'</option>').join('')+'</select></label>';
+document.addEventListener('change',e=>{if(!e.target.matches||!e.target.matches('[data-langs]')||e.target.value===L)return;try{localStorage.setItem(LS,e.target.value)}catch(x){}
   const u=new URL(location.href);u.searchParams.delete('l');history.replaceState(null,'',u);location.reload()});
-window.wkL={lang:L,T,prix,pick,visit,hash,french:s=>originals.get(s.trim()),note:()=>TR?'<p class="note auto">'+T('Traduction automatique du français : il peut rester des erreurs.')+'</p>':''};
+window.wkL={lang:L,T,prix,menu,visit,hash,french:s=>originals.get(s.trim()),note:()=>TR?'<p class="note auto">'+T('Traduction automatique du français : il peut rester des erreurs.')+'</p>':''};
 })();

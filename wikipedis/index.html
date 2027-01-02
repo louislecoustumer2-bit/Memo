@@ -72,12 +72,13 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 .prix li{display:inline-flex;align-items:center;gap:7px;background:#F8E9BC;border:1px solid #D9B65A;color:#5A4007;border-radius:999px;padding:6px 14px 6px 10px;font-weight:800;font-size:.98rem;line-height:1.2}
 .prix svg{width:18px;height:18px;flex:none}
 .cp{display:flex;align-items:center;gap:5px;color:#96690A;font-weight:800;font-size:.82rem;line-height:1.25}.cp svg{width:15px;height:15px;flex:none}
-.lang{display:inline-flex;gap:2px;margin:0 0 14px;padding:3px;background:var(--paper);border:1px solid var(--line);border-radius:999px}
-.lang button{border:0;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:.8rem;padding:5px 11px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.crumb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.crumb .lang{margin:0}
+.lg{position:relative;display:inline-flex;align-items:center;gap:6px;flex:none;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-weight:700;font-size:.9rem}
+.lg svg{width:18px;height:18px;color:var(--muted)}.lg select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.lg:focus-within{outline:2px solid var(--accent-2);outline-offset:1px}
 .note.auto{margin:0 0 12px}
-.chips.sub{margin-top:-6px}.chips.sub .chip{padding:5px 12px;font-size:.86rem}
+/* Les catégories tiennent sur deux rangées qui défilent de côté. */
+.cscroll{overflow-x:auto;margin:0 calc(-1*max(16px,env(safe-area-inset-right))) 0 calc(-1*max(16px,env(safe-area-inset-left)));padding:2px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cscroll::-webkit-scrollbar{display:none}.cscroll .chips{margin:0}
+.chips.sub{margin-top:0}.chips.sub .chip{padding:5px 12px;font-size:.86rem}
 .lead{font:italic 1.14rem/1.55 var(--serif);margin:18px 0 0;padding-left:14px;border-left:3px solid var(--accent-2)}
 .f-main h2{font:700 1.42rem/1.25 var(--serif);margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .f-main p{margin:0 0 12px;white-space:pre-line}
@@ -168,15 +169,20 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
   .box.person dl{grid-column:1/-1;border-top:1px solid var(--line)}
 }
 @media(max-width:600px){
-  .top .q{display:none}
-  .dbl{margin-left:auto}
-  .brand small{display:none}
-  #q2{display:block}
+  /* Accueil : la recherche occupe sa propre ligne et reste sous la main. Dans une fiche, elle laisse la place au texte. */
+  .top-in{flex-wrap:wrap;gap:10px}
+  .top .q{order:9;flex:1 0 100%;width:100%;margin:0;font-size:1rem;padding:11px 14px 11px 42px;background-position:14px 50%;min-height:46px;display:none}
+  .at-home .top .q{display:block}
+  .brand{margin-right:auto;gap:8px}.brand small{display:none}
+  .dbl{padding:0;border:0;background:none}.dbl span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dbl img{width:42px;height:42px;border-radius:12px}
+  main{padding-top:12px}
+  .cscroll .chips:not(.sub){width:var(--cw,960px)}
+  .chips.sub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 12px}.chips.sub::-webkit-scrollbar{display:none}.chips.sub .chip{flex:none}
+  .chip{min-height:40px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
   .f-main{padding:20px 16px 24px;border-radius:14px}
   .box dl{padding:10px 12px;gap:6px 10px;font-size:.86rem}
 }
-.q2{display:none;width:100%;margin:0 0 16px;font:inherit;font-size:1rem;padding:12px 14px 12px 40px;border-radius:14px;border:1px solid var(--line);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236F6055' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") 13px 50%/18px no-repeat;color:var(--ink)}
 /* Notes et modification (notes.js) */
 @font-face{font-family:"EB Garamond";src:url(polices/eb-garamond.woff2) format("woff2");font-weight:400 800;font-display:swap}
 .mbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--soft);color:var(--accent);border-radius:999px;padding:8px 14px;font:700 .92rem/1 var(--sans);letter-spacing:0;cursor:pointer;flex:none;min-height:38px}
@@ -240,7 +246,8 @@ main{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-ri
 <header class="top"><div class="top-in">
   <a class="home" href="../ourodoris/" aria-label="Retour à l’accueil d’Ourodoris" title="Ourodoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></a>
   <a class="brand" href="#"><img src="../wikipedis.svg" alt=""><span><b>Wikipedis</b><small>La base commune d’Ourodoris</small></span></a>
-  <input class="q" id="q" type="search" placeholder="Chercher une personne, une date, un animal…" aria-label="Chercher dans Wikipedis" autocomplete="off">
+  <input class="q" id="q" type="search" placeholder="Chercher une personne, une date, un animal…" aria-label="Chercher dans Wikipedis" autocomplete="off" enterkeyhint="search">
+  <span id="lg"></span>
   <a class="dbl" href="../databasis/" title="Ouvrir Databasis, la base des sets de flashcards et de vidéos"><img src="../databasis.svg" alt=""><span>Databasis</span></a>
 </div></header>
 <main id="main"><p class="empty">Chargement de Wikipedis…</p></main>
@@ -395,18 +402,23 @@ function coverHTML(x,big){const im=imgOf(x);
   return ph(x)}
 
 /* ----- Liste ----- */
+/* À chaque ouverture, les cartes sont mélangées. Les dates, les empires et les prix gardent l'ordre du temps.
+   Les premières viennent des images déjà dans l'appli, pour s'afficher aussi vite qu'avant. */
+const mix=(()=>{const a=order.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  const n=matchMedia('(max-width:600px)').matches?4:10,first=[],rest=[];for(const x of a){if(first.length<n&&(x.cat==='person'||x.d)&&(imgOf(x)||{}).local)first.push(x);else rest.push(x)}
+  return first.concat(rest)})();
 const st={f:'all',pz:'',g:'',q:'',lim:48,y:0};
 let textIdx=null;
 function fullText(x){const f=x.p||x.e;if(f)return norm(x.title+' '+x.sub+' '+(f.lieu||'')+' '+(f.who||'')+' '+(f.nobel||'')+' '+(f.sci||'')+' '+(f.classe||'')+' '+(f.fam||'')+' '+(f.pays||'')+' '+(f.metier||'')+' '+(f.symb||'')+' '+(f.type||'')+' '+(f.menu||'')+' '+(f.blocks||[]).map(b=>b.x||b.cap||'').join(' '));
   const d=x.d;return norm([x.title,x.maker,d.story,d.bio,d.expl,d.insp,d.anal,d.ctx,d.cast,d.idee,(d.teach||[]).map(t=>t.join(' ')).join(' '),(d.quotes||[]).join(' ')].filter(Boolean).join(' '))}
-function rows(){let list=st.f==='prix'?laureates.filter(x=>x.p.prix.some(t=>t.startsWith(st.pz))).sort((a,b)=>prixYear(a)-prixYear(b)):order.filter(x=>st.f==='all'||x.cat===st.f||(st.f==='chien'&&x.e&&x.e.metier)||(st.f==='symbole'&&x.e&&x.e.symb)).filter(x=>st.f!=='plat'&&st.f!=='plante'||!st.g||x.e.g===st.g);const q=norm(st.q);if(!q)return list;
+function rows(){let list=st.f==='prix'?laureates.filter(x=>x.p.prix.some(t=>t.startsWith(st.pz))).sort((a,b)=>prixYear(a)-prixYear(b)):(norm(st.q)||st.f==='date'||st.f==='empire'?order:mix).filter(x=>st.f==='all'||x.cat===st.f||(st.f==='chien'&&x.e&&x.e.metier)||(st.f==='symbole'&&x.e&&x.e.symb)).filter(x=>st.f!=='plat'&&st.f!=='plante'||!st.g||x.e.g===st.g);const q=norm(st.q);if(!q)return list;
   if(!textIdx)textIdx=new Map(order.map(x=>[x.id,fullText(x)+' '+norm(MINE.text(x.id))]));
   const words=q.split(' ').filter(Boolean),head=x=>norm(x.title+' '+(x.maker||'')+' '+(x.sub||'')+' '+(x.p&&x.p.prix||[]).concat((x.p&&x.p.prix||[]).map(TP)).join(' '));
   const a=[],b=[];for(const x of list){const h=head(x);if(words.every(w=>h.includes(w)))a.push(x);else if(words.every(w=>textIdx.get(x.id).includes(w)))b.push(x)}return a.concat(b)}
 function cardHTML(x){const d=x.d||{},y=x.cat==='animal'||x.cat==='plante'||x.cat==='plat'||x.cat==='danse'||x.cat==='tradition'?x.e.classe:x.e?x.sub:String(d.year||'');
   return '<a class="card" href="#'+esc(x.id)+'"><span class="cv'+(x.cat==='peinture'?' pt':x.cat==='person'?' portrait':'')+'">'+coverHTML(x)+'</span><span class="cb">'+(x.cat==='person'?'':'<span class="ck">'+(x.cat==='plat'?esc(y):KIND[x.cat]+(y?' · '+esc(y):''))+'</span>')+'<span class="ct">'+esc(x.title)+'</span>'+(x.cat==='person'?(x.p.prix||[]).map(t=>'<span class="cp">'+MEDAL+esc(TP(t))+'</span>').join(''):'')+'<span class="cm">'+esc(x.cat==='person'?x.sub:x.cat==='date'?x.e.lieu:st.f==='symbole'?x.e.symb:x.maker)+'</span></span></a>'}
 function chips(){const c=(f,l)=>'<button class="chip" type="button" data-f="'+f+'" aria-pressed="'+(st.f===f||(f==='person'&&st.f==='prix')||(f==='animal'&&(st.f==='chien'||st.f==='symbole')))+'">'+T(l)+'<span>'+fmt(COUNT[f])+'</span></button>';
-  return '<div class="chips" role="group" aria-label="'+T('Type de fiche')+'">'+c('all','Tout')+c('person','Personnes')+c('date','Dates')+c('empire','Empires')+c('invention','Inventions')+c('animal','Animaux')+(COUNT.plante?c('plante','Plantes'):'')+c('lieu','Lieux')+c('plat','Cuisine')+c('danse','Danses')+c('tradition','Traditions')+c('livres','Livres')+c('peinture','Tableaux')+c('cinema','Films')+'</div>'
+  return '<div class="cscroll"><div class="chips" role="group" aria-label="'+T('Type de fiche')+'">'+c('all','Tout')+c('person','Personnes')+c('date','Dates')+c('empire','Empires')+c('invention','Inventions')+c('animal','Animaux')+(COUNT.plante?c('plante','Plantes'):'')+c('lieu','Lieux')+c('plat','Cuisine')+c('danse','Danses')+c('tradition','Traditions')+c('livres','Livres')+c('peinture','Tableaux')+c('cinema','Films')+'</div></div>'
   +((st.f==='animal'||st.f==='plante'||st.f==='chien'||st.f==='symbole')?'<div class="chips sub" role="group" aria-label="'+T(st.f==='plante'?'Plantes':'Animaux')+'">'+(st.f==='plante'?FLORE.map(([v,l])=>'<button class="chip" type="button" data-g="'+v+'" aria-pressed="'+(st.g===v)+'">'+T(l)+'<span>'+animals.filter(x=>x.cat==='plante'&&x.e.g===v).length+'</span></button>').join(''):c('chien','Chiens'))+c('symbole','Symboles de pays')+'</div>':'')
   +(st.f==='plat'?'<div class="chips sub" role="group" aria-label="'+T('Cuisine')+'">'+[['','Toute la cuisine'],...GENRES].map(([v,l])=>'<button class="chip" type="button" data-g="'+v+'" aria-pressed="'+(st.g===v)+'">'+T(l)+'<span>'+dishes.filter(x=>!v||x.e.g===v).length+'</span></button>').join('')+'</div>':'')
   +(st.f==='person'?'<div class="chips sub" role="group" aria-label="'+T('Lauréats')+'">'+c('prix','Prix')+'</div>':'')
@@ -416,13 +428,17 @@ function listBody(){const r=rows(),shown=r.slice(0,st.lim);
     +(r.length?'<div class="grid">'+shown.map(cardHTML).join('')+'</div>':'<p class="empty">'+T('Rien trouvé. Essaie un autre mot : un titre, un nom, un thème.')+'</p>')
     +(r.length>st.lim?'<div class="more"><button class="btn" type="button" data-more>'+T('Afficher plus')+' <span class="note">('+fmt(r.length-st.lim)+' '+T('restantes')+')</span></button></div>':'')}
 function viewList(){document.title='Wikipedis';
-  main.innerHTML='<input class="q2" id="q2" type="search" placeholder="'+T('Chercher une personne, une date, un animal…')+'" aria-label="'+T('Chercher dans Wikipedis')+'" autocomplete="off" value="'+esc(st.q)+'">'
-    +window.wkL.pick()+'<div id="chips">'+chips()+'</div><div id="res">'+listBody()+'</div><p class="foot">'+T('Visuels : Wikimedia Commons, Wikipédia, Open Library. Les fiches sont rédigées pour Ourodoris.')+'</p>'+window.wkL.note();
-  look()}
-function refreshList(){const r=$('#res');if(!r)return;r.innerHTML=listBody();$('#chips').innerHTML=chips();look()}
+  main.innerHTML='<div id="chips">'+chips()+'</div><div id="res">'+listBody()+'</div><p class="foot">'+T('Visuels : Wikimedia Commons, Wikipédia, Open Library. Les fiches sont rédigées pour Ourodoris.')+'</p>'+window.wkL.note();
+  fitChips();look()}
+/* Largeur juste suffisante pour que les catégories tiennent sur deux rangées, quelle que soit la langue. */
+let chipX=0;
+function fitChips(){const s=$('.cscroll'),g=s&&s.querySelector('.chips');if(!g)return;
+  const w=[...g.children].map(b=>b.offsetWidth+8);g.style.setProperty('--cw',Math.ceil(w.reduce((a,b)=>a+b,0)/2+Math.max(...w)*.75)+'px');
+  s.scrollLeft=chipX;s.onscroll=()=>{chipX=s.scrollLeft}}
+function refreshList(){const r=$('#res');if(!r)return;r.innerHTML=listBody();$('#chips').innerHTML=chips();fitChips();look()}
 
 /* ----- Fiches ----- */
-const CRUMB=()=>'<div class="crumb"><a href="#">← Wikipedis</a>'+window.wkL.pick()+'</div>'+window.wkL.note();
+const CRUMB=()=>'<div class="crumb"><a href="#">← Wikipedis</a></div>'+window.wkL.note();
 const P_=t=>t?'<p>'+esc(t)+'</p>':'';
 const sec=(h,body)=>body?'<h2>'+esc(T(h))+'</h2>'+body:'';
 const authorLinks=m=>{const n=names(m);return (n.length?n:[m]).filter(Boolean).map(x=>'<a href="#auteur/'+encodeURIComponent(x)+'">'+esc(x)+'</a>').join(', ')};
@@ -656,7 +672,7 @@ function route(){MINE.commit();const raw=location.hash.slice(1);
   }
   const h=decodeURIComponent(raw);
   if(cur===''&&h!=='')st.y=scrollY;
-  cur=h;
+  cur=h;document.body.classList.toggle('at-home',!h);
   if(!h){viewList();requestAnimationFrame(()=>scrollTo(0,st.y));return}
   if(h.startsWith('auteur/'))viewAuthor(h.slice(7));
   else{const x=byId.get(h);if(!x){location.hash='';return}showCard(x)}
@@ -666,9 +682,9 @@ function showCard(x){x.cat==='person'?viewPerson(x):x.cat==='date'?viewEvent(x):
 /* Après une note ou une modification : la même fiche, au même endroit. */
 MINE.on(()=>{textIdx=null;const x=byId.get(cur);if(!x)return;const y=scrollY;showCard(x);scrollTo(0,y)});
 addEventListener('hashchange',route);
-function setQ(v){MINE.commit();st.q=v;st.lim=48;const a=$('#q'),b=$('#q2');if(a&&a.value!==v)a.value=v;if(b&&b.value!==v)b.value=v;
-  if(cur!==''){st.y=0;history.pushState(null,'',location.pathname);cur='';viewList()}else refreshList()}
-let qT=0;document.addEventListener('input',e=>{if(e.target.id==='q'||e.target.id==='q2'){const v=e.target.value;clearTimeout(qT);qT=setTimeout(()=>setQ(v),140)}});
+function setQ(v){MINE.commit();st.q=v;st.lim=48;const a=$('#q');if(a&&a.value!==v)a.value=v;
+  if(cur!==''){st.y=0;history.pushState(null,'',location.pathname);cur='';document.body.classList.add('at-home');viewList()}else refreshList();scrollTo(0,0)}
+let qT=0;document.addEventListener('input',e=>{if(e.target.id==='q'){const v=e.target.value;clearTimeout(qT);qT=setTimeout(()=>setQ(v),140)}});
 document.addEventListener('click',e=>{
   const yb=e.target.closest('[data-yt]');if(yb){yb.parentElement.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yb.dataset.yt+'?autoplay=1&playsinline=1&rel=0" title="Vidéo YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';return}
   const c=e.target.closest('.chip');if(c){const sel=c.dataset.f?'[data-f="'+c.dataset.f+'"]':c.dataset.g!=null?'[data-g="'+c.dataset.g+'"]':'[data-pz="'+c.dataset.pz+'"]';if(c.dataset.f){st.f=c.dataset.f;st.pz=st.g=''}else if(c.dataset.g!=null)st.g=st.f==='plante'&&st.g===c.dataset.g?'':c.dataset.g;else st.pz=c.dataset.pz;st.lim=48;refreshList();const b=$('.chip'+sel);if(b)b.focus({preventScroll:true});return}
@@ -676,6 +692,7 @@ document.addEventListener('click',e=>{
   const im=e.target.closest('.box .bimg img,.pfig img,.inv-p img,.mpics img');if(im){const z=document.createElement('div');z.className='zoom';z.innerHTML='<img src="'+esc(im.dataset.full||im.currentSrc||im.src)+'" alt="">';z.onclick=()=>z.remove();document.body.append(z)}
   if(e.target.closest('.brand')&&cur===''){e.preventDefault();st.q='';st.f='all';st.lim=48;const a=$('#q');if(a)a.value='';viewList();scrollTo(0,0)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){const z=$('.zoom');if(z)z.remove()}});
+$('#lg').outerHTML=window.wkL.menu();$('#q').placeholder=T('Chercher dans Wikipedis');$('#q').setAttribute('aria-label',T('Chercher dans Wikipedis'));
 if(!works.length&&!people.length){main.innerHTML='<p class="empty">Wikipedis n’a pas pu se charger. Vérifie ta connexion puis recharge la page.</p>';return}
 route();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
