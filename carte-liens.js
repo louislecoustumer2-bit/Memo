@@ -51,6 +51,11 @@
     window.memoSearch=q;
     return;
   }
+  /* « Hamlet » : la pièce passe devant le personnage, sauf si la question parle du personnage. */
+  if(matches.some(r=>r.k==='perso')&&matches.some(r=>r.k!=='perso')){
+    const ctx=norm([params.get('ctx'),params.get('question')].join(' ')),fic=/\b(?:quel|quelle|nom|prenom|qui)(?: \w+){0,4} (?:personnage|heros|heroine|protagoniste)\b/.test(ctx)&&!/\b(?:quel|quelle) (?:\w+ )?(?:livre|roman|conte|piece|oeuvre|tragedie|ouvrage)\b/.test(ctx);
+    const keep=matches.filter(r=>(r.k==='perso')===fic);matches.length=0;matches.push(...keep);
+  }
   let candidates=matches;
   if(type&&matches.some(r=>r.k===type))candidates=matches.filter(r=>r.k===type);
   if(candidates.some(r=>r.exact))candidates=candidates.filter(r=>r.exact);
@@ -67,7 +72,7 @@
   function cited(){
     const M=window.wkMatch;
     if(!M)return '';
-    const W={wkPersons:{},wkEvents:{},wkInventions:{},wkAnimals:{},wkPlaces:{},wkDishes:{},wkCustoms:{},wkEmpires:{},wkIndex:[]};
+    const W={wkPersons:{},wkEvents:{},wkInventions:{},wkAnimals:{},wkPlaces:{},wkDishes:{},wkCustoms:{},wkEmpires:{},wkFictifs:window.wkFictifs||{},wkIndex:[]};
     const db=[[/^(?:hist|pers|philo)-/,'wkPersons'],[/^ev-/,'wkEvents'],[/^inv-/,'wkInventions'],[/^(?:an|pl)-/,'wkAnimals'],[/^lieu-/,'wkPlaces'],
       [/^plat-/,'wkDishes'],[/^(?:dan|tra)-/,'wkCustoms'],[/^emp-/,'wkEmpires']];
     for(const [id,,t,s] of G.articles){

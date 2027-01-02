@@ -1,0 +1,413 @@
+@pip|Pip|l1|L’orphelin qui voulait devenir un gentleman
+P Philip Pirrip, dit Pip, est élevé à la dure par sa sœur et par son mari, le forgeron Joe, tendre et simple. Un inconnu va payer pour faire de lui un monsieur.
+- naissance|Cooling@51.455,0.525||Dans un cimetière des marais du Kent, l’enfant est surpris par Magwitch, un forçat évadé, et lui vole une lime et à manger.
+- coeur|Rochester@51.389,0.505||Chez Miss Havisham, vieille fiancée qui porte encore sa robe de noces, il tombe amoureux de la froide Estella.
+- maison|Londres@51.507,-0.128||Un avocat lui annonce de « grandes espérances ». Il apprend les bonnes manières, s’endette et a honte de Joe.
+- bateau|Gravesend@51.442,0.37||Son bienfaiteur est Magwitch. Pip tente de le faire fuir en barque sur la Tamise, mais la police les rattrape.
+- travail|Le Caire@30.044,31.236||Ruiné et guéri de sa vanité, il part travailler onze ans comme employé chez son ami Herbert.
+- coeur|Rochester||Il revoit Estella dans les ruines de la maison, et ils quittent le jardin ensemble.
+M Pip apprend que la valeur d’un homme ne tient ni à l’argent ni aux manières, mais à la fidélité.
+@aureliano-buendia|Aureliano Buendía|l2|Le colonel aux trente-deux guerres perdues
+P Deuxième fils des fondateurs de Macondo, silencieux et visionnaire, il fabrique des petits poissons d’or. L’injustice fait de lui un chef de guerre légendaire.
+- naissance|Aracataca@10.59,-74.19||Il naît à Macondo, village imaginé d’après Aracataca, le premier être humain à y voir le jour. Son père lui fait toucher la glace.
+- bataille|Riohacha@11.544,-72.907||Il se soulève contre les conservateurs, conduit trente-deux guerres civiles et les perd toutes.
+- voyage|Carthagène des Indes@10.391,-75.479||Ses campagnes courent le long de la côte caraïbe. Il a dix-sept fils de dix-sept femmes, tous assassinés.
+- traite|Ciénaga@11.007,-74.25||Las d’un combat qui n’est plus que de l’orgueil, il signe la paix et se tire une balle, qui le traverse sans le tuer.
+- mort|Aracataca||Il finit enfermé dans son atelier, à fondre et refaire ses poissons d’or, et meurt contre un arbre.
+M Il incarne la solitude de toute une famille, et celle d’un continent qui rejoue sans fin ses guerres.
+@victor-frankenstein|Victor Frankenstein|l3|Le savant qui abandonna sa créature
+P Jeune Genevois brillant et aimé, il veut percer le secret de la vie. Il y parvient, prend peur de son œuvre et l’abandonne.
+- naissance|Genève@46.204,6.143||Il grandit heureux au bord du lac, avec Élisabeth, sa sœur adoptive et future femme.
+- science|Ingolstadt@48.763,11.425||Étudiant, il assemble un corps avec des morceaux de cadavres et l’anime. Horrifié, il s’enfuit.
+- victime|Genève||Son petit frère William est étranglé, et la servante Justine exécutée à tort. Il devine le coupable.
+- point|Mer de Glace@45.92,6.94||Sur le glacier, la créature lui raconte sa souffrance et réclame une compagne.
+- science|Orcades@59,-3.1||Il commence une seconde créature dans une cabane, puis la détruit sous les yeux du monstre.
+- victime|Évian@46.401,6.59||Le soir de ses noces, Élisabeth est assassinée.
+- mort|Océan Arctique@80,40||Il poursuit son ennemi jusque dans les glaces et meurt sur le navire de Walton.
+M Il n’est pas puni d’avoir créé, mais de ne pas avoir aimé ce qu’il créait.
+@creature-frankenstein|La créature de Frankenstein|l3|Le monstre sans nom
+P Géant aux yeux jaunes, né adulte et seul, il est d’abord bon et curieux. Le rejet des hommes le rend cruel.
+- naissance|Ingolstadt||Il ouvre les yeux, et son créateur s’enfuit.
+- etude|Forêt-Noire@48.3,8.2||Caché près d’une chaumière, il apprend à parler et à lire en observant une famille pauvre. Quand il se montre, on le chasse.
+- victime|Genève||Repoussé partout, il tue le petit frère de Victor.
+- point|Mer de Glace||Il supplie son créateur de lui donner une compagne aussi laide que lui.
+- victime|Orcades||Sa fiancée détruite, il promet d’être là « le soir des noces ».
+- mort|Océan Arctique||Il pleure sur le corps de Victor et s’éloigne sur la glace pour se brûler.
+M Le vrai monstre est celui que l’on fabrique en refusant à quelqu’un toute affection.
+@jack-builder|Jack le bâtisseur|l4|L’enfant des bois devenu maître d’œuvre
+P Roux, sauvage et rêveur, fils d’une femme hors la loi et d’un jongleur pendu injustement, il découvre dans les églises une lumière qu’il veut construire.
+- naissance|Salisbury@51.07,-1.794||Il grandit caché dans la forêt, près de Kingsbridge, ville imaginaire du sud de l’Angleterre, et met le feu à la vieille cathédrale.
+- etude|Saint-Jacques-de-Compostelle@42.88,-8.545||Chassé, il part sur la route des pèlerins chercher la trace de son père.
+- etude|Tolède@39.863,-4.027||Il y découvre les savants arabes et la géométrie.
+- batir|Saint-Denis@48.936,2.36||Devant les voûtes en ogive et les vitraux de la nouvelle basilique, il comprend ce qu’il doit faire.
+- coeur|Salisbury||Il retrouve Aliena et achève la cathédrale de Kingsbridge, haute et claire.
+M Il raconte la naissance du gothique à hauteur d’homme, avec ses échafaudages et ses querelles.
+@colin|Colin|l5|L’amoureux du nénuphar
+P Jeune, riche et léger, il a un cuisinier, un pianocktail qui change le jazz en boissons, et il voudrait être amoureux.
+- coeur|Paris@48.857,2.352||À une fête, il rencontre Chloé. Ils se marient sous une pluie de fleurs et de musique.
+- voyage|Côte d’Azur@43.55,7.02||Leur voyage de noces vers le Sud traverse une campagne inquiétante. Chloé prend froid.
+- travail|Paris||Un nénuphar pousse dans le poumon de Chloé. Colin se ruine en fleurs et fait pousser des fusils avec sa chaleur.
+- mort|Paris||Chloé meurt. L’appartement rétrécit, et Colin se penche au-dessus de l’eau, guettant un nénuphar à tuer.
+M Son monde rapetisse à mesure que le chagrin grandit : l’une des plus belles images du deuil.
+@santiago-nasar|Santiago Nasar|l6|L’homme dont tout le village savait la mort
+P Vingt et un ans, riche, gai, d’origine arabe, il se réveille un lundi sans savoir que tous connaissent son sort.
+- maison|Sucre (Colombie)@8.812,-74.721||Il sort à l’aube, vêtu de lin blanc, pour aller voir passer l’évêque sur le fleuve.
+- victime|Sucre (Colombie)||Les frères Vicario l’attendent avec des couteaux : leur sœur, rendue à sa famille le soir des noces, l’a désigné.
+- mort|Sucre (Colombie)||Chacun croit que quelqu’un l’a prévenu. Il meurt contre la porte de sa maison, que sa mère vient de fermer.
+M On ne saura jamais s’il était coupable : le vrai criminel est le silence de tous.
+@leopold-bloom|Leopold Bloom|l8|Ulysse en chapeau melon
+P Démarcheur en publicité, fils d’un Juif hongrois, curieux de tout et bon avec les bêtes, il sait que sa femme, Molly, va le tromper aujourd’hui.
+- maison|7 Eccles Street@53.3578,-6.2647|1904|Le 16 juin, il prépare le petit déjeuner de Molly et se grille un rognon.
+- mort|Cimetière de Glasnevin@53.3722,-6.2778|1904|Il enterre un ami et pense à son père et à son fils, mort à onze jours.
+- travail|Davy Byrne’s@53.3418,-6.2594|1904|Il mange un sandwich au gorgonzola avec un verre de bourgogne.
+- victime|Barney Kiernan’s@53.3463,-6.2735|1904|Au pub, un nationaliste l’insulte parce qu’il est juif. Il répond : l’amour.
+- coeur|Plage de Sandymount@53.3315,-6.2085|1904|Au crépuscule, il regarde une jeune fille et rêve.
+- foi|Quartier de Monto@53.3525,-6.2525|1904|La nuit, dans un bordel plein de visions, il protège le jeune Stephen comme un fils.
+- maison|7 Eccles Street|1904|Il rentre, baise Molly et s’endort. Elle pense, et dit oui.
+M Joyce fait d’un homme ordinaire un héros d’épopée : une journée suffit pour contenir toute une vie.
+@frederic-moreau|Frédéric Moreau|l9|Celui qui a tout rêvé et rien fait
+P Jeune provincial sensible et velléitaire, il a des dons, de l’argent, des amis, et laisse passer toutes ses chances.
+- bateau|Paris|1840|Sur le bateau de Montereau, il voit Madame Arnoux. « Ce fut comme une apparition. »
+- maison|Nogent-sur-Seine@48.493,3.503|1843|Presque ruiné, il s’ennuie chez sa mère jusqu’à ce qu’un héritage le rende à Paris.
+- coeur|Auteuil@48.85,2.26|1847|Il passe des après-midi chastes avec celle qu’il aime, à la campagne.
+- bataille|Paris|1848|La révolution éclate pendant qu’il attend une femme. Il devient l’amant d’une autre.
+- voyage|Fontainebleau@48.404,2.701|1848|Il se promène en forêt avec Rosanette, tandis que l’on se tue à Paris.
+- coeur|Paris|1867|Madame Arnoux, les cheveux blancs, vient lui dire adieu. Ils se sont bien aimés.
+M Il est le portrait d’une génération qui a laissé filer sa révolution comme ses amours.
+@tom-sawyer|Tom Sawyer|l10|Le roi des chenapans
+P Orphelin malin et menteur, élevé par sa tante Polly, il préfère les pirates à l’école et sait faire payer aux autres le droit de travailler à sa place.
+- maison|Hannibal@39.708,-91.358||À Saint-Petersburg, modelé sur Hannibal, il fait repeindre sa clôture par ses amis, et s’éprend de Becky.
+- victime|Hannibal||Au cimetière, la nuit, il voit Joe l’Indien tuer le médecin, et finit par témoigner.
+- bateau|Jackson’s Island@39.66,-91.3||Il joue au pirate sur une île du Mississippi et revient assister à son propre enterrement.
+- point|Grotte de Hannibal@39.688,-91.332||Perdu trois jours dans la grotte avec Becky, il en sort, et y retrouve avec Huck un trésor.
+M Il est l’enfance libre, celle qui a peur, ment, et se montre courageuse au bon moment.
+@alceste|Alceste|l11|L’ennemi des hommes amoureux d’une coquette
+P Il exige une sincérité absolue et ne supporte ni les politesses ni les compromis. Or il aime Célimène, qui flatte tout le monde.
+- coeur|Paris|1666|Dans le salon de Célimène, il refuse de louer un mauvais sonnet et s’attire un procès.
+- victime|Paris|1666|Une lettre révèle que Célimène se moque de tous ses amants, lui compris.
+- voyage|Paris|1666|Il lui propose de fuir au désert avec lui. Elle refuse, il part seul.
+M Ridicule et noble à la fois, il pose une question sans réponse : peut-on vivre parmi les hommes sans mentir ?
+@santiago-berger|Santiago|l12|Le berger qui suivit son rêve
+P Jeune berger andalou qui a appris à lire au séminaire, il rêve deux fois d’un trésor caché près des pyramides.
+- maison|Tarifa@36.013,-5.606||Un vieux roi lui conseille de vendre ses moutons et de suivre sa « légende personnelle ».
+- travail|Tanger@35.767,-5.8||Volé dès son arrivée, il travaille un an chez un marchand de cristaux et le rend prospère.
+- coeur|Oasis de Fayoum@29.31,30.84||Il aime Fatima et rencontre l’alchimiste.
+- point|Pyramides de Gizeh@29.979,31.134||Il creuse, on le bat, et un voleur lui raconte un rêve : un trésor dans une église d’Espagne.
+- prix|Tarifa||Il rentre, et trouve l’or au pied du sycomore où il dormait.
+M Le trésor était chez lui, mais il fallait traverser le désert pour l’apprendre.
+@meursault|Meursault|l13|L’homme qui ne pleura pas
+P Petit employé d’Alger, il aime la mer, le soleil et le sommeil, et ne dit jamais plus que ce qu’il ressent.
+- mort|Hadjout@36.513,2.418||À l’asile de Marengo, il enterre sa mère sans pleurer, accablé par la chaleur.
+- coeur|Alger@36.753,3.059||Le lendemain, il se baigne avec Marie et va voir un film comique. Il écrit une lettre pour son voisin Raymond.
+- victime|Plage près d’Alger@36.79,2.88||Un dimanche, aveuglé par le soleil, il tire sur un Arabe, puis quatre fois encore.
+- prison|Alger||On le juge surtout pour n’avoir pas pleuré sa mère. Il est condamné à mort.
+- foi|Alger||Il chasse l’aumônier et s’ouvre, la nuit, à « la tendre indifférence du monde ».
+M Il meurt de refuser le mensonge. Camus y voyait le seul Christ que nous méritions.
+@bernard-rieux|Bernard Rieux|l14|Le médecin qui fait son métier
+P Trente-cinq ans, fils d’ouvrier, il soigne sans illusion et sans phrases. Il est aussi, on l’apprend à la fin, le narrateur.
+- travail|Oran@35.697,-0.633||Il bute sur un rat mort, accompagne sa femme malade au train, puis prononce le mot : la peste.
+- prison|Oran||La ville est fermée. Il lutte avec Tarrou, Grand et Rambert, et voit mourir un enfant.
+- coeur|Oran||Une nuit, il se baigne dans la mer avec Tarrou, une trêve d’amitié.
+- mort|Oran||Tarrou meurt au moment où la peste recule, et un télégramme annonce la mort de sa femme.
+M Son héroïsme est l’honnêteté : faire ce qu’il y a à faire, en sachant que le bacille ne meurt jamais.
+@jean-valjean|Jean Valjean|l15|Le forçat devenu juste
+P Émondeur pauvre, il vole un pain pour ses neveux et passe dix-neuf ans au bagne. Un évêque lui rend une âme.
+- naissance|Faverolles@49.22,3.22|1769|Orphelin, il nourrit sa sœur et ses sept enfants. Un hiver sans travail, il casse une vitre et prend un pain.
+- prison|Toulon@43.125,5.93|1796|Il devient le numéro 24601. Quatre évasions manquées allongent sa peine.
+- foi|Digne@44.092,6.236|1815|L’évêque Myriel, qu’il a volé, lui offre ses chandeliers. Il pleure pour la première fois.
+- etat|Montreuil-sur-Mer@50.463,1.764|1818|Sous le nom de Madeleine, il fait fortune, devient maire et recueille Fantine mourante.
+- traite|Arras@50.291,2.778|1823|Il se dénonce pour sauver un inconnu pris pour lui.
+- coeur|Montfermeil@48.9,2.57|1823|Évadé, il paie les Thénardier et emmène la petite Cosette par la main.
+- foi|Paris|1824|Poursuivi par Javert, il se cache avec elle dans un couvent, comme jardinier.
+- bataille|Paris|1832|À la barricade, il épargne Javert et porte Marius blessé à travers les égouts.
+- mort|Paris|1833|Il meurt entre Cosette et Marius, à la lumière des chandeliers.
+M Sa vie répond à une seule question : un homme peut-il changer, si la société le lui interdit ?
+@quasimodo|Quasimodo|l16|Le sonneur de Notre-Dame
+P Bossu, borgne, rendu sourd par ses cloches, il n’a connu que la cathédrale et l’archidiacre Frollo, qui l’a recueilli.
+- naissance|Notre-Dame de Paris@48.853,2.35|1467|On l’abandonne sur le lit des enfants trouvés. Il a environ quatre ans.
+- couronne|Palais de la Cité@48.8556,2.3452|1482|La foule l’élit pape des fous pour sa grimace, qui était son visage.
+- prison|Place de Grève@48.8567,2.3515|1482|Au pilori, il demande à boire. Esmeralda, qu’il avait voulu enlever, lui donne de l’eau.
+- coeur|Notre-Dame de Paris|1482|Il l’arrache au bourreau et la porte dans l’église en criant « Asile ! ».
+- mort|Montfaucon@48.8785,2.37|1482|Elle est pendue. Il jette Frollo du haut des tours et va mourir en l’enlaçant.
+M Sous la laideur, le seul amour sans calcul du roman. Hugo a sauvé avec lui la cathédrale elle-même.
+@emma-bovary|Emma Bovary|l17|Celle qui avait trop lu
+P Fille de fermier élevée au couvent, nourrie de romans, elle attend de la vie des passions que son mari, brave médecin, ne peut pas lui donner.
+- coeur|Tôtes@49.68,1.047||Elle épouse Charles et s’ennuie aussitôt. Un bal au château lui montre le monde dont elle rêve.
+- maison|Ry@49.472,1.344||À Yonville, modelé sur Ry, elle a une fille, puis un amant, Rodolphe, qui l’abandonne la veille de leur fuite.
+- coeur|Rouen@49.443,1.1||Elle y retrouve Léon chaque jeudi, d’abord dans un fiacre aux rideaux tirés, et s’endette chez Lheureux.
+- mort|Ry||Saisie et repoussée par tous, elle avale de l’arsenic. Charles meurt de chagrin.
+M « Madame Bovary, c’est moi », aurait dit Flaubert. Son nom désigne depuis le mal de se rêver autre.
+@monte-cristo|Edmond Dantès, comte de Monte-Cristo|l18|Le prisonnier vengeur
+P Marin de dix-neuf ans, franc et heureux, trahi par trois hommes qui l’envient, il perd quatorze ans de sa vie et renaît sous un nom de légende.
+- victime|Marseille@43.296,5.37|1815|Le jour de ses fiançailles avec Mercédès, il est arrêté, dénoncé comme bonapartiste par Danglars et Fernand. Villefort l’enterre vivant.
+- prison|Château d’If@43.28,5.325|1815|L’abbé Faria lui apprend les sciences, les langues et l’existence d’un trésor. Il s’évade cousu dans le linceul du vieil homme.
+- prix|Île de Montecristo@42.332,10.31|1829|Il trouve la grotte et les diamants des Spada.
+- coeur|Marseille|1829|Sous divers déguisements, il sauve de la ruine l’armateur Morrel, qui lui était resté fidèle.
+- voyage|Rome@41.903,12.496|1838|Au carnaval, il délivre Albert, le fils de Mercédès, des bandits de Luigi Vampa.
+- etat|Paris|1838|Le comte éblouit la ville et détruit un à un ses ennemis : Fernand se tue, Villefort devient fou, Danglars est ruiné.
+- mort|Auteuil|1838|La mort du petit Édouard, qu’il n’avait pas voulue, lui fait douter de son droit.
+- bateau|Île de Montecristo|1838|Il pardonne à Danglars, donne sa fortune à Maximilien et part avec Haydée. « Attendre et espérer ! »
+M Il se croyait la main de Dieu. Il découvre qu’une vengeance parfaite ne rend pas la jeunesse perdue.
+@d-artagnan|D’Artagnan|l19|Le quatrième mousquetaire
+P Gascon de dix-huit ans, fier, pauvre et rusé, il monte à Paris sur un cheval jaune avec une lettre qu’on lui vole.
+- naissance|Lupiac@43.683,0.177||Son père lui donne quinze écus, un cheval et un conseil : ne rien supporter, sauf du roi et du cardinal.
+- bataille|Meung-sur-Loire@47.825,1.698|1625|On rit de sa monture, il se bat, et l’homme à la cicatrice prend sa lettre.
+- bataille|Paris|1625|En une heure, il s’attire trois duels, avec Athos, Porthos et Aramis, qui deviennent ses amis.
+- bateau|Londres|1625|Il rapporte à temps les ferrets de diamants de la reine, donnés à Buckingham.
+- bataille|La Rochelle@46.16,-1.151|1627|Au siège, il déjeune avec ses amis sous le feu, dans un bastion, pour pouvoir parler.
+- mort|Béthune@50.53,2.64|1628|Milady empoisonne Constance, qu’il aimait.
+- victime|Armentières@50.688,2.881|1628|Les quatre amis jugent Milady et la font décapiter au bord de la Lys.
+- prix|Paris|1628|Richelieu, beau joueur, le nomme lieutenant des mousquetaires.
+M Inspiré d’un vrai capitaine mort à Maastricht, il est l’amitié et le panache même.
+@d-artagnan-vingt-ans|D’Artagnan vingt ans après|l208|Les amis dans deux camps
+P Quadragénaire, toujours lieutenant et sans fortune, il sert Mazarin sans l’aimer, pendant la Fronde.
+- travail|Paris|1648|Mazarin lui demande de retrouver ses trois amis. Seul Porthos accepte de le suivre.
+- coeur|Blois@47.586,1.336|1648|Athos élève en secret son fils, Raoul, et refuse : il est avec les princes.
+- bataille|Vincennes@48.843,2.434|1648|Les quatre se retrouvent face à face, l’épée à la main, lors de l’évasion de Beaufort, et jurent de rester unis.
+- bateau|Newcastle@54.978,-1.617|1648|En Angleterre, ils tentent ensemble de sauver Charles Ier.
+- mort|Londres|1649|Cachés sous l’échafaud, ils assistent impuissants à l’exécution du roi.
+- bateau|Manche@50.3,0.2|1649|Mordaunt, le fils de Milady, mine leur bateau. Athos le tue dans la mer.
+- etat|Saint-Germain-en-Laye@48.898,2.094|1649|Ils enlèvent Mazarin et lui arrachent la paix. D’Artagnan devient capitaine.
+M La politique passe, l’amitié reste : le livre est plus mélancolique que le premier.
+@julien-sorel|Julien Sorel|l20|Le fils du charpentier qui admirait Napoléon
+P Beau, fier, doué d’une mémoire prodigieuse, il veut s’élever. L’armée est fermée aux pauvres depuis 1815 : il choisit la soutane.
+- travail|Dole@47.095,5.49|1826|À Verrières, petite ville inventée de Franche-Comté, il devient précepteur et séduit Madame de Rênal.
+- etude|Besançon@47.237,6.024|1828|Au séminaire, il découvre l’hypocrisie et la solitude.
+- coeur|Paris|1829|Secrétaire du marquis de La Mole, il conquiert sa fille, l’orgueilleuse Mathilde, et va être anobli.
+- victime|Dole|1830|Dénoncé par une lettre, il tire deux fois sur Madame de Rênal, en pleine messe.
+- mort|Besançon|1830|En prison, il comprend qu’il n’a aimé qu’elle. Il défie les jurés et monte à l’échafaud. Mathilde emporte sa tête.
+M Stendhal partit d’un fait divers pour peindre une société qui a peur de sa jeunesse pauvre.
+@georges-duroy|Georges Duroy, dit Bel-Ami|l21|L’arriviste à la moustache
+P Ancien sous-officier sans le sou, il n’a ni talent ni scrupule, mais il plaît aux femmes et apprend vite.
+- naissance|Canteleu@49.44,1.025||Ses parents tiennent une guinguette au-dessus de Rouen.
+- bataille|Sud algérien@33.8,2.9||Hussard, il y a pillé et tué, et en rit encore.
+- travail|Paris||Un ancien camarade le fait entrer dans un journal. Madame Forestier écrit son premier article.
+- mort|Cannes@43.552,7.017||Il veille la dépouille de Forestier et demande aussitôt sa veuve en mariage.
+- coeur|Canteleu||Il présente à ses parents Madeleine, l’épouse élégante qu’il quittera dès qu’elle ne servira plus.
+- couronne|La Madeleine@48.87,2.3245||Il épouse la fille de son patron. Du perron de l’église, il regarde déjà la Chambre des députés.
+M Il monte parce que la presse, l’argent et la politique lui ressemblent.
+@etienne-lantier|Étienne Lantier|l22|Le mineur révolté
+P Fils de Gervaise, machineur renvoyé pour avoir giflé son chef, il marche dans la nuit vers les corons, sans pain ni travail.
+- naissance|Lille@50.629,3.057|1866|Chassé des ateliers du chemin de fer, il prend la route.
+- travail|Denain@50.329,3.395|1866|À Montsou, ville inventée du bassin du Nord, il descend au Voreux et loge chez les Maheu.
+- bataille|Denain|1867|Il mène la grève. La faim rend la foule folle, et la troupe tire : Maheu tombe.
+- mort|Denain|1867|L’anarchiste Souvarine noie la mine. Étienne y reste enfermé avec Catherine, qui meurt dans ses bras.
+- voyage|Paris|1867|Il part à pied, un matin d’avril, et sent sous terre une armée qui germe.
+M Son échec est une promesse : le titre du roman est un mois de la Révolution et un mot du printemps.
+@denise-baudu|Denise Baudu|l23|La vendeuse qui résista au patron
+P Vingt ans, orpheline, mal habillée et têtue, elle élève ses deux frères et arrive à Paris avec dix-neuf sous.
+- naissance|Valognes@49.509,-1.47|1864|Après la mort de ses parents, elle y a travaillé dans une boutique de nouveautés.
+- travail|Paris|1864|Engagée au Bonheur des Dames, elle subit les moqueries des vendeuses et les pieds en sang, puis est renvoyée.
+- maison|Paris|1866|Elle voit ruinés un à un les petits commerces du quartier, dont celui de son oncle, et reprend sa place.
+- coeur|Paris|1869|Mouret, l’homme qui vend tout aux femmes, l’aime. Elle refuse d’être achetée, et il l’épouse.
+M Par sa bonté têtue, elle humanise la machine du grand magasin, que Zola admire et redoute.
+@charles-swann|Charles Swann|l24|L’amateur d’art jaloux
+P Fils d’agent de change, ami des princes, il cache ses relations par délicatesse. Il gâche sa vie pour une femme « qui n’était pas son genre ».
+- maison|Illiers-Combray@48.299,1.247||Voisin de campagne des parents du narrateur, il retarde sans le savoir le baiser du soir de l’enfant.
+- coeur|Paris||Chez les Verdurin, il aime Odette, qui ressemble à un Botticelli, au son d’une petite phrase de Vinteuil.
+- victime|Paris||La jalousie le dévore : il frappe la nuit à une fenêtre, qui n’est pas la bonne.
+- musique|Paris||À une soirée, la petite phrase revient et lui rend tout son bonheur perdu. Il épousera Odette quand il ne l’aimera plus.
+M Il montre au narrateur ce que peuvent faire la jalousie et l’art, et ce qui arrive à celui qui n’écrit pas.
+@narrateur-recherche|Le narrateur de la Recherche|l341,l342|L’enfant à la madeleine devenu écrivain
+P Nerveux, asthmatique, émerveillé par les noms, il cherche la vérité dans les salons, l’amour et les voyages, et la trouve dans sa mémoire.
+- naissance|Illiers-Combray||Enfant, il attend le baiser de sa mère et se promène du côté de chez Swann ou de Guermantes.
+- coeur|Cabourg@49.291,-0.113||À Balbec, modelé sur Cabourg, il voit passer la « petite bande » et Albertine.
+- prison|Paris||Il garde Albertine chez lui, la surveille, l’écoute dormir. Elle s’enfuit et meurt d’une chute de cheval.
+- voyage|Venise@45.438,12.327||Il y voyage avec sa mère et s’aperçoit que le chagrin est passé.
+- livre|Paris||Après la guerre, un pavé inégal lui rend Venise. À une matinée où tous ont vieilli, il décide enfin d’écrire.
+M Son histoire est celle d’un livre qui se cherche : celui que nous venons de lire.
+@petit-prince|Le Petit Prince|l25|L’enfant tombé d’une étoile
+P Il habite un astéroïde à peine plus grand que lui, avec trois volcans et une rose vaniteuse. Il pose des questions et n’oublie jamais les réponses.
+- naissance|Cap Juby@27.94,-12.93||Il vient du ciel. Saint-Exupéry, chef d’escale à cap Juby, y avait apprivoisé un renard des sables.
+- voyage|Désert du Sahara@24.5,25||Après avoir visité le roi, le buveur et l’allumeur de réverbères, il atterrit sur la Terre, loin des hommes, et parle avec un serpent.
+- coeur|Désert du Sahara||Le renard lui apprend à apprivoiser : « On ne voit bien qu’avec le cœur. »
+- avion|Ouadi Natroun@30.4,30.3||Il demande un mouton à un aviateur en panne, là où Saint-Exupéry s’écrasa en 1935. Ils cherchent un puits.
+- mort|Ouadi Natroun||Il se fait mordre par le serpent pour rejoindre sa rose. Les étoiles se mettent à rire.
+M Il rappelle aux adultes ce qu’ils ont su : ce qui compte est invisible, et l’on est responsable de ce que l’on aime.
+@bardamu|Ferdinand Bardamu|l26|Le lâche lucide
+P Étudiant en médecine, il s’engage par bêtise derrière une fanfare. Il voit le monde tel qu’il est, et sa langue crache la vérité.
+- bataille|Paris|1914|Place Clichy, il suit un régiment qui passe, et le piège se referme.
+- bataille|Flandres@50.85,2.9|1914|Il découvre la guerre, « une immense, universelle moquerie », et Robinson, qui veut déserter.
+- voyage|Douala@4.05,9.7||Dans une colonie pourrie de fièvre, il garde une case au fond de la forêt, puis la brûle.
+- travail|New York@40.713,-74.006||Il arrive sur une galère et reste seul devant la « ville debout ».
+- travail|Detroit@42.331,-83.046||Il travaille à la chaîne chez Ford et quitte Molly, la prostituée au grand cœur qui l’aimait.
+- science|Clichy@48.904,2.306||Devenu médecin des pauvres à Rancy, il ne sauve pas le petit Bébert.
+- mort|Toulouse@43.605,1.444||Il y retrouve Robinson, aveugle, qui pousse une vieille dans un escalier.
+- mort|Paris||Madelon tue Robinson. Un remorqueur siffle sur la Seine : « qu’on n’en parle plus ».
+M Anti-héros absolu, il a changé la langue du roman français.
+@winston-smith|Winston Smith|l27|L’homme qui écrivit un journal
+P Trente-neuf ans, employé à falsifier les vieux journaux, il se souvient vaguement d’un monde où deux et deux faisaient quatre.
+- travail|Londres|1984|Au ministère de la Vérité, il réécrit le passé. Il ouvre un cahier : « À bas Big Brother. »
+- coeur|Burnham Beeches@51.56,-0.63|1984|À la campagne, hors des télécrans, il retrouve Julia. Aimer est déjà une révolte.
+- victime|Londres|1984|La Police de la Pensée les arrête dans leur chambre : le brocanteur et O’Brien les avaient piégés.
+- prison|Londres|1984|Dans la salle 101, face aux rats, il crie de faire cela à Julia.
+- mort|Londres|1984|Au café, il regarde une affiche et pleure. Il aime Big Brother.
+M Orwell montre qu’on peut briser un homme jusqu’au fond, et que la vérité a besoin de témoins.
+@john-le-sauvage|John le Sauvage|l29|Celui qui réclamait le droit d’être malheureux
+P Né par accident d’une femme civilisée dans une réserve indienne, il a appris à lire dans Shakespeare.
+- naissance|Réserve de Malpais@35.07,-107.9||Blanc parmi les Indiens du Nouveau-Mexique, il est rejeté par tous.
+- voyage|Londres||Bernard le ramène comme une curiosité. « Ô nouveau monde admirable ! », s’écrie-t-il.
+- mort|Londres||Sa mère meurt droguée, devant des enfants à qui l’on distribue des gâteaux. Il jette le soma par les fenêtres.
+- foi|Surrey@51.22,-0.75||Il se retire dans un phare pour expier. Des curieux viennent le filmer en hélicoptère.
+- mort|Surrey||Entraîné dans une orgie, il se pend.
+M Face au bonheur obligatoire, il réclame la poésie, le danger et le péché.
+@jay-gatsby|Jay Gatsby|l30|Le milliardaire à la lumière verte
+P James Gatz, fils de fermiers pauvres, s’est inventé un nom, un accent et une fortune pour reconquérir la femme qu’il a perdue.
+- naissance|Dakota du Nord@47.5,-100.5|1890|Il déteste sa pauvreté et note sur un carnet ses résolutions de réussite.
+- bateau|Lac Supérieur@46.78,-91.9|1907|Un millionnaire l’emmène sur son yacht. Il devient Jay Gatsby.
+- coeur|Louisville@38.253,-85.759|1917|Officier, il aime Daisy, trop riche pour lui. Elle promet d’attendre et épouse Tom.
+- bataille|Argonne@49.3,5.0|1918|Il se couvre de gloire à la guerre.
+- maison|West Egg@40.81,-73.74|1922|Face à la maison de Daisy, à Long Island, il donne des fêtes où il ne connaît personne, et regarde une lumière verte.
+- victime|New York|1922|Dans une chambre du Plaza, Tom révèle qu’il est trafiquant d’alcool. Au retour, Daisy, au volant, tue une femme.
+- mort|West Egg|1922|Il prend la faute sur lui et meurt dans sa piscine. Presque personne ne vient à l’enterrement.
+M Il est le rêve américain lui-même : magnifique, truqué, et tourné vers un passé qui recule.
+@elizabeth-bennet|Elizabeth Bennet|l31|L’esprit le plus vif du Hertfordshire
+P Deuxième de cinq filles sans dot, elle a de beaux yeux, du courage et un faible pour ses premières impressions.
+- maison|Hertfordshire@51.81,-0.2||Au bal de Meryton, Darcy la trouve « passable ». Elle en rit, et s’en souvient.
+- coeur|Kent@51.28,0.3||Chez sa cousine, elle reçoit de Darcy une demande en mariage insultante et la refuse. Sa lettre la détrompe sur Wickham.
+- maison|Derbyshire@53.23,-1.61||Elle visite Pemberley, entend la gouvernante louer son maître, et le voit arriver.
+- victime|Hertfordshire||Sa sœur Lydia s’est enfuie avec Wickham. Darcy paie en secret pour sauver l’honneur des Bennet.
+- coeur|Hertfordshire||Elle tient tête à Lady Catherine, et dit oui à Darcy.
+M L’une des premières héroïnes modernes : elle choisit son mari après avoir corrigé son propre jugement.
+@jane-eyre|Jane Eyre|l32|Pauvre, obscure, petite et libre
+P Orpheline sans beauté ni fortune, elle a une volonté de fer et répond à ceux qui l’humilient.
+- naissance|Gateshead@53.8,-1.6||Sa tante l’enferme dans la chambre rouge. Elle se révolte.
+- etude|Cowan Bridge@54.18,-2.56||À la pension de Lowood, elle a faim et froid, et voit mourir son amie Helen.
+- coeur|Hathersage@53.33,-1.655||Gouvernante à Thornfield, elle aime Rochester. À l’autel, on apprend qu’il a une femme, folle, enfermée au grenier.
+- voyage|Lande du Derbyshire@53.4,-1.75||Elle part à pied, sans argent, plutôt que de devenir sa maîtresse. Saint-John et ses sœurs la recueillent.
+- coeur|Hathersage||Héritière, elle entend une voix l’appeler. Thornfield a brûlé, Rochester est aveugle. « Lecteur, je l’ai épousé. »
+M Elle exige l’amour sans perdre l’estime d’elle-même. En 1847, c’était révolutionnaire.
+@heathcliff|Heathcliff|l33|L’enfant trouvé des landes
+P Ramené des rues, noir de peau et de colère, il grandit comme un frère auprès de Catherine, puis comme un valet.
+- naissance|Liverpool@53.408,-2.992|1771|M. Earnshaw trouve l’enfant affamé dans la rue et le rapporte sous son manteau.
+- coeur|Top Withens@53.816,-2.029|1777|Dans les landes, il est inséparable de Catherine. Hindley le réduit en domestique.
+- voyage|Liverpool|1780|Il entend Catherine dire que l’épouser la dégraderait, et s’enfuit trois ans. Il revient riche.
+- mort|Top Withens|1784|Catherine, mariée à Linton, meurt en couches. Il la supplie de le hanter.
+- victime|Top Withens|1801|Il s’empare des deux domaines et brise la génération suivante.
+- mort|Top Withens|1802|Il cesse de manger, voit Catherine partout, et meurt la fenêtre ouverte.
+M « Je suis Heathcliff », disait Catherine. Leur amour est moins un sentiment qu’une force de la nature.
+@dorian-gray|Dorian Gray|l34|Le jeune homme qui ne vieillissait pas
+P D’une beauté parfaite et d’une âme encore vide, il souhaite que son portrait vieillisse à sa place. Le vœu est exaucé.
+- peinture|Londres||Dans l’atelier de Basil, Lord Henry lui apprend que la jeunesse est le seul bien. Il fait son vœu.
+- mort|Londres||Il repousse la comédienne Sibyl Vane, qui se tue. Le portrait a maintenant un pli cruel.
+- victime|Londres||Après dix-huit ans de débauches, il montre la toile à Basil et le poignarde.
+- voyage|Nottinghamshire@53.1,-1||À la campagne, le frère de Sibyl, venu le tuer, est abattu par erreur dans une battue.
+- mort|Londres||Il lacère le portrait. On trouve un vieillard affreux à terre, et sur le mur une image éclatante.
+M Wilde, l’esthète, écrit la plus morale des histoires : la beauté ne dispense pas d’avoir une conscience.
+@dracula|Le comte Dracula|l35|Le vampire des Carpates
+P Noble courtois aux mains velues, mort depuis des siècles, il dort dans sa terre natale et rêve d’une ville immense pleine de sang neuf.
+- maison|Château de Dracula@47.2,24.95||Au col de Borgo, il reçoit le notaire Jonathan Harker et le garde prisonnier.
+- bateau|Varna@43.214,27.915||Il embarque avec cinquante caisses de terre sur le Demeter. L’équipage disparaît un à un.
+- voyage|Whitby@54.486,-0.613||Le bateau s’échoue, un chien énorme saute à terre. Il boit le sang de Lucy.
+- maison|Londres||Installé à Carfax, il fait de Lucy un vampire et s’attaque à Mina.
+- bateau|Galați@45.435,28.008||Van Helsing et ses amis souillent ses caisses. Il fuit, et Mina, liée à lui, les guide.
+- mort|Château de Dracula||Au coucher du soleil, deux couteaux le frappent dans sa caisse, et il tombe en poussière.
+M Stoker n’alla jamais en Transylvanie. Il fixa pourtant pour toujours le visage du vampire.
+@jonathan-harker|Jonathan Harker|l35|Le clerc de notaire pris au piège
+P Jeune juriste méthodique, il tient un journal en sténographie et vient vendre une maison à un client étranger.
+- travail|Exeter@50.718,-3.534||Il vient d’être reçu notaire et doit épouser Mina.
+- voyage|Bistrița@47.133,24.5||À l’auberge, une femme lui donne un crucifix et le supplie de ne pas partir.
+- prison|Château de Dracula||Il ne voit pas le comte dans le miroir, puis le voit ramper sur le mur. Il s’évade.
+- coeur|Budapest@47.498,19.04||Malade à l’hôpital, il y épouse Mina.
+- bataille|Londres||Il force les maisons du comte avec Van Helsing.
+- prix|Château de Dracula||Il tranche la gorge du vampire et sauve sa femme.
+M Homme moderne aux horaires de train, il découvre que la nuit ancienne existe encore.
+@vieux-santiago|Santiago, le vieil homme|l36|Le pêcheur qui n’avait pas pris de poisson depuis 84 jours
+P Maigre, les mains pleines de cicatrices, il rêve de lions sur une plage d’Afrique. Seul le garçon, Manolin, croit encore en lui.
+- naissance|Îles Canaries@28.3,-16.5||Jeune marin, il a vu des lions sur les plages d’Afrique, et en rêve encore.
+- maison|Cojímar@23.165,-82.296||Il part seul avant l’aube, plus loin que tous les autres.
+- bataille|Gulf Stream@23.9,-82.2||Un espadon plus long que sa barque mord. Il tient la ligne trois jours, le dos scié, et l’appelle son frère.
+- victime|Gulf Stream||Les requins dévorent sa prise. Il les combat jusqu’au dernier morceau de bois.
+- maison|Cojímar||Il ne rapporte qu’une arête immense. Il s’endort, et rêve des lions.
+M « Un homme peut être détruit, mais pas vaincu. »
+@ismael|Ismaël|l37|Le seul survivant du Pequod
+P Instituteur mélancolique, il prend la mer chaque fois qu’il a « novembre dans l’âme ». Il raconte tout, parce qu’il est le seul à pouvoir le faire.
+- coeur|New Bedford@41.636,-70.934||À l’auberge, il partage son lit avec Queequeg, harponneur tatoué, qui devient son ami.
+- bateau|Nantucket@41.283,-70.099||Il s’engage sur le Pequod, le jour de Noël. Le capitaine Achab reste invisible.
+- voyage|Açores@38.5,-28||Achab cloue un doublon au mât pour qui verra la baleine blanche, qui lui a pris une jambe.
+- voyage|Cap de Bonne-Espérance@-34.6,18.5||Ils croisent des navires qui ont rencontré Moby Dick, et tous conseillent de rentrer.
+- bataille|Mer du Japon@32,145||Un typhon allume des feux aux mâts. Achab brise son cadran.
+- mort|Pacifique équatorial@0,175||Trois jours de chasse. La baleine coule le navire, et Ismaël flotte sur le cercueil de Queequeg.
+M Il regarde un homme entraîner tout un équipage dans sa haine, et sait que la baleine n’y est pour rien.
+@pere-la-route|Le père (La Route)|l38|Celui qui porte le feu
+P Sans nom, malade, il pousse un caddie dans un monde de cendres, avec son fils et un revolver à deux balles.
+- voyage|Tennessee@36.0,-83.9||Ils descendent des Appalaches vers le sud, pour ne pas mourir de froid. Il revoit la maison de son enfance.
+- victime|Caroline du Nord@35.3,-82.5||Dans une cave, ils trouvent des prisonniers que d’autres hommes mangent.
+- maison|Caroline du Nord||Un abri plein de conserves leur donne quelques jours de paix.
+- mort|Côte de Caroline du Sud@33,-79.4||La mer est grise. Une flèche, la toux : il meurt, et l’enfant rencontre une famille.
+M Il n’a qu’une morale : rester parmi « les gentils », même quand plus rien n’existe.
+@don-quichotte|Don Quichotte|l42|Le chevalier à la triste figure
+P Alonso Quichano, gentilhomme de cinquante ans, a tant lu de romans de chevalerie qu’il en a perdu la raison, ou trouvé une plus belle.
+- naissance|Argamasilla de Alba@39.129,-3.089||« Dans un village de la Manche, dont je ne veux pas me rappeler le nom. » Il prend Rossinante et s’invente Dulcinée.
+- couronne|Puerto Lápice@39.327,-3.481||Un aubergiste moqueur l’arme chevalier.
+- bataille|Campo de Criptana@39.404,-3.125||Avec Sancho, il charge des moulins qu’il prend pour des géants.
+- foi|Sierra Morena@38.3,-4||Il fait pénitence d’amour à demi nu, et on le ramène en cage.
+- voyage|Grotte de Montesinos@38.94,-2.82||Il y descend au bout d’une corde et raconte des merveilles.
+- etat|Pedrola@41.79,-1.21||Un duc et une duchesse, qui ont lu ses aventures, se jouent de lui et donnent une île à Sancho.
+- victime|Barcelone@41.387,2.17||Il voit la mer, et le chevalier de la Blanche Lune le renverse sur la plage.
+- mort|Argamasilla de Alba||Il guérit de sa folie, et meurt. Sancho le supplie de repartir.
+M On rit de lui, puis on l’envie. Avec lui commence le roman moderne.
+@daniel-sempere|Daniel Sempere|l43|Le garçon du Cimetière des livres oubliés
+P Fils d’un libraire veuf, il ne se souvient plus du visage de sa mère. Son père lui fait choisir un livre à protéger toute sa vie.
+- livre|Barcelone|1945|Il choisit « L’Ombre du vent » de Julián Carax, dont un homme au visage brûlé détruit tous les exemplaires.
+- coeur|Tibidabo@41.42,2.12|1954|Dans une villa abandonnée, il aime Bea et découvre le secret de Julián et Penélope.
+- voyage|Paris|1954|L’enquête mène aux années d’exil de Carax, auteur pauvre et pianiste de bar.
+- victime|Barcelone|1955|L’inspecteur Fumero tire. Daniel meurt quelques secondes, et revient.
+- livre|Barcelone|1966|Il conduit à son tour son fils au Cimetière des livres oubliés.
+M Sa vie finit par refléter celle de l’auteur qu’il cherche, comme un livre dans un miroir.
+@florentino-ariza|Florentino Ariza|l44|L’homme qui attendit cinquante et un ans
+P Télégraphiste maigre et sombre, il aime Fermina Daza depuis l’adolescence, avec des lettres, un violon et une constance presque maladive.
+- coeur|Carthagène des Indes||Il écrit à Fermina, qui accepte, puis le chasse d’un geste en le revoyant au marché.
+- voyage|Villa de Leyva@5.636,-73.527||On l’envoie à l’intérieur du pays pour l’oublier. Il revient à mi-chemin.
+- travail|Carthagène des Indes||Elle épouse le docteur Urbino. Il fait fortune dans les bateaux et compte six cent vingt-deux liaisons.
+- coeur|Carthagène des Indes||Le soir de l’enterrement du mari, il lui redit son amour : cinquante et un ans, neuf mois et quatre jours.
+- bateau|Río Magdalena@8.5,-73.9||Ils voyagent sous le drapeau du choléra, pour ne plus jamais accoster. « Toute la vie », dit-il.
+M Patience ou obsession ? Le roman laisse aux lecteurs le soin de trancher.
+@raskolnikov|Rodion Raskolnikov|l45|L’étudiant à la hache
+P Pauvre, orgueilleux, enfermé dans une chambre comme un placard, il pense que les êtres d’exception ont tous les droits.
+- victime|Saint-Pétersbourg@59.934,30.335|1865|Il tue une vieille usurière pour vérifier son idée, et sa sœur, qui arrive. Il ne touche pas à l’argent.
+- coeur|Saint-Pétersbourg|1865|La fièvre le dénonce. Le juge Porphyre attend. Sonia, prostituée pour nourrir les siens, lui lit la résurrection de Lazare.
+- traite|Place au Foin@59.927,30.318|1865|Il s’agenouille, embrasse la terre, et va avouer.
+- prison|Omsk@54.989,73.368|1866|Au bagne de Sibérie, Sonia l’a suivi. Un matin de printemps, il pleure à ses pieds.
+M Le châtiment commence avant le crime : se croire au-dessus des autres, c’est déjà être seul.
+@pierre-bezoukhov|Pierre Bezoukhov|l46|Le comte qui cherchait le sens de la vie
+P Gros, myope, maladroit, fils illégitime, il hérite de la plus grande fortune de Russie et ne sait qu’en faire.
+- etat|Saint-Pétersbourg|1805|Il rentre de l’étranger et défend Napoléon dans un salon, à la consternation générale.
+- victime|Moscou@55.756,37.617|1806|Héritier, mal marié à la belle Hélène, il blesse en duel l’amant de sa femme.
+- foi|Torjok@57.037,34.96|1807|Dans un relais de poste, un vieil homme le convertit à la franc-maçonnerie.
+- bataille|Borodino@55.518,35.821|1812|En chapeau blanc, il erre au milieu de la bataille, parmi les canonniers.
+- prison|Moscou|1812|Resté pour tuer Napoléon, il sauve une enfant de l’incendie et est arrêté.
+- coeur|Smolensk@54.783,32.045|1812|Prisonnier en marche, il apprend du paysan Karataïev la joie simple, puis est délivré.
+- coeur|Moscou|1813|Il retrouve Natacha, et l’épouse.
+M Il cherche Dieu dans les idées et le trouve dans une pomme de terre partagée.
+@anna-karenine|Anna Karénine|l47|La femme qui choisit la passion
+P Belle, généreuse, aimée de tous, épouse d’un haut fonctionnaire glacé et mère d’un petit garçon, elle vient réconcilier un couple, et perd le sien.
+- coeur|Moscou||À la gare, elle croise Vronski. Un cheminot est écrasé : mauvais présage, dit-elle.
+- coeur|Saint-Pétersbourg||Elle devient sa maîtresse, et l’avoue à son mari après une course de chevaux.
+- voyage|Italie@43.5,11.5||Après la naissance d’une fille, elle part avec Vronski, heureuse, et privée de son fils.
+- victime|Saint-Pétersbourg||Elle revoit Serioja en cachette, le matin de son anniversaire. À l’opéra, on l’insulte.
+- maison|Campagne russe@53.5,38||Recluse, jalouse, elle prend de la morphine.
+- mort|Obiralovka@55.747,38.007||Elle se jette sous un train, et le regrette au dernier instant.
+M Tolstoï voulait la condamner et finit par l’aimer. La société pardonnait les amants discrets, pas une femme entière.
+@ulysse|Ulysse|l49|L’homme aux mille ruses
+P Roi d’Ithaque, inventeur du cheval de Troie, il ne veut plus qu’une chose, rentrer chez lui. Poséidon en a décidé autrement. Les lieux sont ceux que la tradition antique a choisis.
+- bataille|Troie@39.957,26.239||Après dix ans de siège, son cheval de bois fait tomber la ville.
+- voyage|Djerba@33.8,10.88||Chez les Lotophages, ses hommes mangent une fleur qui fait oublier le retour.
+- bataille|Sicile@37.56,15.16||Il crève l’œil du cyclope Polyphème, fils de Poséidon, et s’enfuit sous un bélier.
+- coeur|Mont Circé@41.233,13.05||Circé change ses compagnons en porcs, puis le garde un an.
+- mort|Lac Averne@40.838,14.075||Aux portes des Enfers, il interroge les morts et voit l’ombre de sa mère.
+- musique|Îles des Sirènes@40.58,14.43||Attaché au mât, il écoute leur chant.
+- bataille|Détroit de Messine@38.24,15.63||Charybde avale la mer, Scylla dévore six marins.
+- prison|Gozo@36.05,14.25||La nymphe Calypso le retient sept ans et lui offre l’immortalité. Il refuse.
+- bateau|Corfou@39.62,19.92||Nausicaa le recueille nu sur la plage. Il raconte son histoire.
+- couronne|Ithaque@38.37,20.72||Déguisé en mendiant, il bande son arc, tue les prétendants et retrouve Pénélope.
+M Il préfère être un homme mortel, chez lui, plutôt qu’un dieu ailleurs.
+@achille|Achille|l50|Le guerrier à la vie brève
+P Fils d’une déesse et d’un roi, le plus fort des Grecs a choisi la gloire et une mort jeune. Sa colère ouvre la littérature occidentale.
+- naissance|Phthie@39.05,22.3||Le centaure Chiron l’élève sur le mont Pélion.
+- bateau|Aulis@38.43,23.6||Il embarque avec les Grecs contre Troie, sachant qu’il n’en reviendra pas.
+- victime|Troie||Agamemnon lui prend Briséis, sa captive. Il se retire sous sa tente, et les Grecs meurent.
+- mort|Troie||Patrocle, son ami, combat avec ses armes et est tué par Hector.
+- bataille|Troie||Il tue Hector et traîne son corps derrière son char.
+- coeur|Troie||Le vieux Priam vient lui baiser les mains et réclamer son fils. Ils pleurent ensemble.
+M Le poème s’arrête avant sa mort. Sa vraie victoire est d’avoir eu pitié.

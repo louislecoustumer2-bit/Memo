@@ -39,12 +39,14 @@ async function go(){save.choix={type};store();
 const low=t=>t.replace(/^(Le |La |Les |L’|Un |Une |Des |El |Los |Las |The )/,m=>m.toLowerCase()),plural=t=>/^(Les|Des|Los|Las) /.test(t);
 /* La question sur le lieu vient des fichiers de questions : [texte, étape (0 = naissance, -1 = lieu de la carte), indice sous la question]. */
 function where(i){const h=(Q[i.id]||[])[3],r=h&&h[1]>=0&&A.makeRoute(i),e=r&&r.p[h[1]];
+  /* Un livre est placé là où il a été écrit ; la question, elle, porte souvent sur l'endroit de l'histoire. */
+  const sc=h&&h[0]&&h[1]===-1&&(G.scene||{})[i.id];if(sc)return {q:h[0],x:A.px(sc[1]),y:A.py(sc[0]),n:T(sc[2]),sc:1};
   if(h&&h[0])return e?{q:h[0],x:((e.x%U)+U)%U,y:e.y,n:e.n}:{q:h[0],x:i.x,y:i.y,n:i.n};
   const o=place(i);if(h&&h[2]&&!o.c)o.c=h[2];return o}
 function place(i){const t=low(i.t),a=i.s.split(' · ')[0],s=(x,y)=>T(plural(i.t)?y:x,{t,a});
   if(PERS.has(i.k))return {q:T('Où est le lieu de naissance de {t} ?',{t:i.t}),x:i.x,y:i.y,n:i.n};
   const o={x:i.x,y:i.y,n:i.n};
-  o.q=i.k==='animal'&&G.zones[i.id]?s('Où vit {t} ?','Où vivent {t} ?'):i.k==='lieu'||i.k==='monument'?s('Où se trouve {t} ?','Où se trouvent {t} ?'):i.k==='date'?T('Où cela s’est-il passé : {t} ?',{t:i.t}):i.k==='invention'?T('Où cette invention est-elle née : {t} ?',{t:i.t}):i.k==='tradition'?T('Où vit-on cette tradition : {t} ?',{t:i.t}):i.k==='tableau'?T('Où ce tableau a-t-il été peint : « {t} » ({a}) ?',{t:i.t,a}):i.k==='livre'?T('Quel endroit est lié à ce livre : « {t} » ({a}) ?',{t:i.t,a}):s('D’où vient {t} ?','D’où viennent {t} ?');return o}
+  o.q=i.k==='animal'&&G.zones[i.id]?s('Où vit {t} ?','Où vivent {t} ?'):i.k==='lieu'||i.k==='monument'?s('Où se trouve {t} ?','Où se trouvent {t} ?'):i.k==='date'?T('Où cela s’est-il passé : {t} ?',{t:i.t}):i.k==='invention'?T('Où cette invention est-elle née : {t} ?',{t:i.t}):i.k==='tradition'?T('Où vit-on cette tradition : {t} ?',{t:i.t}):i.k==='tableau'?T('Où ce tableau a-t-il été peint : « {t} » ({a}) ?',{t:i.t,a}):i.k==='livre'?T('Dans quelle ville ce livre a-t-il été écrit : « {t} » ({a}) ?',{t:i.t,a}):i.k==='perso'?T('Où commence l’histoire de {t} ?',{t:i.t}):s('D’où vient {t} ?','D’où viennent {t} ?');return o}
 /* « Mort à Venise » : le titre donne déjà la réponse, on demande donc le nom. */
 const given=i=>{const h=(Q[i.id]||[])[3];return !(h&&h[0])&&giv(i)};
 /* Le nom de la carte, écrit au-dessus d'une question « où » qui ne le dit pas ; jamais quand il donnerait le lieu. */
@@ -127,7 +129,7 @@ const qui=i=>{const k=(G.rois||{})[i.id],g=G.regnes[i.id];return k&&g?T(k===2?'A
 const prix=i=>{const l=(G.prix||{})[i.id];return l?'<ul class="gx">'+l.map(s=>{const m=/^(?:(\d+) )?(.*?)( \d{4})?( \(.*\))?$/.exec(s);return '<li>'+MED+esc((m[1]>1?m[1]+' ':'')+T(m[2])+(m[3]||'')+(m[4]?' '+T(m[4].trim()):''))+'</li>'}).join('')+'</ul>':''};
 function finish(r,d){const i=q.i,p=r===2?Math.max(4,10-2*q.h):r===1?5:0;const vie=PERS.has(i.k)&&!!G.trajets[i.id];sol={x:q.w?q.w.x:i.x,y:q.w?q.w.y:i.y,r,p,vie};round.pts+=p;round.log.push({i,p});
   if(r===2){save.ok[i.id]=1;delete save.non[i.id]}else save.non[i.id]=1;store();
-  if(q.k==='lieu'){if(WIDE.has(i.k))for(const c of i.c)api.hl.add(c);if(!PERS.has(i.k))A.show(i)}
+  if(q.k==='lieu'){if(WIDE.has(i.k))for(const c of i.c)api.hl.add(c);if(!PERS.has(i.k)&&!q.w.sc)A.show(i)}
   const last=round.n+1===round.l.length,im=i.im?'<span class="th" style="--c:'+A.KIND[A.kk(i)].c+'"><img src="'+esc(A.img(i,250))+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span>':'';
   const ou=q.w?q.w.n:i.n,dist=q.k==='lieu'&&guess&&d>0&&r<2?T('Tu étais à {n} km.',{n:A.fmt(d<100?Math.round(d):Math.round(d/10)*10)})+' ':'';
   el.innerHTML=head()+'<div class="gr">'+im+'<div><h2 id="gq" tabindex="-1"><small class="'+(r===2?'bon':r?'pre':'non')+'">'+T(r===2?'Bravo !':r?'Presque !':guess||q.typed?'Raté !':'La réponse')+(p?' +'+p:'')+'</small>'+esc(i.t)+'</h2><p>'+dist+(vie?'':esc(ou))+(PERS.has(i.k)?(vie?'':' · ')+esc(qui(i)):q.k==='lieu'&&q.c?' · '+esc(q.c):q.k==='nom'&&i.s?' · '+esc(i.s):'')+'</p></div></div>'+prix(i)+(vie?'<div class="ge" tabindex="0"></div>':q.o?'<div class="gk">'+legend()+'</div>':'')

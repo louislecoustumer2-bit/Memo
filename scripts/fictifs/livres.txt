@@ -1,0 +1,240 @@
+Gad’s Hill Place, à Higham@51.41,0.46|1
+Mexico@19.433,-99.133|2 ~6 172 1144
+Cologny, près de Genève@46.217,6.18|3
+Londres@51.507,-0.128|~4 28 34 35 121 122 123 124 125 129 130 131 135 ~141 ~165 284 285 288 290 ~310 314 316 317 318 319 320 376 379 387 389 394 ~395 1033 1039 ~1048 1071 1072 1080 1081 1082 1099 1112 1134
+Paris@48.857,2.352|5 8 11 13 19 20 24 26 ~52 54 57 58 60 61 62 ~65 67 69 71 75 77 79 ~80 82 83 84 86 87 ~91 92 93 119 153 168 169 174 175 177 188 189 192 193 194 ~195 ~196 201 ~205 210 211 212 216 217 222 223 226 228 230 235 239 240 ~243 ~244 245 246 247 248 249 252 253 255 257 258 259 260 261 298 312 323 324 325 326 327 328 329 ~333 334 336 337 341 342 344 345 346 348 352 353 354 355 356 399 400 401 402 404 405 406 1031 ~1036 1040 1041 1050 1051 1052 1057 1058 1061 1062 1063 1066 1079 1092 1093 1097 1100 1115 1116 1117 1118 ~1129 1130 1131 1132 1133 1142 1145 1146 1147 1148 1149 1151 1152 1154 1155 1156 1157 ~1158 1159 1160 1171 1173
+Delhi@28.614,77.209|7 291
+Croisset, près de Rouen@49.433,1.04|9 17 214 215
+Elmira (État de New York), à Quarry Farm@42.07,-76.8|10 265
+Rio de Janeiro@-22.907,-43.173|12
+Le Panelier, près du Chambon-sur-Lignon@45.045,4.33|14
+Saint-Pierre-Port, à Guernesey@49.455,-2.537|15 72 220 221
+Saint-Germain-en-Laye@48.898,2.094|18 ~208 ~209 224
+Paris, place des Vosges et rue Jean-Goujon@48.862,2.33|16
+Étretat@49.707,0.205|21 66 ~68
+Médan@48.954,1.996|22 23 63 64 218 219
+New York@40.713,-74.006|25 147 149 154 163 207 275 315 384 403 413 414 1136 1137 1138 1166 1170
+Barnhill, sur l’île de Jura@56.09,-5.69|27
+Sanary-sur-Mer@43.118,5.8|29
+Saint-Raphaël@43.425,6.77|30
+Chawton@51.133,-0.989|31 127 128
+Haworth@53.83,-1.956|32 33
+San Francisco de Paula, près de La Havane@23.068,-82.296|36
+Pittsfield (Massachusetts)@42.45,-73.245|37 377
+Santa Fe (Nouveau-Mexique)@35.687,-105.938|~38
+San Francisco@37.775,-122.419|~39
+Oxford@51.752,-1.258|40 41 132 282 ~289
+Valladolid, puis Madrid@41.652,-4.724|42
+Los Angeles@34.052,-118.244|43 81 143 144 ~408 ~411 1141
+Carthagène des Indes@10.391,-75.479|44
+Saint-Pétersbourg@59.934,30.335|45
+Iasnaïa Poliana@54.076,37.526|46 47
+Prague@50.075,14.438|48 99 176
+Chios, selon la tradition@38.368,26.136|~49 ~50
+Saché, en Touraine@47.247,0.544|51 53 213
+Genève@46.204,6.143|55 78 262
+Île d’Aix@46.015,-1.175|~56
+Rouen@49.443,1.1|59 322
+Saint-Hélier, à Jersey@49.187,-2.107|70 339
+Le Crotoy@50.215,1.62|73
+Amiens@49.894,2.296|74 76
+Le Havre@49.494,0.108|85
+Oran@35.697,-0.633|88 263
+Northeast Harbor, sur l’île des Monts-Déserts@44.293,-68.29|89 90
+Neuilly-sur-Seine@48.885,2.27|~94
+Munich@48.137,11.575|~95 101 300 ~1175
+Monte Cerignone@43.84,12.415|96
+Turin@45.07,7.687|97 ~120 1111
+Amsterdam@52.373,4.89|98 225 ~1049
+Špindlerův Mlýn@50.726,15.61|100
+Montagnola@45.983,8.917|102
+Zurich@47.377,8.542|103
+Berlin@52.52,13.405|104 157 ~299 1084 1086 1088 1090 1096
+Francfort-sur-le-Main@50.11,8.682|105
+Weimar@50.98,11.33|106
+Staraïa Roussa@57.99,31.36|107
+Florence@43.77,11.256|108 116 301 393
+Rome@41.903,12.496|109 183 335 358 363 364 369 412 1013 1014 1015 1016 1019
+Boldino@55.0,45.31|110
+Moscou@55.756,37.617|111 ~204
+Peredelkino@55.655,37.35|112
+Riazan@54.63,39.74|113
+Ithaca (État de New York)@42.444,-76.502|114
+Ravenne@44.418,12.2|115
+Sant’Andrea in Percussina, près de Florence@43.69,11.19|117 1037
+Palerme@38.116,13.361|118
+Dublin@53.35,-6.26|126 1053
+Bournemouth@50.72,-1.88|133
+Braemar@57.006,-3.397|134
+Hindhead@51.115,-0.733|136
+Sevenoaks@51.272,0.19|137
+Woking@51.319,-0.558|138
+Postling, dans le Kent@51.11,1.05|139
+Rodmell et Londres@50.839,0.017|140
+Salisbury@51.07,-1.794|142
+Los Gatos (Californie)@37.236,-121.962|145 146
+Westport (Connecticut)@41.141,-73.358|148
+Oxford (Mississippi)@34.366,-89.519|150
+La Havane@23.137,-82.359|151
+Key West@24.555,-81.78|152
+Grand View-on-Hudson (État de New York)@41.06,-73.92|~155
+Boonville (Californie)@39.01,-123.366|156
+Putney (Vermont)@42.975,-72.522|~158
+Alexandrie@31.2,29.918|159
+Arpachiyah, près de Mossoul@36.38,43.21|160
+Greenway, dans le Devon@50.382,-3.592|~161
+Édimbourg@55.953,-3.189|162
+Vancouver@49.283,-123.121|164
+San Rafael (Californie)@37.973,-122.531|~166 ~167
+Hambourg@53.551,9.994|~170
+Caracas@10.49,-66.879|171
+Buenos Aires@-34.604,-58.382|173 206 309
+Lisbonne@38.722,-9.139|178
+Tías, à Lanzarote@28.96,-13.65|179
+Bagdad@33.315,44.366|180
+Kyoto@35.011,135.768|181
+Kauai (Hawaï)@22.05,-159.5|182
+Tokyo@35.68,139.77|184
+Petrópolis@-22.505,-43.179|185 186
+Salzbourg@47.809,13.055|187
+Château de Montaigne@44.875,0.03|190
+Lyon@45.764,4.836|191 332 ~1153 1168
+Villiers-sur-Morin@48.86,2.87|197
+Manosque@43.834,5.783|198 199
+Trouville-sur-Mer@49.367,0.08|200
+Choisel@48.685,2.02|202 203
+La Brède@44.68,-0.53|227 1056
+Wootton, dans le Staffordshire@53.01,-1.86|229
+Châtenay-Malabry@48.765,2.27|231 1172
+Coppet, chez Madame de Staël@46.316,6.191|~232
+Champrosay, près de Draveil@48.68,2.42|233
+Clamart et Paris@48.8,2.263|~234
+Fontenay-sous-Bois@48.852,2.48|236
+Aube (Orne), château des Nouettes@48.74,0.55|237
+Nice@43.71,7.262|238 254
+Saint-Maur-des-Fossés@48.8,2.497|~241
+Saint-Cloud@48.845,2.22|242
+Alger@36.753,3.059|250
+Lourmarin@43.763,5.363|251
+Cergy@49.036,2.06|256
+Abbotsford@55.6,-2.782|264
+Brunswick (Maine)@43.914,-69.965|266
+Salem (Massachusetts)@42.52,-70.897|267
+Scarsdale et New York@41.005,-73.785|268
+Concord (Massachusetts)@42.46,-71.349|269 1101 1102 1103
+Chicago@41.878,-87.63|270
+Piedmont (Californie)@37.824,-122.232|271
+Glen Ellen (Californie)@38.364,-122.524|~272
+Honolulu, à bord du Snark@21.307,-157.858|273
+Atlanta@33.749,-84.388|274
+Barnstable (Massachusetts)@41.7,-70.3|276
+Menlo Park (Californie)@37.453,-122.182|277
+Bay Shore (Long Island)@40.725,-73.245|278
+Boulder (Colorado)@40.015,-105.27|279
+Bangor (Maine)@44.801,-68.778|280 281
+Dorchester@50.71,-2.437|283
+Trieste@45.65,13.777|286
+Etchingham, dans le Sussex@51.01,0.44|~287
+Montréal@45.502,-73.567|292
+San José (Californie)@37.338,-121.886|293
+Stockholm@59.329,18.069|294
+Exeter (New Hampshire)@42.981,-70.947|~295
+Newtown (Connecticut)@41.413,-73.309|~296
+Oslo@59.914,10.752|297
+Dresde@51.05,13.738|302 1087
+Spasskoïe-Loutovinovo@53.37,36.64|303
+Milan@45.464,9.19|304 343 1067
+Naples@40.852,14.268|~305 366 367
+Grenade@37.177,-3.599|306 374
+Madrid@40.417,-3.704|~307 371 373 1123
+Tolède@39.863,-4.027|~308
+Lagos@6.455,3.394|311
+Dummerston (Vermont)@42.9,-72.56|313
+Leyde@52.16,4.49|321 1064
+Montmorency@48.99,2.322|330 331
+Mâcon@46.307,4.832|~338
+Bruxelles@50.847,4.352|340 347 1098
+Charleville-Mézières@49.773,4.72|349 350
+Roche, dans les Ardennes@49.37,4.6|351
+Licenza, villa d’Horace@42.073,12.9|357
+Athènes@37.984,23.728|359 360 361 1001 1002 1003 1004 1005 1006 1007 1008 1009 1010 1011 1012
+Éphèse@37.941,27.342|362
+Constantinople@41.008,28.978|~365
+Andes, près de Mantoue@45.07,10.8|368
+Jérusalem@31.778,35.235|370
+Soria@41.764,-2.465|372
+Santiago du Chili@-33.449,-70.669|375
+Windermere@54.38,-2.91|378
+Southsea, à Portsmouth@50.787,-1.09|380
+Franconia (New Hampshire)@44.227,-71.748|~381
+Amherst (Massachusetts)@42.373,-72.519|382
+Brooklyn@40.678,-73.944|383
+Fordham (New York)@40.865,-73.894|~385
+Carisbrooke, sur l’île de Wight@50.688,-1.313|386
+Grasmere@54.459,-3.024|388
+Felpham@50.79,-0.65|390
+Nether Stowey@51.151,-3.154|391
+Marlow@51.572,-0.777|392
+Gênes@44.405,8.946|396 1106
+Sils-Maria@46.43,9.764|397 1108 1109 1110
+Montbard@47.623,4.337|398
+Suzhou@31.299,120.585|407
+Carnuntum, sur le Danube@48.112,16.86|409
+Vienne@48.208,16.373|410 1046 ~1126 1140
+Nicopolis d’Épire@39.01,20.735|1017 1018
+Pavie@45.185,9.158|1020
+Hippone@36.883,7.75|1021 1022
+Scillonte, près d’Olympie@37.6,21.6|~1023
+Qufu@35.596,116.986|1024
+Luoyang@34.62,112.45|~1025
+Shangqiu@34.41,115.65|~1026
+Inde du Nord, près de Kurukshetra@29.97,76.88|~1027
+Abbaye du Bec@49.229,0.722|1028
+Cordoue@37.888,-4.779|1029
+Fostat, au Caire@30.005,31.23|1030
+Forteresse d’Ibn Salama, près de Frenda@35.06,1.05|1032
+Anvers@51.22,4.4|1034
+Sarlat@44.89,1.217|~1035
+Huesca@42.14,-0.409|1038
+Santpoort, près de Haarlem@52.43,4.64|1042
+Egmond@52.62,4.65|1043
+La Haye@52.07,4.3|1044
+Voorburg, près de La Haye@52.07,4.36|1045
+Hanovre@52.376,9.732|1047
+La Flèche@47.7,-0.075|1054
+Ninewells, près de Chirnside@55.8,-2.21|1055
+Ferney@46.257,6.108|1059 1060
+Château de Voré, dans le Perche@48.31,0.66|1065
+Kirkcaldy@56.112,-3.167|1068
+Glasgow@55.864,-4.252|1069
+Beaconsfield@51.61,-0.64|~1070
+Königsberg, aujourd’hui Kaliningrad@54.71,20.51|1073 1074 1075 1076 1077 1078
+Avignon@43.949,4.806|1083
+Iéna@50.927,11.589|1085
+Copenhague@55.676,12.568|1089 1091
+Tocqueville, dans le Cotentin@49.67,-1.34|1094
+Bruckberg@49.36,10.7|1095
+Bâle@47.56,7.589|1104
+Sorrente@40.626,14.376|1105
+Rapallo@44.35,9.23|1107
+Boston@42.36,-71.058|1113
+Clermont-Ferrand@45.777,3.087|1114
+Berchtesgaden@47.63,13.0|1119
+Heidelberg@49.399,8.672|1120
+Bordeaux@44.838,-0.579|1121
+Salamanque@40.965,-5.664|1122
+Fribourg-en-Brisgau@47.999,7.842|1124
+Todtnauberg@47.853,7.942|1125
+Cambridge@52.205,0.119|1127
+Dijon@47.322,5.041|1128
+Marseille@43.296,5.37|1135
+Christchurch@-43.532,172.636|1139
+Waltham (Massachusetts)@42.376,-71.236|~1143
+Uppsala@59.858,17.639|1150
+Buffalo@42.886,-78.878|1161
+Berkeley@37.871,-122.273|1162
+Cambridge (Massachusetts)@42.374,-71.116|1163 1164
+New Rochelle (État de New York)@40.911,-73.782|~1165
+Princeton@40.357,-74.667|1167
+Tunis@36.806,10.181|1169
+Karlsruhe@49.007,8.404|1174

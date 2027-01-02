@@ -38,9 +38,9 @@
       if(w?.philo&&!simple(title).includes(' '))banal.set(id,norm(maker).split(' ').at(-1));
     }
     for(const [kind,db] of [['person',window.wkPersons],['date',window.wkEvents],['invention',window.wkInventions],
-      ['animal',window.wkAnimals],['lieu',window.wkPlaces],['plat',window.wkDishes],['coutume',window.wkCustoms],['empire',window.wkEmpires]]){
+      ['animal',window.wkAnimals],['lieu',window.wkPlaces],['plat',window.wkDishes],['coutume',window.wkCustoms],['empire',window.wkEmpires],['fictif',window.wkFictifs]]){
       for(const [id,x] of Object.entries(db||{})){
-        entry(id,kind,String(x.title||x.name||'').split(' · ')[0],[x.name,x.sci,...(x.makers||[])],x.regle);
+        entry(id,kind,String(x.title||x.name||'').split(' · ')[0],[x.name,x.sci,...(x.makers||[]),...(kind==='fictif'&&x.a||[])],x.regle);
       }
     }
     if(kinds.has('hist-napoleon'))for(const t of ['napoleon','napoleon ier','napoleon 1er'])add(aliases,t,'hist-napoleon');
@@ -56,6 +56,10 @@
     if(type&&list.some(i=>kinds.get(i)===type))list=list.filter(i=>kinds.get(i)===type);
     /* « Aurore » ou « Éthique » : un titre d'un seul mot ne suffit pas, la question doit parler du livre ou de son auteur. */
     list=list.filter(i=>!banal.has(i)||type==='livre'||ctx.includes(banal.get(i))||/\b(?:livres?|ouvrages?|traites?|essais?|oeuvres?|philosoph\w*)\b/.test(ctx));
+    /* Un personnage fictif : la pièce « Hamlet » passe devant lui, sauf si la question parle du personnage ; un prénom seul demande un indice. */
+    const heros=/\b(?:quel|quelle|nom|prenom|qui)(?: \w+){0,4} (?:personnage|heros|heroine|protagoniste)\b/.test(ctx)&&!/\b(?:quel|quelle) (?:\w+ )?(?:livre|roman|conte|piece|oeuvre|tragedie|ouvrage)\b/.test(ctx),fic=i=>kinds.get(i)==='fictif';
+    if(list.some(fic)&&!list.every(fic))list=list.filter(i=>fic(i)===heros);
+    if(ctx)list=list.filter(i=>!fic(i)||heros||(window.wkFictifs[i].r||[]).some(r=>!r.includes('&')||r.split('&')[1].split('|').some(w=>(' '+ctx+' ').includes(' '+norm(w)+' '))));
     if(ctx)list=list.filter(i=>!indice.has(i)||indice.get(i).test(ctx));
     if(list.includes(id)||(!list.length&&kinds.has(id)))return [id];
     return list;

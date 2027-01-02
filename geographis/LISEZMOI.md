@@ -11,9 +11,9 @@ La carte du monde des articles de Wikipedis (appelée Géographis jusqu’en dé
 | `empires.json`, `epoque-*.json`, `reperes.json` | Générés : territoires de la carte Histoire, cartes des cinq époques, villes anciennes, routes et glaciers (voir `empires-source/LICENCE.md`, GPL-3) |
 | `textes-en.js`, `textes-es.js` | Générés : textes de la carte en anglais et en espagnol, chargés seulement dans ces langues |
 
-## Quatre cartes
+## Cinq cartes
 
-Monde (tout, sans filtre), Histoire (personnages, monuments, dates, inventions, avec le curseur du temps et les cinq époques), Nature (lieux naturels, animaux, plantes), Culture (plats, boissons, danses, traditions, tableaux, artistes, musiciens, écrivains, livres). Les films restent dans Wikipedis mais ne sont pas sur la carte.
+Monde (tout, sans filtre), Histoire (personnages, monuments, dates, inventions, avec le curseur du temps et les cinq époques), Nature (lieux naturels, animaux, plantes), Culture (plats, boissons, danses, traditions, tableaux, artistes, musiciens, écrivains), et HS (livres, personnages fictifs, affaires criminelles). Les films restent dans Wikipedis mais ne sont pas sur la carte.
 
 ## Où est placé chaque article
 
@@ -21,8 +21,13 @@ Monde (tout, sans filtre), Histoire (personnages, monuments, dates, inventions, 
 - **Date, invention** : là où l’événement a eu lieu.
 - **Animal** : centre de sa zone de vie, avec la zone dessinée ; région d’origine pour un chien.
 - **Lieu** : à ses coordonnées (`lat`, `lon` dans `wikipedis/lieux.js`).
-- **Livre** : là où se passe l’histoire ; sinon la ville natale de l’auteur.
+- **Livre** : la ville où l’auteur l’a écrit (« lieu probable » quand ce n’est pas établi). Le toucher retrace l’histoire de son personnage principal.
+- **Personnage fictif** : là où commence son histoire.
 - **Tableau** : là où il a été peint ; son musée est indiqué dans le panneau.
+
+## Livres et personnages fictifs
+
+`fictifs.js` est fabriqué par `scripts/fictifs/build.js` : `livres.txt` (ville d’écriture), `c1.txt` à `c4.txt` (personnages et leurs étapes), `tintin.txt` (un parcours par album). Les textes sont dans `../wikipedis/fictifs.js`, partagé avec Wikipedis. `geoData.heros` donne les personnages d’un livre, `geoData.scene` garde l’ancien point (lieu de l’histoire) pour les questions du jeu.
 
 ## Adresses
 

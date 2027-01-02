@@ -37,7 +37,8 @@ const KIND={
   artiste:{un:'Artiste',n:'Artistes',c:'#C2347F',ou:'Lieu de naissance',d:'M12 3C6.500 3 2.500 6.800 2.500 11.500S6.500 20 11 20c1.500 0 2-.9 1.700-2-.5-1.600.3-2.800 2-2.800h2.800c2.400 0 4-1.500 4-4C21.500 6.500 17.500 3 12 3zM7 9.200a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3zM10.500 5.800a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3zM15.500 6.500a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3z'},
   musicien:{un:'Musicien',n:'Musiciens',c:'#5B4BD6',ou:'Lieu de naissance',d:'M9 4.500l11-2v13.300a3.200 2.600 0 1 1-2-2.400V7l-7 1.300v9.500a3.200 2.600 0 1 1-2-2.400z'},
   ecrivain:{un:'Écrivain',n:'Écrivains',c:'#A0522D',ou:'Lieu de naissance',d:'M20.500 3C13 3.500 7.500 8 6 15l-2.500 6h2l1.700-4c6.300.2 11.300-4.500 13.300-14z'},
-  livre:{un:'Livre',n:'Livres',c:'#7A4B2A',ou:'Lieu',d:'M11.2 6C9 4.4 6 4 3 4.4v13.8c3-.4 6 0 8.2 1.6zM12.8 6C15 4.4 18 4 21 4.4v13.8c-3-.4-6 0-8.2 1.6z'},
+  livre:{un:'Livre',n:'Livres',c:'#7A4B2A',ou:'Où il a été écrit',d:'M11.2 6C9 4.4 6 4 3 4.4v13.8c3-.4 6 0 8.2 1.6zM12.8 6C15 4.4 18 4 21 4.4v13.8c-3-.4-6 0-8.2 1.6z'},
+  perso:{un:'Personnage fictif',n:'Personnages fictifs',c:'#C2571A',ou:'Où commence son histoire',d:'M3 4.500c3-1.700 6-1.700 9-.2 3-1.500 6-1.500 9 .2v7.300c0 5-4 8.700-9 9.700-5-1-9-4.700-9-9.700zM6.300 9.300c1 1.500 2.700 1.700 4 .5-.9-1.400-2.700-1.600-4-.5zM17.700 9.300c-1.300-1.100-3.100-.9-4 .5 1.300 1.200 3 1 4-.5zM7.800 13.700c.9 2.200 2.400 3.200 4.200 3.200s3.300-1 4.200-3.200c-2.700.9-5.700.9-8.400 0z'},
   lieu:{un:'Lieu naturel',n:'Lieux naturels',c:'#0E8C99',ou:'Où il se trouve',d:'M2 20L9 7l4 7.2L15.4 10 22 20zM17.6 3.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6z'},
   animal:{un:'Animal',n:'Animaux',c:'#2F8436',ou:'Où il vit, ou d’où il vient',d:'M12 11c3 0 6 3.2 6 6.2 0 2-1.5 3-3.2 3-1.1 0-1.8-.5-2.8-.5s-1.7.5-2.8.5C7.5 20.2 6 19.2 6 17.2 6 14.2 9 11 12 11zM5 8.2a1.9 2.5 0 1 1 0 5 1.9 2.5 0 0 1 0-5zM19 8.2a1.9 2.5 0 1 1 0 5 1.9 2.5 0 0 1 0-5zM9 3.3a1.9 2.7 0 1 1 0 5.4 1.9 2.7 0 0 1 0-5.4zM15 3.3a1.9 2.7 0 1 1 0 5.4 1.9 2.7 0 0 1 0-5.4z'},
   plante:{un:'Plante',n:'Plantes',c:'#8A7D00',ou:'Où elle pousse',d:'M20.5 3.5C11 3 4.5 7 4.5 13.5c0 1.6.4 3 1.1 4.1L3 20.3l1.6 1.4 2.6-2.8c1.1.6 2.4 1 3.8 1C17.500 19.900 21 13.500 20.500 3.500zM16.500 8c-3 2-6 4.900-8.200 8.300l-1.300-1.200C9.300 11.900 12.700 9.300 16.500 8z'},
@@ -56,12 +57,12 @@ const svg=k=>'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" a
 const dot=k=>'<span class="dot" style="--c:'+KIND[k].c+'">'+svg(k)+'</span>';
 
 /* ----- Les cartes : chacune ses sortes d'articles. « monde » : aucun bouton choisi, tout est montré ----- */
-const MAPS={monde:['',ORDER],histoire:['Histoire',['person','empire','monument','date','invention']],nature:['Nature',['lieu','animal','plante']],culture:['Culture',['plat','boisson','danse','tradition','tableau','artiste','musicien','ecrivain','livre']],hs:['HS',['resolu','crime']]};
+const MAPS={monde:['',ORDER],histoire:['Histoire',['person','empire','monument','date','invention']],nature:['Nature',['lieu','animal','plante']],culture:['Culture',['plat','boisson','danse','tradition','tableau','artiste','musicien','ecrivain']],hs:['HS',['livre','perso','resolu','crime']]};
 for(const m in MAPS)MAPS[m][1]=MAPS[m][1].filter(k=>ORDER.includes(k)||k==='person');
-/* Sans bouton de filtre : les danses vont avec les traditions, les tableaux et les livres se lisent en touchant un lieu. */
-const QUIET=new Set(['tableau','livre']),TIMED=new Set(['histoire','culture']);
+/* Sans bouton de filtre : les danses vont avec les traditions, les tableaux se lisent en touchant un lieu. Les livres et leurs personnages sont sur la carte HS (Louis, 2 janvier 2027). */
+const QUIET=new Set(['tableau']),TIMED=new Set(['histoire','culture']);
 let map='monde';
-const PERS=new Set(['person','artiste','musicien','ecrivain']),CRIME=new Set(['crime','resolu']);
+const PERS=new Set(['person','artiste','musicien','ecrivain']),CRIME=new Set(['crime','resolu']),FIC=new Set(['livre','perso']);
 /* Voltaire est à la fois sur la carte Culture et sur la carte Histoire (G.aussi) ; il y prend la couleur de la carte. */
 const inMap=(i,m=map)=>MAPS[m][1].includes(i.k)||m!=='hs'&&!!G.aussi[i.id]&&G.aussi[i.id]===m[0];
 const kk=i=>map==='histoire'&&PERS.has(i.k)?'person':map==='culture'&&i.k==='person'?'ecrivain':i.k==='danse'?'tradition':i.k;
@@ -107,7 +108,9 @@ let W=0,H=0,dpr=1,dirty=false;
 const cam={x:px(12),y:py(38),z:2};
 const S=(z=cam.z)=>TILE*Math.pow(2,z)/U;          // pixels par unité
 /* Les victimes de Jack l'Éventreur sont à quelques rues les unes des autres : on s'approche plus près. */
-const MAXZ=12,maxZ=()=>route&&pick&&CRIME.has(pick.k)?17:MAXZ,minZ=()=>Math.max(0,Math.log2(route?W/TILE*.5:Math.max(W/TILE*.98,Math.min(H,900)/TILE*.62)));
+/* Un roman qui tient dans une ville (Ulysse à Dublin) aussi. */
+const tight=()=>{if(!route||!pick||!FIC.has(pick.k))return false;const b=routeBox(),d=Math.max(b[2]-b[0],b[3]-b[1]);return d>.01&&d<8};
+const MAXZ=12,maxZ=()=>route&&pick&&(CRIME.has(pick.k)||tight())?17:MAXZ,minZ=()=>Math.max(0,Math.log2(route?W/TILE*.5:Math.max(W/TILE*.98,Math.min(H,900)/TILE*.62)));
 function clamp(){cam.z=Math.max(minZ(),Math.min(maxZ(),cam.z));cam.x=((cam.x%U)+U)%U;
   /* Trajet affiché : la carte peut monter plus haut, au-dessus du panneau. */
   if(route){cam.y=Math.max(0,Math.min(U*1.25,cam.y));return}
@@ -347,7 +350,7 @@ function tip(){const i=null,h=i==null?null:stops.find(s=>s.i===i);if(!h){bub.hid
   if(+bub.dataset.i!==i||bub.dataset.p!==pick.id){const q=route.p[i];bub.dataset.i=i;bub.dataset.p=pick.id;bub.style.setProperty('--c',SIGN[q.s][0]);
     bub.innerHTML='<b>'+(i+1)+'. '+esc(q.n)+'</b><small>'+esc([yr(q.a),said(pick,q,i)].filter(Boolean).join(' · '))+'</small>'}
   bub.hidden=false;const w=bub.offsetWidth,k=bub.offsetHeight,up=h.sy-k-28>(game?game.el:$('.top')).getBoundingClientRect().bottom;bub.style.transform='translate('+Math.round(Math.max(8,Math.min(W-w-8,h.sx-w/2)))+'px,'+Math.round(up?h.sy-k-26:h.sy+24)+'px)'}
-function goStop(i){const q=route.p[i];fit([q.x,q.y,q.x,q.y],Math.max(7,Math.min(CRIME.has(pick.k)?17:9,cam.z)));markStop(i);if(!game)showStep(i);else game.stop(i)}
+function goStop(i){const q=route.p[i];fit([q.x,q.y,q.x,q.y],Math.max(7,Math.min(CRIME.has(pick.k)?17:tight()?15:9,cam.z)));markStop(i);if(!game)showStep(i);else game.stop(i)}
 function markStop(i){if(route){route.on=i<0?null:i;draw()}for(const b of panel.querySelectorAll('.st'))b.classList.toggle('on',+b.dataset.st===i);const b=panel.querySelector('.st.on');if(b)b.scrollIntoView({block:'nearest'})}
 
 /* ----- Gestes ----- */
@@ -465,9 +468,13 @@ function showOne(i,go){i=byId.get(i.id);pick=i;sel=null;view=null;const c=i.c.le
   else{const p=toScreen(i.x,i.y),r=room();let x=p[0];const wd=U*S();while(x<0)x+=wd;while(x>W)x-=wd;if(p[1]>r.b-10||p[1]<r.t+50||x<r.l||x>r.r)fit([i.x,i.y,i.x,i.y],cam.z)}
   draw()}
 /* Une personne : son trajet sur la carte, et ses étapes dans le panneau. */
+/* Un livre : le parcours de son personnage principal ; les autres personnages, et les livres d'un personnage, ont leur bouton. */
+function story(i){if(!FIC.has(i.k))return '';const H=i.k==='livre'?(G.heros||{})[i.id]||[]:Object.keys(G.heros||{}).filter(b=>G.heros[b].includes(i.id));
+  return (i.k==='livre'?'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+SIGN.livre[1]+'"/></svg><span><small>'+KIND.livre.ou+'</small>'+esc(i.n)+'</span></p>':'')
+    +H.map(h=>byId.get(h)).filter(Boolean).map(j=>'<button class="sl" data-one="'+esc(j.id)+'" style="--c:'+KIND[j.k].c+'">'+svg(j.k)+'<span>'+esc(j.t)+'</span></button>').join('')}
 function showLife(i,c){const r=makeRoute(i),st=(k,q,w)=>'<li><button class="st" data-st="'+k+'"><i style="--c:'+SIGN[q.s][0]+'">'+signSvg(q.s)+'<em>'+(k+1)+'</em></i><span><b>'+esc(q.n)+'</b><small>'+esc([yr(q.a),w].filter(Boolean).join(' · '))+'</small></span></button>'+(q.lk?'<button class="sl" data-read="'+esc(q.lk.id)+'" style="--c:'+KIND[kk(q.lk)].c+'">'+svg(kk(q.lk))+'<span>'+esc(q.lk.t)+'</span></button>':'')+'</li>';
   open(i.t,'<span class="kd">'+dot(kk(i))+KIND[kk(i)].un+'</span>','<div class="one"><div class="who">'+thumb(i)+'<div>'+(i.s?'<p>'+esc(i.s)+'</p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button></div></div>'+(G.regnes[i.id]?'<p class="rg"><span class="cr"></span><span><b>'+esc(G.regnes[i.id][2])+'</b><small>'+span(G.regnes[i.id])+'</small></span></p>':'')
-    +'<div class="lh"><h3>'+T(i.k==='plante'?'Son voyage':CRIME.has(i.k)?'Les victimes, dans l’ordre':'Les étapes de sa vie')+'</h3><button data-st="all">'+T('Tout le trajet')+'</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q,said(i,q,k))).join('')+'</ol>'
+    +story(i)+'<div class="lh"><h3>'+T(i.k==='plante'?'Son voyage':CRIME.has(i.k)?'Les victimes, dans l’ordre':FIC.has(i.k)?'L’histoire, étape par étape':'Les étapes de sa vie')+'</h3><button data-st="all">'+T('Tout le trajet')+'</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q,said(i,q,k))).join('')+'</ol>'
     +(c?'<button class="go2" data-pays="'+i.c[0]+'">'+T('Voir tous les articles : {p}',{p:esc(c[0])})+'</button>':'')+liens(i.id,4)+'</div>');
   route=r;fitRoute();draw();loadBios()}
 /* Biographies par étapes (wikipedis/bios.js, généré), chargées avec la première personne touchée. Bloc « et » : numéro de l'étape, 0 = introduction et naissance. */
@@ -476,16 +483,16 @@ function loadBios(){if(!bios)bios=new Promise(ok=>{const s=document.createElemen
 const bioOf=(id,k)=>((window.wkBios&&window.wkBios[id]||{}).blocks||[]).filter(b=>b.t==='p'&&b.et===k);
 const runs=b=>Array.isArray(b.r)?b.r.map(([t,s,id])=>{const x=/b/.test(s||'')?'<strong>'+esc(t)+'</strong>':esc(t);return id?'<a href="../wikipedis/#'+esc(id)+'" data-read="'+esc(id)+'" data-t="'+esc(t)+'">'+x+'</a>':x}).join(''):esc(b.x);
 /* Une étape seule : son paragraphe, puis les liens vers la biographie complète, la bataille ou l'œuvre (les personnes citées sont déjà des liens dans le texte). */
-function showStep(k){const i=pick,rt=route,n=rt.p.length,q=rt.p[k],B=bioOf(i.id,k),lk=new Map();if(q.lk)lk.set(q.lk.id,q.lk.t);
+function showStep(k){const i=pick,rt=route,n=rt.p.length,q=rt.p[k],fic=FIC.has(i.k),B=fic?[{x:said(i,q,k)}]:bioOf(i.id,k),lk=new Map();if(q.lk)lk.set(q.lk.id,q.lk.t);
   for(const b of B)for(const [t,,id] of b.r||[])if(id&&id!==i.id&&!lk.has(id)&&!/^(hist|pers|philo)-/.test(id))lk.set(id,(byId.get(id)||{t}).t);
-  open(q.n,'<span class="kd"><i class="sg" style="--c:'+SIGN[q.s][0]+'">'+signSvg(q.s)+'<em>'+(k+1)+'</em></i><span>'+esc([yr(q.a),said(i,q,k)].filter(Boolean).join(' · '))+'<small>'+esc(i.t)+'</small></span></span>',
-    '<div class="one stp">'+B.map(b=>'<p>'+runs(b)+'</p>').join('')+'<button class="go" data-read="'+esc(i.id)+'">'+T(i.k==='plante'?'Lire l’article':CRIME.has(i.k)?'Lire l’article complet':'Lire la biographie complète')+'</button>'
+  open(q.n,'<span class="kd"><i class="sg" style="--c:'+SIGN[q.s][0]+'">'+signSvg(q.s)+'<em>'+(k+1)+'</em></i><span>'+esc([yr(q.a),fic?'':said(i,q,k)].filter(Boolean).join(' · '))+'<small>'+esc(i.t)+'</small></span></span>',
+    '<div class="one stp">'+B.map(b=>'<p>'+runs(b)+'</p>').join('')+'<button class="go" data-read="'+esc(i.id)+'">'+T(i.k==='plante'?'Lire l’article':CRIME.has(i.k)||fic?'Lire l’article complet':'Lire la biographie complète')+'</button>'
     +[...lk].map(([id,t])=>{const j=byId.get(id);return '<button class="sl" data-read="'+esc(id)+'" data-t="'+esc(t)+'" style="--c:'+(j?KIND[kk(j)].c:'#6E5B4B')+'">'+(j?svg(kk(j)):'')+'<span>'+esc(t)+'</span></button>'}).join('')
     +'<div class="sn"><button data-go="'+(k-1)+'"'+(k?'':' disabled')+'>'+T('← Avant')+'</button><button data-life>'+T('Toutes les étapes')+'</button><button data-go="'+(k+1)+'"'+(k<n-1?'':' disabled')+'>'+T('Après →')+'</button></div></div>');
   route=rt;route.on=k;draw();
-  if(!biosOk)loadBios().then(()=>{if(route===rt&&rt.on===k&&!panel.hidden&&panel.querySelector('.stp'))showStep(k)})}
+  if(!biosOk&&!fic)loadBios().then(()=>{if(route===rt&&rt.on===k&&!panel.hidden&&panel.querySelector('.stp'))showStep(k)})}
 function fitRoute(){const b=routeBox(),m=46/S(Math.max(minZ(),2));/* Sur téléphone, on laisse la place des boutons de zoom, à droite. */
-  const d=W<700?Math.min(m*1.3,(b[2]-b[0])*.2):0;fit([b[0],b[1]-Math.min(m,(b[3]-b[1])*.12),b[2]+d,b[3]],CRIME.has(pick.k)?15:7)}
+  const d=W<700?Math.min(m*1.3,(b[2]-b[0])*.2):0;fit([b[0],b[1]-Math.min(m,(b[3]-b[1])*.12),b[2]+d,b[3]],CRIME.has(pick.k)||tight()?15:7)}
 function close(){if(panel.hidden&&!sel&&!pick&&!emp&&!own)return;panel.hidden=true;sel=pick=view=route=emp=null;stops=[];unown();sheet();clamp();draw()}
 panel.addEventListener('click',e=>{const t=e.target.closest('button,a[data-read]');if(!t)return;if(t.tagName==='A')e.preventDefault();
   if(t.classList.contains('x'))close();

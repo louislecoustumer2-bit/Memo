@@ -6598,7 +6598,7 @@ var WK={on:false,list:[],byId:new Map(),T0:Date.UTC(2025,0,1),
   known(id){return /^wk-[lp]\d{1,4}$/.test(id)||this.byId.has(id)},
   load(){if(this.on)return;this.on=true;const self=this;
     const get=src=>new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.append(s)});
-    (async()=>{await Promise.all([get('wikipedis/reponses.js'),get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),get('wikipedis/plats.js'),get('wikipedis/coutumes.js'),get('wikipedis/empires.js'),get('wikipedis/lieux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');await get('wikipedis/musiciens.js');await get('wikipedis/bios.js');await get('wikipedis/plantes.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');await get('wikipedis/philosophie.js');await get('wikipedis/films.js');try{
+    (async()=>{await Promise.all([get('wikipedis/reponses.js'),get('wikipedis/personnes.js'),get('wikipedis/dates.js'),get('wikipedis/inventions.js'),get('wikipedis/animaux.js'),get('wikipedis/plats.js'),get('wikipedis/coutumes.js'),get('wikipedis/empires.js'),get('wikipedis/lieux.js'),window.wkPortraitOf||get('wikipedis/portraits.js')]);await get('wikipedis/prix.js');await get('wikipedis/musiciens.js');await get('wikipedis/bios.js');await get('wikipedis/plantes.js');if(!window.artCatalogue)await get('wikipedis/oeuvres.js');await get('wikipedis/philosophie.js');await get('wikipedis/films.js');await get('wikipedis/fictifs.js');try{
       self.build();
       if(window.wkAnswers&&window.wkIndex&&window.wkPersons){
         window.wkAnswers.build();self.answersReady=true;
@@ -8379,6 +8379,32 @@ livres: [
   ["l412", "Lettres à Lucilius", "Sénèque"],
   ["l413", "Système 1 / Système 2", "Daniel Kahneman"],
   ["l414", "Antifragile", "Nassim Nicholas Taleb"],
+  /* tintin : début (scripts/fictifs/build.js) */
+  ["l2001", "Tintin au pays des Soviets", "Hergé"],
+  ["l2002", "Tintin au Congo", "Hergé"],
+  ["l2003", "Tintin en Amérique", "Hergé"],
+  ["l2004", "Les Cigares du pharaon", "Hergé"],
+  ["l2005", "Le Lotus bleu", "Hergé"],
+  ["l2006", "L’Oreille cassée", "Hergé"],
+  ["l2007", "L’Île Noire", "Hergé"],
+  ["l2008", "Le Sceptre d’Ottokar", "Hergé"],
+  ["l2009", "Le Crabe aux pinces d’or", "Hergé"],
+  ["l2010", "L’Étoile mystérieuse", "Hergé"],
+  ["l2011", "Le Secret de la Licorne", "Hergé"],
+  ["l2012", "Le Trésor de Rackham le Rouge", "Hergé"],
+  ["l2013", "Les Sept Boules de cristal", "Hergé"],
+  ["l2014", "Le Temple du Soleil", "Hergé"],
+  ["l2015", "Tintin au pays de l’or noir", "Hergé"],
+  ["l2016", "Objectif Lune", "Hergé"],
+  ["l2017", "On a marché sur la Lune", "Hergé"],
+  ["l2018", "L’Affaire Tournesol", "Hergé"],
+  ["l2019", "Coke en stock", "Hergé"],
+  ["l2020", "Tintin au Tibet", "Hergé"],
+  ["l2021", "Les Bijoux de la Castafiore", "Hergé"],
+  ["l2022", "Vol 714 pour Sydney", "Hergé"],
+  ["l2023", "Tintin et les Picaros", "Hergé"],
+  ["l2024", "Tintin et l’Alph-Art", "Hergé"],
+  /* tintin : fin */
   /* philosophie : début (scripts/philosophie/build.js) */
   ["l1001", "La République", "Platon"],
   ["l1002", "Le Banquet", "Platon"],
@@ -9565,7 +9591,7 @@ function artInit(){
   const catalog=document.createElement('script');
   catalog.src='wikipedis/oeuvres.js';
   /* Philosophes et ouvrages : à charger après les deux fichiers qu'il complète. */
-  let left=2;const philo=()=>{if(--left)return;for(const f of ['philosophie','films']){const s=document.createElement('script');s.src='wikipedis/'+f+'.js';s.onload=refresh;document.head.append(s)}};
+  let left=2;const philo=()=>{if(--left)return;for(const f of ['philosophie','films','fictifs']){const s=document.createElement('script');s.src='wikipedis/'+f+'.js';s.onload=refresh;document.head.append(s)}};
   catalog.onload=()=>{
     philo();
     if(V.ready)V.model();

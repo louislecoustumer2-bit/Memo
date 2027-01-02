@@ -1,0 +1,211 @@
+#Tintin au pays des Soviets|1930|Tintin in the Land of the Soviets
+I Premier voyage du jeune reporter du « Petit Vingtième », envoyé observer la Russie des bolcheviks. Un agent essaie sans cesse de l’éliminer.
+- voyage|Bruxelles@50.847,4.352||Il prend le train avec Milou, sous le regard du journal qui l’envoie.
+- victime|Berlin@52.52,13.405||Une bombe détruit son wagon, et on l’accuse.
+- prison|Stolbtsy@53.48,26.73||À la frontière russe, il est arrêté et s’évade.
+- victime|Moscou@55.756,37.617||Il découvre des usines en carton-pâte, des élections sous la menace et des enfants affamés.
+- avion|Berlin||Il fuit en avion et échappe à un enlèvement.
+- prix|Bruxelles||La foule l’attend à la gare.
+M Une propagande anticommuniste de commande, dessinée à vingt-deux ans. Hergé la jugeait « une erreur de jeunesse » et en refusa longtemps la réédition. C’est le seul album resté en noir et blanc dans sa version d’origine, avant une mise en couleurs en 2017.
+#Tintin au Congo|1931|Tintin in the Congo
+I Tintin part en reportage dans la colonie belge du Congo, chasse, filme, et se heurte à des bandits venus de Chicago.
+- bateau|Anvers@51.22,4.4||Il embarque. Milou se fait mordre par un perroquet.
+- voyage|Boma@-5.85,13.05||Il débarque, loue une voiture et engage un jeune guide, Coco.
+- victime|Matadi@-5.817,13.45||Un passager clandestin lui vole sa voiture.
+- bataille|Savane du Congo@-7,20||Chez les Babaoro’m, un sorcier et un bandit complotent contre lui.
+- prix|Savane du Congo||Il découvre un trafic de diamants organisé par Al Capone.
+- avion|Nairobi@-1.286,36.817||Un avion vient l’arracher à un troupeau de buffles.
+M L’album est nourri des préjugés coloniaux de la Belgique de 1930 : les Africains y sont caricaturés, et la chasse y tourne au massacre. Hergé le retoucha en 1946 et reconnut ces préjugés. Il est souvent vendu aujourd’hui avec un avertissement.
+#Tintin en Amérique|1932|Tintin in America
+I Tintin s’attaque aux gangsters de la prohibition, et traverse une Amérique de gratte-ciel, de conserves et de terres volées.
+- victime|Chicago@41.878,-87.63|1931|À peine arrivé, il est enlevé. Il fait arrêter Al Capone, qui s’échappe.
+- voyage|Redskin City (Montana)@48.5,-112.9|1931|À la poursuite du bandit Bobby Smiles, il est capturé par les Pieds-Noirs, montés contre lui.
+- victime|Redskin City (Montana)|1931|Du pétrole jaillit : en une heure, on chasse les Indiens, et le lendemain une ville est bâtie.
+- bataille|Montagnes Rocheuses@47.5,-112|1931|Il échappe à un lynchage, puis à un train.
+- victime|Chicago|1931|On tente de le transformer en corned-beef.
+- bateau|New York@40.713,-74.006|1931|La police, aidée par lui, défile avec les gangsters enchaînés. Il rentre en bateau.
+M Sous la poursuite, une critique mordante de l’argent roi et de l’expulsion des Amérindiens. Al Capone est le seul vrai criminel nommé dans toute la série.
+#Les Cigares du pharaon|1934|Cigars of the Pharaoh
+I En croisière, Tintin suit un égyptologue étourdi jusqu’à une tombe perdue, et tombe sur un trafic d’opium.
+- bateau|Port-Saïd@31.265,32.3||Il rencontre le savant Philémon Siclone. Les Dupondt veulent l’arrêter, pour la première fois.
+- victime|Tombeau de Kih-Oskh@29.97,31.1||Près du Caire, il trouve des cigares marqués d’un signe étrange, et s’évanouit.
+- bateau|Mer Rouge@22,38||Jeté à l’eau dans un sarcophage, il est repêché par un trafiquant d’armes.
+- prison|Arabie@21.5,40.5||On l’enrôle de force, on le « fusille » avec de fausses balles, il s’envole.
+- victime|Jungle indienne@21.5,80.5||Il soigne un éléphant et découvre le poison radjaïdjah, qui rend fou.
+- prix|Gaipajama (Rajasthan)@26.9,75.8||Il sauve le maharadjah, et la bande est arrêtée. Son chef tombe dans un ravin.
+M Hergé y invente ses personnages durables : les Dupondt, Rastapopoulos, le marchand Oliveira da Figueira. Le mystère y prend le pas sur les gags.
+#Le Lotus bleu|1936|The Blue Lotus
+I La piste de l’opium mène Tintin en Chine, au moment où le Japon envahit le pays. Il y trouve son plus grand ami.
+- voyage|Gaipajama (Rajasthan)@26.9,75.8|1931|Un messager venu de Shanghai est rendu fou avant d’avoir parlé.
+- bataille|Shanghai@31.23,121.474|1931|Il défend un tireur de pousse-pousse contre un homme d’affaires raciste. Japonais et policiers le traquent.
+- victime|Voie ferrée de Shanghai@31.6,120.3|1931|Il voit les Japonais faire sauter les rails, et accuser les Chinois.
+- coeur|Yangzi Jiang@30.6,114.3|1931|Il sauve de la noyade un orphelin, Tchang. Ils rient ensemble des idées fausses que chacun a sur l’autre.
+- prison|Shanghai|1932|À la fumerie du Lotus bleu, il affronte le chef : Rastapopoulos.
+- bateau|Shanghai|1932|Il quitte Tchang en pleurant.
+M Le tournant de la série. Un étudiant chinois, Tchang Tchong-jen, apprit à Hergé la calligraphie et le respect du réel. L’album prit parti pour la Chine, et le Japon protesta.
+#L’Oreille cassée|1937|The Broken Ear
+I On vole au musée une statuette arumbaya. Elle revient, mais ce n’est pas la même : il lui manque une oreille cassée.
+- victime|Bruxelles||Un perroquet, seul témoin d’un crime, connaît le nom de l’assassin.
+- bateau|Le Havre@49.494,0.108||Il embarque derrière deux bandits, Alonzo et Ramón.
+- prison|Las Dopicos (San Theodoros)@-17.5,-63.2||Condamné à mort, il est sauvé par une révolution, et nommé colonel par le général Alcazar.
+- bataille|Gran Chaco@-20,-61||Deux compagnies pétrolières poussent deux pays à la guerre.
+- coeur|Pays des Arumbayas@-15,-61||Dans la forêt, un explorateur disparu lui raconte l’histoire du fétiche : il cachait un diamant.
+- bateau|Océan Atlantique@35,-30||Sur un paquebot, le diamant roule à la mer.
+M Le San Theodoros est imaginaire, mais la guerre pour le pétrole est celle du Chaco, entre la Bolivie et le Paraguay (1932-1935). La statuette s’inspire d’un objet péruvien conservé à Bruxelles.
+#L’Île Noire|1938|The Black Island
+I Blessé par les occupants d’un avion mystérieux, Tintin suit des faux-monnayeurs jusqu’à un château écossais gardé par une « bête ».
+- victime|Campagne belge@50.8,4.6||Il voit un avion sans immatriculation, et reçoit une balle.
+- bateau|Ostende@51.23,2.92||Accusé d’un vol, il s’échappe vers l’Angleterre.
+- bataille|Sussex@50.85,0.2||Il découvre les complices du docteur Müller dans une villa, et un incendie.
+- voyage|Kiltoch (Écosse)@57.3,-5.7||En kilt, il entend au pub que nul ne revient de l’île.
+- bataille|Château de Ben Mor@56.95,-7.49||La bête est un gorille, Ranko, qui a peur de Milou. Il découvre l’imprimerie de faux billets.
+- avion|Bruxelles||Il rentre en avion, célèbre.
+M L’album existe en trois versions. En 1965, l’éditeur anglais releva plus de cent erreurs, et l’assistant d’Hergé, Bob De Moor, partit redessiner la Grande-Bretagne sur place.
+#Le Sceptre d’Ottokar|1939|King Ottokar's Sceptre
+I Une serviette oubliée sur un banc entraîne Tintin en Syldavie, petit royaume des Balkans menacé par son voisin bordure.
+- traite|Bruxelles||Il devient secrétaire d’un sigillographe, Nestor Halambique, qui cesse soudain de fumer.
+- avion|Prague@50.075,14.438||Il change d’avion. En plein ciel, le pilote ouvre une trappe sous lui.
+- musique|Campagne syldave@42.6,19.8||Il rencontre la Castafiore, et fuit sa voix.
+- victime|Klow (Syldavie)@42.45,20.4||Sans son sceptre, le roi doit abdiquer à la Saint-Wladimir. On l’a volé.
+- bataille|Frontière bordure@42.7,20.9||Il reprend le sceptre en montagne et découvre un plan d’invasion.
+- prix|Klow (Syldavie)||Milou rapporte le sceptre. Tintin est fait chevalier du Pélican d’or.
+M Dessiné pendant que Hitler avalait l’Autriche : le chef du complot se nomme Müsstler, mélange de Mussolini et de Hitler. La Syldavie, imaginaire, est placée ici dans les Balkans.
+#Le Crabe aux pinces d’or|1941|The Crab with the Golden Claws
+I Une boîte de crabe vide, un marin noyé, un mot sur un papier : Karaboudjan. Et la rencontre d’un capitaine ivre.
+- victime|Bruxelles||Milou se coince le museau dans une boîte de conserve. Les Dupondt enquêtent sur de la fausse monnaie.
+- prison|Mer du Nord@54,3.5||Enfermé à bord du Karaboudjan, il découvre l’opium et le capitaine Haddock, tenu par l’alcool.
+- avion|Sahara@24,2||Ils volent un hydravion, qui s’écrase. La soif donne des mirages.
+- bataille|Fort d’Afghar@27,-1||Des pillards brisent les bouteilles de Haddock, et sa fureur les met en fuite.
+- victime|Bagghar (Maroc)@33.97,-6.85||Dans ce port inventé, Haddock est enlevé. Le trafic se cache dans les souks.
+- prix|Bagghar (Maroc)||Le réseau tombe. À la radio, Haddock fait un discours contre l’alcool, et s’évanouit d’un verre d’eau.
+M Publié dans « Le Soir », journal contrôlé par l’occupant allemand, ce que l’on reprocha à Hergé. Il y a créé son personnage le plus humain.
+#L’Étoile mystérieuse|1942|The Shooting Star
+I Une étoile énorme grossit dans le ciel, l’asphalte fond. La fin du monde n’a pas lieu, mais un aérolithe tombe dans l’Arctique.
+- science|Bruxelles||Tintin passe une nuit d’angoisse à l’observatoire, entre un savant et un prophète fou.
+- bateau|Anvers||L’expédition part sur l’Aurore, commandée par Haddock, président de la Ligue des marins antialcooliques.
+- voyage|Akureyri@65.68,-18.1||En Islande, on leur refuse du mazout. Un vieil ami, Chester, les aide.
+- bataille|Océan Arctique@74,-8||Un navire rival les devance. Tintin saute en parachute sur l’aérolithe.
+- prix|Océan Arctique||Sur ce sol inconnu poussent des champignons et des araignées géantes. Il sauve un morceau de métal avant que tout sombre.
+M Le méchant était, en 1942, un banquier au nom juif, caricature antisémite qu’Hergé modifia ensuite. C’est le premier album paru directement en soixante-deux pages couleur.
+#Le Secret de la Licorne|1943|The Secret of the Unicorn
+I Aux puces, Tintin achète une maquette de bateau. Deux inconnus la veulent aussitôt. C’est celle d’un ancêtre de Haddock.
+- traite|Vieux Marché de Bruxelles@50.837,4.346||Il offre le bateau au capitaine. On le lui vole.
+- livre|Bruxelles||Haddock lit, et rejoue, les Mémoires du chevalier François de Hadoque.
+- bataille|Mer des Caraïbes@17,-68|1676|Le chevalier, pris par Rackham le Rouge, le tue en duel et fait sauter la Licorne.
+- prison|Château de Moulinsart (Cheverny)@47.5,1.458||Enlevé, Tintin s’éveille dans la cave des frères Loiseau, antiquaires.
+- prix|Bruxelles||Trois parchemins superposés donnent une position en mer.
+M Une histoire presque sans voyage, réglée comme une horloge. Hergé la préférait longtemps à toutes les autres. Moulinsart a pris la façade du château de Cheverny, sans ses ailes.
+#Le Trésor de Rackham le Rouge|1944|Red Rackham's Treasure
+I Avec les parchemins, on part chercher l’épave de la Licorne. Un petit savant sourd insiste pour prêter son sous-marin.
+- science|Bruxelles||Le professeur Tournesol entre en scène, et n’entend aucun refus.
+- bateau|Anvers||Le Sirius appareille. Tournesol est à bord, avec son sous-marin en forme de requin.
+- point|Île du chevalier de Hadoque@18.9,-70||Des perroquets répètent encore les jurons du chevalier, après deux siècles et demi.
+- bataille|Épave de la Licorne@18.7,-70.3||En scaphandre, on remonte une figure de proue et du rhum. Pas de trésor.
+- prix|Château de Moulinsart (Cheverny)||Tournesol rachète le château. Dans la crypte, un globe s’ouvre : les diamants étaient là.
+M L’album le plus vendu de la série. La famille est née : Tintin, Haddock, Tournesol, et une maison.
+#Les Sept Boules de cristal|1948|The Seven Crystal Balls
+I Sept savants rapportent une momie inca. L’un après l’autre, ils tombent dans un sommeil mystérieux.
+- maison|Château de Moulinsart (Cheverny)||Haddock joue au châtelain, monocle compris.
+- musique|Bruxelles||Au music-hall, une voyante annonce un malheur. On trouve près des victimes des éclats de cristal.
+- victime|Villa du professeur Bergamotte@50.79,4.42||Une boule de feu entre par la cheminée, et la momie de Rascar Capac disparaît.
+- victime|Villa du professeur Bergamotte||Tournesol, qui avait mis un bracelet de la momie, est enlevé.
+- voyage|Saint-Nazaire@47.28,-2.21||On suit la voiture noire jusqu’au port. Le professeur est parti pour le Pérou.
+M Interrompu par la Libération, quand Hergé fut interdit de publication, il reprit deux ans plus tard dans le nouveau « Journal de Tintin ».
+#Le Temple du Soleil|1949|Prisoners of the Sun
+I Tintin et Haddock cherchent Tournesol au Pérou, où personne n’ose parler, et trouvent les derniers Incas.
+- bateau|Callao@-12.06,-77.15||De nuit, il monte à bord du Pachacamac et aperçoit son ami.
+- victime|Jauga (Jauja)@-11.775,-75.5||Le wagon où ils voyagent est saboté au-dessus d’un pont.
+- coeur|Jauga (Jauja)||Il défend un petit vendeur d’oranges, Zorrino, qui deviendra leur guide.
+- voyage|Cordillère des Andes@-12.8,-73||Neige, condor, avalanche, puis la forêt et ses alligators.
+- prison|Temple du Soleil@-13.3,-72.2||Condamnés au bûcher, ils choisissent le jour. Tintin a lu qu’une éclipse aurait lieu.
+- prix|Temple du Soleil||Le Soleil se cache et obéit. L’Inca réveille les savants et leur montre un trésor.
+M On a fait remarquer que les Incas connaissaient les éclipses : Hergé admit la faiblesse. La quête, elle, reste l’une des plus belles.
+#Tintin au pays de l’or noir|1950|Land of Black Gold
+I Des moteurs explosent partout : on a trafiqué l’essence. Tintin part pour le Khemed, au bord de la guerre.
+- bateau|Bruxelles||Il s’embarque comme radio sur un pétrolier.
+- prison|Khemkhâh (golfe Persique)@27,49.7||On l’arrête dès le port, sur de fausses preuves, et le cheik Bab El Ehr le croit utile.
+- victime|Désert d’Arabie@25,47||Abandonné sans eau, il voit une bande faire sauter un pipeline : Müller est là.
+- etat|Wadesdah@26,45.5||L’émir Ben Kalish Ezab pleure son fils, Abdallah, insupportable et enlevé.
+- bataille|Repaire de Müller@25.5,45||Il délivre le petit prince. Haddock surgit, sans jamais pouvoir expliquer comment.
+- prix|Wadesdah||Tournesol trouve l’antidote à la mystérieuse essence. Les Dupondt ont les cheveux verts.
+M Commencé en 1939, arrêté par l’invasion de la Belgique, repris en 1948. En 1971, à la demande de l’éditeur anglais, on effaça toute allusion à la Palestine sous mandat.
+#Objectif Lune|1953|Destination Moon
+I Un télégramme de Tournesol appelle ses amis en Syldavie. Il y prépare en secret une fusée atomique.
+- avion|Château de Moulinsart (Cheverny)||Haddock apprend, accablé, qu’on veut l’envoyer sur la Lune.
+- science|Klow (Syldavie)||On les conduit de nuit, sans rien leur dire.
+- science|Centre de Sbrodj@42.3,20.2||Dans les montagnes, ils visitent une pile atomique et un laboratoire gardé.
+- victime|Centre de Sbrodj||Un espion livre les plans. La fusée d’essai doit être détruite en vol.
+- science|Centre de Sbrodj||Traité de « zouave », Tournesol entre dans une colère historique, puis perd la mémoire.
+- avion|Centre de Sbrodj||À 1 h 34, la fusée à damier rouge et blanc décolle. Plus personne ne répond.
+M Hergé consulta des savants et fit construire une maquette démontable. Seize ans avant Armstrong, presque tout est plausible.
+#On a marché sur la Lune|1954|Explorers on the Moon
+I À bord de la fusée, des passagers imprévus, peu d’oxygène, et un traître. Tintin est le premier homme à poser le pied sur la Lune.
+- avion|Centre de Sbrodj||Les Dupondt s’étaient trompés d’heure : ils sont à bord.
+- voyage|Entre la Terre et la Lune@25,-20||Haddock, ivre, sort et se met en orbite autour d’un astéroïde.
+- prix|Lune, cirque Hipparque@-5.5,5.2||« Ça y est ! J’ai fait quelques pas ! » On explore une grotte et l’on trouve de la glace.
+- victime|Lune, cirque Hipparque||Le colonel Jorgen, caché dans la soute, veut voler la fusée. L’ingénieur Wolff était son complice.
+- mort|Entre la Terre et la Lune||Wolff, rongé de remords, se jette dans l’espace pour que les autres respirent.
+- prix|Centre de Sbrodj||On ouvre la porte : tous sont évanouis. Haddock se réveille au mot « whisky ».
+M Le sacrifice de Wolff est l’une des rares scènes tragiques de la série, et l’éditeur s’en inquiéta. Les lieux lunaires sont figurés ici près de l’équateur, faute de carte du ciel.
+#L’Affaire Tournesol|1956|The Calculus Affair
+I Des vitres éclatent à Moulinsart. Tournesol a découvert une arme à ultrasons, et deux pays se disputent le savant.
+- victime|Château de Moulinsart (Cheverny)||Verre brisé, orage, et l’assureur Séraphin Lampion qui s’installe.
+- voyage|Genève@46.204,6.143||Ils ratent de peu le professeur à l’hôtel Cornavin.
+- victime|Nyon@46.383,6.239||La maison d’un collègue explose avec eux dedans. Un parapluie contient peut-être un microfilm.
+- bataille|Lac Léman@46.4,6.45||Syldaves et Bordures se volent le savant, en hélicoptère et en bateau.
+- musique|Szohôd (Bordurie)@43.5,22.5||Dans la capitale du maréchal Plekszy-Gladz, tout a des moustaches. La Castafiore les cache.
+- bataille|Forteresse de Bakhine@43.3,22.8||Déguisés en délégués de la Croix-Rouge, ils délivrent Tournesol et fuient en char.
+- prix|Château de Moulinsart (Cheverny)||Le savant brûle ses plans.
+M Un grand récit d’espionnage de la guerre froide. Hergé alla repérer la route près de Genève où une voiture pouvait quitter le virage. Beaucoup le tiennent pour son chef-d’œuvre.
+#Coke en stock|1958|The Red Sea Sharks
+I Un portefeuille perdu par le général Alcazar mène à un trafic d’avions de guerre, puis d’êtres humains.
+- victime|Château de Moulinsart (Cheverny)||L’émir, renversé, leur envoie son fils Abdallah, avec toute une suite.
+- avion|Wadesdah||L’avion a été piégé. Ils atteignent le Khemed à pied.
+- voyage|Pétra (Khemed)@30.329,35.444||Ils retrouvent l’émir caché dans une ville taillée dans la roche.
+- bateau|Mer Rouge@20,38.5||Mitraillés sur un sambouk, ils dérivent sur un radeau avec Szut, pilote estonien.
+- prison|Mer Rouge||Recueillis par le Ramona, ils découvrent des pèlerins africains que l’on va vendre comme esclaves : le « coke ».
+- bataille|Mer Rouge||Haddock tient tête à un sous-marin. Un croiseur arrive. Rastapopoulos s’enfuit sous l’eau.
+M Une dénonciation de l’esclavage moderne, où reviennent presque tous les personnages. On reprocha à Hergé la façon de parler des Africains : il la corrigea en 1967.
+#Tintin au Tibet|1960|Tintin in Tibet
+I Un avion s’est écrasé dans l’Himalaya. Tchang était à bord. Tintin a rêvé qu’il l’appelait, et refuse de le croire mort.
+- maison|Vargèse (Haute-Savoie)@45.97,6.6||À l’hôtel, il crie le nom de son ami et réveille toute la salle.
+- avion|New Delhi@28.614,77.209||Entre deux avions, ils visitent le Qutb Minar. Haddock monte une vache sacrée.
+- voyage|Katmandou@27.717,85.324||Le sherpa Tharkey accepte de les conduire à l’épave.
+- point|Gosainthan (Shishapangma)@28.353,85.78||Dans une grotte, le nom de Tchang est gravé sur la pierre.
+- bataille|Gosainthan (Shishapangma)||Haddock, pendu au-dessus du vide, veut couper la corde pour sauver Tintin.
+- foi|Monastère de Khor-Biyong@28.8,86||Les moines les recueillent. Foudre Bénie, en lévitation, a vu Tchang.
+- coeur|Museau du Yak@28.6,85.9||Le yéti l’avait nourri et soigné. Tintin retrouve son ami. La bête les regarde partir.
+M Hergé, en pleine dépression, rêvait de blanc. Son psychanalyste lui conseilla d’arrêter ; il fit au contraire son album le plus pur, sans un seul méchant. Il retrouva le vrai Tchang en 1981.
+#Les Bijoux de la Castafiore|1963|The Castafiore Emerald
+I Personne ne part. La Castafiore s’invite à Moulinsart, Haddock se foule la cheville, et une émeraude disparaît.
+- coeur|Camp des Tsiganes@47.49,1.47||Haddock, choqué de les voir camper dans une décharge, les accueille dans le parc.
+- victime|Château de Moulinsart (Cheverny)||La marche cassée : tout le monde tombe, et le marbrier viendra demain.
+- musique|Château de Moulinsart (Cheverny)||Photographes, télévision, gammes, perroquet. On annonce son mariage avec Haddock.
+- victime|Château de Moulinsart (Cheverny)||L’émeraude s’est envolée. Les Dupondt accusent les Tsiganes.
+- prix|Parc de Moulinsart@47.497,1.46||Tintin lit « La Gazza ladra » : la voleuse est une pie.
+M Une comédie de malentendus où il ne se passe rien, exprès. Hergé voulait tenir le lecteur en haleine pendant soixante-deux pages sans aventure. Les critiques en raffolent.
+#Vol 714 pour Sydney|1968|Flight 714 to Sydney
+I Un milliardaire qui ne rit jamais offre à nos amis une place dans son avion privé. On le détourne.
+- avion|Jakarta@-6.2,106.85||À l’escale, ils retrouvent Szut et rencontrent Laszlo Carreidas, qui triche à la bataille navale.
+- victime|Île de Pulau-Pulau Bompa@-7.5,122||L’avion atterrit de force sur une île. Rastapopoulos veut un numéro de compte en Suisse.
+- bataille|Île de Pulau-Pulau Bompa||Un sérum de vérité fait avouer au milliardaire, puis au bandit, leurs pires méchancetés.
+- point|Temple souterrain@-7.45,122.05||Une voix guide Tintin par télépathie, parmi des statues d’astronautes. Le volcan se réveille.
+- voyage|Île de Pulau-Pulau Bompa||Une soucoupe les emporte, et efface leurs souvenirs.
+- avion|Sydney@-33.869,151.209||Ils repartent enfin, avec une tige de métal inconnu dans la poche.
+M Hergé, qui lisait des ouvrages sur les extraterrestres, ridiculise ici ses propres méchants. Les amateurs se disputent encore sur la soucoupe.
+#Tintin et les Picaros|1976|Tintin and the Picaros
+I La Castafiore est arrêtée au San Theodoros. C’est un piège. Tintin, en jean, n’a d’abord pas envie d’y aller.
+- maison|Château de Moulinsart (Cheverny)||Haddock part, Tintin reste. Le whisky a un goût affreux : Tournesol a inventé une pilule.
+- prison|Tapiocapolis (San Theodoros)@-17.4,-63.1||On les loge luxueusement, sous surveillance. Tintin arrive.
+- bataille|Pyramide paztèque@-16,-62||Ils échappent à un attentat et rejoignent la forêt.
+- coeur|Camp des Picaros@-15.5,-61.5||Les guérilleros d’Alcazar sont ivres. La pilule règle le problème. Tintin exige une révolution sans morts.
+- musique|Tapiocapolis (San Theodoros)||Pendant le carnaval, déguisés en Joyeux Turlurons, ils prennent le palais.
+- avion|Tapiocapolis (San Theodoros)||La ville s’appelle maintenant Alcazaropolis. Deux policiers patrouillent dans le même bidonville.
+M Dernier album achevé, désabusé : les uniformes changent, la misère reste.
+#Tintin et l’Alph-Art|1986|Tintin and Alph-Art
+I Un galeriste meurt, un gourou vend du vent, et des chefs-d’œuvre se multiplient. L’histoire s’arrête au bord du vide.
+- peinture|Bruxelles||Haddock achète malgré lui une grande lettre H en plexiglas.
+- victime|Bruxelles||L’expert Henri Fourcart est mort en voiture. Un accident ?
+- foi|Ischia@40.73,13.9||Chez le mage Endaddine Akass, dans une villa où l’on croise de riches inconnus, Tintin trouve un atelier de faux tableaux.
+- prison|Ischia||On lui annonce qu’il sera coulé dans du polyester et exposé comme une œuvre de César. « En avant ! » L’album s’arrête là.
+M Hergé, passionné d’art contemporain, mourut en 1983 en laissant des esquisses, publiées telles quelles en 1986. Il avait demandé que personne ne continue Tintin après lui.

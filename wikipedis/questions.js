@@ -36,6 +36,8 @@ function build(W,R){
       add(id,rule(n.replace(/\s*\(.*$/,''),'n'));
       const l=w.at(-1);if(l[1]&&l[0].length>3&&!NUM.test(l[0])&&!w.some(y=>NUM.test(y[0]))&&(last.get(l[0])||[id]).length===1&&!/^(?:grand|ancien|jeune|bref|bel|pieux|conquerant|terrible|catholique|magnifique)$/.test(l[0])&&!(R.noms||'').split(' ').includes(l[0])){
         const r=rule(n.match(/[\p{L}\p{M}\p{N}]+$/u)?.[0]||l[0],'s');if(r){r.first=w.slice(0,-1).map(y=>y[0]);add(id,r)}}}}
+  /* Personnages fictifs (fictifs.js) : leurs règles sont écrites avec eux. */
+  for(const [id,x] of Object.entries(W.wkFictifs||{}))for(const t of x.r||[]){const r=rule(t,'n');if(r){if(r.w.length===1)r.k='m';add(id,r)}}
   /* Œuvres : un titre court ou banal demande l'auteur, ou le titre en réponse avec le bon genre de question. */
   const same=new Map();for(const [id,t] of W.wkIndex||[]){const k=words(bare(t)).map(y=>y[0]).join(' ');same.set(k,(same.get(k)||0)+1)}
   for(const [id,t,maker,also] of W.wkIndex||[]){if(own[id])continue;const mk=String(maker||'').split(/\s*(?:,|&|\set\s)\s*/).map(n=>words(n).at(-1)?.[0]).filter(y=>y&&y.length>2);
@@ -94,9 +96,9 @@ const AUTH=['sb-hybxysgsfdrcslooyynk-auth-token','languis-sb-auth-v1','artis-sb-
 const LG=window.wkLang||'fr',W={fr:{h:'Questions',all:'Voir toutes les questions',pic:'Quelle est cette œuvre ?'},en:{h:'Questions',all:'See all questions',pic:'What is this artwork?'},es:{h:'Preguntas',all:'Ver todas las preguntas',pic:'¿Qué obra es esta?'}}[LG];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Les titres français, gardés avant que langue.js ne les traduise. */
-const DBS=['wkPersons','wkEvents','wkInventions','wkAnimals','wkPlaces','wkDishes','wkCustoms','wkEmpires'];
+const DBS=['wkPersons','wkEvents','wkInventions','wkAnimals','wkPlaces','wkDishes','wkCustoms','wkEmpires','wkFictifs'];
 const SN={wkIndex:(window.wkIndex||[]).map(x=>x.slice(0,4))};window.wkFrench=SN;let size=SN.wkIndex.length;
-for(const k of DBS){const o=SN[k]={};for(const id in window[k]||{}){const x=window[k][id];o[id]={title:x.title,name:x.name,makers:x.makers,sci:x.sci,regle:x.regle};size++}}
+for(const k of DBS){const o=SN[k]={};for(const id in window[k]||{}){const x=window[k][id];o[id]={title:x.title,name:x.name,makers:x.makers,sci:x.sci,regle:x.regle,r:x.r};size++}}
 const VER=(window.wkQRules||{}).v+'.2.'+size;
 let S=null,sb=null,user=null,cur='',idx=null,M=null;/* S = {uid,v,last,decks,c:{carte:{d,q,a,i,j,m:[fiches]}}} */
 

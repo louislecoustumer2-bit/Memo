@@ -1,0 +1,412 @@
+@tom-joad|Tom Joad|l145|Le fils de la poussière
+P Sorti de prison pour avoir tué un homme dans une bagarre, il retrouve sa famille chassée de ses terres par la sécheresse et les banques.
+- maison|Sallisaw@35.46,-94.787|1936|Il rentre et trouve la ferme vide. La famille charge un vieux camion.
+- voyage|Oklahoma City@35.468,-97.516|1936|Sur la route 66, le grand-père meurt, enterré au bord du chemin.
+- voyage|Désert de Mojave@34.9,-115.5|1936|La grand-mère meurt à son tour. La mère le cache jusqu’à l’autre bout du désert.
+- travail|Weedpatch@35.238,-118.915|1936|Un camp du gouvernement leur rend un peu de dignité.
+- mort|Vallée de San Joaquin@36.7,-119.8|1936|Lors d’une grève, on tue le prédicateur Casy. Tom le venge, et doit partir. « Je serai partout dans l’ombre. »
+M Steinbeck avait suivi ces familles comme journaliste. Son livre fut brûlé en Californie.
+@lennie-george|Lennie et George|l146|Deux hommes et un rêve de lapins
+P George est petit et vif, Lennie immense, doux et simple d’esprit. Ils vont de ferme en ferme et rêvent d’un lopin à eux.
+- voyage|Weed@41.423,-122.386||Ils ont dû fuir : Lennie avait touché la robe d’une fille, parce qu’elle était douce.
+- maison|Rivière Salinas@36.42,-121.32||Ils dorment au bord de l’eau. George raconte encore la petite ferme et les lapins.
+- travail|Soledad@36.425,-121.326||Au ranch, le rêve semble possible. Lennie caresse les cheveux de la femme de Curley, et lui brise la nuque sans le vouloir.
+- mort|Rivière Salinas||George lui demande de regarder l’autre rive, raconte les lapins, et tire.
+M Une amitié rare dans un monde où chacun est seul, et un acte d’amour impossible.
+@cal-trask|Cal Trask|l147|Le Caïn de Salinas
+P Jumeau sombre du lumineux Aron, il veut l’amour de son père et croit porter en lui le mal de sa mère.
+- naissance|King City@36.213,-121.126|1900|Sa mère, Cathy, tire sur son mari et abandonne les bébés.
+- victime|Salinas@36.678,-121.656|1915|Il découvre qu’elle tient une maison close.
+- travail|Salinas|1917|Il gagne quinze mille dollars et les offre à son père, qui les refuse. Par vengeance, il montre leur mère à Aron.
+- mort|Salinas|1918|Aron s’engage et meurt à la guerre. Le père, paralysé, prononce un mot hébreu : « Timshel », tu peux.
+M Steinbeck réécrit la Genèse dans sa vallée natale : personne n’est condamné à être Caïn.
+@holden-caulfield|Holden Caulfield|l148|L’adolescent qui fuyait les faux-jetons
+P Seize ans, une casquette rouge à l’envers, renvoyé de son lycée, il porte le deuil de son petit frère et déteste l’hypocrisie.
+- etude|Agerstown, Pennsylvanie@40.2,-75.6|1949|Renvoyé, il se bat avec son camarade et part en pleine nuit.
+- voyage|Edmont Hotel@40.755,-73.99|1949|À New York, il appelle une prostituée, veut seulement parler, et se fait frapper.
+- point|Central Park@40.767,-73.974|1949|Où vont les canards quand l’étang gèle ? Personne ne sait.
+- coeur|Muséum d’histoire naturelle@40.781,-73.974|1949|Il aime ce lieu où rien ne change.
+- coeur|Zoo de Central Park@40.768,-73.972|1949|Il regarde sa sœur Phoebe tourner sur un manège, sous la pluie, et se sent heureux.
+M Il voulait être « l’attrape-cœurs », celui qui retient les enfants au bord de la falaise.
+@scout-finch|Scout Finch|l149|La petite fille qui posait des questions
+P Six ans au début, salopette et coups de poing, elle raconte trois étés avec son frère Jem et leur père, l’avocat Atticus.
+- maison|Monroeville@31.528,-87.325|1933|À Maycomb, modelée sur Monroeville, elle a peur du voisin invisible, Boo Radley, qui laisse des cadeaux dans un arbre.
+- bataille|Monroeville|1935|Devant la prison, en reconnaissant un père d’élève, elle désarme sans le savoir une foule venue lyncher Tom Robinson.
+- traite|Monroeville|1935|Son père prouve l’innocence de Tom, un Noir accusé de viol. Le jury le condamne quand même.
+- coeur|Monroeville|1935|Le soir d’Halloween, on attaque les enfants. Boo sort de l’ombre et les sauve.
+M Se mettre dans la peau de l’autre : Atticus le dit, et Scout finit par le faire.
+@quentin-compson|Quentin Compson|l150|Le frère à la montre brisée
+P Fils d’une famille du Sud en ruine, il ne supporte ni la chute des siens ni celle de sa sœur, Caddy.
+- naissance|Oxford (Mississippi)@34.366,-89.519|1890|À Jefferson, ville inventée d’après Oxford, il adore Caddy, qui grimpe aux arbres, la culotte boueuse.
+- etude|Cambridge (Massachusetts)@42.374,-71.116|1909|On a vendu un pré pour payer Harvard. Il casse la montre de son grand-père.
+- mort|Charles River@42.368,-71.13|1910|Il erre tout le jour, sans pouvoir se sauver du temps, et n’en revient pas.
+M Faulkner raconte la même histoire quatre fois, et disait l’avoir ratée avec splendeur.
+@robert-jordan|Robert Jordan|l151|Le dynamiteur du pont
+P Professeur d’espagnol du Montana, il combat avec les républicains et doit faire sauter un pont au moment exact d’une offensive.
+- naissance|Missoula@46.872,-113.994||Son grand-père fit la guerre de Sécession. Son père s’est tué.
+- etat|Madrid@40.417,-3.704|1937|Le général Golz lui confie sa mission.
+- coeur|Sierra de Guadarrama@40.8,-4|1937|Dans la grotte des partisans, il aime Maria, rescapée des phalangistes, et la terre tremble.
+- bataille|Sierra de Guadarrama|1937|Il sait que l’attaque est éventée. Il fait sauter le pont.
+- mort|Sierra de Guadarrama|1937|La jambe brisée, il reste seul avec une mitrailleuse, sur les aiguilles de pin.
+M « Ne demande jamais pour qui sonne le glas : il sonne pour toi. »
+@frederic-henry|Frederic Henry|l152|Le lieutenant qui fit sa paix séparée
+P Américain engagé dans les ambulances italiennes, il ne croit ni à la gloire ni aux grands mots.
+- bataille|Gorizia@45.94,13.62|1917|Il rencontre Catherine, infirmière anglaise, et joue d’abord à l’aimer.
+- victime|Plava@46.05,13.59|1917|Un obus le blesse pendant qu’il mange du fromage.
+- coeur|Milan@45.464,9.19|1917|À l’hôpital, le jeu devient un amour. Elle attend un enfant.
+- bataille|Caporetto@46.248,13.58|1917|Pendant la retraite, on fusille les officiers. Il saute dans le fleuve.
+- bateau|Stresa@45.885,8.535|1917|De nuit, il rame sur le lac Majeur jusqu’en Suisse.
+- mort|Lausanne@46.52,6.633|1918|L’enfant naît mort, et Catherine meurt. Il rentre à l’hôtel sous la pluie.
+M Hemingway réécrivit la fin des dizaines de fois, « pour trouver les mots justes ».
+@jake-barnes|Jake Barnes|l153|Le blessé de la génération perdue
+P Journaliste américain, rendu impuissant par la guerre, il aime Brett, qui l’aime aussi et ne peut pas vivre sans les autres hommes.
+- coeur|Paris|1925|De café en café, à Montparnasse, on boit pour ne pas penser.
+- plante|Burguete@42.99,-1.337|1925|Il pêche la truite avec Bill, quelques jours de paix parfaite.
+- bataille|Pampelune@42.818,-1.644|1925|Aux fêtes de San Fermín, Brett part avec le jeune torero Romero. Les amis se battent.
+- foi|Saint-Sébastien@43.318,-1.981|1925|Il nage seul, loin.
+- coeur|Madrid|1925|Brett l’appelle au secours. « Nous aurions pu être si heureux. » « C’est toujours agréable à penser. »
+M Ce premier roman fixa une légende : des jeunes gens brillants et brisés, dans un Paris qui boit.
+@sal-paradise|Sal Paradise|l154|L’écrivain sur la route
+P Double de Kerouac, il vit chez sa tante et suit Dean Moriarty, voleur de voitures, mystique, affamé de tout.
+- voyage|Paterson@40.917,-74.172|1947|Il part vers l’Ouest avec cinquante dollars, en auto-stop.
+- coeur|Denver@39.739,-104.99|1947|Il y retrouve Dean et les amis, et fait la fête dans les montagnes.
+- travail|San Francisco@37.775,-122.419|1947|Il devient gardien de nuit, et regarde l’océan : il n’y a plus de terre.
+- coeur|Bakersfield@35.373,-119.019|1947|Il aime Terry, une Mexicaine, et ramasse le coton avec elle.
+- voyage|La Nouvelle-Orléans@29.951,-90.071|1949|Dean conduit d’une traite jusque chez Old Bull Lee.
+- musique|Chicago@41.878,-87.63|1949|Une nuit entière de bop.
+- voyage|Mexico@19.433,-99.133|1950|Au bout de la route, Sal tombe malade. Dean l’abandonne.
+- maison|New York@40.713,-74.006|1950|Il le voit une dernière fois, grelottant au coin d’une rue, et pense à lui devant le soleil couchant.
+M Tapé en trois semaines sur un rouleau de trente-six mètres, le livre mit une génération en mouvement.
+@sethe|Sethe|l155|La mère au dos d’arbre
+P Ancienne esclave, elle porte dans le dos des cicatrices en forme de merisier et un souvenir que toute la maison entend.
+- prison|Kentucky@38.7,-84.5|1855|À la plantation du Bon Abri, on la fouette enceinte, après lui avoir volé son lait.
+- bateau|Ohio@39.09,-84.5|1855|Elle fuit à pied et accouche dans une barque, aidée par une Blanche, Amy Denver.
+- victime|Cincinnati@39.103,-84.512|1855|Vingt-huit jours de liberté. Quand les chasseurs arrivent, elle tue sa petite fille pour qu’elle ne soit jamais esclave.
+- maison|Cincinnati|1873|Une jeune femme sort de l’eau et s’appelle comme le mot gravé sur la tombe : Beloved.
+- coeur|Cincinnati|1874|Les femmes du quartier chantent pour la délivrer. Paul D lui dit : « C’est toi, ta meilleure part. »
+M Inspiré de Margaret Garner, qui commit cet acte en 1856.
+@celie|Celie|l156|Celle qui écrivait à Dieu
+P Noire, pauvre, abusée dès quatorze ans, elle n’a que ses lettres et sa sœur Nettie, dont on la sépare.
+- victime|Géorgie rurale@33.33,-83.39|1910|On lui retire ses enfants, et on la donne à un veuf brutal, « Monsieur ».
+- coeur|Géorgie rurale|1920|Shug Avery, chanteuse libre, lui apprend qu’elle est belle. Elles trouvent les lettres de Nettie, cachées.
+- voyage|Afrique de l’Ouest@6.4,-9.4|1920|Nettie, missionnaire chez les Olinka, élève les enfants perdus de Celie.
+- travail|Memphis@35.15,-90.049|1937|Elle maudit son mari, part, et fait fortune en cousant des pantalons.
+- coeur|Géorgie rurale|1945|Nettie et les enfants reviennent. « Je crois que nous n’avons jamais été aussi jeunes. »
+M Premier Pulitzer du roman reçu par une femme noire, en 1983.
+@defred|Defred|l157|La servante au voile blanc
+P Dans la république de Gilead, née d’un coup d’État religieux, les femmes fertiles sont réduites à porter les enfants des chefs. On lui a pris jusqu’à son nom.
+- prison|Cambridge (Massachusetts)||Vêtue de rouge, elle fait les courses et baisse les yeux. Elle se rappelle son mari, Luke, et sa fille.
+- victime|Mur de Harvard@42.3745,-71.118||On y pend les condamnés, devant l’ancienne université.
+- coeur|Cambridge (Massachusetts)||Le Commandant la fait venir en secret pour jouer au Scrabble. Elle aime Nick, le chauffeur.
+- voyage|Bangor@44.801,-68.778||Une camionnette l’emporte. On a retrouvé là-bas des cassettes, deux siècles plus tard.
+M Atwood n’a rien inventé, dit-elle : chaque mesure a existé quelque part.
+@garp|T. S. Garp|l158|L’écrivain anxieux
+P Fils d’une infirmière féministe et d’un mitrailleur mourant, il est lutteur, romancier et père terrifié par tout ce qui peut arriver.
+- naissance|Boston@42.36,-71.058|1943|Sa mère, Jenny, voulait un enfant, mais pas de mari.
+- etude|Exeter (New Hampshire)@42.981,-70.947|1950|Il grandit à l’infirmerie d’une école de garçons et aime Helen, qui lit tout.
+- livre|Vienne@48.208,16.373|1961|Mère et fils y écrivent. Elle devient célèbre, lui moins.
+- mort|Nouvelle-Angleterre@42.9,-72.3|1971|Un accident de voiture absurde tue son plus jeune fils.
+- mort|Exeter (New Hampshire)|1976|Une extrémiste le tue dans la salle de lutte.
+M « Dans le monde selon Garp, nous sommes tous des cas désespérés. »
+@seconde-mme-de-winter|La seconde Madame de Winter|l159|L’héroïne sans prénom
+P Jeune dame de compagnie timide, elle épouse un veuf riche et entre dans la maison d’une morte que tous adorent.
+- coeur|Monte-Carlo@43.739,7.427||Maxim de Winter l’invite en voiture et la demande en mariage au petit déjeuner.
+- maison|Manderley (Menabilly)@50.325,-4.67||Mme Danvers, la gouvernante, garde intacte la chambre de Rebecca et la pousse vers la fenêtre.
+- victime|Crique de Manderley@50.315,-4.67||On retrouve le bateau de Rebecca. Maxim avoue : il l’a tuée, il la haïssait.
+- science|Londres||Un médecin révèle que Rebecca se savait condamnée.
+- mort|Manderley (Menabilly)||Au retour, le ciel est rouge. Manderley brûle.
+M « La nuit dernière, j’ai rêvé que je retournais à Manderley. » Une absente y est plus vivante que tous.
+@hercule-poirot|Hercule Poirot|l160|Le Belge aux petites cellules grises
+P Petit, moustache cirée, tête d’œuf, maniaque de la symétrie, il rentre d’une affaire en Syrie quand la neige arrête son train.
+- voyage|Alep@36.202,37.134|1932|Il prend le Taurus Express, un matin glacé.
+- voyage|Istanbul@41.008,28.978|1932|L’Orient-Express est étrangement plein. Un Américain, Ratchett, lui demande sa protection. Il refuse.
+- voyage|Belgrade@44.787,20.449|1932|Il change de compartiment, à côté de Ratchett.
+- victime|Vinkovci@45.288,18.805|1932|Le train est bloqué par la neige. Ratchett est mort, frappé de douze coups de couteau.
+- prix|Brod@45.16,18.01|1932|Il réunit les treize suspects et propose deux solutions. La vraie, et celle que l’on dira à la police.
+M Pour la première fois, le détective préfère la justice à la loi.
+@vera-claythorne|Vera Claythorne|l161|La dernière des dix
+P Jeune professeure, elle accepte un emploi d’été sur une île. Neuf inconnus y sont invités aussi.
+- bateau|Burgh Island@50.28,-3.9|1939|Un disque accuse chacun d’un meurtre impuni. Elle aurait laissé un enfant se noyer.
+- victime|Burgh Island|1939|Ils meurent un par un, comme dans la comptine. L’assassin est l’un d’eux.
+- mort|Burgh Island|1939|Seule, persuadée d’avoir gagné, elle trouve une corde qui l’attend.
+M Le roman policier le plus vendu au monde porte aujourd’hui le titre « Ils étaient dix ».
+@harry-potter|Harry Potter|l162|Le garçon qui a survécu
+P Orphelin, cicatrice au front, il dort dans un placard chez son oncle et sa tante. Le jour de ses onze ans, il apprend qu’il est sorcier.
+- maison|Little Whinging (Surrey)@51.35,-0.4|1991|Des centaines de lettres arrivent, par la cheminée, par les œufs.
+- prix|Charing Cross Road@51.513,-0.129|1991|Par un pub invisible, Hagrid l’emmène acheter sa baguette au Chemin de Traverse.
+- voyage|Gare de King’s Cross@51.532,-0.124|1991|Il traverse le mur du quai 9 ¾ et rencontre Ron et Hermione.
+- etude|Poudlard (Highlands)@56.87,-5.44|1991|Il joue au Quidditch, affronte un troll et voit ses parents dans un miroir.
+- bataille|Poudlard (Highlands)|1992|Sous l’école, il empêche Voldemort de prendre la pierre philosophale.
+M Il ne gagne pas par sa puissance, mais par ses amis, et par l’amour de sa mère.
+@case|Case|l164|Le cow-boy du cyberespace
+P Ancien pirate génial, il ne peut plus se brancher : ses employeurs lui ont brûlé les nerfs. Il attend la mort dans une ville portuaire.
+- travail|Chiba@35.607,140.106||Molly, tueuse aux yeux-miroirs, l’engage. On le répare, avec un poison à retardement.
+- bataille|Atlanta@33.749,-84.388||Dans la Conurb, ils volent la mémoire enregistrée d’un pirate mort.
+- voyage|Istanbul||Ils y capturent Riviera, qui projette ses cauchemars.
+- voyage|Zone franche (orbite)@10,-30||Dans une station spatiale, l’intelligence Muetdhiver veut fusionner avec sa sœur, Neuromancien.
+- maison|Atlanta||Les deux n’en font plus qu’une. Molly est partie.
+M Écrit à la machine en 1984, ce livre a donné au monde le mot « cyberespace ».
+@joe-chip|Joe Chip|l166|Le technicien qui n’avait jamais de monnaie
+P Fauché au point de devoir payer sa propre porte d’entrée, il mesure les pouvoirs psychiques pour une société de sécurité.
+- travail|New York|1992|Son patron, Runciter, l’envoie sur la Lune avec onze collègues.
+- mort|Zurich@47.377,8.542|1992|Une bombe a tué Runciter. On l’emporte au moratorium, où les morts parlent encore.
+- victime|Des Moines@41.587,-93.625|1939|Le monde recule dans le temps. Les collègues se dessèchent. Seul un spray, Ubik, arrête la décomposition.
+- point|Des Moines|1939|Runciter lui écrit sur les murs : « Je suis vivant, vous êtes morts. »
+M À la dernière page, Dick retourne encore une fois la réalité comme un gant.
+@rick-deckard|Rick Deckard|l167|Le chasseur d’androïdes au mouton électrique
+P Policier las, il rêve de remplacer son mouton mécanique par un vrai animal, luxe suprême sur une Terre irradiée.
+- travail|San Francisco|1992|Il doit « retirer » six androïdes Nexus-6 évadés de Mars, pour mille dollars pièce.
+- science|Seattle@47.606,-122.332|1992|Il teste Rachael, si parfaite qu’elle ignore sa nature.
+- victime|San Francisco|1992|Il tue une cantatrice androïde et commence à avoir pitié.
+- foi|Désert de l’Oregon@43.5,-119.5|1992|Il monte une colline comme le prophète Mercer, et trouve un crapaud. Il est électrique.
+M Ce qui fait l’humain, pour Dick, c’est l’empathie. Le film « Blade Runner » en est tiré.
+@simon-barjavel|Simon|l168|Le médecin qui aima une femme de 900 000 ans
+P Jeune médecin d’une expédition polaire, il entend un signal monter du fond de la glace.
+- science|Terre Adélie@-75,135||On découvre une sphère d’or avec deux êtres endormis. On réveille la femme, Éléa.
+- coeur|Terre Adélie||Il lui donne son sang et entend ses souvenirs : Gondawa, et Païkan, son amour perdu.
+- mort|Terre Adélie||Elle se tue avec l’homme qu’elle croit être un autre. C’était Païkan.
+- maison|Paris||Il rentre, tandis que les radios annoncent la guerre. Des étudiants crient : non !
+M Un Roméo et Juliette glacé, écrit l’année même de Mai 68.
+@antonio-jose-bolivar|Antonio José Bolívar Proaño|l170|Le vieux qui lisait des romans d’amour
+P Il sait lire, mais pas écrire, et savoure lentement des histoires d’amour qui font souffrir, dans une cabane au bord du fleuve.
+- naissance|San Luis (Andes)@-1.7,-78.64||Marié enfant, il part coloniser la forêt avec sa femme, qui meurt de la malaria.
+- etude|Territoire shuar@-3.4,-78.5||Les Indiens Shuars lui apprennent à vivre avec la forêt. Il doit les quitter, pour une faute d’honneur.
+- livre|El Idilio@-3.6,-78.45||Un dentiste lui apporte deux romans par an.
+- bataille|El Idilio||Un chasseur blanc a tué des petits de jaguar. La mère se venge. Le vieux doit l’abattre, et pleure de honte.
+M Dédié à Chico Mendes, défenseur de l’Amazonie, assassiné en 1988.
+@clara-del-valle|Clara del Valle|l171|La voyante qui notait la vie
+P Elle déplace la salière par la pensée, parle aux esprits et écrit tout dans des cahiers.
+- naissance|Santiago du Chili@-33.449,-70.669|1900|Elle prédit une mort. Sa sœur, Rosa aux cheveux verts, boit le poison destiné au père. Clara se tait neuf ans.
+- maison|Santiago du Chili|1919|Elle épouse Esteban Trueba, colérique et passionné, et remplit sa maison de spirites.
+- victime|Domaine des Trois Maria@-35.4,-71.6|1935|Il la frappe une fois. Elle ne lui parlera plus jamais.
+- mort|Santiago du Chili|1957|Elle s’éteint. Ses cahiers aideront sa petite-fille, Alba, à survivre à la dictature.
+M Isabel Allende commença ce livre comme une lettre à son grand-père mourant.
+@juan-preciado|Juan Preciado|l172|Le fils au village des morts
+P Il a promis à sa mère mourante d’aller réclamer son dû à un père inconnu, Pedro Páramo.
+- voyage|Colima@19.243,-103.725||Un muletier lui dit qu’il est aussi fils de Pedro Páramo, lequel est mort depuis longtemps.
+- victime|Comala@19.322,-103.76||Le village est vide, et plein de murmures. Toutes les voix sont mortes.
+- mort|Comala||L’air lui manque. Il meurt de peur, et la tombe commence à raconter.
+M Cent pages sans lesquelles García Márquez disait qu’il n’aurait pas écrit « Cent ans de solitude ».
+@horacio-oliveira|Horacio Oliveira|l174|Le joueur de marelle
+P Intellectuel argentin sans emploi, il cherche un centre au monde, un « ciel » au bout des cases.
+- coeur|Pont des Arts@48.858,2.337||« Allais-je rencontrer la Sibylle ? » Ils ne se donnent jamais rendez-vous.
+- musique|Paris||Au Club du Serpent, on écoute du jazz toute la nuit. Le bébé de la Sibylle meurt dans la pièce.
+- bateau|Montevideo@-34.901,-56.165||Expulsé de France, il la cherche dans son pays à elle.
+- travail|Buenos Aires@-34.604,-58.382||Il travaille dans un cirque, puis dans un asile, et croit la voir en Talita. À la fenêtre, il regarde une marelle.
+M On peut lire le livre dans l’ordre, ou en sautant de case en case.
+@ludvik-jahn|Ludvík Jahn|l176|L’homme puni pour une carte postale
+P Étudiant communiste plein d’humour, il écrit à une fille trop sérieuse une phrase pour rire.
+- victime|Prague@50.075,14.438|1950|« L’optimisme est l’opium du genre humain ! Vive Trotski ! » Ses amis votent son exclusion à mains levées.
+- prison|Ostrava@49.821,18.263|1951|Soldat puni, il travaille à la mine et aime Lucie, qui se refuse sans dire pourquoi.
+- coeur|Moravie du Sud@49.02,17.64|1965|Il séduit la femme de son ancien juge, pour se venger. Le mari ne l’aime plus.
+- musique|Moravie du Sud|1965|Il reprend sa clarinette dans un orchestre populaire, et trouve un peu de paix.
+M Kundera montre une époque qui avait perdu le rire, et une vengeance arrivée trop tard.
+@tomas-kundera|Tomas|l177|Le chirurgien entre légèreté et poids
+P Il aime les femmes et la liberté. Un jour, une serveuse arrive avec une valise, et il sent que six hasards la lui ont apportée.
+- coeur|Prague|1961|Tereza vient le retrouver. Elle souffre de ses infidélités et fait des cauchemars.
+- voyage|Zurich|1968|Après les chars russes, ils partent. Elle rentre. Il la suit. « Es muss sein. »
+- travail|Prague|1970|Pour un article qu’il refuse de renier, il perd son métier et lave des vitres.
+- maison|Bohême rurale@49.6,14.6|1975|Ils vivent à la campagne avec leur chien, Karénine.
+- mort|Bohême rurale|1976|Leur camion tombe dans un ravin, après une soirée où ils ont dansé.
+M Puisqu’on ne vit qu’une fois, peut-on jamais savoir si l’on a bien choisi ?
+@sindbad|Sindbad le marin|l180|Le marchand aux sept voyages
+P Ruiné par sa jeunesse, il prend la mer, jure chaque fois que c’est la dernière, et repart. Les lieux sont ceux que les géographes ont proposés.
+- maison|Bagdad@33.315,44.366||Devenu riche et vieux, il raconte ses voyages à un pauvre porteur qui porte son nom.
+- bateau|Bassora@30.508,47.783||Il embarque. Sa première île est le dos d’une baleine endormie.
+- prix|Golconde@17.38,78.4||Attaché à un oiseau géant, le roc, il sort de la vallée des Diamants.
+- victime|Madagascar@-18.9,47.5||Les rocs se vengent en lâchant des rochers sur son navire.
+- victime|Sumatra@0.6,101.3||Un vieillard s’accroche à ses épaules et refuse de descendre.
+- etat|Ceylan@7.9,80.8||Le roi de Serendib le charge de cadeaux pour le calife.
+- maison|Bagdad||Il rentre pour de bon, et partage son or.
+M Ses histoires, ajoutées aux « Nuits », mêlent vrais récits de marins et merveilles.
+@genji|Le prince Genji|l181|Le prince lumineux
+P Fils préféré d’un empereur et d’une concubine sans rang, il ne peut pas régner. Il est beau, poète, musicien, et aime trop.
+- naissance|Kyoto@35.011,135.768||Sa mère meurt de la jalousie des autres femmes.
+- coeur|Kitayama@35.06,135.75||Il y découvre la petite Murasaki, qu’il élève, puis épouse.
+- voyage|Suma@34.64,135.12||Un scandale l’exile au bord de la mer. Il dessine et pleure.
+- coeur|Akashi@34.65,134.99||Une dame lui donne une fille, future impératrice.
+- etat|Kyoto||Rappelé, il bâtit un palais aux quatre saisons.
+- mort|Kyoto||Murasaki meurt. Il brûle ses lettres. Le chapitre de sa propre mort est une page vide.
+M Écrit il y a mille ans par une dame de la cour, c’est souvent dit le premier roman du monde.
+@kafka-tamura|Kafka Tamura|l182|Le garçon de quinze ans le plus courageux du monde
+P Il fugue le jour de son anniversaire, pour échapper à une prophétie de son père : il le tuera, et couchera avec sa mère.
+- voyage|Nakano (Tokyo)@35.707,139.664||Il prend un car de nuit. Dans le même quartier, le vieux Nakata, qui parle aux chats, tue un étrange personnage.
+- livre|Takamatsu@34.343,134.046||Il vit caché dans une bibliothèque privée et aime Mademoiselle Saeki, ou le fantôme de ses quinze ans.
+- foi|Forêt de Kōchi@33.75,133.5||Il entre au fond des bois, dans un village hors du temps.
+- voyage|Takamatsu||Il choisit de revenir. Il va faire partie d’un monde nouveau.
+M Œdipe, des poissons qui tombent du ciel et Schubert : un conte d’apprentissage à ne pas trop expliquer.
+@toru-watanabe|Toru Watanabe|l183|L’étudiant au disque des Beatles
+P À trente-sept ans, une chanson dans un avion le ramène à ses dix-neuf ans, entre une fille fragile et une fille vivante.
+- musique|Hambourg@53.551,9.994|1987|À l’atterrissage, « Norwegian Wood » le bouleverse.
+- mort|Kobe@34.69,135.195|1967|Son meilleur ami, Kizuki, est mort sans explication.
+- coeur|Tokyo@35.68,139.77|1969|Il marche des heures avec Naoko, l’amie de Kizuki. Midori, pleine de vie, l’attend.
+- voyage|Montagnes de Kyoto@35.2,135.75|1969|Il rend visite à Naoko dans une maison de repos. Elle lui demande de ne pas l’oublier.
+- voyage|Côte du Japon@35.6,134.3|1970|Après la mort de Naoko, il erre un mois, puis téléphone à Midori. « Où es-tu ? »
+M « La mort n’est pas le contraire de la vie, elle en fait partie. »
+@mizoguchi|Mizoguchi|l184|Le moine qui brûla la beauté
+P Bègue, laid, solitaire, il est obsédé par un temple dont son père lui disait qu’il n’y avait rien de plus beau.
+- naissance|Maizuru@35.474,135.386|1929|Fils d’un pauvre prêtre, il ne sait pas dire ce qu’il sent.
+- foi|Pavillon d’or (Kyoto)@35.039,135.729|1944|Novice, il espère que les bombes les détruiront ensemble, le temple et lui.
+- victime|Pavillon d’or (Kyoto)|1947|Chaque fois qu’il approche une femme, l’image du temple l’empêche de vivre.
+- mort|Pavillon d’or (Kyoto)|1950|Il y met le feu, monte sur une colline, fume, et décide de vivre.
+M Un jeune moine commit ce crime en 1950. Mishima alla l’interroger en prison.
+@docteur-b|Le docteur B.|l186|L’homme qui joua contre lui-même
+P Avocat viennois discret, il gérait les biens de l’Église et de la famille impériale.
+- prison|Hôtel Metropole (Vienne)@48.214,16.374|1938|La Gestapo l’isole dans une chambre vide. Il vole un manuel d’échecs, l’apprend, puis joue contre lui-même jusqu’à la folie.
+- bateau|New York|1941|Il embarque pour l’Argentine.
+- bataille|Océan Atlantique@5,-38|1941|À bord, il bat le champion du monde, Czentovic, puis la fièvre revient. Il s’arrête.
+- voyage|Buenos Aires|1941|Le paquebot l’emporte en exil.
+M Zweig envoya ce texte la veille de sa mort, à Petrópolis, en 1942.
+@inconnue-zweig|L’inconnue|l187|Celle qu’il n’a jamais reconnue
+P Un écrivain célèbre reçoit, le jour de ses quarante et un ans, une longue lettre d’une femme qui va mourir.
+- coeur|Vienne@48.208,16.373||À treize ans, elle aime son voisin de palier et garde un bouton de porte qu’il a touché.
+- voyage|Innsbruck@47.269,11.404||Sa mère se remarie. Elle compte les jours et revient à dix-huit ans.
+- coeur|Vienne||Trois nuits avec lui. Il l’oublie. Elle a un enfant, et ne dit rien.
+- mort|Vienne||L’enfant est mort, elle aussi. Il cherche un visage, et ne trouve qu’un vase vide, où il y avait chaque année des roses blanches.
+M Un amour absolu, et un homme qui n’a rien vu.
+@gargantua|Gargantua|l191|Le géant qui apprit à penser
+P Né par l’oreille de sa mère en criant « À boire ! », il mange, boit et rit, et devient un prince sage.
+- naissance|Seuilly@47.13,0.17||Il lui faut le lait de 17 913 vaches.
+- etude|Notre-Dame de Paris@48.853,2.35||Il vole les cloches pour les pendre au cou de sa jument. Ponocrates lui apprend à ne plus perdre une heure.
+- bataille|La Roche-Clermault@47.13,0.2||Une dispute pour des fouaces devient la guerre picrocholine. Il la gagne, et pardonne.
+- batir|Abbaye de Thélème@47.26,0.35||Pour frère Jean, il bâtit un couvent à une seule règle : « Fais ce que voudras. »
+M Sous l’énorme plaisanterie, un programme : un corps sain, un esprit curieux, un roi pacifique.
+@pantagruel|Pantagruel|l332|Le fils de Gargantua
+P Sa mère meurt à sa naissance, et son père pleure d’un œil et rit de l’autre. Géant altéré, il donne soif à tout le monde.
+- etude|Poitiers@46.58,0.34||Il y pose une énorme pierre levée pour que les étudiants pique-niquent.
+- etude|Orléans@47.903,1.909||Il se moque d’un étudiant limousin qui parle latin en français.
+- coeur|Paris||Il reçoit la grande lettre de son père sur le savoir, et rencontre Panurge, son ami pour toujours.
+- bateau|Honfleur@49.419,0.233||Il embarque contre les Dipsodes, qui attaquent l’Utopie.
+- bataille|Pays des Dipsodes@12,45||Il noie un camp en urinant et bat le géant Loup Garou. Le narrateur visite un monde dans sa bouche.
+M Ce premier livre, signé d’un faux nom, fut condamné par la Sorbonne.
+@lorenzaccio|Lorenzo de Médicis, dit Lorenzaccio|l193|Le pur devenu masque
+P Studieux et vertueux, il se fait débauché pour approcher son cousin, le tyran Alexandre, et le tuer. Le masque lui colle à la peau.
+- naissance|Cafaggiolo@43.965,11.295|1514|Il y passe une enfance heureuse, qu’il regrettera toujours.
+- victime|Rome@41.903,12.496|1534|Une nuit, au Colisée, il jure de tuer un tyran.
+- etat|Florence@43.77,11.256|1537|Il fait le lâche et le pourvoyeur d’Alexandre. Il dit la vérité à Philippe Strozzi : ce meurtre ne servira à rien.
+- mort|Florence|1537|Il poignarde le duc, et respire enfin. Les républicains ne bougent pas.
+- mort|Venise@45.438,12.327|1537|Sa tête est mise à prix. Il sort, et on le jette dans la lagune.
+M Le drame le plus shakespearien du théâtre français, écrit à vingt-trois ans.
+@ruy-blas|Ruy Blas|l194|Le ver de terre amoureux d’une étoile
+P Laquais, poète et rêveur, il aime en secret la reine d’Espagne. Son maître, don Salluste, s’en sert pour se venger.
+- travail|Madrid|1698|Habillé en grand seigneur, on le présente à la cour sous un faux nom.
+- etat|Madrid|1698|Devenu ministre, il foudroie les pillards du royaume : « Bon appétit, messieurs ! »
+- coeur|Madrid|1698|La reine l’aime. Don Salluste revient et le traite en valet.
+- mort|Madrid|1698|Il tue son maître, avoue, boit le poison, et meurt sous son vrai nom.
+M Le peuple a du génie et pas de place : Hugo le dit dans un drame en vers.
+@bernard-profitendieu|Bernard Profitendieu|l195|Le bâtard en liberté
+P Lycéen, il découvre qu’il n’est pas le fils de son père, et part avec joie.
+- maison|Jardin du Luxembourg@48.847,2.337||Il dort chez Olivier, son ami, puis vole une valise, celle de l’oncle Édouard, romancier.
+- voyage|Saas-Fee@46.108,7.927||Secrétaire d’Édouard en Suisse, il rencontre le petit Boris.
+- foi|Sorbonne@48.849,2.343||Après son bac, il lutte toute une nuit avec un ange.
+- maison|Paris||Le petit Boris meurt, poussé par d’autres enfants et leurs fausses valeurs. Bernard rentre chez son père.
+M Un roman où l’on écrit un roman nommé « Les Faux-monnayeurs » : Gide y met un miroir dans un miroir.
+@therese-desqueyroux|Thérèse Desqueyroux|l196|L’empoisonneuse des landes
+P Intelligente, étouffée, mariée à un propriétaire de pins qui ne comprend rien, elle a laissé faire, puis versé elle-même.
+- traite|Bazas@44.432,-0.213||Un non-lieu : son mari a menti pour sauver le nom de la famille. Elle prépare sa confession dans le train.
+- maison|Argelouse@44.27,-0.53||Un jour d’incendie, Bernard double sa dose d’arsenic par erreur. Elle se tait. Puis elle recommence.
+- prison|Argelouse||Il ne veut rien entendre. On l’enferme dans une chambre, où elle dépérit.
+- voyage|Café de la Paix@48.871,2.332||Il l’accompagne à Paris et la laisse libre. « Pourquoi ? » « Pour voir dans vos yeux une inquiétude. »
+M Mauriac avait assisté, jeune, au procès d’une vraie empoisonneuse.
+@werner-von-ebrennac|Werner von Ebrennac|l197|L’officier qui parlait au silence
+P Compositeur allemand, francophile, il loge de force chez un vieil homme et sa nièce, qui ont décidé de ne pas lui dire un mot.
+- maison|Village de France@48.86,2.87|1940|Chaque soir, il frappe, parle de musique et du mariage de la France et de l’Allemagne, puis : « Je vous souhaite une bonne nuit. »
+- victime|Paris|1941|En permission, ses amis nazis rient : ils veulent détruire l’âme de la France.
+- mort|Front de l’Est@53,34|1941|Il demande à partir « pour l’enfer ». La nièce dit enfin un mot : adieu.
+M Imprimé en secret, ce fut le premier livre des Éditions de Minuit.
+@angelo-pardi|Angelo Pardi|l198|Le hussard dans le choléra
+P Jeune colonel piémontais, carbonaro, d’une élégance morale absolue, il fuit après un duel et traverse une Provence qui meurt.
+- bataille|Turin@45.07,7.687|1832|Il a tué un officier autrichien en duel, et passe la frontière.
+- victime|Banon@44.039,5.627|1832|Il entre dans un village plein de cadavres, et soigne un enfant avec un jeune médecin.
+- maison|Manosque@43.834,5.783|1832|On le prend pour un empoisonneur. Il vit sur les toits avec un chat.
+- coeur|Manosque|1832|Par une lucarne, il rencontre Pauline de Théus, qui lui sert du thé sans trembler.
+- voyage|Gap@44.559,6.079|1832|Il l’escorte à cheval. Elle tombe malade, il la frictionne toute la nuit et la sauve.
+- voyage|Montgenèvre@44.93,6.72|1832|Il la laisse à son mari et galope vers l’Italie, au comble du bonheur.
+M Chez Giono, on meurt surtout d’égoïsme. Angelo n’en a pas.
+@michel-djerzinski|Michel Djerzinski|l201|Le biologiste sans désir
+P Chercheur brillant et glacé, abandonné enfant, il étudie la reproduction pendant que son demi-frère Bruno court après le plaisir.
+- naissance|Crécy-la-Chapelle@48.858,2.91|1958|Élevé par sa grand-mère, il laisse passer Annabelle, qui l’aimait.
+- science|Gif-sur-Yvette@48.7,2.13|1998|Il quitte son laboratoire.
+- mort|Crécy-la-Chapelle|1999|Il retrouve Annabelle. Un cancer la condamne.
+- science|Clifden@53.488,-10.02|2009|En Irlande, il trouve comment créer une humanité sans sexe ni mort, puis disparaît dans la mer.
+M Le narrateur est l’un des êtres nouveaux, qui rend hommage aux derniers hommes.
+@vendredi-tournier|Vendredi|l202|Celui qui libéra Robinson
+P Jeune Araucan rieur, il échappe au sacrifice et devient, dans le roman de Tournier, le véritable maître de l’île.
+- naissance|Chili du Sud@-38.7,-73||Né chez les Araucans, il est désigné comme victime par les siens.
+- prison|Île Robinson Crusoé@-33.637,-78.85|1759|Robinson le sauve par erreur et en fait un serviteur.
+- bataille|Île Robinson Crusoé|1780|En fumant en cachette, il fait exploser la poudre : toute la civilisation de l’île saute.
+- musique|Île Robinson Crusoé|1781|Il apprend à son ancien maître le jeu, le soleil et le vent. D’un bouc mort, il fait une harpe.
+- bateau|Île Robinson Crusoé|1787|Un navire vient. Il part. Robinson reste, avec un mousse qu’il appelle Jeudi.
+M Tournier retourne Defoe : c’est le « sauvage » qui éduque l’homme civilisé.
+@abel-tiffauges|Abel Tiffauges|l203|L’ogre garagiste
+P Géant myope, garagiste à Paris, il voit des signes partout et n’aime rien tant que porter un enfant.
+- etude|Beauvais@49.43,2.08|1919|Au collège Saint-Christophe, un camarade obèse, Nestor, lui ouvre un destin.
+- victime|Neuilly-sur-Seine@48.885,2.27|1939|Accusé à tort d’un viol, il est libéré par la guerre.
+- prison|Prusse-Orientale@54.3,22.3|1940|Prisonnier, il s’y sent enfin chez lui.
+- etat|Rominten@54.4,22.6|1942|Il sert Göring dans son domaine de chasse.
+- victime|Kaltenborn@53.9,21.8|1943|Il recrute à cheval de jeunes garçons pour une école nazie. On l’appelle l’Ogre.
+- mort|Kaltenborn|1945|Il recueille Éphraïm, enfant juif rescapé d’Auschwitz, comprend tout, et s’enfonce dans les marais en le portant.
+M Goncourt à l’unanimité en 1970, sur la fascination du mal quand il ressemble à un conte.
+@max-aue|Maximilien Aue|l204|Le bourreau qui dit « frères humains »
+P Juriste cultivé, franco-allemand, officier SS, il raconte sans remords sa part du génocide.
+- bataille|Kiev@50.45,30.523|1941|Il assiste et participe au massacre de Babi Yar.
+- science|Caucase@43.9,42.7|1942|On débat pour savoir si un peuple est juif. Des vies en dépendent.
+- bataille|Stalingrad@48.708,44.513|1942|Une balle lui traverse la tête. Il survit.
+- mort|Antibes@43.58,7.12|1943|Sa mère et son beau-père sont assassinés à la hache. Il dit ne se souvenir de rien.
+- travail|Auschwitz@50.027,19.204|1944|Il organise le travail des déportés, en comptable.
+- mort|Berlin@52.52,13.405|1945|Dans la ville en ruine, il tue son ami et prend ses papiers.
+- maison|Nord de la France@50.6,3|1970|Il dirige tranquillement une fabrique de dentelles.
+M Un livre immense et contesté : peut-on écouter neuf cents pages un criminel ?
+@fabien|Fabien|l206|Le pilote perdu dans l’orage
+P Marié depuis six semaines, il rapporte de Patagonie le courrier de nuit, à bord d’un petit avion ouvert.
+- avion|San Julián@-49.31,-67.73||Il regarde les lumières des fermes comme des étoiles.
+- avion|Commodoro Rivadavia@-45.865,-67.48||Un cyclone venu du Pacifique ferme le ciel derrière lui.
+- mort|Trelew@-43.25,-65.31||Par un trou, il monte au-dessus des nuages, dans une clarté de lune, riche et condamné.
+- travail|Buenos Aires||Rivière, le chef, voit la femme de Fabien, et donne l’ordre du départ suivant.
+M Saint-Exupéry dirigeait alors cette ligne. Il s’interroge : au nom de quoi risquer une vie ?
+@reine-margot|Marguerite de Valois, la reine Margot|l209|La reine aux noces de sang
+P Sœur du roi Charles IX, belle et savante, on la marie au protestant Henri de Navarre pour faire la paix.
+- etat|Louvre@48.861,2.336|1572|Le mariage réunit les ennemis. C’est un piège de Catherine de Médicis.
+- victime|Louvre|1572|La nuit de la Saint-Barthélemy, elle sauve son mari et cache La Mole, blessé.
+- coeur|Rue de la Cloche-Percée@48.856,2.357|1572|Elle aime La Mole dans une petite maison.
+- mort|Vincennes@48.843,2.434|1574|Charles IX meurt d’un livre empoisonné par sa mère, et destiné à Navarre.
+- mort|Place de Grève@48.8567,2.3515|1574|La Mole est décapité. Elle emporte sa tête.
+M Dumas brode avec génie : la vraie Margot écrivit des Mémoires, et détesta qu’on décide pour elle.
+@raphael-de-valentin|Raphaël de Valentin|l210|L’homme qui rétrécissait sa vie
+P Jeune savant ruiné, il perd sa dernière pièce au jeu et marche vers la Seine.
+- victime|Palais-Royal@48.864,2.337|1830|Il joue et perd.
+- traite|Quai Voltaire@48.859,2.329|1830|Un antiquaire lui donne une peau qui exauce tout, et rétrécit à chaque vœu, avec sa vie.
+- coeur|Paris|1831|Riche, il fuit tout désir. Il retrouve Pauline, qui l’aimait pauvre.
+- voyage|Aix-les-Bains@45.689,5.915|1831|Il tue un homme en duel malgré lui. La peau diminue.
+- mort|Paris|1831|Il désire Pauline, et meurt.
+M Vouloir nous brûle, pouvoir nous détruit : Balzac trouva là l’idée de toute son œuvre.
+@colonel-chabert|Le colonel Chabert|l211|Le mort qui réclama son nom
+P Enfant trouvé devenu héros de Napoléon, déclaré mort à Eylau, il revient, et personne ne veut qu’il existe.
+- bataille|Eylau@54.387,20.63|1807|Il mène une charge, tombe, et se dégage d’une fosse pleine de cadavres.
+- prison|Stuttgart@48.776,9.182|1809|On le prend pour un fou.
+- traite|Paris|1818|Il trouve un avoué honnête, Derville. Sa femme est devenue comtesse Ferraud.
+- coeur|Groslay@48.987,2.345|1818|Elle le cajole à la campagne pour qu’il renonce. Il entend le complot, et part de dégoût.
+- mort|Bicêtre@48.81,2.355|1840|Il est un vieillard à l’hospice. « Je ne suis plus un homme, je suis le numéro 164. »
+M La Restauration a effacé les héros de l’Empire : lui en est la preuve vivante.
+@cousine-bette|Lisbeth Fischer, la cousine Bette|l212|La vengeance en châle de cachemire
+P Paysanne vosgienne, laide et sèche, elle a toujours envié sa cousine Adeline, belle et baronne.
+- naissance|Vosges@48.1,6.9|1796|Enfant, elle travaille aux champs tandis qu’on gâte sa cousine.
+- coeur|Rue du Doyenné@48.862,2.335|1838|Elle sauve un jeune sculpteur polonais, qu’elle aime. Sa petite-cousine le lui prend.
+- victime|Paris|1838|Avec Valérie Marneffe, courtisane, elle ruine le baron Hulot et toute la famille.
+- mort|Paris|1843|Elle meurt de phtisie. Ceux qu’elle a détruits pleurent leur « bon ange ».
+M L’un des plus grands portraits de la haine, tapie dans la douceur.
+@felix-de-vandenesse|Félix de Vandenesse|l213|L’amour dans une vallée
+P Enfant mal aimé, il a vingt ans quand il embrasse à un bal les épaules d’une inconnue.
+- coeur|Tours@47.394,0.685|1814|Il baise l’épaule d’Henriette de Mortsauf, et s’enfuit.
+- coeur|Vallée de l’Indre@47.25,0.57|1814|Il la retrouve à Clochegourde, mère dévouée d’un mari aigri. Ils s’aiment chastement, par des bouquets.
+- etat|Paris|1817|Il fait carrière auprès du roi et cède à une Anglaise ardente.
+- mort|Vallée de l’Indre|1820|Henriette meurt de jalousie et de faim. Sa lettre lui dit tout ce qu’elle avait tu.
+M Balzac y mit Madame de Berny, son premier amour, et la Touraine de son enfance.
+@salammbo|Salammbô|l214|La fille d’Hamilcar
+P Prêtresse de la déesse Tanit, élevée dans le jeûne et les parfums, elle ne connaît que le ciel de Carthage.
+- coeur|Mégara (Carthage)@36.87,10.34|-241|Au festin des mercenaires, elle paraît en haut des marches. Mathô, le Libyen, l’aime.
+- victime|Carthage@36.853,10.323|-240|Il vole le voile sacré de Tanit. La ville tremble.
+- coeur|Camp des mercenaires@36.75,10.1|-239|On l’envoie le reprendre. Elle entre sous la tente de Mathô.
+- victime|Défilé de la Hache@36.5,10.15|-238|Son père enferme quarante mille hommes, qui meurent de faim.
+- mort|Carthage|-238|Le jour de ses noces, Mathô, écorché par la foule, tombe à ses pieds. Elle meurt « pour avoir touché au manteau de Tanit ».
+M Flaubert, après Madame Bovary, voulait du pourpre. Il alla sur place, et inventa le reste avec des livres.
