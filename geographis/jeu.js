@@ -12,9 +12,9 @@ const MED='<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria
 let Q=window.geoQuestions||null,E=window.geoCamps||null,round=null,q=null,guess=null,sol=null;
 /* ----- Choix de la partie : au départ, ce que montre la carte ----- */
 const pr=save.choix||{};let theme=A.map(),kinds=null,type=pr.type||'tout';
-const own=t=>A.MAPS[t][1].filter(k=>A.ORDER.includes(k)&&k!=='danse');
+const own=t=>A.MAPS[t][1].filter(k=>A.ORDER.includes(k)&&k!=='danse'&&k!=='resolu');
 if(theme!=='monde'&&!A.full())kinds=new Set(own(theme).filter(k=>A.on.has(k)));
-const kindOf=i=>i.k==='danse'?'tradition':i.k;
+const kindOf=i=>i.k==='danse'?'tradition':i.k==='resolu'?'crime':i.k;
 /* Une carte peut être sur deux thèmes (Voltaire : Histoire et Culture). */
 const inTheme=i=>theme==='monde'||A.MAPS[theme][1].includes(i.k)||theme!=='hs'&&(G.aussi[i.id]||'')===theme[0];
 const pool=()=>A.items.filter(i=>inTheme(i)&&(!kinds||kinds.has(kindOf(i))||theme==='histoire'&&PERS.has(i.k)&&kinds.has('person')||theme==='culture'&&i.k==='person'&&kinds.has('ecrivain')));
@@ -24,7 +24,7 @@ function menu(){round=q=guess=sol=null;A.era(null,null);api.hl.clear();A.show(nu
   el.innerHTML='<div class="gt"><h2 style="flex:1" id="gh">'+T('À toi de jouer !')+'</h2><button class="x" data-a="quit" aria-label="'+T('Quitter le jeu')+'">'+X+'</button></div>'
    +'<p class="gc" style="margin:0">'+T('{n} questions. Écris le nom qui se cache sur la carte, ou montre le bon endroit.',{n:N})+'</p>'
    +'<div class="gq">'+T('Thème')+'</div><div class="go3">'+['monde','histoire','nature','culture','hs'].map(m=>btn('m',m,m===theme,T(m==='monde'?'Tout':A.MAPS[m][0]))).join('')+'</div>'
-   +(theme==='monde'?'':'<div class="go3" style="margin-top:8px">'+own(theme).map(k=>btn('k',k,!!kinds&&kinds.has(k),A.dot(k)+A.KIND[k].n)).join('')+'</div>')
+   +(theme==='monde'?'':'<div class="go3" style="margin-top:8px">'+own(theme).map(k=>btn('k',k,!!kinds&&kinds.has(k),A.dot(k)+(k==='crime'?T('Affaires criminelles'):A.KIND[k].n))).join('')+'</div>')
    +'<div class="gq">'+T('Questions')+'</div><div class="go3">'+btn('t','tout',type==='tout',T('Les deux'))+btn('t','nom',type==='nom',T('Trouver le nom'))+btn('t','lieu',type==='lieu',T('Montrer sur la carte'))+'</div>'
    +'<div class="g2"><button class="gb" data-a="go">'+T('Commencer')+'</button></div><p class="gc" style="margin-bottom:0;color:var(--muted);font-size:.92rem">'+T('Cartes réussies : {a} sur {b}',{a:A.fmt(done(l)),b:A.fmt(l.length)})+(save.max?' · '+T('meilleur score : {n} sur 100',{n:save.max}):'')+'</p>'}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};

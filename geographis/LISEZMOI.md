@@ -13,7 +13,7 @@ La carte du monde des articles de Wikipedis (appelée Géographis jusqu’en dé
 
 ## Cinq cartes
 
-Monde (tout, sans filtre), Histoire (personnages, monuments, dates, inventions, avec le curseur du temps et les cinq époques), Nature (lieux naturels, animaux, plantes), Culture (plats, boissons, danses, traditions, tableaux, artistes, musiciens, écrivains), et HS (livres, personnages fictifs, affaires criminelles). Les films restent dans Wikipedis mais ne sont pas sur la carte.
+Monde (tout, sans filtre), Histoire (personnages, monuments, dates, inventions, avec le curseur du temps et les cinq époques), Nature (lieux naturels, animaux, plantes), Culture (plats, boissons, danses, traditions, tableaux, artistes, musiciens, écrivains), et HS (deux boutons : livres, et affaires criminelles, résolues ou non, avec deux logos). Les films restent dans Wikipedis mais ne sont pas sur la carte.
 
 ## Où est placé chaque article
 
@@ -21,8 +21,8 @@ Monde (tout, sans filtre), Histoire (personnages, monuments, dates, inventions, 
 - **Date, invention** : là où l’événement a eu lieu.
 - **Animal** : centre de sa zone de vie, avec la zone dessinée ; région d’origine pour un chien.
 - **Lieu** : à ses coordonnées (`lat`, `lon` dans `wikipedis/lieux.js`).
-- **Livre** : la ville où l’auteur l’a écrit (« lieu probable » quand ce n’est pas établi). Le toucher retrace l’histoire de son personnage principal.
-- **Personnage fictif** : là où commence son histoire.
+- **Livre** : la ville où l’auteur l’a écrit (« lieu probable » quand ce n’est pas établi). Le toucher montre ses personnages ; toucher un personnage ouvre sa fiche et son trajet.
+- **Personnage fictif** : là où commence son histoire ; visible seulement depuis son livre, ou par la recherche.
 - **Tableau** : là où il a été peint ; son musée est indiqué dans le panneau.
 
 ## Livres et personnages fictifs

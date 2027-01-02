@@ -57,16 +57,16 @@ const svg=k=>'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" a
 const dot=k=>'<span class="dot" style="--c:'+KIND[k].c+'">'+svg(k)+'</span>';
 
 /* ----- Les cartes : chacune ses sortes d'articles. « monde » : aucun bouton choisi, tout est montré ----- */
-const MAPS={monde:['',ORDER],histoire:['Histoire',['person','empire','monument','date','invention']],nature:['Nature',['lieu','animal','plante']],culture:['Culture',['plat','boisson','danse','tradition','tableau','artiste','musicien','ecrivain']],hs:['HS',['livre','perso','resolu','crime']]};
+const MAPS={monde:['',ORDER],histoire:['Histoire',['person','empire','monument','date','invention']],nature:['Nature',['lieu','animal','plante']],culture:['Culture',['plat','boisson','danse','tradition','tableau','artiste','musicien','ecrivain']],hs:['HS',['livre','crime','resolu']]};
 for(const m in MAPS)MAPS[m][1]=MAPS[m][1].filter(k=>ORDER.includes(k)||k==='person');
-/* Sans bouton de filtre : les danses vont avec les traditions, les tableaux se lisent en touchant un lieu. Les livres et leurs personnages sont sur la carte HS (Louis, 2 janvier 2027). */
+/* Sans bouton de filtre : les danses vont avec les traditions, les tableaux se lisent en touchant un lieu. Les livres sont sur la carte HS ; leurs personnages n'apparaissent qu'en touchant le livre (Louis, 2 janvier 2027). */
 const QUIET=new Set(['tableau']),TIMED=new Set(['histoire','culture']);
 let map='monde';
 const PERS=new Set(['person','artiste','musicien','ecrivain']),CRIME=new Set(['crime','resolu']),FIC=new Set(['livre','perso']);
 /* Voltaire est à la fois sur la carte Culture et sur la carte Histoire (G.aussi) ; il y prend la couleur de la carte. */
 const inMap=(i,m=map)=>MAPS[m][1].includes(i.k)||m!=='hs'&&!!G.aussi[i.id]&&G.aussi[i.id]===m[0];
 const kk=i=>map==='histoire'&&PERS.has(i.k)?'person':map==='culture'&&i.k==='person'?'ecrivain':i.k==='danse'?'tradition':i.k;
-const kinds=()=>MAPS[map][1].filter(k=>k!=='danse'&&!(map==='culture'&&QUIET.has(k))),full=()=>kinds().every(k=>on.has(k));
+const kinds=()=>MAPS[map][1].filter(k=>k!=='danse'&&k!=='resolu'&&!(map==='culture'&&QUIET.has(k))),full=()=>kinds().every(k=>on.has(k));
 /* Article à lister dans un pays ou un lieu ; mute : sur la carte Culture, il n'a pas de point. */
 const mute=i=>map==='culture'&&QUIET.has(i.k),listed=i=>inMap(i)&&(mute(i)?full():on.has(kk(i)));
 
@@ -142,7 +142,8 @@ function fit(b,max=8){const r=room(),w=Math.max(b[2]-b[0],.01),h=Math.max(b[3]-b
   fly((b[0]+b[2])/2-((r.l+r.r)/2-W/2)/s,(b[1]+b[3])/2-((r.t+r.b)/2-H/2)/s,zz)}
 
 /* ----- Points : regroupés quand ils se touchent ----- */
-const on=new Set(ORDER);
+/* « resolu » suit « crime » : un seul bouton pour les affaires criminelles, deux logos sur la carte. « perso » n'est jamais montré seul. */
+const on=new Set(ORDER.filter(k=>k!=='perso')),nom=k=>k==='crime'?T('Affaires criminelles'):KIND[k].n;
 let cache=new Map();
 function clusters(){const zi=Math.round(cam.z*2)/2;if(cache.has(zi))return cache.get(zi);
   const s=S(zi),R=(W<700?44:48)/s,cell=new Map(),list=visible(),key=(a,b)=>a*100003+b;
@@ -287,7 +288,7 @@ const SIGN={
   batir:['#7A6A3A','M3 21V9h4V3h10v7h4v11h-7.500v-4h-3v4zM9.500 5.500v2h1.800v-2zM12.800 5.500v2h1.800v-2zM9.500 9.500v2h1.800v-2zM12.800 9.500v2h1.800v-2zM9.500 13.500v2h1.800v-2zM12.800 13.500v2h1.800v-2zM17.500 13v2H19v-2zM5 13v2h1.500v-2z'],
   maison:['#4C8C4A','M12 3l10 8.500-1.300 1.500L19 11.600V21h-5v-6h-4v6H5v-9.400L3.300 13 2 11.500z'],
   travail:['#8C5A3C','M9 3.500h6V7h6v5.500H3V7h6zM10.800 5.300V7h2.400V5.300zM3 14h7.500v1.800h3V14H21v6.500H3z'],
-  plante:['#8A7D00',KIND.plante.d],victime:['#1B1B1F',KIND.crime.d],point:['#1D3F87','M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z']};
+  perso:[KIND.perso.c,KIND.perso.d],plante:['#8A7D00',KIND.plante.d],victime:['#1B1B1F',KIND.crime.d],point:['#1D3F87','M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z']};
 for(const k in SIGN)SIGN[k][2]=new Path2D(SIGN[k][1]);
 const signOf=(i,k)=>{if(CRIME.has(i.k))return {s:'victime',a:null};const [s,a]=((G.signes[i.id]||[])[k]||(k?'point':'naissance')+'|').split('|');return {s:SIGN[s]?s:'point',a:byId.get(a)||null}};
 const signSvg=s=>'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+SIGN[s][1]+'"/></svg>';
@@ -314,7 +315,7 @@ function layRoute(s){const out=[],boxes=[];ctx.font=RF;
     /* Trois logos au plus au même endroit ; les autres sont comptés. */
     for(const c of g){c.v=c.l.length>3?[c.l[0],c.l[1]]:c.l;c.p=c.l.length-c.v.length;c.w=(c.v.length+(c.p?1:0))*DW;c.n=c.ns.slice(0,2).join(', ');boxes.push([c.sx-c.w/2-2,c.sy-20,c.sx+c.w/2+2,c.sy+16])}
     /* Un nom évite d'abord les flèches, puis se contente d'éviter les autres noms. */
-    const way=[];for(let i=1;i<at.length;i++)if(at[i]!==at[route.p[i].f]){const v=curve(at[route.p[i].f],at[i]),m=Math.min(60,Math.ceil(v.d/9));for(let j=1;j<m;j++)way.push(v.q(j/m))}
+    const way=[];for(let i=1;i<at.length&&!route.cast;i++)if(at[i]!==at[route.p[i].f]){const v=curve(at[route.p[i].f],at[i]),m=Math.min(60,Math.ceil(v.d/9));for(let j=1;j<m;j++)way.push(v.q(j/m))}
     for(const c of g){const w=ctx.measureText(c.n).width,r=c.w/2+6,y=c.sy,ok=[];
       for(const [x0,y0] of [[c.sx+r,y],[c.sx-r-w,y],[c.sx-w/2,y+26],[c.sx-w/2,y-30]]){const b=[x0-2,y0-8,x0+w+2,y0+8];
         if(b[0]<2||b[2]>W-2||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;
@@ -324,7 +325,7 @@ function layRoute(s){const out=[],boxes=[];ctx.font=RF;
   return {out,boxes}}
 function drawRoute(rt){const now=(performance.now()-route.t0)/route.ms,last=route.p.length-1,nums=[];stops=[];ctx.lineCap=ctx.lineJoin='round';
   for(const {g,at} of rt.out){
-    for(let i=1;i<=last;i++){const a=at[route.p[i].f],b=at[i],f=Math.max(0,Math.min(1,now-i+1));if(a===b||!f)continue;
+    for(let i=1;i<=last&&!route.cast;i++){const a=at[route.p[i].f],b=at[i],f=Math.max(0,Math.min(1,now-i+1));if(a===b||!f)continue;
       const {d,q}=curve(a,b),end=Math.max(17,b.w/2+2),tb=1-Math.min(.45,end/d);
       const N=26,T=tb*f,pt=[];for(let j=0;j<=N;j++)pt.push(q(T*j/N));
       const e=pt[N],h=pt[N-3],an=Math.atan2(e[1]-h[1],e[0]-h[0]),z=Math.min(12,Math.max(7,d*.28));
@@ -333,7 +334,7 @@ function drawRoute(rt){const now=(performance.now()-route.t0)/route.ms,last=rout
       ctx.strokeStyle='#fff';ctx.lineWidth=5.5;line();ctx.lineWidth=3;head();ctx.stroke();
       ctx.strokeStyle=ctx.fillStyle=RC;ctx.lineWidth=2.6;line();head();ctx.fill()}
     for(const c of g){if(!c.l.some(i=>now>=i-.15))continue;
-      let x=c.sx-c.w/2+DW/2;for(const i of c.v){if(now>=i-.15){badge(x,c.sy,i,i===route.on);nums.push([x,c.sy,i]);stops.push({sx:x,sy:c.sy,r:DW/2,i})}x+=DW}
+      let x=c.sx-c.w/2+DW/2;for(const i of c.v){if(now>=i-.15){badge(x,c.sy,i,i===route.on);if(!route.cast)nums.push([x,c.sy,i]);stops.push({sx:x,sy:c.sy,r:DW/2,i})}x+=DW}
       if(c.p&&now>=c.l[2]-.15){disc(x,c.sy,14.5,'#fff');disc(x,c.sy,12.5,RC);ctx.font='700 12px system-ui,-apple-system,"Segoe UI",sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+'+c.p,x,c.sy+.5);stops.push({sx:x,sy:c.sy,r:DW/2,i:c.l[2]})}
       if(c.lx!=null){ctx.font=RF;ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle='#FFFFFFF2';ctx.strokeText(c.n,c.lx,c.ly);ctx.fillStyle='#16292D';ctx.fillText(c.n,c.lx,c.ly)}}}
   /* Les numéros par-dessus tous les logos, le 1 en dernier : il reste toujours lisible. */
@@ -379,7 +380,7 @@ function tapAt(x,y,t){hint();
   if(game){game.tap(x,y);return}
   if(tap0&&t-tap0.t<320&&Math.hypot(x-tap0.x,y-tap0.y)<30&&!hitPoint(x,y,6)){tap0=null;const a=toWorld(x,y),z=cam.z+1.5;const k=S(z);fly(a[0]-(x-W/2)/k,a[1]-(y-H/2)/k,z,300);return}
   tap0={x,y,t};
-  if(route){const h=stops.find(h=>Math.abs(h.sx-x)<h.r+6&&Math.abs(h.sy-y)<22);if(h){tap0=null;markStop(h.i);showStep(h.i);return}}
+  if(route){const h=stops.find(h=>Math.abs(h.sx-x)<h.r+6&&Math.abs(h.sy-y)<22);if(h&&route.cast){tap0=null;meet(route.cast[h.i]);return}if(h){tap0=null;markStop(h.i);showStep(h.i);return}}
   const p=hitPoint(x,y,matchMedia('(pointer:coarse)').matches?9:4);
   if(p){tap0=null;openGroup(p.c);return}
   if(an!=null&&reigns){const e=hitEmpire(x,y);if(e)showEmpire(e);else close();return}
@@ -461,6 +462,7 @@ function showPlace(m){/* Carte Culture : les tableaux et les livres d'ici vienne
   sel=null;pick=null;const f={};for(const i of m)f[i.n]=(f[i.n]||0)+1;const top=Object.keys(f).sort((a,b)=>f[b]-f[a])[0].split(',')[0].split(' (')[0];
   view=null;more={};open(top,count(m.length)+(Object.keys(f).length>1?' '+T('ici et tout près'):''),list(m));draw()}
 function showOne(i,go){i=byId.get(i.id);pick=i;sel=null;view=null;const c=i.c.length===1&&G.pays[i.c[0]];
+  {const C=castOf(i);if(C.length){showCast(i,C);return}}
   if(G.trajets[i.id]){showLife(i,c);return}
   open(i.t,'<span style="display:inline-flex;align-items:center;gap:7px;vertical-align:middle">'+dot(kk(i))+KIND[i.k==='danse'?'danse':kk(i)].un+'</span>','<div class="one">'+(i.im?'<div class="big"><img src="'+esc(img(i,500))+'" alt="" referrerpolicy="no-referrer"></div>':'')+(i.s?'<p style="margin:0 0 12px">'+esc(i.s)+'</p>':'')
     +'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 4.7 7 13 7 13s7-8.3 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg><span><small>'+KIND[i.k].ou+'</small>'+esc(i.n)+'</span></p>'+(G.musees[i.id]?'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+KIND.monument.d+'"/></svg><span><small>'+T('Où le voir aujourd’hui')+'</small>'+esc(G.musees[i.id])+'</span></p>':'')+(G.symboles[i.id]?'<p class="where sy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg><span><small>'+T('Symbole de')+'</small>'+G.symboles[i.id].map(c=>esc(G.pays[c][0])).join(', ')+'</span></p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button>'+(c?'<button class="go2" data-pays="'+i.c[0]+'">'+T('Voir tous les articles : {p}',{p:esc(c[0])})+'</button>':'')+liens(i.id,4)+'</div>');
@@ -468,12 +470,21 @@ function showOne(i,go){i=byId.get(i.id);pick=i;sel=null;view=null;const c=i.c.le
   else{const p=toScreen(i.x,i.y),r=room();let x=p[0];const wd=U*S();while(x<0)x+=wd;while(x>W)x-=wd;if(p[1]>r.b-10||p[1]<r.t+50||x<r.l||x>r.r)fit([i.x,i.y,i.x,i.y],cam.z)}
   draw()}
 /* Une personne : son trajet sur la carte, et ses étapes dans le panneau. */
-/* Un livre : le parcours de son personnage principal ; les autres personnages, et les livres d'un personnage, ont leur bouton. */
-function story(i){if(!FIC.has(i.k))return '';const H=i.k==='livre'?(G.heros||{})[i.id]||[]:Object.keys(G.heros||{}).filter(b=>G.heros[b].includes(i.id));
-  return (i.k==='livre'?'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+SIGN.livre[1]+'"/></svg><span><small>'+KIND.livre.ou+'</small>'+esc(i.n)+'</span></p>':'')
-    +H.map(h=>byId.get(h)).filter(Boolean).map(j=>'<button class="sl" data-one="'+esc(j.id)+'" style="--c:'+KIND[j.k].c+'">'+svg(j.k)+'<span>'+esc(j.t)+'</span></button>').join('')}
+/* Toucher un livre : ses personnages sur la carte, chacun là où commence son histoire. Toucher un personnage : sa fiche et son trajet.
+   Un album de Tintin n'a que Tintin, avec le parcours de cet album. */
+const castOf=b=>b.k!=='livre'?[]:((G.heros||{})[b.id]||[]).map(h=>byId.get(h)).filter(Boolean).map(j=>({j,t:j.t,s:j.s.split(' · ')[0],n:j.n,x:j.x,y:j.y})).concat(
+  !(G.heros||{})[b.id]&&G.trajets[b.id]&&G.depart[b.id]?[{j:b,t:'Tintin',s:T('Son parcours dans cet album'),n:G.depart[b.id][0],x:px(G.depart[b.id][2]),y:py(G.depart[b.id][1])}]:[]);
+const meet=m=>m.j.k==='livre'?(pick=m.j,sel=null,showLife(m.j,null)):showOne(m.j);
+function showCast(i,C){open(i.t,'<span class="kd">'+dot(i.k)+KIND[i.k].un+'</span>','<div class="one"><div class="who">'+thumb(i)+'<div>'+(i.s?'<p>'+esc(i.s)+'</p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button></div></div>'
+    +'<p class="where"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+SIGN.livre[1]+'"/></svg><span><small>'+KIND.livre.ou+'</small>'+esc(i.n)+'</span></p>'
+    +'<div class="lh"><h3>'+T(C.length>1?'Ses personnages':'Son personnage')+'</h3></div>'
+    +C.map((m,k)=>'<button class="it" data-cast="'+k+'"><span class="th" style="--c:'+KIND.perso.c+'">'+svg('perso')+'</span><span><b>'+esc(m.t)+'</b><small>'+esc(m.s)+'</small><small>'+esc(m.n)+'</small></span></button>').join('')+liens(i.id,4)+'</div>');
+  route={cast:C,p:C.map(m=>({x:m.x,y:m.y,n:m.t,s:'perso'})),t0:performance.now()-1e6,ms:200};fitRoute();draw()}
+/* Depuis un personnage : revenir à son livre, ou à ses livres. */
+function story(i){if(!FIC.has(i.k))return '';const H=i.k==='livre'?[i.id]:Object.keys(G.heros||{}).filter(b=>G.heros[b].includes(i.id));
+  return H.map(h=>byId.get(h)).filter(Boolean).map(j=>'<button class="sl" data-one="'+esc(j.id)+'" style="--c:'+KIND[j.k].c+'">'+svg(j.k)+'<span>'+esc(j.t)+'</span></button>').join('')}
 function showLife(i,c){const r=makeRoute(i),st=(k,q,w)=>'<li><button class="st" data-st="'+k+'"><i style="--c:'+SIGN[q.s][0]+'">'+signSvg(q.s)+'<em>'+(k+1)+'</em></i><span><b>'+esc(q.n)+'</b><small>'+esc([yr(q.a),w].filter(Boolean).join(' · '))+'</small></span></button>'+(q.lk?'<button class="sl" data-read="'+esc(q.lk.id)+'" style="--c:'+KIND[kk(q.lk)].c+'">'+svg(kk(q.lk))+'<span>'+esc(q.lk.t)+'</span></button>':'')+'</li>';
-  open(i.t,'<span class="kd">'+dot(kk(i))+KIND[kk(i)].un+'</span>','<div class="one"><div class="who">'+thumb(i)+'<div>'+(i.s?'<p>'+esc(i.s)+'</p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button></div></div>'+(G.regnes[i.id]?'<p class="rg"><span class="cr"></span><span><b>'+esc(G.regnes[i.id][2])+'</b><small>'+span(G.regnes[i.id])+'</small></span></p>':'')
+  open(i.k==='livre'?'Tintin':i.t,'<span class="kd">'+dot(i.k==='livre'?'perso':kk(i))+KIND[i.k==='livre'?'perso':kk(i)].un+'</span>','<div class="one"><div class="who">'+thumb(i)+'<div>'+(i.s?'<p>'+esc(i.k==='livre'?i.t+' · '+i.s:i.s)+'</p>':'')+'<button class="go" data-read="'+esc(i.id)+'">'+T('Lire l’article')+'</button></div></div>'+(G.regnes[i.id]?'<p class="rg"><span class="cr"></span><span><b>'+esc(G.regnes[i.id][2])+'</b><small>'+span(G.regnes[i.id])+'</small></span></p>':'')
     +story(i)+'<div class="lh"><h3>'+T(i.k==='plante'?'Son voyage':CRIME.has(i.k)?'Les victimes, dans l’ordre':FIC.has(i.k)?'L’histoire, étape par étape':'Les étapes de sa vie')+'</h3><button data-st="all">'+T('Tout le trajet')+'</button></div><ol class="life">'+r.p.map((q,k)=>st(k,q,said(i,q,k))).join('')+'</ol>'
     +(c?'<button class="go2" data-pays="'+i.c[0]+'">'+T('Voir tous les articles : {p}',{p:esc(c[0])})+'</button>':'')+liens(i.id,4)+'</div>');
   route=r;fitRoute();draw();loadBios()}
@@ -492,7 +503,7 @@ function showStep(k){const i=pick,rt=route,n=rt.p.length,q=rt.p[k],fic=FIC.has(i
   route=rt;route.on=k;draw();
   if(!biosOk&&!fic)loadBios().then(()=>{if(route===rt&&rt.on===k&&!panel.hidden&&panel.querySelector('.stp'))showStep(k)})}
 function fitRoute(){const b=routeBox(),m=46/S(Math.max(minZ(),2));/* Sur téléphone, on laisse la place des boutons de zoom, à droite. */
-  const d=W<700?Math.min(m*1.3,(b[2]-b[0])*.2):0;fit([b[0],b[1]-Math.min(m,(b[3]-b[1])*.12),b[2]+d,b[3]],CRIME.has(pick.k)||tight()?15:7)}
+  const d=W<700?Math.min(m*1.3,(b[2]-b[0])*.2):0;fit([b[0],b[1]-Math.min(m,(b[3]-b[1])*.12),b[2]+d,b[3]],CRIME.has(pick.k)||tight()?15:route.cast?5.5:7)}
 function close(){if(panel.hidden&&!sel&&!pick&&!emp&&!own)return;panel.hidden=true;sel=pick=view=route=emp=null;stops=[];unown();sheet();clamp();draw()}
 panel.addEventListener('click',e=>{const t=e.target.closest('button,a[data-read]');if(!t)return;if(t.tagName==='A')e.preventDefault();
   if(t.classList.contains('x'))close();
@@ -503,7 +514,8 @@ panel.addEventListener('click',e=>{const t=e.target.closest('button,a[data-read]
   else if(t.dataset.oe){moveTo(t.dataset.oe);read(t.dataset.oe,t.dataset.t)}
   else if(t.dataset.read)read(t.dataset.read,t.dataset.t);
   else if(t.dataset.go)goStop(+t.dataset.go);
-  else if('life' in t.dataset)showOne(pick);
+  else if(t.dataset.cast)meet(route.cast[+t.dataset.cast]);
+  else if('life' in t.dataset)pick.k==='livre'?showLife(pick,null):showOne(pick);
   else if(t.dataset.one){moveTo(t.dataset.one);showOne({id:t.dataset.one},true)}
   else if(t.dataset.emp)showEmpire(reigns.by.get(t.dataset.emp),true);
   else if(t.dataset.an)showYear();
@@ -556,9 +568,9 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!rd.hidden)$('#back
 const chips=$('#chips');
 let sub=false;                 // sous-menu ouvert
 let fold=false,choix=null;     // menu replié sur le bouton choisi ; sous-thème choisi
-function choose(k){choix=k;kinds().forEach(i=>!k||i===k?on.add(i):on.delete(i));cache.clear()}
+function choose(k){choix=k;kinds().forEach(i=>!k||i===k?on.add(i):on.delete(i));on.has('crime')?on.add('resolu'):on.delete('resolu');cache.clear()}
 function drawChips(){const all=!choix;chips.hidden=map==='monde'||!sub;drawMaps();
-  chips.innerHTML='<button class="chip all" data-f="" aria-pressed="'+all+'">'+T('Tout')+'</button>'+kinds().map(k=>'<button class="chip" data-f="'+k+'" aria-pressed="'+(all||k===choix)+'">'+dot(k)+KIND[k].n+'</button>').join('')}
+  chips.innerHTML='<button class="chip all" data-f="" aria-pressed="'+all+'">'+T('Tout')+'</button>'+kinds().map(k=>'<button class="chip" data-f="'+k+'" aria-pressed="'+(all||k===choix)+'">'+dot(k)+nom(k)+'</button>').join('')}
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;choose(b.dataset.f||null);
   /* Un sous-thème choisi : le menu se replie, il reste le thème et le sous-thème. */
   sub=false;fold=true;drawChips();top_();maps.querySelector(choix?'.sk':'[aria-pressed=true]').focus({preventScroll:true});if(view)view();draw()});
@@ -571,10 +583,10 @@ const AR='<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentC
 function drawMaps(){
   if(!maps.firstChild)maps.innerHTML=Object.keys(MI).map(m=>'<button data-m="'+m+'"'+(m==='hs'?' aria-label="'+T('Hors sujet')+'"':'')+'>'+(MI[m]?'<svg class="mi" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="'+MI[m]+'"/></svg>':'')+'<span class="ml">'+T(MAPS[m][0])+'</span>'+AR+'</button>').join('')+'<button class="sk" hidden></button>';
   for(const b of maps.querySelectorAll('[data-m]')){const o=b.dataset.m===map;b.setAttribute('aria-pressed',o);b.setAttribute('aria-expanded',o&&sub);b.classList.toggle('fil',o&&!!choix&&!fold);b.title=o&&fold?T('Revoir la recherche et les autres boutons'):b.dataset.m==='hs'?T('Hors sujet'):T('Flèche : choisir ce qui est montré')}
-  const s=maps.lastChild;s.hidden=!(fold&&choix);s.setAttribute('aria-expanded',sub);if(choix)s.innerHTML=dot(choix)+'<span class="ml">'+KIND[choix].n+'</span>'+AR;
+  const s=maps.lastChild;s.hidden=!(fold&&choix);s.setAttribute('aria-expanded',sub);if(choix)s.innerHTML=dot(choix)+'<span class="ml">'+nom(choix)+'</span>'+AR;
   $('.top').classList.toggle('fold',fold);if(fold)hideRes()}
 /* Changer de carte. La date choisie reste quand les deux cartes ont une frise. */
-function setMap(m,keep){if(!MAPS[m])return;map=m;fold=m!=='monde';choix=null;ORDER.forEach(k=>on.add(k));people=null;cache.clear();
+function setMap(m,keep){if(!MAPS[m])return;map=m;fold=m!=='monde';choix=null;ORDER.forEach(k=>k!=='perso'&&on.add(k));people=null;cache.clear();
   if(!TIMED.has(m)){an=null;bar='';setEp(null);sub=sub&&m!=='monde'}else wantEmpires();
   drawTime();drawChips();chips.scrollLeft=0;top_();if(!keep)close();address();draw()}
 function toggleSub(m){if(map!==m){sub=true;setMap(m)}else{sub=!sub;fold=true;drawChips();top_()}}
@@ -797,7 +809,7 @@ function goTo(h){const m=/^(monde|histoire|arts|nature|culture|hs)(?:-(-?\d+))?$
   if(m){const c=m[1]==='arts'?'culture':m[1],y=m[2]==null?null:+m[2];if(y==null&&bar)closeBar();setMap(c);
     if(y!=null&&TIMED.has(c)){if(c==='culture'&&y>=-3000)openBar(y<476?'antiquite':y<1789?'milieu':'epoque-contemporaine',y);else openBar('tout',y)}return}
   if(h.startsWith('pays-')){if(an!=null)setYear(null);showCountry(h.slice(5));return}
-  const i=byId.get(h);if(!i)return;if(!inMap(i))setMap('monde',true);if(!on.has(kk(i))&&!mute(i)){choose(null);drawChips()}showOne(i,true)}
+  const i=byId.get(h);if(!i)return;if(i.k!=='perso'&&!inMap(i))setMap('monde',true);if(i.k!=='perso'&&!on.has(kk(i))&&!mute(i)){choose(null);drawChips()}showOne(i,true)}
 
 /* ----- Démarrage ----- */
 {const l=$('#lang');l.value=LANG;l.onchange=()=>{try{localStorage.setItem('wikipedis-langue',l.value)}catch(e){}location.reload()}}
